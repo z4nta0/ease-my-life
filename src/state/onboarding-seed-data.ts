@@ -111,10 +111,10 @@ type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSki
  *
  * - `easeMax` (Number, optional): Ease Max is this item's own fastest drift
  *   rate, the upper bound of the random amount its own value changes by each
- *   tick: it grows while an ease-up item goes unpicked, and it decays while
- *   an ease-down item stays picked; present only on an ease-up/ease-down
- *   picker's own items (the Coffee Creamer picker below is dynamic mode and
- *   carries no ease band at all).
+ *   tick: the value grows while an ease-up item goes unpicked, and the value
+ *   decays while an ease-down item stays picked; present only on an
+ *   ease-up/ease-down picker's own items (the Coffee Creamer picker below is
+ *   dynamic mode and carries no ease band at all).
  *
  * - `easeMin` (Number, optional): Ease Min is this item's own slowest drift
  *   rate, the lower bound of that same random change; present under the same
@@ -376,7 +376,7 @@ const ONB_EXA_OBJ : PicForTyp & Required< Pick< PicForTyp, 'id' | 'items' > > = 
 
 
 
-const ONB_ASP_ARR = [ ONB_EXA_OBJ, ...ONB_ESP_ARR ]; // What: Onboarding All-Sample-Pickers Array. Why: The tours, help mode, and the onboarding stats script each work on every sample picker together. How: This lists ONB_EXA_OBJ first, then every ONB_ESP_ARR entry, in that order.
+const ONB_ASP_ARR = [ ONB_EXA_OBJ, ...ONB_ESP_ARR ]; // What: Onboarding All-Sample-Pickers Array. Why: This keeps every sample picker in one list, so the example picker and the extra pickers can be handled together. How: This lists ONB_EXA_OBJ first, then every ONB_ESP_ARR entry, in that order.
 
 
 

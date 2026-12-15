@@ -7,9 +7,8 @@
  * @summary
  * The styles the two square product cards (the sync card and the tip card)
  * share: the page body, the 1,200px card square, its faint grid lines, and
- * its title and subtitle lines. Each card's own stylesheet imports this file
- * after the app's font faces and global stylesheet, and adds the rule for its
- * own illustration.
+ * its title and subtitle lines. The illustration each card draws is styled
+ * outside this file.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

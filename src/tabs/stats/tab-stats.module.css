@@ -8,7 +8,7 @@
  * Styles for TabStaCom, the Stats tab: its header and scope filters, then the
  * body that fades in under them, holding the stat panels, such as the
  * breakdown bars. Selected, dimmed, and scrolled-to-an-end looks key off
- * presence-only data-*-active attributes, such as data-tab-select-active.
+ * presence-only data-*-active attributes, such as data-pill-select-active.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
