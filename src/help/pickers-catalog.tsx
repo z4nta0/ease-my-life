@@ -118,7 +118,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Picker Name Help Item. Why: This is the on-demand help tip for the Picker Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoping the picTitHea hook under picVieDiv keeps this to the picker view's own title, never the Edit/Create-picker form's heading, only ever one or the other on screen at once, but the selector still needs to be unambiguous for whichever is actually showing.
+	{ // What: Picker Name Help Item. Why: This is the on-demand help tip for the Picker Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoping the picTitHea hook under picVieDiv keeps this to the picker view's own title, never the Edit/Create-picker form's heading (only one or the other is on screen at once), but the selector still needs to be unambiguous for whichever is actually showing.
 
 
 		...SHA_HEL_OBJ.pickerName, // What: Picker Name Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
@@ -229,7 +229,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	// Clicking "Edit" on a pool item opens the shared EntEdiCom (same component/markup as Today's and Data's item-editor coverage, see those catalogs' own comments), but it renders inside iteAddDiv, below the pool list, not inline where the item's own row is. No scroll-into-view step exists in help mode (unlike the guided tour), so these badges simply appear wherever that section currently sits once an edit is open; the user scrolls to find them like anything else below the fold. This same markup/selector set is also what Step 2 of the Create a Picker form uses for each new item's editor (identical lisIteDiv/entEdiDiv structure), one shared set of entries covers editing an existing pool item, adding one from an existing picker's own pool, and building a brand new picker's pool. The rowNamInp hook is also used by the Conditionals section elsewhere in the app (same lisIteDiv wrapper shape), so :has() on the entEdiDiv hook picks out only a lisIteDiv that's actually an item editor.
+	// Clicking "Edit" on a pool item opens the shared EntEdiCom (same component/markup as Today's and Data's item-editor coverage, see those catalogs' own comments), but it renders inside iteAddDiv, below the pool list, not inline where the item's own row is. No scroll-into-view step exists in help mode (unlike the guided tour), so these badges simply appear wherever that section currently sits once an edit is open; the user scrolls to find them like anything else below the fold. This same markup/selector set is also what Step 2 of the Create a Picker form uses for each new item's editor (identical lisIteDiv/entEdiDiv structure): one shared set of entries covers editing an existing pool item, adding one from an existing picker's own pool, and building a brand new picker's pool. The rowNamInp hook is also used by the Conditionals section elsewhere in the app (same lisIteDiv wrapper shape), so :has() on the entEdiDiv hook picks out only a lisIteDiv that's actually an item editor.
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -287,7 +287,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Unlike Today/Data, the "Delete" button is CSS-hidden here (the lisIteDiv wrapper sets --ent-del-dis : none), deleting an existing item stays solely the pool row's own trash icon + confirm flow on this tab, so the copy only covers "Cancel" and "Save".
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Unlike Today/Data, the "Delete" button is CSS-hidden here (the lisIteDiv wrapper sets --ent-del-dis : none); deleting an existing item stays solely the pool row's own trash icon + confirm flow on this tab, so the copy only covers "Cancel" and "Save".
 
 
 		ideStr : 'itemFoot',
@@ -343,7 +343,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Deliberately doesn't re-explain each mode, every option already has its own ruleset/explanation copy right there on the page, and there isn't room for that much text in a tooltip anyway.
+	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Deliberately doesn't re-explain each mode: every option already has its own ruleset/explanation copy right there on the page, and there isn't room for that much text in a tooltip anyway.
 
 
 		...SHA_HEL_OBJ.pickerTypeRule, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
@@ -354,7 +354,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Picker Conditional Help Item. Why: This is the on-demand help tip for the Picker Conditional element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to just the toggle row, not the collapsed attach-flow below it (the conditional pill rail + inline "create new conditional" form), that's its own whole nested interface, left for a future pass rather than reaching into collapsed content on this first one.
+	{ // What: Picker Conditional Help Item. Why: This is the on-demand help tip for the Picker Conditional element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to just the toggle row, not the collapsed attach-flow below it (the conditional pill rail + inline "create new conditional" form); that's its own whole nested interface, left for a future pass rather than reaching into collapsed content on this first one.
 
 
 		ideStr : 'newPickerConditional',
@@ -366,7 +366,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Select a Conditional Help Item. Why: This is the on-demand help tip for the Select a Conditional element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Only present once the toggle above is on (the whole conAttDiv block is a ColDisCom), finTarFun naturally won't match anything while it's closed, no visibility check needed here.
+	{ // What: Select a Conditional Help Item. Why: This is the on-demand help tip for the Select a Conditional element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Only present once the toggle above is on (the whole conAttDiv block is a ColDisCom); finTarFun naturally won't match anything while it's closed, so no visibility check is needed here.
 
 
 		ideStr : 'newPickerConditionalRail',
@@ -400,7 +400,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	// Deliberately doesn't re-explain each type, every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0, this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together, .typGroDiv's own gap to a sibling block is only 6px, and Odds-to-Boost specifically share the same block with next to no gap at all, that the default 8px pad would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on newCondActive's own padYcoNum to open a gap instead (see its comment), same "let one side of the boundary do the work" approach as EntEdiCom's itemWeight/itemBoost.
+	// Deliberately doesn't re-explain each type: every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0 because this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together (.typGroDiv's own gap to a sibling block is only 6px, and Odds-to-Boost specifically share the same block with next to no gap at all) that the default 8px pad would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on newCondActive's own padYcoNum to open a gap instead (see its comment), same "let one side of the boundary do the work" approach as EntEdiCom's itemWeight/itemBoost.
 	{ // What: Conditional Type Help Item. Why: This is the on-demand help tip for the Conditional Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -507,7 +507,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // :has(#skiHolBut) distinguishes this from the other schTogDiv just below it (Picker Duplicate Items Toggle), both share the same hook.
+	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // :has(#skiHolBut) distinguishes this from the other schTogDiv just below it (Picker Duplicate Items Toggle); both share the same hook.
 
 
 		...SHA_HEL_OBJ.pickerSkipHolidays, // What: Picker Holidays Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
@@ -529,7 +529,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Picker Form Status Help Item. Why: This is the on-demand help tip for the Picker Form Status element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The detFooDiv hook scopes this to Step 1 specifically, Step 2's own footer (see newPickerItemsFooterNote below) is iteFooDiv, so without it both steps' fooNotDiv would match the same selector and only one entry could ever win.
+	{ // What: Picker Form Status Help Item. Why: This is the on-demand help tip for the Picker Form Status element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The detFooDiv hook scopes this to Step 1 specifically; Step 2's own footer (see newPickerItemsFooterNote below) is iteFooDiv, so without it both steps' fooNotDiv would match the same selector and only one entry could ever win.
 
 
 		ideStr : 'newPickerFooterNote',

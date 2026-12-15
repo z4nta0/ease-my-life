@@ -240,7 +240,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 		ideStr : 'cardCheck',
-		mulBoo : true, // mulBoo is true because every real entry card gets its own badge, a user could be looking at any card on the page, not just whichever one happened to be first, and the main help toggle can be clicked from anywhere regardless of scroll position.
+		mulBoo : true, // mulBoo is true because every real entry card gets its own badge: a user could be looking at any card on the page, not just whichever one happened to be first, and the main help toggle can be clicked from anywhere regardless of scroll position.
 		selStr : '[data-element-name-hook~="todCarArt"]:not([data-element-name-hook~="tutCarArt"]) :is([data-element-name-hook~="carCheBut"], [data-element-name-hook~="carCheSpa"])',
 		titStr : 'Mark Complete',
 
@@ -263,7 +263,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	// Reminders and picker-generated entries share the same carActDiv markup but not the same buttons (reminders have no "Re-Roll", there's nothing to re-roll to, it's a fixed task, not a random pick), so this needs two separate items rather than one shared description. Also excludes day-off and charging cards, both render a carActDiv row too, but with "Re-Roll" and/or "Edit" genuinely disabled (the app's own InfTipCom there says "This action is disabled for this type of item"), which this tip's copy doesn't describe. mulBoo is true on both because every other card gets its own badge; a single shared one could land on a card whose buttons happen to be in an unusual state, or just not be near wherever the user actually scrolled to.
+	// Reminders and picker-generated entries share the same carActDiv markup but not the same buttons (reminders have no "Re-Roll" because there's nothing to re-roll to: it's a fixed task, not a random pick), so this needs two separate items rather than one shared description. Also excludes day-off and charging cards: both render a carActDiv row too, but with "Re-Roll" and/or "Edit" genuinely disabled (the app's own InfTipCom there says "This action is disabled for this type of item"), which this tip's copy doesn't describe. mulBoo is true on both because every other card gets its own badge; a single shared one could land on a card whose buttons happen to be in an unusual state, or just not be near wherever the user actually scrolled to.
 	{ // What: Card Actions Help Item. Why: This is the on-demand help tip for the Card Actions element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -330,7 +330,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Skip Help Item. Why: This is the on-demand help tip for the Skip element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // A day-off card (a conditional's triggered "rest" state) is excluded from cardActionsPicker above since it doesn't have the normal 3-button set, but unlike a charging card (where "Re-Roll"/"Skip"/"Edit" are all genuinely disabled, nothing real to highlight), a day-off card's own "Skip" is a real, working button, only "Re-Roll" and "Edit" are disabled there. `button` (not actIcoBut generally) specifically targets that one real button, the disabled "Re-Roll"/"Edit" are InfTipCom's own <span> root, not a <button>, so this selector can't accidentally catch them.
+	{ // What: Skip Help Item. Why: This is the on-demand help tip for the Skip element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // A day-off card (a conditional's triggered "rest" state) is excluded from cardActionsPicker above since it doesn't have the normal 3-button set, but unlike a charging card (where "Re-Roll"/"Skip"/"Edit" are all genuinely disabled, so there is nothing real to highlight), a day-off card's own "Skip" is a real, working button; only "Re-Roll" and "Edit" are disabled there. `button` (not actIcoBut generally) specifically targets that one real button: the disabled "Re-Roll"/"Edit" are InfTipCom's own <span> root, not a <button>, so this selector can't accidentally catch them.
 
 
 		ideStr : 'cardActionsDayOff',
@@ -400,7 +400,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone: "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on.
 
 
 		...EDI_HEL_OBJ.itemFoot, // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
@@ -438,7 +438,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .schEdiDiv (not just segConDiv, the pill row) so this always covers whatever extra fields the current selection reveals below the pills (the weekday chips for "Weekly", the day/date pickers for the others), every option's own extra fields, not just whichever ones happened to share a class with the Reminder Name field above. No pinning to a separate element here (unlike a first attempt at this), the highlighted rect is .schEdiDiv itself, so the tip's normal "below the target" placement already tracks its own bottom edge as it grows/shrinks with the selection, without needing to pin to some other, unrelated element.
+	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .schEdiDiv (not just segConDiv, the pill row) so this always covers whatever extra fields the current selection reveals below the pills (the weekday chips for "Weekly", the day/date pickers for the others), every option's own extra fields, not just whichever ones happened to share a class with the Reminder Name field above. No pinning to a separate element here (unlike a first attempt at this): the highlighted rect is .schEdiDiv itself, so the tip's normal "below the target" placement already tracks its own bottom edge as it grows/shrinks with the selection, without needing to pin to some other, unrelated element.
 
 
 		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
@@ -482,7 +482,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing An Existing Reminder
 
-	// RemCarCom's name input + the InlEdiCom/EdiFooCom pair it expands into, same underlying editor as Add a Reminder above, so these reuse its exact copy where the content is identical (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat, "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
+	// RemCarCom's name input + the InlEdiCom/EdiFooCom pair it expands into, same underlying editor as Add a Reminder above, so these reuse its exact copy where the content is identical (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat: "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

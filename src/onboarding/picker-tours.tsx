@@ -31,11 +31,11 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
  *
  * @summary
  * Content for the picker mini-tours ("Set up a {picker name} picker"),
- * launched by Play on each still-hidden sample picker's own launcher
- * card (see entry-card.tsx's own EntCarCom, whose tutorial card
- * calls onPlaTutFun). Every one of these tours shares
- * the exact same intro-modal structure and first paragraph (FIR_PAR_ELE
- * below); only the title (the picker's own name) and the second
+ * launched by the play button ("Start the ... tutorial") on each
+ * still-hidden sample picker's own launcher card (see entry-card.tsx's own
+ * EntCarCom, whose tutorial card calls onPlaTutFun). Every one of these
+ * tours shares the exact same intro-modal structure and first paragraph
+ * (FIR_PAR_ELE below); only the title (the picker's own name) and the second
  * paragraph differ per picker, keyed by the sample picker's own ID (see
  * onboarding-seed-data.ts's own ONB_EXA_OBJ/ONB_ESP_ARR).
  *

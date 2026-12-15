@@ -82,7 +82,7 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: Both tour variants share t
  * reveals below it, the same container ('.remExtDiv') regardless of which one
  * that is, since schedule-editor.tsx's own SchEdiCom only ever renders one at
  * a time. Only the copy needs to track the live selection, keyed by
- * schedule-editor.tsx's own REP_OPT_ARR keys (interval/weekly/monthly/annual,
+ * schedule-editor.tsx's own REP_OPT_ARR keys (interval/weekly/monthly/annual;
  * "Once" never reaches this tour at all).
  *
  * Every entry shares this exact shape, and none of the entries below repeat
@@ -184,7 +184,7 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
  * kinds is selected, unioning the highlight down to include that whole control
  * as well.
  *
- * No cirBoo: there is no single correct pill to click, the prefilled "Weekly"
+ * No cirBoo: there is no single correct pill to click; the prefilled "Weekly"
  * is just a starting point the user is free to change.
  *
  * @author z4nta0 <https://github.com/z4nta0>
