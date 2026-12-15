@@ -30,8 +30,8 @@ import './styles/styles.css'; // What: Styles Stylesheet Import. Why: This is th
  *
  * booAppFun creates the single React root on the #appMouDiv DOM node, renders
  * AppRooCom into it, and dismisses index.html's own boot splash (a plain
- * CSS/inline-JS overlay, not React) once the first paint has had a chance to
- * settle.
+ * CSS overlay faded out by public/boot-splash.js, not React) once the first
+ * paint has had a chance to settle.
  *
  * Sections:
  *  - Helpers
@@ -54,10 +54,10 @@ import './styles/styles.css'; // What: Styles Stylesheet Import. Why: This is th
  * This is the app's actual mount step, called once storage has settled on
  * IndexedDB or localStorage. It creates the single React root on the
  * #appMouDiv DOM node and renders AppRooCom into it, then lets the first paint
- * settle before releasing the boot splash: a plain CSS/inline-JS overlay
- * defined in index.html, dismissed by calling its own exposed
- * window.__dismissBootSplash hook after one animation frame plus a further
- * 180ms.
+ * settle before releasing the boot splash: a plain CSS overlay defined in
+ * index.html and faded out by public/boot-splash.js, dismissed by calling its
+ * own exposed window.__dismissBootSplash hook after one animation frame plus
+ * a further 180ms.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

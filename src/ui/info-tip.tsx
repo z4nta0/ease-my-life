@@ -385,7 +385,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 			{ ...datAttObj } // What: Data Attributes Spread. Why: A caller's state attributes (e.g. a selected tab) must land on the trigger its module styles. How: This spreads every remaining data-* prop onto the span.
 
 			aria-disabled={ actNamStr ? 'true' : undefined } // What: Disabled Action Flag. Why: A tip standing in for a disabled control must announce that state without losing focusability. How: This sets aria-disabled only when actNamStr names an action.
-			aria-label={ actNamStr ? `${ actNamStr }, unavailable. ${ labTexStr }` : labTexStr } // What: Accessible Name Pick. Why: A tip standing in for a disabled control must name the action and say it's unavailable. How: This prefixes the tip text with that when actNamStr is set, else uses the tip text alone.
+			aria-label={ actNamStr ? `${ actNamStr }, unavailable. ${ labTexStr }` : labTexStr } // What: Accessible Name Pick. Why: A tip standing in for a disabled control must name the action and say it's unavailable. How: This prefixes the tip text with the action's name and "unavailable" when actNamStr is set, else uses the tip text alone.
 			role='button'
 			tabIndex={ 0 }
 

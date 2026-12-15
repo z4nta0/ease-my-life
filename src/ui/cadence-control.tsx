@@ -12,7 +12,7 @@ import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclos
 import { DatModCom   } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and yearly subsections offer the shared Date-vs-Weekday toggle. How: This is rendered once inside each of those subsections.
 import { DAY_FUL_ARR } from '../utils/date.ts';        // What: Day Full Array. Why: The live summaries name each weekday in full. How: This is indexed by anchorDow or nthWeekday.
 import { DomSelCom   } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and yearly anchor days offer the shared day-of-month select. How: This is rendered once in each of those subsections, with this editor's select class and ordinal labels.
-import { DowSelCom   } from './date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
+import { DowSelCom   } from './date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { InfTipCom   } from './info-tip.tsx';          // What: Info Tip Component. Why: The anchor labels and the daily explanation each carry a "?" control that needs an explanatory tooltip beside its label. How: This is rendered inside AncLabCom and beside the daily "How often?" label, fed by CAD_NAM_OBJ's own tipMesFun copy.
 import { MON_FUL_ARR } from '../utils/date.ts';        // What: Month Full Array. Why: The yearly month selects and live summary name each month in full. How: This is passed to MonSelCom as its labels and indexed by anchorMonth minus 1.
 import { MonSelCom   } from './date-selects.tsx';      // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and full month names.
@@ -313,14 +313,14 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-			{ norCadObj.cadence === 'daily' && ( // What: Daily Help Check. Why: Only the daily cadence needs its own inline explanation of how it interacts with a picker's own Days control. How: This renders the InfTipCom only while norCadObj.cadence is 'daily'.
+			{ norCadObj.cadence === 'daily' && ( // What: Daily Help Check. Why: The daily cadence has no anchor label of its own, so its explanation of how it interacts with a picker's own Days control sits beside this label. How: This renders the InfTipCom only while norCadObj.cadence is 'daily'.
 
 
 				<InfTipCom
 					className={ cssModObj.helBubSpa }
 
 					labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
-				>?</InfTipCom> // What: Info Tip Component. Why: Only the daily cadence needs this inline explanation of how it interacts with a picker's own Days control. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy.
+				>?</InfTipCom> // What: Info Tip Component. Why: The daily cadence has no anchor label of its own, so its explanation of how it interacts with a picker's own Days control sits beside this label. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy.
 
 
 			) }

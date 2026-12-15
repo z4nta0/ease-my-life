@@ -657,7 +657,7 @@ test( 'the sitemap lists exactly the indexed pages', async ( { request : reqCotO
 
 
 
-test( 'llms.txt sums up the app and links exactly the indexed pages', async ( { request : reqCotObj } ) => { // What: AI Summary Test. Why: AI tools read llms.txt to learn what a site holds, and a page it leaves out goes unread. How: This fetches the built file and checks its title line, its summary line, and that it links the sitemap's addresses.
+test( 'llms.txt sums up the app and links exactly the indexed pages', async ( { request : reqCotObj } ) => { // What: AI Summary Test. Why: llms.txt is the machine-readable summary the app ships, and a page it leaves out goes unlisted. How: This fetches the built file and checks its title line, its summary line, and that it links the sitemap's addresses.
 
 
 	const llmTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/llms.txt` ) ).text(); // What: Large Language Model Text String. Why: The file's text is checked as it ships. How: This fetches and reads it.

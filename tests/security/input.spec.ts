@@ -174,7 +174,8 @@ async function opeDapFun ( curPagObj : Page ) : Promise< Locator > {
  *
  * @example
  * ```ts
- * await savNamFun(curPagObj, namLisFun, 'picker name saved') // => 'img src=x'
+ * await savNamFun(curPagObj, namLisFun, 'picker name saved')
+ * // => the saved name that carries onerror
  * ```
  *
 */

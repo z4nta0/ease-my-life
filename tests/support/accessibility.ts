@@ -257,7 +257,7 @@ function vioLinFun ( vioResArr : Result[] ) : string[] {
 
 // #region Exports
 
-export { aniEndFun, AXE_TAG_ARR, REF_WID_NUM, scaAxeFun, sidOveFun, skiLinFun, vioLinFun }; // What: Named Exports. Why: The rule set, the way violations are reported, the reflow width, and the overflow reading are each written once, here. How: This exports them by name.
+export { aniEndFun, AXE_TAG_ARR, REF_WID_NUM, scaAxeFun, sidOveFun, skiLinFun, vioLinFun }; // What: Named Exports. Why: The accessibility settings and readings the scanning specs share are each written once, here. How: This exports them by name.
 
 // #endregion Exports
 
