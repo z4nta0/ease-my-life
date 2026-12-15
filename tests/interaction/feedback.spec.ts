@@ -54,14 +54,14 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
  * pill, is flipped off, on, and off again by its attribute, and has to look
  * different and ease each change both ways. A control that waits above the
  * screen until it's focused, the skip link, is focused before it's hovered,
- * and on the plain tab states the probe fails when it isn't found. A control
- * whose click changes nothing, such as the current tab, may stay still on
- * hover, per the user's decision of 2026-11-18. The legal pages, /privacy and
- * /terms, are probed the same way, at a desktop width. Under reduced motion
- * every change stays but switches at once. Real clicks are blocked during the
- * checks, so a press doesn't run a control's click action. The snapshot and
- * comparison helpers live in tests/support/feedback.ts. Adapted from
- * TechGeek.support's own.
+ * and on the plain tab states and the legal pages the probe fails when it
+ * isn't found. A control whose click changes nothing, such as the current
+ * tab, may stay still on hover, per the user's decision of 2026-11-18. The
+ * legal pages, /privacy and /terms, are probed the same way, at a desktop
+ * width. Under reduced motion every change stays but switches at once. Real
+ * clicks are blocked during the checks, so a press doesn't run a control's
+ * click action. The snapshot and comparison helpers live in
+ * tests/support/feedback.ts. Adapted from TechGeek.support's own.
  *
  * Sections:
  *  - Constants
@@ -76,7 +76,7 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
 
 // #region Constants
 
-const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]';                                    // What: Control Selector String. Why: Every element a person can press or focus is an interaction, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
+const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]';                                    // What: Control Selector String. Why: The elements a person can press or focus are interactions, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
 const FEE_REA_ARR = [ 'checklist-desktop', 'data-card-conditional-desktop', 'picker-form-conditional-desktop', 'picker-form-items-desktop', 'reminders-log-desktop', 'tour-desktop' ];                  // What: Feedback Reachable Array. Why: The toggled states of the picker form's step buttons, conditional pills, and tour "Next" button exist only in the states that open them. How: This names the reachable states the feedback probe adds.
 const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ]; // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name.
 const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                                                            // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
@@ -405,7 +405,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Pressed Vacation Row. Why: A picker's vacation button fills while its items are all active. How: This flips its aria-pressed.
+	{ // What: Pressed Vacation Row. Why: A picker's vacation button fills while all its items are on vacation. How: This flips its aria-pressed.
 
 
 		actStr : 'true',
@@ -1552,7 +1552,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 
-	if ( SKI_STA_ARR.includes( staIdeStr ) && !skiFouBoo ) proLisArr.push( "the skip link isn't probed waiting above the screen" ); // What: Missing Skip Link Check. Why: A skip link that stopped waiting above the screen, or went missing, would let the focus-first branch drop out without failing. How: On the plain tab states, this records a problem when no probed control was the skip link resting above the screen.
+	if ( SKI_STA_ARR.includes( staIdeStr ) && !skiFouBoo ) proLisArr.push( "the skip link isn't probed waiting above the screen" ); // What: Missing Skip Link Check. Why: A skip link that stopped waiting above the screen, or went missing, would let the focus-first branch drop out without failing. How: On the plain tab states and the legal pages, this records a problem when no probed control was the skip link resting above the screen.
 
 
 

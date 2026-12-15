@@ -974,8 +974,9 @@ function defOptFun () : RemOptTyp {
  * The weekend and holiday exclusions that hide a task on a day, in that
  * order: 'weekends' when its class opted out of weekends and the day is
  * one, and 'holidays' when it opted out of holidays and the day is one. An
- * empty list means neither exclusion applies. The caller looks the day up
- * itself and passes the flags, so a lookup only runs where it's needed.
+ * empty list means neither exclusion applies. It takes the day's weekend and
+ * holiday flags instead of looking the day up itself, so a lookup only runs
+ * where it's needed.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1166,7 +1167,7 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 		? intCouNum * 7 + 7                                                                                 // What: Weekly Horizon Branch. Why: A weekly task needs at least one full interval of weeks plus a week of slack. How: This scales 7 days by intCouNum and adds one more week.
 		: ( tasRcdObj.repeat === 'once' && tasRcdObj.onceDate )                                             // What: Dated Once Check. Why: A one-time task's own onceDate can sit arbitrarily far in the future. How: This tests for a once task with a set onceDate next.
 		? Math.round( dayGapFun( isoMidFun( tasRcdObj.onceDate ), basDatObj ) ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
-		: 1100;                                                                                             // What: Default Horizon Branch. Why: Every other kind is covered by the original ~3 year horizon. How: This returns 1,100 days.
+		: 1100;                                                                                             // What: Default Horizon Branch. Why: Interval tasks and undated one-time tasks use the original ~3 year horizon. How: This returns 1,100 days.
 
 	const horValNum = Math.max( 1100, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1,100 day count to actually iterate up to. How: This floors horDayNum at 1,100.
 
