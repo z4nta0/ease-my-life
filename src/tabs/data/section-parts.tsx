@@ -4,7 +4,7 @@
 // #region Imports
 
 import cssModObj from './section-parts.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in section-parts.module.css to its hashed module class.
-import React     from 'react';                      // What: React. Why: The components here take React's own ref and node types. How: This is used for its types only.
+import React     from 'react';                      // What: React. Why: The components here use React.Fragment and React's own ref and node types. How: This is used for React.Fragment and for types.
 
 
 import { IcoSvgCom } from '../../ui/icon.tsx';      // What: Icon SVG Component. Why: The chevrons and the add glyph need a recognizable icon. How: This is rendered inside each part.

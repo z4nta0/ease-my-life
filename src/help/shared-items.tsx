@@ -51,7 +51,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condActive : { // What: Conditional Active Toggle Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		padYcoNum : 3, // padYcoNum: 3, opens a gap against whichever zero-pad block sits above it (Type/Weight/Odds/Boost/Charge Controls all padYcoNum: 0, see their own comment), while staying comfortably under the real 6px gap so it can't reach up into that block's own content.
+		padYcoNum : 3, // padYcoNum: 3 opens a gap against whichever zero-pad block sits above it (Type/Weight/Odds/Boost/Charge Controls all take padYcoNum: 0), while staying comfortably under the real 6px gap so it can't reach up into that block's own content.
 		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
 		titStr    : 'Conditional Active Toggle',
 

@@ -363,7 +363,7 @@ function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
 
-const forTimFun = ( isoTimStr : string | null ) => { // What: Format Time Function. Why: GroLogCom's kicker needs a plain "3:42 PM" style time for when the day was generated. How: This builds a Date from isoTimStr and formats it via toLocaleTimeString, returning an empty string when isoTimStr is missing.
+const forTimFun = ( isoTimStr : string | null ) => { // What: Format Time Function. Why: GroLogCom's kicker needs a plain "3:42 PM" style time for when the day was generated, and a day not yet generated must show no time, where utils/date.ts's forTimFun would format now. How: This builds a Date from isoTimStr and formats it via toLocaleTimeString, returning an empty string when isoTimStr is missing.
 
 
 	if ( !isoTimStr ) return ''; // What: Missing Time Guard. Why: A day that hasn't been generated yet has no time to show, and new Date( null ) would read as the epoch. How: This returns an empty string when isoTimStr is missing.
@@ -1011,7 +1011,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 
 
 
-type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, pilTexStr : string, stoWidNum : number }; // What: Status-Pill-Component Props Type. Why: A reminder row's done and skipped statuses each pair a glyph with a pill, differing in glyph, weight, tint, and label. How: This types StaPilCom's props, named Spc since Scc already belongs to another component.
+type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, pilTexStr : string, stoWidNum : number }; // What: Status-Pill-Component Props Type. Why: A reminder row's done and skipped statuses each pair a glyph with a pill, differing in glyph, weight, tint, and label. How: This types StaPilCom's props, named from the initials of its own name.
 
 // #region StaPilCom
 

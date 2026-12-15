@@ -101,7 +101,7 @@ const stoSetFun = ( stoKeyStr : string, stoValStr : string ) => { // What: Stora
 
 // #region Exports
 
-export { stoGetFun, stoSetFun }; // What: Named Exports. Why: The notifier, the sync runner, and the persistence request read and write storage safely. How: This exports stoGetFun and stoSetFun by name.
+export { stoGetFun, stoSetFun }; // What: Named Exports. Why: Any caller that must survive blocked storage reads and writes it through these two. How: This exports stoGetFun and stoSetFun by name.
 
 // #endregion Exports
 
