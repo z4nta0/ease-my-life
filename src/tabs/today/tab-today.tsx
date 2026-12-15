@@ -1611,7 +1611,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @param entIdeStr - Entry Identifier String: The ID of the Today entry
 	 *                    to flag as removing.
-	 * @param rmvActFun - Removal Action Function: Called once the collapse
+	 * @param rmvActFun - Remove Action Function: Called once the collapse
 	 *                    animation has finished, to apply the real removal.
 	 *
 	 * @returns This function does not return anything.

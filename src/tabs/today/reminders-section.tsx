@@ -642,7 +642,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	 * @param leaTasObj - Leaving Task Object: The reminder whose card leaves.
 	 * @param annMesStr - Announcement Message String: The confirmation
 	 *                    announced to screen readers.
-	 * @param rmvActFun - Removal Action Function: The delete or skip, run once
+	 * @param rmvActFun - Remove Action Function: The delete or skip, run once
 	 *                    the card has collapsed.
 	 *
 	 * @returns This function does not return anything.
