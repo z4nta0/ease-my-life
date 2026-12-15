@@ -79,8 +79,8 @@ const CHR_ROW_ARR = [ // What: Chrome Row Array. Why: Both the lookup of live ch
 
 
 	{ priNum : 1, selStr : '[data-element-name-hook~="todPagHed"]', sidStr : 'top'  }, // What: Today Header Entry. Why: The Today header stays pinned above the scrolling list. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
-	{ priNum : 1, selStr : '[data-element-name-hook~="groRaiAsi"]', sidStr : 'top'  }, // What: Group Rail Entry. Why: The Today group rail stays pinned above the scrolling list. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
-	{ priNum : 1, selStr : '[data-element-name-hook~="setRaiAsi"]', sidStr : 'top'  }, // What: Settings Rail Entry. Why: The Settings section rail stays pinned above the scrolling page. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
+	{ priNum : 1, selStr : '[data-element-name-hook~="groRaiAsi"]', sidStr : 'top'  }, // What: Group Rail Entry. Why: The Today group rail stays pinned in view under the header while the list scrolls. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
+	{ priNum : 1, selStr : '[data-element-name-hook~="setRaiAsi"]', sidStr : 'top'  }, // What: Settings Rail Entry. Why: The Settings section rail stays pinned in view near the top while the sections scroll. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
 	{ priNum : 2, selStr : '[data-element-name-hook~="appTabNav"]', sidStr : 'auto' }, // What: Tab Bar Entry. Why: The tab bar's own clipped edge depends on its placement. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
 	{ priNum : 2, selStr : '[data-element-name-hook~="ediBanDiv"]', sidStr : 'top'  }  // What: Edit Mode Banner Entry. Why: The Edit Mode banner stays pinned above the scrolling list. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
 

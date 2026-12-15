@@ -62,7 +62,7 @@ type StoRepTyp = { bytNum : number | null, engStr : string, mirBoo : boolean, mi
 // #region Constants
 
 const ACC_SIG_STR = 'easemylife.signedin';         // What: Account Signed-In String. Why: The app loads Firebase only for a device that has signed in, so it needs to know that before loading it. How: This is the localStorage key that records it.
-const BOO_DEA_NUM = 3500;                          // What: Boot Deadline Number. Why: A slow IndexedDB must never hold up the app's first paint, and the whole session must then run on localStorage rather than switch engines midway. How: iniStoFun gives up on IndexedDB this many milliseconds after boot starts.
+const BOO_DEA_NUM = 3500;                          // What: Boot Deadline Number. Why: A slow IndexedDB must not hold up the app's first paint past this deadline, and the whole session must then run on localStorage rather than switch engines midway. How: iniStoFun gives up on IndexedDB this many milliseconds after boot starts.
 const BOO_KEY_STR = 'easemylife.idbboots';         // What: Boots Key String. Why: This is the localStorage key counting how many times IDB has booted cleanly. How: This is read and incremented inside iniStoFun to decide when the migration snapshot and dead pre-IDB generations can be safely swept.
 const DAT_NAM_STR = 'easemylife';                  // What: Database Name String. Why: This is the fixed IndexedDB database name every browser profile opens under. How: This is passed as the first argument to indexedDB.open inside opeDatFun.
 const DAT_VER_NUM = 1;                             // What: Database Version Number. Why: This is the fixed IndexedDB schema version, structural only, tracking which object stores exist rather than their contents. How: This is passed as the second argument to indexedDB.open inside opeDatFun.
@@ -1002,7 +1002,7 @@ async function iniStoFun () : Promise< RawSavTyp > {
 	try { // What: Storage Boot Try. Why: IndexedDB can fail outright, hang, or run past the deadline, and every one of those must fall back to localStorage instead of crashing or splitting the session across engines. How: This races idbBooFun against BOO_DEA_NUM, falling back in the catch beneath it.
 
 
-		cacStaObj = await Promise.race( [ // What: IndexedDB Boot Race. Why: A slow IndexedDB must never hold up the app's first paint. How: This adopts idbBooFun's state if it settles first, and rejects once BOO_DEA_NUM passes.
+		cacStaObj = await Promise.race( [ // What: IndexedDB Boot Race. Why: A slow IndexedDB must not hold up the app's first paint past the deadline. How: This adopts idbBooFun's state if it settles first, and rejects once BOO_DEA_NUM passes.
 
 
 			idbBooFun(), // What: IndexedDB Boot Call. Why: This is the real boot. How: This resolves with the state to boot from.

@@ -48,8 +48,8 @@ const TAB_MAX_NUM = 300;                                    // What: Tab Maximum
  *
  * @summary
  * Reads every shown text field on the page, meaning a text, email, URL,
- * number, search, or telephone input or a text area that is drawn and not
- * hidden from assistive technology (which leaves out a spam honeypot), and
+ * number, search, or telephone input or a text area that is drawn and isn't
+ * a spam honeypot (a field inside an aria-hidden element that Tab skips), and
  * returns a problem for each one with no label (a visible label, an
  * aria-label, or an aria-labelledby that names it) or with empty placeholder
  * text. Other input types, such as a checkbox, a radio button, a date, or a

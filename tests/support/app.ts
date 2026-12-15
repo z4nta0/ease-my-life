@@ -462,7 +462,7 @@ const opeCarFun = async ( carSecLoc : Locator ) : Promise< void > => { // What: 
 const opeConFun = async ( curPagObj : Page ) : Promise< Locator > => { // What: Open Conditional Function. Why: Several suites work inside the Conditionals card. How: This finds the card and opens it.
 
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: The Conditionals card is the scope the rest of the work needs. How: This finds it.
 
 
 	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows and add button. How: This opens it when closed.
