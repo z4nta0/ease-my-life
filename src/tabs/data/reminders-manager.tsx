@@ -1084,7 +1084,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 												data-row-edit-active={ carOpeBoo || undefined } // What: Row Edit Active Attribute. Why: An open row's header stops reacting like a button and its chevron turns the accent color. How: This sets the presence-only attribute while carOpeBoo is true.
 
 												onAnimationEnd={ () => { if ( insIdeStr === curTasObj.id ) setInsIdeStr( null ); } } // What: Insert Flag Clear. Why: The entrance animation must play only once. How: This clears insIdeStr when this row's own animation ends while it still matches.
-											>{ /* What: List Item Div Element. Why: This is one reminder's own full-bleed row, holding either its plain summary or its live name input, plus its own expanding editor below. How: This renders one of the 2 header branches below, then the shared editor ColDisCom. It also carries the lisIteDivInsert modifier class while its row is newly added or its editor has just closed. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+											>{ /* What: List Item Div Element. Why: This is one reminder's own full-bleed row, holding either its plain summary or its live name input, plus its own expanding editor below. How: This renders RowHeaCom, which shows the summary button or the name input, then the shared editor ColDisCom. It also carries the lisIteDivInsert modifier class while its row is newly added or its editor has just closed. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 												<RowHeaCom
@@ -1115,7 +1115,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 													} }
-												/>{ /* What: Row Header Component. Why: Every reminder needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so the header looks and behaves the same in every Data tab list. */ }
+												/>{ /* What: Row Header Component. Why: Every reminder needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so this list's header is built from the same shared component as the other Data tab lists. */ }
 
 
 

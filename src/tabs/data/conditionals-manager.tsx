@@ -615,9 +615,9 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 * @summary
 	 * Deletes an existing conditional after its row collapses: it marks the
 	 * row as closing so the editor stays mounted through its own collapse,
-	 * then removes the conditional from the store and clears every piece of
-	 * open-row state once the collapse has finished. Under reduced motion it
-	 * removes it immediately.
+	 * then removes the conditional from the store and clears the closing,
+	 * draft, and open state once the collapse has finished. Under reduced
+	 * motion it removes it immediately.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -636,7 +636,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	const delAniFun = ( conIdeStr : string ) => { // What: Delete Animated Function. Why: Deleting an existing conditional should collapse its card shut before actually removing it from the store. How: This runs the removal immediately when motion is reduced, otherwise defers it by the p02 duration step while the row plays its own collapse.
 
 
-		const delFinFun = () => { // What: Delete Finish Function. Why: The actual removal and every piece of open/closing state need to clear together, whenever this finally runs. How: This is called either immediately or after the deferred timeout below.
+		const delFinFun = () => { // What: Delete Finish Function. Why: The actual removal and the closing, draft, and open state need to clear together, whenever this finally runs. How: This is called either immediately or after the deferred timeout below.
 
 
 			actStoObj.delConFun( conIdeStr ); // What: Remove Conditional Call. Why: This is the actual store removal. How: This calls delConFun with conIdeStr.
@@ -968,7 +968,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 									} }
-								/>{ /* What: Row Header Component. Why: Every conditional needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so the header looks and behaves the same in every Data tab list. */ }
+								/>{ /* What: Row Header Component. Why: Every conditional needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so this list's header is built from the same shared component as the other Data tab lists. */ }
 
 
 
@@ -1010,7 +1010,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 												cloAniFun(); // What: Animated Close Call. Why: The row collapses before the draft is dropped. How: This calls cloAniFun.
 
 
-											} ) : ( () => { // What: On Discard Draft Function. Why: A pending row discards with its collapse animation, while any other row just closes and removes the conditional. How: This passes cloAniFun for a pending row, otherwise an arrow that closes the editor and deletes by ID.
+											} ) : ( () => { // What: On Discard Draft Function. Why: A row that isn't pending closes and removes its conditional at once, without the collapse animation the pending row's discard plays. How: This asks for focus on the next row's button, closes the editor, and deletes the conditional by ID.
 
 
 												const rmvIdeStr = conCurObj.id; // What: Remove Identifier String. Why: The removal below needs a stable copy of this row's ID. How: This reads conCurObj.id once.

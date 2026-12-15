@@ -4028,7 +4028,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			className={ cssModObj.todTabDiv }
 
 			data-element-name-hook='todTabDiv'
-		>{ /* What: Today Tab Div Element. Why: This is TabTodCom's own root wrapper. How: This renders the sticky header, the scrollable body (rail + groups + footer), and any reminder mini-tour/App Features intro overlay currently running. Its data-element-name-hook is read by layout and scroll code, and the test suites. */ }
+		>{ /* What: Today Tab Div Element. Why: This is TabTodCom's own root wrapper. How: This renders the help overlay, the sticky header, the scrollable body (rail + groups + footer), and any reminder mini-tour/App Features intro overlay currently running. Its data-element-name-hook is read by layout and scroll code, and the test suites. */ }
 
 
 			<HelOveCom
@@ -5213,7 +5213,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-										{ shoCheBoo ? ( // What: Checklist-Gated Regenerate Branch. Why: Every picker (sample and any real one already created mid-checklist, see the Unhide Real Items summary above) is hidden until the closing Generate card runs, and genLisFun's own picker loop skips anything hidden, so this would always produce an empty list while still updating today.generatedAt, misleadingly showing a fresh "List generated on..." timestamp for a regenerate that couldn't actually draw anything. How: This renders a real, disabled-and-explained "Regenerate" instead of a working one.
+										{ shoCheBoo ? ( // What: Checklist-Gated Regenerate Branch. Why: Every picker (sample and any real one already created mid-checklist, see the Unhide Real Items summary above) is hidden until the closing Generate card runs, and genLisFun's own picker loop skips anything hidden, so this would produce no picks while still updating today.generatedAt, misleadingly showing a fresh "List generated on..." timestamp for a regenerate that couldn't actually draw anything. How: This renders a real, disabled-and-explained "Regenerate" instead of a working one.
 
 
 											<InfTipCom
