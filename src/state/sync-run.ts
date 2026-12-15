@@ -572,7 +572,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 		void synRunRef.current(); // What: Sync Start Call. Why: The timer's moment has come. How: This runs a sync, which marks itself running before its first wait.
 
-		busRepFun(); // What: Busy Report Call. Why: A refused start leaves nothing running. How: This reports the current state.
+		busRepFun(); // What: Busy Report Call. Why: A start refused for an unpaid account or a reset leaves nothing running, and one refused as busy leaves a sync running, so the update handling needs the current state either way. How: This reports the current state.
 
 
 	}, [ busRepFun ] ); // What: Callback Dependency Array. Why: This callback must be rebuilt whenever the report function changes. How: busRepFun is built once, so this one is too.
@@ -1031,7 +1031,33 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 	// #region Daily List Wait
 
+	// #region synNeeFun
+
+	/**
+	 * synNeeFun = Sync Needed Function
+	 *
+	 * @summary
+	 * Says whether a new day's list has to wait for sync. Only a device that
+	 * follows an account, or was signed in last time, has a copy to bring in
+	 * first, and the onboarding demo never syncs.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns True when this device follows an account or was signed in last
+	 *          time, outside the demo.
+	 *
+	 * @example
+	 * ```ts
+	 * synNeeFun() // => true
+	 * ```
+	 *
+	*/
+
 	const synNeeFun = () => synActBoo && ( watActRef.current || !!stoGetFun( STG_NAM_OBJ.ACC_SIG_STR ) ); // What: Sync Needed Function. Why: Only a device following an account has a copy to bring in before a new day's list, and the demo never syncs. How: This is true outside the demo when this device is following an account or was signed in last time.
+
+	// #endregion synNeeFun
 
 
 
@@ -1093,6 +1119,31 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 	// #region Account Actions
 
+	// #region buySynFun
+
+	/**
+	 * buySynFun = Buy Sync Function
+	 *
+	 * @summary
+	 * Starts the one-time purchase of sync for the signed-in account. It asks
+	 * the checkout function for a checkout, proving who is buying with the
+	 * account's token, and sends the person to it. A failure is shown on the
+	 * account screen.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns A promise that settles once the checkout opens or its failure
+	 *          is shown, with no value.
+	 *
+	 * @example
+	 * ```ts
+	 * await buySynFun() // => Promise<void>
+	 * ```
+	 *
+	*/
+
 	const buySynFun = async () : Promise< void > => { // What: Buy Sync Function. Why: An unpaid account buys sync through Polar. How: This asks the checkout function for a checkout and sends the person to it, explaining a failure.
 
 
@@ -1139,6 +1190,8 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 	};
+
+	// #endregion buySynFun
 
 
 
@@ -1232,6 +1285,29 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
+	// #region sigGooFun
+
+	/**
+	 * sigGooFun = Sign Google Function
+	 *
+	 * @summary
+	 * Signs in through Google's window. A closed or blocked window is the
+	 * usual failure, and it is shown on the account screen.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns A promise that settles once the window ends in a sign-in or a
+	 *          shown failure, with no value.
+	 *
+	 * @example
+	 * ```ts
+	 * await sigGooFun() // => Promise<void>
+	 * ```
+	 *
+	*/
+
 	const sigGooFun = async () => { // What: Sign Google Function. Why: Google is one way in. How: This opens its window and explains a failure.
 
 
@@ -1258,7 +1334,34 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 	};
 
+	// #endregion sigGooFun
 
+
+
+	// #region senLinFun
+
+	/**
+	 * senLinFun = Send Link Function
+	 *
+	 * @summary
+	 * Sends an emailed sign-in link to the address. It remembers the address
+	 * so opening the link in this browser finishes without typing it again,
+	 * and a failure is shown on the account screen.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param emaAdrStr - Email Address String: The address to send the link
+	 *                    to.
+	 *
+	 * @returns A promise that resolves with true when the link went out, or
+	 *          false when it failed.
+	 *
+	 * @example
+	 * ```ts
+	 * await senLinFun('you@example.com') // => true
+	 * ```
+	 *
+	*/
 
 	const senLinFun = async ( emaAdrStr : string ) : Promise< boolean > => { // What: Send Link Function. Why: Email sign-in sends a link. How: This remembers the address, sends the link, and explains a failure, resolving whether it went out.
 
@@ -1296,7 +1399,32 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 	};
 
+	// #endregion senLinFun
 
+
+
+	// #region sigOutFun
+
+	/**
+	 * sigOutFun = Sign Out Function
+	 *
+	 * @summary
+	 * Signs the device out of its account and forgets the sync record, so
+	 * signing in again is a first sync. The device keeps its data, and a
+	 * failure is shown on the account screen.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns A promise that settles once the sign-out ends, with no value.
+	 *
+	 * @example
+	 * ```ts
+	 * await sigOutFun() // => Promise<void>
+	 * ```
+	 *
+	*/
 
 	const sigOutFun = async () => { // What: Sign Out Function. Why: A device can leave its account and keep its data. How: This signs out and forgets the sync record, so signing in again is a first sync.
 
@@ -1325,6 +1453,10 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 	};
+
+	// #endregion sigOutFun
+
+
 
 	// #endregion Account Actions
 
