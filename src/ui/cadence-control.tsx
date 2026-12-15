@@ -278,7 +278,7 @@ type CccProTyp = { onChange : ( patValObj : CadFieTyp ) => void, value : CadFieT
  * @param props.onChange - On Change: Called with a patch object whenever any
  *                         cadence field changes; the caller owns how the patch
  *                         gets merged into its own storage.
- * @param props.value    - Value: {@link cadCurObj}
+ * @param props.value    - Value: The cadence fields being edited.
  *
  * @returns The full cadence editor: the cadence picker plus, for every mode
  *          but daily, the matching anchor subsection inside an animated

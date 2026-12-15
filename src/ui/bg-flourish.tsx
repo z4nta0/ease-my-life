@@ -160,7 +160,8 @@ const floCacMap = new Map< string, FloSidTyp >(); // What: Flourish Cache Map. W
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param bloGriArr - Blocked Grid Array: {@link bloGriArr}
+ * @param bloGriArr - Blocked Grid Array: The grid of cells already taken or
+ *                    excluded, updated in place.
  * @param rowIndNum - Row Index Number: The row of the placed glyph's own
  *                    top-left cell.
  * @param colIndNum - Column Index Number: The column of the placed glyph's own
@@ -422,8 +423,10 @@ function shuArrFun< T > ( souEleArr : T[] ) : T[] {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param colCouNum - Column Count Number: {@link colCouNum}
- * @param rowCouNum - Row Count Number: {@link rowCouNum}
+ * @param colCouNum - Column Count Number: The number of columns in the
+ *                    placement grid.
+ * @param rowCouNum - Row Count Number: The number of rows in the placement
+ *                    grid.
  *
  * @returns An array of { colIndNum, isaBigBoo, rowIndNum } placements, one per
  *          glyph.
@@ -514,8 +517,9 @@ function plaGriFun ( colCouNum : number, rowCouNum : number ) : { colIndNum : nu
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param gutWidNum - Gutter Width Number: {@link gutWidNum}
- * @param conHeiNum - Content Height Number: {@link conHeiNum}
+ * @param gutWidNum - Gutter Width Number: The width of one side gutter.
+ * @param conHeiNum - Content Height Number: The height of the content the
+ *                    glyphs sit beside.
  *
  * @returns An array of styled glyph items ready to render, or an empty array
  *          when the gutter is too narrow to bother decorating at all.
