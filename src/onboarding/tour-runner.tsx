@@ -2414,7 +2414,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
-		 * @param curEleArr - Current Element Array: {@link curEleArr}
+		 * @param curEleArr - Current Element Array: The elements the step
+		 *                    highlights.
 		 *
 		 * @returns This function does not return anything.
 		 *
