@@ -87,7 +87,7 @@ const UNC_BUT_STR = '[data-element-name-hook~="carCheBut"][aria-pressed="false"]
  *
 */
 
-const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Check All Function. Why: Two flows finish the day by checking every card off. How: This presses the first unchecked check button until none is left.
+const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Check All Function. Why: Finishing the day means checking every card off. How: This presses the first unchecked check button until none is left.
 
 
 	for ( let cliCouNum = 0; cliCouNum < 60 && await curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ).count(); cliCouNum++ ) { // What: Check-Off Loop. Why: Every card must be done. How: This clicks the next unchecked one, up to 60 times.

@@ -417,7 +417,7 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
-	const { allCarLoc, namIndNum, neiLabStr } = await neiPaiFun( curPagObj, 'Focus Reminder A', 'Focus Reminder B' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This adds two reminders, then reads the due cards' labels, the first new reminder's card, and the label after it, else before.
+	const { allCarLoc, namIndNum, neiLabStr } = await neiPaiFun( curPagObj, 'Focus Reminder A', 'Focus Reminder B' ); // What: All Card Locator. Why: The removed card's place is found among every due card. How: This is the locator of every due card. // What: Name Index Number. Why: The first new reminder's card is the one removed. How: This is that card's index among the due cards. // What: Neighbor Label String. Why: Focus lands on the neighbor's check button after the removal. How: This is the label after the new card's, else the one before.
 
 
 	await allCarLoc.nth( namIndNum ).getByRole( 'button', { name : 'Edit reminder' } ).click(); // What: Edit Open Call. Why: The editor holds the delete. How: This presses the card's "Edit" button.
@@ -537,7 +537,7 @@ test( 'skipping a Today reminder announces it and focuses a neighboring check bu
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
-	const { allCarLoc, namIndNum, neiLabStr } = await neiPaiFun( curPagObj, 'Focus Skip A', 'Focus Skip B' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This adds two reminders, then reads the due cards' labels, the first new reminder's card, and the label after it, else before.
+	const { allCarLoc, namIndNum, neiLabStr } = await neiPaiFun( curPagObj, 'Focus Skip A', 'Focus Skip B' ); // What: All Card Locator. Why: The removed card's place is found among every due card. How: This is the locator of every due card. // What: Name Index Number. Why: The first new reminder's card is the one removed. How: This is that card's index among the due cards. // What: Neighbor Label String. Why: Focus lands on the neighbor's check button after the removal. How: This is the label after the new card's, else the one before.
 
 
 	await allCarLoc.nth( namIndNum ).getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses the card's button.

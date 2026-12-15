@@ -174,7 +174,7 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 	const namCouMap = new Map< string, number >(); // What: Name Count Map. Why: Only a unique name identifies a card. How: This counts each shown name.
 
 
-	for ( const ariLabStr of await curPagObj.locator( `${ ENT_CAR_STR } ${ CHE_BUT_STR }` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) ) ) ) namCouMap.set( namLabFun( ariLabStr ), ( namCouMap.get( namLabFun( ariLabStr ) ) ?? 0 ) + 1 ); // What: Name Count Loop. Why: Every card's name is counted. How: This reads each check button's label.
+	for ( const ariLabStr of await curPagObj.locator( `${ ENT_CAR_STR } ${ CHE_BUT_STR }` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) ) ) ) namCouMap.set( namLabFun( ariLabStr ), ( namCouMap.get( namLabFun( ariLabStr ) ) ?? 0 ) + 1 ); // What: Name Count Loop. Why: Every entry card's name is counted. How: This reads each check button's label.
 
 
 
@@ -222,7 +222,7 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 
 // #region Exports
 
-export { CHE_BUT_STR, donCouFun, ENT_CAR_STR, namLabFun, picOneFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and done count. How: This exports them by name.
+export { CHE_BUT_STR, donCouFun, ENT_CAR_STR, namLabFun, picOneFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and helpers. How: This exports them by name.
 
 // #endregion Exports
 

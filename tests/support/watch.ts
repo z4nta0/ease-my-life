@@ -191,9 +191,9 @@ const watErrFun = ( curPagObj : Page ) : string[] => { // What: Watch Errors Fun
  * Sets a spec up to fail any test that logs a page or console error: it
  * registers a hook after each test that asserts the errors collected for that
  * test stayed empty, and returns the function that starts each test's
- * collection. The spec calls that function from its own beforeEach, with the
- * test's page, so the watch begins before anything loads. It must be called
- * once at the top level of a spec file.
+ * collection. It expects its returned function to be called from a
+ * beforeEach with the test's page, so the watch begins before anything loads,
+ * and it must be called once at the top level of a spec file.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

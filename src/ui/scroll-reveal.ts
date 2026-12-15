@@ -132,7 +132,7 @@ const scrRevFun = ( tarCurRef : React.RefObject< HTMLElement | null > ) : void =
 
 // #region Exports
 
-export { scrBelFun, scrRevFun }; // What: Named Exports. Why: The Pickers and its form scroll their below-the-list slots into view through these. How: This exports scrBelFun and scrRevFun by name.
+export { scrBelFun, scrRevFun }; // What: Named Exports. Why: Blocks that open below the fold are scrolled into view through these. How: This exports scrBelFun and scrRevFun by name.
 
 // #endregion Exports
 

@@ -434,8 +434,8 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 	{ // What: Today Editor State. Why: The inline item editor crowds a card. How: This opens the first card's editor.
 
 
-		namStr : 'today-editor',
-		tabStr : 'today',
+		namStr : 'today-editor', // What: Name String. Why: The state's name labels its test and screenshot. How: This is the state's name.
+		tabStr : 'today',        // What: Tab String. Why: The state lives on one tab. How: This is that tab's key.
 
 		prpFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Open Function. Why: The state needs the first card's editor open. How: This clicks the "Edit" button of the first card.
 
@@ -445,8 +445,8 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 	{ // What: Data Expanded State. Why: An open picker card shows its controls and items, a crowded view of the Data tab. How: This opens the first picker's card, controls, and items.
 
 
-		namStr : 'data-expanded',
-		tabStr : 'data',
+		namStr : 'data-expanded', // What: Name String. Why: The state's name labels its test and screenshot. How: This is the state's name.
+		tabStr : 'data',          // What: Tab String. Why: The state lives on one tab. How: This is that tab's key.
 
 		prpFun : async ( curPagObj ) => { // What: Data Expanded Setup Function. Why: The open picker card needs its controls and items showing. How: This opens the first card and then every closed section toggle in it.
 
