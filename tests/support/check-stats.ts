@@ -230,7 +230,7 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 		conRatStr : `${ conRowArr.length ? Math.round( conFirNum / conRowArr.length * 100 ) : 0 }%`, // What: Conditional Rate String. Why: The fire rate is fires over cycles. How: This is the rounded percent.
 		remActStr : remDayMap.size.toLocaleString( 'en-US' ),                                        // What: Reminder Active String. Why: Active days have a completion. How: This is the day count.
 		remBusStr : String( Math.max( 0, ...remDayMap.values() ) ),                                  // What: Reminder Busiest String. Why: The busiest day has the most completions. How: This is the largest day count.
-		remDonStr : remRowArr.length.toLocaleString( 'en-US' ),                                      // What: Reminder Done String. Why: Every completion counts. How: This is the row count.
+		remDonStr : remRowArr.length.toLocaleString( 'en-US' ),                                      // What: Reminder Done String. Why: Each completion kept by the filter counts once. How: This is the row count.
 		staDonStr : totDonNum.toLocaleString( 'en-US' ),                                             // What: Stats Done String. Why: Items done counts done rows. How: This is that count.
 		staRatStr : `${ Math.round( totDonNum / Math.max( 1, picRowArr.length ) * 100 ) }%`,         // What: Stats Rate String. Why: The completion rate is done over all rows. How: This is the rounded percent.
 		staStkStr : stkDayNum.toLocaleString( 'en-US' ),                                             // What: Stats Streak String. Why: The streak is the run of active days. How: This is the walked count.
