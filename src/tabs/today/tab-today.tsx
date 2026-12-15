@@ -506,12 +506,12 @@ type TocProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun
  * TabTodCom = Tab Today Component
  *
  * @summary
- * The Today tab: a daily generated, grouped todo list built from every
- * daily picker plus manual reminders, alongside the onboarding mini-tour
- * checklist, Page Tours, and App Features sections. Owns the completion
- * ring/streak celebration, Edit Mode drag-to-reorder, the regenerate
- * reel-cascade animation, and the scheduled daily auto-generator. See
- * this file's own header comment for the overall layout this renders.
+ * The Today tab: a daily generated, grouped todo list built from the daily
+ * pickers that run today plus manual reminders, alongside the onboarding
+ * mini-tour checklist, Page Tours, and App Features sections. Owns the
+ * completion ring/streak celebration, Edit Mode drag-to-reorder, the
+ * regenerate reel-cascade animation, and the scheduled daily auto-generator.
+ * See this file's own header comment for the overall layout this renders.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1186,7 +1186,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	// #endregion Celebration Overlay Rect
 
 
-	React.useEffect( () => { // What: Celebration Effect. Why: This is the actual celebration trigger, described in the doc comment above this whole region. How: This detects either a fresh transition into complete (the richer celebration) or an ordinary done-count rise (the plain pulse), fires the matching CSS/particle sequence, then cleans up after a fixed duration.
+	React.useEffect( () => { // What: Celebration Effect. Why: This is the actual celebration trigger, described in the doc comment above this whole region. How: This detects either a fresh transition into complete (the richer celebration) or an ordinary done-count rise (the plain pulse), fires the matching CSS/particle sequence, then cleans up once those sequences finish.
 
 
 		// #region Full Completion Check
@@ -1313,7 +1313,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const celTotNum = carEleLis.length * durMilFun( 'm03' ) + durMilFun( 'p07' ); // What: Celebration Total Number. Why: The cleanup below must wait for the longest-running piece of the celebration, whichever style is active. How: This adds the cascade's own total stagger to the card exhale's own p07 duration step. // Duration Base Minus 3 ~= 67.9ms, Duration Base Plus 7 ~= 1,130.0ms
 
 
-			const celEndTim = setTimeout( () => { // What: Celebration End Timeout. Why: Every celebration effect (ring class, per-card exhale, particles) must clean itself up once its own animation has actually finished. How: This runs after the longer of a fixed floor or celTotNum, clearing every piece of state/CSS this branch set.
+			const celEndTim = setTimeout( () => { // What: Celebration End Timeout. Why: Every celebration effect (ring class, per-card exhale, particles) must clean itself up once its own animation has actually finished. How: This runs after the longer of the p09 duration step or celTotNum plus a 100ms margin, clearing every piece of state/CSS this branch set.
 
 
 				if ( rinEleRef.current ) rinEleRef.current.classList.remove( cssModObj.proRinDivCelebrating ); // What: Ring Celebration Clear. Why: The ring's own celebration class must not linger after the animation ends. How: This removes proRinDiv--celebrating when the ring is still mounted.
@@ -1470,7 +1470,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		const aplVarFun = () => { // What: Apply Variables Function. Why: Every trigger below (mount, either ResizeObserver, window resize) needs this exact same measure-and-publish step. How: This measures heaCurEle/raiEleRef, then writes 2 CSS custom properties onto tabCurEle.
+		const aplVarFun = () => { // What: Apply Variables Function. Why: Every trigger below (mount, a resize of either observed element, window resize) needs this exact same measure-and-publish step. How: This measures heaCurEle/raiEleRef, then writes 2 CSS custom properties onto tabCurEle.
 
 
 			// #region Height Measurement
@@ -1917,7 +1917,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	useEdgFadFun( [ raiEleRef ], [ groDisArr.length ] ); // What: Use Edge Fade Call. Why: See the doc comment just above. How: This wires the edge fades of every mounted rail through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: The number of groups changing can change whether the rail even overflows at all. How: groDisArr.length is the one value that actually drives that.
+	useEdgFadFun( [ raiEleRef ], [ groDisArr.length ] ); // What: Use Edge Fade Call. Why: See the doc comment just above. How: This wires the group rail's edge fades through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: The number of groups changing can change whether the rail even overflows at all. How: groDisArr.length is the one value that actually drives that.
 
 	// #endregion Group Rail Edge Fades
 
@@ -2390,7 +2390,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	React.useEffect( () => { // What: Edit Mode Escape Effect. Why: Escape should cancel an active Edit Mode session, discarding its changes, matching every other inline editor's own Escape behavior. How: This subscribes a keydown listener only while ediModBoo is true.
+	React.useEffect( () => { // What: Edit Mode Escape Effect. Why: Escape should cancel an active Edit Mode session, discarding its changes. How: This subscribes a keydown listener only while ediModBoo is true.
 
 
 		if ( !ediModBoo ) return; // What: Not Editing Guard. Why: There is nothing to cancel while Edit Mode isn't even on. How: This bails out of the effect entirely when ediModBoo is false.
@@ -2446,7 +2446,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const staReoFun = ( poiEveObj : React.PointerEvent< HTMLElement >, conLisEle : HTMLElement, hanDraEle : HTMLElement, iteSelStr : string, onDroOrdFun : ( ordNumArr : number[] ) => void ) => { // What: Start Reorder Function. Why: The group and card grips start the same drag and differ only in container, handle, row selector, and drop. How: This calls REO_NAM_OBJ.staDraFun with those, the tour bus callbacks, and the scroll container.
 
 
-		REO_NAM_OBJ.staDraFun( poiEveObj, { // What: Start Drag Call. Why: This is the actual shared pointer-drag mechanism every reorderable list in the app uses. How: This is passed the container/handle plus the callbacks below.
+		REO_NAM_OBJ.staDraFun( poiEveObj, { // What: Start Drag Call. Why: This is the shared pointer-drag mechanism the group and card grips start. How: This is passed the container/handle plus the callbacks below.
 
 
 			conLisEle   : conLisEle,                                                             // What: Container List Element. Why: The drag needs the element whose children are being reordered. How: This passes conLisEle.
