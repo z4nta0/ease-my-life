@@ -1272,7 +1272,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the appearance override below.
 
-			appearance : { // What: Appearance. Why: Only one appearance setting changes, every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
+			appearance : { // What: Appearance. Why: Only one appearance setting changes; every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
 
 
 				...curStaObj.appearance, // What: Current Appearance Spread. Why: Every other appearance setting must carry over unchanged. How: This spreads curStaObj.appearance.
@@ -1292,7 +1292,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the appearance override below.
 
-			appearance : { // What: Appearance. Why: Only one appearance setting changes, every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
+			appearance : { // What: Appearance. Why: Only one appearance setting changes; every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
 
 
 				...curStaObj.appearance, // What: Current Appearance Spread. Why: Every other appearance setting must carry over unchanged. How: This spreads curStaObj.appearance.
@@ -1395,7 +1395,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the appearance override below.
 
-			appearance : { // What: Appearance. Why: Only one appearance setting changes, every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
+			appearance : { // What: Appearance. Why: Only one appearance setting changes; every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
 
 
 				...curStaObj.appearance, // What: Current Appearance Spread. Why: Every other appearance setting must carry over unchanged. How: This spreads curStaObj.appearance.
@@ -1415,7 +1415,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the appearance override below.
 
-			appearance : { // What: Appearance. Why: Only one appearance setting changes, every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
+			appearance : { // What: Appearance. Why: Only one appearance setting changes; every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
 
 
 				...curStaObj.appearance, // What: Current Appearance Spread. Why: Every other appearance setting must carry over unchanged. How: This spreads curStaObj.appearance.
@@ -1435,7 +1435,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the appearance override below.
 
-			appearance : { // What: Appearance. Why: Only one appearance setting changes, every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
+			appearance : { // What: Appearance. Why: Only one appearance setting changes; every other one must survive. How: This rebuilds appearance from its own current settings plus the one override below.
 
 
 				...curStaObj.appearance, // What: Current Appearance Spread. Why: Every other appearance setting must carry over unchanged. How: This spreads curStaObj.appearance.
@@ -1745,12 +1745,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-			ui : { // What: UI. Why: Only the sort-preference map inside ui changes, every other ui field must survive. How: This rebuilds ui from its own current fields plus the updated map.
+			ui : { // What: UI. Why: Only the sort-preference map inside ui changes; every other ui field must survive. How: This rebuilds ui from its own current fields plus the updated map.
 
 
 				...curStaObj.ui, // What: Current UI Spread. Why: Every other ui field (controlsCollapsed, ...) must carry over unchanged. How: This spreads curStaObj.ui.
 
-				dataSort : { // What: Data Sort. Why: Only this one scope's own sort key changes, every other scope's must survive. How: This rebuilds dataSort from its own current entries plus the one override below.
+				dataSort : { // What: Data Sort. Why: Only this one scope's own sort key changes; every other scope's must survive. How: This rebuilds dataSort from its own current entries plus the one override below.
 
 
 					...( ( curStaObj.ui && curStaObj.ui.dataSort ) || {} ), // What: Current Data-Sort Spread. Why: Every other scope's own saved sort key must carry over unchanged. How: This spreads curStaObj.ui.dataSort, defaulting to {}.
@@ -1791,7 +1791,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				ui : { // What: UI. Why: Only the collapse-state map inside ui changes, every other ui field must survive. How: This rebuilds ui from its own current fields plus the new map.
+				ui : { // What: UI. Why: Only the collapse-state map inside ui changes; every other ui field must survive. How: This rebuilds ui from its own current fields plus the new map.
 
 
 					...curStaObj.ui, // What: Current UI Spread. Why: Every other ui field (dataSort, ...) must carry over unchanged. How: This spreads curStaObj.ui.
@@ -1902,7 +1902,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				onboarding : { // What: Onboarding Override. Why: Only the Page Tours group label changes, every other onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the new label.
+				onboarding : { // What: Onboarding Override. Why: Only the Page Tours group label changes; every other onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the new label.
 
 
 					...curStaObj.onboarding, // What: Current Onboarding Spread. Why: Every other onboarding field must carry over unchanged. How: This spreads curStaObj.onboarding.
@@ -1973,7 +1973,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				holidays : { // What: Holidays. Why: Only one part of the holidays object changes, every other field must survive. How: This rebuilds holidays from curHolObj plus the one override below.
+				holidays : { // What: Holidays. Why: Only one part of the holidays object changes; every other field must survive. How: This rebuilds holidays from curHolObj plus the one override below.
 
 
 					...curHolObj, // What: Current Holidays Spread. Why: Every other holidays field must carry over unchanged. How: This spreads curHolObj before the override below.
@@ -2005,7 +2005,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				holidays : { // What: Holidays. Why: Only one part of the holidays object changes, every other field must survive. How: This rebuilds holidays from curHolObj plus the one override below.
+				holidays : { // What: Holidays. Why: Only one part of the holidays object changes; every other field must survive. How: This rebuilds holidays from curHolObj plus the one override below.
 
 
 					...curHolObj, // What: Current Holidays Spread. Why: Every other holidays field must carry over unchanged. How: This spreads curHolObj before the override below.
@@ -2039,7 +2039,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				holidays : { // What: Holidays. Why: Only one part of the holidays object changes, every other field must survive. How: This rebuilds holidays from curHolObj plus the one override below.
+				holidays : { // What: Holidays. Why: Only one part of the holidays object changes; every other field must survive. How: This rebuilds holidays from curHolObj plus the one override below.
 
 
 					...curHolObj, // What: Current Holidays Spread. Why: Every other holidays field must carry over unchanged. How: This spreads curHolObj before the override below.
@@ -2624,12 +2624,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			return { // What: Next State Return. Why: Just this one switch must flip, every other one untouched. How: This spreads curStaObj with reminderOpts replaced by norOptObj plus the one patched type's own sub-object.
+			return { // What: Next State Return. Why: Just this one switch must flip; every other one stays untouched. How: This spreads curStaObj with reminderOpts replaced by norOptObj plus the one patched type's own sub-object.
 
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				reminderOpts : { // What: Reminder Options. Why: Only one switch of one reminder type changes, every other switch must survive. How: This rebuilds reminderOpts from the normalized full set plus the one patched type.
+				reminderOpts : { // What: Reminder Options. Why: Only one switch of one reminder type changes; every other switch must survive. How: This rebuilds reminderOpts from the normalized full set plus the one patched type.
 
 
 					...norOptObj, // What: Normalized Options Spread. Why: Every other reminder type's own switches must carry over unchanged. How: This spreads norOptObj before the one type override below.
@@ -2989,7 +2989,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-			onboarding : { // What: Onboarding. Why: Only the flags in patValObj change, every other onboarding field must survive. How: This rebuilds onboarding from its own current fields with patValObj merged on top.
+			onboarding : { // What: Onboarding. Why: Only the flags in patValObj change; every other onboarding field must survive. How: This rebuilds onboarding from its own current fields with patValObj merged on top.
 
 
 				...curStaObj.onboarding, // What: Current Onboarding Spread. Why: Every onboarding flag the patch doesn't mention must carry over unchanged. How: This spreads curStaObj.onboarding.
@@ -3096,7 +3096,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				value      : curIteObj.value != null ? curIteObj.value : iniValNum, // What: Value Honor-Or-Default. Why: A value the create form already set (e.g. "Fill all"/"Refill all" charging an ease item to threshold) must be honored; otherwise the mode's own default applies. How: This uses curIteObj.value when it isn't null/undefined, else iniValNum.
 				weight     : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),             // What: Weight. Why: Ease Down forces every item to a uniform starting weight while other modes honor a form-set one. How: This is 1 for ease-down, else curIteObj.weight defaulting to 1.
 
-				...( isaEasBoo ? { // What: Drift Band Spread. Why: Only an ease-mode item carries its own per-item drift band. How: This adds easeMin/easeMax (defaulting to 7/14) only when isaEasBoo is true.
+				...( isaEasBoo ? { // What: Drift Band Spread. Why: Only an ease-mode item carries its own per-item drift band. How: This adds easeMin/easeMax (defaulting to the pickers' default band, DEF_EAS_OBJ) only when isaEasBoo is true.
 
 
 					easeMax : curIteObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, // What: Ease Maximum. Why: An ease-mode item needs the upper end of its own drift band. How: This reads curIteObj.easeMax, defaulting to the pickers' default band, DEF_EAS_OBJ.
@@ -3616,7 +3616,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-			pickerOrder : { // What: Picker Order. Why: Only this one group's own row order changes, every other group's must survive. How: This rebuilds pickerOrder from its own current entries plus the one override below.
+			pickerOrder : { // What: Picker Order. Why: Only this one group's own row order changes; every other group's must survive. How: This rebuilds pickerOrder from its own current entries plus the one override below.
 
 
 				...curStaObj.pickerOrder, // What: Current Picker-Order Spread. Why: Every other group's own saved row order must carry over unchanged. How: This spreads curStaObj.pickerOrder before the override below.
