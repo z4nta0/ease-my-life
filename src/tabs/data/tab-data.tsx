@@ -539,7 +539,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 *
 	*/
 
-	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus to the next card, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd below).
+	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus to the next card, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd in picker-card.tsx).
 
 
 		const secEleArr = [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ) ];                   // What: Section Element Array. Why: The next card is the one after the deleted picker's own card in the list. How: This lists every picker card in page order.

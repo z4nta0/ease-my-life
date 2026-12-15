@@ -644,7 +644,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								data-element-name-hook='accLinFor'
 
 								butKinStr='secondary'
-								butLabStr={ linSenStr ? 'Send another link' : 'Email me a link' }
+								butLabStr={ linSenStr ? 'Send another link' : 'Email me a link' } // What: Button Label String. Why: The button says whether a link already went. How: This reads "Send another link" once linSenStr holds an address, otherwise "Email me a link".
 								fieAutStr='email'
 								fieHooStr='accEmaInp'
 								fieIdeStr='accEmaInp'
@@ -657,7 +657,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								labTexStr='Email address'
 								spaFadBoo
 								spaIdeStr='accEmaSpa'
-								spaTexStr={ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : 'We’ll email you a link that signs you in, with no password to remember.' }
+								spaTexStr={ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : 'We’ll email you a link that signs you in, with no password to remember.' } // What: Span Text String. Why: The sentence beside the field says whether a link was sent. How: This names the address the link went to once linSenStr is set, otherwise says what the emailed link does.
 
 								onChaFieFun={ setEmaAdrStr }
 								onSubForFun={ senLinFun }
