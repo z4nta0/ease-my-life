@@ -120,7 +120,7 @@ const wirEdgFun = ( scrCurEle : HTMLElement, attCurEle : HTMLElement = scrCurEle
 	scrCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Scroll Listener Call. Why: The edge attributes must stay correct as the user scrolls the rail. How: This re-runs updFadFun on every scroll.
 
 
-	const resObsObj = new ResizeObserver( updFadFun ); // What: Resize Observer Object. Why: The rail's content can change width without a scroll event or a window resize. How: This re-runs updFadFun whenever the rail's size changes.
+	const resObsObj = new ResizeObserver( updFadFun ); // What: Resize Observer Object. Why: The rail's own width can change without a scroll event or a window resize. How: This re-runs updFadFun whenever the rail's size changes.
 
 
 	resObsObj.observe( scrCurEle ); // What: Resize Observer Start Call. Why: The observer above does nothing until it is told what to watch. How: This starts watching scrCurEle for size changes.

@@ -21,10 +21,8 @@ import { waiWorFun   } from './worker-ready.ts';        // What: Wait Worker Fun
  * detection, and the engagement-gated request for persistent storage.
  * None of it is React; it is plain browser-API code.
  *
- * Why the persistence request is engagement-gated: a cold first load,
- * with no data yet, is the likeliest moment for a denial, so the request
- * waits until the user has made something worth protecting (their first
- * picker).
+ * The persistence request is engagement-gated: it waits until the user
+ * has made something worth protecting (their first picker).
  *
  * Sections:
  *  - Module State

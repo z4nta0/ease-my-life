@@ -5,7 +5,7 @@
 
 import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with every other catalog that shows the editor. How: Each editor item below spreads its entry from this object.
 import { IcoBloCom   } from './icon-block.tsx';   // What: Icon Block Component. Why: The card actions tips explain each button under a heading that carries its real icon. How: This is rendered once per button inside those tips' body JSX.
-import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
+import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below reads its entry from this object, by spreading it or by taking its body.
 
 
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every item in this catalog shares the one shape help mode reads. How: This types TOD_HEL_ARR.

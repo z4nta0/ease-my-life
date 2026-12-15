@@ -295,7 +295,7 @@ function outCouFun ( outValStr : PclOutTyp, picLogArr : PclRowTyp[], hidPicSet :
 
 
 
-	for ( const rowCurObj of picLogArr ) { // What: Outcome Count Loop. Why: Every logged row must be checked against the same outcome/hidden/scope/range rules picRowArr itself uses. How: This skips any row that doesn't match, then increments that item's own running count.
+	for ( const rowCurObj of picLogArr ) { // What: Outcome Count Loop. Why: Every logged row must be checked against the counted outcome and the same hidden, scope, and range rules picRowArr uses. How: This skips any row that doesn't match, then increments that item's own running count.
 
 
 		if ( rowCurObj.outcome !== outValStr ) continue; // What: Outcome Guard. Why: Only a row with the counted outcome counts toward this metric. How: This skips any row whose own outcome isn't outValStr.
