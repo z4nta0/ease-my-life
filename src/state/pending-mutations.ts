@@ -35,7 +35,7 @@ import type { TodEntTyp } from '../core/data-model.ts'; // What: Today Entry Typ
  * state changes, so an untouched item keeps its own charge and keeps
  * resurfacing. The staged mutation rides on the entry as entry.pending;
  * applying it records an entry.revert snapshot so unchecking restores exactly:
- *   pending = { updates:[{id,value?,weight?}], pickerPatch?,
+ *   pending = { updates:[{id,value?,weight?,chargeStep?}], pickerPatch?,
  *               depletedEnd?, pickedId?, bumpPick? }
  *
  * A direct edit to an item's own value ("Fill", "Refill", "Reset", all three
@@ -287,7 +287,7 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 				condId    : conIdeStr,      // What: Conditional Identifier. Why: The row must name the conditional it belongs to. How: This is conIdeStr.
-				date      : curDayStr,      // What: Date. Why: The Stats tab groups conditional history by day. How: This is today's own ISO date.
+				date      : curDayStr,      // What: Date. Why: A conditionalLog row records the calendar day it belongs to. How: This is today's own ISO date.
 				id        : nclIdeFun(),    // What: Identifier. Why: Every log row needs its own unique ID. How: This draws the next conditional-log ID.
 				mode      : curConObj.mode, // What: Mode. Why: Log rows denormalize the mode so history survives a later mode change. How: This copies the conditional's own mode.
 				name      : curConObj.name, // What: Name. Why: Log rows denormalize the name so history survives a rename. How: This copies the conditional's own name.

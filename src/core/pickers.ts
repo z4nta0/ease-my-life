@@ -88,10 +88,10 @@ const THR_VAL_NUM = 100; // What: Threshold Value Number. Why: The ease drift/da
  * Tidies a user-typed container-style name: collapses any separator run
  * (dashes, underscores, extra spaces) down to a single space, trims the
  * ends, then Title Cases every word. Any run of characters other than
- * letters, digits, apostrophes, and ampersands becomes a single space, so
- * "wind_down", "WIND-DOWN!", and "wind  down" all normalize to "Wind Down",
- * while "mom's chores" and "food & drink" keep their apostrophe and
- * ampersand as "Mom's Chores" and "Food & Drink". Shared by the group,
+ * ASCII letters, digits, apostrophes, and ampersands becomes a single
+ * space, so "wind_down", "WIND-DOWN!", and "wind  down" all normalize to
+ * "Wind Down", while "mom's chores" and "food & drink" keep their apostrophe
+ * and ampersand as "Mom's Chores" and "Food & Drink". Shared by the group,
  * picker, and conditional name normalizers below, since all three are
  * short, container-type names that want the exact same tidy-up.
  *
@@ -113,7 +113,7 @@ const THR_VAL_NUM = 100; // What: Threshold Value Number. Why: The ease drift/da
 function titCasFun ( rawNamStr : string | undefined ) : string {
 
 
-	const cleNamStr = String( rawNamStr || '' ).replace( /[^a-z0-9'’&]+/gi, ' ' ).trim().replace( /\s+/g, ' ' ); // What: Cleaned Name String. Why: A messy user-typed name needs every separator run collapsed to plain single spacing before it can be split into words. How: This coerces rawNamStr to a string, turns every run of characters other than letters, digits, apostrophes, and ampersands into one space, trims the ends, then collapses any remaining space run to one.
+	const cleNamStr = String( rawNamStr || '' ).replace( /[^a-z0-9'’&]+/gi, ' ' ).trim().replace( /\s+/g, ' ' ); // What: Cleaned Name String. Why: A messy user-typed name needs every separator run collapsed to plain single spacing before it can be split into words. How: This coerces rawNamStr to a string, turns every run of characters other than ASCII letters, digits, apostrophes, and ampersands into one space, trims the ends, then collapses any remaining space run to one.
 
 
 	if ( !cleNamStr ) return ''; // What: No Cleaned Name Guard. Why: An input made only of separator characters has nothing left to Title Case. How: This returns an empty string early when cleNamStr came out empty.
@@ -726,8 +726,8 @@ const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'eas
  *
  * @summary
  * The charge ceiling a picker or conditional works to, its own threshold when
- * it has one and the shared THR_VAL_NUM otherwise. Every charge, fill, and
- * eligibility calculation reads a threshold through this one default.
+ * it has one and the shared THR_VAL_NUM otherwise. Calculations that need a
+ * threshold read it through this default.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -743,7 +743,7 @@ const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'eas
  *
 */
 
-const thrValFun = ( thrValNum : number | null | undefined ) : number => thrValNum ?? THR_VAL_NUM; // What: Threshold Value Function. Why: A record with no threshold of its own charges toward the shared ceiling, and every calculation needs that same default. How: This returns thrValNum, falling back to THR_VAL_NUM.
+const thrValFun = ( thrValNum : number | null | undefined ) : number => thrValNum ?? THR_VAL_NUM; // What: Threshold Value Function. Why: A record with no threshold of its own charges toward the shared ceiling, and the pick and conditional calculations need that same default. How: This returns thrValNum, falling back to THR_VAL_NUM.
 
 // #endregion thrValFun
 

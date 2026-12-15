@@ -58,7 +58,7 @@ type PtcProTyp = { children : React.ReactNode, 'data-element-name-hook'? : strin
  *
 */
 
-const PilTagCom = ( { children, 'data-element-name-hook' : hooNamStr, tonValStr = 'default' } : PtcProTyp ) : React.JSX.Element => ( // What: Pill Tag Component. Why: Several tabs need the same small colored label to tag a mode or status. How: This renders a span whose tone modifier class picks the actual color and style, defaulting to a neutral tone.
+const PilTagCom = ( { children, 'data-element-name-hook' : hooNamStr, tonValStr = 'default' } : PtcProTyp ) : React.JSX.Element => ( // What: Pill Tag Component. Why: A shared small colored label tags a mode or a status wherever one is needed. How: This renders a span whose tone modifier class picks the actual color and style, defaulting to a neutral tone.
 
 
 	<span
