@@ -10,7 +10,7 @@
  * live name field while open) above ConEdiCom's editor body. Many of these
  * classes are shared with the Data tab's other sections, each of which carries
  * its own copy of the rule under the same class name. Some elements, such as
- * the Add control, render as two different tags, so each tag has its own
+ * a conditional's row, render as two different tags, so each tag has its own
  * class, sharing one rule. Its states key off presence-only data attributes or
  * the aria attributes its elements already carry, such as data-row-edit-active
  * on an open row.

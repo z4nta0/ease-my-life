@@ -7,7 +7,7 @@ import { CON_NAM_OBJ } from '../core/conditionals.ts'; // What: Conditionals Nam
 import { ideMakFun   } from '../utils/sequence-id.ts'; // What: Identifier Make Function. Why: Each conditional-log row ID joins a timestamp and a counter of this file's own. How: This makes nclIdeFun once, in Module State.
 import { isaTruFun   } from '../utils/guard.ts';       // What: Is-A Truthy Function. Why: The touched-ID set drops a missing picked ID. How: This filters the IDs through the shared truthy guard, so TypeScript sees only real IDs.
 import { isoDayFun   } from '../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
-import { PIC_NAM_OBJ } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: A reworked decay starts from the shared full-charge ceiling when its picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in rebPenFun.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: A reworked decay starts from the shared full-charge ceiling when its picker has no threshold of its own. How: This calls PIC_NAM_OBJ.thrValFun in rebPenFun to read the picker's threshold, falling back to that ceiling.
 
 
 import type { CdlRowTyp } from '../core/data-model.ts'; // What: Conditional-Log Row Type. Why: Completing a day-off card logs its outcome. How: This types cdlAplFun's return.
