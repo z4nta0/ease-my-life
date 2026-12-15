@@ -795,7 +795,7 @@
 
 /* #region ranSorBut */
 
-.ranSorBut { /* What: Rank Sort Button. Why: The list's sort direction flips from a small pill beside its title. How: This draws an outlined mono pill that never shrinks or wraps and fades between colors. */
+.ranSorBut { /* What: Rank Sort Button. Why: The list's sort direction flips from a small pill beside its title. How: This draws an outlined mono pill that never shrinks or wraps and fades between colors, and eases its press and focus ring. */
 
 
 	align-items    : center;
@@ -930,7 +930,7 @@
 
 }
 
-.breMetBut { /* What: Breakdown Metric Button. Why: Each metric is a pill that switches the list below. How: This draws a small outlined pill that never shrinks and fades between colors. */
+.breMetBut { /* What: Breakdown Metric Button. Why: Each metric is a pill that switches the list below. How: This draws a small outlined pill that never shrinks and fades between colors, and eases its press and focus ring. */
 
 
 	background     : transparent;
@@ -1003,7 +1003,7 @@
 
 }
 
-.notLinBut { /* What: Note Link Button. Why: A note switches the metric's unit with inline links. How: This strips the button chrome down to dotted underlined text that fades between colors. */
+.notLinBut { /* What: Note Link Button. Why: A note switches the metric's unit with inline links. How: This strips the button chrome down to dotted underlined text that fades between colors, and eases its press dim and focus ring. */
 
 
 	background            : none;
@@ -1702,7 +1702,7 @@
 
 }
 
-/* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here */
+/* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here. */
 
 .sumMetSpa .kinTagSpa { /* What: Kind Tag Span In Summary Meta Span. Why: Every mode pill should be the same size. How: This fixes it at a rhythm step with its label centered. */
 
@@ -1956,7 +1956,7 @@
 
 }
 
-/* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here */
+/* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here. */
 
 .logMetSpa .kinTagSpa { /* What: Kind Tag Span In Log Meta Span. Why: The "one-time" and "recurring" pills should be the same size. How: This fixes it at a rhythm step with its label centered. */
 
@@ -2044,7 +2044,7 @@
 
 }
 
-.pagArrBut { /* What: Pager Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p02 rhythm step with its glyph centered, fading between states. */
+.pagArrBut { /* What: Pager Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p02 rhythm step with its glyph centered, fading between states, and easing its press and focus ring. */
 
 
 	align-items     : center;

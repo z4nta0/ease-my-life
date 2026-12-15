@@ -16,9 +16,10 @@ import React from 'react'; // What: React. Why: useModIneFun applies and lifts t
  * Keeps keyboard focus and screen readers inside an open modal dialog. While
  * a modal is open, useModIneFun marks the other top-level elements of the
  * body inert (unfocusable, unclickable, and hidden from assistive
- * technology), and lifts it again when the modal closes or unmounts. Live
- * regions are left alone, so announcements made while the modal is open
- * still reach screen readers.
+ * technology), and lifts it again when the modal closes or unmounts.
+ * Top-level elements carrying an aria-live attribute (the announcer's live
+ * region) are left alone, so announcements made while the modal is open still
+ * reach screen readers.
  *
  * Sections:
  *  - Hooks
@@ -92,7 +93,7 @@ function useModIneFun ( insEleRef : React.RefObject< HTMLElement | null >, isaOp
 
 		// #region Inert Application
 
-		const ineEleArr = [ ...document.body.children ].filter( ( sibCurEle ) => sibCurEle !== modTopEle && !sibCurEle.hasAttribute( 'inert' ) && !sibCurEle.hasAttribute( 'aria-live' ) ); // What: Inert Element Array. Why: Only the modal's siblings that aren't already inert, and aren't live regions that still need to speak, should change. How: This filters the body's children down to them.
+		const ineEleArr = [ ...document.body.children ].filter( ( sibCurEle ) => sibCurEle !== modTopEle && !sibCurEle.hasAttribute( 'inert' ) && !sibCurEle.hasAttribute( 'aria-live' ) ); // What: Inert Element Array. Why: Only the modal's siblings that aren't already inert, and don't carry aria-live, should change, since a live region that still needs to speak must stay reachable. How: This filters the body's children down to them.
 
 
 		ineEleArr.forEach( ( ineCurEle ) => ineCurEle.setAttribute( 'inert', '' ) ); // What: Inert Set Loop. Why: The page behind the modal must not take focus or be read. How: This sets inert on each of them.
