@@ -260,7 +260,8 @@ function cliChrFun ( tarRecObj : EdgRecTyp, chrIteArr : ChrIteTyp[], tarEleArr :
  *                    request on each side.
  * @param padVerNum - Padding Vertical Number: The vertical padding to
  *                    request on each side.
- * @param chrIteArr - Chrome Item Array: {@link chrIteArr}
+ * @param chrIteArr - Chrome Item Array: The chrome elements currently on the
+ *                    page, which the padded box is clipped against.
  * @param tarEleArr - Target Element Array: The target's own matched
  *                    element(s); forwarded to cliChrFun.
  *
@@ -327,7 +328,8 @@ function claPadFun ( tarRecObj : EdgRecTyp, padHorNum : number, padVerNum : numb
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param chrRecObj - Chrome Rect Object: {@link chrRecObj}
+ * @param chrRecObj - Chrome Rect Object: The rect of a chrome element, whose
+ *                    nearest viewport edge is picked.
  *
  * @returns Whichever of 'top', 'bottom', 'left', or 'right' chrRecObj sits
  *          closest to.
@@ -410,7 +412,7 @@ const badSizFun = () : number => rhyPixFun( 'p02' ); // What: Badge Size Functio
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param lefBadNum - Left Badge Number: The badge's left edge, in pixels.
- * @param topBadNum - Top Badge Number: {@link topBadNum}
+ * @param topBadNum - Top Badge Number: The badge's top edge, in pixels.
  *
  * @returns { bottom, height, left, top, width } for the badge's own
  *          fixed-position placement.

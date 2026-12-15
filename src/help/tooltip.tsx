@@ -66,7 +66,7 @@ import type { HelRecTyp } from './geometry.ts';     // What: Help Rect Type. Why
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param tarRecObj - Target Rect Object: {@link opeRecObj}
+ * @param tarRecObj - Target Rect Object: The rect of the highlighted target.
  * @param tipWidNum - Tip Width Number: The tip's own real, already-measured
  *                    width.
  * @param tipHeiNum - Tip Height Number: The tip's own real, already-measured
@@ -194,8 +194,9 @@ type HtcProTyp = { isaCloBoo : boolean, onLeaEndFun : ( aniEveObj : React.Animat
  * @param props.onLeaEndFun - On Leave End Function: Called when an animation
  *                            on the tip ends, which unmounts the tip once its
  *                            leave is the one that ended.
- * @param props.tarRecObj   - Target Rect Object: {@link opeRecObj}
- * @param props.tipIteObj   - Tip Item Object: {@link opeIteObj}
+ * @param props.tarRecObj   - Target Rect Object: The rect of the highlighted
+ *                            target.
+ * @param props.tipIteObj   - Tip Item Object: The help item the tip explains.
  *
  * @returns The tip's own positioned coach bubble.
  *
