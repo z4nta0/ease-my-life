@@ -1270,7 +1270,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 				>{ /* What: Pool Items Div Element. Why: The pool's own header and its list of rows need one shared box the tour can highlight together. How: This wraps pooHeaDiv and pooLisDiv. */ }{ /* What: Pool Items Wrap Design Note. Why: This wrapper is purely structural, letting the Pickers page tour highlight the header + item list as one combined box without also catching "Add Item" below (a step of its own, see iteAddDiv further down). How: This mirrors picPooDiv's own flex/gap so wrapping these two doesn't change their spacing. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-					<div className={ cssModObj.pooHeaDiv }>{ /* What: Pool Header Div Element. Why: The eligible-count kicker and the drift-toggle link sit on one row. How: This wraps those two pieces. */ }
+					<div className={ cssModObj.pooHeaDiv }>{ /* What: Pool Header Div Element. Why: The eligible-count kicker and the drift toggle sit on one row. How: This wraps those two pieces. */ }
 
 
 						<span className={ cssModObj.pooKicSpa }>Pool · { eliIteArr.filter( ( iteCurObj ) => !todIdeSet.has( iteCurObj.id ) && PIC_NAM_OBJ.modEliFun( iteCurObj, picDatObj ) ).length } of { picIteArr.length } eligible</span>{ /* What: Pool Kicker Span Element. Why: The user needs a quick sense of how many of the pool's own items are actually pickable right now. How: This renders both the mode-eligible-and-not-on-Today count and the pool's own total size. */ }
