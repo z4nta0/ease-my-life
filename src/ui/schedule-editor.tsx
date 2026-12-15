@@ -7,13 +7,13 @@ import cssModObj from './schedule-editor.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: SchEdiCom's refs, state, and fragments come from React's own APIs. How: This is used directly (React.useRef, for one) instead of importing individual named hooks.
 
 
-import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The editor's own schedule subsections need to animate open and closed instead of snapping. How: This wraps the anchor hint and each repeat kind's own fields in SchEdiCom and FreFieCom.
+import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The editor's own schedule subsections need to animate open and closed instead of snapping. How: This wraps the counted-from hint inside AncFadCom and the once and extra fields in SchEdiCom.
 import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and annual subsections offer the same Date-vs-Weekday toggle the cadence editor does. How: This is rendered once inside each of those subsections.
 import { DAY_ABB_ARR  } from '../utils/date.ts';        // What: Day Abbreviation Array. Why: The weekly summary names a multi-day list in short form. How: This is indexed by each daysOfWeek entry.
-import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The weekday select and the nth-weekday summaries name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
+import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The nth-weekday summaries name a weekday in full. How: This is indexed by tasRcdObj.nthWeekday.
 import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and annual default date modes offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { isoMidFun    } from '../utils/date.ts';        // What: ISO Midnight Function. Why: The label for a chosen date needs its string turned into a Date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
-import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is mapped to one option per month.
+import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is passed to MonSelCom as the month names its options show.
 import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
 import { MonSelCom    } from './date-selects.tsx';      // What: Month Select Component. Why: Both annual date modes offer the shared target-month select. How: This is rendered once through monSelEle, with this editor's select class and abbreviated month names.
 import { nexDatFun    } from '../utils/date.ts';        // What: Next Date Function. Why: A reminder's next occurrence reads as a full prose date. How: This is called with the date and whether the year must always show.
@@ -441,7 +441,7 @@ function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, mi
 
 
 
-type FlcProTyp = { children : React.ReactNode, fadSumBoo : boolean, fieLabStr : string, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each schedule subsection shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label, and the optional summary key FieLabCom takes.
+type FlcProTyp = { children : React.ReactNode, fadSumBoo : boolean, fieLabStr : string, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each schedule subsection shows its own label with a live summary under it that may fade when it changes. How: This types the summary children, the fade flag, the label, and the optional summary key FieLabCom takes.
 
 // #region FieLabCom
 
@@ -449,7 +449,7 @@ type FlcProTyp = { children : React.ReactNode, fadSumBoo : boolean, fieLabStr : 
  * FieLabCom = Field Label Component
  *
  * @summary
- * Draws a schedule subsection's label with its live summary beside it. The
+ * Draws a schedule subsection's label with its live summary under it. The
  * summary sits in a span keyed on sumKeyStr, so a new key remounts it, and
  * with fadSumBoo set it plays its fade each time it mounts.
  *

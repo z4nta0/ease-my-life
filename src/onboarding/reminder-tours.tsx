@@ -127,7 +127,7 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 
 
 		pluBoo : true,
-		taiStr : ', with an additional selector control for the start date.', // What: Tail String. Why: An interval-based schedule also needs a start date, unlike the other 3 kinds. How: This is appended after leaStr in buiFreFun's own bodEle below.
+		taiStr : ', with an additional selector control for the start date.', // What: Tail String. Why: An interval-based schedule always shows its start date selector, while the other 3 kinds show theirs only once the interval is above 1. How: This is appended after leaStr in buiFreFun's own bodEle below.
 		titStr : 'Select recurring frequency',
 
 		leaStr : 'how frequently a recurring reminder will show up in your todo list'
