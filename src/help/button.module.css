@@ -17,7 +17,7 @@
 
 
 
-.helTogBut { /* What: Help Toggle Button. Why: The help toggle should be quiet but reachable, even while help mode is on. How: This draws a small muted circled glyph that help mode's dim mask leaves bright, brightening on hover, and eases its press and focus ring. */
+.helTogBut { /* What: Help Toggle Button. Why: The help toggle should be quiet but reachable, even while help mode is on. How: This draws a small muted circled glyph that help mode's dim mask leaves bright, brightening on hover, and eases its hover colors, press, and focus ring. */
 
 
 	align-items     : center;

@@ -92,9 +92,9 @@ const REF_MOD_BOO = process.argv.includes( '--reformat' ); // What: Reformat Mod
  * @summary
  * Rebuilds every sample picker's items as the records store.ts's addPicFun
  * creates live. An ease-down item weighs 1 and, without a value of its own,
- * starts at 100; an ease-up or ease-down item carries its own soonest and
- * latest drift; and every other item takes its definition's weight (default
- * 1) and value (default 0).
+ * starts at 100; an ease-up or ease-down item carries its own drift band;
+ * and every other item takes its definition's weight (default 1) and value
+ * (default 0).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -126,11 +126,11 @@ const buiIteFun = () : Partial< IteRcdTyp >[] => ONB_ASP_ARR.flatMap( ( curPicOb
 		value    : curIteObj.value != null ? curIteObj.value : ( isaDowBoo ? 100 : 0 ), // What: Value. Why: An item without a set value starts full for ease-down and empty otherwise. How: This keeps the definition's value or falls back by mode.
 		weight   : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),                           // What: Weight. Why: Ease-down items all weigh the same, and others default to 1. How: This forces 1 for ease-down and otherwise keeps the definition's weight.
 
-		...( isaEasBoo ? { // What: Ease Drift Spread. Why: Only an ease item carries soonest and latest drift. How: This adds both, with the app's defaults, for an ease item only.
+		...( isaEasBoo ? { // What: Ease Drift Spread. Why: Only an ease item carries its own drift band. How: This adds both bounds, with the app's defaults, for an ease item only.
 
 
-			easeMax : curIteObj.easeMax ?? 14, // What: Ease Maximum. Why: The latest drift defaults to 14 days. How: This keeps the definition's value or falls back.
-			easeMin : curIteObj.easeMin ?? 7   // What: Ease Minimum. Why: The soonest drift defaults to 7 days. How: This keeps the definition's value or falls back.
+			easeMax : curIteObj.easeMax ?? 14, // What: Ease Maximum. Why: The item's upper drift bound defaults to 14. How: This keeps the definition's value or falls back.
+			easeMin : curIteObj.easeMin ?? 7   // What: Ease Minimum. Why: The item's lower drift bound defaults to 7. How: This keeps the definition's value or falls back.
 
 
 		} : {} )
@@ -172,8 +172,8 @@ const buiPicFun = () : Partial< PicRcdTyp >[] => ONB_ASP_ARR.map( ( curPicObj ) 
 
 
 	daysOfWeek : [ ...DAY_IND_ARR ],      // What: Days Of Week. Why: The sample pickers run every day. How: This copies the list of all seven weekdays.
-	easeMax    : 20,                      // What: Ease Maximum. Why: A new picker without its own latest drift gets the default. How: This mirrors addPicFun's default.
-	easeMin    : 10,                      // What: Ease Minimum. Why: A new picker without its own soonest drift gets the default. How: This mirrors addPicFun's default.
+	easeMax    : 20,                      // What: Ease Maximum. Why: A new picker without its own upper drift bound gets the default. How: This mirrors addPicFun's default.
+	easeMin    : 10,                      // What: Ease Minimum. Why: A new picker without its own lower drift bound gets the default. How: This mirrors addPicFun's default.
 	group      : curPicObj.group,         // What: Group. Why: Each sample picker keeps its own group. How: This copies it from the definition.
 	id         : curPicObj.id,            // What: ID. Why: Each sample picker keeps its own ID, which its items point at. How: This copies it from the definition.
 	mode       : curPicObj.mode,          // What: Mode. Why: Each sample picker keeps its own picking mode. How: This copies it from the definition.

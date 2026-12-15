@@ -141,7 +141,7 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 	// #region Conditional Lookup
 
 	const conSecLoc = await opeConFun( curPagObj );                                 // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
-	const preConNum = ( await reaStaFun( curPagObj ) )!.conditionals.length;        // What: Previous Conditional Number. Why: The add raises the count. How: This reads it first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+	const preConNum = ( await reaStaFun( curPagObj ) )!.conditionals.length;        // What: Previous Conditional Number. Why: The add raises the count. How: This reads it first. // What: Non-Null Note. Why: The state was already saved when the tab opened. How: The ! tells TypeScript a state exists.
 
 	// #endregion Conditional Lookup
 
@@ -170,7 +170,7 @@ test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { /
 	// #region Matrix Lookup
 
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' );     // What: Reminder Section Locator. Why: The matrix lives in the reminders card. How: This finds it.
-	const preOptStr = JSON.stringify( ( await reaStaFun( curPagObj ) )!.reminderOpts ); // What: Previous Options String. Why: The save changes the options. How: This records them first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+	const preOptStr = JSON.stringify( ( await reaStaFun( curPagObj ) )!.reminderOpts ); // What: Previous Options String. Why: The save changes the options. How: This records them first. // What: Non-Null Note. Why: The state was already saved when the tab opened. How: The ! tells TypeScript a state exists.
 
 	// #endregion Matrix Lookup
 

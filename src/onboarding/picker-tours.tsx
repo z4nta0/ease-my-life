@@ -234,13 +234,9 @@ const PIC_ICO_ELE = ( // What: Picker Icon Element. Why: The intro modal's own i
  * PIC_SAM_OBJ = Picker Sample Object
  *
  * @summary
- * Every sample picker's own template data, keyed by ID. This is the exact
- * shape PicForCom's own iniForObj prop expects (name/group/mode/items/step),
- * and unlike the reminder samples, nothing seeds a picker with per-field
- * overrides at tour time (see onboarding/welcome-tour.tsx's own seeding
- * effect: pickers are added from these templates verbatim), so reading the
- * static template here is safe. There is no live-vs-template divergence to
- * worry about the way the reminder tours had to for daysOfWeek.
+ * Every sample picker's own template data, keyed by ID, in the shape
+ * PicForCom's own iniForObj prop expects (name/group/mode/items/step), so a
+ * picker tour can prefill the real create form from it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -839,16 +835,16 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
  * @summary
  * Highlights the Soonest/Shortest row, the first .ediRowDiv in the
  * editor's own isaEasBoo branch. Only meaningful for Ease Up/Ease Down samples
- * (the row does not exist at all for Weighted/Dynamic/Random modes, where this
- * same .ediRowDiv position is a Weight stepper instead); PicTouCom only
- * includes this step when the sample's own mode is one of the ease modes (see
- * its own isaEasBoo below). The whole body is per-picker (picCopObj.sooEle),
- * defaulting to the original Ease Up/"task item"/"week" wording, and Ease Down
- * samples (Relax) reuse a dedicated sooEle override rather than the ease-up-
- * flavored default, for the "Shortest" label and ease-down's reversed stays-
- * picked-until-discharged semantics. No new one-way DOM transition happens
- * between buiNamFun's own step and here (the editor stays open the whole
- * time), so no onBacTouFun handling is needed.
+ * (the row does not exist at all for the other modes; in Weighted and
+ * Dynamic this same .ediRowDiv position is a Weight stepper instead);
+ * PicTouCom only includes this step when the sample's own mode is one of the
+ * ease modes (see its own isaEasBoo below). The whole body is per-picker
+ * (picCopObj.sooEle), defaulting to the original Ease Up/"task item"/"week"
+ * wording, and Ease Down samples (Relax) reuse a dedicated sooEle override
+ * rather than the ease-up-flavored default, for the "Shortest" label and
+ * ease-down's reversed stays-picked-until-discharged semantics. No new
+ * one-way DOM transition happens between buiNamFun's own step and here (the
+ * editor stays open the whole time), so no onBacTouFun handling is needed.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
