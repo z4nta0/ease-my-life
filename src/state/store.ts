@@ -225,7 +225,7 @@ function cadSchFun ( picArgObj : PicForTyp ) : ReturnType< typeof CAD_NAM_OBJ.no
 
 		}),
 
-		...norCadObj // What: Normalized Cadence Spread. Why: The surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads norCadObj's own 8 cadence fields after the days.
+		...norCadObj // What: Normalized Cadence Spread. Why: The cadence and its anchor fields must be resolved (and defaulted) the same way for every picker. How: This spreads norCadObj's own 8 cadence fields after the days.
 
 
 	};
@@ -3129,7 +3129,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The generator must know whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
 				threshold       : PIC_NAM_OBJ.THR_VAL_NUM,                                        // What: Threshold. Why: Every new picker starts with the standard full-charge threshold. How: This is PIC_NAM_OBJ.THR_VAL_NUM, 100.
 
-				...cadSchObj,                                                                                 // What: Cadence Schedule Spread. Why: The days of the week and the surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
+				...cadSchObj,                                                                                 // What: Cadence Schedule Spread. Why: The days of the week and the cadence and its anchor fields must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
 				...( picArgObj.createdFromSample ? { createdFromSample : picArgObj.createdFromSample } : {} ) // What: Created-From-Sample Spread. Why: This links back to the sample template a mini-tour-created picker was built from. How: This spreads createdFromSample only when it was actually given.
 
 
@@ -3470,7 +3470,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				name            : finNamStr,                                                      // What: Name. Why: The committed name must be tidied and de-duplicated. How: This is finNamStr.
 				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The edit form can toggle whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
 
-				...cadSchObj // What: Cadence Schedule Spread. Why: The days of the week and the surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
+				...cadSchObj // What: Cadence Schedule Spread. Why: The days of the week and the cadence and its anchor fields must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
 
 
 			};

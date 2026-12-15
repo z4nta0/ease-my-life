@@ -54,7 +54,7 @@
 
 
 }
-.todCarArt:hover:where( :not( [data-card-edit-active] ) ) { /* What: Hovered Today Card Article. Why: The card should respond to the pointer. How: This darkens its border while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the done and reorder rules still win by order. */
+.todCarArt:hover:where( :not( [data-card-edit-active] ) ) { /* What: Hovered Today Card Article. Why: The card should respond to the pointer. How: This darkens its border while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the reorder and drag rules still win by order. */
 
 
 	border-color : var( --bor-hov-col ); /* Border Hover Color = oklch( 0.83 0.005 240 ) */
