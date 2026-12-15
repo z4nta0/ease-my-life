@@ -7,7 +7,7 @@ import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond
 import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Function. Why: A user who prefers reduced motion should see a row's finish happen at once. How: This reports whether the visitor asked for reduced motion.
 
 
-import type { Dispatch       } from 'react'; // What: Dispatch Type. Why: Both helpers take a state setter. How: This types the open row setter.
+import type { Dispatch       } from 'react'; // What: Dispatch Type. Why: The close and cancel helpers take a state setter. How: This types the open row setter.
 import type { RefObject      } from 'react'; // What: Reference Object Type. Why: The cancel helper writes two of the list's refs. How: This types them.
 import type { SetStateAction } from 'react'; // What: Set State Action Type. Why: The open row setter takes an updater function. How: This types the setter's argument.
 

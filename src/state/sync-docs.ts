@@ -90,7 +90,7 @@ type LogSpeTyp = { dayFun : ( logRowObj : RawSavTyp ) => string, ideFun : ( logR
 const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Splitting and joining here treat each log the same way, given these three facts about it. How: Each row names a log, its row identity, and its row's day.
 
 
-	{ // What: Conditional Log Row. Why: This row holds a conditional's day-off history. How: Its rows carry an ID and a day.
+	{ // What: Conditional Log Row. Why: This row says how the conditional log is split and merged. How: Its dayFun and ideFun read each log row's date and ID.
 
 
 		dayFun : ( logRowObj ) => logRowObj.date,
@@ -100,7 +100,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Pick Log Row. Why: This row holds every pick's history. How: Its rows carry an ID and a day.
+	{ // What: Pick Log Row. Why: This row says how the pick log is split and merged. How: Its dayFun and ideFun read each log row's date and ID.
 
 
 		dayFun : ( logRowObj ) => logRowObj.date,
@@ -110,7 +110,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Reminder Log Row. Why: This row holds every completed reminder. How: Its rows carry a row ID and a completion time.
+	{ // What: Reminder Log Row. Why: This row says how the reminder log is split and merged. How: Its dayFun dates a row by its completion time and its ideFun reads the row ID.
 
 
 		dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.completedAt ) ),
@@ -120,7 +120,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Reminder Skip Log Row. Why: This row holds every skipped reminder. How: Its rows carry a row ID and a skip time.
+	{ // What: Reminder Skip Log Row. Why: This row says how the reminder skip log is split and merged. How: Its dayFun dates a row by its skip time and its ideFun reads the row ID.
 
 
 		dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.skippedAt ) ),
@@ -130,7 +130,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Vacation Log Row. Why: This row holds every switch of an item off or on. How: Its rows carry a day but no ID, so the day, item, and direction identify one.
+	{ // What: Vacation Log Row. Why: This row says how the vacation log is split and merged. How: Its dayFun reads a row's date, and its ideFun joins the day, item, and direction, since a row has no ID of its own.
 
 
 		dayFun : ( logRowObj ) => logRowObj.date,
@@ -336,7 +336,7 @@ function joiDocFun ( docMapObj : SynDocTyp ) : StaAppTyp {
 function splStaFun ( staAppObj : StaAppTyp ) : SynDocTyp {
 
 
-	const corDocObj : RawSavTyp = Object.fromEntries( Object.entries( staAppObj ).filter( ( [ keyNamStr ] ) => !keyNamStr.startsWith( '__' ) && !DEV_KEY_ARR.includes( keyNamStr as keyof StaAppTyp ) ) ); // What: Core Document Object. Why: Core is the state minus its logs, its per-device settings, and storage's own markers (__savedAt changes on every save, so it would make core look changed when nothing was). How: This copies every field except those, and the loop below removes each log. // What: Type Assertion Note. Why: includes only accepts a state key, and a key that isn't one simply isn't found. How: The as lets any key be checked.
+	const corDocObj : RawSavTyp = Object.fromEntries( Object.entries( staAppObj ).filter( ( [ keyNamStr ] ) => !keyNamStr.startsWith( '__' ) && !DEV_KEY_ARR.includes( keyNamStr as keyof StaAppTyp ) ) ); // What: Core Document Object. Why: Core is the state minus its logs, its per-device settings, and storage's own markers (__savedAt changes on every save, so it would make core look changed when nothing was). How: This copies every field except the per-device settings and the __ markers, and the loop below removes each log. // What: Type Assertion Note. Why: includes only accepts a state key, and a key that isn't one simply isn't found. How: The as lets any key be checked.
 	const docMapObj : SynDocTyp = { [ COR_DOC_STR ] : corDocObj }; // What: Document Map Object. Why: Every document is collected under its ID. How: This starts with core.
 
 
