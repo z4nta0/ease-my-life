@@ -577,7 +577,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 					aria-label='Collapse'
 
 					onClick={ onChvCliFun }
-				>{ /* What: Row Chevron Button Element. Why: This is the row's own real, separate close affordance (see the row-editing div's own comment above for why it can't be the button itself). How: This calls onChvCliFun, which keeps the row and closes it. */ }
+				>{ /* What: Row Chevron Button Element. Why: This is the row's own real, separate close affordance (see the row-editing div's own comment above for why it can't be the button itself). How: This calls onChvCliFun when pressed. */ }
 
 
 					{ chvNesBoo ? ( // What: Nested Chevron Check. Why: A nested chevron turns its own span around the icon, while the single-icon one is turned by its button. How: This renders the rotating span when chvNesBoo is true, otherwise the bare icon.
