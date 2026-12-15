@@ -26,7 +26,7 @@ import { scrBehFun    } from '../utils/motion.ts';    // What: Scroll Behavior F
 import { shaRadFun    } from './geometry.ts';         // What: Shape Radius Function. Why: Each highlight cutout roughly matches its own target's border radius. How: This is called once per highlighted target.
 import { TAB_LAB_OBJ  } from '../constants.ts';       // What: Tab Label Object. Why: The navigation tip names each tab with the tab bar's own words. How: This is read by tab ID in the tip's body.
 import { uniRecFun    } from '../ui/target-rects.ts'; // What: Union Rect Function. Why: A help item covering several elements highlights them as one box. How: This is called once per matched item that is not a mulBoo item.
-import { useLeaMouFun } from '../ui/leave-mount.ts';  // What: Use Leave Mount Function. Why: The open help tip plays a leave before it unmounts. How: This is called once to keep the last open tip mounted through the leave.
+import { useLeaMouFun } from '../ui/leave-mount.ts';  // What: Use Leave Mount Function. Why: The open help tip and the overlay itself each play a leave before they unmount. How: This is called twice, once to keep the last open tip mounted through its leave and once to keep the overlay mounted through its fade out.
 
 
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: The overlay renders its page's catalog items plus the shared nav and rail handle items. How: This types those items and HocProTyp's catalog.

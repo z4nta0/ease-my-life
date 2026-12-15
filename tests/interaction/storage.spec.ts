@@ -103,8 +103,8 @@ const addHolFun = async ( curPagObj : Page, holNamStr : string ) : Promise< void
  *
  * @summary
  * Relaunches the app with the given IndexedDB fault, or none, and waits for
- * the Today tab to mount. The fault is set on a plain same-origin page
- * first, so the app's own pagehide flush always runs without it.
+ * the Today tab to mount. The fault key is changed on a plain same-origin
+ * page first, so it is only set after the app's own pagehide flush has run.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

@@ -11,10 +11,9 @@
  * once the cycle settles. The reel track's slide duration is written inline
  * per step from JS.
  *
- * Under reduced motion the JS skips the cycle and shows one calm settled name,
- * and these rules turn the remaining motion off. The Settings preview passes
- * forMotBoo, an explicit request to see the animation, which marks each root
- * with data-motion-force-active so its motion plays even under reduced motion.
+ * Under reduced motion these rules turn the remaining motion off, except in a
+ * root marked with data-motion-force-active, which the Settings preview sets
+ * through forMotBoo so its animation plays.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -38,7 +37,7 @@
 
 /* #region reeTraDiv */
 
-.reeTraDiv { /* What: Reel Track Div. Why: The names slide as one continuous strip, each move lasting exactly until the next. How: This stacks the rows in a column and transitions only its own transform, with the duration written inline per step. */
+.reeTraDiv { /* What: Reel Track Div. Why: The names slide past the center line as one continuous strip. How: This stacks the rows in a column and transitions only its own transform, with the duration written inline per step. */
 
 
 	display                    : flex;
