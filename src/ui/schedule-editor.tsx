@@ -1157,7 +1157,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 				{ curRepStr === 'interval' && ( // What: Interval Visibility Check. Why: Only the schedule subsection matching the current repeat kind should render. How: This renders the interval subsection only while curRepStr is 'interval'.
 
 
-					<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the every-N-days control and its own anchor hint/visibility note as one schedule subsection. How: This renders the label block, the number input, the shared anchor hint (always visible, unlike weekly/monthly/annual, which collapse it below N of 1), and the visibility note. */ }
+					<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the every-N-days control and its own anchor hint/visibility note as one schedule subsection. How: This renders the label block, the number input, the shared anchor hint (always visible, unlike weekly/monthly/annual, which collapse it while the interval is 1), and the visibility note. */ }
 
 
 						<FieLabCom

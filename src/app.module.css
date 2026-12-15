@@ -740,7 +740,7 @@
 @container appRooDiv ( min-width : 720px ) { /* What: Wide Nav Tab Button In App Tab Nav Bottom. Why: In the floating wide pill, tabs sit as compact rounded pills with the icon beside the label. How: This applies only when the app is at least 720px wide. */
 
 
-	.appTabNav--bottom .navTabBut { /* What: Pill Nav Tab Button In App Tab Nav Bottom. Why: Each tab sizes to its icon and label. How: This sets the large text, the label gap, its side padding, and the p03 rhythm height. */
+	.appTabNav--bottom .navTabBut { /* What: Pill Nav Tab Button In App Tab Nav Bottom. Why: Each tab sizes to its icon and label. How: This sets the body text size, the label gap, its side padding, and the p03 rhythm height. */
 
 
 		font-size : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
