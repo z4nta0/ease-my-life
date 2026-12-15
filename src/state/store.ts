@@ -484,7 +484,7 @@ function loaStaFun () {
 
 	}
 
-	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Cached-State Failure Guard. Why: A broken STG_NAM_OBJ module must not prevent booting from the localStorage fallback below. How: This swallows the error and falls through. It logs the error as a warning so the failure stays visible in the console.
+	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Cached-State Failure Guard. Why: A broken STG_NAM_OBJ module must not prevent booting from the localStorage fallback below. How: This logs the error as a warning so the failure stays visible in the console, then falls through.
 
 
 
@@ -499,7 +499,7 @@ function loaStaFun () {
 
 	}
 
-	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Local Storage Failure Guard. Why: Malformed or inaccessible localStorage must not crash boot. How: This swallows the error and falls through to the clean-state return below. It logs the error as a warning so the failure stays visible in the console.
+	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Local Storage Failure Guard. Why: Malformed or inaccessible localStorage must not crash boot. How: This logs the error as a warning so the failure stays visible in the console, then falls through to the clean-state return below.
 
 
 

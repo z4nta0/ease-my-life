@@ -747,7 +747,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 				window.setTimeout( () => void synRunRef.current(), RET_MIL_NUM ); // What: Retry Schedule. Why: The other device will finish soon. How: This syncs again after RET_MIL_NUM.
 
-				setSynRawStr( 'synced' ); // What: Busy Status. Why: Nothing is wrong, the cloud is just busy. How: This keeps the status calm.
+				setSynRawStr( 'synced' ); // What: Busy Status. Why: Nothing is wrong: the cloud is just busy. How: This keeps the status calm.
 
 
 				if ( idlWasBoo ) idlStaFun(); // What: Wait Restore. Why: The change this sync began with hasn't reached the cloud. How: This starts the wait again, which the retry ends when it starts.
@@ -931,7 +931,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			tryCouNum += 1; // What: Try Count. Why: The wait is bounded. How: This counts one more.
 
 
-			if ( tryCouNum > PUR_TRY_NUM ) { // What: Give Up Check. Why: A minute is long enough to tell something's wrong. How: This stops and explains.
+			if ( tryCouNum > PUR_TRY_NUM ) { // What: Give Up Check. Why: About a minute of checks, from PUR_TRY_NUM and PUR_GAP_NUM, is long enough to tell something's wrong. How: This stops and explains.
 
 
 				window.clearInterval( purTimNum ); // What: Timer Stop. Why: No more renewals. How: This clears it.
