@@ -50,8 +50,9 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  * as a layout effect, after React has re-sorted the pills but before the
  * browser paints, so each moved pill can be shifted back to its old spot and
  * glide forward without ever showing the snapped order. Positions are kept
- * between runs in a map keyed by data-flip-item-key; the first run after the
- * rail mounts fades every pill in, since none has a previous position yet.
+ * between runs in a map keyed by data-flip-item-key; the first run that
+ * finds the rail after the hook mounts fades every pill in, since none has a
+ * previous position yet.
  * Under reduced motion the pills simply snap, but their positions are still
  * recorded, so the next change starts from the right place.
  *
