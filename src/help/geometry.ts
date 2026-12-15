@@ -284,7 +284,7 @@ function claPadFun ( tarRecObj : EdgRecTyp, padHorNum : number, padVerNum : numb
 		bottom : tarRecObj.bottom + padVerNum, // What: Padded Bottom. Why: The box grows downward by the vertical pad. How: This adds padVerNum to tarRecObj's own bottom.
 		left   : tarRecObj.left - padHorNum,   // What: Padded Left. Why: The box grows leftward by the horizontal pad. How: This subtracts padHorNum from tarRecObj's own left.
 		right  : tarRecObj.right + padHorNum,  // What: Padded Right. Why: The box grows rightward by the horizontal pad. How: This adds padHorNum to tarRecObj's own right.
-		top    : tarRecObj.top - padVerNum     // What: Top. Why: The box grows upward by the vertical pad. How: This subtracts padVerNum from tarRecObj's own top.
+		top    : tarRecObj.top - padVerNum     // What: Padded Top. Why: The box grows upward by the vertical pad. How: This subtracts padVerNum from tarRecObj's own top.
 
 
 	};
@@ -406,8 +406,8 @@ const badSizFun = () : number => rhyPixFun( 'p02' ); // What: Badge Size Functio
  * badBoxFun = Badge Box Function
  *
  * @summary
- * Builds a badge's fixed-position rect from where it's drawn: a p02-step
- * square, its bottom and size worked out from that step.
+ * Builds a badge's fixed-position rect from where it's drawn: the square
+ * box of a p02-step circle, its bottom and size worked out from that step.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -433,7 +433,7 @@ function badBoxFun ( lefBadNum : number, topBadNum : number ) : BadRecTyp {
 		bottom : topBadNum + badSizFun(), // What: Badge Bottom. Why: The badge's rect needs its own bottom edge. How: This adds the badge size to topBadNum.
 		height : badSizFun(),             // What: Badge Height. Why: The badge is a fixed-size circle. How: This is the flat badge size.
 		left   : lefBadNum,               // What: Badge Left. Why: This is where the badge is drawn horizontally. How: This is the left position given.
-		top    : topBadNum,               // What: Top. Why: This is where the badge is drawn vertically. How: This is the top position given.
+		top    : topBadNum,               // What: Badge Top. Why: This is where the badge is drawn vertically. How: This is the top position given.
 		width  : badSizFun()              // What: Badge Width. Why: The badge is a fixed-size circle. How: This is the flat badge size.
 
 
@@ -731,7 +731,7 @@ function shaRadFun ( tarDomEle : HTMLElement, padWidNum : number, padHeiNum : nu
 
 // #region Exports
 
-export { badRecFun, CHR_ROW_ARR, claPadFun, cliChrFun, defPadFun, defRadFun, detEdgFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp }; // What: Named Exports. Why: The measurement math is shared through these, with the four types for its rects, pads, and shapes. How: This exports the public helpers and the four types by name; everything else stays private to this file.
+export { badRecFun, CHR_ROW_ARR, claPadFun, cliChrFun, defPadFun, defRadFun, detEdgFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp }; // What: Named Exports. Why: The measurement math is shared through these, with the three types for its rects, pads, and shapes. How: This exports the public helpers and the three types by name; everything else stays private to this file.
 
 // #endregion Exports
 

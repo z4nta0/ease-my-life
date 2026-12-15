@@ -843,7 +843,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 
-		const curEntObj = picEntArr[ 0 ]; // What: Current Entry Object. Why: The pick to check. How: This is the picker's entry, if any.
+		const curEntObj = picEntArr[ 0 ]; // What: Current Entry Object. Why: This is the pick to check. How: This is the picker's entry, if any.
 
 
 		chePicFun( picRcdObj, preStaObj.items, curEntObj, picNamSet, issAddFun ); // What: Pick Check Call. Why: The pick must follow the picker's mode. How: This checks it against the items before the day.
@@ -939,7 +939,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 	for ( const freIdeStr of freIdeSet ) { // What: Fresh Row Loop. Why: Each fresh pick logs one auto row. How: This checks each pick's row.
 
 
-		const freRowArr = dayRowArr.filter( ( logRowObj ) => logRowObj.eid === freIdeStr ); // What: Fresh Row Array. Why: The pick's rows. How: This filters today's rows by its entry.
+		const freRowArr = dayRowArr.filter( ( logRowObj ) => logRowObj.eid === freIdeStr ); // What: Fresh Row Array. Why: These are the rows that belong to the pick. How: This filters today's rows by its entry.
 
 
 		if ( freRowArr.length !== 1 || freRowArr[ 0 ].source !== 'auto' || freRowArr[ 0 ].done || freRowArr[ 0 ].outcome ) issAddFun( `fresh pick ${ freIdeStr } should have one clean auto log row, has ${ freRowArr.length }` ); // What: Fresh Row Check. Why: A fresh pick logs one undone auto row. How: This reports anything else.

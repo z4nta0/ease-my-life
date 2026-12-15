@@ -466,7 +466,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and everything below is this catalog's own.
 
 		ideStr    : 'dataReminderRepeat',
-		padYcoNum : 0, // padYcoNum:0, unlike Today's card-based editor, this tab's .iteEdiDiv wrapper overrides .ediFooDiv's margin-top to 0 (through --edi-foo-mar in tabs/data/tab-data.module.css), so .schEdiDiv touches the footer row with zero gap.
+		padYcoNum : 0, // padYcoNum:0, unlike Today's card-based editor, this tab's .iteEdiDiv wrapper overrides .ediFooDiv's margin-top to 0 (through --edi-foo-mar in tabs/data/picker-card.module.css), so .schEdiDiv touches the footer row with zero gap.
 		scrBoo    : true // scrBoo is true here too, same reasoning as Today's addReminderRepeat.
 
 

@@ -389,7 +389,7 @@ const cheRemFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, tasIdeStr : st
 
 
 
-	const tasRcdObj = aftStaObj.tasks.find( ( curTasObj ) => curTasObj.id === tasIdeStr ); // What: Task Record Object. Why: The reminder after the click. How: This looks it up.
+	const tasRcdObj = aftStaObj.tasks.find( ( curTasObj ) => curTasObj.id === tasIdeStr ); // What: Task Record Object. Why: This is the reminder as it stands after the click. How: This looks it up.
 	const newRowArr = aftStaObj.reminderLog.slice( preStaObj.reminderLog.length );         // What: New Row Array. Why: The click appends one row. How: This takes the rows added since before.
 
 	// #endregion Reminder Reading
@@ -495,7 +495,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	for ( const preIteObj of preStaObj.items ) { // What: Item Loop. Why: Every item must change exactly as staged, or not at all. How: This builds each expected item and compares.
 
 
-		const aftIteObj = aftStaObj.items.find( ( curIteObj ) => curIteObj.id === preIteObj.id ); // What: After Item Object. Why: The item after the click. How: This looks it up.
+		const aftIteObj = aftStaObj.items.find( ( curIteObj ) => curIteObj.id === preIteObj.id ); // What: After Item Object. Why: This is the item as it stands after the click. How: This looks it up.
 
 
 		if ( !aftIteObj ) { issAddFun( `item ${ preIteObj.name } disappeared` ); continue; } // What: Missing Item Guard. Why: A check-off never deletes items. How: This reports and moves on.
@@ -506,7 +506,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 
 
-		const updRowObj = iteUpdMap.get( preIteObj.id );                                              // What: Update Row Object. Why: The staged fields for this item. How: This looks them up.
+		const updRowObj = iteUpdMap.get( preIteObj.id );                                              // What: Update Row Object. Why: These are the staged fields for this item. How: This looks them up.
 		const isaPicBoo = !!entPenObj && entPenObj.pickedId === preIteObj.id && !!entPenObj.bumpPick; // What: Is-A Pick Boolean. Why: The picked item counts one more pick. How: This checks pickedId and bumpPick.
 
 
@@ -539,7 +539,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	for ( const prePicObj of preStaObj.pickers ) { // What: Picker Loop. Why: Only the entry's picker may change, by its patch. How: This builds each expected picker and compares.
 
 
-		const aftPicObj = aftStaObj.pickers.find( ( curPicObj ) => curPicObj.id === prePicObj.id );                                                             // What: After Picker Object. Why: The picker after the click. How: This looks it up.
+		const aftPicObj = aftStaObj.pickers.find( ( curPicObj ) => curPicObj.id === prePicObj.id );                                                             // What: After Picker Object. Why: This is the picker as it stands after the click. How: This looks it up.
 		const perRunStr = preEntObj.kind !== 'dayoff' && preEntObj.periodKey ? preEntObj.periodKey : null;                                                      // What: Period Run String. Why: A non-daily entry marks its period as run. How: This reads its period key.
 		const ownPicBoo = prePicObj.id === preEntObj.pickerId && !!entPenObj;                                                                                   // What: Own Picker Boolean. Why: Only the entry's own picker is patched, and only when something was staged. How: This checks both.
 		const expPicObj = ownPicBoo ? { ...prePicObj, ...( entPenObj!.pickerPatch || {} ), ...( perRunStr ? { lastRunPeriod : perRunStr } : {} ) } : prePicObj; // What: Expected Picker Object. Why: The patch and the period mark apply to the entry's picker. How: This merges them in. // What: Non-Null Note. Why: ownPicBoo is only true when pending exists. How: The ! tells TypeScript it's set here.
@@ -560,7 +560,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	for ( const preConObj of preStaObj.conditionals ) { // What: Conditional Loop. Why: Only the expected conditional may change. How: This compares each one.
 
 
-		const aftConObj = aftStaObj.conditionals.find( ( curConObj ) => curConObj.id === preConObj.id ); // What: After Conditional Object. Why: The conditional after the click. How: This looks it up.
+		const aftConObj = aftStaObj.conditionals.find( ( curConObj ) => curConObj.id === preConObj.id ); // What: After Conditional Object. Why: This is the conditional as it stands after the click. How: This looks it up.
 		const expRcdObj = expConObj && expConObj.id === preConObj.id ? expConObj : preConObj;            // What: Expected Record Object. Why: The touched conditional uses its expectation, the rest stay. How: This picks which.
 
 

@@ -62,7 +62,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 
 		ideStr    : 'settingsRail',
-		padYcoNum : 0, // padYcoNum:0, on narrow viewports this is sticky (position:sticky; top:0) with its own opaque background; the default pad extended the mask cutout past the rail's own real bottom edge, revealing whatever page content had scrolled underneath it in that gap (nothing there covers it, the dim overlay sits above the rail's own z-index:11, and the cutout hole doesn't care that the rail's own box doesn't reach that far).
+		padYcoNum : 0, // padYcoNum:0 because on narrow viewports this is sticky (position:sticky; top:0) with its own opaque background; the default pad extended the mask cutout past the rail's own real bottom edge, revealing whatever page content had scrolled underneath it in that gap (nothing there covers it: the dim overlay sits above the rail's own z-index:11, and the cutout hole doesn't care that the rail's own box doesn't reach that far).
 		selStr    : '[data-element-name-hook~="setRaiAsi"]',
 		titStr    : 'Sections Navigation',
 
@@ -101,7 +101,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	},
 
-	// padYcoNum:4 (not the default 8), consecutive Appearance subsection blocks have a real but modest 11px gap (the section's own flex gap), and 8+8 exceeds that by 5px; 4+4 stays safely inside it.
+	// padYcoNum:4 (not the default 8) because consecutive Appearance subsection blocks have a real but modest 11px gap (the section's own flex gap), and 8+8 exceeds that by 5px; 4+4 stays safely inside it.
 	{ // What: Dark Theme Help Item. Why: This is the on-demand help tip for the Dark Theme element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -160,7 +160,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	// #region Daily Generator
 
-	// padYcoNum:0 on all three below, setRowDiv rows have no margin between them, just their own padding + a border-bottom (Card is a plain div, not a flex/grid gap container), so they touch with zero gap.
+	// padYcoNum:0 on all three below because setRowDiv rows have no margin between them, just their own padding + a border-bottom (Card is a plain div, not a flex/grid gap container), so they touch with zero gap.
 	{ // What: Run Generator Automatically Help Item. Why: This is the on-demand help tip for the Run Generator Automatically element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -206,7 +206,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	// #region Holidays
 
-	// padYcoNum:4, holAddDiv has a real but modest margin-top of about 14.6px from holLisUno above it, and default 8+8 pad exceeds that by about 1.4px.
+	// padYcoNum:4 because holAddDiv has a real but modest margin-top of about 14.6px from holLisUno above it, and default 8+8 pad exceeds that by about 1.4px.
 	{ // What: Edit Observed Holidays Help Item. Why: This is the on-demand help tip for the Edit Observed Holidays element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -239,7 +239,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	// #region Data Control
 
-	// padYcoNum:0 on the whole group below, same zero-gap setRowDiv stacking as Daily Generator above.
+	// padYcoNum:0 on the whole group below for the same zero-gap setRowDiv stacking as Daily Generator above.
 	{ // What: Protect Your Data Help Item. Why: This is the on-demand help tip for the Protect Your Data element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -421,7 +421,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	// #region Legal
 
-	// padYcoNum:0 on both, same zero-gap setRowDiv stacking as above.
+	// padYcoNum:0 on both for the same zero-gap setRowDiv stacking as above.
 	{ // What: Privacy Policy Help Item. Why: This is the on-demand help tip for the Privacy Policy element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

@@ -476,7 +476,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	// #region Single-Picker Scope Only
 
-	// Same 3-way split as the Pickers page's own Picker Name/Picker Type/Picker Explanation (see those entries' own comments), not a single combined highlight, the "Conditionals" and "Reminders" scopes have no equivalent block, so there's nothing to split there.
+	// Same 3-way split as the Pickers page's own Picker Name/Picker Type/Picker Explanation (see those entries' own comments), not a single combined highlight; the "Conditionals" and "Reminders" scopes have no equivalent block, so there's nothing to split there.
 	{ // What: Picker Name Help Item. Why: This is the on-demand help tip for the Picker Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

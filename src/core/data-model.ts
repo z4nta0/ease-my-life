@@ -400,7 +400,7 @@ type StaAppTyp = { // What: State App Type. Why: The whole app runs on one saved
 	_easeDownWeightsInit? : boolean;                    // What: Ease Down Weights Init. Why: A one-time migration seeded Ease Down's fairness weights. How: This is true once it has run.
 	_remStatsDefaultOn?   : boolean;                    // What: Reminder Stats Default On. Why: A one-time migration turned reminder stats on. How: This is true once it has run.
 	_taskIntervalReset?   : boolean;                    // What: Task Interval Reset. Why: A one-time migration reset stale reminder intervals. How: This is true once it has run.
-	appearance            : AppSetTyp;                  // What: Appearance. Why: The user's theme and display choices. How: This holds them.
+	appearance            : AppSetTyp;                  // What: Appearance. Why: This records the user's theme and display choices. How: This holds them.
 	conditionalLog        : CdlRowTyp[];                // What: Conditional Log. Why: Stats charts conditionals over time. How: This holds every row.
 	conditionals          : ConRcdTyp[];                // What: Conditionals. Why: Day-off gates suppress pickers. How: This lists them.
 	daily                 : DaiSetTyp;                  // What: Daily. Why: The generator runs on a schedule. How: This holds its settings.
