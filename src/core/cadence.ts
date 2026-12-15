@@ -157,7 +157,7 @@ const isaCadFun = ( cadValStr : string | undefined ) : cadValStr is CadNamTyp =>
  *
 */
 
-const isaDayFun = ( picCadObj : CadFieTyp, dowValNum : number ) : boolean => !Array.isArray( picCadObj.daysOfWeek ) || picCadObj.daysOfWeek.includes( dowValNum ); // What: Is-A Day Function. Why: The generators, the history simulation, and the Today tab's skip check all gate a picker on its own weekday list the same way. How: This is true with no weekday list, or when dowValNum is in it.
+const isaDayFun = ( picCadObj : CadFieTyp, dowValNum : number ) : boolean => !Array.isArray( picCadObj.daysOfWeek ) || picCadObj.daysOfWeek.includes( dowValNum ); // What: Is-A Day Function. Why: A picker with no weekday list runs every day, and one with a list runs only on the weekdays it names. How: This is true with no weekday list, or when dowValNum is in it.
 
 // #endregion isaDayFun
 
@@ -231,9 +231,10 @@ function norCadFun ( picLikObj : CadFieTyp = {} ) : CadNorTyp {
  * resCadFun = Resolve Cadence Function
  *
  * @summary
- * The cadence a picker runs on, 'daily' when it has none set. Every check
- * that branches on a picker's cadence reads it through this one default, so
- * a picker with no cadence of its own behaves as a daily one everywhere.
+ * The cadence a picker runs on, 'daily' when it has none set. The weekday,
+ * period, summary, and pick-log helpers in this file read a picker's cadence
+ * through this one default, so a picker with no cadence of its own behaves as
+ * a daily one there.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
