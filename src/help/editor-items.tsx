@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every shared item is a catalog item minus its selector. How: This types EDI_HEL_OBJ's entries.
+import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every shared item is a catalog item whose selector is optional. How: This types EDI_HEL_OBJ's entries.
 
 // #endregion Imports
 
@@ -15,11 +15,10 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * @summary
  * The help items that explain the shared item editor (EntEdiCom in
  * ui/entry-editor.tsx), which each page that shows the editor explains in
- * its own catalog. Each entry holds everything those catalogs agree on
- * (identifier, title, padding, body, and, where every tab reaches the part
- * the same way, its selector). A catalog spreads an entry into its own item,
- * adding a selector only where its tab differs (Today's name field and Data's
- * footer).
+ * its own catalog. Each entry holds what those catalogs agree on (identifier,
+ * title, padding, body, and the selector most tabs share). A catalog spreads
+ * an entry into its own item, giving its own selector only where its tab
+ * differs (Today's name field and Data's footer).
  *
  * Sections:
  *  - Helpers
@@ -70,7 +69,7 @@ const uniLabFun = ( attNamStr : string ) : string => document.querySelector( `[d
 
 // #region Constants
 
-const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help items are the same on every tab that shows it apart from the footer's selector and Today's name field. How: Each key is an item's identifier, holding the item for a catalog to spread, with its selector where every catalog agrees on it.
+const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help items are the same on every tab that shows it apart from the footer's selector and Today's name field. How: Each key is an item's identifier, holding the item for a catalog to spread, with the selector most tabs share.
 
 
 	itemActive : { // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
@@ -107,7 +106,7 @@ const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help i
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]',
 		titStr    : 'Item Charge Controls',
 
-		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
+		bodEle : () => { // What: Body Element Function. Why: The unit word follows the picker's cadence (days, weeks, months, or years), which a fixed "days" would get wrong for a non-daily picker. How: This reads the unit word off the rendered unit label (its easUniSpa hook), and HelTipCom calls it when it renders the body.
 
 
 			const uniWorStr = uniLabFun( 'data-ease-down-active' ); // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text through uniLabFun, falling back to 'days' if not found.
@@ -146,7 +145,7 @@ const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help i
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]',
 		titStr    : 'Item Charge Controls',
 
-		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
+		bodEle : () => { // What: Body Element Function. Why: The unit word follows the picker's cadence (days, weeks, months, or years), which a fixed "days" would get wrong for a non-daily picker. How: This reads the unit word off the rendered unit label (its easUniSpa hook), and HelTipCom calls it when it renders the body.
 
 
 			const uniWorStr = uniLabFun( 'data-ease-up-active' ); // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text through uniLabFun, falling back to 'days' if not found.

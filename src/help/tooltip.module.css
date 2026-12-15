@@ -41,7 +41,7 @@
 	border     : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	content    : '';
 	height     : calc( var( --ver-rhy-bas ) * 1rem );             /* Vertical Rhythm Base ~= 14.572px */
-	left       : var( --tip-arr-off, var( --spa-hor-p02 ) );      /* Spacing Horizontal Base Plus 2 ~= 25.572px */ /* What: Tip Arrow Offset. Why: The arrow has to line up with the target, which only the placement code knows. How: HelTipCom writes --tip-arr-off as the target's center offset from the tip's left edge, falling back to the p02 horizontal spacing step. */
+	left       : var( --tip-arr-off, var( --spa-hor-p02 ) );      /* Spacing Horizontal Base Plus 2 ~= 25.572px */ /* What: Tip Arrow Offset. Why: The arrow has to line up with the target, which only the placement code knows. How: This reads --tip-arr-off, which HelTipCom sets, falling back to the p02 horizontal spacing step. */
 	position   : absolute;
 	transform  : translateX( -50% ) rotate( 45deg );              /* What: Centered Arrow Turn. Why: left places the arrow's own left edge, not its center, so the arrow would land half its width right of the target's midpoint. How: This shifts it back by half its width before rotating it into a diamond. */
 	width      : calc( var( --ver-rhy-bas ) * 1rem );             /* Vertical Rhythm Base ~= 14.572px */

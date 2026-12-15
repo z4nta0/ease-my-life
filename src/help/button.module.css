@@ -8,7 +8,7 @@
  * Styles for HelButCom, the small circled "i" in each tab's header that turns
  * help mode on and off. It stays muted until engaged, so it doesn't compete
  * with real controls, and it fills with the accent color while help mode is
- * on. It sits above help mode's own dim layer, so it stays bright and
+ * on. Help mode's dim layer cuts a hole around it, so it stays bright and
  * clickable as the way back out.
  *
  * @author z4nta0 <https://github.com/z4nta0>
