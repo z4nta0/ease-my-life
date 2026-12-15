@@ -527,7 +527,7 @@ function cotAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp & { revert : EntRevTyp | null } {
 
 
-	const curPenObj = curEntObj.pending; // What: Current Pending Object And Guard. Why: Every mutation below is driven entirely by this entry's own staged pending payload. How: This reads curEntObj's own pending field.
+	const curPenObj = curEntObj.pending; // What: Current Pending Object And Guard. Why: The mutations below are driven by this entry's own staged pending payload, plus its own period key for the run period. How: This reads curEntObj's own pending field.
 
 
 	if ( !curPenObj ) return { // What: No-Pending Guard. Why: An entry with nothing staged has nothing to apply. How: This returns the state's own arrays untouched, with revert:null.

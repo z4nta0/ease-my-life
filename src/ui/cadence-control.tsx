@@ -72,8 +72,8 @@ import type { CadNamTyp } from '../core/data-model.ts'; // What: Cadence Name Ty
  *   text.
  *
  * - `subEle` (Element): Subtitle Element, the live sub-explanation shown under
- *   the picker while that cadence is selected, looked up by CadConCom as
- *   curSubEle.
+ *   the field's label, above the picker, while that cadence is selected,
+ *   looked up by CadConCom as curSubEle.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
