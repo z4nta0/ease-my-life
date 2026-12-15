@@ -5,9 +5,8 @@
  * constants.ts = Shared Constants
  *
  * @summary
- * Shared constants: copy and values that more than one file needs. Lives
- * apart from the tabs so they can share a value without importing each
- * other.
+ * Shared constants: app-wide copy and values kept in one place. Lives apart
+ * from the tabs so a value can be shared without tabs importing each other.
  *
  * Sections:
  *  - Constants
@@ -39,7 +38,7 @@ const APP_VER_STR = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : null
 
 
 
-const EUR_WAR_STR = 'Warning: If this picker contains a lot of items, then any given item will not always be picked within its range. This is because many items will be fully charged and competing to be picked. Items with shorter durations have a higher chance of being picked.'; // What: Ease-Up-Range Warning String. Why: The ease-up range warning is shared copy, kept in one place rather than duplicated inline. How: This is the warning text.
+const EUR_WAR_STR = 'Warning: If this picker contains a lot of items, then any given item will not always be picked within its range. This is because many items will be fully charged and competing to be picked. Items with shorter durations have a higher chance of being picked.'; // What: Ease-Up-Range Warning String. Why: The ease-up range warning is kept in one place rather than written inline. How: This is the warning text.
 
 
 
@@ -86,7 +85,7 @@ const TIP_URL_STR = import.meta.env.VITE_TIP_URL || null; // What: Tip URL Strin
 
 // #region Exports
 
-export { APP_VER_STR, EUR_WAR_STR, SYN_PRI_STR, TAB_LAB_OBJ, TAB_OBJ_ARR, TIP_URL_STR }; // What: Named Exports. Why: The app's build version, warning copy, sync price, tab, and tip address constants are set once and shared by the whole app. How: This exports those constants by name.
+export { APP_VER_STR, EUR_WAR_STR, SYN_PRI_STR, TAB_LAB_OBJ, TAB_OBJ_ARR, TIP_URL_STR }; // What: Named Exports. Why: These app-wide values are set once and read from one module. How: This exports those constants by name.
 
 // #endregion Exports
 

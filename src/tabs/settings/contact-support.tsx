@@ -69,7 +69,7 @@ import { scrBehFun   } from '../../utils/motion.ts';     // What: Scroll Behavio
  *
 */
 
-const BRO_PAT_ARR = [ // What: Browser Pattern Array. Why: This is the ordered list of engines detBroFun can recognize, checked most-specific first. How: This is iterated by detBroFun, matching each entry's own patReg against the user-agent string.
+const BRO_PAT_ARR = [ // What: Browser Pattern Array. Why: This is the ordered list of browsers detBroFun can recognize, checked most-specific first. How: This is iterated by detBroFun, matching each entry's own patReg against the user-agent string.
 
 
 	{ namStr : 'Edge',    patReg : /Edg\/([\d.]+)/             }, // What: Edge Pattern Object. Why: Edge's own user-agent also contains "Chrome", so it must be checked first. How: This matches the "Edg/" token and its version.
@@ -104,7 +104,7 @@ const SUP_EMA_STR = 'support@easemylife.app'; // What: Support Email String. Why
  *
  * @summary
  * A lightweight browser name + version sniff for the support form's
- * read-only diagnostic fields. Covers the common engines listed in
+ * read-only diagnostic fields. Covers the common browsers listed in
  * BRO_PAT_ARR and falls back to the raw user-agent string if nothing
  * matches, rather than guessing wrong.
  *
@@ -126,7 +126,7 @@ const SUP_EMA_STR = 'support@easemylife.app'; // What: Support Email String. Why
 function detBroFun () : string {
 
 
-	const usrAgeStr = navigator.userAgent; // What: User Agent String. Why: Every pattern below is matched against the browser's own real user-agent string. How: This reads navigator.userAgent once, reused by every pattern check below.
+	const usrAgeStr = navigator.userAgent; // What: User Agent String. Why: The patterns below are matched against the browser's own real user-agent string. How: This reads navigator.userAgent once, reused by each pattern check below.
 
 
 	for ( const broPatObj of BRO_PAT_ARR ) { // What: Pattern Match Loop. Why: The first pattern that actually matches the real user-agent string wins. How: This iterates BRO_PAT_ARR in order, returning as soon as one pattern matches.
