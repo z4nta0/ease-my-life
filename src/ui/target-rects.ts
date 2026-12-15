@@ -160,7 +160,7 @@ function cliHorFun ( tarRecObj : EdgRecTyp, tarDomEle : HTMLElement ) : EdgRecTy
 
 
 
-	return { bottom : botCurNum, left : lefCurNum, right : rigCurNum, top : topCurNum }; // What: Clipped Rect Return. Why: The caller needs the final, fully-clamped rect back. How: This builds the { bottom, left, right, top } shape every other rect helper in this file expects.
+	return { bottom : botCurNum, left : lefCurNum, right : rigCurNum, top : topCurNum }; // What: Clipped Rect Return. Why: The caller needs the final, fully-clamped rect back. How: This builds a rect with the same four edges cliHorFun received, with the left and right edges clamped.
 
 
 }
@@ -294,7 +294,7 @@ function uniRecFun ( tarEleArr : HTMLElement[] ) : BoxRecTyp {
 
 
 
-	return { // What: Union Rect Return. Why: The caller needs the final unioned rect back, including its own derived width/height. How: This builds the shape every other rect helper in this file expects.
+	return { // What: Union Rect Return. Why: The caller needs the final unioned rect back, including its own derived width/height. How: This builds the box rect, the four edges plus a height and a width worked out from them.
 
 
 		bottom : botCurNum,             // What: Bottom Edge. Why: This is the union's own bottom edge. How: This is the widest bottom folded in above.

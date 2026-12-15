@@ -294,7 +294,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 
-	const canForFun = () => { // What: Cancel Form Function. Why: Cancelling the form should discard the draft and fully reset its own transient state. How: This clears both drafts and the error, failure, and copied flags, then closes the form.
+	const canForFun = () => { // What: Cancel Form Function. Why: Cancelling the form should discard the draft and the notes tied to it. How: This clears both drafts and the error, failure, and copied flags, then closes the form.
 
 
 		setDraSubStr( '' ); // What: Draft Subject Reset. Why: A cancelled form must not leave stale text behind for next time. How: This clears the subject draft.
