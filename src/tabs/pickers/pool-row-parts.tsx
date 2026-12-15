@@ -12,8 +12,8 @@ import { IteCarCom } from './item-card.tsx';           // What: Item Card Compon
 
 import type { IteRcdTyp    } from '../../core/data-model.ts';  // What: Item Record Type. Why: The components read a pool item's ID and name. How: This types the item props.
 import type { PicRcdTyp    } from '../../core/data-model.ts';  // What: Picker Record Type. Why: The slot's item editor reads the picker's mode, threshold, and cadence. How: This types the picker prop.
-import type { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: Both components hand focus on through the function this hook returns. How: This types reqFocFun through that return type.
-import type { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trigger Map Function. Why: Both components look the row's buttons up through the map this hook returns. How: This types trgMapObj through that return type.
+import type { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: The components hand focus on through the function this hook returns. How: This types reqFocFun through that return type.
+import type { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trigger Map Function. Why: The components look the row's buttons up through the map this hook returns. How: This types trgMapObj through that return type.
 
 // #endregion Imports
 
@@ -317,7 +317,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 		const ediLivObj = pooIteArr.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ); // What: Editing Live Object. Why: The editor slot needs the real item, both to fall back on while closing and to notice it was deleted. How: This looks up ediIteStr fresh in pooIteArr on every render.
 
 
-		if ( !ediLivObj ) return null; // What: Vanished Item Guard. Why: The item may have been deleted via the row's own trash icon while this was open, and the caller then clears ediIteStr. How: This renders nothing rather than crashing against a missing item.
+		if ( !ediLivObj ) return null; // What: Vanished Item Guard. Why: The item may have been deleted while its editor was open. How: This renders nothing rather than crashing against a missing item.
 
 
 

@@ -14,9 +14,8 @@ import { scrBehFun } from '../../utils/motion.ts'; // What: Scroll Behavior Func
  * main-scroll.ts = Main Scroll
  *
  * @summary
- * Scrolls the app's main content area back to its top, which the Pickers tab
- * does when its create form closes or moves on to its next step, and runs a
- * finish step once that scroll has had time to glide.
+ * Scrolls the app's main content area back to its top, and runs a finish step
+ * once that scroll has had time to glide.
  *
  * Sections:
  *  - Helpers
@@ -53,7 +52,7 @@ import { scrBehFun } from '../../utils/motion.ts'; // What: Scroll Behavior Func
  *
 */
 
-const scrMaiFun = () => { // What: Scroll Main Function. Why: The create form's cancel, success, and step-advance paths all scroll the app's main scroller back to the top, so one function does it. How: This queries for the appConMai scroller directly and scrolls it, if found.
+const scrMaiFun = () => { // What: Scroll Main Function. Why: The app's main scroller has to return to its top from more than one place, so one function does it. How: This queries for the appConMai scroller directly and scrolls it, if found.
 
 
 	const scrConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' ); // What: Scroll Container Element. Why: The scroll call below needs the actual live DOM node. How: This queries for the appConMai element directly.
@@ -100,7 +99,7 @@ const scrMaiFun = () => { // What: Scroll Main Function. Why: The create form's 
  *
 */
 
-const scrFinFun = ( finAniFun : () => void ) => { // What: Scroll Finish Function. Why: The create form's cancel and success paths both scroll up before the form unmounts, so one function does it. How: This scrolls, then calls finAniFun after the glide, or calls it at once under reduced motion.
+const scrFinFun = ( finAniFun : () => void ) => { // What: Scroll Finish Function. Why: A tall form that is about to unmount should scroll up first, so one function scrolls and then runs the finish step. How: This scrolls, then calls finAniFun after the glide, or calls it at once under reduced motion.
 
 
 	if ( redMotFun() ) { finAniFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion shouldn't wait through a skipped scroll animation. How: This finishes immediately and returns.
@@ -122,7 +121,7 @@ const scrFinFun = ( finAniFun : () => void ) => { // What: Scroll Finish Functio
 
 // #region Exports
 
-export { scrFinFun, scrMaiFun }; // What: Named Exports. Why: The create form and the Pickers tab scroll the main area the same way. How: This exports scrFinFun and scrMaiFun by name.
+export { scrFinFun, scrMaiFun }; // What: Named Exports. Why: Both helpers return the app's main scroller to its top, one with a finishing step. How: This exports scrFinFun and scrMaiFun by name.
 
 // #endregion Exports
 

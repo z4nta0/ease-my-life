@@ -37,9 +37,7 @@ type HbcProTyp = { actModBoo : boolean, onTogModFun : () => void }; // What: Hel
  * HelButCom = Help Button Component
  *
  * @summary
- * The per-page toggle, usually placed in a page's own header. actModBoo
- * mirrors whether HelOveCom is currently showing anything for this
- * page.
+ * The per-page toggle. actModBoo says whether help mode is on for this page.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
