@@ -17,7 +17,7 @@ import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG C
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
 import { isaTruFun    } from '../../utils/guard.ts';         // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
 import { IteAddCom    } from './pool-row-parts.tsx';         // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
-import { IteCarCom    } from './item-card.tsx';              // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to either the real store actions or the local draft-item actions.
+import { IteCarCom    } from './item-card.tsx';              // What: Item Card Component. Why: The new-item draft's editor renders the shared item card, which holds the same weight/ease editor the Today tab uses. How: This is rendered inside shoNewFun, wired to the local draft-item actions.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { penFacFun    } from './pending-edit.ts';            // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
@@ -344,7 +344,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ newCloStr, setNewCloStr ] = React.useState< false | 'cancel' | 'save' >( false ); // What: New Closing String And Setter. Why: The new-item draft's own editor needs to play a closing animation before it's actually torn down, distinguishing a "Save" close from a "Cancel" close. How: This holds 'save', 'cancel', or false, consumed by the new-item editor's onCloEndFun handler below.
 
 	const addWraRef = React.useRef< HTMLDivElement | null >( null );                  // What: Add Wrap Reference. Why: Both the new-item and edit-item flows render into this same below-the-list slot, which needs a stable handle so it can be scrolled into view. How: This is attached to the iteAddDiv div's own ref prop, below.
-	const useWeiBoo = picDatObj.mode === 'weighted' || picDatObj.mode === 'dynamic';  // What: Use Weight Boolean. Why: Only these two modes treat an item's weight as a real lever; the others ignore it entirely. How: This gates whether weight fields are carried over/shown throughout this view.
+	const useWeiBoo = picDatObj.mode === 'weighted' || picDatObj.mode === 'dynamic';  // What: Use Weight Boolean. Why: Only these two modes use a weight the user sets on an item. How: This gates whether weight fields are carried over/shown throughout this view.
 	const isaEasBoo = picDatObj.mode === 'ease-up' || picDatObj.mode === 'ease-down'; // What: Is-An Ease Boolean. Why: Only these two modes use the easeMin/easeMax drift band at all. How: This gates whether ease fields are carried over/shown throughout this view.
 
 
@@ -390,7 +390,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		const patIteObj : Partial< IteRcdTyp > = { vacation : draIteObj.vacation }; // What: Patch Item Object. Why: actions.addIteFun always creates the item active, so the draft's own "Active" toggle must be carried over too, not just weight/ease fields, or turning it off is silently lost. How: This starts from just the vacation field and gains weight/ease fields below when relevant.
 
 
-		if ( useWeiBoo ) patIteObj.weight = draIteObj.weight; // What: Weight Patch Guard. Why: Weight only matters for weighted/dynamic modes. How: This adds the draft's own weight into patIteObj only when useWeiBoo is true.
+		if ( useWeiBoo ) patIteObj.weight = draIteObj.weight; // What: Weight Patch Guard. Why: Only weighted and dynamic items carry a weight the user sets. How: This adds the draft's own weight into patIteObj only when useWeiBoo is true.
 
 
 
@@ -438,7 +438,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	React.useEffect( () => { // What: Deleted-Under-Editor Effect. Why: An item can be deleted out from under its own open editor (the row's own trash icon stays reachable while editing, see the render's own null-guard below), and that guard alone only stops this render from crashing; without also clearing ediIteStr here, it would stay set forever, permanently tripping staEdiFun's own "one editor at a time" guard against ever opening another. How: This watches for the currently-edited item vanishing from staAppObj.items and clears both ediIteStr and ediCloBoo the moment it does.
+	React.useEffect( () => { // What: Deleted-Under-Editor Effect. Why: An item can be deleted out from under its own open editor (the row's own trash icon stays reachable while editing, see IteAddCom's own vanished-item guard), and that guard alone only stops this render from crashing; without also clearing ediIteStr here, it would stay set forever, permanently tripping staEdiFun's own "one editor at a time" guard against ever opening another. How: This watches for the currently-edited item vanishing from staAppObj.items and clears both ediIteStr and ediCloBoo the moment it does.
 
 
 		if ( ediIteStr && !staAppObj.items.some( ( iteCurObj ) => iteCurObj.id === ediIteStr ) ) { // What: Vanished Item Guard. Why: Only an item that's genuinely gone needs this cleanup. How: This checks whether ediIteStr still resolves to a real item in staAppObj.items.
@@ -597,7 +597,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const modInfObj = SED_NAM_OBJ.MOD_DEF_OBJ[ picDatObj.mode ]; // What: Mode Info Object. Why: The header, hint text, and stage all need this picker's own mode's label/hint. How: This looks up picDatObj.mode in the shared SED_NAM_OBJ.MOD_DEF_OBJ table.
+	const modInfObj = SED_NAM_OBJ.MOD_DEF_OBJ[ picDatObj.mode ]; // What: Mode Info Object. Why: The header's mode pill and the hint text need this picker's own mode's label and hint. How: This looks up picDatObj.mode in the shared SED_NAM_OBJ.MOD_DEF_OBJ table.
 
 	// #endregion Pool Data
 
@@ -677,6 +677,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * @param void - This function takes no parameters.
 	 *
 	 * @returns The pick result, or null when nothing was pickable.
+	 * @see {@link calResObj}
 	 *
 	 * @example
 	 * ```ts
