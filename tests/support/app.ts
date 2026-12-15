@@ -81,7 +81,8 @@ const TIP_URL_STR = '/robots.txt?tip-page';                      // What: Tip UR
  *
  * @example
  * ```ts
- * await addIteFun(curPagObj, curPagObj, 'iteAddBut', ['A', 'B']) // => Promise<void>
+ * await addIteFun(curPagObj, curPagObj, 'iteAddBut', ['A', 'B'])
+ * // => Promise<void>
  * ```
  *
 */
