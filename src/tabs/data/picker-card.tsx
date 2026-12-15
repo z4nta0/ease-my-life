@@ -57,7 +57,7 @@ import type { TrgMapTyp } from '../../ui/focus-handoff.ts'; // What: Trigger Map
  * header's toggle, the item rows' collapse, and an item's edit, save, and
  * delete all reach the Data tab's state through the props the tab passes
  * in, so the tab keeps every hook and this file renders one card. Its
- * layout is the same at every width, except that the type and group tags
+ * layout is the same at every width, except that the mode and group tags
  * stack in place at 500px wide and below, per this file's own module.
  *
  * Sections:
@@ -464,10 +464,10 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 			>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the card's own name, counts, open state, and toggle handler, with a header click handler that toggles the card from a click outside a real button, and holds the tags and the active toggle after the toggle. */ }
 
 
-				<span className={ cssModObj.catRigSpa }>{ /* What: Category Right Span Element. Why: The type/group tags and the active toggle need one grouped slot so that, at 500px wide and below, they stack together in place, freeing width for the name. How: This wraps the tags span and the vacTogBut button below. */ }
+				<span className={ cssModObj.catRigSpa }>{ /* What: Category Right Span Element. Why: The mode/group tags and the active toggle need one grouped slot so that, at 500px wide and below, they stack together in place, freeing width for the name. How: This wraps the tags span and the vacTogBut button below. */ }
 
 
-					<span className={ cssModObj.catTagSpa }>{ /* What: Category Tags Span Element. Why: The type and group pills each take a fixed width so they line up across every card regardless of text length, stacking in a column at 500px wide and below. How: This wraps 2 InfTipCom-wrapped labels below. */ }
+					<span className={ cssModObj.catTagSpa }>{ /* What: Category Tags Span Element. Why: The mode and group pills each take a fixed width so they line up across every card regardless of text length, stacking in a column at 500px wide and below. How: This wraps 2 InfTipCom-wrapped labels below. */ }
 
 
 						<InfTipCom
@@ -572,7 +572,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						touValBoo={ hetConBoo }
 
 						onTogCatFun={ () => actStoObj.togColFun( conKeyFun( picCurObj.id ) ) }
-					/>{ /* What: Category Toggle Component. Why: This picker's own pick-algorithm/schedule config moved here from Settings, so it needs its own nested disclosure toggle. How: This toggles the persisted ':controls' entry, disabled during the guarded tour step, hinting at the number of pick options while collapsed. */ }
+					/>{ /* What: Category Toggle Component. Why: This picker's own pick-algorithm/schedule config needs its own nested disclosure toggle. How: This toggles the persisted ':controls' entry, disabled during the guarded tour step, hinting at the number of pick options while collapsed. */ }
 
 
 
@@ -673,7 +673,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 								const sooValNum = PIC_NAM_OBJ.driDayFun( easMaxNum ); // What: Soonest Value Number. Why: The meta text's own day-band needs its own near end. How: This converts easMaxNum into a day count.
 								const latValNum = PIC_NAM_OBJ.driDayFun( easMinNum ); // What: Latest Value Number. Why: Same reasoning as sooValNum, for the far end. How: This converts easMinNum into a day count.
 
-								const rowSumStr = iteCurObj.vacation // What: Row Summary String. Why: The closed row's own summary line depends entirely on whether the item is on vacation, then on the picker's own mode. How: This picks "Inactive", an ease-band range, a weight, or "Equal chance".
+								const rowSumStr = iteCurObj.vacation // What: Row Summary String. Why: The closed row's own summary line depends first on whether the item is on vacation, then on the picker's own mode. How: This picks "Inactive", an ease-band range, a weight, or "Equal chance".
 									? 'Inactive'                                                                                 // What: Vacation Summary Branch. Why: An item on vacation just says so. How: This returns the literal "Inactive".
 									: isaEasBoo                                                                                  // What: Ease Mode Check. Why: An ease item summarizes its day band instead of a weight. How: This checks isaEasBoo.
 									? `${ sooValNum }–${ latValNum } ${ CAD_NAM_OBJ.uniWorFun( picCurObj.cadence, latValNum ) }` // What: Day Band Branch. Why: An ease item reads as its soonest-to-latest range. How: This joins both ends with the cadence's unit word.
@@ -737,7 +737,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 										>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open. How: This opens only while iteOpeBoo is true. */ }
 
 
-											<div className={ cssModObj.iteEdiDiv }>{ /* What: Item Editor Div Element. Why: IteEdiCom needs its own wrapper matching every other editor body in this file. How: This wraps IteEdiCom below. */ }
+											<div className={ cssModObj.iteEdiDiv }>{ /* What: Item Editor Div Element. Why: IteEdiCom needs its own wrapper inside the open row's disclosure. How: This wraps IteEdiCom below. */ }
 
 
 												<IteEdiCom

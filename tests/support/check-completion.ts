@@ -642,8 +642,9 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
  * Checks that unchecking an entry restored the state before it was checked:
  * items, pickers, conditionals (undo snapshots aside), and the conditional
  * log exactly, the entry undone with no revert, and its live pick-log row
- * undone with no completion time. The only allowed leftover is the live
- * row's depletedEnd, which unchecking writes as false where it was unset.
+ * undone with no completion time. Besides the undo snapshots on
+ * conditionals, the one allowed leftover is the live row's depletedEnd, which
+ * unchecking writes as false where it was unset.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

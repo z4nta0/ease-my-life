@@ -64,7 +64,7 @@ const EDI_BLO_ELE = ( // What: Edit Block Element. Why: The Skip and Edit button
 		bloDesStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
 		bloLabStr='Edit'
 		icoNamStr='ediEle'
-	/> // What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
+	/> // What: Icon Block Component. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
 
 
 );
@@ -82,7 +82,7 @@ const SKI_BLO_ELE = ( // What: Skip Block Element. Why: The Skip and Edit button
 		bloDesStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
 		bloLabStr='Skip'
 		icoNamStr='skiEle'
-	/> // What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
+	/> // What: Icon Block Component. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
 
 
 );
@@ -282,7 +282,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 					bloDesStr='This button swaps this item for a different one from the same picker, without waiting for the next generation.'
 					bloLabStr='Re-Roll'
 					icoNamStr='refEle'
-				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
+				/>{ /* What: Icon Block Component. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
 
 
 
@@ -551,7 +551,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Every other group section (Chores, say) gets the same "Log" chip as Reminders, :not(remGroSec):not(pagTouSec) excludes Reminders itself (already covered above) and the Page Tours onboarding section.
+	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Each picker group section (Chores, say) gets the same "Log" chip as Reminders, :not(remGroSec):not(pagTouSec) excludes Reminders itself (already covered above) and the Page Tours onboarding section.
 
 
 		ideStr : 'dayLogPicker',
