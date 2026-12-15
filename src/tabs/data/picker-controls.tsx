@@ -517,7 +517,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		raiCleRef.current = wirEdgFun( raiCurEle ); // What: Rail Fade Wiring. Why: The rail's own edge-fade attributes must follow its scrolling and its width for as long as it stays attached, and the next attach or detach must be able to tear that wiring down. How: This stores the cleanup wirEdgFun returns, which updates once, listens for scroll, and observes size.
 
 
-	}, [] ); // What: Callback Dependency Array. Why: raiCalRef only closes over refs and stable functions it defines itself, none of which ever change identity. How: An empty array means React never needs to recreate this callback.
+	}, [] ); // What: Callback Dependency Array. Why: raiCalRef only closes over two refs and the module-level wirEdgFun, none of which ever change identity. How: An empty array means React never needs to recreate this callback.
 
 	// #endregion raiCalRef
 
@@ -1138,7 +1138,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivSched } `}>{ /* What: Controls Group Div Element. Why: Every row in this group (the conditional attachment, Daily Generator membership, cadence, weekdays, and holiday skip) describes "When it runs", which the Schedule modifier class styles. How: This wraps the subhead and the schedule rows below. */ }
+			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivSched } `}>{ /* What: Controls Group Div Element. Why: This group's rows describe "When it runs", which the Schedule modifier class styles. How: This wraps the subhead and the schedule rows below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>When it runs</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "When it runs". */ }
