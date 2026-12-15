@@ -148,7 +148,7 @@
 
 }
 
-.catNamHea { /* What: Category Name Heading. Why: The section's name is its heading and should never wrap. How: This sets it at heading size on one line, ending in an ellipsis when it runs out of room. */
+.catNamHea { /* What: Category Name Heading. Why: The section's name is its heading and should never wrap. How: This sets it at the body font size on one line, ending in an ellipsis when it runs out of room. */
 
 
 	font-size      : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */

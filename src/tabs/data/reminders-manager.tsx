@@ -54,8 +54,8 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  *
  * @summary
  * The Data tab's own Reminders section: RemManCom lists the visible reminders
- * as a collapsible, sortable row (ITE_SOR_ARR holds its sort options) whose
- * body is the shared schedule editor, with an add button above the list.
+ * as collapsible rows, sortable through ITE_SOR_ARR's options, each with
+ * the shared schedule editor as its body, and an add button above the list.
  * OptMatCom is the section's own Controls body, the participation matrix of
  * global reminder settings (one row per REM_MAT_ARR entry, whose
  * sub-explanations paiSubFun builds), with its own "Cancel"/"Save".
@@ -914,7 +914,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const addEdiFun = () => { // What: Add Edit Function. Why: "New reminder" needs to start a local draft reminder and immediately open its own editor, ensuring the main section is open too. How: This keeps any open row, builds the draft, then opens its row.
 
 
-		if ( newAddRef.current ) return; // What: Guard: Ignore Rapid Double-Click. Why: A second "New reminder" click while the first add hasn't been kept yet would spawn a stray extra reminder. How: This bails out while newAddRef already holds an ID.
+		if ( newAddRef.current ) return; // What: Rapid Click Guard. Why: A second "New reminder" click while the first add hasn't been kept yet would spawn a stray extra reminder. How: This bails out while newAddRef already holds an ID.
 
 
 

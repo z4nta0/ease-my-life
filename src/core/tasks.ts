@@ -1119,9 +1119,9 @@ function optForFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
  * @summary
  * The first date on/after tomorrow when tasRcdObj would naturally
  * appear again, honoring both its own schedule and its class's
- * weekend/holiday exclusions. Powers the "Skip until ..." action.
+ * weekend/holiday exclusions. Powers the "Skip until <date>?" confirmation.
  * resSkiBoo, when true, also skips any day before an already-active
- * skipUntil; it's off by default since the "Skip until ..." action
+ * skipUntil; it's off by default since the "Skip until <date>?" prompt
  * calls this to find the next natural occurrence to skip to, where the
  * current skipUntil must be ignored or it could never advance. A
  * caller describing when tasRcdObj will actually reappear must pass true.
@@ -1223,7 +1223,7 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
  * Will tasRcdObj show on Today, and if not, why and when will it?
  * Tells its causes apart because they mean different things to the user:
  * 'schedule' means the repeat rule simply doesn't land on today, and
- * nothing is wrong, it will appear on its own day; 'weekends'/
+ * nothing is wrong; it will appear on its own day; 'weekends'/
  * 'holidays' means tasRcdObj is due today but its own class's
  * participation switch hides it, which is surprising, especially for
  * a one-time task with no later occurrence of its own; 'skipUntil'

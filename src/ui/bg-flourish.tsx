@@ -561,7 +561,7 @@ function genSidFun ( gutWidNum : number, conHeiNum : number ) : FloIteTyp[] {
 
 
 
-	return plaGriFun( colCouNum, rowCouNum ).map( ( { colIndNum, isaBigBoo, rowIndNum }, iteIndNum ) => { // What: Placement Map Callback. Why: Every raw grid placement above still needs to become one fully-styled, renderable glyph item. How: This maps each { row, col, big } placement onto a { id, big, top, inset, symbol, size, opacity, rotate } item.
+	return plaGriFun( colCouNum, rowCouNum ).map( ( { colIndNum, isaBigBoo, rowIndNum }, iteIndNum ) => { // What: Placement Map Callback. Why: Every raw grid placement above still needs to become one fully-styled, renderable glyph item. How: This maps each { colIndNum, isaBigBoo, rowIndNum } placement onto a { bigBoo, ideStr, insNum, opaNum, rotNum, sizStr, symStr, topNum } item.
 
 
 		const isaOutBoo = colIndNum === colCouNum - 1;                                // What: Is-An Outer Boolean. Why: The bleed column needs a different band width than every full column. How: This checks whether the placement's own column is the last (bleed) one.
@@ -572,7 +572,7 @@ function genSidFun ( gutWidNum : number, conHeiNum : number ) : FloIteTyp[] {
 
 
 
-		return { // What: Placement Item Return. Why: Every raw grid placement needs to become one fully-styled, renderable item using all the values computed above. How: This builds the final { id, big, top, inset, symbol, size, opacity, rotate } object for this one glyph.
+		return { // What: Placement Item Return. Why: Every raw grid placement needs to become one fully-styled, renderable item using all the values computed above. How: This builds the final { bigBoo, ideStr, insNum, opaNum, rotNum, sizStr, symStr, topNum } object for this one glyph.
 
 
 			bigBoo : isaBigBoo,                                      // What: Big Boolean. Why: The rendering component needs to know whether this glyph claimed a 2x2 footprint. How: This carries the same isaBigBoo value computed above straight through.

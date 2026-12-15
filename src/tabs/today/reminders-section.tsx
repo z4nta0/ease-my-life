@@ -937,7 +937,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		const tasNamStr = ( draTasObj.name || '' ).trim(); // What: Task Name String. Why: An empty name is not a valid reminder and must not be committed. How: This trims draTasObj's own name, defaulting to an empty string when it has none.
 
 
-		if ( !tasNamStr || cmtTasRef.current ) return; // What: Guard: Ignore Rapid Double-Click. Why: Either the name is blank, or a commit is already in flight. How: This bails out of the whole commit when either condition holds.
+		if ( !tasNamStr || cmtTasRef.current ) return; // What: Blank Or In-Flight Commit Guard. Why: Either the name is blank, or a commit is already in flight. How: This bails out of the whole commit when either condition holds.
 
 
 

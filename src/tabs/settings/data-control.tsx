@@ -1276,7 +1276,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 
-				{ conResBoo ? ( // What: Reset Confirm Check. Why: An in-progress reset confirmation replaces the trigger with its own "Reset"/"Cancel" pair. How: This renders the confirm pair while conResBoo is true.
+				{ conResBoo ? ( // What: Reset Confirm Check. Why: An in-progress reset confirmation replaces the trigger with its own confirm buttons. How: This renders the confirm buttons while conResBoo is true.
 
 
 					<div
@@ -1285,7 +1285,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 						className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}
 
 						tabIndex={ -1 }
-					>{ /* What: Row Confirm Div Element. Why: The "Reset"/"Cancel" confirm pair needs its own grouping, replacing the single "Reset" trigger while confirmation is pending. How: This wraps the confirm's own "Reset" and "Cancel" buttons. Its leaving modifier swaps it back out once the confirm is cancelled, and it takes focus by script while a reset runs, so it sits out of the Tab order. */ }
+					>{ /* What: Row Confirm Div Element. Why: The confirm buttons need their own grouping, replacing the single "Reset" trigger while confirmation is pending. How: This wraps the confirm's own reset buttons (one, or two when signed in) and its "Cancel" button. Its leaving modifier swaps it back out once the confirm is cancelled, and it takes focus by script while a reset runs, so it sits out of the Tab order. */ }
 
 
 						<ButBasCom
