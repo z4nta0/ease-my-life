@@ -5,10 +5,9 @@
  * editor-slot.ts = Editor Slot
  *
  * @summary
- * The shared active-editor slot's release helper. The Today tab and the
- * Reminders section each keep one string slot naming the inline editor that
- * is open, and relEdiFun builds the updater that closes an editor without
- * clearing a slot a different editor has since claimed.
+ * The shared active-editor slot's release helper. relEdiFun builds the updater
+ * that closes an editor without clearing a slot a different editor has since
+ * claimed.
  *
  * Sections:
  *  - Helpers
@@ -57,7 +56,7 @@ const relEdiFun = ( relSloStr : string ) => ( curEdiStr : string | null ) => cur
 
 // #region Exports
 
-export { relEdiFun }; // What: Named Export. Why: Both the Today tab and the Reminders section release the slot the same way. How: This exports relEdiFun by name.
+export { relEdiFun }; // What: Named Export. Why: The slot release helper is this file's one public binding. How: This exports relEdiFun by name.
 
 // #endregion Exports
 

@@ -5,8 +5,7 @@
  * worker-ready.ts = Worker Ready
  *
  * @summary
- * The wait for the service worker to become ready, with a time limit, shared
- * by the notification path and the install probe.
+ * The wait for the service worker to become ready, with a time limit.
  *
  * Sections:
  *  - Helpers
@@ -28,10 +27,9 @@
  * @summary
  * Waits for the service worker to become ready, giving up after 3,000ms so a
  * page whose worker never activates isn't held back forever. It expects
- * navigator.serviceWorker and its ready promise to exist, which each caller
- * checks first. The 3,000ms is a behavior timeout, long enough for a worker
- * still activating to finish. A ready promise that rejects rejects this
- * promise too.
+ * navigator.serviceWorker and its ready promise to exist. The 3,000ms is a
+ * behavior timeout, long enough for a worker still activating to finish. A
+ * ready promise that rejects rejects this promise too.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -67,7 +65,7 @@ function waiWorFun () : Promise< ServiceWorkerRegistration | null > {
 
 // #region Exports
 
-export { waiWorFun }; // What: Named Export. Why: Notifications and the install probe both wait on the worker this way. How: This exports waiWorFun by name at the very end of the file.
+export { waiWorFun }; // What: Named Export. Why: The worker wait is this file's one public binding. How: This exports waiWorFun by name at the very end of the file.
 
 // #endregion Exports
 

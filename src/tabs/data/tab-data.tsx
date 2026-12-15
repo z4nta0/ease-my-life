@@ -111,7 +111,7 @@ const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Wh
  *
  * @summary
  * Every entry below shares this exact shape, passed as SorSelCom's own
- * options prop from TabDatCom's own sorBarDiv; none of the 10
+ * optLisArr prop from TabDatCom's own sorBarDiv; none of the 10
  * entries repeat these same fields' own boilerplate comments (see the
  * "Repeated-shape object literals" comment exception in CLAUDE.md).
  * Each entry's own trailing comment instead just names which specific
@@ -130,7 +130,7 @@ const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Wh
  *
 */
 
-const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditionals/Reminders/picker-card list needs one sort entry per supported key. How: This is passed as SorSelCom's own options prop in TabDatCom's own sorBarDiv.
+const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditionals/Reminders/picker-card list needs one sort entry per supported key. How: This is passed as SorSelCom's own optLisArr prop in TabDatCom's own sorBarDiv.
 
 
 	...SOR_SHA_OBJ.namArr, // What: Name Options Spread. Why: Name is the section list's own default sort. How: This spreads in the shared name pair.
@@ -301,7 +301,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const focInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Focused Input Reference. Why: The name input focuses itself via a ref callback (inline, below) instead of the plain autoFocus attribute, so it can pass preventScroll and avoid fighting the deliberate smooth scroll above. How: This is guarded by node identity so a later re-render of the same input doesn't refocus it repeatedly.
+	const focInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Focused Input Reference. Why: The name input focuses itself through RowHeaCom's ref callback instead of the plain autoFocus attribute, so it can pass preventScroll and avoid fighting the deliberate smooth scroll above. How: This is passed down as focInpRef, and RowHeaCom's callback guards on node identity so a later re-render of the same input doesn't refocus it repeatedly.
 
 
 
@@ -370,7 +370,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: Any later close of this same draft must not commit it twice. How: This records the draft being committed.
 
 
-		if ( newIteObj && newIteObj.id === draIteObj.id ) { // What: New Item Guard. Why: A brand-new item has to exist in the store before its edits can apply. How: This adds it under its own ID and clears the local new item.
+		if ( newIteObj && newIteObj.id === draIteObj.id ) { // What: New Item Guard. Why: A brand-new item has to exist with its picker (in the store, or in a draft picker's local items) before its edits can apply. How: This adds it under its own ID and clears the local new item.
 
 
 			if ( draPicBoo ) setDraIteArr( ( preIteArr ) => [ ...preIteArr, newIteObj ] ); // What: Draft Picker Add Branch. Why: A draft picker's new item joins its local items, not the store. How: This appends the new item to draIteArr.
@@ -1297,7 +1297,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-			<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: This tab's own kicker, brand link, title, and sub paragraphs all belong in one landmark. How: This wraps the kicker row, the header lead div, and the two sub paragraphs below. */ }
+			<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: This tab's own kicker, brand link, title, and sub paragraphs all belong in one header element. How: This wraps the kicker row, the header lead div, and the two sub paragraphs below. */ }
 
 
 				<div className={ cssModObj.kicRowDiv }>{ /* What: Kicker Row Div Element. Why: The kicker label and the help toggle belong on the same line. How: This wraps the kicker div and HelButCom below. */ }
@@ -1416,7 +1416,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 							...( conIteArr.length > 0 ? [ typEntFun( conIteArr.length, 'conditionals', 'Conditionals' ) ] : [] ), // What: Conditionals Entry Spread. Why: The "Conditionals" pill only shows once a conditional exists. How: This spreads in one entry from typEntFun, or nothing.
 
-							typEntFun( remCouNum, 'reminders', 'Reminders' ), // What: Reminders Entry Call. Why: The "Reminders" pill always shows. How: This is one entry for the Reminders section, built by typEntFun.
+							typEntFun( remCouNum, 'reminders', 'Reminders' ), // What: Reminders Entry Call. Why: The "Reminders" pill shows whenever the Type row does. How: This is one entry for the Reminders section, built by typEntFun.
 
 
 						]
