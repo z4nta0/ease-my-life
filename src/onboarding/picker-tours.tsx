@@ -13,7 +13,7 @@ import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon S
 import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each picker mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this picker's own icon/title/paragraphs/pills.
 import { ONB_ASP_ARR  } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set PIC_SAM_OBJ below indexes by ID. How: This is PIC_SAM_OBJ's own source array below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';               // What: Pickers Namespace Object. Why: A sample's day overrides become the drift values the item editor stores. How: This is called via PIC_NAM_OBJ.dayDriFun.
-import { SED_NAM_OBJ  } from '../state/seed.ts';                 // What: Seed Namespace Object. Why: The intro modal's own pill needs this picker's own mode label, not its raw mode key. How: This is looked up (MOD_DEF_OBJ) by picRcdObj's own mode to resolve modLabStr below.
+import { SED_NAM_OBJ  } from '../state/seed.ts';                 // What: Seed Namespace Object. Why: The intro modal's own pill needs this picker's own mode label, not its raw mode key. How: This is called as SED_NAM_OBJ.modLabFun with picRcdObj's own mode to resolve modLabStr below.
 import { useTouPhaFun } from './tour-phase.ts';                  // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
 
@@ -315,7 +315,7 @@ const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Save step. How: GuiTouCom shows its own "Back" button whenever this is true.
-	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The real click both creates the picker and ends the tour, so the tour must not advance on its own before that click happens. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
+	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The real click both creates the picker and ends the tour, so the tour must not advance on its own before that click happens. How: GuiTouCom disables the primary button ("Done" on this step) and only advances once the real target is clicked.
 	priStr : 'Done',                                  // What: Primary String. Why: This is every picker tutorial's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun instead of moving to a next step.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="forCreBut"]', // What: Selector String. Why: This step highlights the real "Create Picker" button. How: GuiTouCom spotlights whatever this selector matches.
