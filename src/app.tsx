@@ -27,7 +27,7 @@ import { TabTodCom    } from './tabs/today/tab-today.tsx';       // What: Tab To
 import { UpdNotCom    } from './ui/update-note.tsx';             // What: Update Note Component. Why: A new version waiting on work still under way is offered at the top of the open tab. How: This renders the note inside the main area.
 import { useAppStaFun } from './state/store.ts';                 // What: Use App State Function. Why: This is the entire state layer, the app's persisted state and the actions that mutate it. How: This is called once, seeded with a clean non-persisted state during the onboarding demo, otherwise loading the real persisted state.
 import { useEmlTouFun } from './state/tour-bus.ts';              // What: Use Ease-My-Life Tour Function. Why: The Welcome Tour needs to auto-open/close the rail while running, outside the user's own manual toggling. How: This is called once to subscribe to the shared tour event bus.
-import { useEscCanFun } from './ui/escape-cancel.ts';            // What: Use Escape Cancel Function. Why: The open rail drawer closes on Escape like every other layer. How: This registers the close handler on the shared escape stack.
+import { useEscCanFun } from './ui/escape-cancel.ts';            // What: Use Escape Cancel Function. Why: The open rail drawer closes on Escape. How: This registers the close handler on the shared escape stack.
 import { useRaiFocFun } from './ui/rail-focus.ts';               // What: Use Rail Focus Function. Why: A keyboard-focused pill at a rail's edge would stay half clipped. How: This is called once below to keep focused rail controls in view.
 import { useRaiWheFun } from './ui/rail-wheel.ts';               // What: Use Rail Wheel Function. Why: The pill rails scroll sideways, which a mouse wheel can't do on its own. How: This is called once in AppRooCom.
 import { useSynRunFun } from './state/sync-run.ts';              // What: Use Sync Run Function. Why: Paid sync runs from the app root, beside the state it syncs. How: This is called once, after useAppStaFun.
@@ -181,7 +181,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 			const navCurEle = navEleRef.current; // What: Nav Current Element. Why: This gives a stable local reference to the live nav DOM node for this measurement pass. How: This is read once from navEleRef.current and reused for the querySelector and rect calls below.
 
 
-			if ( !navCurEle ) return; // What: Nav Missing Guard. Why: The ref may not be attached yet, such as before the first render commits. How: This bails out of the measurement early when there is no nav element to measure against.
+			if ( !navCurEle ) return; // What: Nav Missing Guard. Why: The ref's type allows null, so the guard narrows it before it is used. How: This bails out of the measurement early when there is no nav element to measure against.
 
 
 
@@ -585,7 +585,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-	useEscCanFun( modLayBoo, cloRaiFun ); // What: Use Escape Cancel Function Call. Why: Escape should close the open drawer layer, as it closes any other modal layer. How: This registers cloRaiFun on the escape stack while modLayBoo is true.
+	useEscCanFun( modLayBoo, cloRaiFun ); // What: Use Escape Cancel Function Call. Why: Escape should close the open drawer layer. How: This registers cloRaiFun on the escape stack while modLayBoo is true.
 
 	// #endregion Rail Drawer Layer
 

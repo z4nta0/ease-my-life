@@ -19,7 +19,7 @@ import { useFocHanFun } from './focus-handoff.ts'; // What: Use Focus Handoff Fu
  * editor-footer.tsx = Editor Footer
  *
  * @summary
- * The "Delete"/"Cancel"/"Save" row that ends a reminder editor.
+ * The "Delete"/"Cancel"/"Save" row that ends an editor, such as a reminder's.
  *
  * Sections:
  *  - Components
@@ -41,10 +41,10 @@ type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claModObj?
  * EdiFooCom = Editor Footer Component
  *
  * @summary
- * The "Cancel"/"Save"/"Delete" footer for a reminder's editor. "Delete" is
- * confirm-gated inline, morphing just this footer row while the schedule
- * editor above stays intact. "Cancel" and "Save" call the handlers the footer
- * is given.
+ * The "Cancel"/"Save"/"Delete" footer for an editor, such as a reminder's.
+ * "Delete" is confirm-gated inline, morphing just this footer row while the
+ * editor above it stays intact. "Cancel" and "Save" call the handlers the
+ * footer is given.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -58,8 +58,8 @@ type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claModObj?
  *                            classes, defaulting to this file's own.
  * @param props.delMesStr   - Delete Message String: The confirm's question,
  *                            defaulting to "Delete this reminder?".
- * @param props.isaNewBoo   - Is-A New Boolean: Whether the task is a
- *                            brand-new, not-yet-kept reminder, which shows no
+ * @param props.isaNewBoo   - Is-A New Boolean: Whether the edited record is a
+ *                            brand-new, not-yet-kept one, which shows no
  *                            "Delete" button.
  * @param props.onCanTasFun - On Cancel Task Function: Called on "Cancel" or
  *                            Escape.
@@ -167,10 +167,10 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 			className={ claModObj.ediFooDiv }
 
 			data-element-name-hook='ediFooDiv'
-		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional "Delete" button (suppressed for a brand-new reminder) plus the "Cancel"/"Save" actions. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional "Delete" button (suppressed for a brand-new record) plus the "Cancel"/"Save" actions. Its data-element-name-hook is read by help mode. */ }
 
 
-			{ !isaNewBoo && ( bloDelEle ?? ( // What: Delete Visibility Check. Why: A brand-new, not-yet-kept reminder has nothing to delete yet, only to discard via "Cancel", and a caller may refuse a delete with its own explained stand-in. How: This renders nothing for a new reminder, otherwise bloDelEle when given, or else the "Delete" button.
+			{ !isaNewBoo && ( bloDelEle ?? ( // What: Delete Visibility Check. Why: A brand-new, not-yet-kept record has nothing to delete yet, only to discard via "Cancel", and a caller may refuse a delete with its own explained stand-in. How: This renders nothing for a new record, otherwise bloDelEle when given, or else the "Delete" button.
 
 
 				<ButBasCom
