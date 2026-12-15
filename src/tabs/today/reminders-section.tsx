@@ -667,7 +667,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-		rmvActRef.current = rmvActFun; // What: Remove Action Stage Call. Why: The card's own collapse-out animation must finish before the actual removal runs. How: This stages rmvActFun, which rmvActRef reads on the card's own onAniEndFun.
+		rmvActRef.current = rmvActFun; // What: Remove Action Stage Call. Why: The card's own collapse-out animation must finish before the actual removal runs. How: This stores rmvActFun in rmvActRef, which the card's own onAniEndFun reads once that animation ends.
 
 		setRmvIdeStr( leaTasObj.id ); // What: Removal Stage Call. Why: The card must play its own collapse-out animation before the staged action actually runs, on that card's own onAniEndFun. How: This stages leaTasObj's own ID as the currently-removing card.
 

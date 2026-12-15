@@ -1,14 +1,6 @@
 
 
 
-// #region Imports
-
-import React from 'react'; // What: React. Why: ModHinCom is a React component. How: This is the default import the JSX runtime pairs with, used for its element and fragment types.
-
-// #endregion Imports
-
-
-
 /**
  * mode-hint.tsx = Mode Hint
  *
@@ -124,7 +116,7 @@ function ModHinCom ( { hinClaStr, hinTagStr, hinTexAny, hooNamStr } : MhcProTyp 
 
 // #region Exports
 
-export { ModHinCom }; // What: Named Export. Why: The picker, Data, and Stats views import this component by name. How: This exports ModHinCom by name.
+export { ModHinCom }; // What: Named Export. Why: A mode's hint is rendered through this component. How: This exports ModHinCom by name.
 
 // #endregion Exports
 

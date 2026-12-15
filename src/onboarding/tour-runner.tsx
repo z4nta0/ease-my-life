@@ -70,7 +70,7 @@ type TouSteTyp = { // What: Tour Step Type. Why: Every guided tour is a list of 
 	rhsBoo?    : boolean;         // What: Row Horizontal Scroll Boolean. Why: A target in a horizontally scrolling row isn't reached by vertical scrolling. How: This scrolls it into view horizontally once found.
 	runFun?    : () => void;      // What: Run Function. Why: A step can perform a real action as it advances. How: This runs when the primary button is clicked, before advancing.
 	selStr     : string;          // What: Selector String. Why: Each step spotlights its target. How: This selector list names the element or elements to highlight.
-	solBoo?    : boolean;         // What: Solo Boolean. Why: A standalone tip isn't part of a step sequence. How: This hides the step counter and "Back".
+	solBoo?    : boolean;         // What: Solo Boolean. Why: A standalone tip isn't part of a step sequence. How: This hides the step counter and the "Skip" and "Back" buttons.
 	stbBoo?    : boolean;         // What: Scroll-To-Bottom Boolean. Why: A target near the page bottom should land there. How: This scrolls its scroller to the bottom instead of centering it.
 	sttBoo?    : boolean;         // What: Scroll-To-Top Boolean. Why: A target at the very top of its page should land there. How: This scrolls its scroller to the top instead of centering it.
 	tabStr?    : string;          // What: Tab String. Why: A step's target lives on one tab. How: The tour switches to this tab before showing the step.
@@ -230,7 +230,7 @@ const isaDocFun = ( curScrEle : Element ) : boolean => curScrEle === document.sc
  * @summary
  * How much top space a tour reserves when the coach fits neither above nor
  * below its target: the coach's own height plus a fixed gap, so the coach
- * always has room.
+ * has room.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -428,7 +428,7 @@ const coaLayFun = ( curRecObj : { height : number, left : number, top : number }
 
 	const coaLefNum = Math.max( rhyPixFun( 'm01' ), Math.min( curRecObj.left, vieWidNum - coaWidNum - rhyPixFun( 'm01' ) ) ); // What: Coach Left Number. Why: The coach must never sit flush against either viewport edge. How: This clamps the target's own left edge between a small-step margin and the coach's own width from the right edge. // Vertical Rhythm Base Minus 1 = 11px
 	const safTopNum = safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' );                                                 // What: Safe Top Number. Why: The "flip above" branch below must not let the coach rise above the coach's own exclusion floor. How: This calls safTopFun in coach mode (always 0) plus a fixed small-step margin. // Vertical Rhythm Base Minus 1 = 11px
-	const aboTopNum = Math.max( curRecObj.top - rhyPixFun( 'bas' ) - coaHeiNum, safTopNum );                                  // What: Above Top Number. Why: The above placement needs its own top edge. How: This places the coach a base step above the target, clamped down to safTopNum so it never rises past the safe floor. // Vertical Rhythm Base ~= 14.572px
+	const aboTopNum = Math.max( curRecObj.top - rhyPixFun( 'bas' ) - coaHeiNum, safTopNum );                                  // What: Above Top Number. Why: The above placement needs its own top edge. How: This places the coach a base step above the target, with a top of at least safTopNum so it never rises past the safe floor. // Vertical Rhythm Base ~= 14.572px
 	const belTopNum = curRecObj.top + curRecObj.height + rhyPixFun( 'bas' );                                                  // What: Below Top Number. Why: The below placement needs its own top edge. How: This places the coach a base step under the target's own bottom edge. // Vertical Rhythm Base ~= 14.572px
 
 
@@ -624,9 +624,10 @@ type CacProTyp = { // What: Coach Card Component Props Type. Why: CoaCarCom is d
  * and the "Skip", "Back", and primary buttons. GuiTouCom draws it twice from
  * the same step, as the hidden off-screen clone whose height is measured and
  * as the real coach, so the two can never differ in content. The clone has
- * its buttons left inert and a plain disabled primary button, while the real
- * coach wires them up and wraps a disabled primary button in an info tip. A
- * solo step hides the progress line and the "Skip" and "Back" buttons.
+ * its buttons left inert (and, for a cirBoo step, a plain disabled primary
+ * button), while the real coach wires them up (and, for a cirBoo step, wraps
+ * a disabled primary button in an info tip). A solo step hides the progress
+ * line and the "Skip" and "Back" buttons.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -742,7 +743,7 @@ function CoaCarCom ( { carClaStr, carStyObj, curSteNum, curSteObj, isaMeaBoo, on
 					<button
 						className={ cssModObj.touNexBut }
 
-						disabled={ isaMeaBoo ? curSteObj.cirBoo : undefined }
+						disabled={ isaMeaBoo ? curSteObj.cirBoo : undefined } // What: Disabled Attribute. Why: The measurer's copy has to read as disabled exactly when the real coach would show a disabled primary button. How: This is curSteObj.cirBoo on the measurer and undefined on the real coach, where this branch's button is clickable.
 
 						onClick={ onPriCoaFun }
 					>{ priLabStr }</button> // What: Tour Next Button Element. Why: A step without cirBoo needs a real, clickable way to advance, and the measurer needs its own inert copy, disabled exactly when the real one would be. How: This renders priLabStr, calls onPriCoaFun on click, and disables itself on the measurer when curSteObj.cirBoo is true.
@@ -1172,7 +1173,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 	// #region Step And Action Refs
 
-	const curSteRef = React.useRef( curSteObj ); // What: Current Step Reference. Why: Blocking every click during a tour except the coach card and the current step's own highlighted target(s) needs a listener that only needs to exist for as long as this component is mounted, without re-attaching per step. How: This is read fresh on every click rather than closed over stale, since curSteObj is re-evaluated fresh on every render.
+	const curSteRef = React.useRef( curSteObj ); // What: Current Step Reference. Why: Blocking an off-target click during a tour needs a listener that only needs to exist for as long as this component is mounted, without re-attaching per step. How: This is read fresh on every click rather than closed over stale, since curSteObj is re-evaluated fresh on every render.
 
 
 	curSteRef.current = curSteObj; // What: Current Step Reference Sync. Why: The click-guard effect below reads this ref on every real click, so it must always reflect the latest render's curSteObj, not a stale closure. How: This assigns curSteObj into curSteRef.current on every render.
@@ -1336,7 +1337,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-	React.useEffect( () => { // What: Click Guard Setup Effect. Why: Every click during a tour must be blocked except the coach card and the current step's own highlighted target(s), otherwise the user could click straight through the dim to whatever is actually underneath (delete a picker, jump to an unrelated tab, etc.) and desync the tour from the real app state. How: This attaches 3 capture-phase document listeners once for this component's own mounted lifetime and tears them down on unmount.
+	React.useEffect( () => { // What: Click Guard Setup Effect. Why: Every click during a tour must be blocked except the coach card, the skip link, a pass-through element, or the step's highlighted targets, otherwise the user could click straight through the dim to whatever is actually underneath (delete a picker, jump to an unrelated tab, etc.) and desync the tour from the real app state. How: This attaches 3 capture-phase document listeners once for this component's own mounted lifetime and tears them down on unmount.
 
 
 		// #region Guard Handlers
