@@ -86,7 +86,7 @@ const TIP_URL_STR = import.meta.env.VITE_TIP_URL || null; // What: Tip URL Strin
 
 // #region Exports
 
-export { APP_VER_STR, EUR_WAR_STR, SYN_PRI_STR, TAB_LAB_OBJ, TAB_OBJ_ARR, TIP_URL_STR }; // What: Named Exports. Why: The app's build, address, price, and tab constants are set once and shared by the whole app. How: This exports those constants by name.
+export { APP_VER_STR, EUR_WAR_STR, SYN_PRI_STR, TAB_LAB_OBJ, TAB_OBJ_ARR, TIP_URL_STR }; // What: Named Exports. Why: The app's build version, warning copy, sync price, tab, and tip address constants are set once and shared by the whole app. How: This exports those constants by name.
 
 // #endregion Exports
 

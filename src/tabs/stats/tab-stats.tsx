@@ -9,7 +9,7 @@ import React     from 'react';                  // What: React. Why: This is the
 
 import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';  // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';         // What: Cadence Namespace Object. Why: A cadence-scoped picker's run gaps need relabeling into real period words instead of raw day counts. How: This is called via CAD_NAM_OBJ.uniWorFun to turn a day/period count into "week"/"month"/"year" wording.
-import { CarSurCom    } from '../../ui/card-surface.tsx';     // What: Card Surface Component. Why: Every stat card on this page shares the same rounded container chrome. How: This wraps each headline/breakdown/heatmap block rendered below.
+import { CarSurCom    } from '../../ui/card-surface.tsx';     // What: Card Surface Component. Why: Every stat card on this page shares the same rounded container chrome. How: This wraps the contents of each headline, breakdown, ranking, and summary card rendered below.
 import { DAY_MIL_NUM  } from '../../utils/date.ts';           // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
 import { dayGapFun    } from '../../utils/date.ts';           // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
 import { exiGroFun    } from '../../state/filter-values.ts';  // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
@@ -25,7 +25,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip 
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built the same way on every tab. How: This builds one entry per mode in use for the rail's entry list.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens, and read for the default drift band, DEF_EAS_OBJ.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
 import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every Conditionals, Reminders, and picker box below.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
@@ -363,7 +363,7 @@ function relWheFun ( wheIsoStr : string ) : string {
 
 
 
-	return wheDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Short Label Return. Why: The Reminders breakdown's "Recent" rows and the Reminders summary's rows each need one compact, consistently-shaped date label. How: This formats wheDatObj as "weekday, month day" using the locale formatter.
+	return wheDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Short Label Return. Why: A reminder's completion time reads best as one compact, consistently shaped date label. How: This formats wheDatObj as "weekday, month day" using the locale formatter.
 
 
 }
@@ -897,7 +897,7 @@ function MetPilCom ( { actKeyStr, onPicMetFun, pilMetArr, ref, tabLabStr } : Mpc
 			data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
 
 			aria-label={ tabLabStr }
-			role={ tabLabStr ? 'tablist' : undefined }
+			role={ tabLabStr ? 'tablist' : undefined } // What: Tab List Role Attribute. Why: A pill row is a tab list only when it has a tab label. How: This is 'tablist' while tabLabStr is set and left off otherwise.
 		>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across the metrics in pilMetArr. How: This renders one pill per entry in pilMetArr. */ }
 
 
@@ -914,7 +914,7 @@ function MetPilCom ( { actKeyStr, onPicMetFun, pilMetArr, ref, tabLabStr } : Mpc
 					type='button'
 
 					aria-selected={ tabLabStr ? actKeyStr === pilCurObj.keyStr : undefined } // What: Pill Selected Attribute. Why: A pill in a tab list needs to say whether it is the selected tab. How: This reads whether it is the showing metric's pill, and is left off when the row is no tab list.
-					role={ tabLabStr ? 'tab' : undefined }
+					role={ tabLabStr ? 'tab' : undefined } // What: Tab Role Attribute. Why: A pill in a tab list is a tab. How: This is 'tab' while tabLabStr is set and left off otherwise.
 
 					onClick={ () => onPicMetFun( pilCurObj.keyStr ) }
 				>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This calls onPicMetFun with this pill's own key when clicked. */ }
@@ -2018,7 +2018,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const remRowArr = React.useMemo( () => ( // What: Reminder Row Array Memo. Why: Every reminder-shaped card below shares this one type/hidden/range-filtered view of the reminder completion log. How: This keeps only rows whose own type opts into Stats, whose own task isn't hidden, and whose own completion date is inside the active range. // Reminder rows for the active range.
+	const remRowArr = React.useMemo( () => ( // What: Reminder Row Array Memo. Why: Most reminder-shaped cards below share this one type/hidden/range-filtered view of the reminder completion log. How: This keeps only rows whose own type opts into Stats, whose own task isn't hidden, and whose own completion date is inside the active range. // Reminder rows for the active range.
 
 
 		( staAppObj.reminderLog || [] ) // What: Reminder Log Source. Why: The chain below starts from the raw completion log. How: This falls back to an empty array for a fresh install.
@@ -3389,7 +3389,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<React.Fragment>{ /* What: Conditionals Fragment. Why: This groups the headline row and the breakdown card without adding an extra DOM wrapper of its own. How: This wraps those two sibling blocks. */ }
 
 
-								<div className={ cssModObj.staRowDiv }>{ /* What: Stat Row Div Element. Why: The four Conditionals headline numbers share the same row layout as every other scope's own headline cards. How: This renders one CarSurCom per headline number. */ }
+								<div className={ cssModObj.staRowDiv }>{ /* What: Stat Row Div Element. Why: The four Conditionals headline numbers share the same row layout as every other scope's own headline cards. How: This renders one HeaCarCom per headline number. */ }
 
 
 									<HeaCarCom
@@ -3437,7 +3437,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									<RanHeaCom
 										kicTexStr='Conditionals breakdown'
 										ranDirStr={ conSorStr }
-										sorLabStr={ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }
+										sorLabStr={ conSorStr === 'desc' ? 'High → Low' : 'Low → High' } // What: Sort Label String. Why: The toggle names the current direction in words. How: This is "High → Low" while conSorStr is 'desc' and "Low → High" otherwise.
 
 										onTogSorFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 									/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
@@ -3628,7 +3628,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ isaRemBoo ? ( // What: Reminders Headline Check. Why: The Reminders scope's own headline cards are shaped differently from a pick-based scope's. How: This renders the Reminders-shaped set while isaRemBoo is true, the pick-shaped set otherwise.
 
 
-								<React.Fragment>{ /* What: Reminders Headline Fragment. Why: The 4 Reminders-shaped headline cards need grouping without an extra DOM wrapper. How: This wraps those 4 CarSurCom elements. */ }
+								<React.Fragment>{ /* What: Reminders Headline Fragment. Why: The 4 Reminders-shaped headline cards need grouping without an extra DOM wrapper. How: This wraps those 4 HeaCarCom elements. */ }
 
 
 									<HeaCarCom
@@ -3672,7 +3672,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							) : ( // What: Pick Headline Branch. Why: Every non-Reminders scope needs the pick-shaped headline cards instead. How: This renders the else branch, taken while isaRemBoo is false.
 
 
-								<React.Fragment>{ /* What: Pick Headline Fragment. Why: The 4 pick-shaped headline cards need grouping without an extra DOM wrapper. How: This wraps those 4 CarSurCom elements. */ }
+								<React.Fragment>{ /* What: Pick Headline Fragment. Why: The 4 pick-shaped headline cards need grouping without an extra DOM wrapper. How: This wraps those 4 HeaCarCom elements. */ }
 
 
 									<HeaCarCom
@@ -3877,7 +3877,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<RanHeaCom
 									kicTexStr='Reminders breakdown'
 									ranDirStr={ remSorStr }
-									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' ) }
+									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' ) } // What: Sort Label String. Why: The toggle names the current direction in words, dated for the "Recent" metric. How: This reads "Newest → Oldest" or "Oldest → Newest" for "Recent", and "High → Low" or "Low → High" for the others, by remSorStr.
 
 									onTogSorFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 								/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
@@ -4103,7 +4103,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<RanHeaCom
 								kicTexStr='Pick breakdown'
 								ranDirStr={ sorDirStr }
-								sorLabStr={ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }
+								sorLabStr={ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' } // What: Sort Label String. Why: The toggle names the current direction in words. How: This is "High → Low" while sorDirStr is 'desc' and "Low → High" otherwise.
 
 								onTogSorFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 							/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
