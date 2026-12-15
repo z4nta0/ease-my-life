@@ -66,11 +66,9 @@ import type { TasRcdTyp } from './data-model.ts'; // What: Task Record Type. Why
  *
  * The exported TAS_NAM_OBJ namespace object's own property names match
  * this file's own internal implementations exactly (defTasFun,
- * isaDueFun, nexEliFun, ...), swept across every consumer at once the
- * same way cadence.ts's own CAD_NAM_OBJ was (see CLAUDE.md's Exported
- * namespace objects rule), so a caller's TAS_NAM_OBJ.propName traces
- * straight back to the function it calls. Only the persisted task
- * fields above stay unrenamed, since they live in saved user data.
+ * isaDueFun, nexEliFun, ...), so a caller's TAS_NAM_OBJ.propName traces
+ * straight back to the function it calls. Only the persisted task fields
+ * above keep their plain names, since they live in saved user data.
  *
  * Sections:
  *  - Types
@@ -221,9 +219,8 @@ const eveNthFun = ( nthValNum : number, uniCouNum : number ) : boolean => nthVal
  * non-1 starting example), every other kind defaults to 1 ("every
  * week/month/year", the only behavior any of them had before this
  * field applied to them). This matters for any caller that constructs
- * a weekly/monthly/annual task directly with no explicit interval
- * (onboarding samples, help/sample-data.ts), not just the interactive
- * editor.
+ * a weekly/monthly/annual task directly with no explicit interval, not
+ * just the interactive editor.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -244,11 +241,11 @@ const eveNthFun = ( nthValNum : number, uniCouNum : number ) : boolean => nthVal
 function defTasFun ( tasInpObj : Partial< TasRcdTyp > = {} ) : TasRcdTyp {
 
 
-	const curDatObj = new Date(); // What: Current Date Object. Why: Every date-based default below (daysOfWeek, dayOfMonth, nthWeekday, month, day, plus the onceDate/anchor/createdAt calls to curIsoFun) falls back to today's own value when tasInpObj has nothing set. How: This is read once and reused across the whole return object below.
+	const curDatObj = new Date(); // What: Current Date Object. Why: The weekday, day-of-month, month, and day defaults all fall back to today's own value when tasInpObj has nothing set. How: This is read once and reused by each of those defaults in the return object below.
 
 
 
-	return { // What: Default Task Object Return. Why: Every caller (a brand new draft, an onboarding sample, a persisted record passing back through this function) needs this exact same fully-backfilled shape. How: This builds the object below from tasInpObj's own existing fields, falling back to curDatObj/curIsoFun wherever one is missing.
+	return { // What: Default Task Object Return. Why: The record has to carry every field a task needs, whatever the input holds. How: This builds the object below from tasInpObj's own existing fields, falling back to curDatObj/curIsoFun wherever one is missing.
 
 
 		anchor     : tasInpObj.anchor || curIsoFun(),                                                       // What: Anchor. Why: Weekly/interval/monthly/annual all count their own "every N" cadence from this date. How: This keeps tasInpObj's own anchor when given, otherwise defaults to today via curIsoFun.
@@ -486,8 +483,8 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
  * dueTodFun = Due Today Function
  *
  * @summary
- * Every task/reminder due on cheDatObj, in a stable order (one-time
- * first, then newest-added). Hidden tasks (see the migrate.ts migStaFun()
+ * Every task/reminder due on cheDatObj, sorted (one-time first, then
+ * newest-added). Hidden tasks (see the migrate.ts migStaFun()
  * comment on the hidden flag) are excluded here, so a caller never has to
  * filter them out separately.
  *
@@ -511,9 +508,9 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 function dueTodFun ( tasLisArr : TasRcdTyp[], cheDatObj : Date = new Date() ) : TasRcdTyp[] {
 
 
-	return ( tasLisArr || [] ) // What: Due Today Return. Why: The caller needs the due, non-hidden subset in a stable, predictable order. How: This filters out hidden and not-due entries, then sorts one-time first, newest-added first within each group.
+	return ( tasLisArr || [] ) // What: Due Today Return. Why: The caller needs the due, non-hidden subset in a predictable order. How: This filters out hidden and not-due entries, then sorts one-time first, newest-added first within each group.
 		.filter( ( curTasObj ) => !curTasObj.hidden && isaDueFun( curTasObj, cheDatObj ) ) // What: Due Filter. Why: Only a non-hidden, currently-due task belongs in this list at all. How: This keeps only entries where hidden is falsy and isaDueFun returns true.
-		.sort( ( tasOneObj, tasTwoObj ) => { // What: Stable Sort. Why: One-time tasks read as more urgent than recurring ones, and within either group, the most recently added should surface first. How: This compares the 2 records' own repeat/createdAt fields below.
+		.sort( ( tasOneObj, tasTwoObj ) => { // What: Urgency Sort. Why: One-time tasks read as more urgent than recurring ones, and within either group, the most recently added should surface first. How: This compares the 2 records' own repeat/createdAt fields below.
 
 
 			if ( tasOneObj.repeat === 'once' && tasTwoObj.repeat !== 'once' ) return -1; // What: One-First Case Return. Why: A one-time task always outranks a recurring one. How: This returns -1 (tasOneObj first) when only tasOneObj is 'once'.
@@ -1388,13 +1385,13 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 
 // #region Exports
 
-const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import this one namespace object rather than several individual named exports. How: This maps each of this file's public functions onto an external property name matching its internal name exactly, so external and internal names never drift apart.
+const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import this one namespace object rather than several individual named exports. How: This maps each of this file's public functions onto an external property name matching its internal name exactly, so each external name reads the same as its internal one.
 
 
 	curIsoFun : curIsoFun, // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
 	defOptFun : defOptFun, // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun : defTasFun, // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.
-	dueTodFun : dueTodFun, // What: Due Today Function. Why: Callers need the due, non-hidden, stably-sorted task list by this exact name. How: This exports dueTodFun under its own matching name.
+	dueTodFun : dueTodFun, // What: Due Today Function. Why: Callers need the due, non-hidden, sorted task list by this exact name. How: This exports dueTodFun under its own matching name.
 	isaDonFun : isaDonFun, // What: Is-A Done Function. Why: Callers check whether a task's own occurrence is already completed by this exact name. How: This exports isaDonFun under its own matching name.
 	isaDueFun : isaDueFun, // What: Is-A Due Function. Why: Callers check whether a task is due on a given date by this exact name. How: This exports isaDueFun under its own matching name.
 	isaFulFun : isaFulFun, // What: Is-A Full Function. Why: A one-time task counts as finished once it has been completed, on whichever day. How: This exports isaFulFun under its own matching name.

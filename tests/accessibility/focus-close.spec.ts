@@ -131,7 +131,7 @@ async function neiPaiFun ( curPagObj : Page, firNamStr : string, secNamStr : str
 
 
 
-	return neiRemFun( curPagObj, firNamStr ); // What: Neighbor Lookup Return. Why: The caller clicks within the first card and checks the neighbor's focus. How: This returns the card locator, its index, and the neighbor's label.
+	return neiRemFun( curPagObj, firNamStr ); // What: Neighbor Lookup Return. Why: The checks need the first card, its place among the due cards, and its neighbor's label. How: This returns the card locator, its index, and the neighbor's label.
 
 
 }

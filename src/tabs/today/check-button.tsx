@@ -13,11 +13,11 @@ import { IcoSvgCom } from '../../ui/icon.tsx'; // What: Icon SVG Component. Why:
  * check-button.tsx = Check Button
  *
  * @summary
- * The done-toggle check button a card opens with: a round button with a
- * press ripple that shows a checkmark once its card is done, and that toggles
- * the card without the card's own row click firing too. Each caller hands in
- * its own module's classes and the name of what the button marks. It holds no
- * state.
+ * The done-toggle check button a card opens with: a checkbox-styled button
+ * with a ripple span, which shows a checkmark once its card is done, and that
+ * toggles the card without the card's own row click firing too. Each caller
+ * hands in its own module's classes and the name of what the button marks. It
+ * holds no state.
  *
  * Sections:
  *  - Components

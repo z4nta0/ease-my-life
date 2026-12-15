@@ -5,9 +5,8 @@
  * live-project.ts = Live Project
  *
  * @summary
- * The ID of the real Firebase project the production app and its Netlify
- * Functions talk to, shared by the app's Firebase configuration, the admin
- * sign-in, and the security suite's address check. It lives apart from
+ * The ID of the real Firebase project the production app talks to, shared
+ * by the app, its Netlify Functions, and the tests. It lives apart from
  * constants.ts because it has no imports and reads no build-time values, so
  * a bundled function and a script under Node's own runner can load it too.
  *

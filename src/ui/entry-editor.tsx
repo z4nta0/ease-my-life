@@ -13,7 +13,7 @@ import { CAD_NAM_OBJ } from '../core/cadence.ts';   // What: Cadence Namespace O
 import { ChrRowCom   } from './ease-rows.tsx';      // What: Charge Row Component. Why: An ease item's full-charge row, "Fill" or "Refill", is shared with the conditional controls. How: This is rendered once per direction, inside EntEdiCom's ease rows.
 import { EasRowCom   } from './ease-rows.tsx';      // What: Ease Row Component. Why: An ease item's "Soonest"/"Latest" bound rows are shared with the conditional controls. How: This is rendered once per ease bound, inside EntEdiCom's ease rows.
 import { EdiFooCom   } from './editor-footer.tsx';  // What: Editor Footer Component. Why: The item editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered at the bottom of EntEdiCom, with the item editor's own classes and blocked "Delete" tip.
-import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
+import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as the label of the InfTipCom built in eurTipEle.
 import { InfTipCom   } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
 import { NonRowCom   } from './ease-rows.tsx';      // What: None Row Component. Why: A random item's "No weight" row is shared with the conditional controls. How: This is rendered in place of the weight stepper when the item's picker is random.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling constant.
@@ -347,17 +347,13 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					 * entry-editor.tsx = Ease Direction Split
 					 *
 					 * @summary
-					 * data-ease-up-active/data-ease-down-active (on each ease
-					 * row) let help mode tell the two directions apart (see
-					 * the help catalogs' itemChargeRangeUp/Down), split by
-					 * direction rather than one shared marker, since
-					 * "Soonest"/"Latest"/"Fill" (ease-up) and
-					 * "Shortest"/"Longest"/"Refill" (ease-down) get entirely
-					 * different tip copy, not just relabeled headings.
-					 * FilButCom (fill-button.tsx) has no identity of its own
-					 * to distinguish it by, and it only renders for one
-					 * direction at a time, so nothing else marks exactly "this
-					 * direction's ease rows".
+					 * The rows below carry which direction they belong to
+					 * (isaDowBoo), so help mode can tell the two directions
+					 * apart (see the help catalogs' itemChargeRangeUp and
+					 * itemChargeRangeDown): "Soonest", "Latest", and "Fill"
+					 * (ease-up) and "Shortest", "Longest", and "Refill"
+					 * (ease-down) get entirely different tip copy, not just
+					 * relabeled headings.
 					 *
 					 * @author z4nta0 <https://github.com/z4nta0>
 					 *
@@ -460,7 +456,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						>{ /* What: Editor Label Component. Why: The label and the live weight subtitle read as one stacked cluster, the subtitle refreshing with a fade whenever the weight changes. How: This renders the label "Weight" and a subtitle of one of two phrasings depending on whether item.weight is the baseline 1, keyed by weight. */ }
 
 
-							{ iteDatObj.weight === 1 ? <><strong>baseline</strong> pick chance</> : <><strong>{ iteDatObj.weight }×</strong> more likely than w1</> }
+							{ iteDatObj.weight === 1 ? <><strong>baseline</strong> pick chance</> : <><strong>{ iteDatObj.weight }×</strong> more likely than w1</> }{ /* What: Weight Subtitle Choice. Why: The subtitle should say whether the item's weight is the baseline or a multiple of it. How: This shows "baseline pick chance" while the weight is 1 and the multiple otherwise. */ }
 
 
 						</EdiLabCom>
@@ -513,7 +509,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						>{ /* What: Editor Label Component. Why: The label and the live boost subtitle read as one stacked cluster, the subtitle refreshing with a fade between its boosted and unboosted text. How: This renders the label "Boost" and a subtitle of one of two phrasings depending on whether item.value is currently positive. */ }
 
 
-							{ ( iteDatObj.value || 0 ) > 0 ? <><strong>+{ iteDatObj.value }</strong> to weight, resets when picked</> : <><strong>no bonus</strong> to weight, increases when not picked</> }
+							{ ( iteDatObj.value || 0 ) > 0 ? <><strong>+{ iteDatObj.value }</strong> to weight, resets when picked</> : <><strong>no bonus</strong> to weight, increases when not picked</> }{ /* What: Boost Subtitle Choice. Why: The subtitle should say whether the item currently carries a boost. How: This shows the boost amount while the value is above 0 and "no bonus" otherwise. */ }
 
 
 						</EdiLabCom>
@@ -554,7 +550,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					>{ /* What: Editor Label Component. Why: The label and the live eligibility subtitle read as one stacked cluster, both fading when the item's own state flips. How: This renders the heading and a subtitle of one of two phrasings depending on item.vacation, each keyed so the flip fades. */ }
 
 
-						{ iteDatObj.vacation ? <><strong>not eligible</strong> to be picked</> : <><strong>eligible</strong> to be picked</> }
+						{ iteDatObj.vacation ? <><strong>not eligible</strong> to be picked</> : <><strong>eligible</strong> to be picked</> }{ /* What: Eligibility Subtitle Choice. Why: The subtitle should say whether the item can currently be picked. How: This shows "not eligible" while the item is on vacation and "eligible" otherwise. */ }
 
 
 					</EdiLabCom>

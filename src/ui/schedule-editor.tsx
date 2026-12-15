@@ -41,8 +41,9 @@ import type { TodVisTyp } from '../core/tasks.ts';      // What: Today Visibilit
  * A reminder's own schedule editor, shared by more than one tab: SchEdiCom
  * edits the caller's draft of a reminder's repeat kind (REP_OPT_ARR, one of
  * the shared SegConCom's options) and that kind's own schedule fields, and
- * VisNotCom beneath it explains when a reminder won't show today, with
- * reaPhrFun naming the settings behind it. Scheduling logic comes from
+ * VisNotCom, rendered inside SchEdiCom beside its Repeat row or schedule
+ * subsection, explains when a reminder won't show today, with reaPhrFun
+ * naming the settings behind it. Scheduling logic comes from
  * tasks.ts; this file is presentation plus small local form state.
  *
  * Sections:
@@ -166,8 +167,9 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
  * @summary
  * Formats an ISO date as the long weekday, short month, and day a date link
  * shows ("Monday, Dec 7" in en-US word order), reading its parts as a local
- * calendar day. A missing or partly empty date falls back to the current
- * moment, so a link always has some text.
+ * calendar day. A missing or empty date falls back to the current moment,
+ * so a link always has some text, and a date missing its month or day reads
+ * that part as 1.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
