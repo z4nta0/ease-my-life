@@ -293,7 +293,7 @@ function conSubFun ( conRcdObj : ConRcdTyp ) : string {
 
 
 
-	if ( conRcdObj.mode === 'dynamic' ) return `${ conRcdObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%+ odds`; // What: Dynamic Mode Return. Why: Dynamic odds are a floor rather than a fixed value. How: This reads conRcdObj's own oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM, with a trailing "+" to signal it only ever climbs.
+	if ( conRcdObj.mode === 'dynamic' ) return `${ conRcdObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%+ odds`; // What: Dynamic Mode Return. Why: Dynamic odds are a floor rather than a fixed value. How: This reads conRcdObj's own oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM, with a trailing "+" to signal the boost can raise the odds above that value.
 
 
 
@@ -607,7 +607,7 @@ function IcoSetCom ( { className, icoKeyStr, stoWidNum = 2 } : IecProTyp ) : Rea
 			viewBox='0 0 24 24'
 
 			aria-hidden='true'
-		>{ /* What: Icon Shape SVG Element. Why: This is IcoSetCom's own single rendered element, drawn on the same 24-unit viewBox with the same fill and line styling for every glyph. How: This renders whichever shape icoShaEle resolves to. */ }
+		>{ /* What: Icon Shape SVG Element. Why: This is IcoSetCom's own single rendered element, drawn on the same 24-unit viewBox with the same fill, stroke color, and line caps for every glyph, its stroke width set by stoWidNum. How: This renders whichever shape icoShaEle resolves to. */ }
 
 
 			{ icoShaEle }

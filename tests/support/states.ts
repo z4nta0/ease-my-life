@@ -104,7 +104,7 @@ const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The 
 			await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: "Regenerate" asks to confirm first. How: This opens the confirm.
 
 
-			await curPagObj.evaluate( () => { // What: Cascade Hold Call. Why: The cascade steps through its slots on timers, and a held cascade keeps the later slots pending while the checks read. The cascade is also skipped under reduced motion, so the script's own check of that setting has to answer no, while the stylesheet's reduced-motion rules still apply. How: This replaces setTimeout and setInterval with ones that never fire a wait longer than 50ms, apart from the 450ms scroll wait before the cascade, and makes the script's reduced-motion query read false.
+			await curPagObj.evaluate( () => { // What: Cascade Hold Call. Why: The cascade steps through its slots on timers, and a held cascade keeps the later slots pending while the checks read. The cascade is also skipped under reduced motion, so the script's own check of that setting has to answer no, while the stylesheet's reduced-motion rules still apply. How: This replaces setTimeout with one that never fires a wait longer than 50ms, apart from the 450ms scroll wait before the cascade, replaces setInterval with one that never fires a repeat longer than 50ms, and makes the script's reduced-motion query read false.
 
 
 				const oriIntFun = window.setInterval;               // What: Original Interval Function. Why: Short repeats must still run. How: This keeps the real setInterval.
@@ -398,7 +398,7 @@ async function opeForFun ( curPagObj : Page ) : Promise< void > {
 const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor or a form holds controls the plain tabs don't. How: Each row opens one on a tab at one width.
 
 
-	{ // What: Editor Phone State. Why: An item's editor holds the app's sliders, steppers, and switches. How: This opens Today at 375px and opens the first card's editor.
+	{ // What: Editor Phone State. Why: An item's editor holds the app's sliders, steppers, and switches. How: This opens Today at 375px and opens the editor of the first card whose editor shows an enabled boost reset, or the first card's editor when none does.
 
 
 		fixBoo : true,
@@ -1519,7 +1519,7 @@ const ALL_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR ]; // What:
 
 // #region Exports
 
-export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeImpFun, opeLegFun, opeResFun, opeStaFun, opeSupFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the regeneration one, the legal pages' addresses, and the openers. How: This exports the state lists, the legal paths, and the openers by name.
+export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeImpFun, opeLegFun, opeResFun, opeStaFun, opeSupFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the state lists, the legal pages' addresses, and the openers the specs share. How: This exports the state lists, the legal paths, and the openers by name.
 
 // #endregion Exports
 
