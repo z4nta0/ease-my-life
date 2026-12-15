@@ -1479,7 +1479,7 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" 
 
 // #region Exports
 
-export { buiTesFun, buiTs1Fun, canRenFun, ediCanFun, forNamFun, renInpFun }; // What: Named Exports. Why: These are the step builders, rename guards, and Edit Mode cancel the page tours use. How: This exports the 2 step builders, the rename input lookup, the rename guards, and the cancel by name.
+export { buiTesFun, buiTs1Fun, canRenFun, ediCanFun, forNamFun, renInpFun }; // What: Named Exports. Why: These are this file's step builders, rename helpers, and Edit Mode cancel. How: This exports the 2 step builders, the rename input lookup, the rename guards, and the cancel by name.
 
 // #endregion Exports
 

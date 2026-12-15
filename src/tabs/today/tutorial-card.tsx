@@ -4,7 +4,7 @@
 // #region Imports
 
 import cssModObj from './tutorial-card.module.css'; // What: CSS Module Object. Why: The tutorial card is styled from its own module. How: This maps each class name in tutorial-card.module.css to its hashed module class.
-import React     from 'react';                      // What: React. Why: TutCarCom is built directly on React's own APIs. How: This is used directly (React.Fragment, React.ReactNode) instead of importing individual named hooks.
+import React     from 'react';                      // What: React. Why: TutCarCom is built directly on React's own APIs. How: This is used directly (React.Fragment, for one) instead of importing individual named hooks.
 
 
 import { froActFun    } from './actions-strip.ts';         // What: From Actions Function. Why: A click inside the card's actions strip is left to its own buttons. How: This reports whether a click landed in that strip, so the row click handler can return early.
@@ -39,7 +39,7 @@ import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Ha
 
 // #region Components
 
-type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? : Record< string, string >, extClaStr? : string, hooNamStr? : string, metClaStr? : string, metLabStr : string, neeAttBoo? : boolean, onCanCarFun : () => void, onPlaCarFun : () => void, onUncCarFun : () => void, timEstStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string, tutNamEle : React.ReactNode }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, and needs-attention flag optional.
+type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? : Record< string, string >, extClaStr? : string, hooNamStr? : string, metClaStr? : string, metLabStr : string, neeAttBoo? : boolean, onCanCarFun : () => void, onPlaCarFun : () => void, onUncCarFun : () => void, timEstStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string, tutNamEle : React.ReactNode }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, checklist-exiting flag, and needs-attention flag optional.
 
 // #region TutCarCom
 

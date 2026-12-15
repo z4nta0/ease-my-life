@@ -4,7 +4,7 @@
 // #region Imports
 
 import cssModObj from './reminders-manager.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in reminders-manager.module.css to its hashed module class.
-import React     from 'react';                          // What: React. Why: The components in this file are built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
+import React     from 'react';                          // What: React. Why: The components in this file are built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
@@ -670,7 +670,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 	const newAddRef = React.useRef< string | null >( null );                               // What: New Added Reference. Why: A reminder just created via "New reminder" hasn't been kept yet; "Cancel" on such an item discards the whole add rather than keeping it. How: This holds that reminder's own ID until it's kept or discarded.
 	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs a place to remember whichever reminder's own render position is currently frozen. How: This is passed straight through to freEdiFun below.
-	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The effect right below needs opeIdeStr's own prior value to detect a genuine close, not just its current value. How: This is read and overwritten at the end of that same effect.
+	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The insert replay hook called below needs opeIdeStr's own prior value to detect a genuine close, not just its current value. How: This is passed to useInsRepFun, which reads and overwrites it.
 	const opeRowRef = React.useRef< HTMLDivElement | null >( null );                       // What: Open Row Reference. Why: A brand-new reminder's own "New reminder" click needs to scroll the resulting form into view, since it opens pinned below the sort control rather than guaranteed to already be on-screen. How: This is attached only to the currently-open row's own DOM node, via its ref prop below.
 	const focInpRef = React.useRef< HTMLInputElement | null >( null );                     // What: Focused Input Reference. Why: The open row's own name input focuses itself through RowHeaCom's ref callback instead of plain autoFocus, suppressing the browser's own instant focus-scroll so it doesn't fight the deliberate smooth scroll above. How: This is passed to RowHeaCom as focInpRef, which remembers the input it last focused.
 	const reqFocFun = useFocHanFun();                                  // What: Request Focus Function. Why: The open row's collapse chevron is replaced by the closed row's button, and focus must land on it. How: This is called by the chevron's click handler, naming the control that takes its place.
