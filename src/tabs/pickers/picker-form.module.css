@@ -224,7 +224,7 @@
 
 }
 
-.steCheSvg { /* What: Step Check Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+.steCheSvg { /* What: Step Check SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
 
 
 	pointer-events : none;
@@ -568,7 +568,7 @@
 
 }
 
-/* What: Form Label Legend Pointer. Why: The mode fieldset's legend reads like any other field label. How: Its base rule is shared with the form label label and span and sits in the forFieDiv region, and the rule below only clears its float here. */
+/* What: Form Label Legend Pointer. Why: The mode fieldset's legend reads like any other field label. How: Its base rule is shared with the form label label and span and sits in the forFieDiv region, and the rule below only adds what a legend needs here. */
 
 .forLabLeg { /* What: Form Label Legend. Why: The fieldset's legend reads like any other field label. How: This clears the legend's own padding and float. */
 

@@ -15,8 +15,8 @@ import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function
  *
  * @summary
  * The day-of-month, weekday, month, and nth-weekday selects that the cadence
- * and schedule editors share, each taking the class, accessible name, and
- * change callback its editor needs, so every editor draws them the same way.
+ * and schedule editors share, each taking the class and the callback its
+ * editor needs, so the editors draw them the same way.
  *
  * Sections:
  *  - Components

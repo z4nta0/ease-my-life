@@ -1979,7 +1979,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		*/
 
-		const scrMovFun = ( curScrEle : Element, movModStr : 'bottom' | 'by' | 'top', delYcoNum = 0 ) => { // What: Scroll Move Function. Why: Every scroll this tour makes should read as the tour visibly navigating rather than an unexplained cut, and should be addressed to the right scroller. How: This scrolls the window or the scroller by delYcoNum or to its top or bottom, smoothly unless the user prefers reduced motion.
+		const scrMovFun = ( curScrEle : Element, movModStr : 'bottom' | 'by' | 'top', delYcoNum = 0 ) => { // What: Scroll Move Function. Why: A scroll this function makes should read as the tour visibly navigating rather than an unexplained cut, and should be addressed to the right scroller. How: This scrolls the window or the scroller by delYcoNum or to its top or bottom, smoothly unless the user prefers reduced motion.
 
 
 			const curBehStr = scrBehFun(); // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
