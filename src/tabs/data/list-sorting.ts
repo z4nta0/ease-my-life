@@ -7,8 +7,8 @@
  * @summary
  * The Data tab's shared list-sorting helpers: one comparator that sorts rows
  * by a shared vocabulary of keys, a helper that keeps the row being edited
- * from jumping around a live sort, and the sort menu options every list
- * offers.
+ * from jumping around a live sort, and the sort menu options that more than
+ * one list offers.
  *
  * Sections:
  *  - Types
@@ -32,7 +32,7 @@ type SorRowTyp = { actBoo? : boolean | null, booNum? : number | null, couNum? : 
 
 // #region Constants
 
-const DEF_SOR_STR = 'name-asc'; // What: Default Sort String. Why: A Data tab list with no saved sort choice starts in name order. How: Each list reads its saved key and falls back to this one.
+const DEF_SOR_STR = 'name-asc'; // What: Default Sort String. Why: A Data tab list with no saved sort choice starts in name order. How: This is the key a list falls back to when it has no saved one.
 
 
 
@@ -73,7 +73,7 @@ const SOR_SHA_OBJ = { // What: Sort Shared Object. Why: More than one Data tab l
 
 	],
 
-	namArr : [ // What: Name Array. Why: Name is shared by every list. How: This holds the ascending and descending entries.
+	namArr : [ // What: Name Array. Why: More than one Data tab list offers the name sort. How: This holds the ascending and descending entries.
 
 
 		{ keyStr : 'name-asc',  labStr : 'Name (A–Z)' }, // What: Name Ascending Option. Why: This is the forward direction of the key. How: This orders rows by name, A to Z.

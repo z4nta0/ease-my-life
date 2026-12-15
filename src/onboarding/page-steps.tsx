@@ -825,7 +825,7 @@ const forNamFun = ( actStoObj : ActStoTyp ) : void => { // What: Force Name Func
  * @summary
  * Looks up the Page Tours group's real rename input, which exists only while
  * its group name is being edited in Edit Mode. The lookup is fresh on every
- * call, so a caller never holds an input React has already removed.
+ * call, so each call finds the input as it is mounted at that moment.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

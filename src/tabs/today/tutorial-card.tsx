@@ -10,7 +10,7 @@ import React     from 'react';                      // What: React. Why: TutCarC
 import { froActFun    } from './actions-strip.ts';         // What: From Actions Function. Why: A click inside the card's actions strip is left to its own buttons. How: This reports whether a click landed in that strip, so the row click handler can return early.
 import { IcoSvgCom    } from '../../ui/icon.tsx';          // What: Icon SVG Component. Why: The card's buttons show small glyphs, such as Play's. How: This is rendered inside those buttons.
 import { InfTipCom    } from '../../ui/info-tip.tsx';      // What: Info Tip Component. Why: A blocked tutorial's Play button needs to explain why it is disabled. How: This wraps that button with the blocked reason as its tip.
-import { undTarFun    } from '../../ui/focus-handoff.ts';  // What: Undo Target Function. Why: A cancelled tutorial card's own Cancel button unmounts, and focus must land on what takes its place. How: This is passed to the focus request when Cancel is pressed.
+import { undTarFun    } from '../../ui/focus-handoff.ts';  // What: Undo Target Function. Why: A cancelled tutorial card's own Cancel button unmounts, and focus must land on what takes its place. How: This is called with the Cancel button when it is pressed, and the lookup it returns is passed to the focus request.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Handoff Function. Why: A cancelled tutorial card's Cancel button takes its focus with it, and focus must land on a control that stays. How: This is called once in the card to get the request function.
 
 // #endregion Imports
