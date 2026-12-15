@@ -131,11 +131,14 @@ type SynResTyp = { merStaObj : StaAppTyp | null, pusNeeBoo : boolean, synMetObj 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param synBacObj - Sync Backend Object: {@link synBacObj}
- * @param locStaObj - Local State Object: {@link begStaObj}
+ * @param synBacObj - Sync Backend Object: The backend that reads and writes
+ *                    the cloud copy.
+ * @param locStaObj - Local State Object: This device's state when the sync
+ *                    starts.
  * @param locSavNum - Local Saved Number: When this device last saved its
  *                    state, in milliseconds.
- * @param synMetObj - Sync Meta Object: {@link synMetObj}
+ * @param synMetObj - Sync Meta Object: This device's record of its last sync,
+ *                    or null when it has not synced.
  * @param todDayStr - Today Day String: Today's local 'YYYY-MM-DD', the first
  *                    day whose log rows follow the winning side alone.
  *

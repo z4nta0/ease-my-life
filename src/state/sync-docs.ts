@@ -267,7 +267,7 @@ function hasDocFun ( docAnyObj : RawSavTyp ) : string {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param docMapObj - Document Map Object: {@link merDocObj}
+ * @param docMapObj - Document Map Object: The cloud's documents, keyed by ID.
  *
  * @returns The joined app state.
  * @see {@link joiStaObj}
@@ -321,7 +321,7 @@ function joiDocFun ( docMapObj : SynDocTyp ) : StaAppTyp {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param staAppObj - State App Object: {@link begStaObj}
+ * @param staAppObj - State App Object: The app state to split into documents.
  *
  * @returns The documents, keyed by ID.
  * @see {@link docMapObj}

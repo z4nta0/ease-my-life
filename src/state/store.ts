@@ -1465,8 +1465,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
-		 * @param conArgObj - Conditional Argument Object: {@link finDraObj};
-		 *                    any field left out gets its default.
+		 * @param conArgObj - Conditional Argument Object: The new
+		 *                    conditional's fields; any field left out gets its
+		 *                    default.
 		 *
 		 * @returns This function does not return anything.
 		 *
@@ -1936,8 +1937,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
-		 * @param props.day   - Day: {@link dayValNum}
-		 * @param props.month - Month: {@link monValNum}
+		 * @param props.day   - Day: The recurring day of the month.
+		 * @param props.month - Month: The recurring month, 1 to 12.
 		 * @param props.name  - Name: The holiday's display name.
 		 *
 		 * @returns This function does not return anything.
@@ -2308,8 +2309,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			 *
 			 * @author z4nta0 <https://github.com/z4nta0>
 			 *
-			 * @param picArgArr - Picker Argument Array: {@link nexPicArr}
-			 * @param iteArgArr - Item Argument Array: {@link nexIteArr}
+			 * @param picArgArr - Picker Argument Array: The pickers to patch.
+			 * @param iteArgArr - Item Argument Array: The items to patch.
 			 * @param iteIdeArr - Item Identifier Array: The IDs of the items
 			 *                    to check for an abandoned streak.
 			 *
@@ -2579,7 +2580,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
 		 * @param tarIdeStr - Target Identifier String: The reminder to rename.
-		 * @param newNamStr - New Name String: {@link namTriStr}
+		 * @param newNamStr - New Name String: The reminder's new name, before
+		 *                    it is de-duplicated.
 		 *
 		 * @returns This function does not return anything.
 		 *
@@ -3817,7 +3819,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
-		 * @param lisEntArr - List Entry Array: {@link nexEntArr}
+		 * @param lisEntArr - List Entry Array: The descriptors of the whole
+		 *                    new Today list.
 		 * @param optArgObj - Option Argument Object: Optional flags;
 		 *                    resBoo starts the new period unclaimed.
 		 *

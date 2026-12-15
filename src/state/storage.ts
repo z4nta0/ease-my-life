@@ -772,7 +772,8 @@ function logAutFun () : void { logSusBoo = false; } // What: Log Authoritative B
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param idbStaObj - IndexedDB State Object: {@link idbStaObj}
+ * @param idbStaObj - IndexedDB State Object: The state IndexedDB holds, or
+ *                    null when its store is empty.
  * @param mirStaObj - Mirror State Object: The state read back from the
  *                    localStorage mirror, or null when there is none.
  *
