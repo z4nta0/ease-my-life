@@ -7,7 +7,7 @@ import { CAD_NAM_OBJ } from '../core/cadence.ts';  // What: Cadence Namespace Ob
 import { dayAgoFun   } from '../utils/date.ts';    // What: Day Ago Function. Why: Each simulated day needs its own real date counted back from today. How: This is called with the simulated day's offset.
 import { HOL_NAM_OBJ } from '../core/holidays.ts'; // What: Holidays Namespace Object. Why: The clean state needs the canonical empty holidays shape. How: This is called (defStaFun) by buiCleFun below.
 import { isoDayFun   } from '../utils/date.ts';    // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
-import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The Ease Down history simulation starts each item at the shared full-charge ceiling when its picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The Ease Down history simulation starts each item at the shared full-charge ceiling when its picker has no threshold of its own. How: This calls PIC_NAM_OBJ.thrValFun, which falls back to the shared full-charge ceiling.
 import { TAS_NAM_OBJ } from '../core/tasks.ts';    // What: Tasks Namespace Object. Why: The clean state needs the reminders engine's own default options shape. How: This is called (defOptFun) by buiCleFun below.
 
 
@@ -752,7 +752,7 @@ const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the single pu
 
 
 
-export { SED_NAM_OBJ }; // What: Named Export. Why: The one namespace object carries the clean-state builder, the mode table, and the pick-history simulation. How: This exports SED_NAM_OBJ by name at the very end of the file.
+export { SED_NAM_OBJ }; // What: Named Export. Why: The one namespace object carries the clean-state builder, the mode table and its label lookup, and the pick-history simulation. How: This exports SED_NAM_OBJ by name at the very end of the file.
 
 // #endregion Exports
 

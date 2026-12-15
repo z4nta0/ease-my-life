@@ -20,7 +20,7 @@ import { finRowFun    } from './row-close.ts';                      // What: Fin
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed row must name the next row's button, then the add button, as one lookup. How: This is called inside focNexFun.
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a conditional must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is checked via tutProFun in ConManCom.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A conditional's sortable Range falls back to the shared full-charge ceiling and default drift band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM and DEF_EAS_OBJ in conRanFun.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A conditional's sortable Range falls back to the shared full-charge ceiling and default drift band. How: This calls PIC_NAM_OBJ.thrValFun and reads DEF_EAS_OBJ in conRanFun.
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A brand-new conditional draft needs its own ID at once. How: This mints a 'cnd_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this section's row close, save, delete, and scroll steps happen at once. How: This is checked at the start of each of those steps in ConManCom.
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
@@ -826,7 +826,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 				secNamStr='Conditionals'
 				secOpeBoo={ secOpeBoo }
 
-				onCatButFun={ () => actStoObj.togColFun( '__conditionals', true ) }
+				onCatButFun={ () => actStoObj.togColFun( '__conditionals', true ) } // What: On Category Button Function. Why: The section header toggles this section's persisted collapse entry. How: This calls togColFun with the '__conditionals' key and true, the default collapsed state used while the entry has no saved value.
 			/>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the section's own name, counts, open state, and toggle handler. */ }
 
 
@@ -937,7 +937,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									inpMaxNum={ 40 }
 									inpPlaStr='Skip on rainy days'
 									inpValStr={ conDraObj?.name ?? '' } // What: Input Value String. Why: The open row's name lives in its draft. How: This shows the draft's name, or nothing while no draft exists.
-									isaEdiBoo={ isaOpeBoo && !!conDraObj }
+									isaEdiBoo={ isaOpeBoo && !!conDraObj } // What: Is-An Editing Boolean. Why: The row's name field is a live input only while its editor is open and a draft exists. How: This is true only while isaOpeBoo and a draft exists.
 									rowButRef={ trgMapObj.setFun( conCurObj.id ) }
 									rowNamStr={ conCurObj.name }
 									rowSumEle={ <>{ /* What: Row Summary Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }

@@ -62,7 +62,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 
 		ideStr    : 'settingsRail',
-		padYcoNum : 0, // padYcoNum:0 because on narrow viewports this is sticky (position:sticky; top:0) with its own opaque background; the default pad extended the mask cutout past the rail's own real bottom edge, revealing whatever page content had scrolled underneath it in that gap (nothing there covers it: the dim overlay sits above the rail's own z-index:11, and the cutout hole doesn't care that the rail's own box doesn't reach that far).
+		padYcoNum : 0, // padYcoNum:0 because on narrow viewports this is sticky (position:sticky; top:0) with its own opaque background; the default pad extended the mask cutout past the rail's own real bottom edge, revealing whatever page content had scrolled underneath it in that gap (nothing there covers it: the dim overlay sits above the rail's own z-index:2, and the cutout hole doesn't care that the rail's own box doesn't reach that far).
 		selStr    : '[data-element-name-hook~="setRaiAsi"]',
 		titStr    : 'Sections Navigation',
 

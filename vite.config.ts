@@ -19,7 +19,7 @@ import { writeFileSync          } from 'node:fs';          // What: Write File S
 
 
 import type { FunctionComponent } from 'react'; // What: Function Component. Why: The legal documents' module is loaded at run time, so its shape is declared here. How: This types each document in LegTexTyp.
-import type { Plugin            } from 'vite';  // What: Plugin. Why: The legal pages step and the shipped-files minifier are Vite plugins. How: This types the returns of legPagFun and minShiFun, which type each of their hooks.
+import type { Plugin            } from 'vite';  // What: Plugin. Why: The font preload, the legal pages step, and the shipped-files minifier are Vite plugins. How: This types the returns of fonPreFun, legPagFun, and minShiFun, which type each of their hooks.
 
 // #endregion Imports
 

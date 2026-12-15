@@ -19,8 +19,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * @summary
  * The copy loop shared by every feature that seeds disposable copies of the
  * onboarding sample pickers under an ID namespace of its own, such as the
- * page tours and help mode, and the day pin those features give a weekly
- * sample reminder.
+ * page tours, and the day pin those features give a weekly sample reminder.
  *
  * Sections:
  *  - Helpers
