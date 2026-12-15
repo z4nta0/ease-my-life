@@ -366,7 +366,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param draIteObj - Draft Item Object: {@link newIteObj}
+	 * @param draIteObj - Draft Item Object: The new item as drafted in the
+	 *                    editor.
 	 *
 	 * @returns This function does not return anything.
 	 *

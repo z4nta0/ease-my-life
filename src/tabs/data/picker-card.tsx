@@ -218,7 +218,8 @@ type PkcProTyp = { actStoObj : ActStoTyp, buiOpeFun : ( picDatObj : Pick< PicRcd
  * @param props.draIteArr    - Draft Item Array: {@link draIteArr}
  * @param props.draIteBoo    - Draft Items Boolean: {@link draIteBoo}
  * @param props.draIteObj    - Draft Item Object: {@link draIteObj}
- * @param props.entIndNum    - Entry Index Number: {@link entIndNum}
+ * @param props.entIndNum    - Entry Index Number: The card's position in the
+ *                             list, which staggers its entrance.
  * @param props.exiGroArr    - Existing Group Array: {@link exiGroArr}
  * @param props.focInpRef    - Focused Input Reference: {@link focInpRef}
  * @param props.froIndRef    - Frozen Index Reference: {@link froIndRef}
@@ -232,7 +233,8 @@ type PkcProTyp = { actStoObj : ActStoTyp, buiOpeFun : ( picDatObj : Pick< PicRcd
  * @param props.hetRowBoo    - Highlight-Edit-Tour Row Boolean: {@link
  *                             hetRowBoo}
  * @param props.insIteStr    - Insert Item String: {@link insIteStr}
- * @param props.isaDraBoo    - Is-A Draft Boolean: {@link isaDraBoo}
+ * @param props.isaDraBoo    - Is-A Draft Boolean: True when this card is the
+ *                             unsaved draft picker.
  * @param props.keeIteFun    - Keep Item Function: {@link keeIteFun}
  * @param props.newIteObj    - New Item Object: {@link newIteObj}
  * @param props.newIteRef    - New Item Reference: {@link newIteRef}

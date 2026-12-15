@@ -54,7 +54,8 @@ type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.donCouNum   - Done Count Number: {@link curDonNum}
+ * @param props.donCouNum   - Done Count Number: The count of done entries in
+ *                            the group.
  * @param props.ediModBoo   - Edit Mode Boolean: {@link ediModBoo}
  * @param props.fixNamBoo   - Fixed Name Boolean: Whether the name is a fixed
  *                            title that Edit Mode never renames, which also

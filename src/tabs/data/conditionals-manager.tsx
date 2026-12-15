@@ -154,7 +154,8 @@ type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curC
  * @param props.conDraObj    - Conditional Draft Object: {@link conDraObj}
  * @param props.curConObj    - Current Conditional Object: The conditional
  *                             record this row belongs to.
- * @param props.isaNewBoo    - Is-A New Boolean: {@link isaPenBoo}
+ * @param props.isaNewBoo    - Is-A New Boolean: True when this editor is for
+ *                             the brand-new, unsaved conditional.
  * @param props.namErrStr    - Name Error String: {@link namErrStr}
  * @param props.onCloEdiFun  - On Close Editor Function: {@link cloEdiFun}
  * @param props.onDelConFun  - On Delete Conditional Function: Deletes this

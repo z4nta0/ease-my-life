@@ -322,7 +322,7 @@ function conSubFun ( conRcdObj : ConRcdTyp ) : string {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param dueDatObj - Due Date Object: {@link nexDatObj}
+ * @param dueDatObj - Due Date Object: The date the task is next due.
  * @param dayKeyStr - Day Key String: {@link dayKeyStr}
  *
  * @returns A short due-date label string.

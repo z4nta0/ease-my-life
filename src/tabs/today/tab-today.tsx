@@ -2544,7 +2544,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
 	 * @param poiEveObj - Pointer Event Object: The grip's pointerdown event.
-	 * @param curGroObj - Current Group Object: {@link curGroObj}
+	 * @param curGroObj - Current Group Object: The group whose card order the
+	 *                    drag changes.
 	 *
 	 * @returns This function does not return anything.
 	 *

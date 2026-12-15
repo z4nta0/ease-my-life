@@ -278,7 +278,8 @@ type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : Con
  *                            conditional rail; defaults to an empty array.
  * @param props.hasNewBoo   - Has New Boolean: {@link ownNewBoo}
  * @param props.incDaiBoo   - Included Daily Boolean: {@link incDaiBoo}
- * @param props.isaNewBoo   - Is-A New Boolean: {@link isaDraBoo}
+ * @param props.isaNewBoo   - Is-A New Boolean: True when this card is the
+ *                            unsaved draft picker.
  * @param props.iteSecBoo   - Item Section Boolean: {@link draIteBoo}
  * @param props.onCanNewFun - On Cancel New Function: {@link canNewFun}
  * @param props.onColConFun - On Collapse Controls Function: Collapses this
