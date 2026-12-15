@@ -173,9 +173,11 @@ const proIdeFun = ( depCotStr : string ) : string => isaLivFun( depCotStr ) ? PR
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param bodTexStr - Body Text String: {@link bodTexStr}
+ * @param bodTexStr - Body Text String: The request body's raw text, exactly as
+ *                    received.
  * @param reqHeaObj - Request Headers Object: The request's headers.
- * @param webSecStr - Webhook Secret String: {@link webSecStr}
+ * @param webSecStr - Webhook Secret String: The webhook signing secret, with
+ *                    or without its whsec_ prefix.
  * @param nowSecNum - Now Seconds Number: The current time in seconds,
  *                    defaulting to the clock.
  *
