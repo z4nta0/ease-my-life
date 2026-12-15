@@ -33,14 +33,13 @@ import type { UserCredential } from 'firebase/auth'; // What: User Credential. W
  * @summary
  * Connects to the Firebase project behind paid sync: its sign-in, with Google
  * or an emailed link, and the Firestore database holding each account's cloud
- * copy. The app loads this file only for someone using an account, so the
- * Firebase SDK stays out of everyone else's load. The config values below are
- * public by design (every visitor's browser receives them), and Firestore's
- * security rules are what keep each account's copy to its owner. App Check,
- * started before any request, proves to Firebase through reCAPTCHA Enterprise
- * that each request comes from the real app, using its debug mode on a dev
- * server. A build with VITE_FIREBASE_EMULATOR set talks to the local Firebase
- * Emulator instead of the real project, which is how the tests run.
+ * copy. The config values below are public by design (every visitor's
+ * browser receives them), and Firestore's security rules are what keep each
+ * account's copy to its owner. App Check, started before any request, proves
+ * to Firebase through reCAPTCHA Enterprise that each request comes from the
+ * real app, using its debug mode on a dev server. A build with
+ * VITE_FIREBASE_EMULATOR set talks to the local Firebase Emulator instead of
+ * the real project, which is how the tests run.
  *
  * Sections:
  *  - Types

@@ -97,11 +97,9 @@ import type { TrgMapTyp } from '../../ui/focus-handoff.ts'; // What: Trigger Map
  * object literals" comment exception in CLAUDE.md). Each row's or push
  * call's own comment instead just names which specific options it adds.
  *
- * - `keyStr` (String): Key String is the sort key TabDatCom compares
- *   against the picker's own persisted iteSorStr and writes back on
- *   selection; SorSelCom reads this against its own value prop and
- *   passes it to onChange, and sorEntFun reads its field/direction
- *   halves to order the list.
+ * - `keyStr` (String): Key String is the option's sort key, which the select
+ *   hands back when it is chosen and sorEntFun reads as a field and a
+ *   direction.
  *
  * - `labStr` (String): Label String is the option's own visible menu
  *   text, rendered by SorSelCom as the option's own text content.
@@ -588,7 +586,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						<PicConCom
 							actStoObj={ actStoObj }
 							allGroArr={ exiGroArr }
-							conIteArr={ conIteArr } // What: Conditional Item Array. Why: The controls need the full conditional list, which the tab already read with its empty fallback. How: This passes conIteArr.
+							conIteArr={ conIteArr } // What: Conditional Item Array. Why: The controls need the full conditional list. How: This passes conIteArr.
 							hasNewBoo={ ownNewBoo }
 							incDaiBoo={ incDaiBoo }
 							isaNewBoo={ isaDraBoo }
