@@ -268,7 +268,7 @@ type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void,
  *                             draft to the item on "Save".
  * @param props.disAddBoo    - Disable Add Boolean: Whether the "Add Item"
  *                             button is disabled, as while a tour holds it;
- *                             absent when it never is.
+ *                             defaults to false.
  * @param props.draIteObj    - Draft Item Object: The open item editor's draft,
  *                             or null.
  * @param props.ediCloBoo    - Editing Closing Boolean: Whether the open item

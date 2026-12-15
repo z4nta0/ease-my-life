@@ -185,6 +185,31 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 	return { // What: Backend Return. Why: The engine syncs through these three calls. How: This returns them.
 
 
+		// #region getDocFun
+
+		/**
+		 * getDocFun = Get Document Function
+		 *
+		 * @summary
+		 * Downloads the document versions a manifest lists, all at once. A
+		 * version that is missing from the cloud fails the whole download, so
+		 * the sync stops and runs again later rather than merging half a copy.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param docHasObj - Document Hash Object: Each document's ID mapped
+		 *                    to the hash of the version to download.
+		 *
+		 * @returns A promise that resolves with each document's text, keyed by
+		 *          its ID.
+		 *
+		 * @example
+		 * ```ts
+		 * await getDocFun(docHasObj) // => { core : '{...}' }
+		 * ```
+		 *
+		*/
+
 		getDocFun : async ( docHasObj ) => { // What: Get Document Function. Why: A sync downloads the versions the manifest lists. How: This reads each one, failing when one is missing.
 
 
@@ -210,6 +235,34 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 
 		},
 
+		// #endregion getDocFun
+
+
+
+		// #region getManFun
+
+		/**
+		 * getManFun = Get Manifest Function
+		 *
+		 * @summary
+		 * Reads the account's manifest from the server, since only the
+		 * server's copy is current. An account that never uploaded has none,
+		 * so this resolves with null for it.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param void - This function takes no parameters.
+		 *
+		 * @returns A promise that resolves with the manifest's docs, rev,
+		 *          savedAt, and v fields, or null before the first upload.
+		 *
+		 * @example
+		 * ```ts
+		 * await getManFun() // => { docs, rev, savedAt, v }
+		 * ```
+		 *
+		*/
+
 		getManFun : async () => { // What: Get Manifest Function. Why: Every sync starts from the cloud's current manifest. How: This reads it from the server, null before the first upload.
 
 
@@ -228,6 +281,41 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 
 
 		},
+
+		// #endregion getManFun
+
+
+
+		// #region putDocFun
+
+		/**
+		 * putDocFun = Put Document Function
+		 *
+		 * @summary
+		 * Uploads a sync's changes: writes the new versions first, then
+		 * commits the manifest in a transaction only if the cloud is still at
+		 * the revision the upload was built from, then deletes the versions
+		 * nothing lists anymore. A lost race commits nothing and retires the
+		 * versions it uploaded.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param basRevNum - Base Revision Number: The manifest revision the
+		 *                    upload was built from.
+		 * @param docTexObj - Document Text Object: Each changed document's ID
+		 *                    mapped to its new text, or null for a deleted
+		 *                    one.
+		 * @param manNewObj - Manifest New Object: The manifest to commit.
+		 *
+		 * @returns A promise that resolves with true when the manifest landed,
+		 *          or false when the revision race was lost.
+		 *
+		 * @example
+		 * ```ts
+		 * await putDocFun(basRevNum, docTexObj, manNewObj) // => true
+		 * ```
+		 *
+		*/
 
 		putDocFun : async ( basRevNum, docTexObj, manNewObj ) => { // What: Put Document Function. Why: A sync uploads its changes. How: This writes the new versions, commits the manifest on the expected revision, and cleans up.
 
@@ -295,6 +383,8 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 
 
 		}
+
+		// #endregion putDocFun
 
 
 	};

@@ -914,7 +914,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 				data-element-name-hook='accStaPar'
 
 				role='status'
-			>{ accSynObj.purPenBoo ? 'Finishing your purchase.' : accUsrObj ? `Signed in as ${ accUsrObj.emaStr || 'your account' }.` : linSenStr ? `Sign-in link sent to ${ linSenStr }.` : '' }</p>{ /* What: Account Status Paragraph Element. Why: Signing in and sending a link change the section without moving focus, so screen readers need to hear it. How: This visually hidden status region is in the page from the first render and holds the sentence for the state the section is in, empty while signed out with nothing pending and already reading "Signed in as" the address when the section opens signed in, the purchase finishing included. Its data-element-name-hook is read by the test suites. */ }
+			>{ accSynObj.purPenBoo ? 'Finishing your purchase.' : accUsrObj ? `Signed in as ${ accUsrObj.emaStr || 'your account' }.` : linSenStr ? `Sign-in link sent to ${ linSenStr }.` : '' }</p>{ /* What: Account Status Paragraph Element. Why: Signing in and sending a link change the section without moving focus, so screen readers need to hear it. How: This visually hidden status region is in the page from the first render and holds the sentence for the state the section is in: "Finishing your purchase." while a purchase finishes, otherwise "Signed in as" the address when signed in (already so when the section opens signed in), or "Sign-in link sent to" the address once a link went, and empty while signed out with nothing pending. Its data-element-name-hook is read by the test suites. */ }
 
 
 		</>
