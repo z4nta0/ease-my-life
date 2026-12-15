@@ -21,7 +21,8 @@ import { useLeaMouFun } from './leave-mount.ts';   // What: Use Leave Mount Func
  * @summary
  * The app's custom tooltip. Unlike a native title attribute it matches the UI,
  * opens on tap as well as hover, and renders through a portal to the body so
- * it is clamped to the viewport and never clipped by the app frame.
+ * it is clamped to the viewport where it fits and never clipped by the app
+ * frame.
  *
  * Sections:
  *  - Components
@@ -45,8 +46,8 @@ type ItcProTyp = { actNamStr? : string | null, children : React.ReactNode, class
  * @summary
  * Custom tooltip. Unlike the native title attribute, this one is
  * styled to match the UI, opens on tap as well as hover, and renders
- * through a portal to <body> so it's clamped to the viewport and never
- * clipped by the app frame or pushed off-screen.
+ * through a portal to <body> so it's clamped to the viewport where it fits
+ * and never clipped by the app frame.
  *
  * Interaction model, tuned to avoid the classic hover/tap conflict:
  * mouse hovers to show (pointerenter/leave, clicks ignored),
@@ -421,7 +422,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 		>{ /* What: Info Trigger Span Element. Why: This is the actual focusable, interactive trigger, wrapping the caller's own children and (while open) the portaled tooltip. How: This handles hover for mouse, tap for touch/pen, and Enter/Space/blur for keyboard, while Escape closes through the document listener, as the component's summary describes. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-			{ children }{ /* What: Trigger Content. Why: InfTipCom wraps whatever the caller wants the tip attached to (a word, an icon, a chip). How: This renders the caller's own children inside the interactive trigger. */ }
+			{ children }{ /* What: Trigger Content. Why: InfTipCom wraps whatever the caller wants the tip attached to (an icon, say). How: This renders the caller's own children inside the interactive trigger. */ }
 
 			{ tipLeaObj.valAny && createPortal( // What: Portal Visibility Check. Why: The floating tooltip itself should only exist in the DOM while open, and through its leave after that. How: This portals the tooltip span into document.body only while tipLeaObj holds a position.
 
