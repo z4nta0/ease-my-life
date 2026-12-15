@@ -10,7 +10,7 @@ import React     from 'react';                  // What: React. Why: This is the
 import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';  // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';         // What: Cadence Namespace Object. Why: A cadence-scoped picker's run gaps need relabeling into real period words instead of raw day counts. How: This is called via CAD_NAM_OBJ.uniWorFun to turn a day/period count into "week"/"month"/"year" wording.
 import { CarSurCom    } from '../../ui/card-surface.tsx';     // What: Card Surface Component. Why: Every stat card on this page shares the same rounded container chrome. How: This wraps the contents of each headline, breakdown, ranking, and summary card rendered below.
-import { DAY_MIL_NUM  } from '../../utils/date.ts';           // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
+import { DAY_MIL_NUM  } from '../../utils/date.ts';           // What: Day Milliseconds Number. Why: The rolling week cutoff is worked out from a millisecond timestamp. How: This is a day's length in milliseconds, which the rolling 7-day cutoff multiplies by.
 import { dayGapFun    } from '../../utils/date.ts';           // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
 import { exiGroFun    } from '../../state/filter-values.ts';  // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { exiModFun    } from '../../state/filter-values.ts';  // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
@@ -1538,7 +1538,7 @@ type TtcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun
  * TabStaCom = Tab Stats Component
  *
  * @summary
- * Renders the Stats tab. Everything shown here is derived on the fly from the
+ * Renders the Stats tab. The history shown here is derived on the fly from the
  * app's flat, append-only logs (staAppObj.pickLog, .conditionalLog,
  * .reminderLog, .reminderSkipLog, .vacationLog) rather than from any dedicated
  * stats storage of its own, so the Show and Range rows narrow every card below

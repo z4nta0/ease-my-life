@@ -5,9 +5,9 @@
  * actions-strip.ts = Actions Strip
  *
  * @summary
- * The Today cards' actions-strip click check. A click anywhere on a card
- * toggles it, except one inside its own actions strip, whose buttons handle
- * their own clicks, and froActFun is the one place that decides which clicks
+ * Reports whether a click landed inside a Today card's own actions strip,
+ * whose buttons handle their own clicks, so a card's row click can leave
+ * those clicks to them. froActFun is the one place that decides which clicks
  * those are.
  *
  * Sections:
@@ -29,8 +29,8 @@
  *
  * @summary
  * Whether a click on a card landed inside its actions strip, the carActDiv
- * element that holds the card's own buttons. The card's row click handler
- * returns early for such a click, since the buttons handle it themselves.
+ * element that holds the card's own buttons. A row click handler can use it
+ * to leave such a click to those buttons, which handle it themselves.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -56,7 +56,7 @@ const froActFun = ( cliEveObj : React.MouseEvent ) : boolean => ( cliEveObj.targ
 
 // #region Exports
 
-export { froActFun }; // What: Named Export. Why: The Today cards' row click handlers all make the same check. How: This exports froActFun by name.
+export { froActFun }; // What: Named Export. Why: The Today card files that handle a row click need this check. How: This exports froActFun by name.
 
 // #endregion Exports
 
