@@ -351,7 +351,7 @@ type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNam
  * @summary
  * Renders one animation style subsection of the Appearance section: its
  * heading and intro, the reduced-motion note, and a card holding the style
- * radios beside a live preview. The completion celebration and the picker
+ * radios above a live preview. The completion celebration and the picker
  * animation both draw through it, each handing in its own options, saved
  * value, handlers, and preview.
  *
@@ -1640,7 +1640,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='secondary'
 											sizValStr='sm'
 
-											onClick={ () => { cliKeyRef.current = 'ena'; enaNotFun(); } } // What: On Click Handler. Why: A grant or a block removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
+											onClick={ () => { cliKeyRef.current = 'ena'; enaNotFun(); } } // What: On Click Handler. Why: A grant or a block removes this button, so the focus effect above needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
 										>Enable</ButBasCom> // What: Button Base Component. Why: This is the actual explicit request for notification permission. How: This calls enaNotFun when clicked.
 
 

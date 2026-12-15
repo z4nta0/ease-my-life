@@ -16,9 +16,9 @@ import { isoDayFun   } from '../../utils/date.ts';        // What: ISO Day Funct
 import { isoMidFun   } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { midDatFun   } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
 import { parDatFun   } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
-import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file divides the shared full-charge ceiling by a drift band, and a conditional's own range falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in both day-range conversions and DEF_EAS_OBJ in conSubFun's fallback.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file divides the shared full-charge ceiling by a drift band, and a conditional's own range falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in iteSubFun, calls PIC_NAM_OBJ.thrValFun in conSubFun, and reads DEF_EAS_OBJ in conSubFun's fallback.
 import { SED_NAM_OBJ } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
-import { TAS_NAM_OBJ } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the anchor date. How: These are called in RemLogCom below.
+import { TAS_NAM_OBJ } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the check for which tasks are due today. How: These are called in RemLogCom below.
 
 
 import type { ConRcdTyp } from '../../core/data-model.ts'; // What: Conditional Record Type. Why: The log describes each conditional gating a group. How: This types conSubFun's conRcdObj.
@@ -94,7 +94,7 @@ type IteFlaTyp = { anyBoo : boolean, autBoo : boolean, donBoo : boolean, pusBoo 
  *
 */
 
-const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNum : number } > = { // What: Status Table Object. Why: The chips, the legend, and the reminder rows all draw the same statuses, so their glyph, label, and stroke weight are written once. How: This maps each status key to its row.
+const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNum : number } > = { // What: Status Table Object. Why: The chips, the legend, and the reminder rows' done and skipped glyphs all read this table, so their glyph and stroke weight are written once, with the label shared by the chips and the legend. How: This maps each status key to its row.
 
 
 	auto : { icoStr : 'shuEle', labStr : 'Auto-picked', widNum : 2   }, // What: Auto-Picked Status Row. Why: An auto pick is the first status. How: This holds its glyph, label, and stroke width.
