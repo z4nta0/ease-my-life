@@ -4,7 +4,7 @@
 // #region Imports
 
 import cssModObj from './regeneration-loader.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in regeneration-loader.module.css to its hashed module class.
-import React     from 'react';                            // What: React. Why: LoaReeCom and LoaCarCom are built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
+import React     from 'react';                            // What: React. Why: LoaReeCom keeps its current index in React state and advances it from an effect. How: This is used directly (React.useState and React.useEffect) instead of importing individual named hooks.
 
 
 import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Record Type. Why: A loader card belongs to one picker, or a day-off stand-in for one. How: This types LacProTyp's picRcdObj.
