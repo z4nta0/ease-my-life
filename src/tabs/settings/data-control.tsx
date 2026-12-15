@@ -111,7 +111,7 @@ function forBytFun ( bytCouNum : number | null ) : string { // What: Format Byte
  * Formats the fallback copy's timestamp for the storage row: "today at" and
  * the time for a timestamp from the current calendar day, otherwise a short
  * date and the time. A missing timestamp reads as "not yet this install", and
- * one that can't be formatted as "unknown".
+ * "unknown" is the fallback if formatting throws.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -149,7 +149,7 @@ function forWheFun ( isoTimStr : string | null ) : string { // What: Format When
 
 	}
 
-	catch { return 'unknown'; } // What: Parse Failure Guard. Why: A malformed timestamp must not crash the storage row. How: This falls back to a plain 'unknown' label.
+	catch { return 'unknown'; } // What: Format Failure Guard. Why: A formatting call that throws must not crash the storage row. How: This falls back to a plain 'unknown' label.
 
 
 }
