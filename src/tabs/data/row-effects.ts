@@ -155,7 +155,7 @@ function useNewScrFun ( opeIdeStr : string | null, opeRowRef : React.RefObject< 
 		return () => clearTimeout( scrTimNum ); // What: Effect Cleanup Return. Why: A stale scroll must not fire after this effect re-runs or the component unmounts. How: This cancels scrTimNum.
 
 
-	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The new-row check is a fresh closure on every render, and listing it would re-run the scroll on every render. How: The effect re-runs on opeIdeStr and newDepAny, the only values that change what the check answers.
+	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The new-row check is a fresh closure on every render, and listing it would re-run the scroll on every render. How: The effect re-runs on opeIdeStr and newDepAny, the values the caller supplies to say when the check's answer can change.
 	}, [ opeIdeStr, newDepAny ] ); // What: Effect Dependency Array. Why: This scroll only ever needs to reconsider itself when which row is open, or the value deciding whether it's new, actually changes. How: opeIdeStr is read in the skip guard and newDepAny is whatever the caller's own new-row check reads.
 
 

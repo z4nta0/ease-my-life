@@ -5,11 +5,11 @@
  * toggle-switch.tsx = Toggle Switch
  *
  * @summary
- * The sliding on and off switch shared by two editors. The caller hands in
- * its own module's classes, since the two editors style the same markup
- * differently, along with how the switch announces its state: a pressed
- * button (ariActBoo) or a switch role with a checked state (ariCheBoo and
- * swiRolStr). It holds no state.
+ * The sliding on and off switch shared by several editors and forms. The
+ * caller hands in its own module's classes, since each caller styles the
+ * same markup differently, along with how the switch announces its state:
+ * a pressed button (ariActBoo) or a switch role with a checked state
+ * (ariCheBoo and swiRolStr). It holds no state.
  *
  * Sections:
  *  - Components

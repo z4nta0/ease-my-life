@@ -4,12 +4,12 @@
 // #region Imports
 
 import { canJsoFun } from '../../src/state/sync-docs.ts';   // What: Canonical JSON Function. Why: States are compared by content, whatever their key order. How: This serializes with sorted keys.
-import { expect    } from '@playwright/test';               // What: Expect. Why: Every flow asserts what synced. How: This makes the assertions.
+import { expect    } from '@playwright/test';               // What: Expect. Why: The flows assert on what each check reads. How: This makes the assertions.
 import { fakBacFun } from '../support/fake-backend.ts';     // What: Fake Backend Function. Why: Syncs run against an in-memory cloud copy. How: This creates one.
 import { joiDocFun } from '../../src/state/sync-docs.ts';   // What: Join Documents Function. Why: The round trip rebuilds the state. How: This joins documents.
 import { reaFixFun } from '../support/fixture.ts';          // What: Read Fixture Function. Why: The round trip runs on real data. How: This reads the backup.
 import { splStaFun } from '../../src/state/sync-docs.ts';   // What: Split State Function. Why: States are compared document by document. How: This splits one.
-import { synRunFun } from '../../src/state/sync-engine.ts'; // What: Sync Run Function. Why: Each flow runs syncs. How: This runs one.
+import { synRunFun } from '../../src/state/sync-engine.ts'; // What: Sync Run Function. Why: Most flows run syncs. How: This runs one.
 import { test      } from '@playwright/test';               // What: Test. Why: Each flow is its own test. How: This declares them.
 
 
