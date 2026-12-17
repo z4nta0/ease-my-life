@@ -1389,8 +1389,8 @@ type SdcProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicTexStr : 
  *
  * @summary
  * Renders a summary card's header: its kicker, then two inline readouts,
- * each a bold number followed by its words. The numbers wrap under the
- * kicker at about 425px wide and below.
+ * each a bold number followed by its words. The numbers wrap under the kicker
+ * at about 425px wide and below, and at every width on the Conditionals card.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1417,7 +1417,7 @@ function SumHeaCom ( { firLabStr, firNumEle, kicTexStr, secLabStr, secNumEle } :
 	return (
 
 
-		<div className={ cssModObj.sumHeaDiv }>{ /* What: Summary Header Div Element. Why: The summary's own kicker and headline numbers sit together in one row, wrapping its numbers under the kicker at about 425px wide and below. How: This wraps the kicker div and the summary numbers div. */ }
+		<div className={ cssModObj.sumHeaDiv }>{ /* What: Summary Header Div Element. Why: The summary's own kicker and headline numbers sit together in one row, wrapping its numbers under the kicker at about 425px wide and below, and at every width on the Conditionals card. How: This wraps the kicker div and the summary numbers div. */ }
 
 
 			<div className={ cssModObj.staKicDiv }>{ kicTexStr }</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders kicTexStr. */ }
