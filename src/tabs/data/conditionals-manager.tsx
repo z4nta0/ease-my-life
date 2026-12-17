@@ -586,7 +586,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	const cloAniFun = () => { // What: Close Animated Function. Why: Cancelling a brand-new conditional should collapse its row first (so it visibly animates shut) before actually dropping it, rather than unmounting it instantly. How: This hands aniFinFun a function that drops the draft and pending state, which it runs at once when motion is reduced, otherwise after the row's collapse.
 
 
-		const draDroFun = () => { // What: Draft Drop Function. Why: The draft and pending state must survive until the collapse animation actually finishes. How: This is called either immediately or after aniFinFun's deferred timeout.
+		const draDroFun = () => { // What: Draft Drop Function. Why: The draft and pending state must survive until the collapse animation actually finishes. How: This is run through aniFinFun once the row has collapsed.
 
 
 			setConDraObj( null ); // What: Draft Clear Call. Why: The draft only goes away once the collapse has finished. How: This resets conDraObj to null.
@@ -636,7 +636,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	const delAniFun = ( conIdeStr : string ) => { // What: Delete Animated Function. Why: Deleting an existing conditional should collapse its card shut before actually removing it from the store. How: This runs the removal immediately when motion is reduced, otherwise defers it by the p02 duration step while the row plays its own collapse.
 
 
-		const delFinFun = () => { // What: Delete Finish Function. Why: The actual removal and the closing, draft, and open state need to clear together, whenever this finally runs. How: This is called either immediately or after the deferred timeout below.
+		const delFinFun = () => { // What: Delete Finish Function. Why: The actual removal and the closing, draft, and open state need to clear together, whenever this finally runs. How: This is run through aniFinFun once the row has collapsed.
 
 
 			actStoObj.delConFun( conIdeStr ); // What: Remove Conditional Call. Why: This is the actual store removal. How: This calls delConFun with conIdeStr.
@@ -696,7 +696,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 		const finDraObj = { ...conDraObj, name : finNamStr }; // What: Final Draft Object. Why: The committed conditional needs its own name replaced by the freshly-tidied final one. How: This spreads conDraObj with name overridden by finNamStr.
 
 
-		const wriConFun = () => { // What: Write Conditional Function. Why: The actual store write and clearing the local-only draft/pending state need to happen together. How: This is called either immediately or after the deferred timeout below.
+		const wriConFun = () => { // What: Write Conditional Function. Why: The actual store write and clearing the local-only draft/pending state need to happen together. How: This is run through aniFinFun once the row has collapsed.
 
 
 			actStoObj.addConFun( finDraObj ); // What: Add Conditional Call. Why: This is the actual store write of the new conditional. How: This calls addConFun with finDraObj.
