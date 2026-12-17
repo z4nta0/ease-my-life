@@ -82,8 +82,9 @@ const locDayFun = ( timValStr : string ) : string => DAY_FOR_OBJ.format( new Dat
  * Returns the instant at which the Chicago clock reads the given date, hour,
  * and minute. Chicago is five hours behind UTC in daylight saving time and
  * six otherwise, so both offsets are tried and the one whose instant reads
- * back as the requested date and time wins. A time inside a daylight saving
- * jump has no single instant and throws.
+ * back as the requested date and time wins. A time skipped by the
+ * spring-forward jump has no instant and throws, while a time the fall-back
+ * repeats returns its first instant, the daylight saving one.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -122,7 +123,7 @@ const locTimFun = ( dayIsoStr : string, houValNum : number, minValNum : number =
 
 
 
-	throw new Error( `No Chicago instant for ${ dayIsoStr } ${ wanTimStr }` ); // What: No Match Error. Why: A time inside a daylight saving jump has no single instant. How: This throws with the request.
+	throw new Error( `No Chicago instant for ${ dayIsoStr } ${ wanTimStr }` ); // What: No Match Error. Why: A time skipped by the spring-forward jump has no Chicago instant. How: This throws with the request.
 
 
 };
