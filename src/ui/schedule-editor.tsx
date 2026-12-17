@@ -1460,7 +1460,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 				<SegConCom
-					layVarStr='grid' // What: Layout Variant String. Why: Repeat's five options wrap on a narrow screen and must line up in columns. How: SegConCom applies its grid layout for this value.
+					layVarStr='grid' // What: Layout Variant String. Why: Repeat's five options wrap on a narrow screen (about 485px wide and below in Today's reminder form) and must line up in columns. How: SegConCom applies its grid layout for this value.
 					optIteArr={ REP_OPT_ARR }
 					value={ tasRcdObj.repeat }
 
