@@ -25,14 +25,11 @@ import type { StaAppTyp } from '../../core/data-model.ts';     // What: State Ap
  * theme-picker.tsx = Theme Picker
  *
  * @summary
- * The Appearance section's own Light and Dark theme cards: LIG_THE_ARR and
- * DAR_THE_ARR list each card's built-in themes, TheRowCom renders one preset
- * as a full-width strip (Option A from the mockups: background and accent
- * colors span the row, the name sits bottom-left), TheCusCom renders the
- * card's own editable custom row, TheCarCom renders one card, and TheSecCom
- * lays both cards out. Only one theme is ever active; clicking a row in
- * either card makes it the live theme immediately, since there is no separate
- * "current mode" to track.
+ * The Appearance section's own Light and Dark theme cards: each card lists
+ * its built-in themes as full-width preset rows and ends with an editable
+ * custom row. Only one theme is ever active; clicking a row in either card
+ * makes it the live theme immediately, since there is no separate "current
+ * mode" to track.
  *
  * Sections:
  *  - Constants
