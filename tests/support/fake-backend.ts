@@ -103,9 +103,66 @@ function fakBacFun () : FakBacTyp {
 		rejCouObj, // What: Reject Count Object. Why: Tests fake a lost race through it. How: This shares the counter.
 		verKeySet, // What: Version Key Set. Why: Tests read the stored versions. How: This shares the set.
 
+
+
+		// #region getManFun
+
+		/**
+		 * getManFun = Get Manifest Function
+		 *
+		 * @summary
+		 * Reads the fake cloud copy's manifest for a sync, returning a copy so
+		 * the engine can't change the stored one, or null before the first
+		 * upload.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param void - This function takes no parameters.
+		 *
+		 * @returns A promise that resolves with a copy of the stored manifest,
+		 *          or null before the first upload.
+		 *
+		 * @example
+		 * ```ts
+		 * await getManFun() // => { docs, prior, rev, savedAt, v } or null
+		 * ```
+		 *
+		*/
+
 		getManFun : async () => manCurObj && structuredClone( manCurObj ), // What: Get Manifest Function. Why: A sync starts from the manifest. How: This returns a copy, so the engine can't change the stored one.
+
+		// #endregion getManFun
+
+
+
 		manCurFun : () => manCurObj,                                       // What: Manifest Current Function. Why: Tests read the stored manifest. How: This returns it.
 		manDelFun : () => { manCurObj = null; },                           // What: Manifest Delete Function. Why: Tests delete the cloud copy. How: This removes the manifest.
+
+
+
+		// #region getDocFun
+
+		/**
+		 * getDocFun = Get Document Function
+		 *
+		 * @summary
+		 * Records the document IDs a sync downloads, then returns each one's
+		 * stored JSON text.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param docHasObj - Document Hash Object: The documents the manifest
+		 *                    lists, keyed by ID; only the IDs are read.
+		 *
+		 * @returns A promise that resolves with each requested ID mapped to
+		 *          its stored text.
+		 *
+		 * @example
+		 * ```ts
+		 * await getDocFun(docHasObj) // => { core : '{...}' }
+		 * ```
+		 *
+		*/
 
 		getDocFun : async ( docHasObj ) => { // What: Get Document Function. Why: A sync downloads the documents it needs. How: This records the IDs and returns each stored text.
 
@@ -121,6 +178,44 @@ function fakBacFun () : FakBacTyp {
 
 
 		},
+
+		// #endregion getDocFun
+
+
+
+		// #region putDocFun
+
+		/**
+		 * putDocFun = Put Document Function
+		 *
+		 * @summary
+		 * Commits a sync's upload only when the stored revision is still the
+		 * one the upload was built from and rejCouObj.couNum is 0. A refused
+		 * upload deletes the versions it wrote by the real backend's rule and
+		 * counts rejCouObj.couNum down toward 0. A committed one stores or
+		 * deletes the documents, retires old versions by the same rule, keeps
+		 * the replaced manifest's hashes as the new prior, stores a copy of
+		 * the new manifest, and records the uploaded IDs.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param basRevNum - Base Revision Number: The manifest revision the
+		 *                    upload was built from.
+		 * @param docTexObj - Document Text Object: Each uploaded document's
+		 *                    JSON text by ID, null where the document is
+		 *                    deleted.
+		 * @param manNewObj - Manifest New Object: The manifest the upload
+		 *                    commits.
+		 *
+		 * @returns A promise that resolves with true when the upload
+		 *          committed, or false when it lost the race.
+		 *
+		 * @example
+		 * ```ts
+		 * await putDocFun(1, docTexObj, manNewObj) // => true
+		 * ```
+		 *
+		*/
 
 		putDocFun : async ( basRevNum, docTexObj, manNewObj ) => { // What: Put Document Function. Why: A sync uploads its changes. How: This commits them only on the expected revision.
 
@@ -190,6 +285,8 @@ function fakBacFun () : FakBacTyp {
 
 
 		}
+
+		// #endregion putDocFun
 
 
 	};

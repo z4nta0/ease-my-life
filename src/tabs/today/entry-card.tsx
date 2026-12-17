@@ -327,7 +327,7 @@ function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hoo
 
 
 
-			{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
+			{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode makes the card draggable by its grip instead of acting through its buttons, so the actions strip has nothing to show. How: This renders the actions strip only while ediModBoo is false.
 
 
 				<div
@@ -851,7 +851,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 
-			{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
+			{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode makes the card draggable by its grip instead of acting through its buttons, so the actions strip has nothing to show. How: This renders the actions strip only while ediModBoo is false.
 
 
 				<div
