@@ -79,7 +79,8 @@ type DraConTyp = { conLisEle : HTMLElement, griIcoEle? : HTMLElement | null, han
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param dowEveObj - Down Event Object: The pointerdown event that started the
- *                    gesture, read for its button, pointerId, and clientY.
+ *                    gesture, read for its button, pointerId, and clientY,
+ *                    and cancelled through its preventDefault.
  * @param draConObj - Drag Configuration Object: The caller's own drag
  *                    configuration: conLisEle (the element whose direct
  *                    children matching iteSelStr are the reorderable list),
@@ -410,8 +411,8 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 	 * The auto-scroll animation loop, rescheduled every frame via
 	 * requestAnimationFrame for as long as the gesture is active. While
 	 * the pointer sits near scrConEle's own top/bottom edge, this nudges
-	 * scrConEle's scrollTop and feeds the resulting movement back into
-	 * delCliNum (via scrOffNum), so the dragged element and its siblings
+	 * scrConEle's scrollTop and feeds the resulting movement into both
+	 * delCliNum and scrOffNum, so the dragged element and its siblings
 	 * stay visually anchored under the pointer instead of drifting.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>

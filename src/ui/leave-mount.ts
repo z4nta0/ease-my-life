@@ -41,11 +41,11 @@ type LeaMouTyp< T > = { cloBoo : boolean, onLeaEndFun : ( aniEveObj : React.Anim
  * Holds a pop-up mounted through its leave. While curValAny holds a value,
  * valAny is that value. Once it clears to null, valAny stays the last value
  * and cloBoo is true until the leave animation's end event reaches
- * onLeaEndFun, which the pop-up's element takes as its onAnimationEnd. The
- * pop-up's stylesheet plays the leave while cloBoo is true, and its
- * reduced-motion variant shortens that animation to .01ms rather than
- * turning it off, so the end event still fires. A value that returns during
- * the leave takes over at once.
+ * onLeaEndFun, which the pop-up's element takes as its onAnimationEnd. It
+ * expects the pop-up's stylesheet to play the leave while cloBoo is true and,
+ * under reduced motion, to shorten that animation to .01ms rather than turn
+ * it off, so the end event still fires. A value that returns during the
+ * leave takes over at once.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

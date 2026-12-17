@@ -221,7 +221,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 
 
-				<HeaLegCom />{ /* What: Heat Legend Component. Why: The heatmap needs its own "less...more" scale legend beside its kicker. How: This renders the shared 5-swatch legend row. */ }
+				<HeaLegCom />{ /* What: Heat Legend Component. Why: The heatmap needs its own "less...more" scale legend beside its kicker. How: This renders the 5-swatch legend row. */ }
 
 
 			</div>

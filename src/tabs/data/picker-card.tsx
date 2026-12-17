@@ -754,7 +754,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 													} }
-													onDelIteFun={ () => { // What: On Delete Item Function. Why: Deleting an item should let its row collapse before the store drops it. How: This marks the draft handled and closes the row, then removes the item right away under reduced motion or after the collapse otherwise.
+													onDelIteFun={ () => { // What: On Delete Item Function. Why: Deleting an item should let its row collapse before the store drops it. How: This marks the draft handled and closes the row, then removes the item once the row has collapsed.
 
 
 														hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: A deleted item's draft must not be kept by the row's unmount. How: This records the dropped draft.
@@ -776,7 +776,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 
-														finRowFun( () => delActObj.delIteFun( rmvIdeStr ) ); // What: Row Finish Call. Why: The row's own collapse animation must finish before the item is removed, and a user who prefers reduced motion should get an instant remove. How: This calls finRowFun with a function that calls delIteFun.
+														finRowFun( () => delActObj.delIteFun( rmvIdeStr ) ); // What: Row Finish Call. Why: The row's own collapse animation must finish before the item is removed. How: This calls finRowFun with a function that calls delIteFun.
 
 
 													} }

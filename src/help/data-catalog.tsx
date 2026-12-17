@@ -532,7 +532,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	// #region Pickers Manager
 
-	// Each picker gets its own highlight, plus each of its own settings controls individually (PicConCom) and each of its items individually (reusing the shared item-editor entries below). Scoped via the direct .datLisDiv > .datCatSec > .catHeaHed chain since .catHeaHed is also reused by the Conditionals/Reminders managers' own outer headers (which render outside .datLisDiv entirely).
+	// Each picker gets its own highlight, plus each of its own settings controls individually (PicConCom) and each of its items individually (reusing the shared item-editor entries below). Scoped to a picker's own card through its data-picker-row-identifier, since the Conditionals and Reminders managers' cards share the datCatSec hook and sit in the same .datLisDiv list, and .catHeaHed is also reused by their outer headers.
 	{ // What: Picker Row Help Item. Why: This is the on-demand help tip for the Picker Row element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

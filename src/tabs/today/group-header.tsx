@@ -251,7 +251,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 	const cmtEdiFun = () => { // What: Commit Edit Function. Why: Blur, which Enter triggers, needs this validation-then-close sequence. How: This trims the draft, checks whether it actually changed, validates it, and either stages an error or finishes closing.
 
 
-		if ( cloOutBoo ) return; // What: Already Closing Guard. Why: A commit already in flight must not be re-triggered by a second event (e.g. Enter's own blur firing after the click that started this). How: This bails out while cloOutBoo is already true.
+		if ( cloOutBoo ) return; // What: Already Closing Guard. Why: A commit already in flight must not be re-triggered by a second event, such as another blur while the field plays its out animation. How: This bails out while cloOutBoo is already true.
 
 
 

@@ -192,7 +192,7 @@
 
 }
 .detSteBut[data-step-current-active] .steNumSpa,
-.iteSteBut[data-step-current-active] .steNumSpa { /* What: Step Number Span In Current Details Step Button And Items Step Button. Why: The current step's circle fills in the accent. How: This fills it with contrasting text. */
+.iteSteBut[data-step-current-active] .steNumSpa { /* What: Step Number Span In Current Details Step Button And Items Step Button. Why: The current step's circle fills in the accent. How: This fills the circle with the accent and sets its number in the contrasting text color. */
 
 
 	background   : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */

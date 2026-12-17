@@ -607,7 +607,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const ideOrdArr : string[]      = [];        // What: Identifier Order Array. Why: This collects the final block order built up by the passes below. How: This is pushed to by pusIdeFun and returned at the end of this memo.
 
 
-		const pusIdeFun = ( curIdeStr : string ) => { // What: Push Identifier Function. Why: Every pass below needs the exact same dedupe-then-collect step. How: This adds curIdeStr to both seeNamSet and ideOrdArr only the first time it is seen.
+		const pusIdeFun = ( curIdeStr : string ) => { // What: Push Identifier Function. Why: The reminders and group passes below need the same dedupe-then-collect step. How: This adds curIdeStr to both seeNamSet and ideOrdArr only the first time it is seen.
 
 
 			if ( seeNamSet.has( curIdeStr ) ) return; // What: Already Collected Guard. Why: A block must only appear once in the order. How: This bails out when curIdeStr was already collected.
@@ -738,8 +738,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * they're on screen, see groEntFun's own copy of this same gate. Kept
 	 * additive/separate from todEntArr/dueTasArr (rather than merged in) so
 	 * streak reconciliation and Stats stay untouched by tutorial-card
-	 * completion, see store.ts's stkSynFun, which only ever reads
-	 * staAppObj.today.entries/staAppObj.tasks.
+	 * completion, see store.ts's stkSynFun, which reconciles against
+	 * today.entries and the tasks, not these launcher cards.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

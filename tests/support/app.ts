@@ -307,7 +307,7 @@ const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: N
 
 
 
-	return { allCarLoc, namIndNum, neiLabStr }; // What: Neighbor Return. Why: The caller clicks within the card and checks the neighbor's focus. How: This returns the card locator, its index, and the neighbor's label.
+	return { allCarLoc, namIndNum, neiLabStr }; // What: Neighbor Return. Why: This lookup resolves a card locator, the target card's index, and the neighbor's label. How: This returns the card locator, its index, and the neighbor's label.
 
 
 };

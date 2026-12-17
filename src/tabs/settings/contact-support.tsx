@@ -668,7 +668,7 @@ function ConSupCom () : React.JSX.Element {
 							className={ cssModObj.supFooDiv }
 
 							data-element-name-hook='supFooDiv'
-						>{ /* What: Support Footer Div Element. Why: The validation/failure messages and the form's own action buttons need their own grouping at the bottom. How: This wraps whichever messages currently apply plus the "Cancel"/"Send" buttons. Its data-element-name-hook is read by help mode. */ }
+						>{ /* What: Support Footer Div Element. Why: The validation/failure messages and the form's own action buttons need their own grouping at the bottom. How: This wraps whichever messages currently apply plus the "Copy address" button after a failed send and the "Cancel"/"Send" buttons. Its data-element-name-hook is read by help mode. */ }
 
 
 							<span

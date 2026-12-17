@@ -28,7 +28,7 @@
  * Waits for the service worker to become ready, giving up after 3,000ms so a
  * page whose worker never activates isn't held back forever. It expects
  * navigator.serviceWorker and its ready promise to exist. The 3,000ms is a
- * behavior timeout, long enough for a worker still activating to finish. A
+ * behavior timeout, not tied to any CSS duration. A
  * ready promise that rejects rejects this promise too.
  *
  * @author z4nta0 <https://github.com/z4nta0>

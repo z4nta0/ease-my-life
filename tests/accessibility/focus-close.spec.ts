@@ -5,19 +5,19 @@
 
 import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
-import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when focus lands on the control that takes over. How: This asserts on what each check reads.
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
-import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
+import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: The conditional checks work inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
-import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
+import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Today and help checks need the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
-import { opeTabFun   } from '../support/app.ts';    // What: Open Tab Function. Why: Each check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
-import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
+import { opeTabFun   } from '../support/app.ts';    // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
+import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
 import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
 

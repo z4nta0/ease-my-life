@@ -557,7 +557,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const { opePenFun, staEdiFun } = penFacFun({ // What: Pending Edit Function Pair. Why: The pool opens an item's editor from any state, closing whatever is in the way first and reopening the staged item afterward. How: This builds opePenFun and staEdiFun over this view's editor, new-item draft, and pending reference.
+	const { opePenFun, staEdiFun } = penFacFun({ // What: Open Pending Function. Why: A closing editor slot finishes by opening the edit requested meanwhile. How: This opens and clears the staged item ID, built over this view's editor, new-item draft, and pending reference. // What: Start Edit Function. Why: A row's "Edit" button starts an edit from any state. How: This opens the editor directly or closes whatever is in the way first.
 
 
 		opeEdiFun,

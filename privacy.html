@@ -38,17 +38,17 @@
 
 		<!-- #region Icons -->
 
-		<link href='/assets/icon.svg'       rel='icon' type='image/svg+xml' />           <!-- What: SVG Icon Link. Why: Modern browsers prefer a vector favicon that stays sharp at any tab density. How: This lists the SVG first, the browser's order of preference. -->
+		<link href='/assets/icon.svg'       rel='icon' type='image/svg+xml' />           <!-- What: SVG Icon Link. Why: Modern browsers prefer a vector favicon that stays sharp at any tab density. How: This lists the SVG first. -->
 		<link href='/assets/favicon-32.png' rel='icon' sizes='32x32' type='image/png' /> <!-- What: Large PNG Icon Link. Why: A browser without SVG favicons needs a raster fallback. How: This offers the 32px PNG. -->
 		<link href='/assets/favicon-16.png' rel='icon' sizes='16x16' type='image/png' /> <!-- What: Small PNG Icon Link. Why: Small tab icons look crisper drawn at their own size. How: This offers the 16px PNG. -->
-		<link href='/favicon.ico'           rel='icon' sizes='48x48 32x32 16x16' />      <!-- What: ICO Icon Link. Why: Older browsers read only a .ico favicon. How: This points at the root favicon.ico. -->
+		<link href='/favicon.ico'           rel='icon' sizes='48x48 32x32 16x16' />      <!-- What: ICO Icon Link. Why: A root favicon.ico covers browsers that request it on their own. How: This points at the root favicon.ico, which also answers the request browsers make for it on their own. -->
 
 		<!-- #endregion Icons -->
 
 
 		<!-- #region Home Screen -->
 
-		<link href='/assets/apple-touch-icon.png' rel='apple-touch-icon' /> <!-- What: Apple Touch Icon Link. Why: iOS draws the home screen icon from this link, not the manifest. How: This points at the 180px touch icon. -->
+		<link href='/assets/apple-touch-icon.png' rel='apple-touch-icon' /> <!-- What: Apple Touch Icon Link. Why: iOS reads the home screen icon from this link. How: This points at the 180px touch icon. -->
 
 		<!-- #endregion Home Screen -->
 

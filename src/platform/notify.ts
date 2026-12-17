@@ -290,7 +290,7 @@ const perCheFun = () : PerStaTyp => ( notSupFun() ? Notification.permission : 'u
  * @param void - This function takes no parameters.
  *
  * @returns A promise that resolves with the current permission:
- *          {@link perCheFun}'s result when the guard above short-circuits,
+ *          {@link perCheFun}'s result when its opening guard short-circuits,
  *          or the prompt's result otherwise.
  * @see {@link perResStr}
  *

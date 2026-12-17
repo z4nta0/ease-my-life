@@ -139,7 +139,7 @@ const scrBehFun = () : ScrollBehavior => redMotFun() ? 'auto' : 'smooth'; // Wha
  *
 */
 
-const scrStaFun = ( scrCurEle : HTMLElement ) : void => { // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the element's start, which should be visible. How: This scrolls scrCurEle to its left edge, with scrBehFun's behavior, whenever it sits more than 1px from it.
+const scrStaFun = ( scrCurEle : HTMLElement ) : void => { // What: Scroll Start Function. Why: A horizontally scrolling element that has been scrolled away from its start should glide back so its first item is visible. How: This scrolls scrCurEle to its left edge, with scrBehFun's behavior, whenever it sits more than 1px from it.
 
 
 	if ( scrCurEle.scrollLeft > 1 ) scrCurEle.scrollTo({ // What: Scroll Adjust Guard. Why: An element already at its start needs no animation at all. How: This scrolls back to the start only when it has moved away from it.

@@ -125,7 +125,7 @@ const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNu
  * matching this picker/day contributes to its own item's flags: auto
  * for an auto-picked row, pushed for a manual/reroll row, rolled off or
  * skipped from the row's own outcome, and completed once a row is
- * marked done.
+ * marked done without a rejected or skipped outcome.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

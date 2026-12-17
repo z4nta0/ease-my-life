@@ -669,7 +669,7 @@ function sumCadFun ( picCadObj : CadFieTyp ) : string {
 
 
 
-		return 'Yearly · ' + new Date( 2001, ( picCadObj.anchorMonth ?? 1 ) - 1, picCadObj.anchorDay ?? 1 ).toLocaleDateString( undefined, { day : 'numeric', month : 'short' } ); // What: Yearly Plain-Date Case Return. Why: A yearly cadence in plain-date mode names its anchor month and day via the locale's own short date formatting. How: This builds a throwaway Date (year 2001 is arbitrary) from picCadObj's own anchorMonth/anchorDay and formats it.
+		return 'Yearly · ' + new Date( 2001, ( picCadObj.anchorMonth ?? 1 ) - 1, picCadObj.anchorDay ?? 1 ).toLocaleDateString( undefined, { day : 'numeric', month : 'short' } ); // What: Yearly Plain-Date Case Return. Why: A yearly cadence in plain-date mode names its anchor month and day via the locale's own short date formatting. How: This builds a throwaway Date (year 2001 is a plain non-leap year, so a Feb 29 anchor rolls to Mar 1 there) from picCadObj's own anchorMonth/anchorDay and formats it.
 
 
 	}

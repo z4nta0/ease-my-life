@@ -18,16 +18,16 @@ import type { RawSavTyp } from '../core/data-model.ts'; // What: Raw Save Type. 
  *
  * @summary
  * Merges one cloud document that two devices both changed since they last
- * synced. Core moves as a whole from the winning side, the device that saved
- * most recently: Today's list, the pickers, the items, and their staged pick
- * consequences have to stay consistent with each other, so they're never
- * mixed. A history log's month is merged row by row instead, since a day
- * spent offline on one device is history worth keeping: every row from
- * before today comes from either side (the winner's copy when both have it),
- * while today's rows come from the winner alone. Today's rows are the ones the
- * app removes or replaces (regenerating, deleting an item, or unchecking a
- * reminder), so taking them from one side keeps a removal from coming back,
- * and keeps them matching the winner's own Today list.
+ * synced. Core moves as a whole from the winning side, which the caller
+ * names through locWinBoo: Today's list, the pickers, the items, and their
+ * staged pick consequences have to stay consistent with each other, so
+ * they're never mixed. A history log's month is merged row by row instead,
+ * since a day spent offline on one device is history worth keeping: every
+ * row from before today comes from either side (the winner's copy when both
+ * have it), while today's rows come from the winner alone. Today's rows are
+ * the ones the app removes or replaces (regenerating, deleting an item, or
+ * unchecking a reminder), so taking them from one side keeps a removal from
+ * coming back, and keeps them matching the winner's own Today list.
  *
  * Sections:
  *  - Helpers

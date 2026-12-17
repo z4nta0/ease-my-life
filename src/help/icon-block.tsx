@@ -16,10 +16,8 @@ import { IcoSvgCom } from '../ui/icon.tsx'; // What: Icon SVG Component. Why: Ea
  * icon-block.tsx = Icon Block
  *
  * @summary
- * The icon-and-label block help tips use to explain a control: IcoBloCom
- * draws the control's icon beside its bold name, with its description below.
- * Several of them stack inside one tip body to explain a row of related
- * controls under one badge.
+ * One icon-and-label block for a control: IcoBloCom draws the control's
+ * icon beside its bold name, with its description below.
  *
  * Sections:
  *  - Components

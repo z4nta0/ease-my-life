@@ -1156,7 +1156,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 																} }
-																onDelTasFun={ () => { // What: On Delete Task Function. Why: Deleting this row needs to drop its draft, close the row, and stage the same collapse-then-remove sequence the card-level "Delete" uses. How: This marks the draft handled, closes the row, then removes the reminder right away under reduced motion or after the collapse otherwise.
+																onDelTasFun={ () => { // What: On Delete Task Function. Why: Deleting this row needs to drop its draft, close the row, and stage the same collapse-then-remove sequence the card-level "Delete" uses. How: This marks the draft handled, closes the row, then removes the reminder once the row has collapsed.
 
 
 																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: A deleted reminder's draft must not be kept by the row's unmount. How: This records the dropped draft.
@@ -1175,7 +1175,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-																	finRowFun( () => actStoObj.delTasFun( tasIdeStr ) ); // What: Row Finish Call. Why: The row's own collapse animation must finish before the reminder is removed, and a user who prefers reduced motion should get an instant remove. How: This calls finRowFun with a function that calls delTasFun.
+																	finRowFun( () => actStoObj.delTasFun( tasIdeStr ) ); // What: Row Finish Call. Why: The row's own collapse animation must finish before the reminder is removed. How: This calls finRowFun with a function that calls delTasFun.
 
 
 																} }

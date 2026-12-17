@@ -487,8 +487,9 @@ const ONB_SPI_ARR = ONB_ASP_ARR.map( ( curPicObj ) => curPicObj.id ); // What: O
  * The two sample reminders seeded alongside the pickers above. "Pick up
  * prescription" is a one-time reminder; it stays pending, since no
  * history makes sense for something not yet completed. "Take trash out
- * for pickup" is weekly on Mondays and gets about a year of completion
- * history; see src/state/onboarding-stats-data.ts.
+ * for pickup" is weekly (Mondays until the tour pins it to the day it is
+ * taken) and gets about a year of completion history; see
+ * src/state/onboarding-stats-data.ts.
  *
  * Every entry below shares this exact shape, and neither repeats these
  * same fields' own boilerplate comments on its own line (see the

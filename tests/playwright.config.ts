@@ -162,7 +162,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 
 				browserName : 'chromium', // What: Browser Name. Why: The simulation runs in one engine. How: This names it.
-				channel     : 'chromium'  // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it.
+				channel     : 'chromium'  // What: Channel. Why: Chromium runs as full headless Chrome, as the Chromium project of each per-engine suite does. How: This picks it.
 
 
 			}
