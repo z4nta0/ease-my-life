@@ -10,7 +10,7 @@
 
 		<loc>https://easemylife.app/</loc><!-- What: Location Element. Why: Every entry needs the page's address. How: This gives the root's absolute URL. -->
 
-		<lastmod>2026-10-03</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the last meaningful content change, and is updated whenever one ships. -->
+		<lastmod>2026-10-03</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the page's last meaningful content change. -->
 
 		<changefreq>monthly</changefreq><!-- What: Change Frequency Element. Why: The sitemap protocol lets an entry state how often its page changes. How: This hints at a monthly change. -->
 

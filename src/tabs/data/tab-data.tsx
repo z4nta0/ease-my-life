@@ -286,7 +286,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const [ newIteObj, setNewIteObj ] = React.useState< IteRcdTyp | null >( null ); // What: New Item Object And Setter. Why: A brand-new item stays a local draft, out of the store and storage, until it's kept. How: This holds that item, built with buiIteFun's defaults, or null when none is being added.
 
 	const newIteRef = React.useRef< string | null >( null );                               // What: New Item Reference. Why: A brand-new, not-yet-kept item needs to be tracked so "Cancel" can discard the whole add instead of keeping it. How: This holds whichever new item's own ID was just created, cleared once it's kept or discarded.
-	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs one shared ref across every picker's own item list (only one item can be open at a time). How: This is passed straight through to freEdiFun below.
+	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs one shared ref across every picker's own item list (only one item can be open at a time). How: This is passed down to each picker card as its froIndRef prop, which hands it to freEdiFun.
 	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The insert-entrance replay effect below needs to compare against whichever item was open on the previous render. How: This starts null and is updated by the effect below on every change.
 
 
@@ -301,7 +301,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const focInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Focused Input Reference. Why: The name input focuses itself through RowHeaCom's ref callback instead of the plain autoFocus attribute, so it can pass preventScroll and avoid fighting the deliberate smooth scroll above. How: This is passed down as focInpRef, and RowHeaCom's callback guards on node identity so a later re-render of the same input doesn't refocus it repeatedly.
+	const focInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Focused Input Reference. Why: The name input is focused through a ref callback rather than the plain autoFocus attribute, so it can pass preventScroll and not fight the scroll above. How: This is passed down as focInpRef, so the row's name input can be focused with preventScroll.
 
 
 

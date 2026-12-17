@@ -205,7 +205,7 @@ const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help i
 
 	},
 
-	itemName : { // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .rowNamInp is also used by the Conditionals section's own name field (same .lisIteDiv wrapper shape), :has(.entEdiDiv) picks out only a .lisIteDiv that's actually an item editor, since .entEdiDiv is unique to EntEdiCom and never rendered for a conditional.
+	itemName : { // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The rowNamInp hook is also on the Conditionals section's own name field (same lisIteDiv wrapper shape), so :has( entEdiDiv ) picks out only a lisIteDiv that is an item editor, since entEdiDiv is the item editor's own hook.
 
 
 		ideStr : 'itemName',
