@@ -68,10 +68,11 @@ const UNC_BUT_STR = '[data-element-name-hook~="carCheBut"][aria-pressed="false"]
  * cheAllFun = Check All Function
  *
  * @summary
- * Checks off every card on Today, entry cards and reminder cards alike, by
- * pressing the first unchecked card's check button until none is left, giving
- * up after 60 presses so a card that won't check can't hang the flow. Each
- * press waits a moment for the list to re-render.
+ * Checks off every entry card and every reminder card on Today (tutorial
+ * launcher cards are left alone), by pressing the first unchecked card's
+ * check button until none is left, giving up after 60 presses so a card that
+ * won't check can't hang the flow. Each press waits a moment for the list to
+ * re-render.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -90,7 +91,7 @@ const UNC_BUT_STR = '[data-element-name-hook~="carCheBut"][aria-pressed="false"]
 const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Check All Function. Why: Finishing the day means checking every card off. How: This presses the first unchecked check button until none is left.
 
 
-	for ( let cliCouNum = 0; cliCouNum < 60 && await curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ).count(); cliCouNum++ ) { // What: Check-Off Loop. Why: Every card must be done. How: This clicks the next unchecked one, up to 60 times.
+	for ( let cliCouNum = 0; cliCouNum < 60 && await curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ).count(); cliCouNum++ ) { // What: Check-Off Loop. Why: Every entry and reminder card must be done. How: This clicks the next unchecked one, up to 60 times.
 
 
 		await curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ).first().click(); // What: Next Click Call. Why: Each card is checked off in turn. How: This clicks the first unchecked one.
@@ -189,7 +190,7 @@ test( 'finishing every card celebrates', async ( { page : curPagObj } ) => { // 
 
 
 
-	await cheAllFun( curPagObj ); // What: Check-Off Call. Why: Every card must be done. How: This checks off every card.
+	await cheAllFun( curPagObj ); // What: Check-Off Call. Why: Every card must be done. How: This checks off every entry and reminder card.
 
 
 
@@ -218,7 +219,7 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 	// #region Finish The Day
 
-	await cheAllFun( curPagObj ); // What: Check-Off Call. Why: The day must be finished first. How: This checks off every card.
+	await cheAllFun( curPagObj ); // What: Check-Off Call. Why: The day must be finished first. How: This checks off every entry and reminder card.
 
 
 	const finStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.streakClaimed, 'streak claimed' ); // What: Finished State Object. Why: The streak point is given back from the finished day's count. How: This waits for the claim to reach storage.
