@@ -15,8 +15,7 @@ import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond
  * @summary
  * The brief "fresh" cue a Today row plays right after it is checked done.
  * staFreFun publishes the row's ID into the tab's just-checked state and
- * clears it again once the check ripple ends, so the Today tab's entry cards
- * and the Reminders section's cards stage it the same way.
+ * clears it again once the check ripple ends.
  *
  * Sections:
  *  - Helpers
@@ -75,7 +74,7 @@ const staFreFun = ( jusSetFun : React.Dispatch< React.SetStateAction< string | n
 
 // #region Exports
 
-export { staFreFun }; // What: Named Export. Why: Both the Today tab and the Reminders section stage the cue the same way. How: This exports staFreFun by name.
+export { staFreFun }; // What: Named Export. Why: A Today row's fresh cue is staged through it. How: This exports staFreFun by name.
 
 // #endregion Exports
 
