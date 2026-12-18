@@ -101,7 +101,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	},
 
-	// padYcoNum:4 (not the default 8) because consecutive Appearance subsection blocks have a real but modest 11px gap (the section's own flex gap), and 8+8 exceeds that by about 6px; 4+4 stays safely inside it.
+	// padYcoNum:4 (not the default of about 8px) because consecutive Appearance subsection blocks have a real but modest 11px gap (the section's own flex gap), and two default pads exceed that by about 6px; 4+4 stays safely inside it.
 	{ // What: Dark Theme Help Item. Why: This is the on-demand help tip for the Dark Theme element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -206,7 +206,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	// #region Holidays
 
-	// padYcoNum:4 because holAddDiv has a real but modest margin-top of about 14.6px from holLisUno above it, and default 8+8 pad exceeds that by about 1.4px.
+	// padYcoNum:4 because holAddDiv has a real but modest margin-top of about 14.6px from holLisUno above it, and the default pad of about 8px on each side exceeds that by about 2px.
 	{ // What: Edit Observed Holidays Help Item. Why: This is the on-demand help tip for the Edit Observed Holidays element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
