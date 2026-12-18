@@ -96,7 +96,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 
 		ideStr    : 'pickerSelection',
-		padXcoNum : 3, // padXcoNum: 3, the add button sits right before the first tab in the same 8px-gap scrollable row; the default 8px pad on each side would overlap by 8px otherwise (same bleed as Today's "Edit Mode"/"Regenerate").
+		padXcoNum : 3, // padXcoNum: 3, the add button sits right before the first tab in the same about 8px-gap scrollable row; the default 8px pad on each side would overlap by about 8px otherwise (same bleed as Today's "Edit Mode"/"Regenerate").
 		selStr    : '[data-element-name-hook~="picTabDiv"] [data-element-name-hook~="picTabBut"]',
 		titStr    : 'Picker Selection',
 
@@ -124,7 +124,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		...SHA_HEL_OBJ.pickerName, // What: Picker Name Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'pickerName',
-		padYcoNum : 2, // padYcoNum: 2, the mode pill sits directly below with only a 6px margin-top (see picker-view.module.css's .heaTitDiv rule, which sets the pill's --pil-top-mar); the default 8px pad on each side would overlap by 10px otherwise, bleeding into the pill's own highlight.
+		padYcoNum : 2, // padYcoNum: 2, the mode pill sits directly below with only about a 6px margin-top (see picker-view.module.css's .heaTitDiv rule, which sets the pill's --pil-top-mar); the default 8px pad on each side would overlap by about 10px otherwise, bleeding into the pill's own highlight.
 		selStr    : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="picTitHea"]'
 
 
@@ -136,7 +136,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		...SHA_HEL_OBJ.pickerTypePill, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'pickerTypePill',
-		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same 6px gap, same fix.
+		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same about 6px gap, same fix.
 		selStr    : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="modPilSpa"]'
 
 
@@ -400,7 +400,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	// Deliberately doesn't re-explain each type: every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0 because this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together (.typGroDiv's own gap to a sibling block is only 6px, and Odds-to-Boost specifically share the same block with next to no gap at all) that the default 8px pad would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on the padYcoNum of the shared condActive entry (see its comment in shared-items.tsx) to open a gap instead, same "let one side of the boundary do the work" approach as EntEdiCom's itemWeight/itemBoost.
+	// Deliberately doesn't re-explain each type: every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0 because this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together (.typGroDiv's own gap to a sibling block is only about 6px, and Odds-to-Boost specifically share the same block with next to no gap at all) that the default 8px pad would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on the padYcoNum of the shared condActive entry (see its comment in shared-items.tsx) to open a gap instead, same "let one side of the boundary do the work" approach as EntEdiCom's itemWeight/itemBoost.
 	{ // What: Conditional Type Help Item. Why: This is the on-demand help tip for the Conditional Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
