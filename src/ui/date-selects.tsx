@@ -4,7 +4,7 @@
 // #region Imports
 
 import { DAY_FUL_ARR } from '../utils/date.ts'; // What: Day Full Array. Why: The weekday select names each weekday in full. How: This is mapped to one option per weekday, valued by its index from Sunday.
-import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function. Why: The day-of-month and occurrence selects spell each ordinal, such as "2nd". How: This is called with each day number and each occurrence number.
+import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function. Why: The occurrence select spells each ordinal, such as "2nd", and the day-of-month select does too when its labels are ordinals. How: This is called with each occurrence number, and with each day number while ordLabBoo is true.
 
 // #endregion Imports
 

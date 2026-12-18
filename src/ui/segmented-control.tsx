@@ -137,7 +137,7 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 			const widEasStr = movDirNum < 0 ? traEasStr : leaEasStr; // What: Width Ease String. Why: The right edge (expressed as width) leads when moving right, trails when moving left. How: This picks traEasStr or leaEasStr based on movDirNum's own sign.
 
 
-			thuCurEle.style.transition = `left .36s ${ lefEasStr }, width .36s ${ widEasStr }, top .3s ${ movEasStr }, height .3s ${ movEasStr }`; // What: Transition Write. Why: This is the actual animated transition applied to the position/size writes below. How: This interpolates the 4 eased curves computed above into one CSS transition value.
+			thuCurEle.style.transition = `left .36s ${ lefEasStr }, width .36s ${ widEasStr }, top .3s ${ movEasStr }, height .3s ${ movEasStr }`; // What: Transition Write. Why: This is the actual animated transition applied to the position/size writes below. How: This interpolates the lead, trail, and move curves computed above into one CSS transition value covering left, width, top, and height.
 
 
 		}

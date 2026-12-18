@@ -1291,7 +1291,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
-				return { // What: Continue Streak Return. Why: The active item stays picked while it decays, releasing back into the pool (activeItemId cleared) only once fully depleted. How: This returns actIteObj as the pick, updIteArr, itself as the sole cycle candidate, and a patObj clearing activeItemId only when depEndBoo.
+				return { // What: Continue Streak Return. Why: The active item stays picked while it decays, releasing back into the pool (activeItemId cleared) only once fully depleted. How: This returns actIteObj as both the pick and the sole cycle candidate, updIteArr, and a patObj clearing activeItemId only when depEndBoo.
 
 
 					cycArr : [ actIteObj ],                                      // What: Cycle Array. Why: A continuing streak has no real draw to cycle through, only the one item already active. How: This is a single-element array holding just actIteObj.
