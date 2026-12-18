@@ -335,15 +335,10 @@ test( 'a holiday name typed as markup shows as text', async ( { page : curPagObj
 test( 'a conditional name typed as markup shows as text', async ( { page : curPagObj } ) => { // What: Conditional Name Test. Why: A conditional's name shows again in its Data tab row. How: This adds a conditional on Data, saves it, and checks the name shows as text.
 
 
-	// #region Conditional Add
-
 	await addConFun( curPagObj, INJ_PAY_STR ); // What: Conditional Add Call. Why: The payload is typed where a name goes, and the conditional is created on save. How: This adds the conditional through the Data tab's add row.
 
 
 	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.map( ( curConObj ) => curConObj.name ), 'conditional added' ); // What: Saved Name String. Why: The tidied name is what the row shows. How: This reads it from the saved state.
-
-	// #endregion Conditional Add
-
 
 
 	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again in the conditional's row. How: This checks it shows as text and ran nothing.
