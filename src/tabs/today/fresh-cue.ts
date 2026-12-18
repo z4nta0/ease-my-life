@@ -36,8 +36,8 @@ import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond
  *
  * @summary
  * Stages a row's fresh cue. It publishes the row's ID through the setter, then
- * clears it after the given duration step, but only if no newer check has
- * claimed the state in the meantime, so a stale timer can't stop a later cue.
+ * clears it after the given duration step, but only if the state still holds
+ * this row's ID, so a stale timer can't clear another row's later cue.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -61,7 +61,7 @@ const staFreFun = ( jusSetFun : React.Dispatch< React.SetStateAction< string | n
 
 	jusSetFun( freIdeStr ); // What: Just-Checked Stage Call. Why: The row's own fresh-cue check needs this exact ID to compare against. How: This publishes freIdeStr into the setter's state.
 
-	setTimeout( () => jusSetFun( ( curIdeStr ) => curIdeStr === freIdeStr ? null : curIdeStr ), durMilFun( freSteStr ) ); // What: Just-Checked Clear Timeout. Why: The cue must clear itself once its check ripple ends, but only if a newer check hasn't already claimed the state in the meantime. How: This clears the state back to null after the step's own duration, guarded so a stale timeout can't stop a later cue.
+	setTimeout( () => jusSetFun( ( curIdeStr ) => curIdeStr === freIdeStr ? null : curIdeStr ), durMilFun( freSteStr ) ); // What: Just-Checked Clear Timeout. Why: The cue must clear itself once its check ripple ends, but only if the state still holds this row's ID. How: This clears the state back to null after the step's own duration, guarded so a stale timeout can't clear another row's later cue.
 
 
 };

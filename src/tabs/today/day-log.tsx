@@ -2095,7 +2095,7 @@ function LogChiCom ( { onTogLogFun, open } : LccProTyp ) : React.JSX.Element {
 
 
 
-type RlcProTyp = { onCloLogFun : () => void, staAppObj : StaAppTyp }; // What: Reminders-Log-Component Props Type. Why: The reminders' log panel covers every reminder and can be closed. How: This types RemLogCom's props.
+type RlcProTyp = { onCloLogFun : () => void, staAppObj : StaAppTyp }; // What: Reminders-Log-Component Props Type. Why: The reminders' log panel covers the non-hidden reminders and can be closed. How: This types RemLogCom's props.
 
 // #region RemLogCom
 
