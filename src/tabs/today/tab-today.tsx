@@ -584,9 +584,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * The unified block order: the Reminders block (the '__reminders'
-	 * sentinel) plus the picker groups, sequenced by staAppObj.groupOrder.
-	 * Drives both the rail and the content column so Reminders can be
-	 * dragged among the groups in Edit Mode.
+	 * sentinel), the Page Tours block (the '__pageTours' sentinel), and the
+	 * picker groups, sequenced by staAppObj.groupOrder. Drives both the rail
+	 * and the content column so Reminders can be dragged among the groups in
+	 * Edit Mode.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -789,8 +790,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * later-stage set of tutorials shown only after the user has
 	 * generated their first real todo list; once resolved (Play-to-
 	 * finish, X to cancel, same as any other tutorial card) it never
-	 * comes back on its own, and the whole section just stops rendering
-	 * once every one of them is resolved. Mutually exclusive with
+	 * comes back on its own, and the whole section stops rendering once
+	 * every one of them is resolved (in the first-time pass, at the next
+	 * generation after that, per shoFeaBoo below). Mutually exclusive with
 	 * shoCheBoo by construction (cheDonBoo can only ever be true once
 	 * shoCheBoo's own gate has already gone false), so there is no
 	 * ordering conflict to resolve against Page Tours, but cheDonBoo

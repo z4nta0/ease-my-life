@@ -1466,7 +1466,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-	return { // What: Account Sync Return. Why: The account screen shows and acts on all of it. How: This returns the account, the status, and the actions.
+	return { // What: Account Sync Return. Why: The account screen and Today read and act on the account and sync through this object. How: This returns the account, the status, and the actions.
 
 
 		accErrStr, // What: Account Error String. Why: The screen shows the last failure. How: This passes it.

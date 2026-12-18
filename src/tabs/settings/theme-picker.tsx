@@ -94,7 +94,7 @@ type TccProTyp = { actStoObj : ActStoTyp, actTheBoo : boolean, cusColObj : CusPa
  *                          mode's custom theme, which a swatch or the name
  *                          field activates.
  * @param props.darModBoo - Dark Mode Boolean: Whether this row belongs to the
- *                          Dark card, for its own styling hook; omitted on the
+ *                          Dark card, for its own styling hook; false on the
  *                          Light card.
  * @param props.theModStr - Theme Mode String: Either 'light' or 'dark',
  *                          selecting which of the 2 custom themes this row
