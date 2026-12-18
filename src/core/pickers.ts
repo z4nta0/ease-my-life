@@ -1382,7 +1382,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
-			return { // What: New Streak Return. Why: The chosen item becomes the new active one while it decays, tracked via patObj's own activeItemId. How: This returns choIteObj as the pick, updIteArr, canIteArr as the cycle candidates, and a patObj setting activeItemId only when not already depEndBoo.
+			return { // What: New Streak Return. Why: The chosen item becomes the new active one while it decays, tracked via patObj's own activeItemId. How: This returns choIteObj as the pick, updIteArr, canIteArr as the cycle candidates, and a patObj setting activeItemId to the chosen item's ID, or to null when depEndBoo.
 
 
 				cycArr : canIteArr,                                          // What: Cycle Array. Why: A new streak's own draw needs the real weighted candidate pool it actually drew from, not just the winner. How: This carries canIteArr through unchanged.

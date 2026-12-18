@@ -97,7 +97,7 @@ const rcdAniFun = async ( curPagObj : Page ) : Promise< void > => curPagObj.eval
 	} );
 
 
-	winAnyObj.__aniObsObj.observe( document.documentElement, { attributeOldValue : true, attributes : true, subtree : true } ); // What: Observe Call. Why: Every element's changes must be seen. How: This observes the whole document's attributes.
+	winAnyObj.__aniObsObj.observe( document.documentElement, { attributeOldValue : true, attributes : true, subtree : true } ); // What: Observe Call. Why: Every element's class and attribute changes must be seen. How: This observes the whole document's attributes.
 
 
 } );

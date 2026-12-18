@@ -1266,8 +1266,8 @@ function ValCelCom ( { aftValNum, genValNum, hasValBoo, offValNum = 0 } : VccPro
 
 
 
-	const effGenNum = Math.round( genValNum ) + offValNum;                                              // What: Effective Generation Number. Why: This is the actual effective pick weight at generation time. How: This rounds genValNum and adds offValNum (0 for a non-dynamic row).
-	const effAftNum = Math.round( aftValNum ) + offValNum;                                              // What: Effective After Number. Why: This is the actual effective pick weight after whatever happened today. How: This rounds aftValNum and adds offValNum (0 for a non-dynamic row).
+	const effGenNum = Math.round( genValNum ) + offValNum;                                              // What: Effective Generation Number. Why: This is the value shown at generation time, the effective pick weight (base weight plus boost) for a dynamic row. How: This rounds genValNum and adds offValNum (0 for a non-dynamic row).
+	const effAftNum = Math.round( aftValNum ) + offValNum;                                              // What: Effective After Number. Why: This is the value shown now, the effective pick weight for a dynamic row. How: This rounds aftValNum and adds offValNum (0 for a non-dynamic row).
 	const delValNum = effAftNum - effGenNum;                                                            // What: Delta Value Number. Why: The middle cell shows the actual change, not either raw value. How: This subtracts effGenNum from effAftNum; offValNum cancels out of this difference either way.
 	const treClaStr = delValNum > 0 ? 'up' : delValNum < 0 ? 'down' : 'flat';                           // What: Trend Class String. Why: The delta cell's own color/direction styling depends on which way delValNum moved. How: This picks 'up'/'down'/'flat' from delValNum's own sign.
 	const disTexStr = delValNum === 0 ? '—' : ( delValNum > 0 ? `+${ delValNum }` : `${ delValNum }` ); // What: Display Text String. Why: The delta cell needs its own signed text, or a flat placeholder at exactly 0. How: This renders the em-dash placeholder at 0, otherwise a "+"-prefixed or plain signed number.
