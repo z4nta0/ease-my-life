@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: axe-core finds the mechanical accessibility failures, such as low contrast and missing names. How: This runs its scan against a Playwright page.
+import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: axe-core finds the mechanical accessibility failures, such as low contrast. How: This runs its scan against a Playwright page.
 
 
 import { expect } from '@playwright/test'; // What: Expect. Why: The skip link walk passes only when each check holds. How: This makes the assertions.
