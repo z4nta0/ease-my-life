@@ -25,9 +25,9 @@ import type { RawSavTyp } from '../core/data-model.ts'; // What: Raw Save Type. 
  * since a day spent offline on one device is history worth keeping: every
  * row from before today comes from either side (the winner's copy when both
  * have it), while today's rows come from the winner alone. Today's rows are
- * the ones the app removes or replaces (regenerating, deleting an item, or
- * unchecking a reminder), so taking them from one side keeps a removal from
- * coming back, and keeps them matching the winner's own Today list.
+ * the ones the app removes or replaces (regenerating the list, for one), so
+ * taking them from one side keeps a removal from coming back, and keeps them
+ * matching the winner's own Today list.
  *
  * Sections:
  *  - Helpers
