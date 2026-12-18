@@ -178,7 +178,7 @@ test( 'nobody else, and no unverified or signed-out account, can read or write a
 
 
 	const bobStoObj = accStoFun( 'bob', PAI_TOK_OBJ );                               // What: Bob Store Object. Why: Bob is a paid stranger to Alice's copy. How: This acts as him.
-	const unvStoObj = accStoFun( 'alice', { email_verified : false, paid : true } ); // What: Unverified Store Object. Why: A paid claim on an unverified email. How: This acts as that account.
+	const unvStoObj = accStoFun( 'alice', { email_verified : false, paid : true } ); // What: Unverified Store Object. Why: This account holds the paid claim but has an unverified email. How: This acts as that account.
 	const anoStoObj = tesEnvObj.unauthenticatedContext().firestore();                // What: Anonymous Store Object. Why: Nobody signed in. How: This acts as no account.
 
 
@@ -205,7 +205,7 @@ test( 'an unpaid owner can read and delete its own copy but not write it, and a 
 	await sedManFun(); // What: Manifest Seed. Why: There has to be a copy to delete. How: This writes Alice's manifest.
 
 
-	const unpStoObj = accStoFun( 'alice', { email_verified : true } ); // What: Unpaid Store Object. Why: Alice before paying, or after a refund. How: This acts as her without the paid claim.
+	const unpStoObj = accStoFun( 'alice', { email_verified : true } ); // What: Unpaid Store Object. Why: This is Alice before she pays, or after a refund. How: This acts as her without the paid claim.
 
 	// #endregion Copy Setup
 

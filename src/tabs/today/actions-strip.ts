@@ -7,8 +7,7 @@
  * @summary
  * Reports whether a click landed inside a Today card's own actions strip,
  * whose buttons handle their own clicks, so a card's row click can leave
- * those clicks to them. froActFun is the one place that decides which clicks
- * those are.
+ * those clicks to them.
  *
  * Sections:
  *  - Helpers

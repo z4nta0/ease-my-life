@@ -306,7 +306,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 							let levValNum; // What: Level Value Number. Why: The cell's own heat level is computed differently for a Reminders day (raw volume) than a pick day (a ratio). How: This is assigned in exactly one of the two branches below.
 
 
-							if ( isaRemBoo ) levValNum = couLevFun( dayCurObj.donNum ); // What: Reminders Level Branch. Why: A reminder day has no "possible" denominator, so its level is a raw volume scale. How: This calls the shared couLevFun helper on dayCurObj.donNum.
+							if ( isaRemBoo ) levValNum = couLevFun( dayCurObj.donNum ); // What: Reminders Level Branch. Why: A reminder day has no "possible" denominator, so its level is a raw volume scale. How: This calls couLevFun on dayCurObj.donNum.
 
 							else { // What: Pick Level Branch. Why: A pick day's own level is a ratio of done to total, not a raw count. How: This computes that ratio, then buckets it into one of 5 levels.
 

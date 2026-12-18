@@ -6,9 +6,9 @@
  *
  * @summary
  * The shared pieces of the interaction feedback probe, for a spec that checks
- * a control's hover, press, and focus: the lists of properties a look is read
- * with, and the helpers that record a look and compare two records of it. A
- * spec collects and drives its own elements.
+ * how a control's look eases as it changes, such as on hover: the lists of
+ * properties a look is read with, and the helpers that record a look and
+ * compare two records of it. A spec collects and drives its own elements.
  * Adapted from TechGeek.support's own.
  *
  * Sections:

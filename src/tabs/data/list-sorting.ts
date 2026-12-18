@@ -313,6 +313,33 @@ function sorEntFun ( rowOneObj : SorRowTyp, rowTwoObj : SorRowTyp, sorKeyStr : s
 
 
 
+	// #region lasNulFun
+
+	/**
+	 * lasNulFun = Last Null Function
+	 *
+	 * @summary
+	 * This compares two values of a field that is irrelevant to a row in its
+	 * own mode. A row whose value is missing always sorts last, whichever way
+	 * the sort runs, and two missing values fall back to the name tie-break.
+	 * When both values are real, it returns null instead, so the caller goes
+	 * on to its own field comparison.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param cmpOneAny - Compare One Any: The left-hand row's value.
+	 * @param cmpTwoAny - Compare Two Any: The right-hand row's value.
+	 *
+	 * @returns A comparison result when either value is missing, or null when
+	 *          both values are real.
+	 *
+	 * @example
+	 * ```ts
+	 * lasNulFun(rowOneObj.ranNum, rowTwoObj.ranNum) // => -1 | 0 | 1 | null
+	 * ```
+	 *
+	*/
+
 	const lasNulFun = ( cmpOneAny : unknown, cmpTwoAny : unknown ) => { // What: Last Null Function. Why: A field that's irrelevant to a row (not missing, just N/A for its own mode) should always sort last in either direction, unlike a genuinely missing value. How: This is the same idea as dirNulFun, except a row with only one side N/A gets a fixed "goes last" result regardless of revSorBoo, and two N/A rows fall back to the name tie-break; it returns null when both sides are real, so the caller goes on to its own comparison.
 
 
@@ -336,6 +363,8 @@ function sorEntFun ( rowOneObj : SorRowTyp, rowTwoObj : SorRowTyp, sorKeyStr : s
 
 
 	};
+
+	// #endregion lasNulFun
 
 
 
