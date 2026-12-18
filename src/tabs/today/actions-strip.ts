@@ -56,7 +56,7 @@ const froActFun = ( cliEveObj : React.MouseEvent ) : boolean => ( cliEveObj.targ
 
 // #region Exports
 
-export { froActFun }; // What: Named Export. Why: The Today card files that handle a row click need this check. How: This exports froActFun by name.
+export { froActFun }; // What: Named Export. Why: The row click handler of a card with an actions strip needs this check to leave a click on an action button to that button. How: This exports froActFun by name.
 
 // #endregion Exports
 

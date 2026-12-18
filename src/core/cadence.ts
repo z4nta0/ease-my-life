@@ -48,9 +48,9 @@ import type { PicRcdTyp } from './data-model.ts'; // What: Picker Record Type. W
  * monthly, scoped to that one anchor month.
  *
  * The dateMode/nthOrdinal/nthWeekday fields and their semantics match
- * tasks.ts' own monthly reminders; the calendar math both share
- * (days in a month, the nth weekday, ordinal suffixes) comes from
- * utils/date.ts, while each module keeps its own schedule logic.
+ * tasks.ts' own monthly reminders; the calendar math both share, such
+ * as the days in a month, comes from utils/date.ts, while each module
+ * keeps its own schedule logic.
  *
  * Period model: each cadence divides the calendar into consecutive
  * periods whose boundary is the anchor. The period a date falls in is
