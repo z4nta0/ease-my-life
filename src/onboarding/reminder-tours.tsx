@@ -502,7 +502,7 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 	const varCopObj = VAR_COP_OBJ[ varKeyStr ];                                                                                    // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
 
 	const { draRepStr }                          = useEmlTouFun();                                       // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.
-	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `reminder-${ varKeyStr }` ); // What: Tour Phase Hook Call. Why: This mini-tour resumes an interrupted run and tracks its intro or running phase. How: This reads the shared hook with this tour's own persisted ID.
+	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `reminder-${ varKeyStr }` ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
 
 
 

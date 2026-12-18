@@ -527,7 +527,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 
 // #region Exports
 
-export { aniEndFun, EdiDelCom, IteAddCom, PooDelCom }; // What: Named Exports. Why: The picker view and the create form each render a pool row's delete confirm, its edit and delete buttons, the slot below the pool, and run its animation-end step. How: This exports the helper and all three components by name.
+export { aniEndFun, EdiDelCom, IteAddCom, PooDelCom }; // What: Named Exports. Why: These are the parts a pool's rows and the slot below them share. How: This exports the helper and all three components by name.
 
 // #endregion Exports
 
