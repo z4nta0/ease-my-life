@@ -219,8 +219,8 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
  * RAI_HAN_OBJ = Rail Handle Object
  *
  * @summary
- * The rail's own pull handle only exists in the DOM (finTarFun's own
- * width/height check filters out anything else) on 'side' tab-bar
+ * The rail's own pull handle is only displayed (it is hidden elsewhere,
+ * which finTarFun's own width/height check filters out) on 'side' tab-bar
  * placement's narrow/drawer breakpoint, so this naturally shows up
  * only there without needing its own placement check the way
  * NAV_HEL_OBJ's absStr does. This gets its own separate item

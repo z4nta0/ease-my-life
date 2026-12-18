@@ -73,9 +73,9 @@ const SCH_VER_NUM = 1; // What: Schema Version Number. Why: migStaFun() stamps t
  * The one-time migration point for old persisted state: every save
  * loaded from disk, and every imported backup, passes through here so
  * a missing field gets backfilled one `if` block at a time instead of
- * the rest of the app seeing "Invalid Date" or a missing key. Every
- * check below tests/writes a real persisted field by its own exact
- * property name; those names are the actual schema and must never be
+ * the rest of the app seeing "Invalid Date" or a missing key. The
+ * migrations below test and write persisted fields by their own exact
+ * property names; those names are the actual schema and must never be
  * "helpfully" renamed, only their surrounding code reformatted. New
  * migrations get added here as the state shape grows; state.v is
  * stamped with SCH_VER_NUM at the very end.
@@ -87,7 +87,7 @@ const SCH_VER_NUM = 1; // What: Schema Version Number. Why: migStaFun() stamps t
  *                    save from any app version, or an imported file, can
  *                    hold anything.
  *
- * @returns curStaObj itself, mutated in place with every missing field
+ * @returns curStaObj itself, mutated in place with its missing fields
  *          backfilled and state.v stamped.
  *
  * @example
@@ -260,7 +260,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && Array.isArray( curStaObj.tasks ) ) { // What: Task Scheduling-Fields Backfill Guard. Why: Every-N-weeks/months/years plus "Nth weekday" scheduling added dateMode/nthOrdinal/nthWeekday, which the UI now reads directly and so must be backfilled explicitly. How: This leaves an already-migrated task alone, else defaults it to plain date-based scheduling anchored on today.
+	if ( curStaObj && Array.isArray( curStaObj.tasks ) ) { // What: Task Scheduling-Fields Backfill Guard. Why: Every-N-weeks/months/years plus "Nth weekday" scheduling added dateMode/nthOrdinal/nthWeekday, which the UI now reads directly and so must be backfilled explicitly. How: This leaves an already-migrated task alone, else defaults it to date mode, taking the nth-weekday default from today's weekday.
 
 
 		curStaObj.tasks = curStaObj.tasks.map( ( curTasObj : RawSavTyp ) => { // What: Task Scheduling Backfill Map. Why: Every task must carry the newer scheduling fields. How: This maps each task, backfilling only the ones that lack them.

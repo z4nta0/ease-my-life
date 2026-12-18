@@ -40,8 +40,9 @@ import { scrBehFun } from '../utils/motion.ts'; // What: Scroll Behavior Functio
  * @summary
  * Scrolls the app's main content container just far enough to bring an
  * element's bottom edge fully into view, plus a p07 step of margin. It does
- * nothing when the element already fits, or when the element or the
- * container is missing.
+ * nothing when the element's bottom edge already sits at least a p07 step
+ * above the container's bottom edge, or when the element or the container is
+ * missing.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
