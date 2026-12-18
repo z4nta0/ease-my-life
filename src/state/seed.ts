@@ -571,7 +571,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-		for ( const curPicObj of allPicArr ) { // What: Per-Picker Simulation Loop. Why: Every scheduled picker needs its own simulated pick for this simulated day. How: This iterates allPicArr, skipping any picker not due to run today.
+		for ( const curPicObj of allPicArr ) { // What: Per-Picker Simulation Loop. Why: Each scheduled picker that isn't Ease Down needs its own simulated pick for this simulated day. How: This iterates allPicArr, skipping any picker not due to run today.
 
 
 			if ( curPicObj.mode === 'ease-down' ) continue; // What: Ease Down Skip Guard. Why: Ease Down pickers are simulated separately below, since they carry state across days rather than picking fresh each time. How: This skips an Ease Down picker entirely in this loop.

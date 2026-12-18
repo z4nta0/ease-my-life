@@ -912,7 +912,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								role='radio'
 
 								onClick={ () => patPicFun( { group : groCurStr } ) }
-							>{ groCurStr }</button> // What: Group Pill Button Element. Why: Clicking a pill selects that group for this picker. How: This marks itself checked when it matches draPicObj.group and commits groCurStr on click. Its data-element-name-hook is read by the re-sort animation code.
+							>{ groCurStr }</button> // What: Group Pill Button Element. Why: Clicking a pill selects that group for this picker. How: This marks itself checked when it matches draPicObj.group and commits groCurStr on click. Its data-element-name-hook is read by the re-sort animation code and the test suites.
 
 
 						))}
@@ -1013,7 +1013,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								type='button'
 
 								onClick={ () => setNewGroBoo( true ) }
-							>{ /* What: Group Pill Button Element. Why: This is the affordance that opens the inline create control, drawn as the dashed new-group variant of the pill. How: This opens newGroBoo on click, and plays its own return animation via pilRetBoo after a prior close. Its data-element-name-hook is read by the re-sort animation code. */ }
+							>{ /* What: Group Pill Button Element. Why: This is the affordance that opens the inline create control, drawn as the dashed new-group variant of the pill. How: This opens newGroBoo on click, and plays its own return animation via pilRetBoo after a prior close. Its data-element-name-hook is read by the re-sort animation code and the test suites. */ }
 
 
 								<IcoSvgCom
