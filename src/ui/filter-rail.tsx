@@ -300,7 +300,7 @@ function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook'
 
 // #region Exports
 
-export { FilRaiCom, groEntFun, modEntFun }; // What: Named Exports. Why: The filter rail is one shared component, and the group and mode entries are built the same way on every tab. How: This exports FilRaiCom, groEntFun, and modEntFun by name.
+export { FilRaiCom, groEntFun, modEntFun }; // What: Named Exports. Why: The filter rail is one shared component, and the group and mode entry builders are shared helpers for the rails that use them. How: This exports the component and both entry builders by name.
 
 // #endregion Exports
 
