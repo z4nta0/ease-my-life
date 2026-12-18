@@ -151,7 +151,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 		ideStr    : 'editMode',
-		padXcoNum : 4, // padXcoNum: 4 exists because fooEdiBut sits right next to genLisBut ("Regenerate") with only an 11px gap between them, and the default 8px pad on each side would overlap by 5px.
+		padXcoNum : 4, // padXcoNum: 4 exists because fooEdiBut sits right next to genLisBut ("Regenerate") with only an 11px gap between them, and the default pad of about 8px on each side would overlap by 5px.
 		selStr    : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]',
 
 		titStr : () => document.querySelector( '[data-element-name-hook~="ediRaiBut"]' )?.hasAttribute( 'data-edit-mode-active' ) ? 'Done Button' : 'Edit Mode', // title/body are functions (see help/tooltip.tsx's HelTipCom for this pattern, e.g. the Charge Controls items) because ediRaiBut is the same button throughout, relabeled "Done" once Edit Mode is on rather than being swapped for a different element, so a static "Edit Mode" tip would otherwise keep showing even after the button (and its real behavior) had already become "Done"; fooEdiBut only ever matches while not editing (it unmounts entirely once editMode is true, see the editModeFootActions item below for what replaces it), so reading ediRaiBut's own data-edit-mode-active attribute here correctly reflects either case regardless of which of the two elements actually got matched.
@@ -194,7 +194,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 		ideStr    : 'groupGrip',
 		mulBoo    : true,
-		padXcoNum : 1, // padXcoNum: 1 exists because groGriSpa and groNamBut sit only about 5px apart in practice (the negative margin on groNamBut eats into heaLefDiv's own 11px gap); the default 8px pad on each side, and even editMode's own padXcoNum:4 fix above, both still overlap here, so 1px each side leaves about 3px of real clearance instead.
+		padXcoNum : 1, // padXcoNum: 1 exists because groGriSpa and groNamBut sit only about 5px apart in practice (the negative margin on groNamBut eats into heaLefDiv's own 11px gap); the default pad of about 8px on each side, and even editMode's own padXcoNum:4 fix above, both still overlap here, so 1px each side leaves about 3px of real clearance instead.
 		selStr    : '[data-element-name-hook~="groGriSpa"]',
 		titStr    : 'Reorder Group',
 
@@ -568,7 +568,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 		ideStr    : 'regenerate',
-		padXcoNum : 4, // padXcoNum: 4 exists because genLisBut ("Regenerate") sits right next to fooEdiBut with only an 11px gap between them, and the default 8px pad on each side would overlap by 5px.
+		padXcoNum : 4, // padXcoNum: 4 exists because genLisBut ("Regenerate") sits right next to fooEdiBut with only an 11px gap between them, and the default pad of about 8px on each side would overlap by 5px.
 		selStr    : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"])',
 		titStr    : 'Regenerate',
 

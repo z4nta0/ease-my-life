@@ -113,7 +113,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	// #region Headline Numbers
 
-	// Three different card sets share the same position (between the Range filter and the heatmap/breakdown below), one per scope: "All"/a specific picker, "Reminders", and "Conditionals". Each card carries its own hook and class in tab-stats.tsx, so each can be told apart from the others. // padXcoNum/padYcoNum: 4, these 4 cards sit in a CSS grid with an 11px gap (both row-gap and column-gap, since it's a single `gap` on .staRowDiv), so the default 8px pad on each side would overlap a neighbor's own pad by 5px, on whichever edge is shared (right/left in the desktop single-row layout, all four edges in the 2x2 grid at 640px and below). 4+4=8 leaves 3px of daylight in the 11px gap instead. // The "All" scope and a specific picker's scope both render these same cards, so each gets its own entry below, told apart by the data-picker-scope-active attribute, with its own title/copy.
+	// Three different card sets share the same position (between the Range filter and the heatmap/breakdown below), one per scope: "All"/a specific picker, "Reminders", and "Conditionals". Each card carries its own hook and class in tab-stats.tsx, so each can be told apart from the others. // padXcoNum/padYcoNum: 4, these 4 cards sit in a CSS grid with an 11px gap (both row-gap and column-gap, since it's a single `gap` on .staRowDiv), so the default pad of about 8px on each side would overlap a neighbor's own pad by 5px, on whichever edge is shared (right/left in the desktop single-row layout, all four edges in the 2x2 grid at 640px and below). 4+4=8 leaves 3px of daylight in the 11px gap instead. // The "All" scope and a specific picker's scope both render these same cards, so each gets its own entry below, told apart by the data-picker-scope-active attribute, with its own title/copy.
 	{ // What: Day Streak Help Item. Why: This is the on-demand help tip for the Day Streak element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -226,7 +226,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	},
 
-	// padXcoNum/padYcoNum: 4, same .staRowDiv (11px gap) bleed fix as the other headline-card rows: default 8px pad on each side overlaps a neighbor's own pad across the shared edge, side by side on wide viewports and 2x2 on narrow ones.
+	// padXcoNum/padYcoNum: 4, same .staRowDiv (11px gap) bleed fix as the other headline-card rows: default pad of about 8px on each side overlaps a neighbor's own pad across the shared edge, side by side on wide viewports and 2x2 on narrow ones.
 	{ // What: Reminders Completed Help Item. Why: This is the on-demand help tip for the Reminders Completed element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -283,7 +283,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	},
 
-	// padXcoNum/padYcoNum: 4, same .staRowDiv (11px gap) bleed fix as the other headline-card rows: default 8px pad on each side overlaps a neighbor's own pad across the shared edge, side by side on wide viewports and 2x2 on narrow ones.
+	// padXcoNum/padYcoNum: 4, same .staRowDiv (11px gap) bleed fix as the other headline-card rows: default pad of about 8px on each side overlaps a neighbor's own pad across the shared edge, side by side on wide viewports and 2x2 on narrow ones.
 	{ // What: Conditionals Triggered Help Item. Why: This is the on-demand help tip for the Conditionals Triggered element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -483,7 +483,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		...SHA_HEL_OBJ.pickerName, // What: Picker Name Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'pickerName',
-		padYcoNum : 2, // padYcoNum: 2, the mode pill sits only about 4px below, a little tighter than the Pickers page's about 6px (see .picIdeDiv's own --pil-top-mar in tab-stats.module.css); the default 8px pad on each side would overlap by 12px otherwise.
+		padYcoNum : 2, // padYcoNum: 2, the mode pill sits only about 6px below (about a 3.6px margin-top plus about a 2px gap on .picIdeDiv in tab-stats.module.css), about the same as the Pickers page's about 6px; the default pad of about 8px on each side would overlap by about 10px otherwise.
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="picTitHea"]'
 
 
@@ -495,7 +495,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		...SHA_HEL_OBJ.pickerTypePill, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'pickerTypePill',
-		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same about 4px gap, same fix.
+		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same about 6px gap, same fix.
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="modPilSpa"]'
 
 

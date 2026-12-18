@@ -151,7 +151,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		ideStr    : 'conditionalRow',
 		labStr    : '[data-element-name-hook~="rowNamSpa"], [data-element-name-hook~="rowNamInp"]',
 		mulBoo    : true, // mulBoo is true because every conditional gets its own badge, not one for the whole list, since a user could be looking at any of them.
-		padYcoNum : 0, // padYcoNum:0, .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), so the default 8px pad bled a highlight box into both neighboring rows above and below it.
+		padYcoNum : 0, // padYcoNum:0, .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), so the default pad of about 8px bled a highlight box into both neighboring rows above and below it.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])',
 		titStr    : ( tarRecObj ) => `${ tarRecObj?.labStr || 'This' } Conditional`, // titStr is a function because each row's own heading should read as "{its own name} Conditional" rather than one generic title shared by every conditional, falling back to "This Conditional" while labStr hasn't resolved a live name yet.
 
@@ -359,7 +359,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'remControlsMatrix',
-		padYcoNum : 0, // padYcoNum:0, .remMatDiv sits flush against the "Controls" header above and the "Items" header below (no .ediBodDiv padding wrapper here, unlike PicConCom), so the default pad bled 8px into both.
+		padYcoNum : 0, // padYcoNum:0, .remMatDiv sits flush against the "Controls" header above and the "Items" header below (no .ediBodDiv padding wrapper here, unlike PicConCom), so the default pad bled about 8px into both.
 		selStr    : '[data-element-name-hook~="remMatDiv"]',
 		titStr    : 'Reminders Settings',
 
