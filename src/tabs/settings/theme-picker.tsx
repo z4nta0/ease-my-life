@@ -150,7 +150,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, th
 					title={ swaRowObj.titStr }
 
 					onChange={ ( chaEveObj ) => setColFun( swaRowObj.keyStr, chaEveObj.target.value ) }
-					onClick={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
+					onClick={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates the custom theme named by cusKeyStr.
 				/> // What: Custom Swatch Input Element. Why: This is the live control for one of the custom theme's own colors, its width set by its row. How: This activates this custom theme on click and saves a new color via setColFun on change.
 
 
@@ -168,7 +168,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, th
 
 				onChange={ ( chaEveObj ) => actStoObj.renCusFun( theModStr, chaEveObj.target.value ) }
 				onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Click Propagation Stop. Why: A click in the name field should stay inside the field. How: This stops the click from reaching the row.
-				onFocus={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Focus Handler. Why: Focusing the name field should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
+				onFocus={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Focus Handler. Why: Focusing the name field should make this custom theme the live one. How: This activates the custom theme named by cusKeyStr.
 			/>{ /* What: Custom Name Input Element. Why: A custom theme can carry its own user-chosen display name instead of a fixed preset name. How: This activates this custom theme on focus, saves the typed name via actStoObj.renCusFun on change, and stops click propagation. */ }
 
 			{ actTheBoo && ( // What: Active Checkmark Check. Why: A checkmark should only exist while this specific custom theme is the active one. How: This renders the checkmark span only while actTheBoo is true.
