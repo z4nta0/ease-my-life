@@ -237,8 +237,7 @@ function norGroFun ( rawNamStr : string, exiGroArr? : string[] ) : string {
  * Title Cases a user-typed picker name via {@link titCasFun}. Unlike
  * {@link norGroFun}, this never reuses an existing spelling on a
  * case-insensitive match, since pickers are distinct entities; a
- * same-name collision is instead resolved by the store appending a "(2)"
- * suffix at its own call site.
+ * same-name collision is left to the store's own call site.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -561,7 +560,7 @@ function iteEasFun ( iteDatObj : Partial< Pick< IteRcdTyp, 'easeMax' | 'easeMin'
  *
 */
 
-const modEliFun = ( iteRcdObj : IteRcdTyp, picRcdObj : PicRcdTyp | null | undefined ) : boolean => { // What: Mode Eligible Function. Why: Some callers need to know whether an item could be picked right now under its own picker's mode, independent of whether the item is active/inactive. How: This branches on picRcdObj's own mode, delegating ease-up to easEliFun and treating ease-down/dynamic/random/weighted by their own simpler rules.
+const modEliFun = ( iteRcdObj : IteRcdTyp, picRcdObj : PicRcdTyp | null | undefined ) : boolean => { // What: Mode Eligible Function. Why: Some callers need to know whether an item could be picked right now under its own picker's mode, independent of whether the item is active/inactive. How: This branches on picRcdObj's own mode, delegating Ease Up to easEliFun, checking Ease Down for any charge left, and treating every other mode as eligible.
 
 
 	if ( !picRcdObj ) return true; // What: No Picker Guard. Why: With no picker to check a mode against, nothing can be ruled ineligible. How: This returns true early when picRcdObj is missing.

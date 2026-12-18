@@ -62,7 +62,7 @@ const { notSubFun, subAddFun } = subMakFun(); // What: Notify Subscribers Functi
 // #region Helpers
 
 const askCheFun = () => !!stoGetFun( STG_NAM_OBJ.NOT_ASK_STR );    // What: Ask Check Function. Why: askOncFun below must not prompt again once a prompt has been answered. How: This reports whether the one-time "asked" flag has already been written.
-const notSupFun = () => typeof window.Notification === 'function'; // What: Notification Support Function. Why: Every other function below needs to know whether the browser has the Notification API at all before doing anything else with it. How: This checks that window.Notification exists and is itself a function.
+const notSupFun = () => typeof window.Notification === 'function'; // What: Notification Support Function. Why: The functions below that touch the Notification API need to know whether the browser has it at all before doing anything else with it. How: This checks that window.Notification exists and is itself a function.
 
 
 
