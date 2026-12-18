@@ -989,7 +989,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						data-element-name-hook='picTitHea'
 
 						tabIndex={ -1 }
-					>{ picDatObj.name }</h2>{ /* What: Picker Title Heading Element. Why: The picker's own name is this view's main heading. How: This renders picker.name. Its data-element-name-hook is read by help mode. */ }
+					>{ picDatObj.name }</h2>{ /* What: Picker Title Heading Element. Why: The picker's own name is this view's main heading. How: This renders picker.name. Its data-element-name-hook is read by help mode, focus code, and the test suites. */ }
 
 
 
@@ -1012,7 +1012,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					sizValStr='sm'
 
 					onClick={ () => setEdiOpeBoo( true ) }
-				>Edit</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to open PicForCom's own Details step against this exact picker. How: This flips ediOpeBoo true on click. Its data-element-name-hook is read by the tours and help mode. */ }
+				>Edit</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to open PicForCom's own Details step against this exact picker. How: This flips ediOpeBoo true on click. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 			</header>
@@ -1559,7 +1559,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					className={ cssModObj.iteAddDiv }
 
 					data-element-name-hook='iteAddDiv'
-				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three IteAddCom currently resolves to. Its data-element-name-hook is read by the tours. */ }
+				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three IteAddCom currently resolves to. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 					<IteAddCom

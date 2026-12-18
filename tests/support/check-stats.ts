@@ -44,7 +44,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Helpers
 
-type ExpStaTyp = { // What: Expected Stats Type. Why: The simulation compares each figure with the screen. How: This holds every expected figure as the text the tab shows.
+type ExpStaTyp = { // What: Expected Stats Type. Why: The simulation compares each figure with the screen. How: This holds each expected figure as the text the tab shows, except the source breakdown, which holds counts as numbers.
 
 
 	conCycStr : string;   // What: Conditional Cycles String. Why: The conditionals card shows its cycle count. How: This is that count as text.
@@ -69,9 +69,10 @@ type ExpStaTyp = { // What: Expected Stats Type. Why: The simulation compares ea
  * expStaFun = Expected Stats Function
  *
  * @summary
- * Every figure the Stats tab should show for a range, as the text it shows
- * it. The state must be read after the Stats tab has mounted, since
- * mounting it hides the onboarding sample pickers.
+ * Each figure the Stats tab should show for a range, as the text it shows
+ * it, except the source counts, which stay numbers. The state must be read
+ * after the Stats tab has mounted, since mounting it hides the onboarding
+ * sample pickers.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -222,7 +223,7 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 
 
 
-	return { // What: Expected Figures Return. Why: Each figure is compared as the tab's text. How: This formats every figure.
+	return { // What: Expected Figures Return. Why: Each figure is compared as the tab's text. How: This formats the figures as the tab's text, leaving the source counts as numbers.
 
 
 		conCycStr : conRowArr.length.toLocaleString( 'en-US' ),                                      // What: Conditional Cycles String. Why: Every row is a cycle. How: This is the row count.
