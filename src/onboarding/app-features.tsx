@@ -836,7 +836,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 			} ] ),
 
-			{ // What: Install The App Step. Why: This is the protect-data tour's own final step. How: This spotlights whichever real install control applies without needing to know the browser. // Comma-separated fallback (see finTarFun's own comma-splitting in help/geometry.ts), the insAppBut hook (only rendered when canInsBoo) is tried first; if this browser can't offer a real install prompt, falls back to the insRowDiv hook (shared by data-control.tsx's own install note rows (the already-installed, unsupported, iOS, and Mac notes), so this targets whichever one renders. No cirBoo, the "Done" button is enabled outright, last step of this tutorial.
+			{ // What: Install The App Step. Why: This is the protect-data tour's own final step. How: This spotlights whichever real install control applies without needing to know the browser. // Comma-separated fallback (see finTarFun's own comma-splitting in ui/target-rects.ts), the insAppBut hook (only rendered when canInsBoo) is tried first; if this browser can't offer a real install prompt, falls back to the insRowDiv hook (shared by data-control.tsx's own install note rows (the already-installed, unsupported, iOS, and Mac notes), so this targets whichever one renders. No cirBoo, the "Done" button is enabled outright, last step of this tutorial.
 
 
 				bacBoo : true,                                                                           // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.

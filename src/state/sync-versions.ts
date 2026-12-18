@@ -125,7 +125,7 @@ const oldVerFun = ( curManObj : CldManTyp | null, manNewObj : SynManTyp, cmtNowB
 
 // #region Exports
 
-export { type CldManTyp, oldVerFun, verKeyFun }; // What: Named Exports. Why: The real and fake backends share the version naming, the retirement rule, and the manifest type. How: This exports them by name.
+export { type CldManTyp, oldVerFun, verKeyFun }; // What: Named Exports. Why: The version naming, the retirement rule, and the manifest type are shared from one place. How: This exports them by name.
 
 // #endregion Exports
 

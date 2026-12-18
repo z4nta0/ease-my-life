@@ -267,7 +267,7 @@ function reaPhrFun ( visResObj : TodVisTyp ) : string {
 
 // #region Components
 
-type AacProTyp = { ancHinEle : React.ReactNode, isaOpeBoo : boolean }; // What: Anchor-Fade-Component Props Type. Why: The counted-from hint is shown or collapsed by whether its interval is above 1. How: This types AncFadCom's props.
+type AacProTyp = { ancHinEle : React.ReactNode, isaOpeBoo : boolean }; // What: Anchor-Fade-Component Props Type. Why: The counted-from hint is shown or collapsed by its open flag. How: This types AncFadCom's props.
 
 // #region AncFadCom
 
@@ -275,9 +275,9 @@ type AacProTyp = { ancHinEle : React.ReactNode, isaOpeBoo : boolean }; // What: 
  * AncFadCom = Anchor Fade Component
  *
  * @summary
- * Wraps the counted-from hint in a collapse that opens only while the
- * interval is above 1, with a plain div inside it that fades the hint in
- * each time it mounts.
+ * Wraps the counted-from hint in a collapse that opens while isaOpeBoo is
+ * true, with a plain div inside it that fades the hint in each time it
+ * mounts.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

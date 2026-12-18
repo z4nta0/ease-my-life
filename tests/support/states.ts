@@ -693,7 +693,7 @@ async function opeLegFun ( curPagObj : Page, legPatStr : string, vieWidNum : num
 
 	await curPagObj.goto( legPatStr ); // What: Page Open Call. Why: The checks read the page itself. How: This opens its address.
 
-	await curPagObj.evaluate( async () => { await document.fonts.ready; } ); // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
+	await curPagObj.evaluate( async () => { await document.fonts.ready; } ); // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for the fonts the page has asked for.
 
 	await aniEndFun( curPagObj ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish.
 

@@ -154,7 +154,7 @@ netlify/         the checkout and payment webhook functions
 public/          files served at fixed URLs (icons, manifest, hosting rules)
 firestore.rules  who may read and write each account's cloud copy
 scripts/         build helpers
-design/          design notes, not shipped
+design/          source artwork and the scripts that render the icons and preview images, not shipped
 ```
 
 Each component keeps its styles in a CSS module next to it

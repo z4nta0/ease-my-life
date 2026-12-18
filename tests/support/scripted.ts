@@ -33,7 +33,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The field, nam
 
 const GLY_DEC_REG = /[←↑→↓·•]/;                             // What: Glyph Decorative Regular Expression. Why: A decorative glyph inside a name is read aloud as noise, such as right arrow. How: This matches the arrows and dots an interface draws as decoration.
 const TAB_HIN_REG = /\(opens (?:[^()"]+ )?in a new tab\)"/; // What: Tab Hint Regular Expression. Why: A link that opens a new tab has to say so at the end of its announced name. How: This matches the whole note, "(opens in a new tab)" or one naming where it goes, followed by the closing quote of the name.
-const TAB_MAX_NUM = 300;                                    // What: Tab Maximum Number. Why: A keyboard trap would otherwise keep the walk going forever. How: This caps the walk at far more Tab presses than any one state has stops.
+const TAB_MAX_NUM = 300;                                    // What: Tab Maximum Number. Why: A keyboard trap would otherwise keep the walk going forever. How: This caps the walk at 300 Tab presses.
 
 // #endregion Constants
 

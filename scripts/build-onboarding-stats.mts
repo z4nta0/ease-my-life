@@ -7,7 +7,7 @@ import patModObj from 'node:path'; // What: Path Module Object. Why: The output 
 
 
 import { DAY_IND_ARR   } from '../src/utils/date.ts';                 // What: Day Index Array. Why: The sample pickers run on every weekday, the one decision the app shares through this list. How: This holds every weekday number from 0 to 6, copied where it's stored.
-import { DAY_MIL_NUM   } from '../src/utils/date.ts';                 // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
+import { DAY_MIL_NUM   } from '../src/utils/date.ts';                 // What: Day Milliseconds Number. Why: Whole days are counted from a millisecond timestamp. How: isoIndFun divides a UTC timestamp by this to get whole days since the epoch.
 import { fileURLToPath } from 'node:url';                             // What: File URL To Path. Why: ESM modules have no __dirname, so this script reconstructs its own folder. How: This converts import.meta.url for CUR_DIR_STR.
 import { isoDayFun     } from '../src/utils/date.ts';                 // What: ISO Day Function. Why: Today's day index needs the same local-calendar YYYY-MM-DD key the app stores. How: This formats today's date as that key in simDatFun.
 import { ONB_ASP_ARR   } from '../src/state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: These are the Welcome Tour's sample picker definitions, the first one leading. How: The picker and item records are both built from it.
@@ -548,7 +548,7 @@ const forArrFun = ( rowRcdArr : Record< string, unknown >[], traTexStr : string,
  *
  * @example
  * ```ts
- * buiOutFun(outDatObj) // => '\n\n\n/**\n * onboarding-stats-data.ts = ...'
+ * buiOutFun(outDatObj) // => '\n\n\n// #region Imports\n\nimport ...'
  * ```
  *
 */

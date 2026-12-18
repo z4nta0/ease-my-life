@@ -516,9 +516,10 @@ function perKeyFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : st
  * Has an item from picCadObj been completed within the current period?
  * picLogArr rows carry { pickerId, date (ISO), done }. Skips/rejects
  * don't count. A completed charging card counts too: it writes no
- * pick-log row, since there is no item, so completing any non-daily
- * entry records its period on the picker itself as lastRunPeriod
- * (pending-mutations.ts), and a match there also satisfies the period.
+ * pick-log row, since there is no item, so completing a non-daily
+ * pick or charging card records its period on the picker itself as
+ * lastRunPeriod (pending-mutations.ts), and a match there also satisfies
+ * the period.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

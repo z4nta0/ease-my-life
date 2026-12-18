@@ -52,7 +52,7 @@ type SynDocTyp = Record< string, RawSavTyp >; // What: Sync Document Type. Why: 
 
 // #region Constants
 
-const COR_DOC_STR = 'core'; // What: Core Document String. Why: Everything except the history logs and the per-device settings travels together in one document. How: This is its ID.
+const COR_DOC_STR = 'core'; // What: Core Document String. Why: Everything except the history logs, the per-device settings, and storage's own markers travels together in one document. How: This is its ID.
 
 
 

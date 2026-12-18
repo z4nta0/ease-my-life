@@ -24,18 +24,9 @@ import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Ty
  * surfaces a single day-off card (its own custom cardText), whose
  * completion drives the conditional's own reset or discharge.
  *
- * A conditional's own persisted shape: id, name, mode, cardText,
- * active (the enabled/disabled toggle, separate from triggered and
- * never touched by this file), triggered (the current resolved
- * boolean, persisted across days), value (the drift/charge state for
- * a value-family mode), oddsPct (the odds knob for a probability-
- * family mode), easeMin/easeMax (the per-day drift band a value-family
- * mode rolls its own cycle length from), threshold (the charge
- * ceiling, default THR_VAL_NUM), chargedToday (a guard so value advances at
- * most once per day), and chargeStep (the fixed step a value-family
- * mode's own current charge/discharge cycle has committed to, see
- * PIC_NAM_OBJ.rolSteFun). A dependent picker points back at its own gating
- * conditional via its own conditionalId field.
+ * A conditional's persisted shape is ConRcdTyp in data-model.ts, whose
+ * field comments document each field. A dependent picker points back at
+ * its own gating conditional via its own conditionalId field.
  *
  * Two timing families mirror pickers.ts's own mode split. The
  * probability family (random, weighted) rolls triggered fresh at

@@ -418,7 +418,7 @@ function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum }
 
 // #region Exports
 
-export { DomSelCom, DowSelCom, MonSelCom, NthSelCom }; // What: Named Exports. Why: The four selects are shared by the cadence and schedule editors. How: This exports each component by name.
+export { DomSelCom, DowSelCom, MonSelCom, NthSelCom }; // What: Named Exports. Why: This makes the four selects available to the editors that draw them. How: This exports each component by name.
 
 // #endregion Exports
 

@@ -637,7 +637,7 @@
 
 }
 
-/* What: Stats Kicker Span Pointer. Why: The picker's block opens with the same small eyebrow label as every stats card. How: Its rule sits in the kicRowDiv region. */
+/* What: Stats Kicker Span Pointer. Why: The picker's block opens with the same small eyebrow label the other stats kickers use. How: Its rule sits in the kicRowDiv region. */
 
 .picTitHea { /* What: Picker Title Heading. Why: The picker's name heads its stats. How: This sets it large and tight. */
 
@@ -1579,7 +1579,7 @@
 
 }
 
-/* What: Stats Kicker Div Pointer. Why: The summary card opens with the same small eyebrow label as every stats card. How: Its rule sits in the kicRowDiv region. */
+/* What: Stats Kicker Div Pointer. Why: The summary card opens with the same small eyebrow label the other stats kickers use. How: Its rule sits in the kicRowDiv region. */
 
 
 /* #region sumNumDiv */
