@@ -4,7 +4,7 @@
 // #region Imports
 
 import { crePicFun } from '../support/app.ts';     // What: Create Picker Function. Why: The form flow builds a picker. How: This fills the form and creates the picker.
-import { expect    } from '@playwright/test';      // What: Expect. Why: Flows assert on the sent flash and on what the form saved. How: This makes the assertions.
+import { expect    } from '@playwright/test';      // What: Expect. Why: Flows assert on what they changed, such as the sent flash. How: This makes the assertions.
 import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picOneFun } from '../support/today.ts';   // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
 import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
