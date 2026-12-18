@@ -103,7 +103,7 @@ const WdyChiCom = ( { desIdeStr, locDayNum = null, locTipStr = '', onChange, siz
 
 
 
-		onChange( nexDayArr ); // What: On Change Call. Why: The parent owns the actual persisted selection. How: This hands the new, validated day array up to the caller.
+		onChange( nexDayArr ); // What: On Change Call. Why: The parent owns the actual selection. How: This hands the new, validated day array up to the caller.
 
 
 	};
