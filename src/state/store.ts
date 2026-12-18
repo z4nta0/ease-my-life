@@ -849,9 +849,9 @@ function undEntFun ( curStaObj : StaAppTyp, entIdeStr : string ) : { curEntObj :
  * wriStaFun = Write State Function
  *
  * @summary
- * Persists curStaObj through STG_NAM_OBJ when it's available (the real,
- * debounced/idle-safe persistence engine), falling back to a plain
- * synchronous localStorage.setItem only when STG_NAM_OBJ itself is absent.
+ * Persists curStaObj through STG_NAM_OBJ when it's available (the real
+ * persistence engine), falling back to a plain synchronous
+ * localStorage.setItem only when STG_NAM_OBJ itself is absent.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -872,7 +872,7 @@ function wriStaFun ( curStaObj : StaAppTyp ) : void {
 	try { // What: Persist Attempt. Why: A storage failure (quota, disabled storage, ...) must never crash the caller. How: This delegates to STG_NAM_OBJ.savStaFun when available, else falls back to a raw localStorage write.
 
 
-		if ( STG_NAM_OBJ ) return STG_NAM_OBJ.savStaFun( curStaObj ); // What: Storage Delegate Return. Why: STG_NAM_OBJ is the real, debounced/idle-safe persistence engine and should always be preferred. How: This returns STG_NAM_OBJ.savStaFun(curStaObj) as soon as STG_NAM_OBJ exists.
+		if ( STG_NAM_OBJ ) return STG_NAM_OBJ.savStaFun( curStaObj ); // What: Storage Delegate Return. Why: STG_NAM_OBJ is the real persistence engine and should always be preferred. How: This returns STG_NAM_OBJ.savStaFun(curStaObj) as soon as STG_NAM_OBJ exists.
 
 
 
