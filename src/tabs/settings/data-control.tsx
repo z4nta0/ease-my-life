@@ -1400,7 +1400,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 // #region Exports
 
-export { DatConCom }; // What: Named Export. Why: The Data control card is this file's one public binding. How: This exports DatConCom; every other binding in this file is private to it.
+export { DatConCom }; // What: Named Export. Why: The Data control card is this file's one public binding. How: This exports DatConCom; the other bindings stay private to this file.
 
 // #endregion Exports
 

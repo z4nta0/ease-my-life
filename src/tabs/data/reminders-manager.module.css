@@ -300,7 +300,7 @@
 }
 
 
-.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right. How: This lays them out in a fixed-size row pushed right. */
+.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right. How: This lays them out in a row that neither grows nor shrinks, pushed right. */
 
 
 	display     : flex;

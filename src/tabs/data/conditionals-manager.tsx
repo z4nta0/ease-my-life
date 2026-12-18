@@ -275,7 +275,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 						onCanTasFun={ canConFun }
 						onDelTasFun={ onDelConFun }
 						onDonTasFun={ savConFun }
-					/>{ /* What: Editor Footer Component. Why: The conditional editor ends in the shared "Delete"/"Cancel"/"Save" row, whose delete confirm hands focus on. How: This renders EdiFooCom with this editor's own classes, its own confirm question, and "Save" disabled while namErrStr holds a message, so a brand-new conditional shows no "Delete". */ }
+					/>{ /* What: Editor Footer Component. Why: The conditional editor ends in the shared "Delete"/"Cancel"/"Save" row, whose delete confirm hands focus on. How: This renders EdiFooCom with this editor's own classes, its own confirm question, and isaNewBoo, so a brand-new conditional shows no "Delete", with "Save" disabled while namErrStr holds a message. */ }
 
 
 				</div>

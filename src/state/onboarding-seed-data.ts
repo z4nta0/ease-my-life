@@ -110,15 +110,16 @@ type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSki
  * item:
  *
  * - `easeMax` (Number, optional): Ease Max is this item's own fastest drift
- *   rate, the upper bound of the random amount its own value changes by each
- *   tick: the value grows while an ease-up item goes unpicked, and the value
+ *   rate, the end of its drift band that gives the fewest cycles, from which
+ *   the picker engine rolls the fixed step its value changes by each tick:
+ *   the value grows while an ease-up item goes unpicked, and the value
  *   decays while an ease-down item stays picked; present only on an
  *   ease-up/ease-down picker's own items (the Coffee Creamer picker below is
  *   dynamic mode and carries no ease band at all).
  *
  * - `easeMin` (Number, optional): Ease Min is this item's own slowest drift
- *   rate, the lower bound of that same random change; present under the same
- *   condition as easeMax above.
+ *   rate, the end of that same band that gives the most cycles; present under
+ *   the same condition as easeMax above.
  *
  * - `id` (String): ID is this item's own stable identifier.
  *
@@ -322,11 +323,12 @@ const ONB_ESP_ARR : ( PicForTyp & Required< Pick< PicForTyp, 'id' | 'items' > > 
  * picker engine (pickers.ts) exactly like any real, user-created item:
  *
  * - `easeMax` (Number): Ease Max is this item's own fastest drift rate,
- *   the upper bound of the random amount its own value grows by each
- *   tick it goes unpicked.
+ *   the end of its drift band that gives the fewest cycles, from which the
+ *   picker engine rolls the fixed step its value grows by each tick it goes
+ *   unpicked.
  *
  * - `easeMin` (Number): Ease Min is this item's own slowest drift rate,
- *   the lower bound of that same random growth.
+ *   the end of that same band that gives the most cycles.
  *
  * - `id` (String): ID is this item's own stable identifier.
  *

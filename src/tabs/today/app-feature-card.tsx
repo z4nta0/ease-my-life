@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { bloReaFun   } from '../../onboarding/app-features.tsx';  // What: Blocked Reason Function. Why: An app-feature tour can require an earlier one first, and its card must explain why it can't start yet. How: This is called with the card's feature ID.
+import { bloReaFun   } from '../../onboarding/app-features.tsx';  // What: Blocked Reason Function. Why: A tour that needs something set up first, such as a picker with items, must have its card explain why it can't start yet. How: This is called with the card's feature ID.
 import { TAB_LAB_OBJ } from '../../constants.ts';                 // What: Tab Label Object. Why: The card's meta row names the page its feature lives on. How: This is looked up by the feature's page ID.
 import { TutCarCom   } from './tutorial-card.tsx';                // What: Tutorial Card Component. Why: The App Features card draws the shared tutorial card. How: This is rendered with the feature's own wording and handlers.
 
@@ -72,7 +72,7 @@ function AppFeaCom ( { actStoObj, feaRcdObj, onPlaTutFun, onUncFeaFun, staAppObj
 
 
 	const tutDonBoo = !!( staAppObj.onboarding.appFeatures && staAppObj.onboarding.appFeatures[ feaRcdObj.ideStr ] ); // What: Tutorial Done Boolean. Why: A resolved App Feature card renders/behaves differently from a pending one. How: This reads staAppObj's own onboarding.appFeatures map for feaRcdObj's own ideStr.
-	const bloReaStr = !tutDonBoo ? bloReaFun( feaRcdObj.ideStr, staAppObj ) : null;                                   // What: Blocked Reason String. Why: A still-pending card can require an earlier one first, and needs its own explanation string when it does. How: This calls bloReaFun only while tutDonBoo is false, otherwise null.
+	const bloReaStr = !tutDonBoo ? bloReaFun( feaRcdObj.ideStr, staAppObj ) : null;                                   // What: Blocked Reason String. Why: A still-pending card can need something set up first, such as a picker with items, and needs its own explanation string when it does. How: This calls bloReaFun only while tutDonBoo is false, otherwise null.
 
 
 

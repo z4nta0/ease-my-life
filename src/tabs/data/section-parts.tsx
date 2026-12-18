@@ -486,8 +486,8 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  *                            shows.
  * @param props.rowSumEle   - Row Summary Element: What the toggle button's
  *                            summary line holds.
- * @param props.selNewFun   - Select New Function: Whether the name input
- *                            selects its text as it first takes focus.
+ * @param props.selNewFun   - Select New Function: Returns whether the name
+ *                            input selects its text as it first takes focus.
  * @param props.typIcoEle   - Type Icon Element: The row's type icon, omitted
  *                            when the row has none.
  *

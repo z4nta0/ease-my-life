@@ -19,9 +19,9 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
  * @summary
  * The placeholder that stands in for a picker's daily slot while a new list is
  * generated. LoaReeCom rapidly cycles item names in place; LoaCarCom wraps it
- * in a card that moves from pending to active to settled, and unmounts the
- * reel from the outside once it settles, so the reel itself just keeps cycling
- * until then.
+ * in a card whose look follows its slot's status (pending, active, or
+ * settled) and renders the reel only while it's active, so the reel itself
+ * just keeps cycling until it unmounts.
  *
  * Sections:
  *  - Types

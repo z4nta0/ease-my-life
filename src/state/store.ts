@@ -557,7 +557,7 @@ function madConFun ( newConObj : Partial< ConRcdTyp > | null | undefined ) : Con
 		name         : norConFun( newConObj.name ) || newConObj.name || 'Conditional',                               // What: Name. Why: The conditional needs a tidied display name. How: This title-cases newConObj.name via norConFun, falling back to the raw name, then 'Conditional'.
 		oddsPct      : newConObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM,                                                 // What: Odds Percent. Why: A probability-mode conditional needs its own daily firing odds. How: This reads newConObj.oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
 		threshold    : PIC_NAM_OBJ.thrValFun( newConObj.threshold ),                                                 // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads newConObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
-		triggered    : newConObj.triggered !== undefined ? newConObj.triggered : ( newConObj.mode === 'ease-down' ), // What: Triggered. Why: A new conditional starts firing only when it's ease-down, which starts charged. How: This honors newConObj.triggered when given, else defaults to whether mode is 'ease-down'.
+		triggered    : newConObj.triggered !== undefined ? newConObj.triggered : ( newConObj.mode === 'ease-down' ), // What: Triggered. Why: A new conditional starts triggered by default when it's ease-down, which starts charged. How: This honors newConObj.triggered when given, else defaults to whether mode is 'ease-down'.
 		weight       : newConObj.weight ?? 1,                                                                        // What: Weight. Why: A weighted conditional needs its own draw weight. How: This reads newConObj.weight, defaulting to 1.
 
 		value : newConObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( newConObj.threshold ) ) : ( newConObj.value ?? 0 ) // What: Value. Why: Ease Down starts fully charged at its threshold while every other mode starts from its own given value. How: This is the threshold (default PIC_NAM_OBJ.THR_VAL_NUM) for ease-down, else newConObj.value (default 0).
@@ -593,6 +593,7 @@ function madConFun ( newConObj : Partial< ConRcdTyp > | null | undefined ) : Con
  *                    remove the entry.
  *
  * @returns The patched copy of the map.
+ * @see {@link patMapObj}
  *
  * @example
  * ```ts
@@ -1499,7 +1500,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					name         : conArgObj.name || 'Conditional',                                                              // What: Name. Why: The conditional needs a display name across the Data tab and its own day-off card. How: This reads conArgObj.name, defaulting to 'Conditional'.
 					oddsPct      : conArgObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM,                                                 // What: Odds Percent. Why: A probability-mode conditional needs its own daily firing odds. How: This reads conArgObj.oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
 					threshold    : PIC_NAM_OBJ.thrValFun( conArgObj.threshold ),                                                 // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads conArgObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
-					triggered    : conArgObj.triggered !== undefined ? conArgObj.triggered : ( conArgObj.mode === 'ease-down' ), // What: Triggered. Why: A new conditional starts firing only when it's ease-down, which starts charged. How: This honors conArgObj.triggered when given, else defaults to whether mode is 'ease-down'. // What: Active/Triggered Defaults. Why: active means enabled (not inactive); triggered means currently firing, defaulting true only for ease-down (which starts "charged"). How: This honors an explicit value when given, else applies each field's own default.
+					triggered    : conArgObj.triggered !== undefined ? conArgObj.triggered : ( conArgObj.mode === 'ease-down' ), // What: Triggered. Why: A new conditional starts triggered by default when it's ease-down, which starts charged. How: This honors conArgObj.triggered when given, else defaults to whether mode is 'ease-down'. // What: Active/Triggered Defaults. Why: active means enabled (not inactive); triggered means currently firing, defaulting true only for ease-down (which starts "charged"). How: This honors an explicit value when given, else applies each field's own default.
 					value        : conArgObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( conArgObj.threshold ) ) : 0,        // What: Value. Why: Ease Down starts fully charged at its threshold while every other mode starts empty. How: This is the threshold (default PIC_NAM_OBJ.THR_VAL_NUM) for ease-down, else 0.
 					weight       : conArgObj.weight ?? 1                                                                         // What: Weight. Why: A weighted conditional needs its own draw weight. How: This reads conArgObj.weight, defaulting to 1.
 
@@ -2288,7 +2289,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		togVacFun : ( tarIdeStr, tarKinStr ) => setAppStaObj( ( curStaObj ) => { // What: Toggle Vacation Function. Why: Marking one item, or every item a picker owns, inactive must also abandon any in-progress Ease Down streak and log the transition for Stats. How: This branches on tarKinStr ('item' or 'picker'), flips the matching vacation flag(s), runs abaStkFun when going inactive, and appends vacationLog rows.
+		togVacFun : ( tarIdeStr, tarKinStr ) => setAppStaObj( ( curStaObj ) => { // What: Toggle Vacation Function. Why: Marking one item, or every item a picker owns, inactive must also abandon any in-progress Ease Down streak and log the transition for Stats. How: This branches on whether tarKinStr is 'item' (one item) or not (every item the picker owns), flips the matching vacation flag(s), runs abaStkFun when going inactive, and appends vacationLog rows.
 
 
 			const curDayStr = isoDayFun(); // What: Current Day String. Why: Every vacationLog row below is stamped with today's own calendar day. How: This reads isoDayFun().
@@ -3293,9 +3294,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * and that overshoot is what orders them (highest value is picked
 		 * first, and re-roll cycles highest-to-lowest); assigning the
 		 * threshold flat-out would erase that ordering and reset every
-		 * waiting item to a tie. Ease Down values only ever decay from the
-		 * threshold, so the max() below is a no-op there. A full recharge
-		 * also clears any in-progress ease-down item.
+		 * waiting item to a tie. Ease Down values never exceed the threshold,
+		 * so the max() below refills them to it. A full recharge also clears
+		 * any in-progress ease-down item.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *

@@ -80,7 +80,7 @@ function useInsRepFun ( opeIdeStr : string | null, preOpeRef : React.RefObject< 
 		preOpeRef.current = opeIdeStr; // What: Previous Open Update. Why: The next run of this effect needs to compare against whatever is open now. How: This overwrites preOpeRef with opeIdeStr.
 
 
-	}, [ opeIdeStr, preOpeRef, setInsIdeFun ] ); // What: Effect Dependency Array. Why: This only needs to reconsider itself when which row is open actually changes. How: opeIdeStr is the value the guard above is built around, while the caller's ref and state setter never change, so listing them adds no extra runs.
+	}, [ opeIdeStr, preOpeRef, setInsIdeFun ] ); // What: Effect Dependency Array. Why: This only needs to reconsider itself when which row is open actually changes. How: opeIdeStr is the value the guard above is built around; the ref and setter are listed too, so the effect re-runs only if a caller passes a different one.
 
 
 }

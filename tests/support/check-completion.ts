@@ -40,9 +40,10 @@ import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today En
  * empty, refills and triggers again. One conditional log row records each
  * conditional's day, triggered when its card was done.
  *
- * Unchecking must restore everything to the state before the check, which
- * cheUndFun checks exactly, and checking a reminder sets its lastDone and
- * logs one completion, which cheRemFun checks.
+ * Unchecking must restore the state before the check (conditional undo
+ * snapshots and an unset depletedEnd aside), which cheUndFun checks, and
+ * checking a reminder sets its lastDone and logs one completion, which
+ * cheRemFun checks.
  *
  * Sections:
  *  - Helpers

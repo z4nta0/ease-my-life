@@ -255,6 +255,7 @@ const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear
  * @param dayAgoNum - Day Ago Number: How many days before today to step back.
  *
  * @returns A new Date at local midnight, dayAgoNum days before today.
+ * @see {@link offDatObj}
  *
  * @example
  * ```ts

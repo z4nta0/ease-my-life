@@ -112,7 +112,7 @@ function canRowFun< T > ( draDatObj : T | null, hanDraRef : RefObject< T | null 
 	hanDraRef.current = draDatObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own "Cancel" dropped. How: This records the dropped draft.
 
 
-	cloOpeFun( rowIdeStr, setOpeFun ); // What: Open Row Close Call. Why: Only close if this row is still the open one. How: This clears the open ID only when it currently equals rowIdeStr.
+	cloOpeFun( rowIdeStr, setOpeFun ); // What: Open Row Close Call. Why: This row closes only while it is still the open one. How: This clears the open ID only when it currently equals rowIdeStr.
 
 
 

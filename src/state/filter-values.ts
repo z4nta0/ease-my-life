@@ -7,7 +7,7 @@ import { SED_NAM_OBJ } from './seed.ts'; // What: Seed Namespace Object. Why: Th
 
 
 import type { ModNamTyp } from '../core/data-model.ts'; // What: Mode Name Type. Why: The result lists picker modes. How: This types exiModFun's return.
-import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record Type. Why: Both helpers read a list of pickers. How: This types each helper's picker array.
+import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record Type. Why: Each helper reads a list of pickers. How: This types each helper's picker array.
 
 // #endregion Imports
 

@@ -371,6 +371,7 @@ async function bacUplFun ( curPagObj : Page, emaAdrStr : string, staAppObj : Sta
  * @param emaAdrStr - Email Address String: The account's address.
  *
  * @returns A promise that resolves with the account's ID.
+ * @see {@link uidValStr}
  *
  * @example
  * ```ts

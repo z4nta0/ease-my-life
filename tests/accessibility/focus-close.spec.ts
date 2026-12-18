@@ -154,6 +154,7 @@ async function neiPaiFun ( curPagObj : Page, firNamStr : string, secNamStr : str
  * @param curPagObj - Current Page Object: The page the app runs in.
  *
  * @returns A promise that resolves with the first picker card's locator.
+ * @see {@link picCarLoc}
  *
  * @example
  * ```ts

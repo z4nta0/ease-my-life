@@ -268,6 +268,7 @@ const metTagFun = ( htmTexStr : string ) : [ string, string ][] => [ ...htmTexSt
  *
  * @returns A promise that resolves with the page's tags, each keyed by its
  *          name or property.
+ * @see {@link socTagObj}
  *
  * @example
  * ```ts

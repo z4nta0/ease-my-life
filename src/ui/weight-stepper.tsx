@@ -5,12 +5,12 @@
  * weight-stepper.tsx = Weight Stepper
  *
  * @summary
- * The compact minus, value, and plus control the item editor's weight row and
- * the conditional controls' odds row share. The caller hands in its own
- * module's classes, since the two editors style the same markup differently,
- * along with each button's name, disabled state, and handler, and the text
- * between them. It holds no state, so each caller keeps its own step size,
- * limits, and focus handling.
+ * The compact minus, value, and plus control the editors share, such as the
+ * item editor's weight row. The caller hands in its own module's classes,
+ * since the two editors style the same markup differently, along with each
+ * button's name, disabled state, and handler, and the text between them. It
+ * holds no state, so each caller keeps its own step size, limits, and focus
+ * handling.
  *
  * Sections:
  *  - Components

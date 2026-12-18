@@ -43,10 +43,9 @@ type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun
  * IntModCom = Intro Modal Component
  *
  * @summary
- * This is the generic intro modal shown before a guided tour, built on the
- * same GuiTouCom engine as the Welcome Tour (see onboarding/tour-runner.tsx).
- * It renders an icon, a title, one or more body paragraphs, and up to a few
- * small pills, then a primary start action above a secondary skip one, and,
+ * This is the generic intro modal shown before a guided tour. It renders an
+ * icon, a title, one or more body paragraphs, and up to a few small pills,
+ * then a primary start action above a secondary skip one, and,
  * when the caller asks, a quieter third action for someone returning.
  * The icon, heading, paragraphs, and pills are passed in by the caller, and
  * the button labels fall back to defaults; only the structure and the two
