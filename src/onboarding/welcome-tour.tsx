@@ -39,9 +39,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * (GuiTouCom, onboarding/tour-runner.tsx) are generic, shared
  * components; this file only supplies the Welcome Tour's own content and
  * the handful of side effects specific to it (seeding sample data,
- * hiding it again at the end, restoring it on Back). Every future
- * per-feature mini-tour is built the same way: its own intro-modal
- * content plus its own step array, on the same two shared pieces.
+ * hiding it again at the end, restoring it on Back).
  *
  * Decoupled from the tabs via three mechanisms: emlTouObj, a tiny observable
  * bus publishing prefill data for the picker form plus a live phase/step so

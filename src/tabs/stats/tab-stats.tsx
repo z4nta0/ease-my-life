@@ -1908,7 +1908,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		const picScoBoo = visPicArr.some( ( picCurObj ) => picCurObj.id === scoValStr ); // What: Picker Scope Boolean. Why: A picker scope is only valid while that picker is still in view. How: This checks visPicArr for scoValStr's ID.
 		const remScoBoo = scoValStr === 'reminders' && allTypBoo && remEnaBoo;           // What: Reminder Scope Boolean. Why: The Reminders scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'reminders' while the Type filter is on "All" and a reminder type is enabled.
 
-		const scoLivBoo = allScoBoo || conScoBoo || picScoBoo || remScoBoo; // What: Scope Live Boolean. Why: The repair only needs to move a scope whose tab is no longer in the Show row. How: This combines the four scope checks above.
+		const scoLivBoo = allScoBoo || conScoBoo || picScoBoo || remScoBoo; // What: Scope Live Boolean. Why: A scope whose tab left the Show row needs repair. How: This combines the four scope checks above.
 
 
 		const falScoStr = defFilBoo ? 'all' : ( sorVisArr[ 0 ] ? sorVisArr[ 0 ].id : 'all' ); // What: Fallback Scope String. Why: With both filters on "All" the page should show the combined dashboard, the same as the Group and Type "All" pills ask for, while a narrowed filter lands on its first picker. How: This picks 'all' while defFilBoo holds, else the first sorted visible picker, else 'all'.

@@ -29,9 +29,9 @@ import { test        } from 'node:test';                     // What: Test. Why:
  * the local auth emulator that npm run test:payments starts around the
  * suite. Each handler is called directly with a Request and a stand-in
  * for Netlify's context, with Polar's API stubbed out so no real checkout
- * is made. The cases cover the webhook's signature and claim handling and
- * the checkout's sign-in and setup checks, such as refusing an unsigned
- * webhook.
+ * is made. The cases cover the webhook's signature and claim handling,
+ * such as refusing an unsigned webhook, and the checkout's sign-in and
+ * setup checks.
  *
  * Sections:
  *  - Constants
