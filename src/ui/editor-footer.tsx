@@ -114,7 +114,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 				className={` ${ claModObj.ediFooDiv }   ${ claModObj.ediFooDivConfirm } `}
 
 				data-element-name-hook='ediFooDiv'
-			>{ /* What: Editor Footer Div Element. Why: This is the delete-confirm prompt's own root, replacing the plain footer row. How: This renders the confirm message and its own "Cancel"/"Delete" actions, its ediFooDivConfirm class, styled by whichever module the footer is given, setting the confirm row apart from the plain footer. Its data-element-name-hook is read by help mode. */ }
+			>{ /* What: Editor Footer Div Element. Why: This is the delete-confirm prompt's own root, replacing the plain footer row. How: This renders the confirm message and its own "Cancel"/"Delete" actions, its ediFooDivConfirm class, styled by whichever module the footer is given, setting the confirm row apart from the plain footer. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 				<span className={ claModObj.delMesSpa }>{ delMesStr }</span>{ /* What: Delete Message Span Element. Why: This asks the user to confirm before anything is actually removed. How: This renders delMesStr, the caller's own confirmation question. */ }
@@ -167,7 +167,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 			className={ claModObj.ediFooDiv }
 
 			data-element-name-hook='ediFooDiv'
-		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional "Delete" button (suppressed for a brand-new record) plus the "Cancel"/"Save" actions. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional "Delete" button (suppressed for a brand-new record) plus the "Cancel"/"Save" actions. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 			{ !isaNewBoo && ( bloDelEle ?? ( // What: Delete Visibility Check. Why: A brand-new, not-yet-kept record has nothing to delete yet, only to discard via "Cancel", and a caller may refuse a delete with its own explained stand-in. How: This renders nothing for a new record, otherwise bloDelEle when given, or else the "Delete" button.
