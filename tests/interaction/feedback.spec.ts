@@ -141,7 +141,7 @@ type TogTarTyp = { // What: Toggle Target Type. Why: Each kind of element with a
 const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switched state is feedback as much as a hover, and has to ease in and out. How: This lists each kind of element to flip.
 
 
-	{ // What: Current Tab Row. Why: The tab bar's current tab reads in the accent color. How: This flips each tab button's aria-current.
+	{ // What: Current Tab Row. Why: The tab bar's current tab reads in the accent color. How: This flips the first reachable tab button's aria-current.
 
 
 		actStr : 'page',
@@ -153,7 +153,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Selected Group Rail Row. Why: Today's rail marks the group in view. How: This flips each rail button's data-rail-select-active.
+	{ // What: Selected Group Rail Row. Why: Today's rail marks the group in view. How: This flips the first reachable rail button's data-rail-select-active.
 
 
 		actStr : '',
@@ -165,7 +165,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Selected Section Rail Row. Why: Settings' rail marks the section in view. How: This flips each rail button's data-rail-select-active.
+	{ // What: Selected Section Rail Row. Why: Settings' rail marks the section in view. How: This flips the first reachable rail button's data-rail-select-active.
 
 
 		actStr : '',
@@ -177,7 +177,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Selected Picker Tab Row. Why: Pickers' rail marks the picker shown. How: This flips each picker tab's data-tab-select-active.
+	{ // What: Selected Picker Tab Row. Why: Pickers' rail marks the picker shown. How: This flips the first reachable picker tab's data-tab-select-active.
 
 
 		actStr : '',
@@ -189,7 +189,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Selected Scope Tab Row. Why: Data's and Stats' scope tabs mark the scope shown. How: This flips each scope tab's data-tab-select-active.
+	{ // What: Selected Scope Tab Row. Why: Data's and Stats' scope tabs mark the scope shown. How: This flips the first reachable scope tab's data-tab-select-active.
 
 
 		actStr : '',
@@ -201,7 +201,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Selected Range Pill Row. Why: Stats' range pills mark the range shown. How: This flips each range pill's data-pill-select-active.
+	{ // What: Selected Range Pill Row. Why: Stats' range pills mark the range shown. How: This flips the first reachable range pill's data-pill-select-active.
 
 
 		actStr : '',
@@ -213,7 +213,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Selected Heat Cell Row. Why: Stats' heat map marks the day chosen. How: This flips each cell's data-cell-select-active.
+	{ // What: Selected Heat Cell Row. Why: Stats' heat map marks the day chosen. How: This flips the first reachable cell's data-cell-select-active.
 
 
 		actStr : '',
@@ -225,7 +225,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Chosen Group Chip Row. Why: The picker form's group chips mark the group chosen. How: This flips each chip's data-chip-select-active.
+	{ // What: Chosen Group Chip Row. Why: The picker form's group chips mark the group chosen. How: This flips the first reachable chip's data-chip-select-active.
 
 
 		actStr : '',
@@ -237,7 +237,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Chosen Mode Option Row. Why: A mode or style card marks the one chosen. How: This flips each option's data-option-select-active.
+	{ // What: Chosen Mode Option Row. Why: A mode or style card marks the one chosen. How: This flips the first reachable option's data-option-select-active.
 
 
 		actStr : '',
@@ -261,7 +261,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Open Chevron Row. Why: A Data section's chevron turns while it's open. How: This flips each chevron's data-chevron-open-active.
+	{ // What: Open Chevron Row. Why: A Data section's chevron turns while it's open. How: This flips the first reachable chevron's data-chevron-open-active.
 
 
 		actStr : '',
@@ -273,7 +273,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Done Card Row. Why: A Today card dims and fills its check once it's done. How: This flips each card's data-card-done-active.
+	{ // What: Done Card Row. Why: A Today card dims and fills its check once it's done. How: This flips the first reachable card's data-card-done-active.
 
 
 		actStr : '',
@@ -285,7 +285,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Open Help Badge Row. Why: A help badge fills while its tip is open. How: This flips each badge's data-badge-open-active.
+	{ // What: Open Help Badge Row. Why: A help badge fills while its tip is open. How: This flips the first reachable badge's data-badge-open-active.
 
 
 		actStr : '',
@@ -297,7 +297,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Selected Filter Pill Row. Why: A filter rail's pill marks the filter chosen. How: This flips each pill's aria-selected.
+	{ // What: Selected Filter Pill Row. Why: A filter rail's pill marks the filter chosen. How: This flips the first reachable pill's aria-selected.
 
 
 		actStr : 'true',
@@ -309,7 +309,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Pressed Segment Row. Why: A segmented control marks its chosen segment. How: This flips each segment's aria-pressed.
+	{ // What: Pressed Segment Row. Why: A segmented control marks its chosen segment. How: This flips the first reachable segment's aria-pressed.
 
 
 		actStr : 'true',
@@ -321,7 +321,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Pressed Switch Row. Why: A switch slides its knob and fills while it's on. How: This flips each switch's aria-pressed.
+	{ // What: Pressed Switch Row. Why: A switch slides its knob and fills while it's on. How: This flips the first reachable switch's aria-pressed.
 
 
 		actStr : 'true',
@@ -333,7 +333,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Checked Switch Row. Why: A switch slides its knob and fills while it's on. How: This flips each switch's aria-checked.
+	{ // What: Checked Switch Row. Why: A switch slides its knob and fills while it's on. How: This flips the first reachable switch's aria-checked.
 
 
 		actStr : 'true',
@@ -345,7 +345,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Checked Theme Row. Why: The theme picker frames the theme chosen. How: This flips each row's aria-checked.
+	{ // What: Checked Theme Row. Why: The theme picker frames the theme chosen. How: This flips the first reachable row's aria-checked.
 
 
 		actStr : 'true',
@@ -357,7 +357,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Checked Group Pill Row. Why: A group pill marks the group chosen. How: This flips each pill's aria-checked.
+	{ // What: Checked Group Pill Row. Why: A group pill marks the group chosen. How: This flips the first reachable pill's aria-checked.
 
 
 		actStr : 'true',
@@ -381,7 +381,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Pressed Log Chip Row. Why: A group's log chip fills while its log is open. How: This flips each chip's aria-pressed.
+	{ // What: Pressed Log Chip Row. Why: A group's log chip fills while its log is open. How: This flips the first reachable chip's aria-pressed.
 
 
 		actStr : 'true',
@@ -393,7 +393,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Pressed Weekday Chip Row. Why: A weekday chip fills while its day is chosen. How: This flips each chip's aria-pressed.
+	{ // What: Pressed Weekday Chip Row. Why: A weekday chip fills while its day is chosen. How: This flips the first reachable chip's aria-pressed.
 
 
 		actStr : 'true',
@@ -417,7 +417,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Vacationing Card Row. Why: A Data card fades back while every item of its picker is on vacation. How: This flips each card's data-card-vacation-active.
+	{ // What: Vacationing Card Row. Why: A Data card fades back while every item of its picker is on vacation. How: This flips the first reachable card's data-card-vacation-active.
 
 
 		actStr : '',
@@ -429,7 +429,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Vacationing List Row. Why: A Data item row mutes its name while the item is on vacation. How: This flips each row's data-row-vacation-active.
+	{ // What: Vacationing List Row. Why: A Data item row mutes its name while the item is on vacation. How: This flips the first reachable row's data-row-vacation-active.
 
 
 		actStr : '',
@@ -441,7 +441,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Vacationing Pool Row. Why: A pool row fades back while its item is on vacation. How: This flips each row's data-row-vacation-active.
+	{ // What: Vacationing Pool Row. Why: A pool row fades back while its item is on vacation. How: This flips the first reachable row's data-row-vacation-active.
 
 
 		actStr : '',
@@ -453,7 +453,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Vacationing Day Log Row. Why: A Day Log item row mutes its name while the item is on vacation, and the name stands as a tip trigger. How: This flips each row's data-row-vacation-active.
+	{ // What: Vacationing Day Log Row. Why: A Day Log item row mutes its name while the item is on vacation, and the name stands as a tip trigger. How: This flips the first reachable row's data-row-vacation-active.
 
 
 		actStr : '',
@@ -537,7 +537,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Ineligible Pool Row. Why: A pool row fades back while its item can't be picked. How: This flips each row's data-row-ineligible-active.
+	{ // What: Ineligible Pool Row. Why: A pool row fades back while its item can't be picked. How: This flips the first reachable row's data-row-ineligible-active.
 
 
 		actStr : '',
@@ -609,7 +609,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Chosen Conditional Pill Row. Why: A conditional pill marks the conditional attached to the picker, in the picker form and in the Data tab's picker controls. How: This flips each pill's data-pill-select-active.
+	{ // What: Chosen Conditional Pill Row. Why: A conditional pill marks the conditional attached to the picker, in the picker form and in the Data tab's picker controls. How: This flips the first reachable pill's data-pill-select-active.
 
 
 		actStr : '',
@@ -633,7 +633,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Open Data Item Row. Why: A Data item row's header stops reacting like a button while its editor is open. How: This flips each row's data-row-edit-active.
+	{ // What: Open Data Item Row. Why: A Data item row's header stops reacting like a button while its editor is open. How: This flips the first reachable row's data-row-edit-active.
 
 
 		actStr : '',
@@ -669,7 +669,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Done Day Log Row. Why: A Day Log item row reads green once the item is done. How: This flips each row's data-row-done-active.
+	{ // What: Done Day Log Row. Why: A Day Log item row reads green once the item is done. How: This flips the first reachable row's data-row-done-active.
 
 
 		actStr : '',
@@ -681,7 +681,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Done Reminders Row. Why: A Day Log reminder row reads green once the reminder is done. How: This flips each row's data-row-done-active.
+	{ // What: Done Reminders Row. Why: A Day Log reminder row reads green once the reminder is done. How: This flips the first reachable row's data-row-done-active.
 
 
 		actStr : '',
@@ -693,7 +693,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Due Reminders Row. Why: A Day Log reminder row reads in the accent while the reminder is due. How: This flips each row's data-row-due-active.
+	{ // What: Due Reminders Row. Why: A Day Log reminder row reads in the accent while the reminder is due. How: This flips the first reachable row's data-row-due-active.
 
 
 		actStr : '',
@@ -753,7 +753,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Upcoming Reminders Row. Why: A Day Log reminder's name reads quieter while the reminder isn't due yet. How: This flips each row's data-row-upcoming-active.
+	{ // What: Upcoming Reminders Row. Why: A Day Log reminder's name reads quieter while the reminder isn't due yet. How: This flips the first reachable row's data-row-upcoming-active.
 
 
 		actStr : '',
@@ -777,7 +777,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Pending Loader Card Row. Why: A regenerating list's loader card shades its text while its slot waits, and only a loader card carries the attribute, where a real card of the same class name would not change. How: This flips each waiting card's data-slot-pending-active.
+	{ // What: Pending Loader Card Row. Why: A regenerating list's loader card shades its text while its slot waits, and only a loader card carries the attribute, where a real card of the same class name would not change. How: This flips the first waiting card's data-slot-pending-active.
 
 
 		actStr : '',

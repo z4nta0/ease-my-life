@@ -529,9 +529,9 @@ const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = FIX_DAY_STR ) :
  * opeSecFun = Open Section Function
  *
  * @summary
- * Opens one named section of a Data card or Today card, such as its Controls
- * or Items, by finding its toggle through the label it holds and opening it
- * only when it reads closed.
+ * Opens one named section of a Data card, such as its Controls or Items, by
+ * finding its toggle through the label it holds and opening it only when it
+ * reads closed.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
