@@ -387,9 +387,8 @@ const ONB_ASP_ARR = [ ONB_EXA_OBJ, ...ONB_ESP_ARR ]; // What: Onboarding All-Sam
  *
  * @summary
  * Same idea as ONB_RCT_OBJ's own timStr field below, but pickers
- * have no equivalent card-text override table to hang it off of, since
- * their own kicker/name are derived directly from the picker rather
- * than overridden. A standalone map keyed by sample picker ID instead.
+ * have no card-text override table to hang it off of, so this is a
+ * standalone map keyed by sample picker ID.
  * Real, user-confirmed estimates, manually timed 2026-08-14.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -422,9 +421,7 @@ const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card
  * Override copy for each sample reminder's mini-tour launcher card. A
  * card's name always reads as an instruction (e.g. "Set up a ...
  * reminder") rather than the sample's own real name. Sample pickers
- * don't need an equivalent table at all: their own card kicker is just
- * the picker's own name, and the card name is always "Set up a {picker
- * name} picker".
+ * have no equivalent table; see ONB_PCT_OBJ above.
  *
  * Every entry below shares this exact shape, and neither repeats these
  * same fields' own boilerplate comments on its own line (see the
