@@ -58,7 +58,7 @@ type TouBusTyp = { // What: Tour Bus Type. Why: The tours, the tour runner, and 
 	resNonNum? : number;                                                          // What: Reset Nonce Number. Why: A tour can ask a page to reset to its starting state. How: Each change of this number is one request.
 	resTopNum? : number;                                                          // What: Reserve Top Number. Why: A tab pushes its content down while a tall highlight is up. How: This is the space to reserve, in pixels.
 	samIdeStr? : string | null;                                                   // What: Sample Identifier String. Why: A tour names the sample it's working with. How: This holds its ID, or null once a tour clears it.
-	shoCheBoo? : boolean;                                                         // What: Show Checklist Boolean. Why: A tour can ask Today to show the setup checklist. How: This is true while it should.
+	shoCheBoo? : boolean;                                                         // What: Show Checklist Boolean. Why: Pickers and reminders created while the setup checklist is up must stay hidden, so Today publishes whether it is showing. How: This is true while the checklist shows.
 	staCreObj? : { focusName? : boolean, name? : string, step? : number } | null; // What: Start Create Object. Why: Today can ask the Pickers tab to open its create form. How: This holds the request, or null once consumed.
 	touIdeStr? : string;                                                          // What: Tour Identifier String. Why: Gates check which tour is running. How: This is its ID.
 	touPhaStr? : string;                                                          // What: Tour Phase String. Why: Modules check whether any tour is running. How: This is 'tour' while one is and 'off' otherwise.
@@ -79,7 +79,7 @@ let curBusObj : TouBusTyp = { prePayObj : null, staCreObj : null }; // What: Cur
 const subCalSet = new Set< ( busSnaObj : TouBusTyp ) => void >(); // What: Subscriber Callback Set. Why: Every mounted useEmlTouFun instance needs to be notified when curBusObj changes. How: This collects every currently-subscribed callback, added by subscribe() and removed by the cleanup function it returns.
 
 
-const emlTouObj = { // What: Ease-My-Life Tour Object. Why: This is the bus's own whole public API, the single shared object every consuming module reads and writes through. How: This exposes get/set/subscribe, each closing over the module-private curBusObj/subCalSet declared above.
+const emlTouObj = { // What: Ease-My-Life Tour Object. Why: This is the bus's own shared object, which the consuming modules read and write through. How: This exposes get/set/subscribe, each closing over the module-private curBusObj/subCalSet declared above.
 
 
 	get : () => curBusObj, // What: Get. Why: A caller needs to read the bus's current state synchronously, without waiting on a subscription. How: This returns curBusObj directly.

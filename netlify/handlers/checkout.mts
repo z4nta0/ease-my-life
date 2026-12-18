@@ -139,7 +139,7 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 			customer_email       : decTokObj.email,                                      // What: Customer Email. Why: The buyer shouldn't retype it. How: This fills it in from the account.
 			external_customer_id : decTokObj.uid,                                        // What: External Customer Identifier. Why: The webhook finds the account by it. How: This is the account's ID.
-			metadata             : { firebaseUid : decTokObj.uid },                      // What: Metadata. Why: The order keeps the account's ID even if the customer record changes. How: This copies it in.
+			metadata             : { firebaseUid : decTokObj.uid },                      // What: Metadata. Why: This also tags the checkout with the account's ID. How: This copies the account's UID into the checkout's metadata.
 			products             : [ proIdeStr ],                                        // What: Products. Why: The checkout sells the sync product. How: This lists it.
 			success_url          : `${ new URL( reqCurObj.url ).origin }/?purchase=sync` // What: Success URL. Why: The buyer returns to the app marked as a purchase. How: This is the site's own address, marked as a purchase.
 
