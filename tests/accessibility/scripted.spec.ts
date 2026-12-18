@@ -138,7 +138,7 @@ function motWatFun () : void {
 
 // #region Module Init
 
-test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another, and the keyboard walks are slow. How: This lets the file's tests run across every worker at once.
+test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another, and the keyboard walks are slow. How: This lets the file's tests run in parallel across the available workers.
 
 
 for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each check is declared for each app state in the shared list. How: This declares each check once per state.
