@@ -162,7 +162,7 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 				{ pilLabArr && pilLabArr.length > 0 && ( // What: Pills Visibility Check. Why: Not every intro modal has pills to show. How: This renders the chip row only while pilLabArr holds at least one entry.
 
 
-					<div className={ cssModObj.chiRowDiv }>{ /* What: Chip Row Div Element. Why: This groups every pill chip together below the paragraphs. How: This renders one span per pilLabArr entry below, in a centered, wrapping row. */ }
+					<div className={ cssModObj.chiRowDiv }>{ /* What: Chip Row Div Element. Why: This groups every pill chip together below the paragraphs. How: This renders one span per pilLabArr entry below, in a centered row that wraps onto two lines at about 440px wide and below for its longest label. */ }
 
 
 						{ pilLabArr.map( ( pilValStr ) => ( // What: Pill Map. Why: One chip is needed per entry in pilLabArr. How: This maps every pilLabArr entry to its own span, keyed by its own text.

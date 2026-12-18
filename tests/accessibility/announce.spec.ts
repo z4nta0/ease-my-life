@@ -299,7 +299,7 @@ test( 'a copied address is announced through the shared live region', async ( { 
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The copy button shows after a failed send. How: This opens the form.
 
-	await curPagObj.evaluate( () => { // What: Clipboard Fake Call. Why: The copy has to succeed for the note to show, whatever the engine's clipboard permissions. How: This replaces the clipboard's write with one that always succeeds.
+	await curPagObj.evaluate( () => { // What: Clipboard Fake Call. Why: The copy has to succeed for the note to show, whatever the engine's clipboard permissions. How: This replaces the page's clipboard with an object whose write always succeeds.
 
 
 		Object.defineProperty( navigator, 'clipboard', { configurable : true, value : { writeText : () => Promise.resolve() } } ); // What: Clipboard Define Call. Why: The app writes the address through this call. How: This swaps in the fake.
