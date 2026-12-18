@@ -880,7 +880,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 		}
 
-		case 'annual': { // What: Annual Case Block. Why: An annual summary joins an "every N years" unit phrase with either an Nth-weekday-of-month clause or a plain month/day clause. How: This computes all 3 pieces then joins the unit and day clauses with a middle dot.
+		case 'annual': { // What: Annual Case Block. Why: An annual summary joins an "every N years" unit phrase with either an Nth-weekday-of-month clause or a plain month/day clause. How: This computes the pieces each clause needs, then joins the unit and day clauses with a middle dot.
 
 
 			const intCouNum = intCouFun( tasRcdObj );                                                                               // What: Interval Count Number. Why: This decides both the unit phrasing and the interpolated count below. How: This reads tasRcdObj's own interval, floored at 1.
