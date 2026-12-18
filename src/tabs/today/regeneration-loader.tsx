@@ -96,8 +96,8 @@ function LoaReeCom ( { canIteArr } : LrcProTyp ) : React.JSX.Element {
 		return () => clearInterval( cycTimNum ); // What: Effect Cleanup Return. Why: The interval must not keep firing after this reel unmounts. How: This clears cycTimNum.
 
 
-	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: canIteArr is fixed for the reel's whole lifetime, and restarting the interval on a new array reference would visibly stutter the cycle. How: This keeps the dependency array empty so the interval starts once, on mount.
-	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to start once, on mount; canIteArr itself is fixed for the reel's whole lifetime. How: An empty array means this runs once, on mount, and never again.
+	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: Restarting the interval on a new array reference would visibly stutter the cycle. How: This keeps the dependency array empty so the interval starts once, on mount.
+	}, [] ); // What: Effect Dependency Array. Why: This effect only needs to start once, on mount, and keeps the candidate list it started with. How: An empty array means this runs once, on mount, and never again.
 
 
 
@@ -137,8 +137,8 @@ type LacProTyp = { infRcdObj : GenSloTyp | undefined, picRcdObj : Partial< PicRc
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.infRcdObj - Info Record Object: The slot's own
- *                          generation-in-progress record (its candidates,
- *                          chosen item, kind, phase, and day-off text).
+ *                          generation-in-progress record, whose status
+ *                          decides which card state shows.
  * @param props.picRcdObj - Picker Record Object: The picker this loader slot
  *                          belongs to.
  *

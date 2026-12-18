@@ -12,7 +12,7 @@ import { emlTouObj    } from '../state/tour-bus.ts';  // What: Ease-My-Life Tour
 import { finTarFun    } from '../ui/target-rects.ts'; // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
 import { InfTipCom    } from '../ui/info-tip.tsx';    // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
 import { rhyPixFun    } from '../utils/rhythm.ts';    // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
-import { scrBehFun    } from '../utils/motion.ts';    // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { scrBehFun    } from '../utils/motion.ts';    // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for the behavior of each scroll scrMovFun makes.
 import { uniRecFun    } from '../ui/target-rects.ts'; // What: Union Rect Function. Why: A step's highlight and coach placement are measured against the one box enclosing every target, each clipped against its scrollable rows first. How: This is called with the step's matched elements.
 import { useEmlTouFun } from '../state/tour-bus.ts';  // What: Use Ease-My-Life Tour Function. Why: GuiTouCom needs to know whether a drag gesture is in progress elsewhere in the app, so it can hide its own coach card during one. How: This is called once to subscribe to the shared tour bus and read its own draActBoo field.
 
@@ -1121,7 +1121,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		actStoObj.setOnbFun( { activeTour : { id : touIdeStr, step : curSteNum } } ); // What: Checkpoint Write. Why: This is the actual persisted resume checkpoint a future mount reads back as resSteNum. How: This writes the tour's own ID alongside the literal step field, both required by the shared activeTour shape.
 
 
-	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: A checkpoint should be written only when the step moves, while a caller can rebuild steObjArr every render and actStoObj and touIdeStr never change. How: The step array is read from the render where the step changed.
+	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: A checkpoint should be written only when the step moves, while a caller can rebuild steObjArr every render. How: The step array, actStoObj, and touIdeStr are read from the render where the step changed.
 	}, [ curSteNum ] ); // What: Effect Dependency Array. Why: A new checkpoint only needs writing when the step index itself has actually moved. How: curSteNum is the value gating whether this step should be persisted at all.
 
 	// #endregion Bus And Resume Publishing Effects
