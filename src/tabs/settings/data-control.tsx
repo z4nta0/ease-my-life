@@ -16,7 +16,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';     // What: Info Tip Comp
 import { leaCloFun    } from '../../ui/leave-close.ts';   // What: Leave Close Function. Why: Closing the reset and import confirmations plays their leave animation, unless reduced motion applies. How: This is called with a finish function and a start-leaving function.
 import { PWA_NAM_OBJ  } from '../../platform/pwa.ts';     // What: Progressive Web App Namespace Object. Why: The section reports install/persistence state and drives the install prompt. How: This is called through its own methods, such as isaStaFun().
 import { STG_NAM_OBJ  } from '../../state/storage.ts';    // What: Storage Namespace Object. Why: The section reports where data lives and reads the true persisted pick log before exporting. How: This is called through its own methods, such as staRepFun().
-import { useEscCanFun } from '../../ui/escape-cancel.ts'; // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out, like every other confirm in the app. How: This is called once per confirmation, gated on that confirmation's own open boolean.
+import { useEscCanFun } from '../../ui/escape-cancel.ts'; // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out. How: This is called once per confirmation, gated on that confirmation's own open boolean.
 import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A failed reset must hand focus back to the pressed button once it is enabled. How: This is called once inside DatConCom.
 
 
@@ -39,7 +39,8 @@ import type { StoRepTyp } from '../../state/storage.ts';   // What: Storage Repo
  * the app and to protect the data from browser cleanup, with a note for each
  * browser that installs another way. The export, import, and reset rows
  * follow. DatConCom holds this card's own state and focus handoffs, so the
- * tab only passes in the app state and the store's actions.
+ * tab passes in the app state, the store's actions, and a few shared
+ * handles.
  *
  * Sections:
  *  - Helpers
