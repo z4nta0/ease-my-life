@@ -7,6 +7,8 @@ import cssModObj from './segmented-control.module.css'; // What: CSS Module Obje
 import React     from 'react';                          // What: React. Why: SegConCom is built directly on React's own APIs. How: This is used directly (React.useRef, for one) instead of importing individual named hooks.
 
 
+import { durMilFun } from '../utils/rhythm.ts';         // What: Duration Millisecond Function. Why: The thumb's transition lengths should match the stylesheet's duration steps. How: This is called with a step name for each of the transition's two durations.
+import { motEasFun } from '../utils/motion.ts';         // What: Motion Easing Function. Why: The thumb's curves should match the stylesheet's easing tokens. How: This is called with a family name to read each curve.
 import { redMotFun } from '../utils/motion.ts';         // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the thumb glide between options. How: This is checked before the thumb's transition is written.
 
 // #endregion Imports
@@ -127,17 +129,17 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 
 		}
 
-		else { // What: Animated Branch. Why: A genuine selection change should glide, with the leading edge overshooting slightly and the trailing edge easing in. How: This picks which edge leads based on movDirNum, then writes a matching CSS transition.
+		else { // What: Animated Branch. Why: A genuine selection change should glide, with the leading edge overshooting slightly and the trailing edge following the standard curve. How: This picks which edge leads based on movDirNum, then writes a matching CSS transition.
 
 
-			const leaEasStr = 'cubic-bezier(.22,.9,.24,1.12)';       // What: Lead Ease String. Why: The leading edge of the thumb should overshoot slightly before settling, like real momentum. How: This is assigned to whichever of left/width is leading below.
-			const traEasStr = 'cubic-bezier(.65,0,.5,1)';            // What: Trail Ease String. Why: The trailing edge of the thumb should ease in smoothly, stretching the pill in flight. How: This is assigned to whichever of left/width is trailing below.
-			const movEasStr = 'cubic-bezier(.5,0,.2,1)';             // What: Move Ease String. Why: A vertical move (wrapping to a second line) has no leading/trailing edge concept, so it always uses this single ease-in-out curve. How: This is assigned to both top and height below.
-			const lefEasStr = movDirNum < 0 ? leaEasStr : traEasStr; // What: Left Ease String. Why: The left edge leads when moving left, trails when moving right. How: This picks leaEasStr or traEasStr based on movDirNum's own sign.
-			const widEasStr = movDirNum < 0 ? traEasStr : leaEasStr; // What: Width Ease String. Why: The right edge (expressed as width) leads when moving right, trails when moving left. How: This picks traEasStr or leaEasStr based on movDirNum's own sign.
+			const leaEasStr = motEasFun( 'ove' );                      // What: Lead Ease String. Why: The leading edge of the thumb should overshoot slightly before settling, like real momentum. How: This reads the overshoot easing curve through motEasFun, and is assigned to whichever of left/width is leading below. // Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 )
+			const traEasStr = motEasFun( 'sta' );                      // What: Trail Ease String. Why: The trailing edge of the thumb should follow the standard curve, so the pill stretches in flight against the overshooting lead. How: This reads the standard easing curve through motEasFun, and is assigned to whichever of left/width is trailing below. // Motion Standard Easing = ease
+			const movEasStr = motEasFun( 'sta' );                      // What: Move Ease String. Why: A vertical move (wrapping to a second line) has no leading/trailing edge concept, so it always uses this single standard curve. How: This reads the standard easing curve through motEasFun, and is assigned to both top and height below. // Motion Standard Easing = ease
+			const lefEasStr = movDirNum < 0 ? leaEasStr : traEasStr;   // What: Left Ease String. Why: The left edge leads when moving left, trails when moving right. How: This picks leaEasStr or traEasStr based on movDirNum's own sign.
+			const widEasStr = movDirNum < 0 ? traEasStr : leaEasStr;   // What: Width Ease String. Why: The right edge (expressed as width) leads when moving right, trails when moving left. How: This picks traEasStr or leaEasStr based on movDirNum's own sign.
 
 
-			thuCurEle.style.transition = `left .36s ${ lefEasStr }, width .36s ${ widEasStr }, top .3s ${ movEasStr }, height .3s ${ movEasStr }`; // What: Transition Write. Why: This is the actual animated transition applied to the position/size writes below. How: This interpolates the lead, trail, and move curves computed above into one CSS transition value covering left, width, top, and height.
+			thuCurEle.style.transition = `left ${ durMilFun( 'p03' ) }ms ${ lefEasStr }, width ${ durMilFun( 'p03' ) }ms ${ widEasStr }, top ${ durMilFun( 'p02' ) }ms ${ movEasStr }, height ${ durMilFun( 'p02' ) }ms ${ movEasStr }`; // What: Transition Write. Why: This is the actual animated transition applied to the position/size writes below. How: This interpolates the lead, trail, and move curves computed above into one CSS transition value covering left, width, top, and height. // What: Layout Property Note. Why: The thumb takes the active button's own measured box, which can wrap to a second line, and a transform would stretch the pill's rounded ends. How: This eases the real box properties instead. // Duration Base Plus 3 ~= 366.9ms, Duration Base Plus 2 ~= 277.0ms
 
 
 		}
