@@ -241,7 +241,7 @@ const minShiFun = () : Plugin => { // What: Minify Shipped Function. Why: index.
 		configResolved : ( conResObj ) => { outDirStr = conResObj.build.outDir; }, // What: Config Resolved Hook. Why: The output folder can be configured. How: This stores the resolved build.outDir in outDirStr.
 		name           : 'minify-shipped-files',                                   // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
 
-		closeBundle : { // What: Close Bundle Hook. Why: The public/ scripts are only copied into the output folder once the bundle is written. How: This minifies each copy in place, ahead of the PWA plugin's precache step.
+		closeBundle : { // What: Close Bundle Hook. Why: The public/ scripts are already in the output folder by the time the bundle is written, so this hook can minify the copies. How: This minifies each copy in place, ahead of the PWA plugin's precache step.
 
 
 			order      : 'pre', // What: Order. Why: The PWA plugin fingerprints the precache in its own closeBundle step. How: This runs ahead of it, so each precached revision matches its minified file.
