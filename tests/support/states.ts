@@ -317,8 +317,8 @@ async function opeAddFun ( curPagObj : Page ) : Promise< void > {
  *
  * @summary
  * Turns Today's Edit Mode on by pressing whichever Edit Mode button is shown,
- * the rail's on a wide app or the footer's on a narrow one. It expects the
- * Today tab open.
+ * the rail's above 760px wide and the footer's at 760px and below. It expects
+ * the Today tab open.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -336,7 +336,7 @@ async function opeAddFun ( curPagObj : Page ) : Promise< void > {
 async function opeEdiFun ( curPagObj : Page ) : Promise< void > {
 
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode, and the rail's button shows on a wide app while the footer's shows on a narrow one. How: This presses whichever Edit Mode button is shown.
+	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode, and the rail's button shows above 760px wide while the footer's shows at 760px and below. How: This presses whichever Edit Mode button is shown.
 
 
 }

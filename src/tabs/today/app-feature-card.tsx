@@ -21,7 +21,8 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * @summary
  * The Today tab's App Features launcher card: a persistent checklist-style row
  * that starts one app-feature tour, backed by the onboarding appFeatures map,
- * with Play and uncheck controls and an explanation when the tour is blocked.
+ * with Play, uncheck, and dismiss controls and an explanation when the tour
+ * is blocked.
  *
  * Sections:
  *  - Components
@@ -45,8 +46,8 @@ type AfcProTyp = { actStoObj : ActStoTyp, feaRcdObj : { ideStr : string, labStr 
  * @summary
  * An App Features launcher card: it starts one app-feature tour through
  * onPlaTutFun, reads whether that tour is done from the onboarding appFeatures
- * map in staAppObj, offers Play and uncheck controls, and shows an explanation
- * when the tour is blocked.
+ * map in staAppObj, offers Play, uncheck, and dismiss controls, and shows an
+ * explanation when the tour is blocked.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

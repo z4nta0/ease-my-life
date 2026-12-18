@@ -360,11 +360,11 @@ type TodEntTyp = { // What: Today Entry Type. Why: Each card on Today is one ent
 
 };
 
-type TodStaTyp = { // What: Today State Type. Why: Today's list is generated once per day and kept. How: This describes state.today.
+type TodStaTyp = { // What: Today State Type. Why: Today's list is generated for each day and kept. How: This describes state.today.
 
 
 	entries       : TodEntTyp[];                                                                          // What: Entries. Why: The list is made of cards. How: This lists them in order.
-	generatedAt   : string | null;                                                                        // What: Generated At. Why: The list is generated at most once a day. How: This is the last generation's ISO timestamp.
+	generatedAt   : string | null;                                                                        // What: Generated At. Why: The list records when it was last generated. How: This is the last generation's ISO timestamp.
 	genLog?       : { conds : Record< string, Partial< ConRcdTyp > >, items : Record< string, number > }; // What: Generation Log. Why: The Day Log shows each item's and conditional's state at generation. How: This snapshots them, keyed by `id`.
 	streakClaimed : boolean;                                                                              // What: Streak Claimed. Why: A finished day counts toward the streak once. How: This is true once today has.
 

@@ -598,7 +598,7 @@ test( 'the link preview image is 1,200x630 and under 300 KB', async ( { request 
 
 
 
-test( 'the structured data describes the app and its sync price', async ( { request : reqCotObj } ) => { // What: Structured Data Test. Why: Search engines may show the app's details and price from the JSON-LD, so every claim has to match what the app shows. How: This parses the raw page's data and checks its type, name, address, and both offers, the sync offer's price against the app's own.
+test( 'the structured data describes the app and its sync price', async ( { request : reqCotObj } ) => { // What: Structured Data Test. Why: Search engines may show the app's details and price from the JSON-LD, so every claim has to match what the app shows. How: This parses the raw page's data and checks its type, name, description, address, and both offers, the sync offer's price against the app's own.
 
 
 	// #region Structured Data Reading
@@ -660,7 +660,7 @@ test( 'the sitemap lists exactly the indexed pages', async ( { request : reqCotO
 test( 'llms.txt sums up the app and links exactly the indexed pages', async ( { request : reqCotObj } ) => { // What: AI Summary Test. Why: llms.txt is the machine-readable summary the app ships, and a page it leaves out goes unlisted. How: This fetches the built file and checks its title line, its summary line, and that it links the sitemap's addresses.
 
 
-	const llmTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/llms.txt` ) ).text(); // What: Large Language Model Text String. Why: The file's text is checked as it ships. How: This fetches and reads it.
+	const llmTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/llms.txt` ) ).text(); // What: Large-Language-Model Text String. Why: The file's text is checked as it ships. How: This fetches and reads it.
 
 
 	expect( llmTexStr.startsWith( '# Ease My Life\n\n> ' ) ).toBe( true ); // What: Title And Summary Assertion. Why: The file's format opens with one top heading naming the site, then a quoted summary line. How: This checks the file opens with both.
