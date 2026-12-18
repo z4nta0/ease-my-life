@@ -11,13 +11,13 @@ import { APP_FEA_ARR  } from '../../onboarding/app-features.tsx';   // What: App
 import { AppFeaCom    } from './app-feature-card.tsx';              // What: App Feature Component. Why: Each app feature gets a launcher card in the App Features group. How: This is rendered once per feature.
 import { BacFloCom    } from '../../ui/bg-flourish.tsx';            // What: Background Flourish Component. Why: The decorative background glyphs render behind Today's own centered column too, same as every other tab. How: This is passed Today's own body ref and the fixed 'today' tab ID.
 import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
-import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: Nearly every action button in this file (confirm, cancel, done, generate) is a shared styled button. How: This is used throughout instead of a bare <button> for anything that needs the app's own button styling.
+import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: Nearly every action button in this file (such as a confirm button) is a shared styled button. How: This is used throughout instead of a bare <button> for anything that needs the app's own button styling.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: Non-daily pickers need period-key math shared with the rest of the app. How: This is called for perKeyFun/fulPerFun throughout genLisFun and the charging checks.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: A group's Day Log panel and an entry's inline editor both need an animated expand/collapse wrapper. How: This wraps GroLogCom and EntEdiCom, gated on whichever key/eid currently owns the open state.
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';          // What: Conditionals Namespace Object. Why: Day-off suppression during genLisFun needs the shared conditional-evaluation logic. How: This is called via CON_NAM_OBJ.supGatFun against each picker's own resolved conditional.
 import { createPortal } from 'react-dom';                           // What: Create Portal. Why: The completion celebration's confetti/sparkle overlay must escape the tabFadDiv wrapper's own containing block. How: This portals the celebration overlay straight onto document.body.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: Several onboarding-adjacent features (checklist visibility, drag-hiding the tour coach, starting a create-picker flow) need to publish onto the shared tour event bus. How: This is written to directly (never read here) via its own .set method.
+import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: Several onboarding-adjacent features (such as hiding the tour coach during a drag) need to publish onto the shared tour event bus. How: This is written to directly (never read here) via its own .set method.
 import { EntCarCom    } from './entry-card.tsx';                    // What: Entry Card Component. Why: Every Today entry renders as one card row. How: This is rendered once per entry inside its group.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A Today card's own item editor is the same shared editor the Pickers and Data tabs use. How: This is rendered inline under the card being edited.
 import { FeaTipCom    } from '../../onboarding/app-features.tsx';   // What: Feature Tip Component. Why: The App Features section needs a one-time "One Last Thing…" intro the first time it is shown. How: This is rendered once shoIntBoo is true, passed actStoObj so it can mark itself seen.
@@ -31,7 +31,7 @@ import { HelButCom    } from '../../help/button.tsx';               // What: Hel
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own coach-mark overlay driven by this tab's own catalog of targets. How: This is rendered once, passed TOD_HEL_ARR and the helModBoo/helExiFun pair.
 import { HOL_NAM_OBJ  } from '../../core/holidays.ts';              // What: Holidays Namespace Object. Why: Both genLisFun's own skipHolidays gate and the no-run-today empty state need to know if today is an active holiday. How: This is called via HOL_NAM_OBJ.holDatFun against staAppObj.holidays.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every card/button in this file needs a small named glyph alongside its label. How: This is rendered throughout, given a name and a size.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled action (a locked re-roll, a blocked tutorial, a disabled "Regenerate") still needs to explain itself on hover/tap. How: This wraps whichever control needs an explanatory label throughout this file.
+import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled action (such as a disabled "Regenerate") still needs to explain itself on hover/tap. How: This wraps whichever control needs an explanatory label throughout this file.
 import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The drag-drop order and the loader's picker set both drop missing IDs. How: This filters them through the shared truthy guard, so TypeScript sees only real IDs.
 import { LoaCarCom    } from './regeneration-loader.tsx';           // What: Loader Card Component. Why: While a list generates, each picker's slot shows a cycling placeholder card. How: This is rendered once per slot until generation settles.
 import { merOrdFun    } from './group-entries.ts';                  // What: Merge Order Function. Why: An Edit Mode drag reorders only the groups or pickers present today. How: This merges that new order back into the full saved order before it is written.
@@ -45,7 +45,7 @@ import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onb
 import { PagTouCom    } from './page-tour-card.tsx';                // What: Page Tour Component. Why: Each page tour gets a launcher card in the Page Tours group. How: This is rendered once per page tour.
 import { parDatFun    } from '../../utils/date.ts';                 // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: Picking, re-rolling, and ease eligibility all funnel through this shared namespace. How: This is called for its picking and eligibility helpers, such as picIteFun, and read for its full-charge ceiling.
-import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: Nearly every animated sequence in this file (celebration, reel cascade, card flip, scroll) needs to skip or shorten itself for a user who prefers reduced motion. How: This is checked throughout as a plain function call.
+import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: Nearly every animated sequence in this file (such as the reel cascade) needs to skip or shorten itself for a user who prefers reduced motion. How: This is checked throughout as a plain function call.
 import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
 import { RemSecCom    } from './reminders-section.tsx';             // What: Reminder Section Component. Why: The Reminders block is one whole section rendered alongside the picker groups. How: This is rendered once per the '__reminders' sentinel in genOrdArr.
 import { RemTouCom    } from '../../onboarding/reminder-tours.tsx'; // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it is rendered directly here rather than lifted to app.tsx. How: This is rendered while minTouObj holds a 'reminder' kind entry.
@@ -86,14 +86,11 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
  * and edit lifecycle, the loading state while a new list is generated, and the
  * checklist launcher cards for every onboarding tour kind.
  *
- * TabTodCom ties it all together. Its pieces live beside it in this folder:
- * group-entries.ts builds the grouped list, group-header.tsx and
- * entry-card.tsx render each group and row, regeneration-loader.tsx the
- * generating placeholders, and page-tour-card.tsx and app-feature-card.tsx the
- * Today-specific launcher cards, which are not the same components as the real
- * PagTouCom and FeaTouCom tour overlays in onboarding/ despite sharing a
- * purpose. Each card's inline item editor is the shared EntEdiCom from
- * ui/entry-editor.tsx.
+ * TabTodCom ties it all together. Its pieces live beside it in this folder,
+ * such as group-entries.ts, which builds the grouped list. The Today-specific
+ * launcher cards are not the same components as the real PagTouCom and
+ * FeaTouCom tour overlays in onboarding/ despite sharing a purpose. Each
+ * card's inline item editor is the shared EntEdiCom from ui/entry-editor.tsx.
  *
  * Sections:
  *  - Helpers
@@ -4344,7 +4341,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
 
 						aria-label='Groups'
-					>{ /* What: Group Rail Aside Element. Why: This is the sticky sidebar (or, at 760px wide and below, the horizontal pill bar) listing every block. How: This renders the "Groups" kicker, a rail button for each bloOrdArr entry that has one, then the App Features entry (pinned last), then the Edit Mode toggle. Its data-element-name-hook is read by the tours and help mode. */ }
+					>{ /* What: Group Rail Aside Element. Why: This is the sticky sidebar (or, at 760px wide and below, the horizontal pill bar) listing the blocks that have a rail button. How: This renders the "Groups" kicker, a rail button for each bloOrdArr entry that has one, then the App Features entry (pinned last), then the Edit Mode toggle. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 						<div className={ cssModObj.raiKicDiv }>Groups</div>{ /* What: Rail Kicker Div Element. Why: The rail needs its own small heading label. How: This renders the literal word "Groups". */ }

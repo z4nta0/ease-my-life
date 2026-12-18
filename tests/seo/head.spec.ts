@@ -256,9 +256,9 @@ const metTagFun = ( htmTexStr : string ) : [ string, string ][] => [ ...htmTexSt
  * there, the page and its image have absolute addresses, the description
  * matches the page's own row, the image's alternative text reads the same
  * under Open Graph and Twitter, and the image's format and size, the
- * card's kind, and the locale are the fixed ones. It leaves the title to the
- * caller, since the home page and the legal pages check it differently, and
- * hands back the tags it read.
+ * card's kind, and the locale are the fixed ones. It leaves the title
+ * unchecked and hands back the tags it read, so a caller checks the title
+ * from them.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -598,7 +598,7 @@ test( 'the link preview image is 1,200x630 and under 300 KB', async ( { request 
 
 
 
-test( 'the structured data describes the app and its sync price', async ( { request : reqCotObj } ) => { // What: Structured Data Test. Why: Search engines may show the app's details and price from the JSON-LD, so every claim has to match what the app shows. How: This parses the raw page's data and checks its type, name, address, and both offers against the app's own price.
+test( 'the structured data describes the app and its sync price', async ( { request : reqCotObj } ) => { // What: Structured Data Test. Why: Search engines may show the app's details and price from the JSON-LD, so every claim has to match what the app shows. How: This parses the raw page's data and checks its type, name, address, and both offers, the sync offer's price against the app's own.
 
 
 	// #region Structured Data Reading
