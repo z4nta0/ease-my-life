@@ -73,8 +73,8 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *   prefixed suffix.
  *
  * - `labStr` (String): Label String, the page name shown on the tour's
- *   Today launcher card (see tab-today.tsx's PagTouCom), read from the shared
- *   tab table by the page's ID.
+ *   Today launcher card (see page-tour-card.tsx's PagTouCom), read from the
+ *   shared tab table by the page's ID.
  *
  * - `pagStr` (String): Page String, matching the `data-tab-button-key` value
  *   on that page's own nav button (see app.tsx's TabBarCom), which the tour's

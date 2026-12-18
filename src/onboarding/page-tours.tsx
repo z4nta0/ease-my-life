@@ -470,7 +470,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 
 			} }
-			onFinTouFun={ () => cloTouFun( 'finished' ) } // What: On Finish Tour Function. Why: This only fires from a step's own priStr 'Done'. How: This calls cloTouFun with 'finished'.
+			onFinTouFun={ () => cloTouFun( 'finished' ) } // What: On Finish Tour Function. Why: A finished tour must be recorded as finished and cleaned up. How: This calls cloTouFun with 'finished'.
 			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: "Skip" can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real "Cancel" control if Edit Mode is on, then calls cloTouFun.
 
 

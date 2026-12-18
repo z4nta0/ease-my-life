@@ -444,7 +444,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * defaults and its current items, marks it as the not-yet-kept item so
 	 * "Cancel" discards it, keeps it as a local draft, and opens its row with
 	 * the slide-in entrance. It doesn't check whether another new item is
-	 * already under way, which the caller does first.
+	 * already under way, so it expects none to be.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
