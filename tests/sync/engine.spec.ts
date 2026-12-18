@@ -224,7 +224,7 @@ test( 'two devices that changed the same month merge it, with the later save dec
 
 
 
-test( 'display settings stay on each device and never upload', async () => { // What: Device Settings Test. Why: Theme, tab bar placement, and the Data tab's layout suit one screen. How: This syncs a theme change on one device and a second device with its own theme, and checks the theme change uploads nothing, the cloud's core holds no appearance, and the second device keeps its own theme.
+test( 'display settings stay on each device and never upload', async () => { // What: Device Settings Test. Why: Display settings, such as the theme, suit one screen. How: This syncs a theme change on one device and a second device with its own theme, and checks the theme change uploads nothing, the cloud's core holds no appearance, and the second device keeps its own theme.
 
 
 	// #region Device Syncs

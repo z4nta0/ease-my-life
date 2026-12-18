@@ -5,11 +5,9 @@
  * heat-map.module.css = Heat Map Module
  *
  * @summary
- * Styles for HeaMapCom, the Stats tab's activity heatmap card: its header
- * with the kicker and the "less ... more" legend, the year pager, the day
- * grid of tinted cells, and the detail list of a tapped day. Selected and
- * done looks key off presence-only data-*-active attributes, such as
- * data-cell-select-active.
+ * Styles for HeaMapCom, the Stats tab's activity heatmap card, such as its
+ * header with the "less ... more" legend. Selected and done looks key off
+ * presence-only data-*-active attributes, such as data-cell-select-active.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
