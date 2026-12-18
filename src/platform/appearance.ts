@@ -287,10 +287,11 @@ let __tinProObj : CanvasRenderingContext2D | null = null; // What: Tint Probe Ob
  * the user pick (background, text, accent), using CSS relative-color
  * syntax so the derived tokens (surface/border/muted/soft accent) are
  * computed by the browser itself off the literal color the user chose,
- * with no color-math library needed here. Dark mode raises the derived
- * lightness by the offset but never below a floor, so a surface or border
- * near black stays distinct from true black; light mode keeps the plain
- * offset.
+ * with no color-math library needed here. Dark mode raises the surface and
+ * border lightness by the offset but never below a floor, so a surface or
+ * border near black stays distinct from true black; light mode lowers them by
+ * the plain offset. The muted text and soft accent shift toward the
+ * background in either mode.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

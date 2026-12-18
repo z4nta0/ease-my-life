@@ -8,7 +8,7 @@ import React     from 'react';                     // What: React. Why: TabSetCo
 
 
 import { AccSecCom    } from './account-section.tsx';               // What: Account Section Component. Why: The Account section's sign-in and sync live in their own component. How: This renders them.
-import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: Actions here, such as export, need to speak a transient status to screen readers once they finish. How: This is called after those actions complete, sometimes assertively so it is not dropped by a focus move.
+import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A settled notification permission prompt needs to tell screen reader users its result. How: This is called with a fixed message once the permission changes to granted or blocked.
 import { APP_VER_STR  } from '../../constants.ts';                  // What: App Version String. Why: The About section shows the real build version. How: This is rendered in the About section's version row.
 import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: Actions in this tab, such as enabling notifications, are triggered from this shared button component. How: This is rendered throughout the tab with varying kind/size/icon props.
