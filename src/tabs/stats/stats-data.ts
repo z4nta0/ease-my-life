@@ -4,7 +4,7 @@
 // #region Imports
 
 import { CON_NAM_OBJ } from '../../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: A conditional without its own odds falls back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
-import { dayGapFun   } from '../../utils/date.ts';        // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and then the earlier one.
+import { dayGapFun   } from '../../utils/date.ts';        // What: Day Gap Function. Why: This measures the days between two dates. How: This is called with the later date and then the earlier one.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: An ease-mode conditional without its own band falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.DEF_EAS_OBJ.
 
 
@@ -205,7 +205,7 @@ function conStaFun ( conDefArr : ConRcdTyp[], conLogArr : CdlRowTyp[], cutIsoStr
 
 	// #region Output Ordering
 
-	const outConArr = []; // What: Output Conditional Array. Why: The finished stats need a stable, deterministic order rather than the Map's own insertion order. How: This starts empty and is filled below, live conditionals first in their own definition order, then deleted ones.
+	const outConArr = []; // What: Output Conditional Array. Why: The finished stats list live conditionals first in their own definition order, then the deleted ones. How: This starts empty and is filled below.
 
 
 	for ( const conCurObj of conDefArr ) outConArr.push( conAccMap.get( conCurObj.id ) ); // What: Live Order Push Loop. Why: Live conditionals should list in the same order their own definitions are stored in. How: This looks each one back up by ID and appends it.
@@ -575,7 +575,7 @@ function vacCheFun ( vacLogArr : VclRowTyp[] | undefined ) : VacCheTyp {
 
 
 
-	return { // What: Vacation Check Return. Why: Callers below need both replay functions bundled together, closing over the same grouped/sorted event data. How: This returns the small two-function API object.
+	return { // What: Vacation Check Return. Why: The two replay functions travel together, closing over the same grouped and sorted event data. How: This returns the small two-function API object.
 
 
 		inaDayFun : inaDayFun, // What: Inactive Day Function. Why: Metrics ask whether an item was inactive on a given day. How: This exposes inaDayFun under its own name.
