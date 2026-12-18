@@ -59,7 +59,7 @@ type ElcProTyp = { children : React.ReactNode, heaTexStr : string, namKeyStr? : 
  *
  * @summary
  * Draws an editor row's label cluster: the row's heading with its live
- * subtitle stacked beside it. The subtitle's span is keyed on subKeyStr, so
+ * subtitle stacked under it. The subtitle's span is keyed on subKeyStr, so
  * a new key remounts it and replays its fade, and a heading given namKeyStr
  * is keyed and fades the same way.
  *
