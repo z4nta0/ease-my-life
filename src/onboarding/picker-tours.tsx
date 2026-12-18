@@ -64,9 +64,9 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
 
 // #region Intro And Copy Content
 
-const DEF_LAT_ELE = <>This controls the <b>maximum number of days that a task item must wait before it should be picked again</b>. This is also useful since most chores need to be done again within a certain timeframe.</>;                        // What: Default Latest Element. Why: This is buiLatFun's own fallback body, used whenever a sample's own picCopObj has no latEle override. How: This is read as `picCopObj.latEle || DEF_LAT_ELE` inside buiLatFun below.
-const DEF_NAM_ELE = <>This is the name of the task item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>;                          // What: Default Name Element. Why: This is buiNamFun's own fallback body, used whenever a sample's own picCopObj has no namEle override. How: This is read as `picCopObj.namEle || DEF_NAM_ELE` inside buiNamFun below.
-const DEF_SOO_ELE = <>This controls the <b>minimum number of days that a task item must wait before it becomes eligible to be picked again</b>. This is useful since most chores do not usually need to be done again within a certain timeframe.</>; // What: Default Soonest Element. Why: This is buiSooFun's own fallback body, used whenever a sample's own picCopObj has no sooEle override. How: This is read as `picCopObj.sooEle || DEF_SOO_ELE` inside buiSooFun below.
+const DEF_LAT_ELE = <>This controls the <b>maximum number of days that a task item must wait before it should be picked again</b>. This is also useful since most chores need to be done again within a certain timeframe.</>;                        // What: Default Latest Element. Why: This is buiLatFun's own fallback body, used whenever a sample's own picCopObj has no latEle override. How: This is read as `PIC_COP_OBJ[ picIdeStr ].latEle || DEF_LAT_ELE` inside buiLatFun below.
+const DEF_NAM_ELE = <>This is the name of the task item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>;                          // What: Default Name Element. Why: This is buiNamFun's own fallback body, used whenever a sample's own picCopObj has no namEle override. How: This is read as `PIC_COP_OBJ[ picIdeStr ].namEle || DEF_NAM_ELE` inside buiNamFun below.
+const DEF_SOO_ELE = <>This controls the <b>minimum number of days that a task item must wait before it becomes eligible to be picked again</b>. This is useful since most chores do not usually need to be done again within a certain timeframe.</>; // What: Default Soonest Element. Why: This is buiSooFun's own fallback body, used whenever a sample's own picCopObj has no sooEle override. How: This is read as `PIC_COP_OBJ[ picIdeStr ].sooEle || DEF_SOO_ELE` inside buiSooFun below.
 
 
 
@@ -94,8 +94,8 @@ const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for w
  *
  * - `latEle` (Element, optional): Latest Element overrides buiLatFun's own
  *   default body with domain-specific wording for this sample; read as
- *   picCopObj.latEle inside buiLatFun below, falling back to DEF_LAT_ELE when
- *   absent.
+ *   PIC_COP_OBJ[ picIdeStr ].latEle inside buiLatFun below, falling back to
+ *   DEF_LAT_ELE when absent.
  *
  * - `latNum` (Number, optional): Latest Number is the slow end of this item's
  *   own drift/decay band (drift for an Ease Up sample, decay for an Ease Down
@@ -105,8 +105,8 @@ const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for w
  *
  * - `namEle` (Element, optional): Name Element overrides buiNamFun's own
  *   default body with domain-specific wording for this sample; read as
- *   picCopObj.namEle inside buiNamFun below, falling back to DEF_NAM_ELE when
- *   absent.
+ *   PIC_COP_OBJ[ picIdeStr ].namEle inside buiNamFun below, falling back to
+ *   DEF_NAM_ELE when absent.
  *
  * - `preStr` (String): Prefill String is the name Step 7's own
  *   runFun() stages for the tour's own added item, a new item distinct from
@@ -115,8 +115,8 @@ const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for w
  *
  * - `sooEle` (Element, optional): Soonest Element overrides buiSooFun's own
  *   default body with domain-specific wording for this sample; read as
- *   picCopObj.sooEle inside buiSooFun below, falling back to DEF_SOO_ELE when
- *   absent.
+ *   PIC_COP_OBJ[ picIdeStr ].sooEle inside buiSooFun below, falling back to
+ *   DEF_SOO_ELE when absent.
  *
  * - `sooNum` (Number, optional): Soonest Number overrides the generic 7/14-day
  *   default band for this tour's own added item, tailored to fit that sample's

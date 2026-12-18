@@ -1267,7 +1267,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-		setAniFun : ( picAniStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Set Animation Function. Why: This picks the Today tab's own pick-reveal animation style ('reel' | 'spotlight' | 'dissolve'). How: This writes pickAnim (from picAniStr) onto appearance.
+		setAniFun : ( picAniStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Set Animation Function. Why: This picks the Pickers tab's own pick-reveal animation style ('reel' | 'spotlight' | 'dissolve'). How: This writes pickAnim (from picAniStr) onto appearance.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the appearance override below.
@@ -1277,7 +1277,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj.appearance, // What: Current Appearance Spread. Why: Every other appearance setting must carry over unchanged. How: This spreads curStaObj.appearance.
 
-				pickAnim : picAniStr // What: Pick Animation. Why: This is the Today tab's own pick-reveal animation style. How: This is picAniStr.
+				pickAnim : picAniStr // What: Pick Animation. Why: This is the Pickers tab's own pick-reveal animation style. How: This is picAniStr.
 
 
 			}
