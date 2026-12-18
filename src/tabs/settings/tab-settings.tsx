@@ -341,7 +341,7 @@ function LegRowCom ( { butCalRef, className, 'data-element-name-hook' : hooNamSt
 
 
 
-type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNamStr : string, heaIntStr : string, heaTexStr : string, livPreEle : React.JSX.Element, motNotEle : React.ReactNode, onChange : ( optValStr : string ) => void, onPreStyFun : ( optValStr : string ) => void, radOptArr : { hinStr : string, labStr : string, valStr : string }[], value : string }; // What: Style-Picker-Component Props Type. Why: The celebration and picker-animation subsections differ only in their copy, options, saved value, and preview. How: This types StyPicCom's props.
+type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNamStr : string, heaIntStr : string, heaTexStr : string, livPreEle : React.JSX.Element, motNotEle : React.ReactNode, onChange : ( optValStr : string ) => void, onPreStyFun : ( optValStr : string ) => void, radOptArr : { hinStr : string, labStr : string, valStr : string }[], value : string }; // What: Style-Picker-Component Props Type. Why: The celebration and picker-animation subsections share one layout and each hand in their own content and handlers, such as the options. How: This types StyPicCom's props.
 
 // #region StyPicCom
 

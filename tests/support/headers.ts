@@ -18,8 +18,8 @@ import { readFileSync  } from 'node:fs';  // What: Read File Sync. Why: The head
  * security and SEO checks test the real policy rather than a copy of it. The
  * policy itself is written in public/_headers, and the build copies that file
  * to dist/_headers, the copy Netlify applies once deployed. Neither the dev
- * server nor vite preview reads either file, so this reader is the only way
- * the tests get their headers.
+ * server nor vite preview reads either file, so these helpers read them from
+ * the files directly.
  *
  * Sections:
  *  - Constants

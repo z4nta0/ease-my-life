@@ -143,8 +143,8 @@ const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : n
  * @summary
  * Replays a CSS animation class on an element: it removes the class, forces
  * a reflow so the browser sees the class as new, adds it again, and schedules
- * its removal once the animation's duration has passed. The caller owns the
- * returned timeout, and clears it when its own effect is cleaned up.
+ * its removal once the animation's duration has passed. The returned
+ * timeout is the caller's to clear.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -470,7 +470,7 @@ function RaiGroCom ( { donCouNum, groNamStr, isaActBoo, isaRemBoo, onJumGroFun, 
 
 				<span className={ cssModObj.raiNamSpa }>{ groNamStr }</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible label. How: This renders groNamStr. */ }
 
-				<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
+				<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and total spans below. */ }
 
 
 					<span>{ donCouNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ totCouNum }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count cluster's inherited color. */ }
@@ -702,12 +702,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * Manual reminders due today join the picker entries in the ring +
-	 * rail totals (they count toward completion + streak, but never
-	 * toward Stats). Visibility honors each type's weekend/holiday
-	 * exclusions; the ring only counts reminders whose type has "Include
-	 * in completion ring" on. Pinned to the last generation (not live
-	 * "now"), via parDatFun, so these totals always agree with
-	 * what RemSecCom is actually showing.
+	 * rail totals (they count toward completion + streak). Visibility honors
+	 * each type's weekend/holiday exclusions; the ring only counts
+	 * reminders whose type has "Include in completion ring" on. Pinned to
+	 * the last generation (not live "now"), via parDatFun, so these totals
+	 * always agree with what RemSecCom is actually showing.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1128,7 +1127,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const preDonRef = React.useRef( donCouNum );                                // What: Previous Done Reference. Why: The celebration effect needs last render's own donCouNum to detect a genuine rise. How: This starts at the initial donCouNum and is overwritten at the end of that same effect.
 	const preFulRef = React.useRef( totCouNum > 0 && donCouNum === totCouNum ); // What: Previous Full Reference. Why: The celebration effect needs last render's own completion state to detect a genuine 0-to-1 transition into "all done". How: This starts at the initial completion state and is overwritten at the end of that same effect.
 	const preClaRef = React.useRef( !!staAppObj.today.streakClaimed );          // What: Previous Claimed Reference. Why: The streak-pulse effect needs last render's own claimed state to detect a genuine false-to-true transition. How: This starts at the initial claimed state and is overwritten at the end of that same effect.
-	const isaFulBoo = totCouNum > 0 && donCouNum === totCouNum;                 // What: Is-A Full Boolean. Why: Both the header's title swap and the celebration effect need this same live completion check. How: This is true only once totCouNum is positive and donCouNum has reached it exactly.
+	const isaFulBoo = totCouNum > 0 && donCouNum === totCouNum;                 // What: Is-A Full Boolean. Why: The header's title swap needs a live completion check. How: This is true only once totCouNum is positive and donCouNum has reached it exactly.
 
 	const [ celNonNum, setCelNonNum ] = React.useState( 0 ); // What: Celebration Nonce Number And Setter. Why: Bumped every time the day transitions into complete, so the celebratory title re-mounts and replays its per-word reveal. How: This is incremented by the celebration effect below.
 
@@ -1141,11 +1140,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * Confetti/sparkle particles for the completion celebration
-	 * (Appearance -> "Completion celebration"). "Ripple"/"Pulse"/"Cascade" are
-	 * pure CSS variants of the existing rinRipIta/card-exhale elements;
-	 * these two styles use a genuinely different mechanism (small
-	 * generated particles), so they need actual DOM nodes, generated
-	 * fresh each celebration and cleared after.
+	 * (Appearance -> "Completion celebration"). "Ripple" is a pure CSS variant
+	 * of the existing rinRipIta/card-exhale elements; confetti and sparkle
+	 * use a genuinely different mechanism (small generated particles), so
+	 * they need actual DOM nodes, generated fresh each celebration and
+	 * cleared after.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1267,7 +1266,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 			}
 
-			else setParIteArr( [] ); // What: No Particle Style Clear. Why: "Ripple"/"Pulse"/"Cascade" need no particle batch at all. How: This clears parIteArr for every other style.
+			else setParIteArr( [] ); // What: No Particle Style Clear. Why: The "Ripple" style needs no particle batch at all. How: This clears parIteArr for the ripple style.
 
 
 

@@ -23,8 +23,7 @@ import { test        } from '@playwright/test';            // What: Test. Why: E
  * screen, and a plain click on it has to move focus to the main area without
  * adding a hash to the address. States that open a modal layer over the
  * tab, such as the welcome modal, are left out, since the layer makes the
- * page behind it, the link included, inert on purpose. Help mode is
- * covered, since its click guard lets the link through.
+ * page behind it, the link included, inert on purpose.
  *
  * Sections:
  *  - Constants

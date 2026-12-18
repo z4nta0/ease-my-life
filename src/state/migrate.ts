@@ -7,8 +7,8 @@ import { CAD_NAM_OBJ } from '../core/cadence.ts';  // What: Cadence Namespace Ob
 import { DAY_IND_ARR } from '../utils/date.ts';    // What: Day Index Array. Why: The days-of-week backfill gives a picker with none every weekday. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { HOL_NAM_OBJ } from '../core/holidays.ts'; // What: Holidays Namespace Object. Why: A save with no holiday list gets the canonical empty holidays shape. How: This is called (defStaFun) from migStaFun.
 import { newIdeFun   } from './ids.ts';            // What: New Identifier Function. Why: An entry saved without an eid needs a unique one. How: This is called once per entry that needs one.
-import { norGroFun   } from '../core/pickers.ts';  // What: Normalize Group Function. Why: Every saved picker's group label is Title Cased on load. How: This is called from migStaFun without an existing-group list.
-import { norPicFun   } from '../core/pickers.ts';  // What: Normalize Picker Function. Why: Every saved picker's display name is tidied on load. How: This is called from migStaFun.
+import { norGroFun   } from '../core/pickers.ts';  // What: Normalize Group Function. Why: A saved picker's group label is Title Cased on load. How: This is called from migStaFun without an existing-group list.
+import { norPicFun   } from '../core/pickers.ts';  // What: Normalize Picker Function. Why: A saved picker's display name is tidied on load. How: This is called from migStaFun.
 import { TAS_NAM_OBJ } from '../core/tasks.ts';    // What: Tasks Namespace Object. Why: Stale one-time reminders are identified, and reminder options normalized, by the reminders engine rather than this file. How: This is called (isaStaFun/norOptFun) from migStaFun.
 
 
