@@ -510,7 +510,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 		const isaPicBoo = !!entPenObj && entPenObj.pickedId === preIteObj.id && !!entPenObj.bumpPick; // What: Is-A Pick Boolean. Why: The picked item counts one more pick. How: This checks pickedId and bumpPick.
 
 
-		for ( const fieNamStr of STA_FIE_ARR ) { // What: Staged Field Loop. Why: Each staged field lands exactly; unstaged ones stay. How: This compares each field.
+		for ( const fieNamStr of STA_FIE_ARR ) { // What: Staged Field Loop. Why: Each staged field lands as staged, within float noise; unstaged ones stay. How: This compares each field.
 
 
 			const expValNum = updRowObj && fieNamStr in updRowObj ? updRowObj[ fieNamStr ] : preIteObj[ fieNamStr ]; // What: Expected Value Number. Why: A staged field takes its new value, any other keeps its old one. How: This picks whichever applies.
