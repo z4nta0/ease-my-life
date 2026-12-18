@@ -230,7 +230,8 @@ function ConSupCom () : React.JSX.Element {
 	 * @summary
 	 * Opens the Contact Support form and brings it into view. After
 	 * ColDisCom's expand animation finishes, it scrolls the form into view
-	 * only when its bottom would otherwise sit below the fold.
+	 * only when its bottom sits within a p02 step of the visible bottom
+	 * edge, or past it.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -245,7 +246,7 @@ function ConSupCom () : React.JSX.Element {
 	 *
 	*/
 
-	const opeForFun = () => { // What: Open Form Function. Why: "Contact Support" needs to actually expand the form and bring it into view. How: This opens the form, then (after ColDisCom's own expand animation finishes) scrolls it into view if it would otherwise sit below the fold.
+	const opeForFun = () => { // What: Open Form Function. Why: "Contact Support" needs to actually expand the form and bring it into view. How: This opens the form, then (after ColDisCom's own expand animation finishes) scrolls it into view if its bottom would sit within a p02 step of the visible bottom edge, or past it.
 
 
 		setForOpeBoo( true ); // What: Form Open Call. Why: This is the actual trigger that expands the ColDisCom below. How: This flips forOpeBoo to true.
@@ -269,7 +270,7 @@ function ConSupCom () : React.JSX.Element {
 			const oveBelNum = forRecObj.bottom - visBotNum + rhyPixFun( 'p02' );                                                  // What: Overflow Below Number. Why: A form whose bottom sits within a p02 step of the visible bottom edge, or past it, needs scrolling. How: This is the form's own bottom minus the visible bottom edge, plus a p02 step of breathing room. // Bring the form's bottom into view with a little breathing room; a form short enough to fit also leaves the "Having problems?" row visible. // Vertical Rhythm Base Plus 2 ~= 25.572px
 
 
-			if ( oveBelNum > 0 ) { // What: Overflow Check. Why: The form should only actually be scrolled when it truly overflows below the fold. How: This scrolls the container only while oveBelNum is positive.
+			if ( oveBelNum > 0 ) { // What: Overflow Check. Why: The form should only be scrolled when its bottom sits within a p02 step of the visible bottom edge, or past it. How: This scrolls the container only while oveBelNum is positive.
 
 
 				scrConEle.scrollTo({ // What: Scroll Into View Call. Why: This is the actual scroll that brings the form's bottom into view. How: This scrolls the container down by oveBelNum, the form's overflow plus its breathing room.
