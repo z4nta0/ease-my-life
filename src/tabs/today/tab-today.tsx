@@ -939,7 +939,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const repActBoo = cheDonBoo && maiEndBoo; // What: Replay Active Boolean. Why: This is the shared gate every count below branches on. How: This combines cheDonBoo with maiEndBoo.
+	const repActBoo = cheDonBoo && maiEndBoo; // What: Replay Active Boolean. Why: This is the shared gate the picker and task card counts below branch on. How: This combines cheDonBoo with maiEndBoo.
 
 
 
@@ -1101,7 +1101,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	const maiScrRef = React.useRef< HTMLDivElement | null >( null ); // What: Main Scroll Reference. Why: Several handlers (scroll spy, generate's own scroll-to-top, jumGroFun) all need a handle on the shared scroll layout wrapper. How: This is attached to the .todLayDiv div's own ref prop further down.
+	const maiScrRef = React.useRef< HTMLDivElement | null >( null ); // What: Main Scroll Reference. Why: Several handlers (the scroll spy, the ripple celebration, drag auto-scroll, and the regenerate scroll-to-top) need a handle on the layout wrapper, to find the scroll container and the cards. How: This is attached to the .todLayDiv div's own ref prop further down.
 
 
 
@@ -4330,7 +4330,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					ref={ maiScrRef }
 
 					className={ cssModObj.todLayDiv }
-				>{ /* What: Today Layout Div Element. Why: This is the shared scroll wrapper the scroll-spy/generate/jumGroFun logic above all measure against. How: This renders the group rail and the groups/footer column side by side, stacked with the rail as a pill row above the list at 760px wide and below. */ }
+				>{ /* What: Today Layout Div Element. Why: This is the layout wrapper that the scroll spy, the ripple celebration, drag auto-scroll, and the regenerate scroll-to-top reach through to find the scroll container and the cards. How: This renders the group rail and the groups/footer column side by side, stacked with the rail as a pill row above the list at 760px wide and below. */ }
 
 
 					<aside
@@ -4513,7 +4513,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						className={ cssModObj.todGroDiv }
 
 						style={ touBusObj.resTopNum ? { paddingTop : touBusObj.resTopNum } : undefined } // What: Tour Top Padding Style. Why: A tour coach card may ask for extra room above the groups. How: This sets paddingTop to touBusObj.resTopNum when it is nonzero, otherwise sets no style.
-					>{ /* What: Today Groups Div Element. Why: This is the actual scrollable content column, reserving extra top space while a tour coach card asks for it. How: This renders the celebration overlay portal, the group blocks, the App Features section, the onboarding cards, and the footer. */ }
+					>{ /* What: Today Groups Div Element. Why: This is the content column holding the groups, reserving extra top space while a tour coach card asks for it. How: This renders the celebration overlay portal, the group blocks, the App Features section, the onboarding cards, and the footer. */ }
 
 
 						{ celRecObj && parIteArr.length > 0 && ( celStyStr === 'confetti' || celStyStr === 'sparkle' ) && createPortal( // What: Celebration Portal Call. Why: The particle overlay must escape the fading tab wrapper (see the comment just below). How: This renders the overlay into document.body, only while a particle style has particles and a measured rect.
