@@ -911,6 +911,9 @@
 /* #endregion navTabBut */
 
 
+
+/* #region raiHanBut */
+
 .raiHanBut { /* What: Rail Handle Button. Why: The drawer rail needs a visible pull tab riding its right edge, which only exists on a small screen. How: This draws a frosted tab against the rail's right edge, vertically centered on it, hidden until the narrow-screen query shows it. It eases its hover color, press, and focus ring. */
 
 
@@ -977,6 +980,18 @@
 
 
 }
+
+.raiChvSvg { /* What: Rail Chevron SVG. Why: The handle's chevron should follow the visitor's text size, and a press on it should land on the handle. How: This sizes the chevron from the rhythm's base step and lets pointer events pass through to the button. */
+
+
+	height         : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	pointer-events : none;
+	width          : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+
+
+}
+
+/* #endregion raiHanBut */
 
 /* #endregion appTabNav */
 

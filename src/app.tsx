@@ -391,15 +391,15 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 
 				<svg
+					className={ cssModObj.raiChvSvg }
+
 					fill='none'
-					height='16'
 					stroke='currentColor'
 					strokeLinecap='round'
 					strokeLinejoin='round'
 					strokeWidth='2.2'
 					viewBox='0 0 24 24'
-					width='16'
-				>{ /* What: Chevron SVG Element. Why: The handle needs a small directional icon showing which way it will move. How: This is a fixed-viewBox icon whose single path flips direction based on raiOpeBoo. */ }
+				>{ /* What: Rail Chevron SVG Element. Why: The handle needs a small directional icon showing which way it will move. How: This is a fixed-viewBox icon sized by its class to the rhythm's base step whose single path flips direction based on raiOpeBoo. */ }
 
 
 					<path d={ raiOpeBoo ? 'M 15 6 L 9 12 L 15 18' : 'M 9 6 L 15 12 L 9 18' } />{ /* What: Chevron Path Element. Why: This draws the actual arrow shape the handle icon shows. How: This switches between a left-pointing and right-pointing chevron based on raiOpeBoo. */ }
