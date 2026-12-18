@@ -69,7 +69,7 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 	const [ texValStr, setTexValStr ] = React.useState( String( value ) ); // What: Text Value String And Setter. Why: The value must be typeable as free text, not just steppable, so a separate string buffer is needed alongside the real numeric value. How: This starts mirroring the initial value and is kept in sync by the effect below and overwritten locally while the user types.
 
 
-	React.useEffect( () => { setTexValStr( String( value ) ); }, [ value ] ); // What: Value Sync Effect. Why: An external change to value (e.g. a +/- click, or another control writing the same state) must be reflected in the typed text too. How: This overwrites texValStr with the current value whenever it changes.
+	React.useEffect( () => { setTexValStr( String( value ) ); }, [ value ] ); // What: Value Sync Effect. Why: An external change to value (such as a +/- click) must be reflected in the typed text too. How: This overwrites texValStr with the current value whenever it changes.
 
 
 	const cmtTexFun = () => { // What: Commit Text Function. Why: Whatever the user typed must be parsed, validated, and clamped before it becomes the real committed value. How: This parses texValStr, falls back to the last real value if unparseable, clamps to [minValNum,maxValNum], calls onSetValFun, and re-syncs the text buffer to the final result.

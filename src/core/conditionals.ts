@@ -181,9 +181,9 @@ function supGatFun ( conCurObj : ConRcdTyp | null | undefined ) : boolean { retu
  *
  * @summary
  * Odds that a probability/dynamic conditional resolves true this run,
- * as a direct percentage. random = fixed 50%. weighted = oddsPct (10
- * to 90, by 10). dynamic = oddsPct + boost value (+10 per miss),
- * clamped to 100%.
+ * as a probability from 0 to 1 (the percentages below divided by 100).
+ * random = fixed 50%. weighted = oddsPct (10 to 90, by 10). dynamic =
+ * oddsPct + boost value (+10 per miss), clamped to 100%.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
