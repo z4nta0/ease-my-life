@@ -334,7 +334,7 @@ function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hoo
 					className={ cssModObj.carActDiv }
 
 					data-element-name-hook='carActDiv'
-				>{ /* What: Card Actions Div Element. Why: A day-off or charging row still shows the full 3-icon action strip for layout parity, with the actions that don't apply disabled. How: This wraps the buttons its caller passes as children. */ }
+				>{ /* What: Card Actions Div Element. Why: A day-off or charging row still shows the full 3-icon action strip for layout parity, with the actions that don't apply disabled. How: This wraps the buttons its caller passes as children. Its data-element-name-hook is read by help mode and the actions strip code. */ }
 
 
 					{ children }

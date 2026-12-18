@@ -663,7 +663,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 								onChaFieFun={ setEmaAdrStr }
 								onSubForFun={ senLinFun }
-							/> // What: Account Form Component. Why: An emailed link is the other way in. How: This renders the email form, whose sentence and button label say whether a link already went.
+							/> // What: Account Form Component. Why: An emailed link is the other way in. How: This renders the email form, whose sentence and button label say whether a link already went. Its data-element-name-hook is read by the test suites.
 
 
 						) }
