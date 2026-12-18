@@ -537,7 +537,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'pickerRow',
-		labStr    : '[data-element-name-hook~="catModSpa"]', // labStr reads the visible .catModSpa pill (tab-data.tsx) in the header's catTagSpa cluster.
+		labStr    : '[data-element-name-hook~="catModSpa"]', // labStr reads the visible .catModSpa pill (picker-card.tsx) in the header's catTagSpa cluster.
 		mulBoo    : true, // mulBoo is true because every picker gets its own badge.
 		padYcoNum : 0, // padYcoNum:0, same .catHeaHed/.catBodDiv zero-gap stacking as conditionalsManager; matters once a picker is expanded and .catBodDiv renders beneath it.
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] > [data-element-name-hook~="catHeaHed"]',

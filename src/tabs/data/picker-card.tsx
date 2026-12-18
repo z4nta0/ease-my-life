@@ -619,7 +619,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						colValBoo={ iteColBoo }
 						disValBoo={ detIteBoo }
 						kicTexStr='Items'
-						sumTexStr={ `${ picIteArr.length } ${ picIteArr.length === 1 ? 'item' : 'items' }` }
+						sumTexStr={ `${ picIteArr.length } ${ picIteArr.length === 1 ? 'item' : 'items' }` } // What: Summary Text String. Why: The collapsed Items toggle reads "1 item" or "N items". How: This joins the item count with "item" for exactly one and "items" otherwise.
 						touValBoo={ hetIteBoo }
 
 						onTogCatFun={ () => isaDraBoo ? setDraIteBoo( ( preOpeBoo ) => !preOpeBoo ) : actStoObj.togColFun( iteKeyFun( picCurObj.id ) ) } // What: On Toggle Category Function. Why: A fresh draft has no persisted entry to toggle yet. How: This flips draIteBoo for a draft, otherwise the persisted ':items' entry.
