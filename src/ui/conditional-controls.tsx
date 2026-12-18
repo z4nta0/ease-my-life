@@ -33,12 +33,12 @@ import type { ModNamTyp } from '../core/data-model.ts'; // What: Mode Name Type.
  *
  * @summary
  * CodConCom is the reusable "type + settings" editor for a single conditional,
- * bound to a plain draft object via onChange. It is shared by the Pickers
- * create-flow and the Data tab's conditional editor. It mirrors the per-item
- * picker controls: a mode radio (sharing its options with the picker editor's
- * mode radio, though its hint copy is its own), then whichever per-mode
- * settings block matches the selected mode (an Odds stepper for
- * weighted/dynamic, a Boost readout for dynamic, Soonest/Latest steppers
+ * bound to a plain draft object via onChange. It is shared by the screens
+ * that edit a conditional, such as the Data tab's conditional editor. It
+ * mirrors the per-item picker controls: a mode radio (sharing its options with
+ * the picker editor's mode radio, though its hint copy is its own), then
+ * whichever per-mode settings block matches the selected mode (an Odds stepper
+ * for weighted/dynamic, a Boost readout for dynamic, Soonest/Latest steppers
  * plus a "Fill"/"Refill" button for the ease modes), plus a name field, the
  * day-off replacement card text, and an "Active" toggle.
  *
