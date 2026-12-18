@@ -201,7 +201,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 
 		ideStr    : 'pickerItems',
-		padYcoNum : 4, // padYcoNum: 4, picPooDiv (the shared flex-column parent) only has an 11px gap to the Add Picker Item button below; the default pad of about 8px on each side would overlap by 5px otherwise.
+		padYcoNum : 4, // padYcoNum: 4, picPooDiv (the shared flex-column parent) only has an 11px gap to the Add Picker Item button below; the default pad of about 8px on each side would overlap by about 6px otherwise.
 		selStr    : '[data-element-name-hook~="pooIteDiv"]',
 		titStr    : 'Picker Items',
 

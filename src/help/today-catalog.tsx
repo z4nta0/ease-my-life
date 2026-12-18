@@ -151,7 +151,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 		ideStr    : 'editMode',
-		padXcoNum : 4, // padXcoNum: 4 exists because fooEdiBut sits right next to genLisBut ("Regenerate") with only an 11px gap between them, and the default pad of about 8px on each side would overlap by 5px.
+		padXcoNum : 4, // padXcoNum: 4 exists because fooEdiBut sits right next to genLisBut ("Regenerate") with only an 11px gap between them, and the default pad of about 8px on each side would overlap by about 6px.
 		selStr    : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]',
 
 		titStr : () => document.querySelector( '[data-element-name-hook~="ediRaiBut"]' )?.hasAttribute( 'data-edit-mode-active' ) ? 'Done Button' : 'Edit Mode', // title/body are functions (see help/tooltip.tsx's HelTipCom for this pattern, e.g. the Charge Controls items) because ediRaiBut is the same button throughout, relabeled "Done" once Edit Mode is on rather than being swapped for a different element, so a static "Edit Mode" tip would otherwise keep showing even after the button (and its real behavior) had already become "Done"; fooEdiBut only ever matches while not editing (it unmounts entirely once editMode is true, see the editModeFootActions item below for what replaces it), so reading ediRaiBut's own data-edit-mode-active attribute here correctly reflects either case regardless of which of the two elements actually got matched.
@@ -568,7 +568,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 		ideStr    : 'regenerate',
-		padXcoNum : 4, // padXcoNum: 4 exists because genLisBut ("Regenerate") sits right next to fooEdiBut with only an 11px gap between them, and the default pad of about 8px on each side would overlap by 5px.
+		padXcoNum : 4, // padXcoNum: 4 exists because genLisBut ("Regenerate") sits right next to fooEdiBut with only an 11px gap between them, and the default pad of about 8px on each side would overlap by about 6px.
 		selStr    : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"])',
 		titStr    : 'Regenerate',
 

@@ -113,7 +113,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	// #region Headline Numbers
 
-	// Three different card sets share the same position (between the Range filter and the heatmap/breakdown below), one per scope: "All"/a specific picker, "Reminders", and "Conditionals". Each card carries its own hook and class in tab-stats.tsx, so each can be told apart from the others. // padXcoNum/padYcoNum: 4, these 4 cards sit in a CSS grid with an 11px gap (both row-gap and column-gap, since it's a single `gap` on .staRowDiv), so the default pad of about 8px on each side would overlap a neighbor's own pad by 5px, on whichever edge is shared (right/left in the desktop single-row layout, all four edges in the 2x2 grid at 640px and below). 4+4=8 leaves 3px of daylight in the 11px gap instead. // The "All" scope and a specific picker's scope both render these same cards, so each gets its own entry below, told apart by the data-picker-scope-active attribute, with its own title/copy.
+	// Three different card sets share the same position (between the Range filter and the heatmap/breakdown below), one per scope: "All"/a specific picker, "Reminders", and "Conditionals". Each card carries its own hook and class in tab-stats.tsx, so each can be told apart from the others. // padXcoNum/padYcoNum: 4, these 4 cards sit in a CSS grid with an 11px gap (both row-gap and column-gap, since it's a single `gap` on .staRowDiv), so the default pad of about 8px on each side would overlap a neighbor's own pad by about 6px, on whichever edge is shared (right/left in the desktop single-row layout, all four edges in the 2x2 grid at 640px and below). 4+4=8 leaves 3px of daylight in the 11px gap instead. // The "All" scope and a specific picker's scope both render these same cards, so each gets its own entry below, told apart by the data-picker-scope-active attribute, with its own title/copy.
 	{ // What: Day Streak Help Item. Why: This is the on-demand help tip for the Day Streak element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -483,7 +483,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		...SHA_HEL_OBJ.pickerName, // What: Picker Name Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'pickerName',
-		padYcoNum : 2, // padYcoNum: 2, the mode pill sits only about 6px below (about a 3.6px margin-top plus about a 2px gap on .picIdeDiv in tab-stats.module.css), about the same as the Pickers page's about 6px; the default pad of about 8px on each side would overlap by about 10px otherwise.
+		padYcoNum : 2, // padYcoNum: 2, the mode pill sits only about 6px below (about a 3.6px margin-top plus about a 2px gap on .picIdeDiv in tab-stats.module.css), about the same as the Pickers page's about 6px; the default pad of about 8px on each side would overlap by about 11px otherwise.
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="picTitHea"]'
 
 
