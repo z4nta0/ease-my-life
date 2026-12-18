@@ -718,7 +718,7 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 function enpRevFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp {
 
 
-	const curRevObj = curEntObj.revert; // What: Current Revert Object And Guard. Why: Every restoration below is driven entirely by this entry's own recorded snapshot. How: This reads curEntObj's own revert field.
+	const curRevObj = curEntObj.revert; // What: Current Revert Object And Guard. Why: The item and picker restorations below are driven by this entry's own recorded snapshot. How: This reads curEntObj's own revert field.
 
 
 	if ( !curRevObj ) return { // What: No-Revert Guard. Why: An entry that was never applied (or already reverted) has nothing to restore. How: This returns the state's own arrays untouched.
