@@ -2171,7 +2171,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Heatmap Grid
 
-	const datYeaArr = React.useMemo( () => { // What: Data Year Array Memo. Why: The year pager needs the full list of calendar years that actually have any logged activity. How: This derives the earliest year with data and every year up through the current one. // Distinct calendar years from the earliest logged day through the current one, for the year pager that clamps an "All time" grid to one year at a time.
+	const datYeaArr = React.useMemo( () => { // What: Data Year Array Memo. Why: The year pager needs every calendar year from the earliest logged day through the current one. How: This derives the earliest year with data and every year up through the current one. // Distinct calendar years from the earliest logged day through the current one, for the year pager that clamps an "All time" grid to one year at a time.
 
 
 		const dayKeyArr = [ ...dayAggMap.keys() ]; // What: Day Key Array. Why: The earliest year present needs to be found from the actual logged days, not assumed. How: This spreads dayAggMap's own keys into a plain array.
