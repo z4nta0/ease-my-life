@@ -247,8 +247,8 @@ const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear
  *
  * @summary
  * Local midnight of the day a given number of days before today, as a fresh
- * Date, rolling over months and years. It gives the real date a given number of
- * days back.
+ * Date, rolling over months and years. It gives the real date a given
+ * number of days back.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
