@@ -106,7 +106,7 @@
 	max-width     : calc( var( --ver-rhy-p11 ) * 1rem );                                                                          /* Vertical Rhythm Base Plus 11 ~= 321.273px */
 	outline       : none;
 	padding       : 0 var( --spa-hor-m01 );                                                                                       /* Spacing Horizontal Base Minus 1 = 11px */
-	transition    : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
+	transition    : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */ /* What: Invalid Ring Transition. Why: The inset ring that appears with an invalid name has no transform or opacity version, and it repaints only the one field. How: This eases box-shadow directly. */
 	width         : 100%;
 
 
