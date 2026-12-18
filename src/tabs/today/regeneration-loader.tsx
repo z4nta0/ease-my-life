@@ -7,6 +7,9 @@ import cssModObj from './regeneration-loader.module.css'; // What: CSS Module Ob
 import React     from 'react';                            // What: React. Why: LoaReeCom keeps its current index in React state and advances it from an effect. How: This is used directly (React.useState and React.useEffect) instead of importing individual named hooks.
 
 
+import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The reel's interval must pace the tick fade it drives. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+
+
 import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Record Type. Why: A loader card belongs to one picker, or a day-off stand-in for one. How: This types LacProTyp's picRcdObj.
 
 // #endregion Imports
@@ -76,7 +79,7 @@ function LoaReeCom ( { canIteArr } : LrcProTyp ) : React.JSX.Element {
 	const [ curIndNum, setCurIndNum ] = React.useState( 0 ); // What: Current Index Number And Setter. Why: This tracks which candidate is currently shown. How: This starts at 0 and is advanced by the cycling effect below.
 
 
-	React.useEffect( () => { // What: Cycle Effect. Why: The reel needs to keep advancing on its own for as long as it is mounted. How: This starts an interval advancing curIndNum by 1 or 2 (wrapping) every 90ms, and clears it on unmount.
+	React.useEffect( () => { // What: Cycle Effect. Why: The reel needs to keep advancing on its own for as long as it is mounted. How: This starts an interval advancing curIndNum by 1 or 2 (wrapping) at the tick fade's own duration step, and clears it on unmount.
 
 
 		if ( !canIteArr || canIteArr.length < 2 ) return; // What: Too Few Candidates Guard. Why: Cycling makes no sense with fewer than 2 candidates to alternate between. How: This skips starting the interval at all when canIteArr is missing or too short.
@@ -89,7 +92,7 @@ function LoaReeCom ( { canIteArr } : LrcProTyp ) : React.JSX.Element {
 			setCurIndNum( ( preIndNum ) => ( preIndNum + 1 + Math.floor( Math.random() * 2 ) ) % canIteArr.length ); // What: Current Index Advance. Why: Advancing by a random 1 or 2 (rather than a flat 1) reads as a shuffle instead of a mechanical round-robin. How: This computes the next index modulo canIteArr's own length.
 
 
-		}, 90 ); // What: Cycle Interval. Why: The loader reel advances at a steady quick pace. How: This ticks every 90ms.
+		}, durMilFun( 'm02' ) ); // What: Cycle Interval. Why: The loader reel advances at a steady quick pace. How: This ticks at the tick fade's own m02 step so each name's fade ends as the next one arrives. // Duration Base Minus 2 ~= 89.9ms
 
 
 

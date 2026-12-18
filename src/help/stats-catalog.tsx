@@ -483,7 +483,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		...SHA_HEL_OBJ.pickerName, // What: Picker Name Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'pickerName',
-		padYcoNum : 2, // padYcoNum: 2, the mode pill sits only 4px below, a little tighter than the Pickers page's 6px (see .picIdeDiv's own --pil-top-mar in tab-stats.module.css); the default 8px pad on each side would overlap by 12px otherwise.
+		padYcoNum : 2, // padYcoNum: 2, the mode pill sits only about 4px below, a little tighter than the Pickers page's about 6px (see .picIdeDiv's own --pil-top-mar in tab-stats.module.css); the default 8px pad on each side would overlap by 12px otherwise.
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="picTitHea"]'
 
 
@@ -495,7 +495,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		...SHA_HEL_OBJ.pickerTypePill, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'pickerTypePill',
-		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same 4px gap, same fix.
+		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same about 4px gap, same fix.
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="modPilSpa"]'
 
 

@@ -2003,7 +2003,7 @@
 .onbCarDiv--pulsing::after { /* What: Onboarding Card Div Pulsing Ping. Why: The ping expands from the card's edge outward onto the page, where it reads against the background. How: This draws a matching click-through layer that plays an expanding accent ring. */
 
 
-	animation      : onbCarDivPulsePing var( --dur-ani-p09 ) var( --mot-dec-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	animation      : onbCarDivPulsePing var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */
 	border-radius  : inherit;
 	content        : '';
 	inset          : 0;

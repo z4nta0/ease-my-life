@@ -140,7 +140,7 @@
 	pointer-events : none;
 	position       : absolute;
 	right          : 8%;
-	top            : calc( 50% - var( --ver-rhy-p05 ) * 1rem / 2 );   /* Vertical Rhythm Base Plus 5 ~= 59.447px */ /* What: Center Row Top. Why: The line must frame the middle row exactly. How: This sits the row-high band half its height above the reel's midpoint. */
+	top            : calc( 50% - var( --ver-rhy-p05 ) * 1rem / 2 );   /* Vertical Rhythm Base Plus 5 ~= 29.724px */ /* What: Center Row Top. Why: The line must frame the middle row exactly. How: This sits the row-high band half its height above the reel's midpoint. */
 
 
 }

@@ -448,7 +448,7 @@
 	.namErrPar[data-error-leave-active] { /* What: Still Leaving Name Error Paragraph. Why: The message should simply go, yet its leave still has to end for the text to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
 
 
-		animation-duration : .01ms;
+		animation : namErrParCloseFadeOut .01ms var( --mot-acc-eas ) both; /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 	}
