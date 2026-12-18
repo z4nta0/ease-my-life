@@ -21,8 +21,8 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
  *
  * @summary
  * The card a Pickers tab pool opens below its list to add a new item or edit
- * an existing one, shared by the picker view and the create form: a name row
- * with its own name field above the shared item editor. The card springs in
+ * an existing one, a card the Pickers tab's pools share: a name row with its
+ * own name field above the shared item editor. The card springs in
  * as it mounts and plays its closing animation while its parent marks it
  * closing, handing the end of that animation back so the parent can keep,
  * drop, or tidy up the item.

@@ -222,11 +222,11 @@ function bloAroFun ( bloGriArr : boolean[][], rowIndNum : number, colIndNum : nu
  * makCycFun = Make Cycler Function
  *
  * @summary
- * Builds a "cycler": a zero-argument function that hands out values from
- * a shuffled pool, reshuffling a fresh pool once the current one is
- * exhausted. This keeps values well-distributed across a run of calls
- * without needing to know the total count of calls up front, unlike a
- * fixed-total "generate N unique values" approach.
+ * Builds a "cycler": a zero-argument function that hands out the values of a
+ * pool one at a time, asking pooFacFun for a fresh pool once the current one
+ * is exhausted. A factory that returns a shuffled pool keeps values
+ * well-distributed across a run of calls without needing the total count of
+ * calls up front, unlike a fixed-total "generate N unique values" approach.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -234,7 +234,8 @@ function bloAroFun ( bloGriArr : boolean[][], rowIndNum : number, colIndNum : nu
  *                    produces a fresh pool array each time it's called.
  *
  * @returns A zero-argument function that returns one value from pooFacFun's
- *          pool per call, reshuffling automatically once exhausted.
+ *          pool per call, drawing a fresh pool once the current one is
+ *          exhausted.
  *
  * @example
  * ```ts
@@ -246,18 +247,18 @@ function bloAroFun ( bloGriArr : boolean[][], rowIndNum : number, colIndNum : nu
 function makCycFun< T > ( pooFacFun : () => T[] ) : () => T {
 
 
-	let curPooArr : T[]    = []; // What: Current Pool Array. Why: This is the shuffled pool values are currently being handed out from. How: This starts empty so the very first call below immediately triggers a fresh pool.
+	let curPooArr : T[]    = []; // What: Current Pool Array. Why: This is the pool values are currently being handed out from. How: This starts empty so the very first call below immediately triggers a fresh pool.
 	let pooIndNum : number = 0;  // What: Pool Index Number. Why: This tracks how far through curPooArr the cycler has already handed out. How: This starts at 0 and advances by 1 on every call, reset to 0 whenever a fresh pool is drawn.
 
 
 
-	return () => { // What: Cycler Function Return. Why: Each caller needs its own stateful cycler over the shuffled pool. How: This returns a closure that hands out the next pooled value, drawing a fresh pool once the current one runs out.
+	return () => { // What: Cycler Function Return. Why: Each caller needs its own stateful cycler over the pool. How: This returns a closure that hands out the next pooled value, drawing a fresh pool once the current one runs out.
 
 
-		if ( pooIndNum >= curPooArr.length ) { // What: Pool Exhausted Guard. Why: Once every value in the current pool has been handed out, a fresh shuffled pool is needed. How: This draws a new pool from pooFacFun and resets the index when the current one runs out.
+		if ( pooIndNum >= curPooArr.length ) { // What: Pool Exhausted Guard. Why: Once every value in the current pool has been handed out, a fresh pool is needed. How: This draws a new pool from pooFacFun and resets the index when the current one runs out.
 
 
-			curPooArr = pooFacFun(); // What: Pool Refill. Why: The exhausted pool must be replaced before a value can be handed out. How: This calls pooFacFun again to draw a freshly-shuffled pool.
+			curPooArr = pooFacFun(); // What: Pool Refill. Why: The exhausted pool must be replaced before a value can be handed out. How: This calls pooFacFun again to draw a fresh pool.
 
 			pooIndNum = 0; // What: Pool Index Reset. Why: The freshly-drawn pool must be handed out starting from its own first element. How: This resets the index back to 0 to match the new pool.
 
