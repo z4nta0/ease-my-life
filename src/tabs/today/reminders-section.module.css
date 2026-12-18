@@ -5,17 +5,11 @@
  * reminders-section.module.css = Reminders Section Module
  *
  * @summary
- * Styles for the Today tab's Reminders section: its group section and the add
- * button its header holds, the add result message, the quick-add form with
- * its inline editor, and each reminder card with its checkbox, meta line,
- * name, actions, inline editor, and skip confirm. Its states key off
- * presence-only data attributes, such as data-card-done-active on a done
- * card, and the disabled add button keys off
- * the aria-disabled its info tip sets. The card entrance, exit, and removal,
- * the fresh checkbox ripple, and the quick-add close are this
- * file's own module classes. Its exhale celebration keys off
- * data-card-exhale-active. A section that isn't first in its column draws a
- * divider above it.
+ * Styles for the Today tab's Reminders section, such as each reminder card.
+ * Its states key off presence-only data attributes, such as
+ * data-card-done-active on a done card, and the disabled add button keys off
+ * the aria-disabled its info tip sets. A section that isn't first in its
+ * column draws a divider above it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

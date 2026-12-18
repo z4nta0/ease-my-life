@@ -265,7 +265,7 @@ const resCadFun = ( picCadObj : CadFieTyp | null | undefined ) : CadNamTyp => pi
  * Weekly cadence and daysOfWeek could otherwise contradict each other
  * (anchor Monday while Mondays are excluded means every run is
  * permanently deferred and every label is wrong). So a weekly picker's
- * own anchor day is always kept inside daysOfWeek.
+ * own anchor day is added to daysOfWeek when it is missing there.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -812,7 +812,7 @@ const CAD_NAM_OBJ = { // What: Cadence Namespace Object. Why: This file's cadenc
 
 
 
-export { CAD_NAM_OBJ, type CadFieTyp }; // What: Named Exports. Why: The namespace object carries this file's cadence logic, and CadFieTyp types a cadence's state. How: This exports CAD_NAM_OBJ and CadFieTyp by name at the very end of the file.
+export { CAD_NAM_OBJ, type CadFieTyp }; // What: Named Exports. Why: The namespace object carries this file's cadence logic, and CadFieTyp types a picker's cadence fields. How: This exports CAD_NAM_OBJ and CadFieTyp by name at the very end of the file.
 
 // #endregion Exports
 
