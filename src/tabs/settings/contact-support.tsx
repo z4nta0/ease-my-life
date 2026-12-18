@@ -272,7 +272,7 @@ function ConSupCom () : React.JSX.Element {
 			if ( oveBelNum > 0 ) { // What: Overflow Check. Why: The form should only actually be scrolled when it truly overflows below the fold. How: This scrolls the container only while oveBelNum is positive.
 
 
-				scrConEle.scrollTo({ // What: Scroll Into View Call. Why: This is the actual scroll that brings the form's bottom into view. How: This scrolls the container down by exactly the overflow amount.
+				scrConEle.scrollTo({ // What: Scroll Into View Call. Why: This is the actual scroll that brings the form's bottom into view. How: This scrolls the container down by oveBelNum, the form's overflow plus its breathing room.
 
 
 					behavior : scrBehFun(),                    // What: Behavior. Why: A user who prefers reduced motion should not see an animated scroll. How: This picks 'auto' under reduced motion, 'smooth' otherwise.
@@ -511,7 +511,7 @@ function ConSupCom () : React.JSX.Element {
 						>{ /* What: Sent Status Span Element. Why: The sent note has to reach screen reader users, and a region added at the moment it speaks is often missed. How: This stays in the page from the first render, empty until a send succeeds. */ }
 
 
-							{ senTimNum > 0 && ( // What: Sent Confirmation Check. Why: A confirmation note should only exist right after an actual successful send. How: This renders the confirmation span only while senTimNum holds a real timestamp.
+							{ senTimNum > 0 && ( // What: Sent Confirmation Check. Why: A confirmation note should only exist once a send has actually succeeded. How: This renders the confirmation span only while senTimNum holds a real timestamp.
 
 
 								<span
