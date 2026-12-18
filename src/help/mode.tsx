@@ -84,9 +84,9 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 	{ // What: Today Tab Row. Why: This describes the Today tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
-		icoStr : 'today',
+		icoStr : 'today', // What: Icon String. Why: Each row needs the tab icon the nav tip shows beside its label. How: This is the tab's ID, which names its icon and its label.
 
-		desStr : 'This is the main page of the app and contains your auto-generated daily todo list.'
+		desStr : 'This is the main page of the app and contains your auto-generated daily todo list.' // What: Description String. Why: Each tab needs the sentence the nav tip gives about it. How: This is that sentence, shown beside the tab's icon and label.
 
 
 	},
@@ -94,9 +94,9 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 	{ // What: Pickers Tab Row. Why: This describes the Pickers tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
-		icoStr : 'picker',
+		icoStr : 'picker', // What: Icon String. Why: Each row needs the tab icon the nav tip shows beside its label. How: This is the tab's ID, which names its icon and its label.
 
-		desStr : 'This is where you can manually run a picker to generate a task and then push it to the Today page’s todo list. This is also where you can create new pickers and their items.'
+		desStr : 'This is where you can manually run a picker to generate a task and then push it to the Today page’s todo list. This is also where you can create new pickers and their items.' // What: Description String. Why: Each tab needs the sentence the nav tip gives about it. How: This is that sentence, shown beside the tab's icon and label.
 
 
 	},
@@ -104,9 +104,9 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 	{ // What: Stats Tab Row. Why: This describes the Stats tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
-		icoStr : 'stats',
+		icoStr : 'stats', // What: Icon String. Why: Each row needs the tab icon the nav tip shows beside its label. How: This is the tab's ID, which names its icon and its label.
 
-		desStr : 'This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers, and picker items. You can see how many times an item has been picked, items’ pick frequency, and much more.'
+		desStr : 'This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers, and picker items. You can see how many times an item has been picked, items’ pick frequency, and much more.' // What: Description String. Why: Each tab needs the sentence the nav tip gives about it. How: This is that sentence, shown beside the tab's icon and label.
 
 
 	},
@@ -114,9 +114,9 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 	{ // What: Data Tab Row. Why: This describes the Data tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
-		icoStr : 'data',
+		icoStr : 'data', // What: Icon String. Why: Each row needs the tab icon the nav tip shows beside its label. How: This is the tab's ID, which names its icon and its label.
 
-		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminder items, and new picker items.'
+		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminder items, and new picker items.' // What: Description String. Why: Each tab needs the sentence the nav tip gives about it. How: This is that sentence, shown beside the tab's icon and label.
 
 
 	},
@@ -124,9 +124,9 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 	{ // What: Settings Tab Row. Why: This describes the Settings tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
-		icoStr : 'settings',
+		icoStr : 'settings', // What: Icon String. Why: Each row needs the tab icon the nav tip shows beside its label. How: This is the tab's ID, which names its icon and its label.
 
-		desStr : 'This is where you can customize the app, adjust the Daily Generator, edit which holidays are observed, control your data, install the app, get app information, and view legal documents.'
+		desStr : 'This is where you can customize the app, adjust the Daily Generator, edit which holidays are observed, control your data, install the app, get app information, and view legal documents.' // What: Description String. Why: Each tab needs the sentence the nav tip gives about it. How: This is that sentence, shown beside the tab's icon and label.
 
 
 	}
@@ -181,7 +181,7 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
 					bloDesStr={ curTabObj.desStr }
 					bloLabStr={ TAB_LAB_OBJ[ curTabObj.icoStr ] } // What: Block Label String. Why: The tab's name has to match the tab bar's own label, and each row's icon name is its tab's ID. How: This reads the shared tab label table by that icon name.
 					icoNamStr={ curTabObj.icoStr }
-				/> // What: Nav Icon Block Element. Why: Each tab gets its own icon, name, and description block inside the shared nav tip. How: This renders curTabObj's own icon, label, and description.
+				/> // What: Icon Block Component. Why: Each tab gets its own icon, name, and description block inside the shared nav tip. How: This renders curTabObj's own icon, label, and description.
 
 
 			))}
@@ -284,7 +284,7 @@ const resBoxFun = ( curRecObj : HelRecTyp ) : PadSidTyp & ShaRadTyp => { // What
 
 
 
-	return { // What: Resolved Box Return. Why: Each caller destructures the radii and pads it draws with. How: This returns the radii above and each side's own pad, falling back to the flat default.
+	return { // What: Resolved Box Return. Why: The mask cutout and the highlight spot take their radii and pads from this one result. How: This returns the radii above and each side's own pad, falling back to the flat default.
 
 
 		radXcoNum, // What: Radius X-Coordinate Number. Why: The cutout and spot round their horizontal corners by this. How: This is the shape's own value or the default.
