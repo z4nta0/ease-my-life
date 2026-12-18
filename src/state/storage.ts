@@ -772,8 +772,7 @@ function logAutFun () : void { logSusBoo = false; } // What: Log Authoritative B
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param idbStaObj - IndexedDB State Object: The state IndexedDB holds, or
- *                    null when its store is empty.
+ * @param idbStaObj - IndexedDB State Object: The state IndexedDB holds.
  * @param mirStaObj - Mirror State Object: The state read back from the
  *                    localStorage mirror, or null when there is none.
  *
@@ -1075,7 +1074,7 @@ async function iniStoFun () : Promise< RawSavTyp > {
 
 
 
-			if ( booCouNum >= SNA_KEE_NUM ) { // What: Dead Generation Sweep Check. Why: Every pre-IDB localStorage generation is a full plaintext copy of user data that the current layer never reads again once IDB is proven. How: This sweeps them, gated on the same booCouNum threshold as the snapshot retirement above.
+			if ( booCouNum >= SNA_KEE_NUM ) { // What: Dead Generation Sweep Check. Why: Each dead pre-IDB localStorage generation is a full plaintext copy of user data that the current layer never reads again once IDB is proven. How: This sweeps them, gated on the same booCouNum threshold as the snapshot retirement above.
 
 
 				for ( const curKeyStr of ownKeyFun() ) { // What: Owned Key Sweep Loop. Why: Every owned key must be checked individually, since some (the keys in LIV_KEY_ARR) must survive this sweep. How: This iterates every key ownKeyFun finds.
@@ -1433,7 +1432,8 @@ async function reqPerFun () : Promise< boolean > {
  * @summary
  * Builds the full status report the Settings storage panel reads:
  * which engine is active, how many bytes are actually persisted,
- * whether the browser has granted eviction-exempt persistence, and the
+ * whether the browser has granted eviction-exempt persistence, whether
+ * the localStorage mirror's last write worked and when it ran, and the
  * browser's own (approximate) usage/quota estimate for headroom.
  *
  * @author z4nta0 <https://github.com/z4nta0>
