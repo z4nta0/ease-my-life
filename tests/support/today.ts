@@ -34,7 +34,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
-const CHE_BUT_STR = '[data-element-name-hook~="carCheBut"]';                                                                                       // What: Check Button String. Why: Every card checks off through this button. How: This selects it.
+const CHE_BUT_STR = '[data-element-name-hook~="carCheBut"]';                                                                                       // What: Check Button String. Why: Cards check off through this button. How: This selects it.
 const ENT_CAR_STR = '[data-element-name-hook~="todCarArt"]:not([data-element-name-hook~="remCarArt"]):not([data-element-name-hook~="tutCarArt"])'; // What: Entry Card String. Why: Entry cards exclude reminders and tutorials. How: This selects real entry cards.
 const REM_CAR_STR = '[data-element-name-hook~="remCarArt"]:not([data-element-name-hook~="tutCarArt"])';                                            // What: Reminder Card String. Why: Reminder cards exclude tutorials. How: This selects real reminder cards.
 
