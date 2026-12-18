@@ -5,11 +5,9 @@
  * date.ts = Date
  *
  * @summary
- * App-agnostic date helpers shared across the app: the local-calendar ISO day
- * key that dated state fields and log rows use, display formatters, the
- * calendar math behind monthly and yearly schedules, and the weekday and month
- * names those schedules are read by. Nothing here knows about pickers, tasks,
- * or app state.
+ * App-agnostic date helpers shared across the app, such as the local-calendar
+ * ISO day key that dated state fields and log rows use. Nothing here knows
+ * about pickers, tasks, or app state.
  *
  * Sections:
  *  - Constants
@@ -249,8 +247,8 @@ const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear
  *
  * @summary
  * Local midnight of the day a given number of days before today, as a fresh
- * Date, rolling over months and years. It gives a simulated row its own real
- * date.
+ * Date, rolling over months and years. It gives the real date a given number of
+ * days back.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -265,7 +263,7 @@ const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear
  *
 */
 
-const dayAgoFun = ( dayAgoNum : number ) : Date => { // What: Day Ago Function. Why: Each sample row needs its own real date counted back from today. How: This takes today's midnight and steps its date back by dayAgoNum days.
+const dayAgoFun = ( dayAgoNum : number ) : Date => { // What: Day Ago Function. Why: A day count needs the real date that many days before today. How: This takes today's midnight and steps its date back by dayAgoNum days.
 
 
 	const offDatObj = midDatFun( new Date() ); // What: Offset Date Object. Why: The day-offset arithmetic below needs a Date at today's midnight to move. How: This calls midDatFun on the current moment.
