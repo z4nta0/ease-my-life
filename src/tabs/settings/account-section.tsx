@@ -122,8 +122,8 @@ type AocProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'dat
  * Renders one of the Account section's sign-in forms: a name label, a
  * sentence that describes the field, and the field beside its submit button.
  * The three forms (finishing a link that waits for its address, emailing a
- * link, and pasting a link) differ only in their ids, class names, text, and
- * the field's attributes, all passed in.
+ * link, and pasting a link) take their ids, class names, text, button, field
+ * attributes, value, and handlers as props.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
