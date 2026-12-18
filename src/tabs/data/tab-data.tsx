@@ -25,7 +25,7 @@ import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: Fir
 import { groEntFun    } from '../../ui/filter-rail.tsx';            // What: Group Entry Function. Why: The Group filter row's pills are built the same way on every tab. How: This is called with the group list, the chosen group, the pickers, and the group filter's setter.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This is rendered in the header, toggling helOpeBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
-import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every button and row in this tab needs a recognizable glyph. How: This is rendered throughout TabDatCom.
+import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The "Create Picker" button needs a recognizable add glyph. How: This is rendered inside that button.
 import { modDefFun    } from '../../state/new-item.ts';             // What: Mode Defaults Function. Why: A draft picker's type change resets its items the same way a saved picker's does. How: This is called by patNewFun.
 import { modEntFun    } from '../../ui/filter-rail.tsx';            // What: Mode Entry Function. Why: The Type rail's mode entries are built the same way on every tab. How: This builds one entry per mode in use for the rail's entry list.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
@@ -496,7 +496,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	// #region Filter State
 
-	const [ filGroStr, setFilGroStr ] = React.useState( 'all' ); // What: Filter Group String And Setter. Why: The Group filter row narrows which pickers appear below, mirroring the Pickers + Stats tabs; both default to "All". How: This is committed by the Group pill row and read throughout this component.
+	const [ filGroStr, setFilGroStr ] = React.useState( 'all' ); // What: Filter Group String And Setter. Why: The Group filter row narrows which pickers appear below, mirroring the Group filters on the Pickers and Stats tabs, and like them it defaults to "All". How: This is committed by the Group pill row and read throughout this component.
 	const [ filTypStr, setFilTypStr ] = React.useState( 'all' ); // What: Filter Type String And Setter. Why: The Type filter row narrows by picker mode, and also carries the Conditionals/Reminders sentinel scope values. How: This is committed by the Type pill row and read throughout this component.
 	const [ curScoStr, setCurScoStr ] = React.useState( 'all' ); // What: Current Scope String And Setter. Why: The Show row's own active box needs its own selection state, independent of (but reconciled with) the Group, Type, and Conditionals filters. How: This is committed by selScoFun below and read throughout this component.
 	const [ filConStr, setFilConStr ] = React.useState( 'all' ); // What: Filter Conditional String And Setter. Why: The Conditionals filter row narrows pickers to those gated by one chosen conditional. How: This is committed by the Conditionals pill row and read throughout this component.
@@ -1534,7 +1534,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								<ScoTabCom
 									key={ filEntObj.keyStr }
 
-									delMilNum={ ( filIndNum + 1 ) * 40 }
+									delMilNum={ ( filIndNum + 1 ) * 40 } // What: Delay Millisecond Number. Why: Each box in the Show row arrives a beat after the one before it. How: This staggers the boxes 40ms apart, counting from 1 so the first waits one step, since the "All" box above takes 0.
 									isaDisBoo={ disShoBoo }
 									isaSelBoo={ filEntObj.selBoo }
 									rowIdeStr={ filEntObj.ideStr }

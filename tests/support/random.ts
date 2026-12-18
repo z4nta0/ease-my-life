@@ -15,17 +15,17 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The seeding in
  * @summary
  * Makes the app's own scheduling decisions repeatable. The picker and
  * conditional code in src/core/ and the sample data code in src/state/ draw
- * from Math.random, but so do the background flourish, the celebration
- * particles, and the regeneration loader, whose draws depend on layout and
- * animation timing. Seeding Math.random as a whole would let one extra
- * flourish draw shift every pick after it, so this splits the stream by
- * caller instead: a draw made from a src/core/ or src/state/ module comes
- * from a seeded generator, and every other draw stays native. Two runs with
- * the same seed and the same clock then make the same picks, which is what
- * lets a simulation on one branch be compared against another. Each page
- * load restarts the generator from the seed mixed with a count of the tab's
- * loads, so no load replays another's draws or IDs. It relies on the dev
- * server, whose stack traces keep each module's source path.
+ * from Math.random, but so do decorative effects such as the background
+ * flourish, whose draws depend on layout and animation timing. Seeding
+ * Math.random as a whole would let one extra flourish draw shift every pick
+ * after it, so this splits the stream by caller instead: a draw made from a
+ * src/core/ or src/state/ module comes from a seeded generator, and every
+ * other draw stays native. Two runs with the same seed and the same clock
+ * then make the same picks, which is what lets a simulation on one branch
+ * be compared against another. Each page load restarts the generator from
+ * the seed mixed with a count of the tab's loads, so no load replays
+ * another's draws or IDs. It relies on the dev server, whose stack traces
+ * keep each module's source path.
  *
  * Sections:
  *  - Helpers

@@ -34,7 +34,7 @@
 
 
 }
-.modOveDiv[data-mode-leave-active] { /* What: Leaving Mode Overlay Div. Why: The overlay should ease away when help mode turns off rather than vanish. How: This fades it out on the accelerating curve, keeping it mounted until the animation ends. */
+.modOveDiv[data-mode-leave-active] { /* What: Leaving Mode Overlay Div. Why: The overlay should ease away when help mode turns off rather than vanish. How: This fades it out on the accelerating curve, ending in the animation end event the component waits on before unmounting it. */
 
 
 	animation : modOveDivCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
