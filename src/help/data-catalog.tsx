@@ -853,7 +853,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemName, // What: Item Name Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
+		...EDI_HEL_OBJ.itemName, // What: Item Name Spread. Why: This item's identifier, title, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -901,7 +901,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on. // "Delete" is only rendered when !isaNewBoo, a guard in EdiFooCom (ui/editor-footer.tsx) that EntEdiCom (ui/entry-editor.tsx) hands isaNewBoo to; :has() on the delActBut hook splits this from itemFootNew below rather than always mentioning "Delete", same fix as dataCondFoot/dataReminderFoot.
 
 
-		...EDI_HEL_OBJ.itemFoot, // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
+		...EDI_HEL_OBJ.itemFoot, // What: Item Footer Spread. Why: This item's identifier, title, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
 		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediFooDiv"]:has([data-element-name-hook~="delActBut"]) button'
 

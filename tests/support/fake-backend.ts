@@ -167,7 +167,7 @@ function fakBacFun () : FakBacTyp {
 		getDocFun : async ( docHasObj ) => { // What: Get Document Function. Why: A sync downloads the documents it needs. How: This records the IDs and returns each stored text.
 
 
-			const docIdeArr = Object.keys( docHasObj ); // What: Document Identifier Array. Why: The fake keeps one version per ID, so only the IDs matter. How: This lists them.
+			const docIdeArr = Object.keys( docHasObj ); // What: Document Identifier Array. Why: The fake stores one text per ID, so only the IDs matter. How: This lists them.
 
 
 			getIdeArr.push( docIdeArr ); // What: Download Record. Why: Tests check what was downloaded. How: This adds the IDs.
