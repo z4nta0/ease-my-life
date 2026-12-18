@@ -21,7 +21,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Inf
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The "Add New Picker" button must stay disabled while the guided-tour checklist is still in progress. How: This is checked via ONB_CHE_OBJ.tutProFun against the shared state.
 import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Picker Help Array. Why: Help mode needs this page's own list of highlighted elements and their explanations. How: This is passed straight through to HelOveCom.
 import { PicForCom    } from './picker-form.tsx';                   // What: Picker Form Component. Why: Creating a picker happens in the same slot a picker's view would occupy. How: This is rendered while the create form is open.
-import { PicVieCom    } from './picker-view.tsx';                   // What: Picker View Component. Why: The selected picker's run stage and pool list render below the picker rails. How: This is rendered for the active picker whenever the create form is closed.
+import { PicVieCom    } from './picker-view.tsx';                   // What: Picker View Component. Why: The selected picker's run stage and pool list render below the picker rails. How: This is rendered while the create form is closed and a picker is selected.
 import { scrFinFun    } from './main-scroll.ts';                    // What: Scroll Finish Function. Why: The create form's cancel and success paths scroll the app's main area back to its top before the form closes. How: This is called with the close step to scroll the main scroller to its top.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) for each mode's label in the Type filter pills and each tab's mode line.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs real pickers of every mode, plus a conditional-gated one, to point its tooltips at. How: This is called the moment help mode turns on.
@@ -294,7 +294,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	}, [ actStoObj, helOpeBoo ] ); // What: Effect Dependency Array. Why: This only needs re-running when help mode itself is toggled. How: helOpeBoo is the trigger, and actStoObj never changes identity.
 
 
-	React.useEffect( () => () => clePicFun( actStoObj ), [ actStoObj ] ); // What: Unmount Cleanup Effect. Why: A tab switch away from Pickers with help mode still on needs its own cleanup, since the effect above only clears the samples when helOpeBoo turns false, not on unmount. How: This is unconditional and harmless if nothing was ever seeded, since clePicFun's own delPicFun/delConFun calls are no-ops against IDs that don't exist, and it lists actStoObj, which never changes identity, so it still runs only on unmount.
+	React.useEffect( () => () => clePicFun( actStoObj ), [ actStoObj ] ); // What: Unmount Cleanup Effect. Why: A tab switch away from Pickers with help mode still on needs its own cleanup, since the effect above only clears the samples when helOpeBoo turns false, not on unmount. How: This is unconditional and harmless if nothing was ever seeded, since clePicFun's delPicFun/delConFun calls find no matching IDs and change no data, and it lists actStoObj, which never changes identity, so it still runs only on unmount.
 
 	// #endregion Help Mode
 
@@ -413,7 +413,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 		creFocRef.current = false; // What: Created Flag Clear. Why: The focus move happens once per create. How: This resets the flag.
 
-		document.querySelector< HTMLElement >( '[data-element-name-hook~="picTitHea"]' )?.focus(); // What: Heading Focus Call. Why: A screen reader announces the new picker's name when focus lands on its heading. How: This focuses the picker view's heading, found by its hook, which takes tabIndex -1 so script can focus it.
+		document.querySelector< HTMLElement >( '[data-element-name-hook~="picTitHea"]' )?.focus(); // What: Heading Focus Call. Why: A screen reader announces the new picker's name when focus lands on its heading. How: This focuses the picker view's heading, found by its hook; the heading takes tabIndex -1 so script can focus it.
 
 
 	}, [ creOpeBoo ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the create form opens or closes. How: creOpeBoo changing is the only moment the form can have just closed.
@@ -839,7 +839,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 							} }
-						/> // What: Picker Form Component. Why: Creating a picker uses the full two-step form. How: This is passed the prefill, the existing groups and conditionals, and the create/cancel handlers.
+						/> // What: Picker Form Component. Why: Creating a picker uses the full two-step form. How: This is passed the prefill, the starting group, the existing groups and conditionals, and the create/cancel handlers.
 
 
 					) : actPicObj ? ( // What: Picker View Check. Why: With the form closed, the selected picker's own view shows, when there is one. How: This renders PicVieCom only while actPicObj exists.

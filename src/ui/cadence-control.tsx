@@ -464,7 +464,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 					key={ norCadObj.cadence }
 
 					className={ cssModObj.ancFadDiv }
-				>{ /* What: Anchor Fade Div Element. Why: The anchor subsection should fade in and out as a unit whenever the selected cadence itself changes. How: This re-keys, and so re-fades, whenever norCadObj.cadence changes, wrapping whichever of the 3 subsections below actually matches it. */ }
+				>{ /* What: Anchor Fade Div Element. Why: The anchor subsection should fade in as a unit whenever the selected cadence itself changes. How: This re-keys, and so re-fades, whenever norCadObj.cadence changes, wrapping whichever of the 3 subsections below actually matches it. */ }
 
 
 					{ norCadObj.cadence === 'weekly' && ( // What: Weekly Visibility Check. Why: Only the weekly cadence's own anchor-weekday subsection belongs here. How: This renders it only while norCadObj.cadence is 'weekly'.

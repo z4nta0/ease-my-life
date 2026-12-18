@@ -5,7 +5,7 @@
 
 import { conChaFun   } from '../support/update.ts';   // What: Controller Change Function. Why: A new version taking control starts the flow. How: This fires the control change.
 import { creUplFun   } from '../support/account.ts';  // What: Create Upload Function. Why: The device starts signed in on a paid account holding the backup. How: This creates the account and uploads the backup from the device.
-import { expect      } from '@playwright/test';       // What: Expect. Why: Each step asserts on what the page and the cloud hold. How: This makes the assertions.
+import { expect      } from '@playwright/test';       // What: Expect. Why: The checks assert on what the page and the cloud hold. How: This makes the assertions.
 import { fakWorFun   } from '../support/update.ts';   // What: Fake Worker Function. Why: The suites block service workers, so the update flow's inputs are faked. How: This fakes the controller, the registration, and the visibility.
 import { FIX_DAY_STR } from '../support/app.ts';      // What: Fixture Day String. Why: The device's daily list is built on a known day before the change. How: This is that Chicago date.
 import { holSavFun   } from '../support/account.ts';  // What: Holiday Save Function. Why: The change to sync is a holiday saved through the real form. How: This adds it and waits for it in storage.
