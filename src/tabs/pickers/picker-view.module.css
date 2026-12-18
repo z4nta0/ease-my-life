@@ -9,11 +9,12 @@
  * and run stage (with the action buttons below it) to the slot below its pool
  * list that holds the "Add Item" button. The add-item and edit-item cards in
  * that slot are styled by the item card's own module. The stage keeps one
- * fixed height across phases so the buttons under it never jump. Its states
- * key off presence-only data attributes or the aria attributes its elements
- * carry, such as data-row-vacation-active on an inactive pool row. The row and
- * stage animations are this file's own module classes. Pill spacing inside the
- * header and pool rows goes through PilTagCom's own --pil-* properties.
+ * fixed height across phases so the buttons under it never jump. The view's
+ * states key off presence-only data attributes or the aria attributes its
+ * elements carry, such as data-row-vacation-active on an inactive pool row.
+ * The row and stage animations are this file's own module classes. Pill
+ * spacing inside the header and pool rows goes through PilTagCom's own --pil-*
+ * properties.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
