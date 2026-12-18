@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import cheModObj from 'node:assert/strict';                       // What: Check Module Object. Why: Every case checks a response or a claim. How: This makes strict assertions.
+import cheModObj from 'node:assert/strict';                       // What: Check Module Object. Why: The cases assert on what the handlers return, change, or send. How: This makes strict assertions.
 import cheSerFun from '../../netlify/handlers/checkout.mts';      // What: Checkout Serve Function. Why: The checkout function is tested directly. How: This is its handler.
 import webSerFun from '../../netlify/handlers/polar-webhook.mts'; // What: Webhook Serve Function. Why: The webhook function is tested directly. How: This is its handler.
 

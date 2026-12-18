@@ -21,11 +21,11 @@ import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Ha
  * tutorial-card.tsx = Tutorial Card
  *
  * @summary
- * The Today tab's tutorial launcher card, shared by the App Features cards and
- * the Page Tours cards: a persistent checklist-style row that starts one
- * tutorial, with Play, uncheck, and "Cancel" controls and an explanation when
- * the tutorial is blocked. Each caller supplies its own wording, handlers, and
- * blocked reason.
+ * The Today tab's tutorial launcher card, which the Today tab's tutorial
+ * launchers share (an App Features card, for one): a persistent
+ * checklist-style row that starts one tutorial, with Play, uncheck, and
+ * "Cancel" controls and an explanation when the tutorial is blocked. Each
+ * caller supplies its own wording, handlers, and blocked reason.
  *
  * Sections:
  *  - Components
@@ -244,10 +244,10 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 			<div className={ claModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
 
 
-				<div className={ claModObj.carMetDiv }>{ /* What: Card Meta Div Element. Why: The feature's own page label and its optional time estimate sit together. How: This wraps the page-label span and, when one exists, the time estimate. */ }
+				<div className={ claModObj.carMetDiv }>{ /* What: Card Meta Div Element. Why: The card's own meta label and its optional time estimate sit together. How: This wraps the meta label span and, when one exists, the time estimate. */ }
 
 
-					<span className={ metClaStr }>{ metLabStr }</span>{ /* What: Meta Label Span Element. Why: The user needs to see which page or tour this card offers. How: This renders metLabStr. */ }
+					<span className={ metClaStr }>{ metLabStr }</span>{ /* What: Meta Label Span Element. Why: The user needs to see what this card offers, such as its page or tour. How: This renders metLabStr. */ }
 
 					{ timEstStr && ( // What: Time Estimate Check. Why: Not every tutorial card has a manually-timed estimate. How: This renders the dot/time pair only while timEstStr is set.
 
@@ -255,7 +255,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 						<React.Fragment>{ /* What: Time Estimate Fragment. Why: The separator dot and the time text are true siblings with no shared wrapper of their own. How: This groups both spans without adding an extra DOM node. */ }
 
 
-							<span className={ claModObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: The page label and the time estimate need a small visual separator between them. How: This renders a literal middle-dot character. */ }
+							<span className={ claModObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: The meta label and the time estimate need a small visual separator between them. How: This renders a literal middle-dot character. */ }
 
 							<span>{ timEstStr }</span>{ /* What: Meta Time Span Element. Why: A time estimate helps the user judge how long this tutorial takes. How: This renders timEstStr. */ }
 
