@@ -434,7 +434,7 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 	const sigEntArr = await curPagObj.evaluate( () => Object.entries( localStorage ) ); // What: Signed-In Entry Array. Why: Local storage is readable by any script on the page, so it's checked while the session is live. How: This reads its pairs.
 
 
-	expect( sigEntArr.filter( ( [ stoKeyStr ] ) => !stoKeyStr.startsWith( 'easemylife.' ) && !stoKeyStr.startsWith( 'firebase:' ) ).map( ( [ stoKeyStr ] ) => stoKeyStr ) ).toEqual( [] );     // What: Own Keys Assertion. Why: Only the app's documented keys and the Firebase SDK's own belong there. How: This lists any other key.
+	expect( sigEntArr.filter( ( [ stoKeyStr ] ) => !stoKeyStr.startsWith( 'easemylife.' ) && !stoKeyStr.startsWith( 'firebase:' ) ).map( ( [ stoKeyStr ] ) => stoKeyStr ) ).toEqual( [] );     // What: Own Keys Assertion. Why: Only keys under the app's own prefix and the Firebase SDK's own belong there. How: This lists any other key.
 	expect( sigEntArr.filter( ( [ , stoValStr ] ) => /eyJ[0-9A-Za-z_-]{10,}\.|"(refreshToken|accessToken|idToken)"/.test( stoValStr ) ).map( ( [ stoKeyStr ] ) => stoKeyStr ) ).toEqual( [] ); // What: No Token Assertion. Why: Firebase keeps its tokens in its own IndexedDB store, so none should be in local storage. How: This lists any key whose value holds a token.
 
 	// #endregion Signed In Storage Check
