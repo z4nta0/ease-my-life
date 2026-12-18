@@ -130,7 +130,7 @@ function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPorta
 			onCloModFun(); // What: Deferred Close Call. Why: The caller needs to actually clear legDocStr once the closing animation has finished playing. How: This calls the onCloModFun prop.
 
 
-		}, durMilFun( 'p01' ) ); // What: Close Animation Delay. Why: onCloModFun must wait for the closing animation. How: This reads the close animations' own p01 duration step, so the timer ends with them. // Duration Animation Base Plus 1 ~= 209.1ms
+		}, durMilFun( 'p01' ) ); // What: Close Animation Delay. Why: onCloModFun must wait for the closing animation. How: This reads the close animations' own p01 duration step, so the timer ends with them. // Duration Base Plus 1 ~= 209.1ms
 
 
 	};

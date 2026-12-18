@@ -68,7 +68,7 @@ type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, i
  *
 */
 
-function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas' } : CicProTyp ) : React.JSX.Element {
+function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas' } : CicProTyp ) : React.JSX.Element { // Vertical Rhythm Base ~= 14.572px
 
 
 	return (
