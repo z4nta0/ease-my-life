@@ -51,8 +51,8 @@ type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun
  * The icon, heading, paragraphs, and pills are passed in by the caller, and
  * the button labels fall back to defaults; only the structure and the two
  * buttons' own styling are meant to stay identical across every tour that uses
- * this component. The button labels default to "Get started" and "Skip", and a
- * caller such as onboarding/welcome-tour.tsx passes its own.
+ * this component. Each button label has a default, such as "Get started",
+ * which a caller can replace.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
