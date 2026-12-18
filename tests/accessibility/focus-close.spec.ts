@@ -6,7 +6,7 @@
 import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
-import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when focus lands on the control that takes over. How: This asserts on what each check reads.
+import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on where focus lands and on what the page shows. How: This asserts on what each check reads.
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
 import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: The conditional checks work inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.

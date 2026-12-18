@@ -376,16 +376,16 @@ const cmpUpdFun = ( expUpdArr : PicUpdTyp[], actUpdArr : PicUpdTyp[], issAddFun 
  *
  * Random and Weighted stage nothing. Dynamic sets the pick's value to 0 and
  * adds 1 to every other item's. Ease Up picks the highest-value eligible
- * item, value within 0.5 of the threshold, the longest-unpicked one on a
- * tie; every other item charges by its step, a pick rolls a fresh step and
- * resets to 0, and when more than one item overshoots the threshold all
- * overshooters drop by the smallest overshoot. With nothing eligible it
- * stages the charge on a charging card instead. Ease Down continues its
- * active item while that item has value left, otherwise starts a new streak
- * on an item with weight above 0, raising every other item's weight by 1
- * and setting the new one's to 0; either way the item drops by its step,
- * refilling to the threshold once it's within 0.5 of empty, which also
- * ends the streak.
+ * item, value no more than 0.5 under the threshold, the longest-unpicked
+ * one on a tie; every other item charges by its step, a pick rolls a fresh
+ * step and resets to 0, and when more than one item overshoots the
+ * threshold all overshooters drop by the smallest overshoot. With nothing
+ * eligible it stages the charge on a charging card instead. Ease Down
+ * continues its active item while that item has value left, otherwise
+ * starts a new streak on an item with weight above 0, raising every other
+ * item's weight by 1 and setting the new one's to 0; either way the item
+ * drops by its step, refilling to the threshold once it's within 0.5 of
+ * empty, which also ends the streak.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -447,7 +447,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 	if ( picRcdObj.mode === 'ease-up' ) { // What: Ease Up Branch. Why: Ease Up picks the fullest eligible item or charges. How: This rebuilds the eligible set and the staged charge.
 
 
-		const eliIteArr = pooIteArr.filter( ( curIteObj ) => ( curIteObj.value ?? 0 ) >= thrValNum - 0.5 ); // What: Eligible Item Array. Why: Only items within 0.5 of the threshold can be picked. How: This filters the pool.
+		const eliIteArr = pooIteArr.filter( ( curIteObj ) => ( curIteObj.value ?? 0 ) >= thrValNum - 0.5 ); // What: Eligible Item Array. Why: Only items no more than 0.5 under the threshold can be picked. How: This filters the pool.
 
 		const chrRowArr : PicUpdTyp[] = []; // What: Charge Row Array. Why: The expected updates are built item by item. How: This collects them.
 
