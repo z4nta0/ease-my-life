@@ -35,7 +35,7 @@ const RES_NOT_STR = 'easemylife.resetnote'; // What: Reset Note String. Why: A r
 
 // #region Module State
 
-let annStaFun : ( mesTexStr : string, mesOptObj? : { assBoo? : boolean } ) => void; // What: Announce Status Function. Why: The real implementation is only built once the setup IIFE just below runs, but the exported binding must already exist for it to assign into. How: This starts undefined and is overwritten inside that IIFE.
+let annStaFun : ( mesTexStr : string, mesOptObj? : { assBoo? : boolean } ) => void; // What: Announce Status Function. Why: The real implementation is only built once the setup IIFE below runs, but the exported binding must already exist for it to assign into. How: This starts undefined and is overwritten inside that IIFE.
 
 // #endregion Module State
 
@@ -111,7 +111,7 @@ function annAftFun () : void { // What: Announce After Function. Why: The reset 
  *
 */
 
-(() => { // What: Announce Status Setup IIFE. Why: The live region is created once, at module load, before any message is set on it. How: This builds the live region, attaches it to <body> (immediately or on DOMContentLoaded), and assigns the real implementation into the module-level annStaFun binding declared just above.
+(() => { // What: Announce Status Setup IIFE. Why: The live region is created once, at module load, before any message is set on it. How: This builds the live region, attaches it to <body> (immediately or on DOMContentLoaded), and assigns the real implementation into the module-level annStaFun binding declared above.
 
 
 	// #region Live Region Element
@@ -175,7 +175,7 @@ function annAftFun () : void { // What: Announce After Function. Why: The reset 
 	 *
 	*/
 
-	annStaFun = ( mesTexStr, mesOptObj ) => { // What: Announce Status Function. Why: This is the actual exported implementation, assigned into the module-level annStaFun binding declared just above this IIFE. How: This updates the region's own politeness, clears its text, then sets the new text after a short delay.
+	annStaFun = ( mesTexStr, mesOptObj ) => { // What: Announce Status Function. Why: This is the actual exported implementation, assigned into the module-level annStaFun binding declared above this IIFE. How: This updates the region's own politeness, clears its text, then sets the new text after a short delay.
 
 
 		if ( !mesTexStr ) return; // What: No Message Guard. Why: An empty or falsy message has nothing to announce. How: This bails out without touching the region at all.

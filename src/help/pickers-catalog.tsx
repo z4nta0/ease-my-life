@@ -400,7 +400,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	// Deliberately doesn't re-explain each type: every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0 because this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together (.typGroDiv's own gap to a sibling block is only 6px, and Odds-to-Boost specifically share the same block with next to no gap at all) that the default 8px pad would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on newCondActive's own padYcoNum to open a gap instead (see its comment), same "let one side of the boundary do the work" approach as EntEdiCom's itemWeight/itemBoost.
+	// Deliberately doesn't re-explain each type: every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0 because this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together (.typGroDiv's own gap to a sibling block is only 6px, and Odds-to-Boost specifically share the same block with next to no gap at all) that the default 8px pad would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on the padYcoNum of the shared condActive entry (see its comment in shared-items.tsx) to open a gap instead, same "let one side of the boundary do the work" approach as EntEdiCom's itemWeight/itemBoost.
 	{ // What: Conditional Type Help Item. Why: This is the on-demand help tip for the Conditional Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

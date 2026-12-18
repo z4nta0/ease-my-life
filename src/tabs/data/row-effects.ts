@@ -169,7 +169,7 @@ function useNewScrFun ( opeIdeStr : string | null, opeRowRef : React.RefObject< 
 
 // #region Exports
 
-export { useInsRepFun, useNewScrFun }; // What: Named Exports. Why: The Data tab's lists import these hooks by name. How: Both hooks are exported in one statement.
+export { useInsRepFun, useNewScrFun }; // What: Named Exports. Why: These are the two hooks this file offers. How: Both hooks are exported in one statement.
 
 // #endregion Exports
 
