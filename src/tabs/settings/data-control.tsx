@@ -946,7 +946,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 				<div className={ cssModObj.stoActDiv }>{ /* What: Storage Actions Div Element. Why: The "Install app" and "Protect Data" buttons need their own grouping, apart from the info block. How: This conditionally renders whichever of the 3 buttons currently applies. */ }
 
 
-					{ canInsBoo && ( // What: Install Button Check. Why: An "Install app" button should only ever show while a real install prompt is actually available. How: This renders the ButBasCom only while canInsBoo is true.
+					{ canInsBoo && ( // What: Install Button Check. Why: The working "Install app" button should only show while a real install prompt is actually available. How: This renders the ButBasCom only while canInsBoo is true.
 
 
 						<ButBasCom
