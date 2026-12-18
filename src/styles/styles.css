@@ -429,7 +429,7 @@
 
 }
 
-@property --fad-lef-off { /* What: Fade Left Offset Registration. Why: An unregistered custom property switches at once, so the left edge fade of every scrolling rail couldn't ease, and the rails in several modules share it. How: This registers it as a length that doesn't inherit, starting at zero. */
+@property --fad-lef-off { /* What: Fade Left Offset Registration. Why: An unregistered custom property switches at once, so the left edge fade of a scrolling rail couldn't ease, and the rails in several modules share it. How: This registers it as a length that doesn't inherit, starting at zero. */
 
 
 	inherits      : false;
@@ -439,7 +439,7 @@
 
 }
 
-@property --fad-rig-off { /* What: Fade Right Offset Registration. Why: An unregistered custom property switches at once, so the right edge fade of every scrolling rail couldn't ease, and the rails in several modules share it. How: This registers it as a length that doesn't inherit, starting at zero. */
+@property --fad-rig-off { /* What: Fade Right Offset Registration. Why: An unregistered custom property switches at once, so the right edge fade of a scrolling rail couldn't ease, and the rails in several modules share it. How: This registers it as a length that doesn't inherit, starting at zero. */
 
 
 	inherits      : false;

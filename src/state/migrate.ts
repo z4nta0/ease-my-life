@@ -56,7 +56,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
 */
 
-const SCH_VER_NUM = 1; // What: Schema Version Number. Why: migStaFun() stamps this onto every loaded/imported state so an exported backup records the shape it was migrated to. How: This is read once, at the very end of migStaFun() below.
+const SCH_VER_NUM = 1; // What: Schema Version Number. Why: migStaFun() stamps this onto every loaded/imported state so an exported backup records the shape it was migrated to. How: This is stamped onto state.v at the very end of migStaFun() below.
 
 // #endregion Constants
 

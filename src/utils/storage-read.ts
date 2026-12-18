@@ -101,7 +101,7 @@ const stoSetFun = ( stoKeyStr : string, stoValStr : string ) => { // What: Stora
 
 // #region Exports
 
-export { stoGetFun, stoSetFun }; // What: Named Exports. Why: Any caller that must survive blocked storage reads and writes it through these two. How: This exports stoGetFun and stoSetFun by name.
+export { stoGetFun, stoSetFun }; // What: Named Exports. Why: A blocked or broken browser storage must never make a read or write throw. How: This exports stoGetFun and stoSetFun by name.
 
 // #endregion Exports
 
