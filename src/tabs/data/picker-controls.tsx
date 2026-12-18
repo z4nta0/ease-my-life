@@ -876,7 +876,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					className={ cssModObj.basGroDiv }
 
 					data-element-name-hook='basGroDiv'
-				>{ /* What: Basics Group Div Element. Why: The Group field needs its own labeled row. How: This wraps the label span and the group pill selector below. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Basics Group Div Element. Why: The Group field needs its own labeled row. How: This wraps the label span and the group pill selector below. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 					<span className={ cssModObj.basLabSpa }>Group</span>{ /* What: Basics Label Span Element. Why: The group selector needs a visible label beside it. How: This renders the literal text "Group". */ }
@@ -1189,7 +1189,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 								data-element-name-hook='conRaiDiv'
 								data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
-							>{ /* What: Conditional Rail Div Element. Why: This is the actual scrollable pill rail, alphabetical except the attached conditional pins to the front. How: This maps every conditional (sorted with the attached one, draPicObj.conditionalId, first, then by name) to one pill each. Its data-element-name-hook is read by help mode. */ }
+							>{ /* What: Conditional Rail Div Element. Why: This is the actual scrollable pill rail, alphabetical except the attached conditional pins to the front. How: This maps every conditional (sorted with the attached one, draPicObj.conditionalId, first, then by name) to one pill each. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								{ [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => { // What: Attached-First Sort Comparator. Why: The rail pins the attached conditional first, then lists the rest alphabetically. How: This sorts a copy of conIteArr with the rules below.

@@ -1744,7 +1744,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							className={ cssModObj.forActDiv }
 
 							data-element-name-hook='forActDiv'
-						>{ /* What: Form Actions Div Element. Why: "Cancel" and the "Save"/"Add Items" button sit side by side. How: This wraps those two controls. Its data-element-name-hook is read by help mode. */ }
+						>{ /* What: Form Actions Div Element. Why: "Cancel" and the "Save"/"Add Items" button sit side by side. How: This wraps those two controls. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 							<ButBasCom
@@ -1963,7 +1963,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							className={ cssModObj.iteAddDiv }
 
 							data-element-name-hook='iteAddDiv'
-						>{ /* What: Item Add Div Element. Why: The new-item form, an already-committed item's editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three IteAddCom currently resolves to. Its data-element-name-hook is read by the tours. */ }
+						>{ /* What: Item Add Div Element. Why: The new-item form, an already-committed item's editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three IteAddCom currently resolves to. Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
 							<IteAddCom
@@ -2076,7 +2076,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							className={ cssModObj.forActDiv }
 
 							data-element-name-hook='forActDiv'
-						>{ /* What: Form Actions Div Element. Why: "Back" and "Create Picker" sit side by side. How: This wraps those two buttons. Its data-element-name-hook is read by help mode. */ }
+						>{ /* What: Form Actions Div Element. Why: "Back" and "Create Picker" sit side by side. How: This wraps those two buttons. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 							<ButBasCom

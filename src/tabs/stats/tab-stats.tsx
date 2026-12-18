@@ -3349,7 +3349,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								className={ cssModObj.picTitHea }
 
 								data-element-name-hook='picTitHea'
-							>{ scoPicObj.name }</h2>{ /* What: Picker Title Heading Element. Why: The scoped picker's own name is the headline of this identity block. How: This renders scoPicObj.name. Its data-element-name-hook is read by help mode. */ }
+							>{ scoPicObj.name }</h2>{ /* What: Picker Title Heading Element. Why: The scoped picker's own name is the headline of this identity block. How: This renders scoPicObj.name. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 

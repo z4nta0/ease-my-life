@@ -1160,7 +1160,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 						className={` ${ cssModObj.remAddDiv }   ${ addCloBoo ? cssModObj.remAddDivClosing : '' } `}
 
 						data-element-name-hook='remAddDiv'
-					>{ /* What: Reminder Add Div Element. Why: The name input row and the full schedule editor need to collapse together as one unit. How: This wraps both below, marking itself closing while addCloBoo is true. Its data-element-name-hook is read by the tours and help mode. */ }
+					>{ /* What: Reminder Add Div Element. Why: The name input row and the full schedule editor need to collapse together as one unit. How: This wraps both below, marking itself closing while addCloBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 						<div
@@ -1215,7 +1215,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 								className={ cssModObj.ediFooDiv }
 
 								data-element-name-hook='ediFooDiv'
-							>{ /* What: Editor Footer Div Element. Why: "Cancel" and "Add" read as a pair, matching EdiFooCom's own plain-footer shape. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by help mode. */ }
+							>{ /* What: Editor Footer Div Element. Why: "Cancel" and "Add" read as a pair, matching EdiFooCom's own plain-footer shape. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								<ButBasCom
