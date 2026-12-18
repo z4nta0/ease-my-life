@@ -776,7 +776,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 * @summary
 	 * Asks the focus handoff to land on the row after a conditional that is
 	 * about to be removed, or on the "Add a conditional" button when it is the
-	 * last row, so focus never falls to the page when the removed row's own
+	 * last row, so focus has a landing place when the removed row's own
 	 * button goes.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
