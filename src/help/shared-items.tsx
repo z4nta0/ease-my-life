@@ -17,9 +17,10 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * same way (the conditional editor's fields, say), shown on each catalog's own
  * page. Each entry holds what the catalogs agree on: its title
  * and body, and, where every catalog reaches the control the same way, its
- * selector and padding (a few entries, such as the Type filter's, hold only
- * the selector). A catalog spreads an entry into its own item and adds its
- * identifier, plus a selector or padding only where its tab differs.
+ * selector and padding (a few entries hold only a body, such as the reminder
+ * create entry's, or only a selector, such as the Type filter's). A catalog
+ * spreads an entry into its own item and adds its identifier, plus a selector
+ * or padding only where its tab differs.
  *
  * Sections:
  *  - Constants

@@ -327,7 +327,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	// #region Reminders Manager
 
-	// The participation-settings matrix is new content (not present anywhere else); the per-reminder editor shares Today's reminderSchedule entry, and has its own editReminderFoot with the "Save" line shortened, since this is the exact same .inlEdiDiv markup either way.
+	// The participation-settings matrix is new content (not present anywhere else); the per-reminder editor shares Today's reminderSchedule entry, and its footer entry dataReminderFoot below copies Today's editReminderFoot with the "Save" line shortened, since this is the exact same .inlEdiDiv markup either way.
 	{ // What: Reminders Help Item. Why: This is the on-demand help tip for the Reminders element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
