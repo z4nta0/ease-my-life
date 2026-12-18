@@ -69,7 +69,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
 */
 
-const newLogFun = ideMakFun( 'pl_' ); // What: New Log Function. Why: The caller needs a short, sortable, collision-resistant ID. How: This is the ID function the factory makes for the 'pl_' prefix, with a counter of this file's own.
+const newLogFun = ideMakFun( 'pl_' ); // What: New Log Function. Why: The caller needs a short, collision-resistant ID. How: This is the ID function the factory makes for the 'pl_' prefix, with a counter of this file's own.
 
 // #endregion newLogFun
 
@@ -125,7 +125,7 @@ function logRowFun ( curStaObj : StaAppTyp, logFieObj : { date? : string, deplet
 
 
 
-	return { // What: Pick-Log Row Return. Why: The caller needs one fresh row shaped to state.pickLog's own contract. How: This builds the row from every argument plus the lookups above.
+	return { // What: Pick-Log Row Return. Why: The caller needs one fresh row shaped to state.pickLog's own contract. How: This builds the row from logFieObj's fields plus the lookups above.
 
 
 		completedAt : null,                                               // What: Completed At. Why: A freshly-logged pick has no completion timestamp yet. How: This is always null for a brand-new row.

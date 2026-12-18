@@ -280,7 +280,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 // #region Exports
 
-export { clePicFun, cleTasFun, neeCopFun, sedPicFun, sedTasFun }; // What: Named Exports. Why: These five functions seed and clear the disposable sample copies and say which tours need them. How: This exports the seed, clear, and needs-copies functions by name; the ID helpers stay private to this file.
+export { clePicFun, cleTasFun, neeCopFun, sedPicFun, sedTasFun }; // What: Named Exports. Why: These five functions seed and clear the disposable sample copies and say which tours need them. How: This exports the seed, clear, and needs-copies functions by name; the ID helper stays private to this file.
 
 // #endregion Exports
 

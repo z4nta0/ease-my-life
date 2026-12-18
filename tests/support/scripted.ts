@@ -52,8 +52,8 @@ const TAB_MAX_NUM = 300;                                    // What: Tab Maximum
  * a spam honeypot (a field inside an aria-hidden element that Tab skips), and
  * returns a problem for each one with no label (a visible label, an
  * aria-label, or an aria-labelledby that names it) or with empty placeholder
- * text. Other input types, such as a checkbox, a radio button, a date, or a
- * hidden field, take no placeholder and are left out.
+ * text. Other input types, such as a checkbox, take no placeholder and are
+ * left out.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -86,7 +86,7 @@ async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
 		for ( const fieCurEle of fieEleArr ) { // What: Field Loop. Why: Each shown text field is judged on its own. How: This skips the ones that aren't text fields or aren't shown, then checks the label and the placeholder.
 
 
-			const isaTexBoo = fieCurEle.tagName === 'TEXTAREA' || fieTypArr.includes( ( fieCurEle as HTMLInputElement ).type ); // What: Is-A Text Boolean. Why: A checkbox, a date, or a hidden field takes no placeholder. How: This is true for a text area or an input of a text type. // What: Type Assertion Note. Why: The tag check on the left proves an input is the only other element here, which TypeScript can't see. How: The cast reads its type.
+			const isaTexBoo = fieCurEle.tagName === 'TEXTAREA' || fieTypArr.includes( ( fieCurEle as HTMLInputElement ).type ); // What: Is-A Text Boolean. Why: A checkbox, for one, takes no placeholder. How: This is true for a text area or an input of a text type. // What: Type Assertion Note. Why: The tag check on the left proves an input is the only other element here, which TypeScript can't see. How: The cast reads its type.
 			const isaDraBoo = fieCurEle.getClientRects().length > 0 && getComputedStyle( fieCurEle ).visibility !== 'hidden';   // What: Is-A Drawn Boolean. Why: A field that isn't drawn isn't shown. How: This is true when the field has a box and isn't invisible.
 			const isaHonBoo = !!fieCurEle.closest( '[aria-hidden="true"]' ) && fieCurEle.tabIndex < 0;                          // What: Is-A Honeypot Boolean. Why: A spam honeypot is hidden from assistive technology, such as by its wrapper, and from keyboards, and takes no label or placeholder. How: This is true for a field inside an aria-hidden element that Tab skips.
 
