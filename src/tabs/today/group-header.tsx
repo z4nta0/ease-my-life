@@ -226,6 +226,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 			setCloOutBoo( false ); // What: Closing Flag Clear. Why: The out-animation flag must not persist once the field is already gone. How: This flips cloOutBoo back to false.
 
+
+
 			if ( keyCloRef.current ) reqFocFun( namButRef ); // What: Rename Button Focus Request. Why: The focused field unmounts with this close, so focus must move to the rename button that replaces it when Enter or Escape ended it. How: This asks for focus on that button once it mounts, and skips a close that a pointer blur started.
 
 

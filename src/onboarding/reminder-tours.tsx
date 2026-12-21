@@ -198,7 +198,7 @@ const REP_STE_OBJ = { // What: Repeat Step Object. Why: The recurring tour's own
 	titStr : 'Select recurring schedule', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 	bodEle : <>Recurring reminders have multiple options for <b>how often they should show up in your todo list</b>. We’ve already selected “Weekly” for you, but feel free to select whichever one you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Repeat pills control. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
-	selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="segConDiv"][aria-label="Repeat"] [data-element-name-hook~="segConBut"] ~ [data-element-name-hook~="segConBut"]'                        // What: Selector String. Why: This step highlights every Repeat pill except "Once", scoped narrowly enough to exclude the "Monthly"/"Yearly" "Date"/"Weekday" toggle below it. How: GuiTouCom spotlights every element this combined selector matches.
+	selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="segConDiv"][aria-label="Repeat"] [data-element-name-hook~="segConBut"] ~ [data-element-name-hook~="segConBut"]'                         // What: Selector String. Why: This step highlights every Repeat pill except "Once", scoped narrowly enough to exclude the "Monthly"/"Yearly" "Date"/"Weekday" toggle below it. How: GuiTouCom spotlights every element this combined selector matches.
 
 
 };
@@ -499,7 +499,7 @@ type RtcProTyp = { actStoObj : ActStoTyp, onCloForFun : () => void, onCloTouFun 
 function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr } : RtcProTyp ) : React.JSX.Element {
 
 
-	const varCopObj = VAR_COP_OBJ[ varKeyStr ];                                                                                    // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
+	const varCopObj = VAR_COP_OBJ[ varKeyStr ]; // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
 
 	const { draRepStr }                          = useEmlTouFun();                                       // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.
 	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `reminder-${ varKeyStr }` ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
