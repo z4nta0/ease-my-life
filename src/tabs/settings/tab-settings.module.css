@@ -439,6 +439,7 @@
 }
 
 /* What: Rail Kicker Div Pointer. Why: The rail's heading reads as the same small kicker label as the page's. How: Its shared rule sits in the kicRowDiv region, and its own rule follows. */
+
 .raiKicDiv { /* What: Rail Kicker Div. Why: The rail's heading lines up with its buttons. How: This insets it like a button. */
 
 

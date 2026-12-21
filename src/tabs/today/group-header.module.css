@@ -599,6 +599,7 @@
 /* #region namConDiv */
 
 /* What: Name Conflict Div Pointer. Why: The name conflict bar shares its base, leave, and reduced-motion rules with the merge confirm bar. How: Those rules sit in the merConDiv region, and the rule below only tints this bar's warning look. */
+
 .namConDiv { /* What: Name Conflict Div. Why: A rename that collides with an existing name has nothing to confirm, only an error to fix. How: This recolors the same bar in warm tones. */
 
 
