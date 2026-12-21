@@ -2451,6 +2451,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			onStaDraFun : () => emlTouObj.set( { draActBoo : true } ),                           // What: On Start Drag Function. Why: Dragging should hide the mini-tour coach for the gesture's own duration, since its tooltip card can sit right over the row being dragged. How: This publishes draActBoo : true onto the shared tour bus, a harmless no-op when no tour is mounted.
 			scrConEle   : maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ), // What: Scroll Container Element. Why: Dragging near an edge should auto-scroll the real scroll container. How: This passes the nearest appConMai hook ancestor.
 
+
 		} );
 
 
