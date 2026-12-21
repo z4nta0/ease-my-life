@@ -102,6 +102,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A cancelled tutorial card's Cancel button unmounts with its actions area, and focus must land on what takes its place. How: This is called by the Cancel button, naming the card's own undo check or the nearest control that stays.
 
 
+
 	const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: A click on the card itself, outside its own buttons, should start or un-resolve this tutorial, unless it is currently blocked. How: This checks the actions-area exclusion and the blocked guard first, then dispatches to onUncCarFun or onPlaCarFun based on tutDonBoo.
 
 

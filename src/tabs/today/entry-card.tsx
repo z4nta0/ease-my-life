@@ -529,6 +529,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 		const neeAttBoo = !tutDonBoo && ONB_CHE_OBJ.reaPicFun( staAppObj ) === 0; // What: Needs Attention Boolean. Why: A tutorial card should ask for attention while no real picker exists yet. How: This is true only while this card is unresolved and no real picker exists yet.
 
 
+
 		return (
 
 
@@ -575,7 +576,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				entRcdObj={ entRcdObj }
 				hooNamStr='todCarArt daoCarArt'
 				metClaStr={` ${ cssModObj.carMetDiv }   ${ cssModObj.carMetDivDayoff } `}
-				namTexStr={ entRcdObj.cardText || 'Enjoy your day off' }
 
 				metRowEle={ // What: Meta Row Element. Why: A day-off row's meta slot holds its own truncatable title. How: This wraps the title in an InfTipCom that shows its tooltip only when the text is truncated.
 
@@ -595,6 +595,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 				}
+
+				namTexStr={ entRcdObj.cardText || 'Enjoy your day off' }
 
 				onGriDowFun={ onGriDowFun }
 				onPlaCliFun={ onPlaCliFun }
@@ -652,9 +654,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				entRcdObj={ entRcdObj }
 				hooNamStr='todCarArt chrCarArt'
 				metClaStr={ cssModObj.carMetDiv }
-				namTexStr='No eligible items for today'
-
 				metRowEle={ <span>{ picRcdObj.name }</span> } // What: Meta Row Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name.
+				namTexStr='No eligible items for today'
 
 				onGriDowFun={ onGriDowFun }
 				onPlaCliFun={ onPlaCliFun }

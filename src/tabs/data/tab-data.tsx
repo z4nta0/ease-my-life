@@ -574,9 +574,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	// #region Picker Draft
 
-	const canFocRef = React.useRef( false );                 // What: Cancel Focus Reference. Why: Focus should return to "Create Picker" only after a cancel, not whenever the draft goes away. How: This is set true by canNewFun and cleared by the focus effect below.
+	const canFocRef = React.useRef( false );                      // What: Cancel Focus Reference. Why: Focus should return to "Create Picker" only after a cancel, not whenever the draft goes away. How: This is set true by canNewFun and cleared by the focus effect below.
 	const falFocRef = React.useRef< HTMLElement | null >( null ); // What: Fallback Focus Reference. Why: When none of the named controls is drawn after a draft closes, focus needs the control nearest the one that closed it. How: This is set by canNewFun and savNewFun before the draft goes, and read by the focus effect below.
-	const savFocRef = React.useRef< string | null >( null ); // What: Save Focus Reference. Why: Focus should land on the new card's header button only after a save, and the effect needs to know which card. How: This holds the saved picker's ID, set by savNewFun and cleared by the focus effect below.
+	const savFocRef = React.useRef< string | null >( null );      // What: Save Focus Reference. Why: Focus should land on the new card's header button only after a save, and the effect needs to know which card. How: This holds the saved picker's ID, set by savNewFun and cleared by the focus effect below.
 
 
 
@@ -792,6 +792,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		canFocRef.current = true; // What: Cancel Flag Set. Why: The focus effect should move focus back to "Create Picker" only after a cancel. How: This sets the flag the effect reads once the draft has gone.
 
+
 		resDraFun(); // What: Reset Draft Call. Why: The draft card, its items, and its Items-open state must all go once cancelled. How: This calls resDraFun.
 
 
@@ -960,10 +961,10 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 			() => savIdeStr ? document.querySelector< HTMLElement >( `[data-picker-row-identifier="${ savIdeStr }"] [data-element-name-hook~="catHeaBut"]` ) : null, // What: New Card Lookup. Why: After a save, the keyboard user lands on the card that was just created. How: This finds its header button by the picker's ID and its hook, or nothing after a cancel.
-			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' ),                                                                       // What: Create Button Lookup. Why: The keyboard user keeps their place at the control that started the draft. How: This finds the button, absent while the Type filter hides it.
-			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ),                                              // What: Chosen Show Tab Lookup. Why: The Show row's chosen tab is a stable place on this tab. How: This finds the tab marked as chosen.
-			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="typFilDiv"] [aria-selected="true"]' ),                                                 // What: Chosen Type Pill Lookup. Why: The Type rail's chosen pill is another stable place on this tab. How: This finds the pill marked as selected.
-			() => falFocRef.current?.isConnected ? falFocRef.current : null                                                                                                // What: Nearest Control Lookup. Why: Focus must never fall to the page, so the control nearest the closed one is the last choice. How: This returns the control found before the draft closed, while it is still on the page.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' ),                                                                  // What: Create Button Lookup. Why: The keyboard user keeps their place at the control that started the draft. How: This finds the button, absent while the Type filter hides it.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ),                                          // What: Chosen Show Tab Lookup. Why: The Show row's chosen tab is a stable place on this tab. How: This finds the tab marked as chosen.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="typFilDiv"] [aria-selected="true"]' ),                                           // What: Chosen Type Pill Lookup. Why: The Type rail's chosen pill is another stable place on this tab. How: This finds the pill marked as selected.
+			() => falFocRef.current?.isConnected ? falFocRef.current : null                                                                                          // What: Nearest Control Lookup. Why: Focus must never fall to the page, so the control nearest the closed one is the last choice. How: This returns the control found before the draft closed, while it is still on the page.
 
 
 		)()?.focus(); // What: Close Focus Call. Why: This is the handoff itself. How: This focuses the first drawn control the lookup found.
@@ -1410,11 +1411,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						entIteArr={ [ // What: Entry Item Array. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the Show row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
 
 
-							...modEntFun( exiModArr, filTypStr, allPicArr, setFilTypStr ), // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This spreads the entries modEntFun builds from exiModArr.
-
+							...modEntFun( exiModArr, filTypStr, allPicArr, setFilTypStr ),                                        // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This spreads the entries modEntFun builds from exiModArr.
 							...( conIteArr.length > 0 ? [ typEntFun( conIteArr.length, 'conditionals', 'Conditionals' ) ] : [] ), // What: Conditionals Entry Spread. Why: The "Conditionals" pill only shows once a conditional exists. How: This spreads in one entry from typEntFun, or nothing.
-
-							typEntFun( remCouNum, 'reminders', 'Reminders' ), // What: Reminders Entry Call. Why: The "Reminders" pill shows whenever the Type row does. How: This is one entry for the Reminders section, built by typEntFun.
+							typEntFun( remCouNum, 'reminders', 'Reminders' ),                                                     // What: Reminders Entry Call. Why: The "Reminders" pill shows whenever the Type row does. How: This is one entry for the Reminders section, built by typEntFun.
 
 
 						]
@@ -1484,6 +1483,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 					<span className={ cssModObj.filLabSpa }>Show</span>{ /* What: Filter Label Span Element. Why: The row needs its own literal name. How: This renders the literal text "Show". */ }
 
 
+
 					<div
 						key={ filGroStr + '|' + filTypStr }
 						ref={ scoRowRef }
@@ -1510,6 +1510,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 						) }
+
+
 
 						{ shoEntArr // What: Show Box Source. Why: The Show row's own boxes and its first-card logic must come from the same entries, so the boxes read shoEntArr instead of rebuilding it. How: This filters the pinned "All" entry out below, then maps each remaining entry to one box.
 							.filter( ( scoEntObj ) => scoEntObj.scoStr !== 'all' ) // What: Pinned All Filter Call. Why: The "All" box renders on its own above, so its entry is left out of this list. How: This keeps every entry whose scoStr isn't 'all'.

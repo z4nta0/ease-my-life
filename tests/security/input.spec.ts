@@ -98,6 +98,7 @@ async function addConFun ( curPagObj : Page, conNamStr : string, carTexStr? : st
 
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
 
+
 	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( conNamStr ); // What: Name Fill Call. Why: A conditional needs a name to be saved. How: This types conNamStr.
@@ -256,7 +257,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
-
 	await polSetFun( curPagObj ); // What: Policy Setup Call. Why: The page has to load under the policy. How: This adds the headers and the violation listener.
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Each flow starts on the fixed day. How: This opens the backup.
@@ -330,6 +330,8 @@ test( 'a holiday name typed as markup shows as text', async ( { page : curPagObj
 
 
 } );
+
+
 
 test( 'a conditional name typed as markup shows as text', async ( { page : curPagObj } ) => { // What: Conditional Name Test. Why: A conditional's name shows again in its Data tab row. How: This adds a conditional on Data, saves it, and checks the name shows as text.
 
@@ -427,6 +429,7 @@ test( 'a group name typed as markup in the picker controls shows as text', async
 
 	const carSecLoc = await opeDapFun( curPagObj ); // What: Card Section Locator. Why: The first picker is regrouped, and its group lives in the controls. How: This opens the Data tab, then the first picker's card and controls, and hands back the section.
 
+
 	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own pill. How: This opens the inline field.
 
 	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"] input[aria-label="Group name"]' ).fill( INJ_PAY_STR ); // What: Group Fill Call. Why: The payload is typed where a group's name goes. How: This fills the field.
@@ -451,7 +454,6 @@ test( 'a new group name typed as markup in the picker form shows as text', async
 
 	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: The form lives on the Pickers tab. How: This switches to it.
 
-
 	await crePicFun( curPagObj, 'Markup Group Picker', [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as a new group, adds two items, and creates the picker.
 
 
@@ -469,7 +471,6 @@ test( 'an item name typed as markup on the Pickers item card shows as text', asy
 
 
 	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: Pool items are on the Pickers tab. How: This switches to it.
-
 
 	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]' ).first().click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
 
