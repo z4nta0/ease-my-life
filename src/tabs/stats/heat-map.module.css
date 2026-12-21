@@ -86,7 +86,6 @@
 
 
 }
-
 .hetLegDiv .hetCelIta { /* What: Heat Cell Italic In Heat Legend Div. Why: The sample cells are fixed-size swatches. How: This sizes them at the base rhythm step without stretching. */
 
 
@@ -97,7 +96,6 @@
 
 
 }
-
 .hetCelIta--level0,
 .hetCelBut--level0 { /* What: Heat Cell Italic And Button Level 0. Why: A day with nothing done stays on the faint track color. How: This sets that color. */
 

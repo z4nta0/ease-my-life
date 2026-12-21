@@ -2174,7 +2174,6 @@
 
 
 }
-
 .onbGenSpa { /* What: Onboarding Generate Span. Why: The onboarding card's "Generate your list" stand-in is the card's compact main action. How: This drops its height one rhythm step, shrinks its padding and gap, and fills it with the text color. */
 
 
@@ -2195,7 +2194,6 @@
 
 
 }
-
 .onbGenSpa[aria-disabled='true'],
 .genLisSpa[aria-disabled='true'] { /* What: Disabled Onboarding Generate Span And Generate List Span. Why: The stand-in should read as unavailable. How: This dims it and drops the pointer cursor, keying off the aria-disabled its info tip sets. */
 
