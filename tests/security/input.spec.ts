@@ -408,8 +408,7 @@ test( 'a group name typed as markup in the Today header shows as text', async ( 
 
 
 	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click();                                        // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
 
 	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
 
@@ -436,8 +435,7 @@ test( 'a group name typed as markup in the picker controls shows as text', async
 
 	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"] input[aria-label="Group name"]' ).fill( INJ_PAY_STR ); // What: Group Fill Call. Why: The payload is typed where a group's name goes. How: This fills the field.
 
-	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'Create group' } ).click(); // What: Group Create Click. Why: The new group is chosen for the picker. How: This confirms it.
-
+	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'Create group' } ).click();       // What: Group Create Click. Why: The new group is chosen for the picker. How: This confirms it.
 	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
 
 

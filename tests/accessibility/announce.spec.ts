@@ -227,8 +227,7 @@ test( 'a saved picker edit is announced and focus moves to its heading', async (
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The edit button lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
 
-	await curPagObj.locator( '[data-element-name-hook~="picEdiBut"]' ).click(); // What: Edit Open Call. Why: The edit form opens from the picker's own button. How: This presses it.
-
+	await curPagObj.locator( '[data-element-name-hook~="picEdiBut"]' ).click();                                                        // What: Edit Open Call. Why: The edit form opens from the picker's own button. How: This presses it.
 	await curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Edit Save Click Call. Why: Saving closes the form. How: This presses "Save" with the details as they were.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' );             // What: Saved Announcement Assertion. Why: The shared region announces the save. How: This checks it holds the note.
@@ -256,8 +255,7 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 
 	await draCarLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Announced Draft' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
 
-	await draCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).first().click(); // What: Group Choice Call. Why: A picker needs a group before its items. How: This picks the first existing group.
-
+	await draCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).first().click();                                                     // What: Group Choice Call. Why: A picker needs a group before its items. How: This picks the first existing group.
 	await draCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click Call. Why: The Items section has to open before a draft can save. How: This presses "Add Items".
 
 	await addIteFun( curPagObj, draCarLoc, 'rowAddBut', [ 'Draft Item A', 'Draft Item B' ] ); // What: Item Add Call. Why: A draft needs two items. How: This adds each in turn through the draft's rows.
@@ -367,8 +365,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 
 
 
-	await remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first reminder's row.
-
+	await remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first reminder's row.
 	await remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
@@ -384,8 +381,7 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
-	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first conditional's row.
-
+	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first conditional's row.
 	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
@@ -432,8 +428,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 
 
 
-	await picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first item's row.
-
+	await picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first item's row.
 	await picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.

@@ -263,8 +263,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 
 	await newPilLoc.focus();                   // What: Pill Focus Call. Why: A keyboard user reaches the pill by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Pill Press Call. Why: The inline create control opens in its place. How: This presses Enter on it.
-
+	await curPagObj.keyboard.press( 'Enter' );                                // What: Pill Press Call. Why: The inline create control opens in its place. How: This presses Enter on it.
 	await picCarLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape discards the typed text and closes the create control. How: This presses Escape in the input.
 
 	await expect( newPilLoc ).toBeFocused(); // What: Pill Focus Assertion. Why: The input left the page, so focus returns to the pill that takes its place. How: This checks the pill holds it.

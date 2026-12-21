@@ -982,8 +982,7 @@ async function opeTouFun ( curPagObj : Page ) : Promise< void > {
 
 
 	await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This presses "Replay Tour" in Settings.
-
-	await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click(); // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
+	await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click();    // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
 
 	await curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
 
