@@ -162,7 +162,6 @@
 
 }
 
-
 .catCouSpa { /* What: Category Count Span. Why: The section's counts read as small mono metadata under the name. How: This sets the count pieces on one baseline in muted mono type. */
 
 
@@ -283,6 +282,7 @@
 
 }
 
+
 /* #region chvDisSpa */
 
 /* What: Chevron Disclosure Span Pointer. Why: The toggle's chevron turns and eases like the section header's. How: Its rules sit in the chvDisSpa region above, in the catHeaBut region. */
@@ -306,6 +306,7 @@
 }
 
 /* #endregion togLabSpa */
+
 
 
 .togSumSpa { /* What: Toggle Summary Span. Why: A closed toggle says how much it hides. How: This sets the count in small muted mono type. */

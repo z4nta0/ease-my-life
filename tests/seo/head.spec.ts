@@ -285,7 +285,7 @@ async function chePreFun ( reqCotObj : APIRequestContext, heaRowObj : ( typeof P
 	const expImaStr = `${ LIV_URL_STR }${ OPG_IMA_STR }`;                                              // What: Expected Image String. Why: The card shows the app's preview image. How: This is its absolute address.
 
 
-	expect( SOC_KEY_ARR.filter( ( socKeyStr ) => !socTagObj[ socKeyStr ] ) ).toEqual( [] );                                                                           // What: Complete Tags Assertion. Why: An app shows a bare link when a tag it needs is missing. How: This lists any required tag the page lacks.
+	expect( SOC_KEY_ARR.filter( ( socKeyStr ) => !socTagObj[ socKeyStr ] ) ).toEqual( [] );                                                                            // What: Complete Tags Assertion. Why: An app shows a bare link when a tag it needs is missing. How: This lists any required tag the page lacks.
 	expect( [ socTagObj[ 'og:url' ], socTagObj[ 'og:image' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ heaRowObj.canStr, expImaStr, expImaStr ] );                  // What: Address Assertion. Why: Scrapers need absolute HTTPS addresses for the page and its image. How: This checks each against the page's own address and the shared image.
 	expect( [ socTagObj[ 'og:description' ], socTagObj[ 'twitter:description' ] ] ).toEqual( [ heaRowObj.desStr, heaRowObj.desStr ] );                                 // What: Description Assertion. Why: The card's summary matches the page's own description. How: This checks both copies against the row's text.
 	expect( socTagObj[ 'twitter:image:alt' ] ).toBe( socTagObj[ 'og:image:alt' ] );                                                                                    // What: Image Text Assertion. Why: The image's alternative text reads the same under Open Graph and Twitter. How: This checks the two match.
@@ -587,7 +587,7 @@ test( 'the link preview image is 1,200x630 and under 300 KB', async ( { request 
 
 
 	const imaResObj = await reqCotObj.get( `${ PRE_URL_STR }/${ OPG_IMA_STR }` ); // What: Image Response Object. Why: The image has to exist where the tags point. How: This fetches it from the build.
-	const imaBufObj = await imaResObj.body();                                          // What: Image Buffer Object. Why: The image's size is read from its bytes. How: This reads them.
+	const imaBufObj = await imaResObj.body();                                     // What: Image Buffer Object. Why: The image's size is read from its bytes. How: This reads them.
 
 
 	expect( imaResObj.headers()[ 'content-type' ] ).toBe( 'image/png' ); // What: Image Type Assertion. Why: A missing image falls through to the app's HTML. How: This checks the file is served as a PNG.

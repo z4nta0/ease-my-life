@@ -188,7 +188,6 @@
 
 
 }
-
 .addMesPar[data-banner-leave-active] { /* What: Leaving Added Message Paragraph. Why: A note that has timed out should ease away rather than vanish. How: This plays the addMesParCloseFadeOut leave on the accelerating curve once the message clears, and lets clicks pass through while it goes. */
 
 
@@ -207,7 +206,6 @@
 
 
 	}
-
 	.addMesPar[data-banner-leave-active] { /* What: Still Leaving Added Message Paragraph. Why: The note should simply go, yet its leave still has to end for the note to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
 
 

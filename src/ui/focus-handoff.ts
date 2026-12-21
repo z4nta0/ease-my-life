@@ -33,7 +33,7 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
 
 // #region Types
 
-type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null );                                                                  // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
+type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null );                                                                           // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
 type TrgMapTyp = { getFun : ( rowKeyStr : string ) => () => HTMLElement | null, setFun : ( rowKeyStr : string ) => ( curRefEle : HTMLElement | null ) => void }; // What: Trigger Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
 
 // #endregion Types
@@ -139,7 +139,9 @@ const neaUsaFun = ( oriCurEle : HTMLElement ) : HTMLElement | null => { // What:
 
 	} );
 
+
 	const oriIndNum = usaEleArr.indexOf( oriCurEle ); // What: Origin Index Number. Why: The neighbors are counted from oriCurEle's own place. How: This reads oriCurEle's position in usaEleArr.
+
 
 
 	return usaEleArr[ oriIndNum + 1 ] ?? usaEleArr[ oriIndNum - 1 ] ?? null; // What: Nearest Return. Why: Focus prefers the control after oriCurEle, then the one before it. How: This returns the next control, else the previous, else null.
@@ -186,6 +188,7 @@ const undTarFun = ( canButEle : HTMLElement ) : ( () => HTMLElement | null ) => 
 	const falCurEle = neaUsaFun( canButEle );         // What: Fallback Current Element. Why: Focus needs a landing place if the card goes away. How: This reads the control nearest the button before it unmounts.
 
 
+
 	return firTarFun( // What: Lookup Return. Why: The request tries the undo check first and the fallback second. How: This combines both candidates in that order.
 
 
@@ -207,7 +210,6 @@ const undTarFun = ( canButEle : HTMLElement ) : ( () => HTMLElement | null ) => 
 // #region Hooks
 
 type FocPenTyp = { staNum : number, tarAny : FocTarTyp }; // What: Focus Pending Type. Why: A pending request needs the control to focus and when it was made. How: This types the one request useFocHanFun holds.
-
 
 // #region useFocHanFun
 
@@ -327,7 +329,7 @@ function useTrgMapFun () : TrgMapTyp {
 	return { // What: Trigger Map Return. Why: A row needs a way to record its control and a way to look it up. How: This returns both functions over the same map.
 
 
-		getFun : ( rowKeyStr ) => () => trgRowMap.get( rowKeyStr ) ?? null,           // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
+		getFun : ( rowKeyStr ) => () => trgRowMap.get( rowKeyStr ) ?? null,                   // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
 		setFun : ( rowKeyStr ) => ( curRefEle ) => { trgRowMap.set( rowKeyStr, curRefEle ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
 
 
