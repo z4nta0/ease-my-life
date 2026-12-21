@@ -528,6 +528,7 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 	const uidValStr = await creUplFun( curPagObj, emaAdrStr ); // What: Cloud Copy Upload Call. Why: Only a signed-in paid device has a cloud copy, it must exist before it's deleted, and the copy is checked by the account's ID. How: This creates the paid account, writes the backup, opens the app, signs in, and waits for the upload.
 	const manUrlStr = manUrlFun( uidValStr );                  // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
+
 	expect( ( await ownFetFun( manUrlStr ) ).status ).toBe( 200 ); // What: Copy Exists Assertion. Why: The deletion has something to delete. How: This expects the manifest found.
 
 	// #endregion Cloud Copy Setup

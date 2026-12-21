@@ -218,6 +218,7 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 					ariSubStr={ ariSubStr }
 					claModObj={ cssModObj }
 					isaDonBoo={ !!entRcdObj.done }
+
 					onTogCheFun={ () => onTogDonFun( entRcdObj ) } // What: On Toggle Check Function. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
 				/> // What: Check Button Component. Why: Outside Edit Mode, the row needs its own working done-toggle checkbox. How: This renders the shared check button with this module's classes.
 
@@ -540,14 +541,15 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				extClaStr={ ` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } ` }
 				metLabStr={ picRcdObj.name! } // What: Meta Label String. Why: The card's meta line names the sample picker it teaches. How: This passes the picker's name. // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
 				neeAttBoo={ neeAttBoo }
-				onCanCarFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
-				onPlaCarFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: On Play Card Function. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
-				onUncCarFun={ () => onUncTutFun( picRcdObj.id ) } // What: On Uncheck Card Function. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
 				timEstStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time Estimate String. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
 				tutDonBoo={ tutDonBoo }
 				tutKinStr='tutorial'
 				tutLabStr={ picRcdObj.name! } // What: Tutorial Label String. Why: The tutorial card is titled by the sample picker it teaches. How: This passes the picker's name. // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
 				tutNamEle={ <>Set up a { picRcdObj.name } picker</> }
+
+				onCanCarFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
+				onPlaCarFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: On Play Card Function. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
+				onUncCarFun={ () => onUncTutFun( picRcdObj.id ) } // What: On Uncheck Card Function. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
 			/> // What: Tutorial Card Component. Why: A mini-tour launcher card renders through the shared tutorial card, with no item, re-roll, or skip of its own. How: This renders TutCarCom with this module's classes and the sample picker's own wording and handlers.
 
 
