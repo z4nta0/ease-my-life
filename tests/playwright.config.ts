@@ -122,7 +122,6 @@ const proBuiFun = ( suiNamStr : string, timValNum : number, basUrlStr? : string 
 // #endregion proBuiFun
 
 
-
 const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playwright reads its whole setup from this file's default export. How: This holds the shared page settings, the suites' projects, the reporters, and the servers.
 
 
