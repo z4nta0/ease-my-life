@@ -424,9 +424,9 @@ type PagStaTyp = { namStr : string, prpFun : ( curPagObj : Page ) => Promise< vo
 const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as they open, and the expanded states most likely to crowd, are measured. How: Each row is one state.
 
 
-	{ namStr : 'today',        prpFun : nooPrpFun, tabStr : 'today' },    // What: Today State. Why: The daily list is the main screen. How: This measures Today as it opens.
-	{ namStr : 'pickers',      prpFun : nooPrpFun, tabStr : 'picker' },   // What: Pickers State. Why: The picker view packs controls and a pool. How: This measures Pickers as it opens.
-	{ namStr : 'stats',        prpFun : nooPrpFun, tabStr : 'stats' },    // What: Stats State. Why: Stats holds wide cards and a heatmap. How: This measures Stats as it opens.
+	{ namStr : 'today',        prpFun : nooPrpFun, tabStr : 'today'    }, // What: Today State. Why: The daily list is the main screen. How: This measures Today as it opens.
+	{ namStr : 'pickers',      prpFun : nooPrpFun, tabStr : 'picker'   }, // What: Pickers State. Why: The picker view packs controls and a pool. How: This measures Pickers as it opens.
+	{ namStr : 'stats',        prpFun : nooPrpFun, tabStr : 'stats'    }, // What: Stats State. Why: Stats holds wide cards and a heatmap. How: This measures Stats as it opens.
 	{ namStr : 'settings',     prpFun : nooPrpFun, tabStr : 'settings' }, // What: Settings State. Why: Settings holds the option rows. How: This measures Settings as it opens.
 
 	{ // What: Today Editor State. Why: The inline item editor crowds a card. How: This opens the first card's editor.

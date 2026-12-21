@@ -411,6 +411,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 		creFocRef.current = false; // What: Created Flag Clear. Why: The focus move happens once per create. How: This resets the flag.
 
+
 		document.querySelector< HTMLElement >( '[data-element-name-hook~="picTitHea"]' )?.focus(); // What: Heading Focus Call. Why: A screen reader announces the new picker's name when focus lands on its heading. How: This focuses the picker view's heading, found by its hook; the heading takes tabIndex -1 so script can focus it.
 
 

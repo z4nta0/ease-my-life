@@ -171,8 +171,8 @@ function isaStaFun () : boolean {
 	try { // What: Is-A Standalone Try. Why: window.matchMedia is not guaranteed to exist in every environment this code might run in. How: This wraps the three checks and their combination below, falling back to false in its own catch.
 
 
-		const disStaBoo = window.matchMedia( '(display-mode: standalone)' ).matches; // What: Display Standalone Boolean. Why: This is the standard, spec-defined way a PWA can tell it is running installed. How: This reads the current match state of the 'display-mode: standalone' media query.
 		const disFulBoo = window.matchMedia( '(display-mode: fullscreen)' ).matches; // What: Display Fullscreen Boolean. Why: Some installed configurations report as fullscreen display-mode instead of standalone. How: This reads the current match state of the 'display-mode: fullscreen' media query.
+		const disStaBoo = window.matchMedia( '(display-mode: standalone)' ).matches; // What: Display Standalone Boolean. Why: This is the standard, spec-defined way a PWA can tell it is running installed. How: This reads the current match state of the 'display-mode: standalone' media query.
 		const navStaBoo = window.navigator.standalone === true;                      // What: Navigator Standalone Boolean. Why: Safari on iOS reports running installed through this legacy flag. How: This compares window.navigator.standalone against true directly.
 
 		const isaStaBoo = disStaBoo || disFulBoo || navStaBoo; // What: Is-A Standalone Boolean. Why: The result is one combined answer, true whenever any one of the three underlying checks holds. How: This ORs all three together.
