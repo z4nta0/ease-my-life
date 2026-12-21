@@ -373,7 +373,7 @@
 	overflow-x         : auto;
 	scroll-snap-type   : x mandatory;
 	scrollbar-width    : none;
-	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
+	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
 
 
 }
@@ -459,13 +459,13 @@
 	-webkit-mask-image : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	display            : flex;
 	flex-wrap          : wrap;
-	gap                : var( --spa-ver-m03 ) var( --spa-hor-m03 );                                                                                         /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
+	gap                : var( --spa-ver-m03 ) var( --spa-hor-m03 ); /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
 	mask-image         : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	min-width          : 0;
 	overflow-x         : auto;
-	padding-bottom     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	padding-bottom     : var( --spa-ver-m07 );                      /* Spacing Vertical Base Minus 7 ~= 2.035px */
 	scrollbar-width    : none;
-	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
+	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
 
 
 }
@@ -872,14 +872,14 @@
 	-webkit-mask-image : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	display            : flex;
 	flex-wrap          : nowrap;
-	gap                : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-	margin             : var( --spa-ver-m01 ) 0 var( --spa-ver-m05 );                                                                                       /* Spacing Vertical Base Minus 1 = 11px, Spacing Vertical Base Minus 5 ~= 3.572px */
+	gap                : var( --spa-hor-m03 );                        /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	margin             : var( --spa-ver-m01 ) 0 var( --spa-ver-m05 ); /* Spacing Vertical Base Minus 1 = 11px, Spacing Vertical Base Minus 5 ~= 3.572px */
 	mask-image         : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	min-width          : 0;
 	overflow-x         : auto;
-	padding-bottom     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	padding-bottom     : var( --spa-ver-m07 );                        /* Spacing Vertical Base Minus 7 ~= 2.035px */
 	scrollbar-width    : none;
-	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
+	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
 
 
 }

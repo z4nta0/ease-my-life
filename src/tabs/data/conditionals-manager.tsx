@@ -118,7 +118,7 @@ const CIS_OPT_ARR = [ // What: Conditional-Item-Sort Options Array. Why: ConManC
 	{ keyStr : 'range-asc',  labStr : 'Range (Low to High)' }, // What: Range Ascending Option. Why: Only an ease-up or ease-down conditional has a meaningful soonest/shortest band. How: This orders ease conditionals from shortest range to longest, other modes last.
 	{ keyStr : 'range-desc', labStr : 'Range (High to Low)' }, // What: Range Descending Option. Why: This is the reverse of the range sort. How: This orders ease conditionals from longest range to shortest, other modes still last.
 
-	...SOR_SHA_OBJ.actArr  // What: Active Options Spread. Why: Every conditional has its own active or inactive state. How: This spreads in the shared active pair.
+	...SOR_SHA_OBJ.actArr // What: Active Options Spread. Why: Every conditional has its own active or inactive state. How: This spreads in the shared active pair.
 
 
 ];
@@ -598,7 +598,6 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 		};
 
 
-
 		aniFinFun( draDroFun ); // What: Animated Finish Call. Why: The row must collapse before the draft is dropped. How: This calls aniFinFun with draDroFun.
 
 
@@ -844,7 +843,6 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 					<RowAddCom
 						addButRef={ trgMapObj.setFun( 'add' ) }
-
 						addLabStr='Add a conditional'
 						tutProBoo={ ONB_CHE_OBJ.tutProFun( staAppObj ) }
 

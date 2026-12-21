@@ -1021,7 +1021,6 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 							<RowAddCom
 								addButRef={ trgMapObj.setFun( 'add' ) }
-
 								addLabStr='New reminder'
 								touDisBoo
 								tutProBoo={ tutProBoo }
