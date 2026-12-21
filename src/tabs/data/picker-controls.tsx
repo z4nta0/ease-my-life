@@ -1146,7 +1146,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 				<SetLinCom
 					expPhrEle={ attConObj // What: Explanation Phrase Element. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
-						? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
+						? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>          // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
 						: <>picker <strong>will always run</strong>. Attach a conditional to add a trigger that can prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
 					}
 					setNamStr='Attach a conditional'

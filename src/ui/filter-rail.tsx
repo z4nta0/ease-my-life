@@ -249,6 +249,7 @@ function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook'
 
 				</button>
 
+
 				{ entIteArr.map( ( entCurObj ) => ( // What: Entry Pill Map. Why: Every choice needs its own selectable pill with its own count. How: This maps entIteArr to one tab-role button each, keyed by its own keyStr.
 
 
