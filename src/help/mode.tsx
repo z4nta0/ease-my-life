@@ -1029,6 +1029,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 				</mask>
 
+
 				<rect
 					className={ cssModObj.dimFilRec }
 
