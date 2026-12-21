@@ -722,6 +722,8 @@ function HeaCarCom ( { bigNumEle, capIcoEle, capTexStr, carClaStr, hooNamStr, is
 
 			<div className={ cssModObj.staLabDiv }>{ capTexStr }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders capTexStr. */ }
 
+
+
 			{ capIcoEle }{ /* What: Icon Expression. Why: The streak card needs a small glyph after its caption. How: This renders capIcoEle, which is nothing when none is given. */ }
 
 
