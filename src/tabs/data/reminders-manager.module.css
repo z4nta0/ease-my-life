@@ -50,7 +50,6 @@
 }
 
 
-
 /* #region catBodDiv */
 
 .catBodDiv { /* What: Category Body Div. Why: The section's contents sit on a slightly recessed panel below the header. How: This shades it under a hairline and hands the sort row its padding and divider. */
@@ -64,7 +63,6 @@
 
 
 }
-
 
 
 /* #region remMatDiv */
@@ -299,7 +297,6 @@
 
 }
 
-
 .fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right. How: This lays them out in a row that neither grows nor shrinks, pushed right. */
 
 
@@ -436,7 +433,6 @@
 
 
 }
-
 
 .rowIcoSpa { /* What: Row Icon Span. Why: Each row leads with an icon for its reminder's kind. How: This draws a small rounded tile tinted in the accent color. */
 

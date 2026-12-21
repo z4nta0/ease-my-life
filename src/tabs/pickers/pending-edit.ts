@@ -23,18 +23,26 @@
 
 // #region Helpers
 
-type PffArgTyp = {                                  // What: Pending Factory Function Argument Type. Why: Switching editors needs the open editor's state and the callbacks that change it. How: This lists the state and callbacks the factory reads.
-	cloNewFun : () => void;                         // What: Close New Function. Why: Switching away from an in-progress new item discards it rather than saving it. How: This starts the new item's closing animation in its 'cancel' shape.
-	curEdiStr : string | null;                      // What: Current Edit String. Why: Re-clicking the row already open must do nothing, and another open editor must close first. How: This is the ID of the item whose editor is open, or null.
-	hasNewBoo : boolean;                            // What: Has New Boolean. Why: An in-progress new item must close before another editor opens. How: This is true while the new-item form or draft is open.
-	opeEdiFun : ( tarIdeStr : string ) => void;     // What: Open Edit Function. Why: Once nothing is in the way, the requested editor opens. How: This opens the editor for the given item ID.
-	penEdiRef : React.RefObject< string | null >;   // What: Pending Edit Reference. Why: The requested edit must survive until the closing animation ends. How: This holds the item ID to reopen, consumed by opePenFun.
-	setEdiCloFun : ( ediCloBoo : boolean ) => void; // What: Set Edit Closing Function. Why: Closing the open editor plays its own out-animation. How: This flips the editor's closing flag.
+type PffArgTyp = { // What: Pending Factory Function Argument Type. Why: Switching editors needs the open editor's state and the callbacks that change it. How: This lists the state and callbacks the factory reads.
+
+
+	cloNewFun    : () => void;                       // What: Close New Function. Why: Switching away from an in-progress new item discards it rather than saving it. How: This starts the new item's closing animation in its 'cancel' shape.
+	curEdiStr    : string | null;                    // What: Current Edit String. Why: Re-clicking the row already open must do nothing, and another open editor must close first. How: This is the ID of the item whose editor is open, or null.
+	hasNewBoo    : boolean;                          // What: Has New Boolean. Why: An in-progress new item must close before another editor opens. How: This is true while the new-item form or draft is open.
+	opeEdiFun    : ( tarIdeStr : string ) => void;   // What: Open Edit Function. Why: Once nothing is in the way, the requested editor opens. How: This opens the editor for the given item ID.
+	penEdiRef    : React.RefObject< string | null >; // What: Pending Edit Reference. Why: The requested edit must survive until the closing animation ends. How: This holds the item ID to reopen, consumed by opePenFun.
+	setEdiCloFun : ( ediCloBoo : boolean ) => void;  // What: Set Edit Closing Function. Why: Closing the open editor plays its own out-animation. How: This flips the editor's closing flag.
+
+
 };
 
-type PffResTyp = {                                 // What: Pending Factory Function Result Type. Why: The factory hands back two functions that together switch editors. How: This lists the pair the factory returns.
-	opePenFun : () => void;                        // What: Open Pending Function. Why: A closing editor slot finishes by opening the edit requested meanwhile. How: This opens and clears the staged item ID.
-	staEdiFun : ( tarIdeStr : string ) => void;    // What: Start Edit Function. Why: A row's "Edit" button starts an edit from any state. How: This opens the editor directly or closes whatever is in the way first.
+type PffResTyp = { // What: Pending Factory Function Result Type. Why: The factory hands back two functions that together switch editors. How: This lists the pair the factory returns.
+
+
+	opePenFun : () => void;                     // What: Open Pending Function. Why: A closing editor slot finishes by opening the edit requested meanwhile. How: This opens and clears the staged item ID.
+	staEdiFun : ( tarIdeStr : string ) => void; // What: Start Edit Function. Why: A row's "Edit" button starts an edit from any state. How: This opens the editor directly or closes whatever is in the way first.
+
+
 };
 
 // #region penFacFun

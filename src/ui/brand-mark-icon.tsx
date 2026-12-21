@@ -161,6 +161,8 @@ function BraMarCom ( { claNamStr, cliIdeStr, isaHidBoo } : BmcProTyp ) : React.J
 
 			) }
 
+
+
 			<path
 				style={{
 					fill   : 'currentColor',

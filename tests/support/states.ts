@@ -108,7 +108,7 @@ const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The 
 
 
 				const oriIntFun = window.setInterval;               // What: Original Interval Function. Why: Short repeats must still run. How: This keeps the real setInterval.
-				const oriTimFun = window.setTimeout;               // What: Original Timer Function. Why: Short waits, such as an animation's own, must still run. How: This keeps the real setTimeout.
+				const oriTimFun = window.setTimeout;                // What: Original Timer Function. Why: Short waits, such as an animation's own, must still run. How: This keeps the real setTimeout.
 				const oriMedFun = window.matchMedia.bind( window ); // What: Original Media Function. Why: Every other media query must keep answering for real. How: This keeps the real matchMedia.
 
 
@@ -128,6 +128,7 @@ const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The 
 
 
 		}
+
 
 	}
 
@@ -257,7 +258,6 @@ async function addConFun ( curPagObj : Page ) : Promise< void > {
 	const catSecLoc = await opeConFun( curPagObj ); // What: Category Section Locator. Why: Every step works inside this one section's card. How: This opens the Conditionals card and finds it.
 
 
-
 	await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
 
 	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
@@ -303,10 +303,6 @@ async function opeAddFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion opeAddFun
-
-
-
-
 
 
 
@@ -454,7 +450,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them, and the first group's log holds reminder rows while the second's, the one left open, holds item rows. How: This sends the first two chips their click events directly, which works at any width and leaves the second group's log open, since the second click replaces the first.
 
 
-			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' );   // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' );  // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
 			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).nth( 1 ).dispatchEvent( 'click' ); // What: Second Chip Click Call. Why: The second group's log holds item rows. How: This sends its chip a click event.
 
 
@@ -603,6 +599,7 @@ async function opeImpFun ( curPagObj : Page ) : Promise< void > {
 
 
 	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export gives a real backup file to choose. How: This starts the export click and waits for the download together.
+
 
 	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( await dowFilObj.path() ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets the downloaded backup on the input.
 
@@ -1293,7 +1290,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Picker Form Conditional Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, turns the switch on, and waits for the rail.
 
 
-					await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
+			await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
 
 			await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
 
@@ -1426,6 +1423,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 		}
 
+
 	},
 
 	{ // What: Reminders Log Desktop State. Why: Only one group's Day Log opens at a time, so the Reminders group's log, with its reminder rows, is a look of its own beside the item log. How: This opens Today at 1,280px and opens the first group's log.
@@ -1446,6 +1444,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 
 		}
+
 
 	},
 
