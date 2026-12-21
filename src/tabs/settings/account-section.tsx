@@ -410,7 +410,6 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 		buyFocRef.current = document.activeElement === buyButRef.current; // What: Buy Focus Record. Why: The button disables while the checkout opens, which drops focus, so a press that held it must give it back. How: This records whether the button held focus when pressed.
 
 
-
 		setBuyActBoo( true ); // What: Busy Mark. Why: A second click mustn't open a second checkout. How: This disables the button.
 
 		void accSynObj.buySynFun().finally( () => setBuyActBoo( false ) ); // What: Checkout Start Call. Why: The checkout opens on Polar's page, or fails with a message. How: This starts it and clears the mark once it settles.
@@ -424,7 +423,6 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 		nowPenRef.current = { focBoo : document.activeElement === nowButRef.current, seeBoo : false }; // What: Press Record. Why: The effect below needs to know a sync was asked for and whether the button held focus. How: This stores both.
-
 
 
 		accSynObj.synNowFun(); // What: Sync Call. Why: The press syncs at once. How: This runs one.
