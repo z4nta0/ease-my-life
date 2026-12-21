@@ -231,7 +231,9 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 			if ( keyCloRef.current ) reqFocFun( namButRef ); // What: Rename Button Focus Request. Why: The focused field unmounts with this close, so focus must move to the rename button that replaces it when Enter or Escape ended it. How: This asks for focus on that button once it mounts, and skips a close that a pointer blur started.
 
 
+
 			keyCloRef.current = false; // What: Key Close Clear. Why: A later pointer close must not inherit this key close. How: This resets keyCloRef.
+
 
 
 			if ( chaValBoo ) onRenGroFun!( newValStr! ); // What: Commit Branch. Why: A real, confirmed change needs to actually rename the group. How: This calls onRenGroFun with newValStr. // What: Non-Null Note. Why: GroHeaCom expects onRenGroFun whenever ediModBoo is true, which is when the rename field can open, and a real change comes with its new name. How: The ! tells TypeScript both are set here.
