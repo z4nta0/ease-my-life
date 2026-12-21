@@ -611,7 +611,6 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const titHeaRef = React.useRef< HTMLHeadingElement | null >( null ); // What: Title Heading Reference. Why: The focus effect below needs the picker's heading element. How: This is attached to the heading and holds it while the view shows.
 
 
-
 	React.useEffect( () => { // What: Saved Edit Focus Effect. Why: The edit form disappears on save, so focus must land on what replaces it instead of falling to the page. How: This focuses the picker's heading once the form has closed after a save.
 
 

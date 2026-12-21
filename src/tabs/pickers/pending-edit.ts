@@ -84,7 +84,6 @@ type PffResTyp = { // What: Pending Factory Function Result Type. Why: The facto
 const penFacFun = ( { cloNewFun, curEdiStr, hasNewBoo, opeEdiFun, penEdiRef, setEdiCloFun } : PffArgTyp ) : PffResTyp => { // What: Pending Factory Function. Why: Editor switching is written once, over whatever state the factory is given. How: This closes over the caller's state and callbacks and returns the pair.
 
 
-
 	// #region opePenFun
 
 	/**

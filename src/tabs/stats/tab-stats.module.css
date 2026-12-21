@@ -447,7 +447,6 @@
 /* What: Filter Label Span Pointer. Why: The Range row's label is set in the same quiet mono type as the Show row's. How: Its rule is written once, in the filRowDiv region above. */
 
 
-
 /* #region ranPilDiv */
 
 .ranPilDiv { /* What: Range Pills Div. Why: The range pills wrap on a wide app and scroll sideways with faded edges on a narrow one. How: This lays them out in a wrapping flex row, with its scrollbar hidden and its edges masked, and eases each fade in as it returns. */

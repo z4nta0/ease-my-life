@@ -85,7 +85,6 @@ const CHR_ROW_ARR = [ // What: Chrome Row Array. Why: Both the lookup of live ch
 	{ priNum : 2, selStr : '[data-element-name-hook~="ediBanDiv"]', sidStr : 'top'  }  // What: Edit Mode Banner Entry. Why: The Edit Mode banner stays pinned above the scrolling list. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
 
 
-
 ];
 
 // #endregion CHR_ROW_ARR
