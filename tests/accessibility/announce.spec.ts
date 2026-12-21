@@ -59,7 +59,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 const ADD_LOC_STR = '[class*="todLisDiv"] > [role="status"]'; // What: Added Locator String. Why: The reminder form's note sits in its own classless region at the top of the Reminders list. How: This matches that status region by its place in the list.
 const ALE_LOC_STR = '[class*="supAleSpa"]';                   // What: Alert Locator String. Why: The tab holds other alert and status regions, so the form's own is found by its class. How: This matches the alert region's module class, which the dev server keeps in the hashed name.
-const LIV_LOC_STR = '.livRegDiv';                              // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
+const LIV_LOC_STR = '.livRegDiv';                             // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
 const STA_LOC_STR = '[class*="senStaSpa"]';                   // What: Status Locator String. Why: The sent note's region sits in the support row, beside the tab's other status regions. How: This matches its module class.
 
 // #endregion Constants
@@ -183,7 +183,7 @@ test( "the reminder form's status region is empty on load and fills once a remin
 
 	await addRemFun( curPagObj, 'Announced Reminder' ); // What: Reminder Add Call. Why: The note shows once the reminder is added. How: This adds the reminder through the quick-add form.
 
-	await expect( curPagObj.locator( ADD_LOC_STR ) ).not.toBeEmpty();                                // What: Filled Region Assertion. Why: The region announces where the reminder went. How: This checks it now holds the note.
+	await expect( curPagObj.locator( ADD_LOC_STR ) ).not.toBeEmpty();                           // What: Filled Region Assertion. Why: The region announces where the reminder went. How: This checks it now holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: Focus never falls to the page as the quick-add form closes. How: This checks the "Add a Reminder" button holds focus.
 
 
@@ -196,7 +196,7 @@ test( 'the shared live region is in the page and empty on load', async ( { page 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The region has to be there from a normal launch. How: This loads the backup and opens the app.
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveCount( 1 );                  // What: One Region Assertion. Why: Two regions would announce twice. How: This checks exactly one is there.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveCount( 1 );                    // What: One Region Assertion. Why: Two regions would announce twice. How: This checks exactly one is there.
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveAttribute( 'role', 'status' ); // What: Region Role Assertion. Why: The region has to announce politely. How: This checks its role.
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toBeEmpty();                         // What: Empty Region Assertion. Why: Nothing has been announced yet. How: This checks it holds no text.
 
@@ -216,7 +216,7 @@ test( 'a created picker is announced and focus moves to its heading', async ( { 
 
 
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' );                         // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' );           // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused();             // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the new picker's heading holds it.
 
 
@@ -234,7 +234,7 @@ test( 'a saved picker edit is announced and focus moves to its heading', async (
 	await curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Edit Save Click Call. Why: Saving closes the form. How: This presses "Save" with the details as they were.
 
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' );                   // What: Saved Announcement Assertion. Why: The shared region announces the save. How: This checks it holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' );             // What: Saved Announcement Assertion. Why: The shared region announces the save. How: This checks it holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused();     // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the picker's heading holds it.
 
 
@@ -270,7 +270,7 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 
 
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' ); // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' );                                                     // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="catHeaBut"]' ).filter( { hasText : 'Announced Draft' } ) ).toBeFocused(); // What: Card Focus Assertion. Why: Focus never falls to the page as the draft closes. How: This checks the new card's header button holds it.
 
 
@@ -299,20 +299,30 @@ test( 'a copied address is announced through the shared live region', async ( { 
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The copy button shows after a failed send. How: This opens the form.
 
+
 	await curPagObj.evaluate( () => { // What: Clipboard Fake Call. Why: The copy has to succeed for the note to show, whatever the engine's clipboard permissions. How: This replaces the page's clipboard with an object whose write always succeeds.
 
 
-		Object.defineProperty( navigator, 'clipboard', { configurable : true, value : { writeText : () => Promise.resolve() } } ); // What: Clipboard Define Call. Why: The app writes the address through this call. How: This swaps in the fake.
+		Object.defineProperty( navigator, 'clipboard', { // What: Clipboard Define Call. Why: The app writes the address through this call. How: This swaps in the fake.
+
+
+			configurable : true,                                   // What: Configurable Boolean. Why: The fake has to replace the browser's own clipboard property. How: This lets the definition overwrite it.
+			value        : { writeText : () => Promise.resolve() } // What: Value Object. Why: The copy only needs a write that succeeds. How: This holds a writeText that resolves at once.
+
+
+		} );
 
 
 	} );
+
+
 
 	await senFilFun( curPagObj, 0 ); // What: Failed Send Call. Why: The copy button only shows beside the fallback note. How: This sends with the connection dropped.
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Copy address' } ).click(); // What: Copy Click Call. Why: The copy is what gets announced. How: This presses the button.
 
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Address copied.' );                                       // What: Copied Announcement Assertion. Why: The shared region announces the copy. How: This checks it holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Address copied.' );                 // What: Copied Announcement Assertion. Why: The shared region announces the copy. How: This checks it holds the note.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Copied' } ) ).toBeFocused(); // What: Copy Focus Assertion. Why: Focus stays on the button whose label changed. How: This checks it still holds focus.
 
 
@@ -344,6 +354,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 
 
 } );
+
 
 
 test( 'a saved Data tab reminder is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminder Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first reminder's row and presses its "Save", then checks the shared region.
@@ -384,6 +395,8 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 
 
 } );
+
+
 
 test( 'a saved Data tab picker Controls is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Picker Controls Saved Test. Why: "Save" closes Controls with the focused button, so the result has to be announced. How: This opens the first picker card's Controls and presses its "Save", then checks the shared region.
 
@@ -541,9 +554,34 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 			let fakPerStr = 'default'; // What: Fake Permission String. Why: The app reads the permission after the prompt settles. How: This starts undecided.
 
 
-			Object.defineProperty( window.Notification, 'permission', { configurable : true, get : () => fakPerStr } ); // What: Permission Define Call. Why: The app reads the permission through this property. How: This returns the fake.
+			Object.defineProperty( window.Notification, 'permission', { // What: Permission Define Call. Why: The app reads the permission through this property. How: This returns the fake.
 
-			Object.defineProperty( window.Notification, 'requestPermission', { configurable : true, value : () => { fakPerStr = fakAnsStr; return Promise.resolve( fakAnsStr ); } } ); // What: Request Define Call. Why: The prompt can't be answered by hand in a test. How: This settles the fake with the answer.
+
+				configurable : true,           // What: Configurable Boolean. Why: The fake has to replace the browser's own permission property. How: This lets the definition overwrite it.
+				get          : () => fakPerStr // What: Get Function. Why: The app reads the permission through this getter. How: This returns the fake permission string.
+
+
+			} );
+
+			Object.defineProperty( window.Notification, 'requestPermission', { // What: Request Define Call. Why: The prompt can't be answered by hand in a test. How: This settles the fake with the answer.
+
+
+				configurable : true, // What: Configurable Boolean. Why: The fake has to replace the browser's own requestPermission property. How: This lets the definition overwrite it.
+
+				value : () => { // What: Value Function. Why: The prompt can't be answered by hand in a test. How: This records the chosen answer and resolves with it.
+
+
+					fakPerStr = fakAnsStr; // What: Fake Permission Set. Why: The app reads the permission after the prompt settles. How: This stores the answer the test chose.
+
+
+
+					return Promise.resolve( fakAnsStr ); // What: Answer Return. Why: The real prompt resolves with the user's answer. How: This resolves with the chosen answer.
+
+
+				}
+
+
+			} );
 
 
 		}, perAnsStr );
@@ -562,6 +600,7 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 
 
 }
+
 
 
 test( 'an exported backup is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Backup Exported Test. Why: The export's file download gives a screen reader user nothing to hear, so the result has to be announced. How: This presses "Export", then checks the shared region.
@@ -623,7 +662,15 @@ test( 'an unreadable backup file is announced through the shared live region', a
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( { buffer : Buffer.from( 'this is not a backup' ), mimeType : 'application/json', name : 'not-a-backup.json' } ); // What: Bad File Choice Call. Why: This is the unreadable file under test. How: This sets a file of plain words on the import row's input.
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles({ // What: Bad File Choice Call. Why: This is the unreadable file under test. How: This sets a file of plain words on the import row's input.
+
+
+		buffer   : Buffer.from( 'this is not a backup' ), // What: Buffer Object. Why: The file's content is plain words, not a backup. How: This holds the bytes of a sentence that isn't JSON.
+		mimeType : 'application/json',                    // What: Media Type String. Why: The picker accepts JSON, so the file claims to be JSON. How: This names the JSON media type.
+		name     : 'not-a-backup.json'                    // What: Name String. Why: The input needs a file name to present. How: This names the file not-a-backup.json.
+
+
+	});
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'That file couldn’t be read as a backup.' ); // What: Failure Announcement Assertion. Why: A screen-reader user must hear the file failed. How: This checks the shared region holds the note.
 
