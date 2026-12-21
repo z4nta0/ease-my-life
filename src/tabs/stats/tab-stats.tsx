@@ -2417,10 +2417,11 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	// #region Single-Picker Breakdown Setup
 
 	const scoPicObj = picLisArr.find( ( picCurObj ) => picCurObj.id === scoValStr ); // What: Scope Picker Object. Why: The single-picker header and every mode-dependent branch below need the actual picker object, not just its ID. How: This looks scoValStr up in picLisArr.
-	const hasPicBoo = !!scoPicObj;                                                   // What: Has Picker Boolean. Why: A scoped picker that just disappeared, such as a help sample removed while Stats is open, must not render its card for the one frame before the scope repair runs. How: This is true when scoPicObj was found.
-	const notAllBoo = scoValStr !== 'all';                                           // What: Not All Boolean. Why: A single-picker scope first needs the view narrowed past All. How: This compares scoValStr against 'all'.
-	const notConBoo = !isaConBoo;                                                    // What: Not Conditional Boolean. Why: The Conditionals scope narrows the view without being a real picker either. How: This negates isaConBoo.
-	const notRemBoo = !isaRemBoo;                                                    // What: Not Reminder Boolean. Why: The Reminders scope narrows the view without being a real picker. How: This negates isaRemBoo.
+
+	const hasPicBoo = !!scoPicObj;         // What: Has Picker Boolean. Why: A scoped picker that just disappeared, such as a help sample removed while Stats is open, must not render its card for the one frame before the scope repair runs. How: This is true when scoPicObj was found.
+	const notAllBoo = scoValStr !== 'all'; // What: Not All Boolean. Why: A single-picker scope first needs the view narrowed past All. How: This compares scoValStr against 'all'.
+	const notConBoo = !isaConBoo;          // What: Not Conditional Boolean. Why: The Conditionals scope narrows the view without being a real picker either. How: This negates isaConBoo.
+	const notRemBoo = !isaRemBoo;          // What: Not Reminder Boolean. Why: The Reminders scope narrows the view without being a real picker. How: This negates isaRemBoo.
 
 	const isaPicBoo = notAllBoo && notRemBoo && notConBoo && hasPicBoo; // What: Is-A Picker Boolean. Why: Several blocks below only make sense while a single real picker is the active scope. How: This is true when scoValStr isn't 'all', neither the Reminders nor Conditionals sentinel is active, and the scoped picker exists. // Single-picker breakdown: every item in the picker (including zero-pick and inactive ones), with all per-item metrics on one object. The Pick breakdown card pivots on metKeyStr to choose which value to show and sort by.
 
@@ -2996,8 +2997,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const inaTagEle = <span className={ cssModObj.staTagSpa }>inactive</span>; // What: Inactive Tag Element. Why: A live conditional's row and a live item's row each flag themselves inactive with the same small tag. How: This renders the "inactive" span in the tag class once, and the rows show it under their own inactive checks.
-
+	const inaTagEle = <span className={ cssModObj.staTagSpa }>inactive</span>;                                         // What: Inactive Tag Element. Why: A live conditional's row and a live item's row each flag themselves inactive with the same small tag. How: This renders the "inactive" span in the tag class once, and the rows show it under their own inactive checks.
 	const delTagEle = <span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaDeleted } `}>deleted</span>; // What: Deleted Tag Element. Why: A since-deleted conditional's row and a since-deleted item's row each flag themselves with the same small tag. How: This renders the "deleted" span in the tag and deleted-tag classes once, and the rows show it while their own delBoo flag is true.
 
 
@@ -3194,6 +3194,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						<span className={ cssModObj.filLabSpa }>Show</span>{ /* What: Filter Label Span Element. Why: The row needs its own visible label naming what it selects. How: This renders the literal word "Show". */ }
 
 
+
 						<div
 							key={ staGroStr + '|' + typFilStr }
 							ref={ scoRowRef }
@@ -3220,6 +3221,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							) }
+
 
 
 							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // The tabs after "All" (every visible picker, "Conditionals", and "Reminders") sort together alphabetically by their displayed names, rather than "Conditionals" and "Reminders" being pinned right after "All". typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
