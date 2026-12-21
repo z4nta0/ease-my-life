@@ -464,7 +464,6 @@
 
 
 }
-
 .picTabBut:hover:not( [data-tab-select-active] ) { /* What: Hovered Picker Tab Button. Why: The tab should respond to the pointer, except the selected one, which a click leaves as it is. How: This darkens the border of every tab but the selected one. */
 
 
@@ -545,7 +544,6 @@
 
 
 }
-
 .picTabBut:active { /* What: Pressed Picker Tab Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
 
 

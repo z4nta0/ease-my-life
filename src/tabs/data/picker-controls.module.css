@@ -567,7 +567,6 @@
 
 
 }
-
 .groOkaBut:not( :disabled ):hover { /* What: Hovered Group Okay Button. Why: A live confirm should respond to the pointer. How: This tints it in the accent. */
 
 
@@ -585,7 +584,6 @@
 
 
 }
-
 .groCanBut:hover { /* What: Hovered Group Cancel Button. Why: Cancel should read as backing out. How: This tints it in the danger color. */
 
 
@@ -594,7 +592,6 @@
 
 
 }
-
 .groOkaBut:not( :disabled ):active,
 .groCanBut:active { /* What: Pressed Group Okay And Cancel Buttons. Why: A press should register before anything else happens. How: This shrinks the live button slightly. */
 

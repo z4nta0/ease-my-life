@@ -2166,7 +2166,6 @@
 
 
 }
-
 .onbGenSpa:active:not( [aria-disabled='true'] ),
 .genLisSpa:active:not( [aria-disabled='true'] ) { /* What: Pressed Onboarding Generate Span And Generate List Span. Why: A press should register before anything else happens, except on the disabled stand-in, whose action can't run. How: This presses in slightly every one but the stand-in. */
 
