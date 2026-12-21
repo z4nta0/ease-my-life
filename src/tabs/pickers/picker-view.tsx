@@ -592,7 +592,6 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	);
 
-
 	const pooCouNum = eliIteArr.filter( ( iteCurObj ) => !todIdeSet.has( iteCurObj.id ) ).length; // What: Pool Count Number. Why: The idle stage shows how many eligible items aren't already on Today, and its caption agrees with that count. How: This counts the eligible items whose IDs aren't in todIdeSet.
 
 
