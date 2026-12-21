@@ -943,7 +943,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-
 	// #region samDonFun
 
 	/**
@@ -1365,9 +1364,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( ticPulBoo ) { // What: Plain Pulse Branch. Why: An ordinary done-count rise that doesn't complete the whole day still deserves a small per-tick pulse. How: This runs while ticPulBoo holds.
 
 
-			const rinCurEle = rinEleRef.current!; // What: Ring Current Element. Why: Every DOM manipulation below targets this same node. How: This reads rinEleRef.current once and reuses it throughout this branch. // What: Non-Null Note. Why: This branch only runs once rinMouBoo found the ring mounted. How: The ! tells TypeScript the ring is set here.
-
-
+			const rinCurEle = rinEleRef.current!;                                                     // What: Ring Current Element. Why: Every DOM manipulation below targets this same node. How: This reads rinEleRef.current once and reuses it throughout this branch. // What: Non-Null Note. Why: This branch only runs once rinMouBoo found the ring mounted. How: The ! tells TypeScript the ring is set here.
 			const pulEndTim = plaClaFun( rinCurEle, cssModObj.proRinDivPulsing, durMilFun( 'p06' ) ); // What: Pulse End Timeout. Why: The per-tick pulse replays its class, and that class must clear itself once the animation finishes. How: This replays proRinDiv--pulsing and removes it after the glow pulse's own p06 duration step, the longest of the pulse's animations. // Duration Base Plus 6 ~= 853.0ms
 
 
@@ -1408,9 +1405,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( claNowBoo && !preClaRef.current && stkEleRef.current ) { // What: Fresh Claim Branch. Why: The pulse only plays on a genuine false-to-true transition, never on a re-render that was already claimed. How: This checks claNowBoo against preClaRef's own prior value.
 
 
-			const stkCurEle = stkEleRef.current; // What: Streak Current Element. Why: Every DOM manipulation below targets this same node. How: This reads stkEleRef.current once and reuses it below.
-
-
+			const stkCurEle = stkEleRef.current;                                                     // What: Streak Current Element. Why: Every DOM manipulation below targets this same node. How: This reads stkEleRef.current once and reuses it below.
 			const bumEndTim = plaClaFun( stkCurEle, cssModObj.todStkDivBumped, durMilFun( 'p06' ) ); // What: Bump End Timeout. Why: The streak's own pulse replays its class, and that class must clear itself once the animation finishes. How: This replays todStkDiv--bumped and removes it after the bump's own p06 duration step. // Duration Base Plus 6 ~= 853.0ms
 
 
@@ -3948,6 +3943,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				staAppObj.pickers.forEach( ( curPicObj ) => { if ( curPicObj.hidden && !ONB_SPI_ARR.includes( curPicObj.id ) ) actStoObj.updPicFun( curPicObj.id, { hidden : false } ); } ); // What: Real Picker Unhide. Why: Real pickers created during the tutorials stay hidden until the checklist concludes. How: This unhides every hidden picker that isn't a sample.
 
 				// #endregion Unhide Real Items
+
 
 				actStoObj.finCheFun( true ); // What: Set Checklist Done Call. Why: This is the actual permanent conclusion flag. How: This calls actStoObj.finCheFun with true.
 
