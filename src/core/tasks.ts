@@ -999,7 +999,6 @@ function excCauFun ( optNorObj : RemClaTyp, isaWkdBoo : boolean, isaHolBoo : boo
 	const excCauArr : VisCauTyp[] = []; // What: Exclusion Cause Array. Why: The caller needs every exclusion that applies, in a fixed order. How: This starts empty and is pushed to below, one entry per applicable cause.
 
 
-
 	if ( optNorObj.excludeWeekends && isaWkdBoo ) excCauArr.push( 'weekends' ); // What: Weekends Cause Push. Why: This class has opted out of showing on a weekend, and the day is one. How: This pushes 'weekends' when both conditions hold.
 
 

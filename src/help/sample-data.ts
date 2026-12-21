@@ -315,7 +315,6 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 	actStoObj.addConFun( CON_GAT_OBJ ); // What: Conditional Seed Call. Why: The gated-picker example needs its own day-off conditional to exist before the picker that depends on it is added. How: This adds CON_GAT_OBJ via the shared addConFun action.
 
-
 	sedSamFun( staAppObj, actStoObj, helIdeFun ); // What: Onboarding Sample Copy Seed Call. Why: Every onboarding-sample picker needs its own disposable, hlp_-namespaced copy seeded alongside the help-only pickers below. How: This seeds them through the shared sedSamFun, naming each copy with helIdeFun.
 
 

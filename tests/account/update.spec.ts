@@ -109,8 +109,10 @@ async function devSetFun ( curPagObj : Page ) : Promise< { errMesArr : string[],
 
 	await fakWorFun( curPagObj, true ); // What: Worker Fake Call. Why: The update flow needs a controlled page. How: This fakes one before anything loads.
 
+
 	const uidValStr = await creUplFun( curPagObj, emaAdrStr ); // What: UID Value String. Why: The device's copy has to be in the cloud before the change, only a signed-in paid device syncs, and the manifest is read by the account's ID. How: This creates the paid account, writes the backup, opens the app, signs in, and waits for the first upload.
 	const manUrlStr = manUrlFun( uidValStr );                  // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
+
 
 	await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.generatedAt && locDayFun( staAppObj.today.generatedAt ) === FIX_DAY_STR, "day one's list built on the device" ); // What: Day List Wait. Why: A list built while the upload is held would start a fresh two-minute wait and hold the reload past the test. How: This waits for day one's list before the change.
 
@@ -243,7 +245,6 @@ async function cmtHolFun ( curPagObj : Page ) : Promise< CmtHolTyp > {
 
 
 	let cmtRelFun = () => {}; // What: Commit Release Function. Why: The held commit goes through only once the test lets it. How: The promise below replaces this with its resolver.
-
 
 	const cmtRelPro = new Promise< void >( ( resProFun ) => { cmtRelFun = () => resProFun(); } ); // What: Commit Release Promise. Why: The route holds the commit until the test lets it go. How: This settles once cmtRelFun is called.
 
