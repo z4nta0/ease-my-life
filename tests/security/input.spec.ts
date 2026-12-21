@@ -103,7 +103,9 @@ async function addConFun ( curPagObj : Page, conNamStr : string, carTexStr? : st
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( conNamStr ); // What: Name Fill Call. Why: A conditional needs a name to be saved. How: This types conNamStr.
 
+
 	if ( carTexStr !== undefined ) await conSecLoc.locator( 'input[id^="carTexInp--"]' ).last().fill( carTexStr ); // What: Card Text Fill Call. Why: A test can type its own text where the day-off card's text goes. How: This fills the replacement card text field when a text is given.
+
 
 	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
 
@@ -358,7 +360,7 @@ test( 'a conditional card text typed as markup shows as text on its Today day-of
 
 
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.some( ( curConObj ) => curConObj.cardText === INJ_PAY_STR ), 'conditional card text saved' ); // What: Saved State Object. Why: The card text is checked once saved. How: This waits for a conditional holding the payload in IndexedDB.
-	const savConObj = savStaObj.conditionals.find( ( curConObj ) => curConObj.cardText === INJ_PAY_STR )!;                                                                             // What: Saved Conditional Object. Why: The day-off card is built from it. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a conditional matches. How: The ! tells TypeScript the find succeeded.
+	const savConObj = savStaObj.conditionals.find( ( curConObj ) => curConObj.cardText === INJ_PAY_STR )!;                                                                              // What: Saved Conditional Object. Why: The day-off card is built from it. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a conditional matches. How: The ! tells TypeScript the find succeeded.
 
 	// #endregion Conditional Add
 
@@ -366,7 +368,7 @@ test( 'a conditional card text typed as markup shows as text on its Today day-of
 
 	// #region Day-Off Card Open
 
-	savStaObj.today.entries.push( { // What: Day-Off Entry Push. Why: A day-off card only appears once the generator triggers the conditional, which a coin flip decides. How: This adds the card the generator would build for the saved conditional.
+	savStaObj.today.entries.push({ // What: Day-Off Entry Push. Why: A day-off card only appears once the generator triggers the conditional, which a coin flip decides. How: This adds the card the generator would build for the saved conditional.
 
 
 		cardText      : savConObj.cardText,   // What: Card Text. Why: The card shows the conditional's own text. How: This copies the saved payload.
@@ -384,8 +386,7 @@ test( 'a conditional card text typed as markup shows as text on its Today day-of
 		skipped       : false                 // What: Skipped. Why: The card starts unskipped. How: This is false.
 
 
-	} );
-
+	});
 
 	await wriStaFun( curPagObj, savStaObj ); // What: State Write Call. Why: The app loads the day with the card in its list. How: This writes the state with the day-off entry.
 

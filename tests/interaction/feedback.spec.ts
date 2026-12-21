@@ -1373,7 +1373,7 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 	return { // What: Still Verdict Return. Why: The probe skips only the look the decision exempts. How: This frees the hover look for every still case and the press look for a disabled wrapper alone.
 
 
-		dowBoo : disWraBoo,                                                                // What: Down Boolean. Why: Only a control whose action can't run may skip the press look too. How: This is true for a disabled wrapper.
+		dowBoo : disWraBoo,                                                                                           // What: Down Boolean. Why: Only a control whose action can't run may skip the press look too. How: This is true for a disabled wrapper.
 		hovBoo : cheRadBoo || curMarBoo || disWraBoo || neeMarBoo || poiOffBoo || segChoBoo || selMarBoo || stiPilBoo // What: Hover Boolean. Why: Every still case may skip the hover look. How: This is true when any of the eight holds.
 
 
@@ -1618,8 +1618,7 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
 
 		const tarDesStr = await tarCurObj.evaluate( ( tarCurEle ) => `${ tarCurEle.tagName.toLowerCase() } "${ ( tarCurEle.textContent || '' ).trim().slice( 0, 30 ) }" (${ ( tarCurEle.getAttribute( 'class' ) || '' ).trim().slice( 0, 40 ) })` ); // What: Target Description String. Why: A problem should name the card a person would recognize. How: This joins its tag with the start of its text and its class list.
 		const tarStiObj = await tarCurObj.evaluate( stiConFun, CON_SEL_STR ); // What: Target Still Object. Why: A card whose click does nothing may stay still, per the user's decision of 2026-11-18. How: This reads whether the card may skip its hover look.
-
-		const resSnaArr = await resSnaFun( curPagObj, tarCurObj ); // What: Rest Snapshot Array. Why: The resting look is what hover is compared with. How: This records the card and everything inside it.
+		const resSnaArr = await resSnaFun( curPagObj, tarCurObj );            // What: Rest Snapshot Array. Why: The resting look is what hover is compared with. How: This records the card and everything inside it.
 
 
 

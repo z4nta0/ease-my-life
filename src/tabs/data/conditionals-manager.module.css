@@ -343,7 +343,7 @@
 
 	color          : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 	display        : inline-flex;
-	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	pointer-events : none;                                                /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
 	transition     : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 

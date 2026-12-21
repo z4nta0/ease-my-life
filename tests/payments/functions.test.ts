@@ -332,11 +332,13 @@ test( 'the same signed event delivered twice inside the timestamp window leaves 
 
 	const firResObj = await webSerFun( paiReqObj.clone(), LIV_COT_OBJ ); // What: First Response Object. Why: The first delivery sets the claim. How: This sends a copy of the request.
 
+
 	cheModObj.equal( firResObj.status, 200 );                                                 // What: First Status Assertion. Why: The first delivery was handled. How: This expects 200.
 	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : true } ); // What: First Claim Assertion. Why: The account is paid. How: This reads both claims.
 
 
 	const repResObj = await webSerFun( paiReqObj.clone(), LIV_COT_OBJ ); // What: Repeat Response Object. Why: The same event arrives again inside the window. How: This sends another copy of the request.
+
 
 	cheModObj.equal( repResObj.status, 200 );                                                 // What: Repeat Status Assertion. Why: The repeat raises no error. How: This expects 200.
 	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : true } ); // What: Repeat Claim Assertion. Why: The claim is the same as after the first delivery. How: This reads both claims.
@@ -388,7 +390,7 @@ test( 'an unsigned webhook with none of the signature headers is refused and cha
 
 
 	cheModObj.equal( ( await webSerFun( unsReqObj, LIV_COT_OBJ ) ).status, 403 ); // What: Unsigned Assertion. Why: A post with no signature is refused. How: This expects 403.
-	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), {} );                // What: Unchanged Assertion. Why: The unsigned order unlocked nothing. How: This expects no claims.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), {} );               // What: Unchanged Assertion. Why: The unsigned order unlocked nothing. How: This expects no claims.
 
 
 } );
@@ -564,6 +566,7 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 
 		const cheResObj = await cheSerFun( cheReqFun( accNewObj.tokStr ), LIV_COT_OBJ ); // What: Checkout Response Object. Why: The checkout is started. How: This calls the handler.
+
 
 		cheModObj.deepEqual( await cheResObj.json(), { url : 'https://polar.sh/checkout/test' } ); // What: Address Assertion. Why: The app sends the buyer to Polar's address. How: This expects it returned.
 		cheModObj.equal( polReqObj!.urlStr, 'https://api.polar.sh/v1/checkouts/' );                // What: Endpoint Assertion. Why: Production uses live Polar. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
