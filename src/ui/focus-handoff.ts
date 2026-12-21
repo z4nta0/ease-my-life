@@ -134,6 +134,7 @@ const neaUsaFun = ( oriCurEle : HTMLElement ) : HTMLElement | null => { // What:
 		const hasBoxBoo = curUsaEle.getClientRects().length > 0;         // What: Has Box Boolean. Why: A hidden control cannot take focus. How: This checks the control has a box on the page.
 
 
+
 		return notDisBoo && notIneBoo && tabOrdBoo && hasBoxBoo; // What: Usable Return. Why: The filter needs the final keep decision. How: This combines the four checks above.
 
 
@@ -184,7 +185,6 @@ const undTarFun = ( canButEle : HTMLElement ) : ( () => HTMLElement | null ) => 
 
 
 	const artCurEle = canButEle.closest( 'article' ); // What: Article Current Element. Why: The undo check is found inside the same card, never another one's. How: This reads the card holding the button.
-
 	const falCurEle = neaUsaFun( canButEle );         // What: Fallback Current Element. Why: Focus needs a landing place if the card goes away. How: This reads the control nearest the button before it unmounts.
 
 
@@ -261,6 +261,7 @@ function useFocHanFun () : ( focTarAny : FocTarTyp ) => void {
 			penObjRef.current = null; // What: Request Clear. Why: A stale request must not linger. How: This empties penObjRef.
 
 
+
 			return; // What: Stale Return. Why: A dropped request has nothing left to focus. How: This exits the effect.
 
 
@@ -275,6 +276,7 @@ function useFocHanFun () : ( focTarAny : FocTarTyp ) => void {
 
 
 			penObjRef.current = null; // What: Request Clear. Why: A met request must not focus again on a later render. How: This empties penObjRef.
+
 
 			tarCurEle.focus( { preventScroll : true } ); // What: Focus Call. Why: This is the handoff itself. How: This focuses the control without moving the page.
 
@@ -324,6 +326,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 
 	const [ trgRowMap ] = React.useState( () => new Map< string, HTMLElement | null >() ); // What: Trigger Row Map. Why: Each row's control must be found again when its disclosure closes. How: This holds the controls by row key, created once and never replaced.
+
 
 
 	return { // What: Trigger Map Return. Why: A row needs a way to record its control and a way to look it up. How: This returns both functions over the same map.

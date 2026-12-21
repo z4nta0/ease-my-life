@@ -67,8 +67,6 @@ function leaCloFun ( finCloFun : () => void, staLeaFun : () => void ) : void {
 
 	staLeaFun(); // What: Leaving Start Call. Why: This is what actually triggers the leave animation. How: This calls the caller's function that flags the confirmation as leaving.
 
-
-
 	setTimeout( finCloFun, durMilFun( 'bas' ) ); // What: Delayed Close Call. Why: The confirmation must not unmount until its leave animation has had time to play. How: This waits out the exit's base duration step, then calls finCloFun. // Duration Base ~= 157.8ms
 
 
