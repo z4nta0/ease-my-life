@@ -787,10 +787,9 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 		const nexLabStr = nexDatFun( visResObj.nexObj, tasRcdObj.repeat === 'annual' );  // What: Next Label String. Why: The advisory renders the next day the reminder will appear, whenever one is known. How: This calls nexDatFun against visResObj's own nexObj date, always including the year for an annual reminder.
 		const kinWorStr = TAS_NAM_OBJ.isaReuFun( tasRcdObj ) ? 'recurring' : 'one-time'; // What: Kind Word String. Why: The settings-cause branch below needs to name whether it's talking about a recurring or one-time item. How: This picks the word based on TAS_NAM_OBJ.isaReuFun.
+		const reaPhrStr = reaPhrFun( visResObj );                                        // What: Reason Phrase String. Why: This decides whether the settings cause branch below applies. How: This calls reaPhrFun against visResObj once, reused by the if/else chain immediately below.
 
 		let bodTexEle; // What: Body Text Element. Why: The actual advisory sentence depends on which of the 3 branches below applies, assigned in exactly one of them. How: This is declared here and read by the shared return at the end of this branch.
-
-		const reaPhrStr = reaPhrFun( visResObj ); // What: Reason Phrase String. Why: This decides whether the settings cause branch below applies. How: This calls reaPhrFun against visResObj once, reused by the if/else chain immediately below.
 
 
 		if ( reaPhrStr ) { // What: Settings Cause Branch. Why: A weekend or holiday exclusion is named with its joined reason phrase in one sentence. How: This names both the item kind and the joined reason phrase.

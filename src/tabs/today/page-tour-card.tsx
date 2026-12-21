@@ -3,8 +3,8 @@
 
 // #region Imports
 
-import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts';  // What: Onboarding Checklist Object. Why: A page tour's card shows whether that tour is already done. How: This is called via ONB_CHE_OBJ.entLooFun.
-import { TutCarCom   } from './tutorial-card.tsx';                  // What: Tutorial Card Component. Why: The Page Tours card draws the shared tutorial card. How: This is rendered with the tour's own wording and handlers.
+import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A page tour's card shows whether that tour is already done. How: This is called via ONB_CHE_OBJ.entLooFun.
+import { TutCarCom   } from './tutorial-card.tsx';                 // What: Tutorial Card Component. Why: The Page Tours card draws the shared tutorial card. How: This is rendered with the tour's own wording and handlers.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The card changes state through the store's actions. How: This types PrcProTyp's actStoObj.

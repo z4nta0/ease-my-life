@@ -171,14 +171,14 @@ const buiIteFun = () : Partial< IteRcdTyp >[] => ONB_ASP_ARR.flatMap( ( curPicOb
 const buiPicFun = () : Partial< PicRcdTyp >[] => ONB_ASP_ARR.map( ( curPicObj ) => ( { // What: Build Picker Function. Why: The pick simulator needs real picker records, not their bare seed definitions. How: This maps each ONB_ASP_ARR entry to the record shape addPicFun builds.
 
 
-	daysOfWeek : [ ...DAY_IND_ARR ],      // What: Days Of Week. Why: The sample pickers run every day. How: This copies the list of all seven weekdays.
-	easeMax    : 20,                      // What: Ease Maximum. Why: A new picker without its own upper drift bound gets the default. How: This mirrors addPicFun's default.
-	easeMin    : 10,                      // What: Ease Minimum. Why: A new picker without its own lower drift bound gets the default. How: This mirrors addPicFun's default.
-	group      : curPicObj.group,         // What: Group. Why: Each sample picker keeps its own group. How: This copies it from the definition.
-	id         : curPicObj.id,            // What: ID. Why: Each sample picker keeps its own ID, which its items point at. How: This copies it from the definition.
-	mode       : curPicObj.mode,          // What: Mode. Why: Each sample picker keeps its own picking mode. How: This copies it from the definition.
-	name       : curPicObj.name,          // What: Name. Why: Each sample picker keeps its own name. How: This copies it from the definition.
-	threshold  : 100                      // What: Threshold. Why: A new picker without its own charge threshold gets the default. How: This mirrors addPicFun's default.
+	daysOfWeek : [ ...DAY_IND_ARR ], // What: Days Of Week. Why: The sample pickers run every day. How: This copies the list of all seven weekdays.
+	easeMax    : 20,                 // What: Ease Maximum. Why: A new picker without its own upper drift bound gets the default. How: This mirrors addPicFun's default.
+	easeMin    : 10,                 // What: Ease Minimum. Why: A new picker without its own lower drift bound gets the default. How: This mirrors addPicFun's default.
+	group      : curPicObj.group,    // What: Group. Why: Each sample picker keeps its own group. How: This copies it from the definition.
+	id         : curPicObj.id,       // What: ID. Why: Each sample picker keeps its own ID, which its items point at. How: This copies it from the definition.
+	mode       : curPicObj.mode,     // What: Mode. Why: Each sample picker keeps its own picking mode. How: This copies it from the definition.
+	name       : curPicObj.name,     // What: Name. Why: Each sample picker keeps its own name. How: This copies it from the definition.
+	threshold  : 100                 // What: Threshold. Why: A new picker without its own charge threshold gets the default. How: This mirrors addPicFun's default.
 
 
 } ) );

@@ -488,9 +488,9 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 	// #region Item Checks
 
-	const entPenObj = preEntObj.pending; // What: Entry Pending Object. Why: The staged effects drive every expectation. How: This reads them.
-	const iteUpdMap = updMapFun( ( entPenObj && entPenObj.updates ) || [] ); // What: Item Update Map. Why: An item can carry several rows, and each adds its own fields. How: This folds the staged rows by item, merging a later row over an earlier one.
-	const touIdeSet = new Set( [ ...iteUpdMap.keys(), ...( entPenObj && entPenObj.pickedId ? [ entPenObj.pickedId ] : [] ) ] );                                                                                             // What: Touched Identifier Set. Why: Only touched items may change. How: This is the updated IDs plus the picked one.
+	const entPenObj = preEntObj.pending;                                                                                        // What: Entry Pending Object. Why: The staged effects drive every expectation. How: This reads them.
+	const iteUpdMap = updMapFun( ( entPenObj && entPenObj.updates ) || [] );                                                    // What: Item Update Map. Why: An item can carry several rows, and each adds its own fields. How: This folds the staged rows by item, merging a later row over an earlier one.
+	const touIdeSet = new Set( [ ...iteUpdMap.keys(), ...( entPenObj && entPenObj.pickedId ? [ entPenObj.pickedId ] : [] ) ] ); // What: Touched Identifier Set. Why: Only touched items may change. How: This is the updated IDs plus the picked one.
 
 
 	for ( const preIteObj of preStaObj.items ) { // What: Item Loop. Why: Every item must change exactly as staged, or not at all. How: This builds each expected item and compares.

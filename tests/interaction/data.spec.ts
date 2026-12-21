@@ -139,8 +139,8 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 
 	// #region Conditional Lookup
 
-	const conSecLoc = await opeConFun( curPagObj );                                 // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
-	const preConNum = ( await reaStaFun( curPagObj ) )!.conditionals.length;        // What: Previous Conditional Number. Why: The add raises the count. How: This reads it first. // What: Non-Null Note. Why: The state was already saved when the tab opened. How: The ! tells TypeScript a state exists.
+	const conSecLoc = await opeConFun( curPagObj );                          // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
+	const preConNum = ( await reaStaFun( curPagObj ) )!.conditionals.length; // What: Previous Conditional Number. Why: The add raises the count. How: This reads it first. // What: Non-Null Note. Why: The state was already saved when the tab opened. How: The ! tells TypeScript a state exists.
 
 	// #endregion Conditional Lookup
 

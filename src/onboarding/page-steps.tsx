@@ -1390,8 +1390,6 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 				ediCanFun(); // What: Edit Cancel Call. Why: Edit Mode's own real "Cancel" control is the one that discards any group reordering and closes the rename input. How: This clicks it through ediCanFun, which does nothing when Edit Mode is off. // Edit Mode's own real "Cancel" control discards any group reordering and closes the rename input, and GroHeaCom force-closes ediOpeBoo the instant ediModBoo itself goes false. That's still not enough on its own, though: clicking this step's own "Done" button (a totally different element) blurs the currently-focused rename input first, as an intrinsic part of the click's own focus-change handling, which happens before React's onClick (and therefore this runFun) ever fires, and that blur's own cmtEdiFun genuinely renames the group for real if the user typed something. There's no way to intercept that ordering from here, so this doesn't try to: it just forces the real name back afterward directly, via the same action a real rename commit would have called. A harmless no-op if nothing was ever typed.
 
-
-
 				forNamFun( actStoObj ); // What: Force Name Call. Why: The click above (and the "Done" button's own blur race) might still leave the group's real name overwritten. How: This forces the real pgtNamStr back, one p01 duration step after this fires.
 
 
