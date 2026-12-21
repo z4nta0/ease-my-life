@@ -991,7 +991,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const picCarNum = ( shoCheBoo || repActBoo ) // What: Picker Card Number. Why: This is the ring's and rail's total of sample picker launcher cards currently on screen. How: This counts every visible sample picker card, or 0 while neither gate is open.
 		? staAppObj.pickers.filter( ( curPicObj ) => samVisFun( staAppObj, curPicObj, ONB_SPI_ARR, staAppObj.pickers, cheDonBoo ) ).length // What: Visible Count Branch. Why: A gate is open, so on-screen picker cards count. How: This counts the pickers samVisFun accepts.
-		: 0;                                                                                                                               // What: Closed Branch. Why: Neither gate is open, so no picker cards are showing. How: This returns 0.
+		: 0; // What: Closed Branch. Why: Neither gate is open, so no picker cards are showing. How: This returns 0.
 
 	const picDonNum = shoCheBoo // What: Picker Done Number. Why: The first-time phase counts every resolved sample picker card as done. How: This counts resolved sample pickers, or 0 outside shoCheBoo.
 		? staAppObj.pickers.filter( ( curPicObj ) => samDonFun( curPicObj, ONB_SPI_ARR ) ).length // What: Done Count Branch. Why: The checklist phase is showing. How: This counts the pickers samDonFun accepts.
@@ -999,7 +999,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const tasCarNum = ( shoCheBoo || repActBoo ) // What: Task Card Number. Why: Same reasoning as picCarNum, for sample reminders. How: This counts every visible sample task card, or 0 while neither gate is open.
 		? tasAllArr.filter( ( curTasObj ) => samVisFun( staAppObj, curTasObj, ONB_STI_ARR, tasAllArr, cheDonBoo ) ).length // What: Visible Count Branch. Why: A gate is open, so on-screen task cards count. How: This counts the tasks samVisFun accepts.
-		: 0;                                                                                                               // What: Closed Branch. Why: Neither gate is open, so no task cards are showing. How: This returns 0.
+		: 0; // What: Closed Branch. Why: Neither gate is open, so no task cards are showing. How: This returns 0.
 
 	const tasDonNum = shoCheBoo // What: Task Done Number. Why: The first-time phase counts every resolved sample task card as done. How: This counts resolved sample tasks, or 0 outside shoCheBoo.
 		? tasAllArr.filter( ( curTasObj ) => samDonFun( curTasObj, ONB_STI_ARR ) ).length // What: Done Count Branch. Why: The checklist phase is showing. How: This counts the tasks samDonFun accepts.
@@ -3943,6 +3943,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				staAppObj.pickers.forEach( ( curPicObj ) => { if ( curPicObj.hidden && !ONB_SPI_ARR.includes( curPicObj.id ) ) actStoObj.updPicFun( curPicObj.id, { hidden : false } ); } ); // What: Real Picker Unhide. Why: Real pickers created during the tutorials stay hidden until the checklist concludes. How: This unhides every hidden picker that isn't a sample.
 
 				// #endregion Unhide Real Items
+
 
 
 				actStoObj.finCheFun( true ); // What: Set Checklist Done Call. Why: This is the actual permanent conclusion flag. How: This calls actStoObj.finCheFun with true.
