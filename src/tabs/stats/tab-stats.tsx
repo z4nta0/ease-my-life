@@ -493,7 +493,6 @@ function segTalFun< T extends { keyStr : string }, U > ( segMetArr : readonly T[
 	const couTalMap = new Map( segMetArr.map( ( metCurObj ) => [ metCurObj.keyStr, 0 ] ) ); // What: Count Tally Map. Why: The tally needs one accumulator per real entry, keyed by the entries' own keys. How: This starts every entry at zero and is incremented by the loop below.
 
 
-
 	for ( const rowCurObj of segRowArr ) { // What: Segment Tally Loop. Why: Every logged row contributes one to whichever entry it names. How: This increments couTalMap's own matching entry per row.
 
 
@@ -1527,7 +1526,6 @@ function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModUniFun, traTexStr, 
 
 
 
-
 type PibRowTyp = { autNum : number, couNum : number, delBoo : boolean, denNum : number, freNum : number, gapNum : number | null, ideStr : string, lasNum : number | null, manNum : number, namStr : string, rejNum : number, skiNum : number, speNum : number | null, vacBoo : boolean, wasBoo : boolean }; // What: Pick-Breakdown Row Type. Why: The Pick breakdown card renders, sorts, and labels one combined row per item, live or deleted. How: This types that row's identity flags and every metric it can show, with the gap, last-picked, and spent values null when an item has none.
 type ScoTabTyp = { cliFun : () => void, keyStr : string, labStr : string, namStr : string, picStr? : string, selBoo : boolean };             // What: Scope Tab Type. Why: The Show row mixes the "Conditionals" and "Reminders" tabs with one tab per picker, and only a picker tab carries a picker ID. How: This describes one scope tab entry.
 type TtcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, staAppObj : StaAppTyp }; // What: Tab-Stats-Component Props Type. Why: The Stats tab reads the whole app state, filters it, and can navigate to other tabs. How: This types TabStaCom's props, named Ttc since Tsc already belongs to TheSecCom.
@@ -1720,7 +1718,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	const conStaArr = React.useMemo( () => STA_NAM_OBJ.conStaFun( conDefArr, conLogArr, cutIsoStr ), [ conDefArr, conLogArr, cutIsoStr ] ); // What: Conditional Stats Array Memo. Why: The Conditionals headline numbers and breakdown list both need one summarized row per conditional (live or deleted), joined against its own range-filtered trigger history. How: This calls STA_NAM_OBJ.conStaFun, which recomputes only when the live definitions, the trigger log, or the range cutoff change.
-
 
 
 	const conTotObj = React.useMemo( () => { // What: Conditional Totals Object Memo. Why: The Conditionals headline cards need one combined totNum/firNum/ratNum/lasStr across every conditional, not per-conditional detail. How: This reduces conStaArr into those four combined fields.
@@ -3164,10 +3161,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							entIteArr={ [ // What: Entry Item Array. Why: The Type row's own pills combine every real mode with the Conditionals/Reminders sentinels. How: This spreads all three sources into one array, sorted below. // Conditionals/Reminders sort in alphabetically alongside the real modes, rather than being pinned, so they're easy to find now that both this rail and the Show rail below sort that way. typFilStr doubles as their own scope value ('conditionals' / 'reminders', not a real picker mode) so the Show row below can narrow to just that one card instead of the full "All" list, and visPicArr's own mode match naturally excludes every real picker under either value, same as any other empty mode.
 
 
-								...modEntFun( exiModArr, typFilStr, picLisArr, setTypFilStr ), // What: Mode Entry Mapping. Why: Every real mode in use needs its own pill entry with a matching count/click handler before the combined list is sorted. How: This spreads the entries modEntFun builds from exiModArr.
-
-								...( hasConBoo ? [ typEntFun( conDefArr.length, 'conditionals', 'Conditionals' ) ] : [] ), // What: Conditionals Entry Array. Why: The Conditionals sentinel pill only belongs in the list at all once a conditional or its logged history exists. How: This spreads in one entry from typEntFun, or nothing.
-
+								...modEntFun( exiModArr, typFilStr, picLisArr, setTypFilStr ),                                                                                   // What: Mode Entry Mapping. Why: Every real mode in use needs its own pill entry with a matching count/click handler before the combined list is sorted. How: This spreads the entries modEntFun builds from exiModArr.
+								...( hasConBoo ? [ typEntFun( conDefArr.length, 'conditionals', 'Conditionals' ) ] : [] ),                                                       // What: Conditionals Entry Array. Why: The Conditionals sentinel pill only belongs in the list at all once a conditional or its logged history exists. How: This spreads in one entry from typEntFun, or nothing.
 								...( remEnaBoo ? [ typEntFun( ( staAppObj.tasks || [] ).filter( ( tasCurObj ) => !tasCurObj.hidden ).length, 'reminders', 'Reminders' ) ] : [] ) // What: Reminders Entry Array. Why: The Reminders sentinel pill only belongs in the list at all once at least one reminder type is enabled. How: This spreads in one entry from typEntFun, counting the non-hidden tasks, or nothing.
 
 
@@ -3540,6 +3535,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 															) }
+
+
 
 															{ conMetStr === 'triggers' && <span className={ cssModObj.metNumSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) }</span> }{ /* What: Triggers Value Check. Why: The triggers metric shows a single raw count. How: This renders conRowObj.firNum only while conMetStr is 'triggers'. */ }
 
@@ -4139,6 +4136,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
+
+
 							{ effMetStr === 'freq' && ( // What: Frequency Note Visibility Check. Why: The "Frequency" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'freq'.
 
 
@@ -4155,6 +4154,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
+
+
 							{ effMetStr === 'spent' && ( // What: Spent Note Visibility Check. Why: The "Spent" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'spent'.
 
 
@@ -4170,6 +4171,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							) }
+
+
 
 							{ effMetStr === 'auto' && ( // What: Auto Note Visibility Check. Why: The "Auto" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'auto'.
 
@@ -4202,6 +4205,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							) }
+
+
 
 							{ effMetStr === 'last' && ( // What: Last Picked Note Visibility Check. Why: The "Last Picked" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'last'.
 
@@ -4290,6 +4295,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 													) }
 
+
+
 													{ effMetStr === 'count' && ( // What: Count Value Check. Why: The "Count" metric's own percentage/fraction display only belongs on this one metric. How: This renders it only while effMetStr is 'count', against the denominator couModStr picks.
 
 
@@ -4300,6 +4307,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 													) }
+
+
 
 													{ effMetStr === 'freq' && ( freDisObj ? ( // What: Frequency Value Check. Why: The "Frequency" metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'freq'.
 

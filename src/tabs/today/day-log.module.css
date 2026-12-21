@@ -249,6 +249,7 @@
 /* What: Panel Kicker Span Pointer. Why: The key's "Key" title is the same small mono label that heads the panel. How: Its rule sits in the panKicSpa region. */
 
 
+
 /* #region keyIteSpa */
 
 .keyIteSpa { /* What: Key Items Span. Why: The icons and their meanings flow into columns as wide as they need. How: This lays them out on an auto-fitting grid, breaking onto more rows at about 555px wide and below, and briefly at about 770px just above the 760px switch. */
@@ -1069,6 +1070,7 @@
 }
 
 
+
 /* #region rowStaSpa */
 
 .rowStaSpa { /* What: Row Status Span. Why: A row's status chips or pill sit right-aligned in the last column. How: This lines them up in a right-aligned wrapping row, holding one line at 320px. */
@@ -1185,6 +1187,7 @@
 }
 
 /* #endregion rowStaSpa */
+
 
 
 .staNonSpa { /* What: Status None Span. Why: A row with no status shows a faint dash. How: This sets it faint and right-aligned in mono. */
@@ -1677,6 +1680,7 @@
 }
 
 
+
 /* #region remStaSpa */
 
 .remStaSpa { /* What: Reminder Status Span. Why: The status icon and pill sit right-aligned in the last column. How: This lines them up at the column's end. */
@@ -1701,8 +1705,8 @@
 
 /* #endregion staIcoSpa */
 
-/* What: Status Pill Span Pointer. Why: A due or skipped reminder's status pill is the same small mono pill the rows use. How: Its rules sit in the rowStaSpa region. */
 
+/* What: Status Pill Span Pointer. Why: A due or skipped reminder's status pill is the same small mono pill the rows use. How: Its rules sit in the rowStaSpa region. */
 
 .notDueSpa { /* What: Not Due Span. Why: A reminder not due yet shows when it will be, quieter than a pill. How: This sets right-aligned small uppercase muted mono text. */
 

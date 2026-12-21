@@ -319,6 +319,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 					</span>
 
 
+
 					<span className={ cssModObj.worLinSpa }>{ /* What: Wordmark Lines Span Element. Why: The wordmark's text reads more naturally as two stacked lines than one long run. How: This wraps the "Ease" and "My Life" spans below. */ }
 
 
@@ -552,6 +553,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 		window.addEventListener( 'resize', meaDraFun ); // What: Resize Listener Add Call. Why: Widening the window turns the drawer into an ordinary rail. How: This measures again on every resize.
+
 
 
 		return () => window.removeEventListener( 'resize', meaDraFun ); // What: Resize Listener Cleanup. Why: A closed drawer needs no listener. How: This removes it.
