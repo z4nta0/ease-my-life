@@ -619,12 +619,13 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='groFilDiv'
 
 							allPicArr={ staAppObj.pickers }
-							ariLabStr='Filter pickers by group'
 							entNamFun={ ( curGroStr ) => curGroStr } // What: Entry Name Function. Why: A group's pill is labelled with the group's own name. How: This returns the group unchanged.
 							entStrArr={ exiGroArr }
 							fieKeyStr='group'
 							labTexStr='Group'
 							selFilStr={ groFilStr }
+
+							ariLabStr='Filter pickers by group'
 
 							onAllFilFun={ () => cleFilFun( setGroFilStr ) }
 							onSelFilFun={ setGroFilStr } // What: On Select Filter Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes the pressed group into groFilStr.
@@ -644,12 +645,13 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='typFilDiv'
 
 							allPicArr={ staAppObj.pickers }
-							ariLabStr='Filter pickers by type'
 							entNamFun={ ( curModStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr } // What: Entry Name Function. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
 							entStrArr={ exiModArr }
 							fieKeyStr='mode'
 							labTexStr='Type'
 							selFilStr={ typFilStr }
+
+							ariLabStr='Filter pickers by type'
 
 							onAllFilFun={ () => cleFilFun( setTypFilStr ) }
 							onSelFilFun={ setTypFilStr } // What: On Select Filter Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes the pressed mode into typFilStr.
@@ -817,6 +819,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 								setEmpIniObj( null ); // What: Empty Prefill Clear Call. Why: A consumed empty-state prefill must not linger for the next time this form opens. How: This resets empIniObj to null.
 
 								annStaFun( 'Picker created.' ); // What: Picker Created Announce Call. Why: A screen-reader user needs to hear that the create worked, since the form is about to disappear. How: This announces a fixed confirmation.
+
 
 
 								const finAniFun = () => { // What: Finish Animation Function. Why: Both the reduced-motion and animated paths below need the same final state change. How: This closes the form and selects the freshly-created picker.

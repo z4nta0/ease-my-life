@@ -586,7 +586,6 @@ function AppRooCom () : React.JSX.Element {
 	};
 
 
-
 	useEscCanFun( modLayBoo, cloRaiFun ); // What: Use Escape Cancel Function Call. Why: Escape should close the open drawer layer. How: This registers cloRaiFun on the escape stack while modLayBoo is true.
 
 	// #endregion Rail Drawer Layer

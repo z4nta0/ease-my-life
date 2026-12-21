@@ -40,7 +40,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
-
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: Every flow runs on the Data tab. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
@@ -52,6 +51,7 @@ test( 'picker controls save a rename on "Save"', async ( { page : curPagObj } ) 
 
 
 	const carSecLoc = await opePicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed, and its name lives in the controls. How: This opens its card and controls, and hands the card back.
+
 
 	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Data Renamed' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 

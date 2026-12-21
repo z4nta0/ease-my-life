@@ -214,7 +214,15 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 
 					aria-label={ `Delete ${ curIteObj.name }` }
 
-					onClick={ () => { reqFocFun( trgMapObj.getFun( `can:${ curIteObj.id }` ) ); setConDelStr( curIteObj.id ); } } // What: Open Confirm Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
+					onClick={ () => { // What: Open Confirm Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
+
+
+						reqFocFun( trgMapObj.getFun( `can:${ curIteObj.id }` ) ); // What: Cancel Focus Request Call. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel".
+
+						setConDelStr( curIteObj.id ); // What: Delete Confirm Open Call. Why: The press must open this row's delete confirm. How: This writes curIteObj.id into conDelStr.
+
+
+					} }
 				>{ /* What: Pool Delete Button Element. Why: This starts this row's own delete-confirm flow. How: This writes curIteObj.id into conDelStr. */ }
 
 
@@ -480,7 +488,15 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 					kinValStr='ghost'
 					sizValStr='sm'
 
-					onClick={ () => { reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); canConFun(); } } // What: On Click Handler. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
+					onClick={ () => { // What: On Click Handler. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
+
+
+						reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); // What: Delete Focus Request Call. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete".
+
+						canConFun(); // What: Confirm Cancel Call. Why: The press must back out of the delete confirm. How: This calls canConFun.
+
+
+					} }
 				>Cancel</ButBasCom>{ /* What: Button Base Component. Why: The user needs a clear way to back out of a delete they didn't mean to start. How: This calls canConFun. */ }
 
 
