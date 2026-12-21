@@ -2116,7 +2116,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const donRatNum = Math.round( ( totDonNum / Math.max( 1, totPosNum ) ) * 100 );                                                              // What: Done Rate Number. Why: The headline "completion" card needs a percentage, not a raw count. How: This divides totDonNum by totPosNum, floored at 1 to avoid a divide-by-zero on an empty range.
 	const actDayNum = dayAggMap.size; // What: Active Day Number. Why: Several headline cards and the heatmap's empty-state check need the count of days with any activity at all. How: This is simply dayAggMap's own size.
 	const fulDayNum = [ ...dayAggMap.values() ].filter( ( dayEntObj ) => dayEntObj.totNum > 0 && dayEntObj.donNum === dayEntObj.totNum ).length; // What: Full Day Number. Why: The headline "full days" card counts only days where every logged pick that day was actually completed. How: This filters dayAggMap's own values down to days whose done count equals their total.
-	const weeAgoNum = Date.now() - 7 * DAY_MIL_NUM;                                                                                                 // What: Week Ago Number. Why: The "this week" reminder count needs a rolling 7-day cutoff timestamp to compare against. How: This subtracts 7 days' worth of milliseconds from the current time.
+	const weeAgoNum = Date.now() - 7 * DAY_MIL_NUM;                                                                                              // What: Week Ago Number. Why: The "this week" reminder count needs a rolling 7-day cutoff timestamp to compare against. How: This subtracts 7 days' worth of milliseconds from the current time.
 	const remWeeNum = remRowArr.filter( ( rowCurObj ) => new Date( rowCurObj.completedAt ).getTime() >= weeAgoNum ).length;                      // What: Reminder Week Number. Why: The Reminders headline/summary cards both show a rolling "this week" count. How: This counts every reminder row whose own completedAt falls on or after weeAgoNum.
 	const busDayNum = [ ...dayAggMap.values() ].reduce( ( maxRunNum, dayEntObj ) => Math.max( maxRunNum, dayEntObj.donNum ), 0 );                // What: Busiest Day Number. Why: The Reminders headline card's "busiest day" needs the single highest per-day done count. How: This reduces dayAggMap's own values to the largest done field seen.
 
@@ -2417,17 +2417,16 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	// #region Single-Picker Breakdown Setup
 
 	const scoPicObj = picLisArr.find( ( picCurObj ) => picCurObj.id === scoValStr ); // What: Scope Picker Object. Why: The single-picker header and every mode-dependent branch below need the actual picker object, not just its ID. How: This looks scoValStr up in picLisArr.
-
-	const hasPicBoo = !!scoPicObj;         // What: Has Picker Boolean. Why: A scoped picker that just disappeared, such as a help sample removed while Stats is open, must not render its card for the one frame before the scope repair runs. How: This is true when scoPicObj was found.
-	const notAllBoo = scoValStr !== 'all'; // What: Not All Boolean. Why: A single-picker scope first needs the view narrowed past All. How: This compares scoValStr against 'all'.
-	const notConBoo = !isaConBoo;          // What: Not Conditional Boolean. Why: The Conditionals scope narrows the view without being a real picker either. How: This negates isaConBoo.
-	const notRemBoo = !isaRemBoo;          // What: Not Reminder Boolean. Why: The Reminders scope narrows the view without being a real picker. How: This negates isaRemBoo.
+	const hasPicBoo = !!scoPicObj;                                                   // What: Has Picker Boolean. Why: A scoped picker that just disappeared, such as a help sample removed while Stats is open, must not render its card for the one frame before the scope repair runs. How: This is true when scoPicObj was found.
+	const notAllBoo = scoValStr !== 'all';                                           // What: Not All Boolean. Why: A single-picker scope first needs the view narrowed past All. How: This compares scoValStr against 'all'.
+	const notConBoo = !isaConBoo;                                                    // What: Not Conditional Boolean. Why: The Conditionals scope narrows the view without being a real picker either. How: This negates isaConBoo.
+	const notRemBoo = !isaRemBoo;                                                    // What: Not Reminder Boolean. Why: The Reminders scope narrows the view without being a real picker. How: This negates isaRemBoo.
 
 	const isaPicBoo = notAllBoo && notRemBoo && notConBoo && hasPicBoo; // What: Is-A Picker Boolean. Why: Several blocks below only make sense while a single real picker is the active scope. How: This is true when scoValStr isn't 'all', neither the Reminders nor Conditionals sentinel is active, and the scoped picker exists. // Single-picker breakdown: every item in the picker (including zero-pick and inactive ones), with all per-item metrics on one object. The Pick breakdown card pivots on metKeyStr to choose which value to show and sort by.
 
 
-	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for "Spent" and measures things differently below. How: This checks the scoped picker's own mode.
-	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                    // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
+	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                    // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for "Spent" and measures things differently below. How: This checks the scoped picker's own mode.
+	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                      // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
 	const useWeiBoo = isaPicBoo && !!scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
 
 
@@ -3221,6 +3220,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							) }
+
 
 							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // The tabs after "All" (every visible picker, "Conditionals", and "Reminders") sort together alphabetically by their displayed names, rather than "Conditionals" and "Reminders" being pinned right after "All". typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
 

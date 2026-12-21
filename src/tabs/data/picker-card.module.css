@@ -132,7 +132,6 @@
 /* What: Category Header Header Pointer. Why: The header's own rules, with its chevron, name, and count, are shared by every Data tab section. How: This points to the catHeaHed region in section-parts.module.css, since CatHeaCom owns them. */
 
 
-
 /* #region catRigSpa */
 
 .catRigSpa { /* What: Category Right Span. Why: The tags and the vacation toggle sit together at the header's end. How: This lines them up in a centered row that never grows or shrinks. */
@@ -356,7 +355,6 @@
 
 
 }
-
 
 
 /* #region lisIteDiv */
