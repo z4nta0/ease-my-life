@@ -2449,7 +2449,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			onDroOrdFun : onDroOrdFun,                                                           // What: On Drop Order Function. Why: The caller persists its own order from the drop. How: This passes onDroOrdFun.
 			onEndDraFun : () => emlTouObj.set( { draActBoo : false } ),                          // What: On End Drag Function. Why: The coach must reappear once the gesture ends. How: This publishes draActBoo : false onto the shared tour bus.
 			onStaDraFun : () => emlTouObj.set( { draActBoo : true } ),                           // What: On Start Drag Function. Why: Dragging should hide the mini-tour coach for the gesture's own duration, since its tooltip card can sit right over the row being dragged. How: This publishes draActBoo : true onto the shared tour bus, a harmless no-op when no tour is mounted.
-			scrConEle   : maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ), // What: Scroll Container Element. Why: Dragging near an edge should auto-scroll the real scroll container. How: This passes the nearest appConMai hook ancestor.
+			scrConEle   : maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ) // What: Scroll Container Element. Why: Dragging near an edge should auto-scroll the real scroll container. How: This passes the nearest appConMai hook ancestor.
 
 
 		} );
