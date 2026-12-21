@@ -128,11 +128,11 @@
 
 
 	align-items    : center;
-	color          : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	color          : var( --tex-mut-col );                              /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 	display        : flex;
-	font-family    : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas ); /* Font Size Base = 11px */
-	gap            : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	font-family    : var( --fon-fam-sec );                              /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                              /* Font Size Base = 11px */
+	gap            : var( --spa-hor-m03 );                              /* Spacing Horizontal Base Minus 3 ~= 6.268px */
 	letter-spacing : 0.04em;
 	text-transform : uppercase;
 	transition     : opacity var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
@@ -166,7 +166,7 @@
 .carNamDiv { /* What: Card Name Div. Why: The slot's waiting dots, reel, or settled name sit where a real card's item name goes. How: This sets the row in the same large medium-weight text, and eases its fade as its slot's pending state changes. */
 
 
-	font-size      : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	font-size      : var( --fon-siz-p02 );                              /* Font Size Base Plus 2 ~= 19.304px */
 	font-weight    : 500;
 	letter-spacing : -0.01em;
 	text-wrap      : pretty;

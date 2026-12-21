@@ -772,8 +772,6 @@ async function opeRemFun ( curPagObj : Page ) : Promise< void > {
 
 	await opeCasFun( catSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
-
-
 	await catSecLoc.getByRole( 'button', { name : 'New reminder' } ).first().click(); // What: Add Click. Why: The new row opens from the Reminders section's add button. How: This presses the first "New reminder" button.
 
 	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
