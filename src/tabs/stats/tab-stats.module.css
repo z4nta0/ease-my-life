@@ -1547,7 +1547,6 @@
 }
 
 /* What: Metric Number Span Pointer. Why: A count metric shows one number per row in the breakdown rows too. How: Its base rule is written once, in the conValSpa region above. */
-
 .breValSpa .metNumSpa { /* What: Metric Number Span In Breakdown Value Span. Why: Every row's number should line up. How: This fixes it at a rhythm step. */
 
 
@@ -1706,7 +1705,6 @@
 }
 
 /* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here. */
-
 .sumMetSpa .kinTagSpa { /* What: Kind Tag Span In Summary Meta Span. Why: Every mode pill should be the same size. How: This fixes it at a rhythm step with its label centered. */
 
 
@@ -1960,7 +1958,6 @@
 }
 
 /* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here. */
-
 .logMetSpa .kinTagSpa { /* What: Kind Tag Span In Log Meta Span. Why: The "one-time" and "recurring" pills should be the same size. How: This fixes it at a rhythm step with its label centered. */
 
 

@@ -141,7 +141,7 @@ const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditiona
 	{ keyStr : 'count-asc',  labStr : 'Item Count (Low to High)' }, // What: Count Ascending Option. Why: Every section (Conditionals, Reminders, or a picker) holds some number of entries. How: This orders sections from fewest entries to most.
 	{ keyStr : 'count-desc', labStr : 'Item Count (High to Low)' }, // What: Count Descending Option. Why: This is the reverse of the item-count sort. How: This orders sections from most entries to fewest.
 
-	...SOR_SHA_OBJ.actArr  // What: Active Options Spread. Why: Only a picker card has a meaningful active or inactive state. How: This spreads in the shared active pair.
+	...SOR_SHA_OBJ.actArr // What: Active Options Spread. Why: Only a picker card has a meaningful active or inactive state. How: This spreads in the shared active pair.
 
 
 ];

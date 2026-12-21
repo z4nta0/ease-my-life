@@ -677,7 +677,6 @@
 }
 
 /* What: Controls Subhead Div And Legend Pointer. Why: The fieldset's heading is a legend, and the quiet mono type it shares with the other group headings is written once in the conSubDiv region of the first conGroDiv region. How: This marks where the shared conSubLeg rule applies, so the legend's own padding rule below sits under its parent. */
-
 .picConFie .conSubLeg { /* What: Controls Subhead Legend In Picker Controls Fieldset. Why: The group's heading sits inset over its full-bleed rows, centered between the hairline above and the first row's border below. How: This pads it base vertical spacing above and below and base horizontal spacing at the sides. */
 
 

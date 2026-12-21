@@ -266,7 +266,6 @@
 /* What: Settings Name Span Pointer. Why: The note names itself like every other row. How: Its rule sits in the stoRowDiv region. */
 
 /* What: Settings Sub Span Pointer. Why: The note's text reads as quiet supporting copy. How: Its rule sits in the stoRowDiv region. */
-
 .insRowDiv--note .setSubSpa { /* What: Settings Sub Span In Install Row Div Note. Why: An install note reads as prose, not a one-line description. How: This caps its line length at the small text width. */
 
 
