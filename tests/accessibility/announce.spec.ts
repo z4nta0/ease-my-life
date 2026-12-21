@@ -214,8 +214,6 @@ test( 'a created picker is announced and focus moves to its heading', async ( { 
 
 	await crePicFun( curPagObj, 'Announced Picker', [ 'Announced Item A', 'Announced Item B' ] ); // What: Picker Create Call. Why: A created picker is what gets announced. How: This fills the form, adds two items, and creates it.
 
-
-
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' );           // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused(); // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the new picker's heading holds it.
 
@@ -251,6 +249,7 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 	// #region Draft Create Steps
 
 	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
+
 
 	const draCarLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ); // What: Draft Card Locator. Why: The steps after the draft opens work inside the draft's own card. How: This finds the card holding the name field.
 
@@ -332,6 +331,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
+
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
 
@@ -358,6 +358,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+
 
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
@@ -399,6 +400,7 @@ test( 'a saved Data tab picker Controls is announced through the shared live reg
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
+
 	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
@@ -422,6 +424,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
+
 	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
@@ -444,6 +447,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
 
 	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
@@ -492,6 +496,7 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+
 
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
@@ -666,8 +671,7 @@ test( 'an unreadable backup file is announced through the shared live region', a
 	});
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'That file couldn’t be read as a backup.' ); // What: Failure Announcement Assertion. Why: A screen-reader user must hear the file failed. How: This checks the shared region holds the note.
-
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveAttribute( 'aria-live', 'assertive' ); // What: Assertive Assertion. Why: A failure has to interrupt rather than wait its turn. How: This checks the region's politeness.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveAttribute( 'aria-live', 'assertive' );             // What: Assertive Assertion. Why: A failure has to interrupt rather than wait its turn. How: This checks the region's politeness.
 
 
 } );
@@ -689,8 +693,6 @@ test( 'a confirmed reset is announced through the shared live region after the r
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Confirm Click Call. Why: This is the confirmed reset under test. How: This presses the pair's "Reset".
 
 	await relLoaPro; // What: Reload Wait. Why: The announcement comes from the new page. How: This waits for the load the reset causes.
-
-
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'All data reset.' ); // What: Reset Announcement Assertion. Why: A screen-reader user must hear the reset happened. How: This checks the shared region holds the note.
 
