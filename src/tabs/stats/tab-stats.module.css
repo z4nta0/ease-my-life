@@ -1479,7 +1479,6 @@
 /* What: Stats Tag Span Pointer. Why: The inactive and was-inactive tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the namRowSpa region above. */
 
 
-
 /* #region ranValSpa */
 
 /* What: Rank Value Span Pointer. Why: The share and fraction sit together at the row's end in the breakdown rows too. How: Its rules are written once, in the conValSpa region above. */
@@ -1493,6 +1492,7 @@
 }
 
 /* #endregion ranValSpa */
+
 
 /* What: Metric Value Span Pointer. Why: A frequency or last-picked value reads as mono at the row's end in the breakdown rows too. How: Its rules are written once, in the conValSpa region above. */
 

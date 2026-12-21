@@ -59,7 +59,6 @@ function ModHinCom ( { hinClaStr, hinTagStr, hinTexAny, hooNamStr } : MhcProTyp 
 	const ModHinTag = hinTagStr; // What: Mode Hint Tag. Why: JSX reads a lowercase name as a fixed HTML tag, and each site picks its own. How: This holds hinTagStr under a capitalized name so the elements below render as that tag.
 
 
-
 	if ( !Array.isArray( hinTexAny ) ) { // What: Single Hint Guard. Why: A plain-string hint is just one paragraph. How: This returns it wrapped in one hint element.
 
 
@@ -102,6 +101,7 @@ function ModHinCom ( { hinClaStr, hinTagStr, hinTexAny, hooNamStr } : MhcProTyp 
 
 
 		</>
+
 
 	);
 
