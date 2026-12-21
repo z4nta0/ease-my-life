@@ -462,6 +462,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 					</span>
 
 
+
 					{ ( [ 'once', 'recurring' ] as const ).map( ( tasClaStr ) => { // What: Switch Cell List Render. Why: Every row needs exactly 2 switch cells, one per participation class. How: This maps the 2 literal class keys to one switch cell each. // What: Type Assertion Note. Why: Each class name indexes the draft options. How: The two names are read as a constant tuple so each one is a real class key.
 
 
@@ -477,7 +478,6 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 								className={ cssModObj.matCelSpa }
 							>{ /* What: Matrix Cell Span Element. Why: Each switch needs its own cell wrapper for layout. How: This wraps the single switch button below. */ }
-
 
 
 								<TogSwiCom

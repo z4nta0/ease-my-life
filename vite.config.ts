@@ -109,6 +109,7 @@ const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The mai
 
 
 		html : htmTexStr, // What: HTML. Why: The page itself stays as it is. How: This hands it back unchanged.
+
 		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => PRE_FON_ARR.some( ( fonNamStr ) => bunFilStr.startsWith( `assets/${ fonNamStr }-` ) ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Each listed font should start loading with the page. How: This adds a preload link for each built file PRE_FON_ARR names, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
 
 

@@ -247,6 +247,7 @@
 /* #endregion detSteBut */
 
 
+
 .steLinSpa { /* What: Step Line Span. Why: A short line joins the two steps. How: This draws a short line as a top border, so it snaps to a whole pixel. */
 
 
