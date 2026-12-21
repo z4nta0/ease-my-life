@@ -1985,7 +1985,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 			const curBehStr = scrBehFun(); // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
-			const isaDocBoo = isaDocFun( curScrEle ); // What: Is-A Document Boolean. Why: The document's own scroller is addressed through window and measured through documentElement, not the element itself. How: This asks isaDocFun whether curScrEle is the document's own scroller.
+			const isaDocBoo = isaDocFun( curScrEle );                                                                                               // What: Is-A Document Boolean. Why: The document's own scroller is addressed through window and measured through documentElement, not the element itself. How: This asks isaDocFun whether curScrEle is the document's own scroller.
 			const topCurNum = { bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, by : delYcoNum, top : 0 }[ movModStr ]; // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for "bottom", delYcoNum for "by", and 0 for "top".
 
 			const scrOwnObj : Element | Window = isaDocBoo ? window : curScrEle; // What: Scroll Owner Object. Why: The document's own scroller is scrolled through window, and any other scroller directly. How: This picks window for the document's own scroller, otherwise curScrEle.
