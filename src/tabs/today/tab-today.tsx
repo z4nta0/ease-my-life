@@ -2119,8 +2119,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( maiScrEle ) { // What: Scroller Branch. Why: A real scroll container needs its own scrollTo call, distinct from the window fallback. How: This computes the target, checks whether it can even be reached, pins if not, then scrolls maiScrEle.
 
 
-			const tarOffNum = tarOffFun( tarSecEle, tabCurEle );                  // What: Target Offset Number. Why: This is the actual scroll position that lands tarSecEle's own header just beneath the sticky offset. How: This reads tarOffFun for tarSecEle under the tab's sticky offset.
-			const maxScrNum = maiScrEle.scrollHeight - maiScrEle.clientHeight;    // What: Maximum Scroll Number. Why: A section near the very end of the list may not be able to scroll far enough to actually reach the spy line. How: This is the scroller's own maximum possible scrollTop.
+			const tarOffNum = tarOffFun( tarSecEle, tabCurEle );               // What: Target Offset Number. Why: This is the actual scroll position that lands tarSecEle's own header just beneath the sticky offset. How: This reads tarOffFun for tarSecEle under the tab's sticky offset.
+			const maxScrNum = maiScrEle.scrollHeight - maiScrEle.clientHeight; // What: Maximum Scroll Number. Why: A section near the very end of the list may not be able to scroll far enough to actually reach the spy line. How: This is the scroller's own maximum possible scrollTop.
 
 
 			pinGroRef.current = tarOffNum > maxScrNum - 2 ? groIdeStr : null; // What: Pin Group Set. Why: If this group can't reach the spy line at all, the scroll-spy effect needs to pin it active instead of reclaiming the highlight for whatever can reach the line. How: This pins groIdeStr only when tarOffNum exceeds what the scroller can actually reach.
@@ -3557,10 +3557,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		return !staAppObj.pickers.some( ( curPicObj ) => { // What: Runnable Picker Check. Why: A single picker able to run today means this empty state doesn't apply. How: This tests pickers one by one against the four gates below until one passes, and the leading ! makes this true only when none of them passes all 4 conditions (visible, in the Daily Generator, scheduled today, not sitting out today's holiday).
 
 
-			const holOkaBoo = !( curPicObj.skipHolidays && holNowBoo );                                             // What: Holiday Okay Boolean. Why: A picker set to skip holidays doesn't run on one. How: This is false only when the picker skips holidays and today is one.
-			const isaDaiBoo = staAppObj.daily.pickerIds.includes( curPicObj.id );                                   // What: Is-A Daily Boolean. Why: Only pickers in the Daily Generator run on their own. How: This checks the daily picker list.
-			const isaVisBoo = !curPicObj.hidden;                                                                    // What: Is-A Visible Boolean. Why: A still-hidden sample picker never runs. How: This negates the hidden flag.
-			const schTodBoo = CAD_NAM_OBJ.isaDayFun( curPicObj, dowTodNum );                                        // What: Scheduled Today Boolean. Why: A picker limited to certain weekdays skips the others. How: This is true with no weekday list, or when today is in it.
+			const holOkaBoo = !( curPicObj.skipHolidays && holNowBoo );           // What: Holiday Okay Boolean. Why: A picker set to skip holidays doesn't run on one. How: This is false only when the picker skips holidays and today is one.
+			const isaDaiBoo = staAppObj.daily.pickerIds.includes( curPicObj.id ); // What: Is-A Daily Boolean. Why: Only pickers in the Daily Generator run on their own. How: This checks the daily picker list.
+			const isaVisBoo = !curPicObj.hidden;                                  // What: Is-A Visible Boolean. Why: A still-hidden sample picker never runs. How: This negates the hidden flag.
+			const schTodBoo = CAD_NAM_OBJ.isaDayFun( curPicObj, dowTodNum );      // What: Scheduled Today Boolean. Why: A picker limited to certain weekdays skips the others. How: This is true with no weekday list, or when today is in it.
 
 
 
@@ -3753,7 +3753,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const picClaStr = neePicBoo ? 'at least 1 picker' : null;                                                    // What: Picker Clause String. Why: This is the picker half of the combined sentence. How: This is a fixed phrase, or null when a real picker already exists.
 	const joiClaStr = tutClaStr && picClaStr ? `${ tutClaStr } and ${ picClaStr }` : ( tutClaStr || picClaStr ); // What: Joined Clause String. Why: Both halves may be missing at once, needing "and" to join them, or only one may be. How: This joins both clauses when both exist, otherwise falls back to whichever one does.
 
-	const genExpStr = onbReaBoo                                                                              // What: Generate Explanation String. Why: The Generate card's own body text depends on whether the checklist is finished. How: This picks the ready message or the "still missing" sentence.
+	const genExpStr = onbReaBoo // What: Generate Explanation String. Why: The Generate card's own body text depends on whether the checklist is finished. How: This picks the ready message or the "still missing" sentence.
 		? 'Everything is complete! Click this button to generate your first, real todo list.'                   // What: Ready Branch. Why: Every requirement is met. How: This invites the user to generate.
 		: `Finish ${ joiClaStr } to enable this functionality and create your first, real generated todo list.`; // What: Not Ready Branch. Why: The Generate card must say exactly what is still missing. How: This interpolates joiClaStr into the fixed template.
 

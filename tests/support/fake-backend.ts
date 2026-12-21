@@ -135,8 +135,8 @@ function fakBacFun () : FakBacTyp {
 
 
 
-		manCurFun : () => manCurObj,                                       // What: Manifest Current Function. Why: Tests read the stored manifest. How: This returns it.
-		manDelFun : () => { manCurObj = null; },                           // What: Manifest Delete Function. Why: Tests delete the cloud copy. How: This removes the manifest.
+		manCurFun : () => manCurObj,             // What: Manifest Current Function. Why: Tests read the stored manifest. How: This returns it.
+		manDelFun : () => { manCurObj = null; }, // What: Manifest Delete Function. Why: Tests delete the cloud copy. How: This removes the manifest.
 
 
 
