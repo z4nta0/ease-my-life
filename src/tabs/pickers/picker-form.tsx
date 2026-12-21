@@ -307,10 +307,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	// #region Schedule Options
 
-	const [ runDowArr, setRunDowArr ] = React.useState( ( iniForObj && iniForObj.daysOfWeek ) || [ ...DAY_IND_ARR ] );      // What: Run Day-Of-Week Array And Setter. Why: When included, an optional schedule of which weekdays the picker may run on. How: This defaults to every day, unless a prefill (e.g. a picker mini-tour's sample data) specifies otherwise.
-	const [ skiHolBoo, setSkiHolBoo ] = React.useState( ( iniForObj && iniForObj.skipHolidays ) || false );                 // What: Skip Holidays Boolean And Setter. Why: Whether this picker sits out major U.S. holidays. How: This starts from a prefilled value, or false.
-	const [ avoDupBoo, setAvoDupBoo ] = React.useState( ( iniForObj && iniForObj.avoidDuplicates ) || false );              // What: Avoid Duplicates Boolean And Setter. Why: Excludes an item from this picker's own pool for the day if its name (case-insensitive) is already present elsewhere on today's list, for pickers that intentionally share items with another picker and don't want the same one to surface twice. How: This defaults off, since most pickers don't share a pool with anything else, so this should stay opt-in.
-	const [ cadCurObj, setCadCurObj ] = React.useState( () => CAD_NAM_OBJ.norCadFun( iniForObj || {} ) );                   // What: Cadence Current Object And Setter. Why: How often this picker surfaces, plus its anchor. How: This defaults to daily, unless editing an existing picker (which prefills its current cadence): CAD_NAM_OBJ.norCadFun picks up whichever cadence fields iniForObj carries and falls back to daily defaults for the rest.
+	const [ runDowArr, setRunDowArr ] = React.useState( ( iniForObj && iniForObj.daysOfWeek ) || [ ...DAY_IND_ARR ] ); // What: Run Day-Of-Week Array And Setter. Why: When included, an optional schedule of which weekdays the picker may run on. How: This defaults to every day, unless a prefill (e.g. a picker mini-tour's sample data) specifies otherwise.
+	const [ skiHolBoo, setSkiHolBoo ] = React.useState( ( iniForObj && iniForObj.skipHolidays ) || false );            // What: Skip Holidays Boolean And Setter. Why: Whether this picker sits out major U.S. holidays. How: This starts from a prefilled value, or false.
+	const [ avoDupBoo, setAvoDupBoo ] = React.useState( ( iniForObj && iniForObj.avoidDuplicates ) || false );         // What: Avoid Duplicates Boolean And Setter. Why: Excludes an item from this picker's own pool for the day if its name (case-insensitive) is already present elsewhere on today's list, for pickers that intentionally share items with another picker and don't want the same one to surface twice. How: This defaults off, since most pickers don't share a pool with anything else, so this should stay opt-in.
+	const [ cadCurObj, setCadCurObj ] = React.useState( () => CAD_NAM_OBJ.norCadFun( iniForObj || {} ) );              // What: Cadence Current Object And Setter. Why: How often this picker surfaces, plus its anchor. How: This defaults to daily, unless editing an existing picker (which prefills its current cadence): CAD_NAM_OBJ.norCadFun picks up whichever cadence fields iniForObj carries and falls back to daily defaults for the rest.
 
 	const locDowNum = cadCurObj.cadence === 'weekly' ? cadCurObj.anchorDow : null; // What: Locked Day-Of-Week Number. Why: Weekly cadence pins its anchor day on in the Days control (and blocks the presets from dropping it), so the two controls can't contradict each other. How: This is the anchor day while weekly, otherwise null.
 
@@ -776,12 +776,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const { opePenFun, staEdiFun : staDraFun } = penFacFun({ // What: Pending Edit Function Pair. Why: The create form opens a draft item's editor from any state, closing whatever is in the way first and reopening the staged item afterward. How: This builds opePenFun and staDraFun over this form's editor, new-item form, and pending reference.
 
 
-		opeEdiFun    : opeDraFun,
 		penEdiRef,
 
 		cloNewFun    : () => setActCloStr( 'cancel' ),
 		curEdiStr    : ediIteStr,
 		hasNewBoo    : !!actNewStr,
+		opeEdiFun    : opeDraFun,
 		setEdiCloFun : setEdiCloBoo
 
 
@@ -1305,10 +1305,14 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											onChange={ () => setSelModStr( modKeyStr as ModNamTyp ) } // What: On Change Handler. Why: Choosing a mode radio selects that mode. How: This sets selModStr to modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
 										/>{ /* What: Mode Option Input Element. Why: This is the actual selectable control. How: This is checked when selModStr matches modKeyStr, and selects it on change. */ }
 
+
+
 										<div>{ /* What: Mode Text Div Element. Why: The mode's own name and hint text need to sit beside the radio input. How: This wraps modNamDiv and modHinDiv. */ }
 
 
 											<div className={ cssModObj.modNamDiv }>{ modInfObj.labStr }</div>{ /* What: Mode Name Div Element. Why: The mode needs its own readable name. How: This renders modInfObj.labStr. */ }
+
+
 
 											<ModHinCom
 												hinClaStr={ cssModObj.modHinDiv }

@@ -135,19 +135,13 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 	projects : [ // What: Projects. Why: Each suite runs on its own, and the simulation needs far more time than the rest. How: This lists each suite's projects, each runnable with --project.
 
 
-		...proBuiFun( 'accessibility', 300000 ), // What: Accessibility Projects. Why: The pre-commit accessibility scan runs in every engine, since a check that passes in one proves nothing about the others. How: This adds one accessibility project per engine. // What: Timeout. Why: The keyboard walk visits every stop of a full real-data tab. How: This gives each test five minutes.
-
-		...proBuiFun( 'account', 120000 ), // What: Account Projects. Why: Signing in and syncing between two devices runs in every engine, against the Firebase Emulator that test:account starts around it. How: This adds one account project per engine. // What: Timeout. Why: Two devices sign in and sync on real data. How: This gives each test two minutes.
-
+		...proBuiFun( 'accessibility', 300000 ),         // What: Accessibility Projects. Why: The pre-commit accessibility scan runs in every engine, since a check that passes in one proves nothing about the others. How: This adds one accessibility project per engine. // What: Timeout. Why: The keyboard walk visits every stop of a full real-data tab. How: This gives each test five minutes.
+		...proBuiFun( 'account', 120000 ),               // What: Account Projects. Why: Signing in and syncing between two devices runs in every engine, against the Firebase Emulator that test:account starts around it. How: This adds one account project per engine. // What: Timeout. Why: Two devices sign in and sync on real data. How: This gives each test two minutes.
 		...proBuiFun( 'security', 120000, PRE_URL_STR ), // What: Security Projects. Why: The app has to work under its own security policy in every engine. How: This adds one security project per engine, each loading the production build. // What: Timeout. Why: Each state loads the real-data backup under the policy. How: This gives each test two minutes.
-
-		...proBuiFun( 'seo', 120000 ), // What: SEO Projects. Why: Each page's head, the crawler files, and the social preview card are checked in every engine. How: This adds one SEO project per engine. // What: Timeout. Why: Each state loads the real-data backup. How: This gives each test two minutes.
-
-		...proBuiFun( 'interaction', 300000 ), // What: Interaction Projects. Why: Every control and editor is driven against IndexedDB in every engine, since a check that passes in one engine proves nothing about the others. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: Each test walks a flow on real data. How: This gives each test five minutes.
-
-		...proBuiFun( 'onboarding', 600000 ), // What: Onboarding Projects. Why: Each tour is walked step by step in every engine. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: A whole tour runs at several widths. How: This gives each test ten minutes.
-
-		...proBuiFun( 'responsive', 600000 ), // What: Responsive Projects. Why: Every page is measured at several widths in every engine, since layout differs between them. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: Every tab is measured at several widths. How: This gives each test ten minutes.
+		...proBuiFun( 'seo', 120000 ),                   // What: SEO Projects. Why: Each page's head, the crawler files, and the social preview card are checked in every engine. How: This adds one SEO project per engine. // What: Timeout. Why: Each state loads the real-data backup. How: This gives each test two minutes.
+		...proBuiFun( 'interaction', 300000 ),           // What: Interaction Projects. Why: Every control and editor is driven against IndexedDB in every engine, since a check that passes in one engine proves nothing about the others. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: Each test walks a flow on real data. How: This gives each test five minutes.
+		...proBuiFun( 'onboarding', 600000 ),            // What: Onboarding Projects. Why: Each tour is walked step by step in every engine. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: A whole tour runs at several widths. How: This gives each test ten minutes.
+		...proBuiFun( 'responsive', 600000 ),            // What: Responsive Projects. Why: Every page is measured at several widths in every engine, since layout differs between them. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: Every tab is measured at several widths. How: This gives each test ten minutes.
 
 		{ name : 'rules', testMatch : 'rules/**/*.spec.ts', timeout : 60000 }, // What: Rules Project. Why: The Firestore security rules are checked in the local emulator, which test:rules starts around it. How: This runs tests/rules with a minute per test.
 

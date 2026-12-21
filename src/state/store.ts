@@ -2684,10 +2684,10 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				{ // What: Skip Row Object. Why: This is the one reminderSkipLog row recording this skip. How: This bundles the task's own id/name/type with a fresh row ID and timestamp.
 
 
-					name      : curTasObj.name,                                           // What: Name. Why: The skip row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
-					rowId     : ranIdeFun( 'rs_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rs_' ID.
-					skippedAt : new Date().toISOString(),                                 // What: Skipped At. Why: Stats needs the exact moment of the skip. How: This stamps the current time as an ISO string.
-					taskId    : tarIdeStr,                                                // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
+					name      : curTasObj.name,                    // What: Name. Why: The skip row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
+					rowId     : ranIdeFun( 'rs_', 7 ),             // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rs_' ID.
+					skippedAt : new Date().toISOString(),          // What: Skipped At. Why: Stats needs the exact moment of the skip. How: This stamps the current time as an ISO string.
+					taskId    : tarIdeStr,                         // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
 					type      : TAS_NAM_OBJ.tasKinFun( curTasObj )                        // What: Type. Why: Stats tallies skips separately for one-time and recurring reminders. How: This is the kind label TAS_NAM_OBJ.tasKinFun gives the task.
 
 
@@ -2758,8 +2758,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const curAncObj = parDatFun( curStaObj.today && curStaObj.today.generatedAt ); // What: Current Anchor Object. Why: Every day-comparison below must be pinned to the last generation's own day, not live "now". How: This calls parDatFun with today's own generatedAt.
-			const curDayStr = isoDayFun( curAncObj );                                                  // What: Current Day String. Why: Both the lastDone stamp and the completion-log row below need this exact ISO day. How: This calls isoDayFun with curAncObj.
-			const wasDonBoo = TAS_NAM_OBJ.isaDonFun( curTasObj, curAncObj );                           // What: Was Done Boolean. Why: Every branch below depends on which direction this toggle is heading. How: This calls TAS_NAM_OBJ.isaDonFun with curTasObj and curAncObj.
+			const curDayStr = isoDayFun( curAncObj );                                      // What: Current Day String. Why: Both the lastDone stamp and the completion-log row below need this exact ISO day. How: This calls isoDayFun with curAncObj.
+			const wasDonBoo = TAS_NAM_OBJ.isaDonFun( curTasObj, curAncObj );               // What: Was Done Boolean. Why: Every branch below depends on which direction this toggle is heading. How: This calls TAS_NAM_OBJ.isaDonFun with curTasObj and curAncObj.
 
 			const nexTasArr = curStaObj.tasks.map( ( tasMapObj ) => // What: Next Task Array. Why: Only the toggled task's own lastDone actually changes. How: This maps curStaObj.tasks, setting lastDone to null (un-checking) or curDayStr (completing) on the one matching task.
 				tasMapObj.id === tarIdeStr ? { ...tasMapObj, lastDone : wasDonBoo ? null : curDayStr } : tasMapObj ); // What: Toggled Task Patch. Why: Only the toggled task changes. How: This clears lastDone when un-checking, sets it to today when checking, and passes every other task through.
@@ -2789,10 +2789,10 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					{ // What: Completion Row Object. Why: This is the one reminderLog row recording this completion. How: This bundles the task's own id/name/type with a fresh row ID and timestamp.
 
 
-						completedAt : new Date().toISOString(),                                 // What: Completed At. Why: Stats needs the exact moment of the completion. How: This stamps the current time as an ISO string.
-						name        : curTasObj.name,                                           // What: Name. Why: The row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
-						rowId       : ranIdeFun( 'rl_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rl_' ID.
-						taskId      : tarIdeStr,                                                // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
+						completedAt : new Date().toISOString(),          // What: Completed At. Why: Stats needs the exact moment of the completion. How: This stamps the current time as an ISO string.
+						name        : curTasObj.name,                    // What: Name. Why: The row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
+						rowId       : ranIdeFun( 'rl_', 7 ),             // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rl_' ID.
+						taskId      : tarIdeStr,                         // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
 						type        : TAS_NAM_OBJ.tasKinFun( curTasObj )                        // What: Type. Why: Stats tallies completions separately for one-time and recurring reminders. How: This is the kind label TAS_NAM_OBJ.tasKinFun gives the task.
 
 
@@ -3112,7 +3112,6 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same form needs its own fresh ID so the picker below can point at it. How: This builds it through madConFun, or null when the form authored none.
-
 			const cadSchObj = cadSchFun( picArgObj ); // What: Cadence Schedule Object. Why: The picker's cadence fields and days of the week resolve the same way for every picker. How: This calls cadSchFun with the form's fields.
 
 			const newPicObj = { // What: New Picker Object. Why: This is the actual picker being created (or, with replaceId, re-created in place). How: This bundles the given fields with schedule/gate/visibility defaults resolved below.
@@ -3175,8 +3174,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-				const finPicObj = { ...newPicObj, name : finNamStr }; // What: Final Picker Object. Why: The picker actually written to state must carry the de-duplicated name, not the raw one. How: This spreads newPicObj with name replaced by finNamStr.
-
+				const finPicObj = { ...newPicObj, name : finNamStr };                                                                                          // What: Final Picker Object. Why: The picker actually written to state must carry the de-duplicated name, not the raw one. How: This spreads newPicObj with name replaced by finNamStr.
 				const nexPiiArr = daiMemFun( curStaObj.daily.pickerIds, picIdeStr, picArgObj.includeInDaily === undefined ? true : picArgObj.includeInDaily ); // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily (defaulting to true) decides whether this picker joins or leaves the Daily Generator's own membership list. How: This passes the current member IDs, the picker's ID, and the resolved include flag to daiMemFun.
 
 
@@ -3452,7 +3450,6 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			// #region Inline Conditional And Cadence
 
 			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same edit form needs its own fresh ID and its defaults filled. How: This builds it through madConFun, or null when the form authored none.
-
 			const cadSchObj = cadSchFun( picArgObj ); // What: Cadence Schedule Object. Why: The picker's cadence fields and days of the week resolve the same way addPicFun resolves them. How: This calls cadSchFun with the form's fields.
 
 			// #endregion Inline Conditional And Cadence
@@ -3480,8 +3477,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			// #region Mode Reset Defaults
 
-			const thrValNum = PIC_NAM_OBJ.thrValFun( curPicObj.threshold );   // What: Threshold Value Number. Why: An Ease Down picker's items reset to fully charged at its threshold. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
-			const modDefObj = modDefFun( picArgObj.mode, thrValNum );         // What: Mode Defaults Object. Why: Every item's own weight/value/drift-band must reset to sensible defaults for whichever mode was just switched to. How: This calls modDefFun with the new mode and this picker's threshold.
+			const thrValNum = PIC_NAM_OBJ.thrValFun( curPicObj.threshold ); // What: Threshold Value Number. Why: An Ease Down picker's items reset to fully charged at its threshold. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
+			const modDefObj = modDefFun( picArgObj.mode, thrValNum );       // What: Mode Defaults Object. Why: Every item's own weight/value/drift-band must reset to sensible defaults for whichever mode was just switched to. How: This calls modDefFun with the new mode and this picker's threshold.
 
 			const nexIteArr = modChaBoo // What: Next Item Array. Why: Only an actual mode change resets this picker's own items; an unchanged mode leaves every item's own tuning untouched. How: This maps curStaObj.items, merging modDefObj onto every item owned by picIdeStr, only when modChaBoo is true.
 				? curStaObj.items.map( ( curIteObj ) => curIteObj.pickerId === picIdeStr ? { ...curIteObj, ...modDefObj } : curIteObj ) // What: Reset Items Branch. Why: A mode change resets this picker's own items. How: This spreads modDefObj onto each of its items.
