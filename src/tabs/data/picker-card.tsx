@@ -772,9 +772,8 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 
-														const delActObj = isaDraBoo ? draActObj : actStoObj; // What: Delete Actions Object. Why: A draft picker's item is removed from draIteArr, any other from the store. How: This picks draActObj inside the draft card, else actStoObj.
-														const rmvIdeStr = iteCurObj.id;                      // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own ID. How: This reads iteCurObj.id once.
-
+														const delActObj = isaDraBoo ? draActObj : actStoObj;                                                       // What: Delete Actions Object. Why: A draft picker's item is removed from draIteArr, any other from the store. How: This picks draActObj inside the draft card, else actStoObj.
+														const rmvIdeStr = iteCurObj.id;                                                                            // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own ID. How: This reads iteCurObj.id once.
 														const nexIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
 
 

@@ -496,7 +496,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const opeLegRef = React.useRef< 'privacy' | 'terms' | null >( null ); // What: Opener Legal Reference. Why: The effect below must know which document's window just closed to return focus to its "View" button. How: This holds the document while its window is open, and is cleared once focus has returned.
 
 
-
 	React.useEffect( () => { // What: Legal Focus Return Effect. Why: Closing the window unmounts the focused control, and focus would fall to the page. How: This remembers the open document, and once it closes, focuses that document's "View" button after the modal's inert state has lifted.
 
 

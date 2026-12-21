@@ -281,15 +281,15 @@
 		top            : 0;
 		transform      : translateX( -100% );
 		transition     : transform var( --dur-tra-p02 ) var( --mot-acc-eas ), box-shadow var( --dur-tra-p02 ) var( --mot-acc-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
-		width          : calc( var( --ver-rhy-p10 ) * 1rem );                 /* Vertical Rhythm Base Plus 10 ~= 242.522px */
-		z-index        : 18;                                                  /* What: Drawer Stack Level. Why: The open drawer must sit above the scrim that dims everything else, at 17. How: 18 makes it the app shell's highest layer. */
+		width          : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+		z-index        : 18;                                  /* What: Drawer Stack Level. Why: The open drawer must sit above the scrim that dims everything else, at 17. How: 18 makes it the app shell's highest layer. */
 
 
 	}
 	.appTabNav--side[data-rail-open-active] { /* What: Narrow Open App Tab Nav Side. Why: An open drawer slides into view over the content. How: This slides it back on screen with a soft shadow, easing its slide and shadow in on the decelerating curve. */
 
 
-		box-shadow : var( --ele-sid-sha );                                /* Elevation Side Shadow ~= 19.304px 0 44.876px -14.572px plus 6.268px 0 14.572px -3.572px */ /* What: Direct Shadow Ease. Why: A shadow has no compositor version, but it changes only as the drawer opens or closes, so it repaints once per state change. How: The transition below eases the shadow directly, arriving on the decelerating curve. */
+		box-shadow : var( --ele-sid-sha );                                                                                      /* Elevation Side Shadow ~= 19.304px 0 44.876px -14.572px plus 6.268px 0 14.572px -3.572px */ /* What: Direct Shadow Ease. Why: A shadow has no compositor version, but it changes only as the drawer opens or closes, so it repaints once per state change. How: The transition below eases the shadow directly, arriving on the decelerating curve. */
 		transform  : translateX( 0 );
 		transition : transform var( --dur-tra-p02 ) var( --mot-dec-eas ), box-shadow var( --dur-tra-p02 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
@@ -1000,7 +1000,7 @@
 .raiScrDiv { /* What: Rail Scrim Div. Why: An open drawer dims the content behind it, and only exists on a small screen. How: This covers the viewport with a translucent layer below the drawer, hidden until the narrow-screen query shows it, and fades it in as the drawer opens. */
 
 
-	animation  : raiScrDivOpenFadeIn var( --dur-ani-p02 ) var( --mot-dec-eas ) both;     /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	animation  : raiScrDivOpenFadeIn var( --dur-ani-p02 ) var( --mot-dec-eas ) both;  /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	background : oklch( from var( --tex-mai-col ) l c h / var( --cdn-pow-004-rec ) ); /* Text Main Color = oklch( 0.17 0.012 250 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
 	display    : none;
 	inset      : 0;

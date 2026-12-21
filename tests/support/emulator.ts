@@ -41,9 +41,8 @@ type AdmRepTyp = { idToken : string, localId : string, users : { customAttribute
 
 // #region Constants
 
-const AUT_EMU_STR = 'http://127.0.0.1:9099'; // What: Authentication Emulator String. Why: The admin calls reach the auth emulator. How: This is its default address.
-const FIR_EMU_STR = 'http://127.0.0.1:8080'; // What: Firestore Emulator String. Why: The cloud copy in tests lives in the Firestore emulator. How: This is its default address.
-
+const AUT_EMU_STR = 'http://127.0.0.1:9099';                                                   // What: Authentication Emulator String. Why: The admin calls reach the auth emulator. How: This is its default address.
+const FIR_EMU_STR = 'http://127.0.0.1:8080';                                                   // What: Firestore Emulator String. Why: The cloud copy in tests lives in the Firestore emulator. How: This is its default address.
 const OWN_HEA_OBJ = { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }; // What: Owner Headers Object. Why: The emulator treats the owner token as admin, and the admin and cloud copy requests send it with a JSON type. How: This holds the owner bearer token and the JSON content type.
 
 // #endregion Constants
