@@ -54,7 +54,6 @@ for ( const staRcdObj of SKI_STA_ARR ) { // What: Skip State Loop. Why: Every ta
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The first Tab press should meet the settled tab. How: This loads and settles it.
 
 
-
 		await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: A state's action clicks or focuses a control, which moves the browser's Tab starting point there, past the skip link. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
 
 

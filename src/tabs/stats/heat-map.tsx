@@ -13,7 +13,6 @@ import { CarSurCom } from '../../ui/card-surface.tsx'; // What: Card Surface Com
 
 
 
-
 /**
  * heat-map.tsx = Heat Map
  *
@@ -36,13 +35,11 @@ import { CarSurCom } from '../../ui/card-surface.tsx'; // What: Card Surface Com
 
 
 
-
 // #region Constants
 
 const HEA_LEV_ARR = [ cssModObj.hetCelButLevel0, cssModObj.hetCelButLevel1, cssModObj.hetCelButLevel2, cssModObj.hetCelButLevel3, cssModObj.hetCelButLevel4 ]; // What: Heat Level Array. Why: A day's cell tints by its completion level, and a hashed module class can't be built from a string. How: This lists each level's module class in order, so HEA_LEV_ARR[ levValNum ] picks the cell's tint.
 
 // #endregion Constants
-
 
 
 
@@ -84,7 +81,6 @@ function couLevFun ( donCouNum : number ) : number {
 // #endregion couLevFun
 
 // #endregion Helpers
-
 
 
 
@@ -471,7 +467,6 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 // #endregion HeaMapCom
 
 // #endregion Components
-
 
 
 
