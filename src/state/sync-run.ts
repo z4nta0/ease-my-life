@@ -1456,8 +1456,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 	// #endregion sigOutFun
 
-
-
 	// #endregion Account Actions
 
 

@@ -293,7 +293,6 @@ const REM_MAT_ARR : { dynFun : ( oncEnaBoo : boolean, reuEnaBoo : boolean ) => R
 
 // #region Components
 
-
 type OmcProTyp = { actStoObj : ActStoTyp, onCloConFun : () => void, remOptObj : RemOptTyp }; // What: Option-Matrix-Component Props Type. Why: The participation matrix edits both reminder classes' switches and closes its Controls body. How: This types OptMatCom's props.
 
 // #region OptMatCom

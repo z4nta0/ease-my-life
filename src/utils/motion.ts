@@ -116,6 +116,7 @@ const scrBehFun = () : ScrollBehavior => redMotFun() ? 'auto' : 'smooth'; // Wha
 // #endregion scrBehFun
 
 
+
 // #region scrStaFun
 
 /**

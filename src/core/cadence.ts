@@ -131,6 +131,7 @@ const isaCadFun = ( cadValStr : string | undefined ) : cadValStr is CadNamTyp =>
 // #endregion isaCadFun
 
 
+
 // #region isaDayFun
 
 /**
