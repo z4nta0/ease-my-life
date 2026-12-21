@@ -421,10 +421,11 @@ function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamSt
 				<StyRadCom
 					groLabStr={ heaTexStr }
 					groNamStr={ groNamStr }
-					onChange={ onChange }
-					onPreStyFun={ onPreStyFun }
 					radOptArr={ radOptArr }
 					value={ value }
+
+					onChange={ onChange }
+					onPreStyFun={ onPreStyFun }
 				/>{ /* What: Style Radio Component. Why: This is the actual style picker. How: This lists radOptArr's options, saving through onChange and previewing through onPreStyFun. */ }
 
 
