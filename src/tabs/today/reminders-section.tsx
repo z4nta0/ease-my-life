@@ -248,14 +248,15 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 				hooNamStr='todCarArt tutCarArt remCarArt'
 				metClaStr={ cssModObj.metLabSpa }
 				metLabStr={ texDisObj.kicStr }
-				onCanCarFun={ () => actStoObj.setCarFun( tasRcdObj.id, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: Cancelling marks the sample's own checklist entry cancelled without resolving it. How: This sets the entry's status to 'cancelled'.
-				onPlaCarFun={ () => onPlaTutFun!( 'reminder', tasRcdObj.id ) } // What: On Play Card Function. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onPlaTutFun is defined.
-				onUncCarFun={ () => onUncTutFun!( tasRcdObj.id ) } // What: On Uncheck Card Function. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onUncTutFun is defined.
 				timEstStr={ texDisObj.timStr || '' } // What: Time Estimate String. Why: A sample may have no time line of its own. How: This passes the override's time, or an empty string when none was given.
 				tutDonBoo={ !!tutDonBoo } // What: Tutorial Done Boolean. Why: The sample's done flag may be omitted by a caller. How: This turns it into a plain boolean.
 				tutKinStr='tutorial'
 				tutLabStr={ texDisObj.namStr }
 				tutNamEle={ texDisObj.namStr }
+
+				onCanCarFun={ () => actStoObj.setCarFun( tasRcdObj.id, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: Cancelling marks the sample's own checklist entry cancelled without resolving it. How: This sets the entry's status to 'cancelled'.
+				onPlaCarFun={ () => onPlaTutFun!( 'reminder', tasRcdObj.id ) } // What: On Play Card Function. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onPlaTutFun is defined.
+				onUncCarFun={ () => onUncTutFun!( tasRcdObj.id ) } // What: On Uncheck Card Function. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onUncTutFun is defined.
 			/> // What: Tutorial Card Component. Why: A still-hidden sample reminder renders through the shared tutorial card, styled from this module. How: This renders TutCarCom with this module's classes, the reminder's extra class, and the sample's own copy and handlers.
 
 
@@ -310,6 +311,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 				ariSubStr={ tasRcdObj.name }
 				claModObj={ cssModObj }
 				isaDonBoo={ !!isaDonBoo }
+
 				onTogCheFun={ () => onTogTasFun!( tasRcdObj ) } // What: On Toggle Check Function. Why: The checkbox toggles the reminder's own done state. How: This calls onTogTasFun with the task. // What: Non-Null Note. Why: A due-reminder card is rendered with onTogTasFun set. How: The ! tells TypeScript the callback is set here.
 			/>{ /* What: Check Button Component. Why: The checkbox is also independently clickable, isolated from the row's own onRowCliFun. How: This renders the shared check button with this module's classes and the card's own ref. */ }
 
@@ -525,8 +527,6 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	const tutTasArr = staAppObj.tasks.filter( ( curTasObj ) => samVisFun( staAppObj, curTasObj, ONB_STI_ARR, staAppObj.tasks, cheDonBoo ) ); // What: Tutorial Task Array. Why: One mini-tour launcher card is needed per still-hidden, still-relevant sample reminder. How: This keeps the tasks samVisFun accepts, a hidden sample unless it's already resolved post-checklistDone, or a same-named real reminder has since been created post-checklistDone.
 
-
-
 	// #endregion Due And Tutorial Lists
 
 
@@ -612,9 +612,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 		const leaIndNum = dueTasArr.findIndex( ( rowTasObj ) => rowTasObj.id === leaTasObj.id ); // What: Leaving Index Number. Why: The neighbors are counted from the leaving card's place. How: This reads its position in dueTasArr.
-
-		const nexIdeStr = dueTasArr[ leaIndNum + 1 ]?.id ?? ''; // What: Next Identifier String. Why: The card after the leaving one is the first choice. How: This reads its ID, or an empty string, which finds no button, for the last card.
-		const preIdeStr = dueTasArr[ leaIndNum - 1 ]?.id ?? ''; // What: Previous Identifier String. Why: The card before the leaving one is the second choice. How: This reads its ID, or an empty string for the first card.
+		const nexIdeStr = dueTasArr[ leaIndNum + 1 ]?.id ?? '';                                  // What: Next Identifier String. Why: The card after the leaving one is the first choice. How: This reads its ID, or an empty string, which finds no button, for the last card.
+		const preIdeStr = dueTasArr[ leaIndNum - 1 ]?.id ?? '';                                  // What: Previous Identifier String. Why: The card before the leaving one is the second choice. How: This reads its ID, or an empty string for the first card.
 
 
 		reqFocFun( firTarFun( trgMapObj.getFun( 'che:' + nexIdeStr ), trgMapObj.getFun( 'che:' + preIdeStr ), () => document.querySelector< HTMLElement >( '[data-element-name-hook~="remAddBut"]' ) ) ); // What: Focus Request Call. Why: The leaving card's focused button goes with it, so focus would fall to the page. How: This asks for the next card's check button, else the previous one's, else the add button.
@@ -668,6 +667,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 		rmvActRef.current = rmvActFun; // What: Remove Action Stage Call. Why: The card's own collapse-out animation must finish before the actual removal runs. How: This stores rmvActFun in rmvActRef, which the card's own onAniEndFun reads once that animation ends.
+
 
 		setRmvIdeStr( leaTasObj.id ); // What: Removal Stage Call. Why: The card must play its own collapse-out animation before the staged action actually runs, on that card's own onAniEndFun. How: This stages leaTasObj's own ID as the currently-removing card.
 
@@ -892,7 +892,9 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 		selCloRef.current = true; // What: Self-Close Flag Set. Why: The forced-close effect above must not also react to the addOpeBoo transition this cancel is about to cause. How: This flags selCloRef before anything else below runs.
 
+
 		if ( document.activeElement?.closest( '[data-element-name-hook~="remAddDiv"]' ) ) document.querySelector< HTMLElement >( '[data-element-name-hook~="remAddBut"]' )?.focus( { preventScroll : true } ); // What: Add Button Focus Handoff. Why: The form's "Cancel" (or the focus Escape was pressed in) is about to unmount with the form, so focus must move to the section's "Add a Reminder" button, which stays. How: This focuses that button, found by its hook, only while focus is inside the form, and does nothing while a tutorial stands in for the button.
+
 
 
 		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion should get an instant discard instead of an animated close. How: This clears the draft, closes the editor slot, and returns early.

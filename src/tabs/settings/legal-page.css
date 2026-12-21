@@ -192,6 +192,7 @@
 /* #region legPagMai */
 
 /* What: Page Columns Pointer. Why: The main column is centered the way the header is. How: Its rule sits in the legPagHed region. */
+
 .legPagMai { /* What: Legal Page Main. Why: The document needs room below it before the footer. How: This pads the column's bottom. */
 
 
@@ -244,6 +245,7 @@
 /* #region legPagFoo */
 
 /* What: Page Columns Pointer. Why: The footer is centered the way the header is. How: Its rule sits in the legPagHed region. */
+
 .legPagFoo { /* What: Legal Page Footer. Why: The reader needs a way to the other legal document and back to the app. How: This sets a bordered row of links that wraps where it runs out of room, holding both links on one line at 320px wide and wider. */
 
 
