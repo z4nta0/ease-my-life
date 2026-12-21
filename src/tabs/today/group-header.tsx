@@ -272,7 +272,9 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 				setNamErrStr( errMesStr ); // What: Name Error Stage. Why: The banner beneath the header needs this exact message to display. How: This publishes errMesStr into namErrStr.
 
+
 				keyCloRef.current = false; // What: Key Close Clear. Why: A collision keeps the field open, so no focus handoff is owed. How: This resets keyCloRef.
+
 
 				namInpRef.current?.focus(); // What: Focus Reclaim. Why: cmtEdiFun runs from onBlur (Enter blurs the input), so focus may already be gone; reclaiming it lets the user just keep typing to fix the collision. How: This focuses namInpRef's own current node, if it still exists.
 
@@ -434,6 +436,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 									keyCloRef.current = true; // What: Key Close Set. Why: The close that follows must hand focus to the rename button. How: This flips keyCloRef true.
 
+
 									keyEveObj.currentTarget.blur(); // What: Input Blur Call. Why: The blur is what commits the rename. How: This blurs the input, firing cmtEdiFun.
 
 
@@ -444,7 +447,9 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 									keyEveObj.preventDefault(); // What: Default Prevention. Why: Escape is handled here, so its default action is suppressed. How: This calls preventDefault on the key event.
 
+
 									keyCloRef.current = true; // What: Key Close Set. Why: The close that follows must hand focus to the rename button. How: This flips keyCloRef true.
+
 
 									canEdiFun(); // What: Cancel Edit Call. Why: This is the actual cancel. How: This calls canEdiFun.
 

@@ -352,8 +352,6 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 		keeIteFun(); // What: Keep Item Call. Why: An existing row left open when a new item starts is closing, and closing keeps its edits. How: This calls keeIteFun, which does nothing when no row is open.
 
-
-
 		buiOpeFun( picCurObj, picIteArr ); // What: Build Open Call. Why: A new item starts as a local draft with the same defaults the store would give it, and its row opens. How: This builds and opens an item for picCurObj from its current items.
 
 

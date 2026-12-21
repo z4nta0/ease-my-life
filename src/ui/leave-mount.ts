@@ -69,8 +69,7 @@ function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 	const [ finLeaBoo, setFinLeaBoo ] = React.useState( false ); // What: Finished Leaving Boolean And Setter. Why: Once the leave animation has ended, the pop-up must unmount. How: This is set true by the end handler and cleared whenever a value is shown again.
 
 	const lasValRef = React.useRef< T | null >( curValAny ); // What: Last Value Reference. Why: The pop-up needs the last value it showed to keep drawing it through the leave. How: This is overwritten by the layout effect below whenever curValAny holds a value.
-
-	const curNulBoo = curValAny === null; // What: Current Null Boolean. Why: The leave reset effect and isaLeaBoo only care whether a value is held, and a value's identity can change on every render. How: This is true while curValAny is null.
+	const curNulBoo = curValAny === null;                    // What: Current Null Boolean. Why: The leave reset effect and isaLeaBoo only care whether a value is held, and a value's identity can change on every render. How: This is true while curValAny is null.
 
 
 	React.useLayoutEffect( () => { if ( curValAny !== null ) lasValRef.current = curValAny; } ); // What: Last Value Effect. Why: The latest shown value must be kept for the leave that follows it. How: This copies curValAny into lasValRef after every render that holds one.
