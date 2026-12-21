@@ -1777,7 +1777,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									icoNamStr='chvEle'
 									kinValStr='primary'
 
-									onClick={ () => { reqFocFun( iteSteRef ); advSteFun(); } } // What: On Click Handler. Why: Step 1's footer, "Add Items" included, unmounts on the step change, so focus must move to the Items step button. How: This asks for focus on iteSteRef, then advances.
+									onClick={ () => { // What: On Click Handler. Why: Step 1's footer, "Add Items" included, unmounts on the step change, so focus must move to the Items step button. How: This asks for focus on iteSteRef, then advances.
+
+
+										reqFocFun( iteSteRef ); // What: Focus Request Call. Why: Step 1's footer, "Add Items" included, unmounts on the step change, so focus must move to the Items step button. How: This asks for focus on iteSteRef.
+
+										advSteFun(); // What: Advance Step Call. Why: The press must move to the next step. How: This advances the form.
+
+
+									} }
 								>Add Items</ButBasCom> // What: Button Base Component. Why: Creating still has an Items step to fill in. How: This calls advSteFun to advance, disabled under the same conditions as the edit "Save" button above. Its data-element-name-hook is read by the tours and the test suites.
 
 
@@ -2082,7 +2090,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							<ButBasCom
 								kinValStr='ghost'
 
-								onClick={ () => { reqFocFun( detSteRef ); bacSteFun(); } } // What: On Click Handler. Why: Step 2's footer, "Back" included, unmounts on the step change, so focus must move to the Details step button. How: This asks for focus on detSteRef, then goes back.
+								onClick={ () => { // What: On Click Handler. Why: Step 2's footer, "Back" included, unmounts on the step change, so focus must move to the Details step button. How: This asks for focus on detSteRef, then goes back.
+
+
+									reqFocFun( detSteRef ); // What: Focus Request Call. Why: Step 2's footer, "Back" included, unmounts on the step change, so focus must move to the Details step button. How: This asks for focus on detSteRef.
+
+									bacSteFun(); // What: Back Step Call. Why: The press must return to the previous step. How: This goes back.
+
+
+								} }
 							>Back</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to return to Step 1 without losing the items already added. How: This calls bacSteFun. */ }
 
 

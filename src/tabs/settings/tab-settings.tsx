@@ -1640,7 +1640,16 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='secondary'
 											sizValStr='sm'
 
-											onClick={ () => { cliKeyRef.current = 'ena'; enaNotFun(); } } // What: On Click Handler. Why: A grant or a block removes this button, so the focus effect above needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
+											onClick={ () => { // What: On Click Handler. Why: A grant or a block removes this button, so the focus effect above needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
+
+
+												cliKeyRef.current = 'ena'; // What: Click Key Mark. Why: A grant or a block removes this button, so the focus effect above needs to know it was the one pressed. How: This marks the press in cliKeyRef.
+
+
+												enaNotFun(); // What: Notification Enable Call. Why: The press must request the permission. How: This requests the notification permission.
+
+
+											} }
 										>Enable</ButBasCom> // What: Button Base Component. Why: This is the actual explicit request for notification permission. How: This calls enaNotFun when clicked.
 
 

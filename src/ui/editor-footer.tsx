@@ -130,7 +130,15 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 						kinValStr='ghost'
 						sizValStr='sm'
 
-						onClick={ () => { reqFocFun( delButRef ); setConOpeBoo( false ); } } // What: On Click Handler. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+						onClick={ () => { // What: On Click Handler. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+
+
+							reqFocFun( delButRef ); // What: Focus Request Call. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef.
+
+							setConOpeBoo( false ); // What: Confirm Close Call. Why: Backing out dismisses the confirm. How: This sets the confirm's open flag to false.
+
+
+						} }
 					>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the delete confirm without changing anything. How: This closes conOpeBoo, returning to the plain footer. */ }
 
 
@@ -182,7 +190,15 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 					kinValStr='danger'
 					sizValStr='sm'
 
-					onClick={ () => { reqFocFun( conCanRef ); setConOpeBoo( true ); } } // What: On Click Handler. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
+					onClick={ () => { // What: On Click Handler. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
+
+
+						reqFocFun( conCanRef ); // What: Focus Request Call. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef.
+
+						setConOpeBoo( true ); // What: Confirm Open Call. Why: The press must show the confirm. How: This sets the confirm's open flag to true.
+
+
+					} }
 				>Delete</ButBasCom> // What: Button Base Component. Why: This opens the delete confirm prompt above instead of deleting immediately. How: This sets conOpeBoo to true. Its data-element-name-hook is read by help mode.
 
 

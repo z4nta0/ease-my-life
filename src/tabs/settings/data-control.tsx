@@ -956,7 +956,16 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 							kinValStr='primary'
 							sizValStr='sm'
 
-							onClick={ () => { cliKeyRef.current = 'ins'; void onInsAppFun(); } } // What: On Click Handler. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the install prompt.
+							onClick={ () => { // What: On Click Handler. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the install prompt.
+
+
+								cliKeyRef.current = 'ins'; // What: Click Key Mark. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef.
+
+
+								void onInsAppFun(); // What: Install Prompt Call. Why: The press must run the install prompt. How: This runs the install prompt without waiting on it.
+
+
+							} }
 						>Install app</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the native install prompt. How: This calls onInsAppFun when clicked. Its data-element-name-hook is read by the tours.
 
 
@@ -988,7 +997,16 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 							kinValStr='secondary'
 							sizValStr='sm'
 
-							onClick={ () => { cliKeyRef.current = 'pro'; void onProDatFun(); } } // What: On Click Handler. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the persistence request.
+							onClick={ () => { // What: On Click Handler. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the persistence request.
+
+
+								cliKeyRef.current = 'pro'; // What: Click Key Mark. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef.
+
+
+								void onProDatFun(); // What: Persistence Request Call. Why: The press must run the persistence request. How: This runs the persistence request without waiting on it.
+
+
+							} }
 						>Protect Data</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the storage-persistence request. How: This calls onProDatFun when clicked. Its data-element-name-hook is read by the tours.
 
 

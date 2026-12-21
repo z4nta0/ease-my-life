@@ -716,7 +716,15 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 											ariExpBoo={ iteOpeBoo }
 											ariLabStr='Item name'
 
-											onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); keeCloFun( iteCurObj.id ); } } // What: On Chevron Click Function. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+											onChvCliFun={ () => { // What: On Chevron Click Function. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+
+
+												reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); // What: Focus Request Call. Why: The chevron button is replaced by the closed row's button, so focus must move there. How: This asks for focus on that row button.
+
+												keeCloFun( iteCurObj.id ); // What: Keep Close Call. Why: The row must close after the chevron press. How: This keeps and closes the row.
+
+
+											} }
 											onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
 											onRowCliFun={ () => { // What: On Row Click Function. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
 

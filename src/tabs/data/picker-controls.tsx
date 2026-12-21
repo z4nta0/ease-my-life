@@ -1685,7 +1685,15 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => { reqFocFun( delButRef ); setConDelBoo( false ); } } // What: On Click Handler. Why: This is the close confirm click, and backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+								onClick={ () => { // What: On Click Handler. Why: This is the close confirm click, and backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+
+
+									reqFocFun( delButRef ); // What: Focus Request Call. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef.
+
+									setConDelBoo( false ); // What: Confirm Close Call. Why: Backing out dismisses the confirm. How: This sets the confirm's open flag to false.
+
+
+								} }
 							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: Backing out of the confirm should not delete anything. How: This just closes the confirm row. */ }
 
 
@@ -1784,7 +1792,15 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							kinValStr='danger'
 							sizValStr='sm'
 
-							onClick={ () => { reqFocFun( conCanRef ); setConDelBoo( true ); } } // What: On Click Handler. Why: This is the open confirm click, and the "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
+							onClick={ () => { // What: On Click Handler. Why: This is the open confirm click, and the "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
+
+
+								reqFocFun( conCanRef ); // What: Focus Request Call. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef.
+
+								setConDelBoo( true ); // What: Confirm Open Call. Why: The press must show the confirm. How: This sets the confirm's open flag to true.
+
+
+							} }
 						>Delete</ButBasCom>{ /* What: Button Base Component. Why: This opens the inline delete confirm rather than deleting immediately. How: This sets conDelBoo true on click. */ }
 
 
