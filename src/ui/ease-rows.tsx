@@ -194,6 +194,7 @@ function EasRowCom ( { ariLabStr, claModObj, dayValNum, isaDowBoo, labTexStr, ma
 					<span className={ claModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr directly. */ }
 
 
+
 					{ rowTipEle }
 
 
