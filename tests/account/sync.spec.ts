@@ -502,7 +502,7 @@ test( 'a deleted account sends the visitor back to sign in', async ( { page : cu
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account shows on the Settings tab. How: This switches to it.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Signed Out Assertion. Why: The visitor has to be offered sign-in again. How: This expects the sign-in button.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible();    // What: Signed Out Assertion. Why: The visitor has to be offered sign-in again. How: This expects the sign-in button.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toHaveCount( 0 ); // What: No Sign-Out Assertion. Why: The signed-in rows must be gone. How: This expects no "Sign out" button.
 
 	// #endregion Revoked Session Check

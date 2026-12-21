@@ -352,11 +352,11 @@ test( 'the same signed event delivered twice inside the timestamp window leaves 
 	const refReqObj = webReqFun( ordEveFun( accNewObj.uidStr, 'ord5', PRO_LIV_STR, 'refunded', 'order.refunded' ) ); // What: Refund Request Object. Why: One signed refund is delivered twice. How: This signs one full refund.
 
 
-	cheModObj.equal( ( await webSerFun( refReqObj.clone(), LIV_COT_OBJ ) ).status, 200 );       // What: First Refund Status Assertion. Why: The first refund was handled. How: This sends a copy and expects 200.
-	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : false } );  // What: First Refund Claim Assertion. Why: The claim is cleared. How: This reads both claims.
+	cheModObj.equal( ( await webSerFun( refReqObj.clone(), LIV_COT_OBJ ) ).status, 200 );      // What: First Refund Status Assertion. Why: The first refund was handled. How: This sends a copy and expects 200.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : false } ); // What: First Refund Claim Assertion. Why: The claim is cleared. How: This reads both claims.
 
-	cheModObj.equal( ( await webSerFun( refReqObj.clone(), LIV_COT_OBJ ) ).status, 200 );       // What: Repeat Refund Status Assertion. Why: The repeat raises no error. How: This sends another copy and expects 200.
-	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : false } );  // What: Repeat Refund Claim Assertion. Why: The claim stays cleared. How: This reads both claims.
+	cheModObj.equal( ( await webSerFun( refReqObj.clone(), LIV_COT_OBJ ) ).status, 200 );      // What: Repeat Refund Status Assertion. Why: The repeat raises no error. How: This sends another copy and expects 200.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : false } ); // What: Repeat Refund Claim Assertion. Why: The claim stays cleared. How: This reads both claims.
 
 	// #endregion Repeated Full Refund
 
@@ -384,8 +384,8 @@ test( 'a webhook with a bad signature or an old timestamp is refused and changes
 test( 'an unsigned webhook with none of the signature headers is refused and changes nothing', async () => { // What: Unsigned Test. Why: A request that skips the signature headers altogether must never unlock an account. How: This posts a valid-looking order with no webhook headers and reads the claims.
 
 
-	const accNewObj = await accNewFun( true );               // What: Account New Object. Why: This is the target of the unsigned order. How: This creates it.
-	const ordEveObj = ordEveFun( accNewObj.uidStr, 'ord3' ); // What: Order Event Object. Why: The unsigned post carries an order that would unlock the account if it were trusted. How: This builds it.
+	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: This is the target of the unsigned order. How: This creates it.
+	const ordEveObj = ordEveFun( accNewObj.uidStr, 'ord3' );                                                                                             // What: Order Event Object. Why: The unsigned post carries an order that would unlock the account if it were trusted. How: This builds it.
 	const unsReqObj = new Request( 'https://easemylife.app/.netlify/functions/polar-webhook', { body : JSON.stringify( ordEveObj ), method : 'POST' } ); // What: Unsigned Request Object. Why: The handler takes a Request, and this one has no webhook-id, webhook-signature, or webhook-timestamp header. How: This builds a plain post with the order as its body.
 
 

@@ -599,17 +599,17 @@ const todTopFun = ( actIdeStr : string, selTabFun : ( tabIdeStr : string ) => vo
 type CacProTyp = { // What: Coach Card Component Props Type. Why: CoaCarCom is drawn twice, a hidden measurer and the real coach, so the differences between them are props. How: This types the card's class, style, step, and optional handlers.
 
 
-	carClaStr    : string;                         // What: Card Class String. Why: The real coach adds its arrow direction classes to the base class. How: This is the finished class list for the card.
-	carStyObj    : React.CSSProperties;            // What: Card Style Object. Why: The measurer sits off-screen and the real coach sits by its target. How: This is the card's own inline style.
-	curSteNum    : number;                         // What: Current Step Number. Why: The progress line names the step's position. How: This is the zero-based step index.
-	curSteObj    : TouSteTyp;                      // What: Current Step Object. Why: The card shows the step's own copy and flags. How: This is the step being shown.
-	isaMeaBoo?   : boolean;                        // What: Is-A Measurer Boolean. Why: The hidden measurer must be inert and hidden from assistive technology. How: This hides the card from them and leaves its buttons plain.
-	onBacCoaFun? : () => void;                     // What: On Back Coach Function. Why: The real "Back" button reverses the tour. How: This is its click handler, left out on the measurer.
-	onPriCoaFun? : () => void;                     // What: On Primary Coach Function. Why: The real primary button advances the tour. How: This is its click handler, left out on the measurer.
-	onSkiCoaFun? : () => void;                     // What: On Skip Coach Function. Why: The real "Skip" button ends the tour. How: This is its click handler, left out on the measurer.
-	priLabStr    : string;                         // What: Primary Label String. Why: The measurer and the real card show the same label. How: This is the primary button's text.
-	ref?         : React.Ref< HTMLDivElement >;    // What: Reference. Why: The tour measures and positions the card. How: This is the card element's ref.
-	totSteNum    : number;                         // What: Total Step Number. Why: The progress line names how many steps there are. How: This is the step count.
+	carClaStr    : string;                      // What: Card Class String. Why: The real coach adds its arrow direction classes to the base class. How: This is the finished class list for the card.
+	carStyObj    : React.CSSProperties;         // What: Card Style Object. Why: The measurer sits off-screen and the real coach sits by its target. How: This is the card's own inline style.
+	curSteNum    : number;                      // What: Current Step Number. Why: The progress line names the step's position. How: This is the zero-based step index.
+	curSteObj    : TouSteTyp;                   // What: Current Step Object. Why: The card shows the step's own copy and flags. How: This is the step being shown.
+	isaMeaBoo?   : boolean;                     // What: Is-A Measurer Boolean. Why: The hidden measurer must be inert and hidden from assistive technology. How: This hides the card from them and leaves its buttons plain.
+	onBacCoaFun? : () => void;                  // What: On Back Coach Function. Why: The real "Back" button reverses the tour. How: This is its click handler, left out on the measurer.
+	onPriCoaFun? : () => void;                  // What: On Primary Coach Function. Why: The real primary button advances the tour. How: This is its click handler, left out on the measurer.
+	onSkiCoaFun? : () => void;                  // What: On Skip Coach Function. Why: The real "Skip" button ends the tour. How: This is its click handler, left out on the measurer.
+	priLabStr    : string;                      // What: Primary Label String. Why: The measurer and the real card show the same label. How: This is the primary button's text.
+	ref?         : React.Ref< HTMLDivElement >; // What: Reference. Why: The tour measures and positions the card. How: This is the card element's ref.
+	totSteNum    : number;                      // What: Total Step Number. Why: The progress line names how many steps there are. How: This is the step count.
 
 
 };
@@ -2518,9 +2518,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					// #region Scroll Compensation
 
-					const freScrEle = getScrFun( freEleArr[ 0 ] );                                                             // What: Fresh Scroll Element. Why: The scroller itself may have changed too, now that the reserve padding has actually rendered, so this must be re-resolved fresh rather than reusing one resolved before the frame. How: This resolves the first fresh element's own scroller via getScrFun.
-					const freTopNum = uniRecFun( freEleArr ).top;                                                              // What: Fresh Top Number. Why: This is the target's own real, post-padding top edge. How: This unions freEleArr and reads its own top.
-					const desTopNum = desTopFun( coaHeiNum );                                                                  // What: Desired Top Number. Why: This scrolls so the target lands the coach's own height plus a base step and a small-step margin below the safe floor, the same threshold the "fits above" check above uses, and what the coach's own render-time placement needs to seat it flush above the target instead of overlapping it. How: This calls desTopFun with the coach's own height.
+					const freScrEle = getScrFun( freEleArr[ 0 ] ); // What: Fresh Scroll Element. Why: The scroller itself may have changed too, now that the reserve padding has actually rendered, so this must be re-resolved fresh rather than reusing one resolved before the frame. How: This resolves the first fresh element's own scroller via getScrFun.
+					const freTopNum = uniRecFun( freEleArr ).top;  // What: Fresh Top Number. Why: This is the target's own real, post-padding top edge. How: This unions freEleArr and reads its own top.
+					const desTopNum = desTopFun( coaHeiNum );      // What: Desired Top Number. Why: This scrolls so the target lands the coach's own height plus a base step and a small-step margin below the safe floor, the same threshold the "fits above" check above uses, and what the coach's own render-time placement needs to seat it flush above the target instead of overlapping it. How: This calls desTopFun with the coach's own height.
 
 
 					scrMovFun( freScrEle, 'by', freTopNum - desTopNum ); // What: Scroll By Desired Delta. Why: This is deliberately not a scroll that compensates for the padding just added (e.g. scrolling by +resAmoNum), since that would fully cancel the reserve's own effect, undoing the room it just opened up and leaving the coach exactly as short on space as before any reserve existed. How: This calls scrMovFun in by mode with the gap between the target's own fresh top and its desired top.

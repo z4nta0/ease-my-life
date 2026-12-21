@@ -234,7 +234,7 @@ function dayFlaFun ( picLogArr : PclRowTyp[], picIdeStr : string, dayKeyStr : st
 const easRanFun = ( thrValNum : number, easMaxNum : number, easMinNum : number ) => { // What: Ease Range Function. Why: See the doc comment just above. How: This divides thrValNum by each ease value, rounds, and keeps the latest day from falling before the soonest.
 
 
-	const sooDayNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );          // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This divides thrValNum by easMaxNum, rounds, and floors the result at 1.
+	const sooDayNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );         // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This divides thrValNum by easMaxNum, rounds, and floors the result at 1.
 	const latDayNum = Math.max( sooDayNum, Math.round( thrValNum / easMinNum ) ); // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This divides thrValNum by easMinNum, rounds, and floors the result at sooDayNum.
 
 
@@ -338,8 +338,8 @@ function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
 
-	const curMidObj = isoMidFun( dayKeyStr ); // What: Current Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This turns dayKeyStr into its local-midnight Date.
-	const dueMidObj = midDatFun( dueDatObj ); // What: Due Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This calls midDatFun on dueDatObj, dropping its time component.
+	const curMidObj = isoMidFun( dayKeyStr );                          // What: Current Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This turns dayKeyStr into its local-midnight Date.
+	const dueMidObj = midDatFun( dueDatObj );                          // What: Due Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This calls midDatFun on dueDatObj, dropping its time component.
 	const dayDifNum = Math.round( dayGapFun( dueMidObj, curMidObj ) ); // What: Day Difference Number. Why: The branches below phrase their own label from a whole day count, not a raw millisecond difference. How: This rounds the days from curMidObj to dueMidObj.
 
 
@@ -573,16 +573,16 @@ function IcoSetCom ( { className, icoKeyStr, stoWidNum = 2 } : IecProTyp ) : Rea
 	const isePatObj : Record< string, React.JSX.Element > = { // What: Icon-Shape-Element Path Object. Why: This is the lookup table mapping every icon key this file uses to its own inline SVG shape markup. How: This is indexed below by icoKeyStr to pick which shape the rendered SVG actually draws.
 
 
-		braEle : <><path d='M4 4v10a4 4 0 0 0 4 4h12' /><path d='m16 14 4 4-4 4' /></>,                                                  // What: Branch Element. Why: This marks the strip listing which pickers a conditional affects. How: This draws a branching arrow shape.
-		cheEle : <><path d='M20 6 9 17l-5-5' /></>,                                                                                      // What: Check Element. Why: This marks a completed status. How: This draws a single checkmark stroke.
-		chvEle : <><path d='m6 9 6 6 6-6' /></>,                                                                                         // What: Chevron Element. Why: This marks PicBloCom's own expand/collapse toggle. How: This draws a plain downward chevron, keyed chvEle (escalated past the usual che truncation, since that collides with cheEle just above, per the Naming-conflict resolution rule).
-		clcEle : <><path d='M12 8v4l3 3' /><circle cx='12' cy='12' r='9' /></>,                                                          // What: Clock Element. Why: This marks RemLogCom's own kicker. How: This draws a plain clock face, keyed clcEle (escalated past the usual clo truncation, since clo already heavily means Close throughout this codebase, per the Naming-conflict resolution rule).
-		croEle : <><path d='M18 6 6 18M6 6l12 12' /></>,                                                                                 // What: Cross Element. Why: This marks a skipped status, and a close button. How: This draws a plain X shape.
-		logEle : <><path d='M3 5h18M3 12h18M3 19h18' /></>,                                                                              // What: Log Element. Why: This marks LogChiCom's toggle and the group log panel's kicker. How: This draws 3 stacked horizontal lines.
-		mooEle : <><path d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z' /></>,                                                                   // What: Moon Element. Why: This marks a picker resting today under a triggered conditional. How: This draws a crescent moon shape.
-		pusEle : <><path d='M12 19V5M5 12l7-7 7 7' /></>,                                                                                // What: Push Element. Why: This marks a manually pushed/rerolled status. How: This draws an upward arrow.
-		rolEle : <><path d='M3 2v6h6' /><path d='M3 8a9 9 0 1 0 3-5' /></>,                                                              // What: Roll Element. Why: This marks a rolled-off status. How: This draws a counter-clockwise arrow.
-		shuEle : <><path d='M16 3h5v5' /><path d='M4 20 21 3' /><path d='M21 16v5h-5' /><path d='m15 15 6 6' /><path d='m4 4 5 5' /></>  // What: Shuffle Element. Why: This marks an auto-picked status. How: This draws a pair of crossing shuffle-style arrows.
+		braEle : <><path d='M4 4v10a4 4 0 0 0 4 4h12' /><path d='m16 14 4 4-4 4' /></>,                                                 // What: Branch Element. Why: This marks the strip listing which pickers a conditional affects. How: This draws a branching arrow shape.
+		cheEle : <><path d='M20 6 9 17l-5-5' /></>,                                                                                     // What: Check Element. Why: This marks a completed status. How: This draws a single checkmark stroke.
+		chvEle : <><path d='m6 9 6 6 6-6' /></>,                                                                                        // What: Chevron Element. Why: This marks PicBloCom's own expand/collapse toggle. How: This draws a plain downward chevron, keyed chvEle (escalated past the usual che truncation, since that collides with cheEle just above, per the Naming-conflict resolution rule).
+		clcEle : <><path d='M12 8v4l3 3' /><circle cx='12' cy='12' r='9' /></>,                                                         // What: Clock Element. Why: This marks RemLogCom's own kicker. How: This draws a plain clock face, keyed clcEle (escalated past the usual clo truncation, since clo already heavily means Close throughout this codebase, per the Naming-conflict resolution rule).
+		croEle : <><path d='M18 6 6 18M6 6l12 12' /></>,                                                                                // What: Cross Element. Why: This marks a skipped status, and a close button. How: This draws a plain X shape.
+		logEle : <><path d='M3 5h18M3 12h18M3 19h18' /></>,                                                                             // What: Log Element. Why: This marks LogChiCom's toggle and the group log panel's kicker. How: This draws 3 stacked horizontal lines.
+		mooEle : <><path d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z' /></>,                                                                  // What: Moon Element. Why: This marks a picker resting today under a triggered conditional. How: This draws a crescent moon shape.
+		pusEle : <><path d='M12 19V5M5 12l7-7 7 7' /></>,                                                                               // What: Push Element. Why: This marks a manually pushed/rerolled status. How: This draws an upward arrow.
+		rolEle : <><path d='M3 2v6h6' /><path d='M3 8a9 9 0 1 0 3-5' /></>,                                                             // What: Roll Element. Why: This marks a rolled-off status. How: This draws a counter-clockwise arrow.
+		shuEle : <><path d='M16 3h5v5' /><path d='M4 20 21 3' /><path d='M21 16v5h-5' /><path d='m15 15 6 6' /><path d='m4 4 5 5' /></> // What: Shuffle Element. Why: This marks an auto-picked status. How: This draws a pair of crossing shuffle-style arrows.
 
 
 	};

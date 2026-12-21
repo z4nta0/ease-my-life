@@ -64,7 +64,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 function useTouPhaFun ( staAppObj : StaAppTyp, touIdeStr : string ) : { resTouObj : StaAppTyp[ 'onboarding' ][ 'activeTour' ], setTouPhaStr : React.Dispatch< React.SetStateAction< string > >, touPhaStr : string } {
 
 
-	const onbStaObj = staAppObj.onboarding;                                                           // What: Onboarding State Object. Why: A reload restores the persisted activeTour, so this decides whether to skip the intro modal and which step to land on. How: This reads staAppObj.onboarding, which migStaFun guarantees on every state.
+	const onbStaObj = staAppObj.onboarding;                                                                        // What: Onboarding State Object. Why: A reload restores the persisted activeTour, so this decides whether to skip the intro modal and which step to land on. How: This reads staAppObj.onboarding, which migStaFun guarantees on every state.
 	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === touIdeStr ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: A reload resumes from the persisted checkpoint rather than the intro. How: This reads onbStaObj.activeTour back out only when its own ID matches touIdeStr.
 
 	const [ touPhaStr, setTouPhaStr ] = React.useState( resTouObj ? 'tour' : 'intro' ); // What: Tour Phase String And Setter. Why: This is the mini-tour's own top-level position, 'intro' (the modal showing) or 'tour' (the guided tour running). How: This starts on 'tour' whenever resTouObj says a tour was left running, otherwise 'intro'.

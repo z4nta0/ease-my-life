@@ -3,8 +3,8 @@
 
 // #region Imports
 
-import cssModObj from './data-control.module.css';  // What: CSS Module Object. Why: DatConCom's own styles live in its module. How: Each className reads its hashed class from here.
-import React     from 'react';                      // What: React. Why: DatConCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
+import cssModObj from './data-control.module.css'; // What: CSS Module Object. Why: DatConCom's own styles live in its module. How: Each className reads its hashed class from here.
+import React     from 'react';                     // What: React. Why: DatConCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
 import { annAftFun    } from '../../ui/announce.ts';      // What: Announce After Function. Why: A reset reloads the page, so its announcement has to be left for the next launch. How: This is called once after the wipe, just before the reload.
@@ -237,7 +237,7 @@ function InsRowCom ( { labTexStr, steTexEle, warTexEle } : IocProTyp ) : React.J
 
 
 type DccProTyp = { accSynObj : AccSynTyp, actStoObj : ActStoTyp, cliKeyRef : React.RefObject< string | null >, onNavHomFun? : () => void, staAppObj : StaAppTyp }; // What: Data-Control-Component Props Type. Why: The card reads the app state, changes it through the store's actions, signs out of an account on a reset, and shares the tab's press record. How: This types DatConCom's props.
-type StaMesTyp = { okaBoo : boolean, texStr : string };                                                                                                            // What: Status Message Type. Why: The install, protect, and import actions each report a short success or failure line. How: This holds whether it worked and the text to show.
+type StaMesTyp = { okaBoo : boolean, texStr : string }; // What: Status Message Type. Why: The install, protect, and import actions each report a short success or failure line. How: This holds whether it worked and the text to show.
 
 // #region DatConCom
 

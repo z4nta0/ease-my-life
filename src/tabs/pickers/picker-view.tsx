@@ -271,11 +271,11 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		actStoObj.addEntFun( picDatObj.id, iteIdeStr, { // What: Add Today Entry Call. Why: This is the actual commit that lands the pick as a real Today entry. How: This passes every computed update alongside the picked item's own ID.
 
 
-			bumpPick    : true,                // What: Bump Pick. Why: A send from this view still counts as a pick. How: This is always true here.
-			depletedEnd : entResObj.depBoo,    // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes entResObj.depBoo.
-			pickedId    : iteIdeStr,           // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
-			pickerPatch : entResObj.patObj,    // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes entResObj.patObj.
-			updates     : entResObj.updArr     // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes entResObj.updArr.
+			bumpPick    : true,             // What: Bump Pick. Why: A send from this view still counts as a pick. How: This is always true here.
+			depletedEnd : entResObj.depBoo, // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes entResObj.depBoo.
+			pickedId    : iteIdeStr,        // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
+			pickerPatch : entResObj.patObj, // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes entResObj.patObj.
+			updates     : entResObj.updArr  // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes entResObj.updArr.
 
 
 		} );
@@ -537,13 +537,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		setNewDraObj( { // What: New Draft Seed Call. Why: The freshly-opened editor needs a complete, sensible default item shape to start from. How: This seeds a full charge default for Ease Down (the same starting charge buiIteFun gives a new ease-down item) and a zeroed one otherwise. // What: Type Assertion Note. Why: The draft lacks the fields only a saved item has. How: It's read as an item, since the store fills those in when the draft is committed.
 
 
-			easeMax  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                         // What: Ease Maximum. Why: Ease items start with a default upper drift, their soonest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
-			easeMin  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                         // What: Ease Minimum. Why: Ease items start with a default lower drift, their latest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
-			id       : newIdeStr,                                                                               // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
-			name     : 'New item',                                                                              // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
-			vacation : false,                                                                                   // What: Vacation. Why: A new item starts active. How: This is false.
-			value    : picDatObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ) : 0,   // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
-			weight   : 1                                                                                        // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
+			easeMax  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                       // What: Ease Maximum. Why: Ease items start with a default upper drift, their soonest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
+			easeMin  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                       // What: Ease Minimum. Why: Ease items start with a default lower drift, their latest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
+			id       : newIdeStr,                                                                             // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
+			name     : 'New item',                                                                            // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
+			vacation : false,                                                                                 // What: Vacation. Why: A new item starts active. How: This is false.
+			value    : picDatObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ) : 0, // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
+			weight   : 1                                                                                      // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
 
 
 		} as IteRcdTyp );
@@ -1316,9 +1316,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						{ picIteArr.map( ( curIteObj ) => { // What: Pool Row List Render. Why: Every item in this picker's own pool needs its own row, computed fresh each render from its current readiness/eligibility. How: This maps picIteArr to one row per curIteObj, deriving each row's own tooltip text from its mode-specific meaning.
 
 
-							const reaValNum = PIC_NAM_OBJ.reaValFun( curIteObj, picDatObj.mode, PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) );   // What: Readiness Value Number. Why: The drift bar (when shown) needs a normalized 0..1 progress value. How: This calls the shared readiness helper for this exact item/mode/threshold.
-							const eliHerBoo = PIC_NAM_OBJ.modEliFun( curIteObj, picDatObj );                                                      // What: Eligible Here Boolean. Why: The row needs to know whether this item is currently pickable under this picker's own mode rules. How: This calls the shared mode-eligibility helper.
-							const weiValNum = curIteObj.weight;                                                                                   // What: Weight Value Number. Why: The tooltip text needs the item's own current weight. How: This is read directly off curIteObj.weight.
+							const reaValNum = PIC_NAM_OBJ.reaValFun( curIteObj, picDatObj.mode, PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ); // What: Readiness Value Number. Why: The drift bar (when shown) needs a normalized 0..1 progress value. How: This calls the shared readiness helper for this exact item/mode/threshold.
+							const eliHerBoo = PIC_NAM_OBJ.modEliFun( curIteObj, picDatObj );                                                    // What: Eligible Here Boolean. Why: The row needs to know whether this item is currently pickable under this picker's own mode rules. How: This calls the shared mode-eligibility helper.
+							const weiValNum = curIteObj.weight;                                                                                 // What: Weight Value Number. Why: The tooltip text needs the item's own current weight. How: This is read directly off curIteObj.weight.
 
 							const weiTipStr = weiValNum === 1 // What: Weight Tip String. Why: The weight pill's tooltip explains what this item's weight means. How: This picks the baseline sentence for w1, otherwise a multiplier sentence.
 								? 'Weight 1, the baseline pick rate.'                                            // What: Baseline Weight Branch. Why: A w1 item is the reference point. How: This returns a fixed sentence.

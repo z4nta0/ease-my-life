@@ -41,7 +41,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 // #region Constants
 
 const DAT_DIR_STR = resolve( fileURLToPath( new URL( '../../..', import.meta.url ) ), 'ease-my-life-testdata' ); // What: Data Directory String. Why: The real data lives beside the repo so it can't be committed by accident. How: This resolves the ease-my-life-testdata folder next to the repo.
-const MIS_BAC_STR = `No backup found: set EML_TEST_FIXTURE or add a .json export to ${ DAT_DIR_STR }`;            // What: Missing Backup String. Why: A missing data folder and an empty one report the same way. How: This is the error message naming where to put an export.
+const MIS_BAC_STR = `No backup found: set EML_TEST_FIXTURE or add a .json export to ${ DAT_DIR_STR }`;           // What: Missing Backup String. Why: A missing data folder and an empty one report the same way. How: This is the error message naming where to put an export.
 
 // #endregion Constants
 

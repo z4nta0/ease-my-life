@@ -217,7 +217,7 @@ test( 'a created picker is announced and focus moves to its heading', async ( { 
 
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' );           // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
-	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused();             // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the new picker's heading holds it.
+	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused(); // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the new picker's heading holds it.
 
 
 } );
@@ -234,7 +234,7 @@ test( 'a saved picker edit is announced and focus moves to its heading', async (
 	await curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Edit Save Click Call. Why: Saving closes the form. How: This presses "Save" with the details as they were.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' );             // What: Saved Announcement Assertion. Why: The shared region announces the save. How: This checks it holds the note.
-	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused();     // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the picker's heading holds it.
+	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused(); // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the picker's heading holds it.
 
 
 } );
