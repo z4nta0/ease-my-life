@@ -744,8 +744,8 @@ const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the one names
 
 
 	buiCleFun   : buiCleFun,   // What: Build Clean Function. Why: A brand-new install, and a hard reset, both need this fresh empty-state shape rather than any sample data. How: This exports buiCleFun under its own matching name.
-	modLabFun   : modLabFun,   // What: Mode Label Function. Why: A mode label lookup needs one fallback to the raw key for an unknown mode. How: This exports modLabFun under its own matching name.
 	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: A mode's display label and explanatory hint text are read from this one shared table. How: This exports MOD_DEF_OBJ under its own matching name.
+	modLabFun   : modLabFun,   // What: Mode Label Function. Why: A mode label lookup needs one fallback to the raw key for an unknown mode. How: This exports modLabFun under its own matching name.
 	picLogFun   : picLogFun    // What: Pick Log Function. Why: scripts/build-onboarding-stats.mts reuses this exact simulation to precompute the Welcome Tour's own sample history offline. How: This exports picLogFun under its own matching name.
 
 
