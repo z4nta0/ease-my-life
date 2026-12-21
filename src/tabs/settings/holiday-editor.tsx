@@ -196,8 +196,6 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 		annStaFun( `Added ${ draNamStr.trim() }.` ); // What: Holiday Added Announce Call. Why: A screen-reader user needs to hear the holiday was added, since the form just emptied. How: This announces the added holiday's trimmed name.
 
-
-
 		setDraNamStr( '' ); // What: Draft Name Reset. Why: A successfully added holiday should leave the form empty and ready for the next one. How: This clears the name draft back to an empty string.
 
 		setDraDatStr( '' ); // What: Draft Date Reset. Why: A successfully added holiday should leave the form empty and ready for the next one. How: This clears the date draft back to an empty string.

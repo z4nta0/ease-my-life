@@ -51,8 +51,6 @@ const ITE_SOR_ELE = <>This changes the order that the items in this section are 
 
 const REM_ITE_ELE = <>This is one of your reminders. Tap it to view and edit its settings.</>; // What: Reminder Item Element. Why: A one-time reminder row and a recurring one are explained the same way. How: This is the body both items render.
 
-
-
 const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the on-demand help catalog for the Data tab, one entry per distinct piece of functionality on that page rather than one per DOM element. How: HelOveCom reads this array through its helIteArr prop.
 
 
