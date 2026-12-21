@@ -251,7 +251,6 @@ async function texCheFun ( curPagObj : Page, savNamStr : string, shoEleLoc? : Lo
 const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
 
 
-
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every field is typed into on real data under the policy, with errors watched. How: This starts the watcher, adds the headers and the violation listener, then opens the backup.
 
 
