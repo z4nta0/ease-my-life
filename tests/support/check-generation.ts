@@ -67,8 +67,7 @@ type IssAddTyp = ( issMesStr : string ) => void; // What: Issue Add Type. Why: T
 
 // #region Constants
 
-const EPS_VAL_NUM = 1e-6; // What: Epsilon Value Number. Why: Ease values are floats built from repeated division and addition. How: This is the tolerance for comparing them.
-
+const EPS_VAL_NUM = 1e-6;                                         // What: Epsilon Value Number. Why: Ease values are floats built from repeated division and addition. How: This is the tolerance for comparing them.
 const STA_FIE_ARR = [ 'chargeStep', 'value', 'weight' ] as const; // What: Staged Field Array. Why: The item fields a staged update can set are compared the same way in the generation and completion checks. How: This lists them, kept literal so they index the update rows' own fields. // What: Type Assertion Note. Why: The field names must stay literal so they index the rows' own fields. How: The as const tells TypeScript the names are exactly those three.
 
 // #endregion Constants

@@ -549,8 +549,6 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 		setOpeIdeStr( null ); // What: Row Collapse Call. Why: Collapsing the row's own open state is what triggers its ColDisCom to animate shut, and the finish work waits for that. How: This resets opeIdeStr to null.
 
-
-
 		finRowFun( finWorFun ); // What: Row Finish Call. Why: The finish work must wait until the collapse animation finishes, or run at once under reduced motion. How: This calls finRowFun with finWorFun.
 
 
