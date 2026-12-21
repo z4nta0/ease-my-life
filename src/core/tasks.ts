@@ -835,14 +835,14 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 
 			const dayLabStr = dowSetArr.length === 7 // What: Day Label String. Why: This is the secondary day-set clause the unit phrase is joined with below. How: This chains 4 mutually exclusive day-set shapes, falling back to a raw comma list, reusing isaWdyFun and isaWkdFun for the weekday and weekend shapes.
-				? 'every day'                                                                                               // What: Full Week Branch. Why: All 7 days selected reads better as a single plain phrase than a 7-day list. How: This returns the plain phrase when dowSetArr's own length is 7.
-				: isaWdyFun( dowSetArr )                                                                                    // What: Weekdays Check. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase. How: This tests isaWdyFun next.
-				? 'weekdays'                                                                                                // What: Weekdays Branch. Why: See the check above. How: This returns the plain phrase when that check holds.
-				: isaWkdFun( dowSetArr )                                                                                    // What: Weekend Check. Why: Exactly Sun+Sat also deserves its own plain phrase. How: This tests isaWkdFun next.
-				? 'weekends'                                                                                                // What: Weekends Branch. Why: See the check above. How: This returns the plain phrase when isaWkdFun says the set is a weekend.
-				: dowSetArr.length === 1                                                                                    // What: Single Day Check. Why: Exactly one selected day reads best as its own full weekday name. How: This tests for a single entry next.
-				? DAY_FUL_ARR[ dowSetArr[ 0 ] ]                                                                             // What: Single Day Branch. Why: See the check above. How: This looks dowSetArr's own only entry up in DAY_FUL_ARR.
-				: dowSetArr.map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' );                                  // What: Fallback Day List Branch. Why: Any other day combination falls back to a plain comma-separated abbreviated list. How: This maps every dowSetArr entry through DAY_ABB_ARR and joins them.
+				? 'every day'                                                              // What: Full Week Branch. Why: All 7 days selected reads better as a single plain phrase than a 7-day list. How: This returns the plain phrase when dowSetArr's own length is 7.
+				: isaWdyFun( dowSetArr )                                                   // What: Weekdays Check. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase. How: This tests isaWdyFun next.
+				? 'weekdays'                                                               // What: Weekdays Branch. Why: See the check above. How: This returns the plain phrase when that check holds.
+				: isaWkdFun( dowSetArr )                                                   // What: Weekend Check. Why: Exactly Sun+Sat also deserves its own plain phrase. How: This tests isaWkdFun next.
+				? 'weekends'                                                               // What: Weekends Branch. Why: See the check above. How: This returns the plain phrase when isaWkdFun says the set is a weekend.
+				: dowSetArr.length === 1                                                   // What: Single Day Check. Why: Exactly one selected day reads best as its own full weekday name. How: This tests for a single entry next.
+				? DAY_FUL_ARR[ dowSetArr[ 0 ] ]                                            // What: Single Day Branch. Why: See the check above. How: This looks dowSetArr's own only entry up in DAY_FUL_ARR.
+				: dowSetArr.map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' ); // What: Fallback Day List Branch. Why: Any other day combination falls back to a plain comma-separated abbreviated list. How: This maps every dowSetArr entry through DAY_ABB_ARR and joins them.
 
 
 
@@ -1158,14 +1158,14 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 	const intCouNum = intCouFun( tasRcdObj );            // What: Interval Count Number. Why: The search horizon below needs to scale with a sparse "every N ___" schedule, or it could fail to find its own next occurrence. How: This reads tasRcdObj's own interval, floored at 1.
 
 	const horDayNum = tasRcdObj.repeat === 'annual' // What: Horizon Day Number. Why: 1,100 days (~3 years) comfortably covers the old max (annual, interval 1) but not a large "every N weeks/months/years", and a one-time task's own onceDate has no upper bound (a plain date picker), so a far-future pick needs its own horizon or this function would falsely report "this will never show". How: This picks a horizon sized to tasRcdObj's own repeat kind and interval, or (for 'once') the distance to its own onceDate plus 30 days of slack.
-		? intCouNum * 366 + 366                                                                             // What: Annual Horizon Branch. Why: An annual task needs at least one full interval of years plus a year of slack. How: This scales 366 days by intCouNum and adds one more year.
-		: tasRcdObj.repeat === 'monthly'                                                                    // What: Monthly Check. Why: A monthly task needs its own month-sized horizon. How: This tests for the monthly kind next.
-		? intCouNum * 31 + 31                                                                               // What: Monthly Horizon Branch. Why: A monthly task needs at least one full interval of months plus a month of slack. How: This scales 31 days by intCouNum and adds one more month.
-		: tasRcdObj.repeat === 'weekly'                                                                     // What: Weekly Check. Why: A weekly task needs its own week-sized horizon. How: This tests for the weekly kind next.
-		? intCouNum * 7 + 7                                                                                 // What: Weekly Horizon Branch. Why: A weekly task needs at least one full interval of weeks plus a week of slack. How: This scales 7 days by intCouNum and adds one more week.
-		: ( tasRcdObj.repeat === 'once' && tasRcdObj.onceDate )                                             // What: Dated Once Check. Why: A one-time task's own onceDate can sit arbitrarily far in the future. How: This tests for a once task with a set onceDate next.
+		? intCouNum * 366 + 366                                                      // What: Annual Horizon Branch. Why: An annual task needs at least one full interval of years plus a year of slack. How: This scales 366 days by intCouNum and adds one more year.
+		: tasRcdObj.repeat === 'monthly'                                             // What: Monthly Check. Why: A monthly task needs its own month-sized horizon. How: This tests for the monthly kind next.
+		? intCouNum * 31 + 31                                                        // What: Monthly Horizon Branch. Why: A monthly task needs at least one full interval of months plus a month of slack. How: This scales 31 days by intCouNum and adds one more month.
+		: tasRcdObj.repeat === 'weekly'                                              // What: Weekly Check. Why: A weekly task needs its own week-sized horizon. How: This tests for the weekly kind next.
+		? intCouNum * 7 + 7                                                          // What: Weekly Horizon Branch. Why: A weekly task needs at least one full interval of weeks plus a week of slack. How: This scales 7 days by intCouNum and adds one more week.
+		: ( tasRcdObj.repeat === 'once' && tasRcdObj.onceDate )                      // What: Dated Once Check. Why: A one-time task's own onceDate can sit arbitrarily far in the future. How: This tests for a once task with a set onceDate next.
 		? Math.round( dayGapFun( isoMidFun( tasRcdObj.onceDate ), basDatObj ) ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
-		: 1100;                                                                                             // What: Default Horizon Branch. Why: Interval tasks and undated one-time tasks use the original ~3 year horizon. How: This returns 1,100 days.
+		: 1100;                                                                      // What: Default Horizon Branch. Why: Interval tasks and undated one-time tasks use the original ~3 year horizon. How: This returns 1,100 days.
 
 	const horValNum = Math.max( 1100, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1,100 day count to actually iterate up to. How: This floors horDayNum at 1,100.
 

@@ -80,6 +80,7 @@ async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
 		const proLisArr : string[] = []; // What: Problem List Array. Why: Every problem should be reported, not just the first. How: This collects them.
 
 
+
 		const fieEleArr = Array.from( document.querySelectorAll< HTMLInputElement | HTMLTextAreaElement >( 'input, textarea' ) ); // What: Field Element Array. Why: Every input and text area is a candidate. How: This lists them, the loop below keeping only the shown text fields.
 
 
@@ -105,6 +106,8 @@ async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
 
 
 			if ( !hasLabBoo ) proLisArr.push( `${ fieCurEle.tagName.toLowerCase() } "${ fieNamStr }" has no label` ); // What: Missing Label Check. Why: A text field with no name is announced as just its role. How: This records the field when no source names it.
+
+
 
 			if ( !fieCurEle.placeholder.trim() ) proLisArr.push( `${ fieCurEle.tagName.toLowerCase() } "${ fieNamStr }" has no placeholder text` ); // What: Missing Placeholder Check. Why: An empty box should show what it expects. How: This records the field when its placeholder is empty.
 
