@@ -106,8 +106,6 @@ const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Che
 
 // #endregion cheAllFun
 
-
-
 // #endregion Helpers
 
 
@@ -115,7 +113,6 @@ const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Che
 // #region Module Init
 
 const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
-
 
 
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every flow starts on real data with errors watched. How: This starts the watcher and opens the backup.

@@ -226,6 +226,7 @@ function conStaFun ( conDefArr : ConRcdTyp[], conLogArr : CdlRowTyp[], cutIsoStr
 // #endregion conStaFun
 
 
+
 type FreGapTyp = { calNum : number | null, couNum : number, eliNum : number | null }; // What: Frequency Gap Type. Why: An item's average pick gap is kept in two units beside its distinct pick-day count. How: This describes one entry freGapFun returns, with each average null until two pick days exist.
 
 // #region freGapFun
@@ -337,6 +338,7 @@ function freGapFun ( isaPicBoo : boolean, easDowBoo : boolean, picRowArr : PclRo
 }
 
 // #endregion freGapFun
+
 
 
 type SpeGapTyp = { calNum : number, eliNum : number }; // What: Spent Gap Type. Why: An ease-down item's average cycle is kept in calendar days and in picks. How: This describes one entry speGapFun returns.
@@ -471,6 +473,7 @@ function speGapFun ( easDowBoo : boolean, picRowArr : PclRowTyp[] ) : Map< strin
 }
 
 // #endregion speGapFun
+
 
 
 // #region vacCheFun

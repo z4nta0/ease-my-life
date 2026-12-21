@@ -81,6 +81,7 @@ const togFadFun = ( scrCurEle : HTMLElement, attCurEle : HTMLElement = scrCurEle
 // #endregion togFadFun
 
 
+
 // #region wirEdgFun
 
 /**
@@ -186,8 +187,7 @@ const useEdgFadFun = ( scrRefArr : readonly React.RefObject< HTMLElement | null 
 
 
 		const scrEleArr = scrRefArr.map( ( scrCurRef ) => scrCurRef.current ).filter( isaTruFun ); // What: Scroll Element Array. Why: Only whichever rails are mounted right now can be wired. How: This reads each ref's current element and drops the empty ones.
-
-		const attCurEle = ( attEleRef && attEleRef.current ) || undefined; // What: Attribute Current Element. Why: A rail whose fades sit on another element needs that element too. How: This reads attEleRef's element when attEleRef was given, and is undefined otherwise.
+		const attCurEle = ( attEleRef && attEleRef.current ) || undefined;                         // What: Attribute Current Element. Why: A rail whose fades sit on another element needs that element too. How: This reads attEleRef's element when attEleRef was given, and is undefined otherwise.
 
 
 		if ( attEleRef && !attCurEle ) return; // What: Missing Attribute Element Guard. Why: Nothing can be toggled until the element that carries the attributes is mounted. How: This bails out when attEleRef was given but is still empty.
