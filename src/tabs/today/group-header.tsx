@@ -541,6 +541,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 						{ proDivEle }
 
+
+
 						{ rigSloEle }
 
 

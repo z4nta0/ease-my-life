@@ -128,10 +128,10 @@ const neaUsaFun = ( oriCurEle : HTMLElement ) : HTMLElement | null => { // What:
 
 
 
+		const hasBoxBoo = curUsaEle.getClientRects().length > 0;         // What: Has Box Boolean. Why: A hidden control cannot take focus. How: This checks the control has a box on the page.
 		const notDisBoo = !curUsaEle.matches( ':disabled' );             // What: Not Disabled Boolean. Why: A disabled control cannot take focus. How: This checks the control is not disabled.
 		const notIneBoo = !curUsaEle.closest( '[inert]' );               // What: Not Inert Boolean. Why: An inert part of the page cannot take focus. How: This checks no inert ancestor holds the control.
 		const tabOrdBoo = curUsaEle.getAttribute( 'tabindex' ) !== '-1'; // What: Tab Order Boolean. Why: A control taken out of the Tab order is not a neighbor. How: This checks its tabindex is not -1.
-		const hasBoxBoo = curUsaEle.getClientRects().length > 0;         // What: Has Box Boolean. Why: A hidden control cannot take focus. How: This checks the control has a box on the page.
 
 
 
