@@ -359,8 +359,7 @@ type TmcProTyp = { actStoObj : ActStoTyp, appCurObj : AppSetTyp, carClaStr : str
 function TheCarCom ( { actStoObj, appCurObj, carClaStr, carHeaStr, cusIntStr, firIntStr, hooNamStr, theKeyArr, theModStr } : TmcProTyp ) : React.JSX.Element {
 
 
-	const darModBoo = theModStr === 'dark'; // What: Dark Mode Boolean. Why: The Dark card's rows carry a dark styling hook the Light card's don't. How: This is true on the Dark card and false on the Light card.
-
+	const darModBoo = theModStr === 'dark';                     // What: Dark Mode Boolean. Why: The Dark card's rows carry a dark styling hook the Light card's don't. How: This is true on the Dark card and false on the Light card.
 	const cusKeyStr = darModBoo ? 'customDark' : 'customLight'; // What: Custom Key String. Why: This card's custom row reads its saved colors and active state, and activates its theme, under one appearance key. How: This reads customDark on the Dark card and customLight otherwise.
 
 
@@ -479,6 +478,8 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 				theKeyArr={ LIG_THE_ARR }
 				theModStr='light'
 			/>{ /* What: Theme Card Component. Why: The Light card is its own labeled subsection, listing the light themes and the custom-light row. How: This is passed the light class, hook, wording, and theme keys. */ }
+
+
 
 			<TheCarCom
 				actStoObj={ actStoObj }

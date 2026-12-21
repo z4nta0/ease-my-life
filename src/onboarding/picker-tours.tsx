@@ -65,7 +65,7 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
 // #region Intro And Copy Content
 
 const DEF_LAT_ELE = <>This controls the <b>maximum number of days that a task item must wait before it should be picked again</b>. This is also useful since most chores need to be done again within a certain timeframe.</>;                        // What: Default Latest Element. Why: This is buiLatFun's own fallback body, used whenever a sample's own picCopObj has no latEle override. How: This is read as `PIC_COP_OBJ[ picIdeStr ].latEle || DEF_LAT_ELE` inside buiLatFun below.
-const DEF_NAM_ELE = <>This is the name of the task item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>;                          // What: Default Name Element. Why: This is buiNamFun's own fallback body, used whenever a sample's own picCopObj has no namEle override. How: This is read as `PIC_COP_OBJ[ picIdeStr ].namEle || DEF_NAM_ELE` inside buiNamFun below.
+const DEF_NAM_ELE = <>This is the name of the task item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>;                         // What: Default Name Element. Why: This is buiNamFun's own fallback body, used whenever a sample's own picCopObj has no namEle override. How: This is read as `PIC_COP_OBJ[ picIdeStr ].namEle || DEF_NAM_ELE` inside buiNamFun below.
 const DEF_SOO_ELE = <>This controls the <b>minimum number of days that a task item must wait before it becomes eligible to be picked again</b>. This is useful since most chores do not usually need to be done again within a certain timeframe.</>; // What: Default Soonest Element. Why: This is buiSooFun's own fallback body, used whenever a sample's own picCopObj has no sooEle override. How: This is read as `PIC_COP_OBJ[ picIdeStr ].sooEle || DEF_SOO_ELE` inside buiSooFun below.
 
 
@@ -442,7 +442,7 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the c
 	titStr : 'Give it a name', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 	bodEle : <>This is the <b>name of the picker</b> and should be descriptive of the types of items contained in its list of items. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Name field is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
-	selStr : '[data-element-name-hook~="picFieDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):first-child'                                                                                     // What: Selector String. Why: This step highlights the Name field's whole group. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : '[data-element-name-hook~="picFieDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):first-child'                                                                                      // What: Selector String. Why: This step highlights the Name field's whole group. How: GuiTouCom spotlights whatever this selector matches.
 
 
 };
@@ -926,9 +926,9 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 	// #region Tour Setup
 
-	const picRcdObj = ( staAppObj.pickers || [] ).find( ( curPicObj ) => curPicObj.id === picIdeStr )!;               // What: Picker Record Object. Why: The intro modal and every mode-gating check below need this sample's own live picker record. How: This searches staAppObj.pickers for the entry whose own ID matches picIdeStr. // What: Non-Null Note. Why: A picker tour only opens from a sample picker's card, so that picker exists. How: The ! tells TypeScript the find returns its record.
-	const picCopObj = PIC_COP_OBJ[ picIdeStr ];                                                                       // What: Picker Copy Object. Why: The intro modal's own second paragraph needs this sample's own copy. How: This looks up PIC_COP_OBJ by picIdeStr.
-	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode ).toLowerCase(); // What: Mode Label String. Why: The intro modal's own pill needs a human-readable mode label, not the raw mode key. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode, which falls back to the raw mode key, then lower-cases the result.
+	const picRcdObj = ( staAppObj.pickers || [] ).find( ( curPicObj ) => curPicObj.id === picIdeStr )!; // What: Picker Record Object. Why: The intro modal and every mode-gating check below need this sample's own live picker record. How: This searches staAppObj.pickers for the entry whose own ID matches picIdeStr. // What: Non-Null Note. Why: A picker tour only opens from a sample picker's card, so that picker exists. How: The ! tells TypeScript the find returns its record.
+	const picCopObj = PIC_COP_OBJ[ picIdeStr ];                                                         // What: Picker Copy Object. Why: The intro modal's own second paragraph needs this sample's own copy. How: This looks up PIC_COP_OBJ by picIdeStr.
+	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode ).toLowerCase();                            // What: Mode Label String. Why: The intro modal's own pill needs a human-readable mode label, not the raw mode key. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode, which falls back to the raw mode key, then lower-cases the result.
 
 
 

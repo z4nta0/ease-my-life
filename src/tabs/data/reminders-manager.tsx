@@ -671,7 +671,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs a place to remember whichever reminder's own render position is currently frozen. How: This is passed straight through to freEdiFun below.
 	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The insert replay hook called below needs opeIdeStr's own prior value to detect a genuine close, not just its current value. How: This is passed to useInsRepFun, which reads and overwrites it.
 	const opeRowRef = React.useRef< HTMLDivElement | null >( null );                       // What: Open Row Reference. Why: A brand-new reminder's own "New reminder" click needs to scroll the resulting form into view, since it opens pinned below the sort control rather than guaranteed to already be on-screen. How: This is attached only to the currently-open row's own DOM node, via its ref prop below.
-	const focInpRef = React.useRef< HTMLInputElement | null >( null );                     // What: Focused Input Reference. Why: The open row's own name input focuses itself through RowHeaCom's ref callback instead of plain autoFocus, suppressing the browser's own instant focus-scroll so it doesn't fight the deliberate smooth scroll above. How: This is passed to RowHeaCom as focInpRef, which remembers the input it last focused.
+	const focInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Focused Input Reference. Why: The open row's own name input focuses itself through RowHeaCom's ref callback instead of plain autoFocus, suppressing the browser's own instant focus-scroll so it doesn't fight the deliberate smooth scroll above. How: This is passed to RowHeaCom as focInpRef, which remembers the input it last focused.
 	const reqFocFun = useFocHanFun();                                  // What: Request Focus Function. Why: The open row's collapse chevron is replaced by the closed row's button, and focus must land on it. How: This is called by the chevron's click handler, naming the control that takes its place.
 	const trgMapObj = useTrgMapFun();                                  // What: Trigger Map Object. Why: The Controls disclosure and each row hand focus back to the control that opened them when they close. How: This keeps those controls by key for the disclosures' own lookups.
 
@@ -844,9 +844,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 	const sorTasArr = [ ...visTasArr ].sort( ( tasOneObj, tasTwoObj ) => sorEntFun( tasEntFun( tasOneObj ), tasEntFun( tasTwoObj ), iteSorStr ) ); // What: Sorted Task Array. Why: This is the Items list's own actual render order. How: This sorts a copy of visTasArr via sorEntFun, fed each side's own entry and iteSorStr.
-
-
-	const disTasArr = freEdiFun( sorTasArr, opeIdeStr, newAddRef.current, froIndRef ); // What: Display Task Array. Why: The open editor's own row must not visibly reorder out from under it as its own fields change. How: This calls freEdiFun against sorTasArr, opeIdeStr, and newAddRef's own current value.
+	const disTasArr = freEdiFun( sorTasArr, opeIdeStr, newAddRef.current, froIndRef );                                                             // What: Display Task Array. Why: The open editor's own row must not visibly reorder out from under it as its own fields change. How: This calls freEdiFun against sorTasArr, opeIdeStr, and newAddRef's own current value.
 
 	// #endregion Items List Order
 
