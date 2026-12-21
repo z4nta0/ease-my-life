@@ -419,8 +419,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	const conCanRef = React.useRef< HTMLButtonElement | null >( null ); // What: Confirm Cancel Reference. Why: Opening the delete confirm removes the focused "Delete" button, so focus needs the confirm's "Cancel" to land on. How: This is attached to the confirm's "Cancel" button below.
 	const delButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Delete Button Reference. Why: Closing the delete confirm removes the focused "Cancel" button, so focus needs the footer's "Delete" to return to. How: This is attached to the footer's "Delete" button below.
-
-	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A closing footer row must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
+	const reqFocFun = useFocHanFun();                                   // What: Request Focus Function. Why: A closing footer row must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
 
 	// #endregion Delete Confirm
 
@@ -1144,6 +1143,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 				<div className={ cssModObj.conSubDiv }>When it runs</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "When it runs". */ }
 
 
+
 				<SetLinCom
 					expPhrEle={ attConObj // What: Explanation Phrase Element. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
 						? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
@@ -1581,6 +1581,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<div className={ cssModObj.conSubDiv }>Item Controls</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "Item Controls". */ }
+
 
 
 				<SetLinCom

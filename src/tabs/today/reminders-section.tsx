@@ -583,7 +583,6 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-
 	// #region leaCarFun
 
 	/**
@@ -624,6 +623,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	};
 
 	// #endregion leaCarFun
+
 
 
 	// #region leaRmvFun
@@ -675,8 +675,6 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	};
 
 	// #endregion leaRmvFun
-
-
 
 	// #endregion Card Transitions
 
@@ -1350,7 +1348,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-						<ColDisCom open={ opeTasStr === curTasObj.id } trgEleFun={ trgMapObj.getFun( 'edi:' + curTasObj.id ) }>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own ID, and hands focus to the card's "Edit" button when it closes with focus inside. */ }
+						<ColDisCom
+							open={ opeTasStr === curTasObj.id }
+							trgEleFun={ trgMapObj.getFun( 'edi:' + curTasObj.id ) }
+						>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own ID, and hands focus to the card's "Edit" button when it closes with focus inside. */ }
 
 
 							<InlEdiCom
@@ -1386,7 +1387,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-						<ColDisCom open={ skiIdeStr === curTasObj.id } trgEleFun={ trgMapObj.getFun( 'ski:' + curTasObj.id ) }>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own ID, and hands focus to the card's "Skip" button when it closes with focus inside. */ }
+						<ColDisCom
+							open={ skiIdeStr === curTasObj.id }
+							trgEleFun={ trgMapObj.getFun( 'ski:' + curTasObj.id ) }
+						>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own ID, and hands focus to the card's "Skip" button when it closes with focus inside. */ }
 
 
 							{ ( () => { // What: Skip Confirm Content Function. Why: The confirm prompt's own wording depends on curTasObj's own next eligible day, computed once as an IIFE rather than inline in the JSX below. How: This resolves that next day, then returns the confirm/no-day-available markup.

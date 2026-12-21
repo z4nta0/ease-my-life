@@ -112,8 +112,6 @@ const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNu
 
 // #region Helpers
 
-
-
 // #region dayFlaFun
 
 /**
@@ -247,7 +245,6 @@ const easRanFun = ( thrValNum : number, easMaxNum : number, easMinNum : number )
 };
 
 // #endregion easRanFun
-
 
 
 
@@ -483,9 +480,11 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 	if ( picModStr === 'ease-up' || picModStr === 'ease-down' ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range instead of a weight. How: This computes that range from iteRcdObj's own (or picRcdObj's own) ease-min/ease-max.
 
 
-		const easMinNum = iteRcdObj.easeMin ?? picRcdObj.easeMin ?? 1;                                                                             // What: Ease Minimum Number. Why: The range below needs this item's own effective ease-min, falling back to its picker's own. How: This reads iteRcdObj's own easeMin, then picRcdObj's own, then 1.
-		const easMaxNum = iteRcdObj.easeMax ?? picRcdObj.easeMax ?? 1;                                                                             // What: Ease Maximum Number. Why: The range below needs this item's own effective ease-max, falling back to its picker's own. How: This reads iteRcdObj's own easeMax, then picRcdObj's own, then 1.
+		const easMinNum = iteRcdObj.easeMin ?? picRcdObj.easeMin ?? 1; // What: Ease Minimum Number. Why: The range below needs this item's own effective ease-min, falling back to its picker's own. How: This reads iteRcdObj's own easeMin, then picRcdObj's own, then 1.
+		const easMaxNum = iteRcdObj.easeMax ?? picRcdObj.easeMax ?? 1; // What: Ease Maximum Number. Why: The range below needs this item's own effective ease-max, falling back to its picker's own. How: This reads iteRcdObj's own easeMax, then picRcdObj's own, then 1.
+
 		const { latDayNum, sooDayNum } = easRanFun( PIC_NAM_OBJ.THR_VAL_NUM, easMaxNum, easMinNum ); // What: Soonest Day Number And Latest Day Number. Why: The range needs its earliest and latest day counts. How: This takes both from easRanFun, using this item's own ease values.
+
 		const uniWorStr = ( picRcdObj.cadence && picRcdObj.cadence !== 'daily' ) ? CAD_NAM_OBJ.uniWorFun( picRcdObj.cadence, latDayNum ) : 'days'; // What: Unit Word String. Why: A non-daily cadence needs its own scaled unit word (e.g. "weeks") instead of always "days". How: This calls CAD_NAM_OBJ.uniWorFun for a real non-daily cadence, otherwise falls back to the literal word "days".
 
 
@@ -531,7 +530,6 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 const neuModFun = ( modKeyStr : string ) : boolean => modKeyStr === 'weighted' || modKeyStr === 'random'; // What: Neutral Mode Function. Why: See the doc comment just above. How: This checks modKeyStr against both literal keys.
 
 // #endregion neuModFun
-
 
 // #endregion Helpers
 
@@ -1386,10 +1384,10 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 
 					const attNamArr = staAppObj.pickers.filter( ( picRcdObj ) => picRcdObj.conditionalId === conRcdObj.id && !picRcdObj.hidden ).map( ( picRcdObj ) => picRcdObj.name ); // What: Attached Name Array. Why: The affected-pickers strip below needs just the visible attached pickers' own names. How: This filters staAppObj's own pickers down to this conditional's own ID, excluding a hidden one, then maps to their own name.
-					const trgFlaBoo = CON_NAM_OBJ.supGatFun( conRcdObj );                                           // What: Triggered Flag Boolean. Why: Both the pill and the affected-pickers wording below depend on whether this conditional actually fired today. How: This calls CON_NAM_OBJ.supGatFun, the shared active-and-triggered check.
-					const hasValBoo = CON_NAM_OBJ.modValFun( conRcdObj.mode );                                      // What: Has Value Boolean. Why: Some conditional modes track no value at all. How: This asks CON_NAM_OBJ.modValFun for conRcdObj's own mode.
-					const genSnaObj = genConObj[ conRcdObj.id ];                                                    // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
-					const neuModBoo = neuModFun( conRcdObj.mode ); // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about conRcdObj's own mode.
+					const trgFlaBoo = CON_NAM_OBJ.supGatFun( conRcdObj );      // What: Triggered Flag Boolean. Why: Both the pill and the affected-pickers wording below depend on whether this conditional actually fired today. How: This calls CON_NAM_OBJ.supGatFun, the shared active-and-triggered check.
+					const hasValBoo = CON_NAM_OBJ.modValFun( conRcdObj.mode ); // What: Has Value Boolean. Why: Some conditional modes track no value at all. How: This asks CON_NAM_OBJ.modValFun for conRcdObj's own mode.
+					const genSnaObj = genConObj[ conRcdObj.id ];               // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
+					const neuModBoo = neuModFun( conRcdObj.mode );             // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about conRcdObj's own mode.
 					const modLabStr = SED_NAM_OBJ.modLabFun( conRcdObj.mode ); // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for conRcdObj's own mode.
 					const attEleArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached Element Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
 
@@ -1556,8 +1554,8 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 	const iteFlaMap = dayFlaFun( staAppObj.pickLog, picRcdObj.id, dayKeyStr );                        // What: Item Flags Map Call. Why: Every item row below needs its own today's-events flags. How: This calls dayFlaFun for this exact picker/day.
 	const genIteObj = ( staAppObj.today.genLog && staAppObj.today.genLog.items ) || {};               // What: Generation Item Object. Why: The value cells below need each item's own at-generation snapshot. How: This reads staAppObj's own today.genLog.items, or an empty object when there is none yet.
 	const hasRowBoo = iteFlaMap.size > 0;                                                             // What: Has Row Boolean. Why: A manual override on an otherwise-suppressed picker must still render its real table, not the static rested row. How: This is true once any item earned at least one flag today.
-	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode ); // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode.
-	const neuModBoo = neuModFun( picRcdObj.mode ); // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about picRcdObj's own mode.
+	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode );                                        // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode.
+	const neuModBoo = neuModFun( picRcdObj.mode );                                                    // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about picRcdObj's own mode.
 
 
 	if ( !hasRowBoo && isaSupBoo ) { // What: Suppressed Rest Guard. Why: A picker suppressed today with no pick-log rows of its own today renders as a single static rested row instead of its full table. How: This checks both conditions before returning the rested-row branch below.
@@ -1935,12 +1933,14 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the auto-picked chip. How: This renders the chip's glyph and its bold label. */ }
 
 
+
 					<KeyEntCom
 						icoKeyStr={ STA_TAB_OBJ.push.icoStr }
 						keyLabStr={ STA_TAB_OBJ.push.labStr }
 						staClaStr={ cssModObj.staIcoSpaPush }
 						stoWidNum={ STA_TAB_OBJ.push.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the pushed chip. How: This renders the chip's glyph and its bold label. */ }
+
 
 
 					<KeyEntCom
@@ -1951,12 +1951,14 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the rolled off chip. How: This renders the chip's glyph and its bold label. */ }
 
 
+
 					<KeyEntCom
 						icoKeyStr={ STA_TAB_OBJ.skip.icoStr }
 						keyLabStr={ STA_TAB_OBJ.skip.labStr }
 						staClaStr={ cssModObj.staIcoSpaSkip }
 						stoWidNum={ STA_TAB_OBJ.skip.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the skipped chip. How: This renders the chip's glyph and its bold label. */ }
+
 
 
 					<KeyEntCom

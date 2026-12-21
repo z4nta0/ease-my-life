@@ -26,7 +26,6 @@ body { /* What: Page Body. Why: The card should fill the page with nothing aroun
 }
 
 
-
 /* #region carSquDiv */
 
 .carSquDiv { /* What: Card Square Div. Why: The product image is a square, so everything sits in one 1,200px square. How: This stacks the illustration and the text in the center over the icon's own faint grid. */

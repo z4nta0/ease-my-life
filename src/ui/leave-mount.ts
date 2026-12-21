@@ -76,6 +76,7 @@ function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 	React.useLayoutEffect( () => { if ( curValAny !== null ) lasValRef.current = curValAny; } ); // What: Last Value Effect. Why: The latest shown value must be kept for the leave that follows it. How: This copies curValAny into lasValRef after every render that holds one.
 
 
+
 	React.useEffect( () => { if ( !curNulBoo ) setFinLeaBoo( false ); }, [ curNulBoo ] ); // What: Leave Reset Effect. Why: A pop-up shown again after a leave must be able to leave once more. How: This clears finLeaBoo whenever a value is shown. // What: Effect Dependency Array. Why: This effect only needs to re-run when the value appears or clears. How: curNulBoo is read directly inside the effect.
 
 
@@ -120,7 +121,16 @@ function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 
 
 
-	return { cloBoo : isaLeaBoo, onLeaEndFun, valAny : curValAny ?? ( isaLeaBoo ? lasValRef.current : null ) }; // What: Leave Mount Return. Why: The pop-up needs the value to draw, whether it is leaving, and the end handler. How: This returns the live value, else the last one while leaving, else null.
+	return { // What: Leave Mount Return. Why: The pop-up needs the value to draw, whether it is leaving, and the end handler. How: This returns the live value, else the last one while leaving, else null.
+
+
+		onLeaEndFun, // What: On Leave End Function. Why: The pop-up calls this when its leave animation ends. How: This passes the handler declared above straight through.
+
+		cloBoo : isaLeaBoo,                                            // What: Closing Boolean. Why: The pop-up needs to know it is leaving. How: This passes isaLeaBoo.
+		valAny : curValAny ?? ( isaLeaBoo ? lasValRef.current : null ) // What: Value Any. Why: The pop-up needs a value to draw while it leaves. How: This returns the live value, else the last one while leaving, else null.
+
+
+	};
 
 
 }
