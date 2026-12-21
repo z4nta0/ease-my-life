@@ -866,7 +866,14 @@ async function senFilFun ( curPagObj : Page, resStaNum : number ) : Promise< voi
 const sizPagFun = async ( curPagObj : Page, vieWidNum : number ) : Promise< void > => { // What: Size Page Function. Why: Each test runs at one width, with a height that suits it. How: This sizes the viewport, phone-tall below tablet width.
 
 
-	await curPagObj.setViewportSize( { height : vieWidNum < 768 ? 812 : 900, width : vieWidNum } ); // What: Viewport Size Call. Why: Phones are tall and narrow, tablets and desktops less so. How: This picks a phone height below tablet width and sets the width.
+	await curPagObj.setViewportSize({ // What: Viewport Size Call. Why: Phones are tall and narrow, tablets and desktops less so. How: This sets a phone height below tablet width and the width given.
+
+
+		height : vieWidNum < 768 ? 812 : 900, // What: Height Number. Why: Phones are taller than tablets and desktops are wide. How: This picks 812 below tablet width and 900 otherwise.
+		width  : vieWidNum                    // What: Width Number. Why: Each test runs at one width. How: This passes the width given.
+
+
+	});
 
 
 };
