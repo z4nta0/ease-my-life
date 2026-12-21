@@ -1433,8 +1433,8 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	picIteFun   : picIteFun,   // What: Pick Item Function. Why: This picks a new item from a picker's own pool. How: This exports picIteFun under its own matching name.
 	reaValFun   : reaValFun,   // What: Readiness Value Function. Why: This gives a pool item's own readiness value. How: This exports reaValFun under its own matching name.
 	rolSteFun   : rolSteFun,   // What: Roll Step Function. Why: This plans a fresh fixed step for an ease item or conditional. How: This exports rolSteFun under its own matching name.
-	thrValFun   : thrValFun,   // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
-	THR_VAL_NUM : THR_VAL_NUM  // What: Threshold Value Number. Why: The full-charge ceiling is shared outside this file. How: This exports THR_VAL_NUM under its own matching name.
+	THR_VAL_NUM : THR_VAL_NUM, // What: Threshold Value Number. Why: The full-charge ceiling is shared outside this file. How: This exports THR_VAL_NUM under its own matching name.
+	thrValFun   : thrValFun    // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
 
 
 };

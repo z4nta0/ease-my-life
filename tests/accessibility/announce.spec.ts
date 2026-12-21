@@ -233,7 +233,6 @@ test( 'a saved picker edit is announced and focus moves to its heading', async (
 
 	await curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Edit Save Click Call. Why: Saving closes the form. How: This presses "Save" with the details as they were.
 
-
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' );             // What: Saved Announcement Assertion. Why: The shared region announces the save. How: This checks it holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused();     // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the picker's heading holds it.
 
@@ -285,7 +284,6 @@ test( 'an added holiday is announced and focus moves to the name field', async (
 
 	await subHolFun( curPagObj, 'Announced Holiday', '2026-11-03' ); // What: Holiday Submit Call. Why: The note shows once a holiday is added. How: This names, dates, and adds one.
 
-
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Added Announced Holiday.' ); // What: Added Announcement Assertion. Why: The shared region announces the holiday. How: This checks it holds the note.
 	await expect( curPagObj.locator( HOL_NAM_STR ) ).toBeFocused();                            // What: Name Focus Assertion. Why: Focus never falls to the page as the "Add" button disables. How: This checks the name field holds it.
 
@@ -320,7 +318,6 @@ test( 'a copied address is announced through the shared live region', async ( { 
 	await senFilFun( curPagObj, 0 ); // What: Failed Send Call. Why: The copy button only shows beside the fallback note. How: This sends with the connection dropped.
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Copy address' } ).click(); // What: Copy Click Call. Why: The copy is what gets announced. How: This presses the button.
-
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Address copied.' );                 // What: Copied Announcement Assertion. Why: The shared region announces the copy. How: This checks it holds the note.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Copied' } ) ).toBeFocused(); // What: Copy Focus Assertion. Why: Focus stays on the button whose label changed. How: This checks it still holds focus.
@@ -384,7 +381,6 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 
 
 	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
-
 
 
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first conditional's row.
@@ -477,7 +473,6 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
-
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
 
 
@@ -518,7 +513,6 @@ test( 'a skipped Today reminder is announced through the shared live region', as
 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
-
 
 	await addRemFun( curPagObj, 'Skipped Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
@@ -591,7 +585,6 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 		await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The notify-me row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 		await curPagObj.getByRole( 'button', { exact : true, name : 'Enable' } ).click(); // What: Enable Click Call. Why: The press raises the prompt. How: This presses "Enable".
-
 
 		await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( perAnsStr === 'granted' ? 'Notifications on.' : 'Notifications are blocked for this site.' ); // What: Permission Announcement Assertion. Why: The shared region announces the answer. How: This checks it holds the note for this answer.
 
@@ -691,7 +684,6 @@ test( 'a confirmed reset is announced through the shared live region after the r
 
 
 	const relLoaPro = curPagObj.waitForEvent( 'load' ); // What: Reload Load Promise. Why: The reset replaces the page, and the check reads the new one. How: This starts waiting for the next load before the press.
-
 
 
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Confirm Click Call. Why: This is the confirmed reset under test. How: This presses the pair's "Reset".
