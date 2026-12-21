@@ -225,8 +225,7 @@ test( 'the first-sync choice passes the accessibility checks and hands focus on'
 	// #region Choice Focus
 
 	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).focus(); // What: Choice Focus Call. Why: A keyboard user presses the choice with focus on it. How: This focuses the choice button.
-
-	await curPagObj.keyboard.press( 'Enter' ); // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
+	await curPagObj.keyboard.press( 'Enter' );                                  // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.
 

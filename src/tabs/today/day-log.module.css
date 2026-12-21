@@ -1637,7 +1637,7 @@
 .remNamSpa { /* What: Reminder Name Span. Why: The reminder's name leads its row on one line. How: This sets it in medium weight, ending in an ellipsis, and eases its color when the row turns upcoming. */
 
 
-	font-size     : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	font-size     : var( --fon-siz-p01 );                            /* Font Size Base Plus 1 ~= 14.572px */
 	font-weight   : 500;
 	min-width     : 0;
 	overflow      : hidden;

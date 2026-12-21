@@ -481,7 +481,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 						const opeHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="catHeaBut"][aria-expanded="true"]' ); // What: Open Header Element. Why: This must find whichever picker header the user just clicked open. How: This looks up the one .catHeaBut currently marked expanded.
 						const catSecEle = opeHeaEle && opeHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' );                                                     // What: Category Section Element. Why: The picker's own ID and Controls/Items buttons live on its enclosing datCatSec section. How: This walks up from opeHeaEle to its closest datCatSec ancestor.
-						const picIdeStr = picIdeFun( catSecEle );                                                                                                                       // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads it from catSecEle through picIdeFun.
+						const picIdeStr = picIdeFun( catSecEle ); // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads it from catSecEle through picIdeFun.
 						const heaButArr = catSecEle ? [ ...catSecEle.querySelectorAll< HTMLElement >( '[data-element-name-hook~="catTogBut"]' ) ] : [];                                 // What: Header Button Array. Why: The Controls header (index 0) and Items header (index 1) both need checking. How: This collects every .catTogBut button inside catSecEle into a plain array.
 
 						// #endregion Open Picker Lookup
