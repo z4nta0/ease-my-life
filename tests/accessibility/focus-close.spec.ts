@@ -243,10 +243,12 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
+
 	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
 
 	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+
 
 	const conTogLoc = picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: Closing Controls should hand focus back to it. How: This finds the toggle.
 
@@ -349,6 +351,8 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
 	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' );                                                                                                 // What: All Card Locator. Why: The next card is whatever card follows the deleted one in the list, a picker or not. How: This finds every card in page order.
 	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' );                                                                     // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
 	const posIndNum = ( await allCarLoc.evaluateAll( ( carEleArr ) => carEleArr.map( ( curRefEle ) => curRefEle.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
@@ -451,7 +455,6 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 
 	await expect( lisRowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the card holds a second one. How: This checks the second row is there.
 
-
 	await lisRowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first item's row.
 
 
@@ -519,7 +522,6 @@ test( 'deleting a Data tab conditional announces it and focuses the next row', a
 
 	await expect( lisRowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the section holds a second one. How: This checks the second row is there.
 
-
 	await lisRowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
 
 
@@ -581,6 +583,7 @@ test( 'closing the Privacy or Terms window hands focus back to its "View" button
 
 	await expect( curPagObj.getByRole( 'dialog' ) ).toHaveCount( 0 ); // What: Privacy Closed Assertion. Why: The window must be gone before focus is read. How: This checks no dialog shows.
 	await expect( priButLoc ).toBeFocused();                          // What: Privacy Focus Assertion. Why: The window left the page, so focus returns to the button that opened it. How: This checks "View" holds it.
+
 
 
 	await terButLoc.focus();                   // What: Terms Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
