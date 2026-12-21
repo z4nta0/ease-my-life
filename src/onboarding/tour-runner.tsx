@@ -1984,9 +1984,18 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		const scrMovFun = ( curScrEle : Element, movModStr : 'bottom' | 'by' | 'top', delYcoNum = 0 ) => { // What: Scroll Move Function. Why: A scroll this function makes should read as the tour visibly navigating rather than an unexplained cut, and should be addressed to the right scroller. How: This scrolls the window or the scroller by delYcoNum or to its top or bottom, smoothly unless the user prefers reduced motion.
 
 
-			const curBehStr = scrBehFun(); // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
-			const isaDocBoo = isaDocFun( curScrEle );                                                                                               // What: Is-A Document Boolean. Why: The document's own scroller is addressed through window and measured through documentElement, not the element itself. How: This asks isaDocFun whether curScrEle is the document's own scroller.
-			const topCurNum = { bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, by : delYcoNum, top : 0 }[ movModStr ]; // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for "bottom", delYcoNum for "by", and 0 for "top".
+			const curBehStr = scrBehFun();            // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
+			const isaDocBoo = isaDocFun( curScrEle ); // What: Is-A Document Boolean. Why: The document's own scroller is addressed through window and measured through documentElement, not the element itself. How: This asks isaDocFun whether curScrEle is the document's own scroller.
+
+			const topCurNum = { // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for "bottom", delYcoNum for "by", and 0 for "top".
+
+
+				bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, // What: Bottom Height Number. Why: A move to the bottom scrolls to the full height. How: This reads the scroll height of the document or the scroller.
+				by     : delYcoNum,                                                         // What: By Offset Number. Why: A relative move scrolls by the given amount. How: This reads delYcoNum.
+				top    : 0                                                                  // What: Top Zero Number. Why: A move to the top scrolls to zero. How: This is 0.
+
+
+			}[ movModStr ];
 
 			const scrOwnObj : Element | Window = isaDocBoo ? window : curScrEle; // What: Scroll Owner Object. Why: The document's own scroller is scrolled through window, and any other scroller directly. How: This picks window for the document's own scroller, otherwise curScrEle.
 

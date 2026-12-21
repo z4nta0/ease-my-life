@@ -678,7 +678,15 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 
 
-	await impRowLoc.locator( 'input[type="file"]' ).setInputFiles( { buffer : Buffer.from( 'this is not a backup' ), mimeType : 'application/json', name : 'not-a-backup.json' } ); // What: Bad File Choice Call. Why: This is the unreadable file. How: This sets a file of plain words on the row's input.
+	await impRowLoc.locator( 'input[type="file"]' ).setInputFiles({ // What: Bad File Choice Call. Why: This is the unreadable file. How: This sets a file of plain words on the row's input.
+
+
+		buffer   : Buffer.from( 'this is not a backup' ), // What: Buffer Object. Why: The file's content is plain words, not a backup. How: This holds the bytes of a sentence that isn't JSON.
+		mimeType : 'application/json',                    // What: Media Type String. Why: The picker accepts JSON, so the file claims to be JSON. How: This names the JSON media type.
+		name     : 'not-a-backup.json'                    // What: Name String. Why: The input needs a file name to present. How: This names the file not-a-backup.json.
+
+
+	});
 
 	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Failure Focus Assertion. Why: A failed read has no pair, so focus must stay on a real control. How: This checks the row's own "Import" button holds focus.
 
