@@ -1063,13 +1063,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Support Form Desktop State. Why: The support form holds its message fields and its send controls, which only show once it opens. How: This opens Settings at 1,280px and opens the form.
 
 
+		actFun : opeSupFun, // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'support-form-desktop',
 		tabStr : 'settings',
-		widNum : 1280,
-
-		actFun : opeSupFun // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
+		widNum : 1280
 
 
 	},

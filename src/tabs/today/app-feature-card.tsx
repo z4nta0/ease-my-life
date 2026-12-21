@@ -88,8 +88,8 @@ function AppFeaCom ( { actStoObj, feaRcdObj, onPlaTutFun, onUncFeaFun, staAppObj
 			tutNamEle={ feaRcdObj.labStr }
 
 			onCanCarFun={ () => actStoObj.setFeaFun( feaRcdObj.ideStr, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: The user is dismissing this App Features card entirely. How: This marks the feature cancelled via actStoObj.setFeaFun.
-			onPlaCarFun={ () => onPlaTutFun( 'appFeature', feaRcdObj.ideStr ) }                     // What: On Play Card Function. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the appFeature kind and ID.
-			onUncCarFun={ () => onUncFeaFun( feaRcdObj.ideStr ) }                                   // What: On Uncheck Card Function. Why: This App Features card should go back to unresolved. How: This calls onUncFeaFun with the feature's own ID.
+			onPlaCarFun={ () => onPlaTutFun( 'appFeature', feaRcdObj.ideStr ) } // What: On Play Card Function. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the appFeature kind and ID.
+			onUncCarFun={ () => onUncFeaFun( feaRcdObj.ideStr ) } // What: On Uncheck Card Function. Why: This App Features card should go back to unresolved. How: This calls onUncFeaFun with the feature's own ID.
 		/> // What: Tutorial Card Component. Why: This is one App Feature's own launcher card. How: This passes the feature's own label, time, page, state, and handlers to the shared card.
 
 

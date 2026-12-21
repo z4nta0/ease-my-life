@@ -929,8 +929,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		});
 
-
-
 		draCarRef.current.querySelector< HTMLElement >( '[data-element-name-hook~="basNamInp"]' )?.focus( { preventScroll : true } ); // What: Draft Name Focus Call. Why: The "Create Picker" button disappears as the draft opens, so focus must land on the draft's name field, where typing starts. How: This focuses the draft card's name input, found by its hook, leaving the scroll above to place the card.
 
 

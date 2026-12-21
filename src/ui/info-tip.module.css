@@ -49,6 +49,7 @@
 
 
 }
+
 .infTrgSpa button:disabled { /* What: Disabled Trigger Button. Why: A disabled native button swallows pointer and touch events instead of letting them reach the trigger around it, so on touch screens its tip would never open. How: This lets those events pass through the button to the trigger, naming it by tag since the button is the caller's own child, which InfTipCom can't give a class. */
 
 
@@ -58,7 +59,6 @@
 }
 
 /* #endregion infTrgSpa */
-
 
 
 .infTipSpa { /* What: Info Tip Span. Why: The tip is a small floating bubble that must stay readable over everything else on screen. How: This styles the bubble, keeps it out of pointer hit-testing, and plays its entrance animation. */
