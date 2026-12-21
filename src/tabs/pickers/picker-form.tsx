@@ -772,7 +772,6 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	// #endregion opeDraFun
 
 
-
 	const { opePenFun, staEdiFun : staDraFun } = penFacFun({ // What: Pending Edit Function Pair. Why: The create form opens a draft item's editor from any state, closing whatever is in the way first and reopening the staged item afterward. How: This builds opePenFun and staDraFun over this form's editor, new-item form, and pending reference.
 
 
