@@ -148,14 +148,11 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 	const [ draNamStr, setDraNamStr ] = React.useState( groNamStr ); // What: Draft Name String And Setter. Why: The inline field edits a local draft, never groNamStr directly, until it is explicitly committed. How: This starts at groNamStr and is freely typed into while ediOpeBoo is true.
 	const [ namErrStr, setNamErrStr ] = React.useState( '' );        // What: Name Error String And Setter. Why: Only set when valNamFun rejects a commit (e.g. a Page Tours rename colliding with an existing group name), since it has nothing to merge into, unlike onRenGroFun, so it blocks instead of offering a merge. How: This keeps the field open, un-committed, until the user edits again or cancels.
 
-	const namInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Name Input Reference. Why: Opening the field needs to both focus and select its own text. How: This is attached to the input's own ref prop below.
-
+	const namInpRef = React.useRef< HTMLInputElement | null >( null );  // What: Name Input Reference. Why: Opening the field needs to both focus and select its own text. How: This is attached to the input's own ref prop below.
 	const namButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Name Button Reference. Why: Closing the name field by key or cancelling the merge prompt must hand focus to the rename button. How: This is attached to the rename button's own ref prop below.
 	const keyCloRef = React.useRef( false );                            // What: Key Close Reference. Why: Only a close started from the keyboard hands focus on, since a pointer blur onto another control must keep that control's focus. How: This is set by the name input's Enter and Escape handlers and read when the field closes.
-
-	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The rename button only mounts once the field has unmounted, so focus can only move after that render. How: This names the control that should take focus after the render that mounts it.
-
-	const aleIdeStr = React.useId(); // What: Alert Identifier String. Why: The name input points at the collision alert through aria-describedby, and each group's header on the page needs its own ID. How: This asks React for an ID unique to this header instance.
+	const reqFocFun = useFocHanFun();                                   // What: Request Focus Function. Why: The rename button only mounts once the field has unmounted, so focus can only move after that render. How: This names the control that should take focus after the render that mounts it.
+	const aleIdeStr = React.useId();                                    // What: Alert Identifier String. Why: The name input points at the collision alert through aria-describedby, and each group's header on the page needs its own ID. How: This asks React for an ID unique to this header instance.
 
 
 	React.useEffect( () => { // What: Explicit Focus Effect. Why: The field must take focus without the page scrolling to it. How: This focuses namInpRef with preventScroll instead of relying on autoFocus, then selects its text.
@@ -230,6 +227,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 			setCloOutBoo( false ); // What: Closing Flag Clear. Why: The out-animation flag must not persist once the field is already gone. How: This flips cloOutBoo back to false.
 
 			if ( keyCloRef.current ) reqFocFun( namButRef ); // What: Rename Button Focus Request. Why: The focused field unmounts with this close, so focus must move to the rename button that replaces it when Enter or Escape ended it. How: This asks for focus on that button once it mounts, and skips a close that a pointer blur started.
+
 
 			keyCloRef.current = false; // What: Key Close Clear. Why: A later pointer close must not inherit this key close. How: This resets keyCloRef.
 
@@ -523,6 +521,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 				</div>
+
 
 
 				{ rigSloEle !== undefined ? ( // What: Right Slot Check. Why: A caller with an add button of its own needs it beside the dashes, in a right-hand cluster. How: This wraps the dash row and rigSloEle in heaRigDiv while rigSloEle is not undefined, and renders the dash row alone otherwise.

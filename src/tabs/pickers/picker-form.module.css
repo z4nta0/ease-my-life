@@ -452,6 +452,7 @@
 }
 
 
+
 /* #region forGroDiv */
 
 .forGroDiv { /* What: Form Groups Div. Why: The existing groups and the "New Group" chip wrap together under the label. How: This lays them out in a wrapping row, wrapping onto two lines at about 545px wide and below for the fixture's groups. */
@@ -1073,8 +1074,8 @@
 .conNamSpa { /* What: Conditional Name Span. Why: The conditional's name leads its pill. How: This sets it in medium weight body color and eases its color as its pill's state changes. */
 
 
-	color       : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	color       : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-size   : var( --fon-siz-p01 );                            /* Font Size Base Plus 1 ~= 14.572px */
 	font-weight : 500;
 	transition  : color var( --dur-tra-p02 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
 
