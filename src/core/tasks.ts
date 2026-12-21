@@ -1279,7 +1279,6 @@ function todVisFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 		cauValArr.push( ...excCauFun( optNorObj, isaWkdBoo, isaHolBoo ) ); // What: Exclusion Causes Push. Why: This class may have opted out of showing on a weekend or a holiday, and today may be one, and each applicable cause is named. How: This pushes 'weekends' and 'holidays' as excCauFun finds them.
 
 
-
 		if ( tasRcdObj.skipUntil && cheIsoStr < tasRcdObj.skipUntil ) cauValArr.push( 'skipUntil' ); // What: Skip-Until Cause Push. Why: The user manually skipped tasRcdObj until a later date that hasn't arrived yet. How: This pushes 'skipUntil' while cheIsoStr hasn't reached tasRcdObj's own skipUntil.
 
 

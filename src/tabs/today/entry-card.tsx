@@ -538,7 +538,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				bloReaStr={ null }
 				cheExiBoo={ cheExiBoo }
 				claModObj={ cssModObj }
-				extClaStr={ ` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } ` }
+				extClaStr={` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } `}
 				metLabStr={ picRcdObj.name! } // What: Meta Label String. Why: The card's meta line names the sample picker it teaches. How: This passes the picker's name. // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
 				neeAttBoo={ neeAttBoo }
 				timEstStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time Estimate String. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
