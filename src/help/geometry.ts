@@ -37,10 +37,10 @@ import type { EdgRecTyp } from '../ui/target-rects.ts'; // What: Edge Rect Type.
 
 // #region Types
 
-type BadRecTyp = { bottom : number, height : number, left : number, top : number, width : number };        // What: Badge Rect Type. Why: A help badge is placed as a fixed-size box. How: This describes badBoxFun's badge rect.
-type ChrIteTyp = { chrDomEle : HTMLElement, chrRecObj : DOMRect, chrSelStr : string, chrSidStr : string }; // What: Chrome Item Type. Why: Highlights are clipped against each piece of fixed app chrome on the page. How: This describes one chrome element, its rect, its selector, and the side it sits on.
-type PadSidTyp = { padBotNum : number, padLefNum : number, padRigNum : number, padTopNum : number };       // What: Pad Sides Type. Why: A highlight's padding can be cut short on each side separately. How: This describes how much survived on each side.
-type ShaRadTyp = { radXcoNum : number, radYcoNum : number };                                               // What: Shape Radius Type. Why: A highlight cutout's corners follow its target's rounding on each axis. How: This holds the horizontal and vertical radius, in pixels.
+type BadRecTyp = { bottom : number, height : number, left : number, top : number, width : number };                                                                          // What: Badge Rect Type. Why: A help badge is placed as a fixed-size box. How: This describes badBoxFun's badge rect.
+type ChrIteTyp = { chrDomEle : HTMLElement, chrRecObj : DOMRect, chrSelStr : string, chrSidStr : string };                                                                   // What: Chrome Item Type. Why: Highlights are clipped against each piece of fixed app chrome on the page. How: This describes one chrome element, its rect, its selector, and the side it sits on.
+type PadSidTyp = { padBotNum : number, padLefNum : number, padRigNum : number, padTopNum : number };                                                                         // What: Pad Sides Type. Why: A highlight's padding can be cut short on each side separately. How: This describes how much survived on each side.
+type ShaRadTyp = { radXcoNum : number, radYcoNum : number }; // What: Shape Radius Type. Why: A highlight cutout's corners follow its target's rounding on each axis. How: This holds the horizontal and vertical radius, in pixels.
 type HelRecTyp = BoxRecTyp & Partial< PadSidTyp > & { alwBelBoo? : boolean, badAncNum? : number, labStr? : string, shaObj? : ShaRadTyp | null, tipWidNum? : number | null }; // What: Help Rect Type. Why: Help mode measures each catalog item into one rect that its badge, tip, mask, and title all read. How: This is a box rect plus its surviving pads, the always-below flag, a column group's badge anchor, a live label, its cutout shape, and a matched tip width.
 
 // #endregion Types
