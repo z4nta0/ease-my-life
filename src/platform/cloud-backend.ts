@@ -114,9 +114,8 @@ async function wriBatFun ( uidValStr : string, verEntArr : [ string, string | nu
 
 
 			batCurObj = writeBatch( firStoObj ); // What: New Batch Assignment. Why: Later writes need a fresh batch. How: This starts one.
-
-			batBytNum = 0; // What: Byte Reset. Why: The new batch is empty. How: This zeroes its bytes.
-			batWriNum = 0; // What: Write Count Reset. Why: The new batch is empty. How: This zeroes its writes.
+			batBytNum = 0;                       // What: Byte Reset. Why: The new batch is empty. How: This zeroes its bytes.
+			batWriNum = 0;                       // What: Write Count Reset. Why: The new batch is empty. How: This zeroes its writes.
 
 
 		}

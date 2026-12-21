@@ -45,8 +45,6 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 const STK_BOD_ELE : React.JSX.Element = <>This shows your current streak of consecutive days where you’ve completed all items in your todo list.</>; // What: Streak Body Element. Why: The all-time and the picker-scoped streak tips explain the streak in the same words. How: Both items' bodEle read this one element.
 
-
-
 const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the on-demand help catalog for the Stats tab, one entry per distinct piece of functionality on that page rather than one per DOM element. How: This is the item list help mode reads for the Stats tab.
 
 
