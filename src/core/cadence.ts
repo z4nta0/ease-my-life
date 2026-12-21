@@ -315,9 +315,6 @@ function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
 
 // #region Period Resolution
 
-
-
-
 // #region tarDayFun
 
 /**

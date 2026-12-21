@@ -932,7 +932,6 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 
 
-
 	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `picker-${ picIdeStr }` ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
 
 	// #endregion Tour Setup

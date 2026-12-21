@@ -78,7 +78,6 @@ function FilButCom ( { isaDisBoo, labTexStr, onFilActFun } : FbcProTyp ) : React
 
 
 
-
 	React.useLayoutEffect( () => { // What: Disabled Focus Effect. Why: A press that fills the target disables this lever, and a focused control that disables itself leaves focus with nothing usable. How: This runs when the lever becomes disabled right after its own press, and moves focus to the nearest usable control.
 
 

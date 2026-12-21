@@ -261,7 +261,6 @@ function AccForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamSt
 
 
 
-
 type AscProTyp = { accSynObj : AccSynTyp }; // What: Account-Section-Component Props Type. Why: The section needs the account and its sync. How: This types AccSecCom's one prop.
 
 // #region AccSecCom
