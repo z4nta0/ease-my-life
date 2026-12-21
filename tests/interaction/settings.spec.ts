@@ -92,7 +92,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
-
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: Every flow runs on the Settings tab. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
