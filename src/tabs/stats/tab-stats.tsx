@@ -1716,7 +1716,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const hasConBoo = conDefArr.length > 0 || conLogArr.length > 0; // What: Has Conditional Boolean. Why: The "Conditionals" pill and its scope should only appear at all once there's something to show. How: This is true when either a live definition or a logged history row exists.
 	const isaConBoo = scoValStr === 'conditionals';                 // What: Is-A Conditional Boolean. Why: Several blocks below need a quick check for whether the Conditionals scope is the active one. How: This compares scoValStr against the 'conditionals' sentinel value.
 
-
 	const conStaArr = React.useMemo( () => STA_NAM_OBJ.conStaFun( conDefArr, conLogArr, cutIsoStr ), [ conDefArr, conLogArr, cutIsoStr ] ); // What: Conditional Stats Array Memo. Why: The Conditionals headline numbers and breakdown list both need one summarized row per conditional (live or deleted), joined against its own range-filtered trigger history. How: This calls STA_NAM_OBJ.conStaFun, which recomputes only when the live definitions, the trigger log, or the range cutoff change.
 
 

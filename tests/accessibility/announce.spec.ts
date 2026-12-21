@@ -701,8 +701,6 @@ test( 'a confirmed reset is announced through the shared live region after the r
 
 } );
 
-
-
 // #endregion Module Init
 
 

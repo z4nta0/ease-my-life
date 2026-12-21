@@ -972,7 +972,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	}, [ newDraStr ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the draft appears or goes away. How: newDraStr changing is the only moment the draft can have just closed.
 
-
 	// #endregion Picker Draft
 
 
