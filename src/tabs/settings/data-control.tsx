@@ -409,6 +409,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 		cliKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets cliKeyRef.
 
 
+
 		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
 
 

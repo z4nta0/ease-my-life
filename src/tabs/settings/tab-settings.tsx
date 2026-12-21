@@ -407,6 +407,8 @@ function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamSt
 
 			<p className={ cssModObj.secSubPar }>{ heaIntStr }</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders heaIntStr. */ }
 
+
+
 			{ motNotEle }{ /* What: Reduced Motion Note Element. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This renders the note handed in as motNotEle, or nothing. */ }
 
 
