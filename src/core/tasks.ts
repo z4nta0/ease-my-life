@@ -1358,6 +1358,7 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 		const optNorObj = optForFun( curTasObj, remOptObj ); // What: Options Normalized Object. Why: The exclusion guard below reads curTasObj's own governing class. How: This calls optForFun once per task and reuses the result.
 
 
+
 		if ( excCauFun( optNorObj, isaWkdBoo, isaHolBoo ).length ) return false; // What: Exclusion Guard. Why: This class has opted out of showing on a weekend or a holiday, and today is one. How: This returns false when excCauFun finds any exclusion cause.
 
 
