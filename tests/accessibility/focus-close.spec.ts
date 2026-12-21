@@ -262,7 +262,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 	const newPilLoc = picCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).last(); // What: New Pill Locator. Why: The dashed pill ends the group row. How: This finds the last pill.
 
 
-	await newPilLoc.focus();                   // What: Pill Focus Call. Why: A keyboard user reaches the pill by Tab. How: This focuses it.
+	await newPilLoc.focus();                                                  // What: Pill Focus Call. Why: A keyboard user reaches the pill by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                // What: Pill Press Call. Why: The inline create control opens in its place. How: This presses Enter on it.
 	await picCarLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape discards the typed text and closes the create control. How: This presses Escape in the input.
 
