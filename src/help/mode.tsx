@@ -1093,8 +1093,8 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				return badIdeArr.map( ( curIdeStr ) => { // What: Badge ID Map. Why: Every ID this item resolved to above needs its own rendered badge button. How: This maps badIdeArr, reading each one's own current rect back out of recMapObj.
 
 
-					const curRecObj = recMapObj[ curIdeStr ];                     // What: Current Rect Object. Why: The badge's own position and its title function (if any) both need this ID's own current rect. How: This reads curIdeStr straight out of recMapObj.
-					const badRecObj = badRecFun( curRecObj, !!curIteObj.groStr ); // What: Badge Rect Object. Why: The badge itself renders at its own anchor point, not at the highlighted target's own position. How: This calls badRecFun, centering only when this item is part of a column group.
+					const curRecObj = recMapObj[ curIdeStr ]; // What: Current Rect Object. Why: The badge's own position and its title function (if any) both need this ID's own current rect. How: This reads curIdeStr straight out of recMapObj.
+					const badRecObj = badRecFun( curRecObj, !!curIteObj.groStr );                                                                                       // What: Badge Rect Object. Why: The badge itself renders at its own anchor point, not at the highlighted target's own position. How: This calls badRecFun, centering only when this item is part of a column group.
 					const badLabStr = typeof curIteObj.titStr === 'function' || typeof curIteObj.titStr === 'string' ? resTitFun( curIteObj, curRecObj ) : 'More info'; // What: Badge Label String. Why: The badge's own accessible name should reflect a dynamic title (e.g. a row's own live name) when curIteObj.titStr is a function. How: This resolves curIteObj's title through resTitFun when it is a function or a string, otherwise falls back to a generic label.
 
 

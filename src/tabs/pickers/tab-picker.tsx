@@ -402,7 +402,6 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const creFocRef = React.useRef( false ); // What: Created Focus Reference. Why: Focus should move to the new picker's heading only after a create closes the form, not after a cancel or a tab pick. How: This is set true by the create handler and cleared by the focus effect below.
 
 
-
 	React.useEffect( () => { // What: Created Picker Focus Effect. Why: The create form disappears on save, so focus must land on what replaces it instead of falling to the page. How: This focuses the new picker's heading once the form has closed after a create.
 
 
@@ -831,7 +830,6 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 								};
-
 
 
 								scrFinFun( finAniFun ); // What: Scroll Finish Call. Why: A successful create should scroll up first while the tall form is still mounted, then finish. How: This passes finAniFun to scrFinFun, which scrolls and finishes after the glide, or at once under reduced motion.

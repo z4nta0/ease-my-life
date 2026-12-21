@@ -393,8 +393,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 	const stoNamRef = React.useRef< HTMLSpanElement | null >( null ); // What: Storage Name Reference. Why: A finished install or persistence request removes its button, so focus needs the row's own label when no other button is left. How: This is attached to the storage row's name span.
 	const rscDivRef = React.useRef< HTMLDivElement | null >( null );  // What: Reset-Confirm Div Reference. Why: The reset buttons disable while a reset runs, so focus needs somewhere steady to wait. How: This is attached to the confirm pair's own wrapper.
-
-	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A failed reset re-enables its buttons, and focus must return to the one pressed once they are enabled. How: This names that button after the render that enables it.
+	const reqFocFun = useFocHanFun();                                 // What: Request Focus Function. Why: A failed reset re-enables its buttons, and focus must return to the one pressed once they are enabled. How: This names that button after the render that enables it.
 
 
 	React.useEffect( () => { // What: Storage Button Focus Effect. Why: Once an install or persistence request finishes, its focused button is gone and focus falls to the page. How: This moves focus to the row's other button, else its label, when the press was on one of the two and focus has fallen.
@@ -1030,6 +1029,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 			) }
+
 
 
 			{ shoUnsBoo && ( // What: Unsupported Note Check. Why: A browser with no install prompt and no iOS/macOS-specific instructions still deserves guidance. How: This renders the note only while all 3 conditions hold.

@@ -248,6 +248,7 @@ function EasRowCom ( { ariLabStr, claModObj, dayValNum, isaDowBoo, labTexStr, ma
 // #endregion EasRowCom
 
 
+
 type NrcProTyp = { claModObj : Record< string, string >, subTexStr : string, weiHooStr? : string }; // What: None-Row-Component Props Type. Why: Each editor's no-weight row differs only in its classes, its subtitle, and whether its note carries a hook. How: This takes the caller's classes, the subtitle text, and an optional hook for the note.
 
 // #region NonRowCom

@@ -237,6 +237,7 @@
 /* #endregion setInfDiv */
 
 
+
 .stoActDiv { /* What: Storage Actions Div. Why: The "Install app" and "Protect Data" buttons stack beside the storage info. How: This stacks them in a stretched column that never shrinks. */
 
 
@@ -396,6 +397,7 @@
 
 
 }
+
 /* What: Settings Sub Span Pointer. Why: The reset row's description reads as quiet supporting copy. How: Its rule sits in the stoRowDiv region. */
 
 /* What: Settings Message Span Pointer. Why: The reset result pops in like every other row's. How: Its rule sits in the stoRowDiv region. */

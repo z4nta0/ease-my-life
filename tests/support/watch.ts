@@ -214,7 +214,6 @@ const regErrFun = () : ( ( curPagObj : Page ) => void ) => { // What: Register E
 	let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
 
 
-
 	test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
