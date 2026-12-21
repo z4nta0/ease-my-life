@@ -49,7 +49,6 @@
 }
 
 
-
 /* #region catBodDiv */
 
 .catBodDiv { /* What: Category Body Div. Why: The section's contents sit on a slightly recessed panel below the header. How: This shades it under a hairline and hands the sort row its padding and divider. */
@@ -63,8 +62,6 @@
 
 
 }
-
-
 
 .lisEmpPar { /* What: List Empty Paragraph. Why: An empty list explains how to start. How: This sets a small muted message padded like a row. */
 
@@ -412,7 +409,6 @@
 
 
 }
-
 .namErrPar:empty { /* What: Empty Name Error Paragraph. Why: The alert region sits above the fields from the first render, and an empty one would add its bottom margin as a gap. How: This takes the region out of the layout while it holds no message, leaving it in the accessibility tree. */
 
 
@@ -444,7 +440,6 @@
 
 
 	}
-
 	.namErrPar[data-error-leave-active] { /* What: Still Leaving Name Error Paragraph. Why: The message should simply go, yet its leave still has to end for the text to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
 
 
