@@ -424,6 +424,8 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 
 			{ children }{ /* What: Trigger Content. Why: InfTipCom wraps whatever the caller wants the tip attached to (an icon, say). How: This renders the caller's own children inside the interactive trigger. */ }
 
+
+
 			{ tipLeaObj.valAny && createPortal( // What: Portal Visibility Check. Why: The floating tooltip itself should only exist in the DOM while open, and through its leave after that. How: This portals the tooltip span into document.body only while tipLeaObj holds a position.
 
 
