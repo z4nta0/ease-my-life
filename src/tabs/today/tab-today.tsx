@@ -3754,7 +3754,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const joiClaStr = tutClaStr && picClaStr ? `${ tutClaStr } and ${ picClaStr }` : ( tutClaStr || picClaStr ); // What: Joined Clause String. Why: Both halves may be missing at once, needing "and" to join them, or only one may be. How: This joins both clauses when both exist, otherwise falls back to whichever one does.
 
 	const genExpStr = onbReaBoo // What: Generate Explanation String. Why: The Generate card's own body text depends on whether the checklist is finished. How: This picks the ready message or the "still missing" sentence.
-		? 'Everything is complete! Click this button to generate your first, real todo list.'                   // What: Ready Branch. Why: Every requirement is met. How: This invites the user to generate.
+		? 'Everything is complete! Click this button to generate your first, real todo list.'                    // What: Ready Branch. Why: Every requirement is met. How: This invites the user to generate.
 		: `Finish ${ joiClaStr } to enable this functionality and create your first, real generated todo list.`; // What: Not Ready Branch. Why: The Generate card must say exactly what is still missing. How: This interpolates joiClaStr into the fixed template.
 
 	// #endregion Generate Card Explanation
