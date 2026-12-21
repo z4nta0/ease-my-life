@@ -52,7 +52,6 @@
 
 
 	}
-
 	.intScrDiv[data-modal-leave-active] { /* What: Motionless Leaving Intro Scrim Div. Why: The backdrop should simply go, yet its leave still has to end for the modal to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
 
 

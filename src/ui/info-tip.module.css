@@ -113,7 +113,6 @@
 
 
 	}
-
 	.infTipSpa[data-tip-leave-active] { /* What: Motionless Leaving Info Tip Span. Why: The tip should simply go, yet its leave still has to end for the bubble to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
 
 

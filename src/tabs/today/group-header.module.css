@@ -503,7 +503,6 @@
 
 
 	}
-
 	.merConDiv[data-banner-leave-active],
 	.namConDiv[data-banner-leave-active] { /* What: Still Leaving Merge Confirm Div And Name Conflict Div. Why: The bar should simply go, yet its leave still has to end for the bar to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
 
