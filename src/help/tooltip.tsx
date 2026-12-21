@@ -190,7 +190,7 @@ type HtcProTyp = { isaCloBoo : boolean, onLeaEndFun : ( aniEveObj : React.Animat
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.isaCloBoo  - Is-A Closing Boolean: Whether the tip is playing
+ * @param props.isaCloBoo   - Is-A Closing Boolean: Whether the tip is playing
  *                            its leave, after its item closed.
  * @param props.onLeaEndFun - On Leave End Function: Called when an animation
  *                            on the tip ends, with the animation event.
