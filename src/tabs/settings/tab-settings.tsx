@@ -1029,6 +1029,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		cliKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets cliKeyRef.
 
 
+
 		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
 
 
@@ -1952,11 +1953,11 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							<LegRowCom
-								butCalRef={ trgMapObj.setFun( 'privacy' ) }
 								className={ cssModObj.priRowDiv }
 
 								data-element-name-hook='priRowDiv'
 
+								butCalRef={ trgMapObj.setFun( 'privacy' ) }
 								labTexStr='Privacy Policy'
 								subTexStr='How your data is collected, used, and stored.'
 
@@ -1966,11 +1967,11 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							<LegRowCom
-								butCalRef={ trgMapObj.setFun( 'terms' ) }
 								className={ cssModObj.terRowDiv }
 
 								data-element-name-hook='terRowDiv'
 
+								butCalRef={ trgMapObj.setFun( 'terms' ) }
 								labTexStr='Terms of Service'
 								subTexStr='The rules for using Ease My Life, including paid features.'
 
