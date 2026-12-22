@@ -314,7 +314,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 						<button
-							ref={ trgMapObj.setFun( cusCurObj.id ) }
+							ref={ trgMapObj.setFun( cusCurObj.id ) } // What: Reference. Why: Removing a custom holiday hands focus to the next row's "Remove" button, which must be found by its row. How: This files the button under the row's ID in the trigger map.
 
 							className={ cssModObj.holDelBut }
 

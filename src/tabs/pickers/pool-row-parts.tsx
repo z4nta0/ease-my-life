@@ -156,7 +156,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 
 
 			<button
-				ref={ trgMapObj.setFun( `edi:${ curIteObj.id }` ) }
+				ref={ trgMapObj.setFun( `edi:${ curIteObj.id }` ) } // What: Reference. Why: A closing item editor hands focus back to the "Edit" button that opened it. How: This files the button under the row's edit key in the trigger map.
 
 				className={ claModObj.pooEdiBut }
 
@@ -206,7 +206,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 
 
 				<button
-					ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) }
+					ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) } // What: Reference. Why: Cancelling the delete confirm hands focus back to this row's "Delete" button. How: This files the button under the row's delete key in the trigger map.
 
 					className={ claModObj.pooDelBut }
 
@@ -390,7 +390,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 
 
 		<button
-			ref={ trgMapObj.setFun( 'iteAdd' ) }
+			ref={ trgMapObj.setFun( 'iteAdd' ) } // What: Reference. Why: A closing item editor hands focus to the "Add Item" button that takes its slot. How: This files the button under the add key in the trigger map.
 
 			className={ claModObj.iteAddBut }
 
@@ -486,7 +486,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 
 
 				<ButBasCom
-					ref={ trgMapObj.setFun( `can:${ curIteObj.id }` ) }
+					ref={ trgMapObj.setFun( `can:${ curIteObj.id }` ) } // What: Reference. Why: Opening the delete confirm hands focus to its "Cancel" button. How: This files the button under the row's cancel key in the trigger map.
 
 					kinValStr='ghost'
 					sizValStr='sm'
