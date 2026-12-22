@@ -691,7 +691,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		runActRef.current = true; // What: Run Mark. Why: Other requests wait for this sync. How: This marks it running.
 
 
-		setSynRawStr( 'syncing' ); // What: Syncing Status. Why: The screen shows the sync. How: This sets the status.
+		setSynRawStr( ( preStaStr ) => !choValStr && preStaStr === 'choose' ? preStaStr : 'syncing' ); // What: Syncing Status. Why: The screen shows the sync, but a run with no choice yet only checks the account again, and swapping the waiting choice row away for it would drop focus from a keyboard user's button. How: This sets the status, leaving 'choose' in place for a run that carries no choice.
 
 
 		const idlWasBoo = idlTimRef.current !== null; // What: Idle Was Boolean. Why: A sync that fails, or finds the cloud busy, has to leave a waiting change waiting. How: This is true when a change was waiting as this sync began.

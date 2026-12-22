@@ -303,6 +303,35 @@ test( 'the first-sync choice hands focus on', async ( { page : curPagObj } ) => 
 
 
 
+test( 'the first-sync choice keeps focus when the window regains focus', async ( { page : curPagObj } ) => { // What: Choice Window Focus Test. Why: Returning to the window starts a sync run, which must not swap the waiting choice row away from a keyboard user's button. How: This reaches the choice, focuses a button, fires the window's focus event, lets the run settle, and checks the button still holds focus.
+
+
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+
+
+	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is the control focused. How: This reaches it.
+
+
+	const choButObj = curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ); // What: Choice Button Object. Why: The same button is checked before and after the run. How: This finds the first choice button.
+
+
+	await choButObj.focus(); // What: Choice Focus Call. Why: A keyboard user rests on the choice. How: This focuses the button.
+
+	await curPagObj.evaluate( () => window.dispatchEvent( new Event( 'focus' ) ) ); // What: Window Focus Call. Why: Returning to the window pulls a sync, which reads the account again. How: This fires the window's focus event the sync listens for.
+
+	await curPagObj.evaluate( () => new Promise( ( finFun ) => setTimeout( finFun, 1500 ) ) ); // What: Run Settle Wait. Why: The run's remount, if any, happens a moment after the event. How: This waits in the page for the run to finish.
+
+
+	await expect( choButObj, 'the choice button still holds focus after the window-focus sync' ).toBeFocused(); // What: Focus Kept Assertion. Why: A remounted row would leave focus on the page. How: This expects the same button focused.
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
+
+
+} );
+
+
+
 test( 'the link-sent and link-needs-address screens pass the accessibility checks', async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Link Screens Test. Why: A signed-out device shows a paste form once a link is sent and a finish form when a link opens where it wasn't requested, and neither is reached by signing in. How: This reaches each and checks it.
 
 
