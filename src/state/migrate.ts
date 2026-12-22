@@ -279,7 +279,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 				...curTasObj, // What: Current Task Spread. Why: Every existing field must survive the backfill. How: This spreads curTasObj first so the defaults below only add fields.
 
-				dateMode   : 'date',                                    // What: Date Mode. Why: Old tasks always meant a plain day-of-month date. How: This is the 'date' mode.
+				dateMode   : 'date',                                    // What: Date Mode. Why: Tasks saved before Nth-weekday scheduling existed had only the plain day-of-month date. How: This is the 'date' mode.
 				nthOrdinal : curTasObj.nthOrdinal || 1,                 // What: Nth Ordinal. Why: The nth-weekday picker needs a starting ordinal. How: This keeps any existing value, else 1.
 				nthWeekday : curTasObj.nthWeekday ?? nowDatObj.getDay() // What: Nth Weekday. Why: The nth-weekday picker needs a starting weekday. How: This keeps any existing value, else today's own weekday.
 

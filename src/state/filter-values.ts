@@ -17,10 +17,8 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * filter-values.ts = Filter Values
  *
  * @summary
- * The distinct groups and modes a list of pickers actually uses, which a
- * filter row offers as pills and a form offers as chips, and how many of
- * those pickers are visible, which a filter row's "All" pill counts. A hidden
- * picker adds to none of them.
+ * The distinct groups and modes a list of pickers actually uses, and how
+ * many of those pickers are visible. A hidden picker adds to none of them.
  *
  * Sections:
  *  - Helpers
@@ -166,7 +164,7 @@ const visCouFun = ( picLisArr : PicRcdTyp[] ) : number => picLisArr.filter( ( pi
 
 // #region Exports
 
-export { exiGroFun, exiModFun, visCouFun }; // What: Named Exports. Why: The filter rows and the picker form read these shared collectors and the visible count. How: This exports each by name.
+export { exiGroFun, exiModFun, visCouFun }; // What: Named Exports. Why: These are the module's group and mode collectors and its visible count. How: This exports each by name.
 
 // #endregion Exports
 
