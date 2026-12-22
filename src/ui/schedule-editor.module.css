@@ -460,7 +460,7 @@
 @container appRooDiv ( max-width : 440px ) { /* What: Narrow Field Row Div. Why: In an app narrower than about 378px (measured in WebKit, the widest of the three engines) a row of three selects clips at the normal gap. How: This applies only when the app container is 440px wide or less. */
 
 
-	.fieRowDiv { /* What: Tight Field Row Div. Why: The selects need just enough room to fit. How: This shaves the gap down. */
+	.fieRowDiv { /* What: Tight Field Row Div. Why: Narrowing the gap gives the three selects more room, though the row still clips below about 342px wide in Chromium, 336px in Firefox, and 360px in WebKit. How: This shaves the gap down. */
 
 
 		gap : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */

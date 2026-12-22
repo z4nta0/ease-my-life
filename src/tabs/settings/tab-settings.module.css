@@ -579,7 +579,7 @@
 
 
 	}
-	.raiSecBut[data-rail-select-active] { /* What: Selected Rail Section Button. Why: The pill in view should stand out. How: This borders it in the accent over the soft accent fill. */
+	.raiSecBut[data-rail-select-active] { /* What: Pill Selected Rail Section Button. Why: The pill in view should stand out. How: This borders it in the accent over the soft accent fill. */
 
 
 		background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */

@@ -392,7 +392,7 @@
 .picActDiv .picDonBut,
 .picActDiv .picSenBut,
 .picActDiv .picRerBut,
-.picActDiv .picOneBut { /* What: Picker Done, Send, Re-Roll, And Pick One Buttons In Picker Actions Div. Why: The buttons rise in, staggered by their inline delay, when a pick resolves. How: This plays the action entrance. */
+.picActDiv .picOneBut { /* What: Picker Done, Send, Re-Roll, And Pick One Buttons In Picker Actions Div. Why: The action buttons rise in whenever they appear, the "Send to Today", "Re-Roll", and "Done" trio staggered by their inline delays. How: This plays the action entrance. */
 
 
 	animation : picActButEnterFadeIn var( --dur-ani-p01 ) var( --mot-ove-eas ) backwards; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */ /* What: Backwards Fill. Why: A fill that held the last frame would hold the button's transform and keep its press from showing. How: The button holds the first frame while its inline delay runs, and its own styles, which match the last frame, take over once it ends. */
