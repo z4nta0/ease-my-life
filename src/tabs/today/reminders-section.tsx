@@ -1350,7 +1350,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 						<ColDisCom
 							open={ opeTasStr === curTasObj.id }
-							trgEleFun={ trgMapObj.getFun( 'edi:' + curTasObj.id ) }
+							trgEleFun={ trgMapObj.getFun( 'edi:' + curTasObj.id ) } // What: Trigger Element Function. Why: A closing editor holding focus hands it to the button that opened it. How: This looks up this reminder's Edit button in the trigger map.
 						>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own ID, and hands focus to the card's "Edit" button when it closes with focus inside. */ }
 
 
@@ -1389,7 +1389,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 						<ColDisCom
 							open={ skiIdeStr === curTasObj.id }
-							trgEleFun={ trgMapObj.getFun( 'ski:' + curTasObj.id ) }
+							trgEleFun={ trgMapObj.getFun( 'ski:' + curTasObj.id ) } // What: Trigger Element Function. Why: A closing skip confirm holding focus hands it to the button that opened it. How: This looks up this reminder's Skip button in the trigger map.
 						>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own ID, and hands focus to the card's "Skip" button when it closes with focus inside. */ }
 
 

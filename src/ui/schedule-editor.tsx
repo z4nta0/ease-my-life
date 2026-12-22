@@ -208,11 +208,12 @@ function datLabFun ( isoDatStr : string | null | undefined ) : string {
  * reaPhrFun = Reason Phrase Function
  *
  * @summary
- * The settings-based reasons a reminder isn't showing today, joined
- * with "and", in the order the participation switches appear in the
- * UI. Holidays name themselves and say which kind they are ("the
- * Christmas Day holiday" vs "your Family Day custom holiday"), so the
- * user knows where to go to change it.
+ * The reminder-type participation settings (weekends and holidays)
+ * behind a reminder not showing today, joined with "and", in the order
+ * the participation switches appear in the UI. Holidays name themselves
+ * and say which kind they are ("the Christmas Day holiday" vs "your
+ * Family Day custom holiday"), so the user knows where to go to change
+ * it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -221,7 +222,8 @@ function datLabFun ( isoDatStr : string | null | undefined ) : string {
  *                    causes array and holiday name fields this function reads.
  *
  * @returns The joined reason phrase, e.g. 'weekends and the Christmas Day
- *          holiday', or an empty string when no settings-based cause applies.
+ *          holiday', or an empty string when neither the weekends nor the
+ *          holidays setting applies.
  *
  * @example
  * ```ts
@@ -233,14 +235,14 @@ function datLabFun ( isoDatStr : string | null | undefined ) : string {
 function reaPhrFun ( visResObj : TodVisTyp ) : string {
 
 
-	const reaParArr = []; // What: Reason Part Array. Why: Every applicable settings-based cause below is collected here before being joined into one phrase. How: This is pushed onto by both branches below and joined at the very end.
+	const reaParArr = []; // What: Reason Part Array. Why: Every applicable participation-setting cause below is collected here before being joined into one phrase. How: This is pushed onto by both branches below and joined at the very end.
 
 
-	if ( visResObj.cauArr.includes( 'weekends' ) ) reaParArr.push( 'weekends' ); // What: Weekends Cause Guard. Why: Weekend exclusion is one of the possible settings-based reasons. How: This pushes the plain word onto reaParArr when visResObj's own cauArr includes 'weekends'.
+	if ( visResObj.cauArr.includes( 'weekends' ) ) reaParArr.push( 'weekends' ); // What: Weekends Cause Guard. Why: Weekend exclusion is one of the possible participation-setting reasons. How: This pushes the plain word onto reaParArr when visResObj's own cauArr includes 'weekends'.
 
 
 
-	if ( visResObj.cauArr.includes( 'holidays' ) ) { // What: Holidays Cause Guard. Why: Holiday exclusion is the other possible settings-based reason, and it needs its own specific holiday name when one is known. How: This pushes either a named-holiday phrase or the plain word 'holidays' onto reaParArr.
+	if ( visResObj.cauArr.includes( 'holidays' ) ) { // What: Holidays Cause Guard. Why: Holiday exclusion is the other possible participation-setting reason, and it needs its own specific holiday name when one is known. How: This pushes either a named-holiday phrase or the plain word 'holidays' onto reaParArr.
 
 
 		const holPhrStr = visResObj.holStr // What: Holiday Phrase String. Why: A named holiday reads better than the plain word. How: This picks the named phrase below when visResObj carries a holiday name.

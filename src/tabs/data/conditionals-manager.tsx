@@ -979,7 +979,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 								<ColDisCom
 									open={ isaOpeBoo }
-									trgEleFun={ trgMapObj.getFun( conCurObj.id ) }
+									trgEleFun={ trgMapObj.getFun( conCurObj.id ) } // What: Trigger Element Function. Why: A closing row editor that holds focus hands it to the button that opened it. How: This looks up the row's button filed under the conditional's ID.
 								>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open (or animating shut). How: This opens only while isaOpeBoo is true. */ }
 
 

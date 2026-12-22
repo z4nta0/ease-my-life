@@ -988,7 +988,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 					<ColDisCom
 						open={ !conColBoo }
-						trgEleFun={ trgMapObj.getFun( 'controls' ) }
+						trgEleFun={ trgMapObj.getFun( 'controls' ) } // What: Trigger Element Function. Why: A closing Controls disclosure that holds focus hands it to the toggle that opened it. How: This looks up the toggle filed under the Controls key.
 					>{ /* What: Collapse Disclosure Component. Why: OptMatCom's own matrix only exists while the Controls disclosure is open. How: This animates OptMatCom open/closed based on conColBoo. */ }
 
 
@@ -1126,7 +1126,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 												<ColDisCom
 													open={ carOpeBoo }
-													trgEleFun={ trgMapObj.getFun( curTasObj.id ) }
+													trgEleFun={ trgMapObj.getFun( curTasObj.id ) } // What: Trigger Element Function. Why: A closing row editor that holds focus hands it to the button that opened it. How: This looks up the row's button filed under the reminder's ID.
 												>{ /* What: Collapse Disclosure Component. Why: The schedule editor and its own footer only exist while this exact row is open. How: This animates the editor div below open/closed based on carOpeBoo. */ }
 
 

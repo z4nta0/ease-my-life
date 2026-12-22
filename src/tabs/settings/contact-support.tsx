@@ -446,7 +446,7 @@ function ConSupCom () : React.JSX.Element {
 			setSenFaiBoo( true ); // What: Send Failed Flag. Why: This is what actually surfaces the fallback address and copy button below. How: This flips senFaiBoo to true.
 
 
-		} ).then( () => { // What: Fetch Finally Handler. Why: Whether the request succeeded or failed, it is no longer in flight. How: This clears isaSenBoo regardless of which branch above ran.
+		} ).then( () => { // What: Fetch Settled Handler. Why: Whether the request succeeded or failed, it is no longer in flight. How: This clears isaSenBoo whichever branch above ran, since a then after the catch runs for success and failure.
 
 
 			setIsaSenBoo( false ); // What: Sending Flag Clear. Why: The "Send" button must re-enable once this attempt has actually finished. How: This flips isaSenBoo back to false.
@@ -551,7 +551,7 @@ function ConSupCom () : React.JSX.Element {
 
 			<ColDisCom
 				open={ forOpeBoo }
-				trgEleFun={ () => conSupRef.current }
+				trgEleFun={ () => conSupRef.current } // What: Trigger Element Function. Why: A closing support form that holds focus hands it to the button that opened it. How: This returns the "Contact Support" button's current element.
 			>{ /* What: Collapse Disclosure Component. Why: The support form itself should stay collapsed until the trigger above is pressed. How: This mounts/expands its own CarSurCom below, gated on forOpeBoo, and hands focus to the "Contact Support" button when it closes with focus inside. */ }
 
 

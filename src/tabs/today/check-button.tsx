@@ -86,7 +86,7 @@ function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogCheFun, ref } : Cbc
 			aria-label={ `${ isaDonBoo ? 'Unmark' : 'Mark' } ${ ariSubStr } complete` } // What: Check Button Name. Why: A screen reader should hear whether pressing the button marks the card complete or unmarks it. How: This reads "Unmark" while isaDonBoo is true and "Mark" otherwise, then the subject and "complete".
 			aria-pressed={ isaDonBoo }
 
-			onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
+			onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
 
 
 				cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own row click handler would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
