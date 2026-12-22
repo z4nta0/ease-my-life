@@ -110,9 +110,9 @@ Emulator.
   then the replay, on a phone width and a desktop width.
 - `npm run test:responsive` measures every tab from 375 to 1280px wide for
   sideways scrolling, spilling text, and overlapping controls.
-- `npm run test:accessibility` scans every tab, help mode, and the welcome
-  modal with axe-core in Chromium, Firefox, and WebKit, plus keyboard, focus,
-  reflow, and reduced-motion checks.
+- `npm run test:accessibility` scans every tab and the screens that open over
+  or beside them, help mode among them, with axe-core in Chromium, Firefox,
+  and WebKit, plus keyboard, focus, reflow, and reduced-motion checks.
 - `npm run test:account` signs two browser windows in to one account in the
   Firebase Emulator and syncs them with each other, buys sync with the
   checkout stubbed, resets a device along with its cloud copy, and scans the
