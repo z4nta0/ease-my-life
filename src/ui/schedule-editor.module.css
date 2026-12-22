@@ -96,7 +96,7 @@
 
 
 }
-.schEdiDiv--rows .forFieDiv { /* What: Form Field Div In Schedule Editor Div Rows. Why: In the Data tab each field is one full-bleed row with its label at the start. The Repeat field always puts its control on its own line under the label, while a field like the days holds one line at 320px. How: This lays the field out as a wrapping row pulled out to the edges with a bottom divider, and sets the segmented control's row sizing. */
+.schEdiDiv--rows .forFieDiv { /* What: Form Field Div In Schedule Editor Div Rows. Why: In the Data tab each field is one full-bleed row with its label at the start. The Repeat field always puts its control on its own line under the label, while a field like the days keeps its label and control on one line only from about 400px of screen width up. How: This lays the field out as a wrapping row pulled out to the edges with a bottom divider, and sets the segmented control's row sizing. */
 
 
 	--seg-gri-fle : 100%; /* What: Segment Grid Flex. Why: The Repeat control takes its own full-width line under the label. How: Segmented controls inside the row read this as their flex basis. */
@@ -457,7 +457,7 @@
 
 
 }
-@container appRooDiv ( max-width : 440px ) { /* What: Narrow Field Row Div. Why: On an iPhone SE-width screen a row of three selects clips at the normal gap. How: This applies only when the app container is 440px wide or less. */
+@container appRooDiv ( max-width : 440px ) { /* What: Narrow Field Row Div. Why: In an app narrower than about 378px (measured in WebKit, the widest of the three engines) a row of three selects clips at the normal gap. How: This applies only when the app container is 440px wide or less. */
 
 
 	.fieRowDiv { /* What: Tight Field Row Div. Why: The selects need just enough room to fit. How: This shaves the gap down. */
