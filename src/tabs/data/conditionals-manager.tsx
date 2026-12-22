@@ -131,7 +131,7 @@ const CIS_OPT_ARR = [ // What: Conditional-Item-Sort Options Array. Why: ConManC
 
 // #region Components
 
-type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curConObj : ConRcdTyp, isaNewBoo : boolean, namErrStr : string | null, onCloEdiFun : () => void, onDelConFun : () => void, onDisDraFun : () => void, onSavNewFun? : () => void, setConDraObj : ( nexDraObj : Partial< ConRcdTyp > | null ) => void, tidNamStr : string }; // What: Conditional-Editor-Component Props Type. Why: A conditional row edits a draft of one conditional, new or existing, and hands every save, close, discard, and delete to its section. How: This types ConEdiCom's props.
+type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curConObj : ConRcdTyp, isaNewBoo : boolean, namErrStr : string | null, onCloEdiFun : () => void, onDelConFun : () => void, onDisDraFun? : () => void, onSavNewFun? : () => void, setConDraObj : ( nexDraObj : Partial< ConRcdTyp > | null ) => void, tidNamStr : string }; // What: Conditional-Editor-Component Props Type. Why: A conditional row edits a draft of one conditional, new or existing, and hands every save, close, discard, and delete to its section. How: This types ConEdiCom's props.
 
 // #region ConEdiCom
 
@@ -164,7 +164,8 @@ type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curC
  * @param props.onDelConFun  - On Delete Conditional Function: Deletes this
  *                             existing conditional.
  * @param props.onDisDraFun  - On Discard Draft Function: Discards a brand-new
- *                             conditional entirely.
+ *                             conditional entirely, when set; undefined for an
+ *                             existing one.
  * @param props.onSavNewFun  - On Save New Function: Commits a brand-new
  *                             conditional, when set; undefined for an existing
  *                             one.
@@ -213,10 +214,10 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 
-	const canConFun = () => { // What: Cancel Conditional Function. Why: Cancelling a brand-new conditional must discard it entirely, while cancelling an existing one just closes without saving. How: This calls onDisDraFun when isaNewBoo, otherwise onCloEdiFun.
+	const canConFun = () => { // What: Cancel Conditional Function. Why: Cancelling a brand-new conditional must discard it entirely, while cancelling an existing one just closes without saving. How: This calls onDisDraFun when isaNewBoo and it is set, otherwise onCloEdiFun.
 
 
-		if ( isaNewBoo ) onDisDraFun(); // What: Discard Branch. Why: A brand-new, not-yet-saved conditional has nothing worth keeping, so cancelling it should discard it entirely. How: This calls onDisDraFun.
+		if ( isaNewBoo && onDisDraFun ) onDisDraFun(); // What: Discard Branch. Why: A brand-new, not-yet-saved conditional has nothing worth keeping, so cancelling it should discard it entirely. How: This calls onDisDraFun when isaNewBoo and the prop is set.
 
 		else onCloEdiFun(); // What: Close Branch. Why: An existing conditional's edits should simply be dropped, leaving the saved version untouched. How: This calls onCloEdiFun.
 
@@ -1014,7 +1015,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 											} }
-											onDisDraFun={ isaPenBoo ? ( () => { // What: On Discard Draft Function. Why: A cancelled new conditional's row goes away, and the focused "Cancel" goes with it. How: This asks for focus on the "Add a conditional" button that opened it, then starts the animated close.
+											onDisDraFun={ isaPenBoo ? ( () => { // What: On Discard Draft Function. Why: A cancelled new conditional's row goes away, and the focused "Cancel" goes with it. How: This asks for focus on the "Add a conditional" button that opened it, then starts the animated close, and is undefined for any row but the pending one.
 
 
 												reqFocFun( trgMapObj.getFun( 'add' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the discarded row goes. How: This asks for focus on the add button.
@@ -1022,20 +1023,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 												cloAniFun(); // What: Animated Close Call. Why: The row collapses before the draft is dropped. How: This calls cloAniFun.
 
 
-											} ) : ( () => { // What: On Discard Draft Function. Why: A row that isn't pending closes and removes its conditional at once, without the collapse animation the pending row's discard plays. How: This asks for focus on the next row's button, closes the editor, and deletes the conditional by ID.
-
-
-												const rmvIdeStr = conCurObj.id; // What: Remove Identifier String. Why: The removal below needs a stable copy of this row's ID. How: This reads conCurObj.id once.
-
-
-												focNexFun( rmvIdeStr ); // What: Focus Next Call. Why: Focus would fall to the page once the row goes. How: This asks for focus on the next row's button, else the add button.
-
-												cloEdiFun(); // What: Close Editor Call. Why: The row closes before its conditional goes away. How: This calls cloEdiFun.
-
-												actStoObj.delConFun( rmvIdeStr ); // What: Remove Conditional Call. Why: This is the actual store removal. How: This calls delConFun with rmvIdeStr.
-
-
-											} ) }
+											} ) : undefined }
 											onSavNewFun={ isaPenBoo ? ( () => savAniFun( tidNamStr ) ) : undefined } // What: On Save New Function. Why: Only a brand-new row commits through the animated save. How: This passes an arrow calling savAniFun with tidNamStr for the pending row, otherwise undefined.
 										/> // What: Conditional Editor Component. Why: This is the actual editor body for this one conditional. How: This is passed the live conditional, its draft, and every handler this row needs.
 
