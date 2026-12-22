@@ -463,6 +463,31 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const trgMapObj = useTrgMapFun();                                   // What: Trigger Map Object. Why: Each pool row's "Delete" and its confirm's "Cancel" take focus from one another. How: This keeps those buttons by key for the focus requests.
 
 
+
+	// #region advSteFun
+
+	/**
+	 * advSteFun = Advance Step Function
+	 *
+	 * @summary
+	 * Moves the create form from its Details step to its Items step. Unless a
+	 * guided tour is running, it then scrolls the form's nearest scrollable
+	 * ancestor, or the main scroller when none is found, back to the top, so
+	 * the add-item field is in view.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * advSteFun() // => void
+	 * ```
+	 *
+	*/
+
 	const advSteFun = () => { // What: Advance Step Function. Why: Moving to Step 2 from the bottom-of-form button leaves the user scrolled down; the form's own scroll container should be pulled back to the top so the add-item field is in view without a manual scroll. How: This always steps to Step 2, and skips the scroll-to-top while a guided tour is active, since a tour's next step may highlight something further down the Items step.
 
 
@@ -521,6 +546,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 	};
+
+	// #endregion advSteFun
 
 	// #endregion Item Pool And Step Advance
 
