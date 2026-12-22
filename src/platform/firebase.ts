@@ -230,10 +230,10 @@ async function refTokFun () : Promise< void > {
  * senLinFun = Send Link Function
  *
  * @summary
- * Emails a one-time sign-in link to an address. Opening it brings the
- * person back to this app's address, where isaLinFun spots the link and
- * finLinFun finishes signing in with the same address, which the caller
- * has to remember until then.
+ * Emails a one-time sign-in link to an address. Opening it brings the person
+ * back to this app's address, where isaLinFun spots the link and finLinFun
+ * finishes signing in with the email address the link was sent to, which the
+ * caller has to remember until then.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
