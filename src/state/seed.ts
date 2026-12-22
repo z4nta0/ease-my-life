@@ -319,7 +319,7 @@ function picWeiFun ( itePooArr : IteRcdTyp[] ) : IteRcdTyp {
 	let rmnWeiNum = Math.random() * totWeiNum; // What: Remaining Weight Number. Why: The loop below needs a running countdown to know which item the random draw landed on. How: This starts at a random point somewhere within the total weight.
 
 
-	for ( const curIteObj of itePooArr ) { // What: Weighted Draw Loop. Why: Every item in the pool must be walked in order, subtracting its own weight, until the running countdown crosses zero. How: This iterates itePooArr, returning the first item whose own weight subtraction brings rmnWeiNum to zero or below.
+	for ( const curIteObj of itePooArr ) { // What: Weighted Draw Loop. Why: The pool's items must be walked in order, subtracting each one's weight, until the running countdown crosses zero. How: This iterates itePooArr, returning the first item whose own weight subtraction brings rmnWeiNum to zero or below.
 
 
 		rmnWeiNum -= ( curIteObj.weight || 1 ); // What: Remaining Weight Subtraction. Why: This item's own share of the total must be removed from the running countdown before checking whether it was the one drawn. How: This subtracts curIteObj's own weight (or 1, if missing) from rmnWeiNum.

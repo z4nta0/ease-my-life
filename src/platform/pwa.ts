@@ -320,7 +320,7 @@ function proRelFun () : void {
 			}
 
 
-		}, () => {} ); // What: Related Apps Rejection Handler. Why: A rejected query is not an error worth surfacing, just more evidence there is nothing installed. How: This is a deliberate no-op second argument to .then, swallowing any rejection.
+		}, () => {} ); // What: Related Apps Rejection Handler. Why: A rejected query is not an error worth surfacing, and it leaves relInsBoo false, the same as an empty result. How: This is a deliberate no-op second argument to .then, swallowing any rejection.
 
 
 	}
@@ -587,7 +587,7 @@ proSupFun(); // What: Probe Support Function Call. Why: This must run once at mo
 
 // #region Install Listeners
 
-window.addEventListener( 'beforeinstallprompt', ( insEveObj ) => { // What: Before Install Prompt Listener. Why: Chromium fires this instead of showing its own mini-infobar, and the app wants to drive its own install button instead of relying on that. How: This suppresses the browser's own UI, captures the event for askInsFun to use later, and tells every subscriber the install state just changed.
+window.addEventListener( 'beforeinstallprompt', ( insEveObj ) => { // What: Before Install Prompt Listener. Why: Chromium fires this before it would show its own mini-infobar, and the app wants to drive its own install button instead of relying on that. How: This suppresses the browser's own UI, captures the event for askInsFun to use later, and tells every subscriber the install state just changed.
 
 
 	insEveObj.preventDefault(); // What: Prevent Default Call. Why: The browser's own mini-infobar must not appear now that this app is handling the prompt itself. How: This calls the captured event's own preventDefault method.
