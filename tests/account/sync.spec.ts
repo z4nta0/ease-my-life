@@ -14,6 +14,7 @@ import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Da
 import { freSigFun   } from '../support/account.ts';         // What: Fresh Sign-In Function. Why: Fresh installs sign in the way a person does. How: This opens the app, skips the welcome tour, and signs in.
 import { holSavFun   } from '../support/account.ts';         // What: Holiday Save Function. Why: The change to sync is a holiday saved through the real form. How: This adds it and waits for it in storage.
 import { insClcFun   } from '../support/clock.ts';           // What: Install Clock Function. Why: The new-day flow runs both devices on chosen days. How: This fakes a page's clock before it loads.
+import { linReqFun   } from '../support/account.ts';         // What: Link Request Function. Why: The announcement test asks for a sign-in link and reads the emulator's copy back. How: This types the address, sends the link, and builds the link's address.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
 import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
@@ -404,6 +405,50 @@ test( "a returning user skips onboarding and lands on Settings' Account section"
 
 	// #endregion Landing Checks
 
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
+
+
+} );
+
+
+
+test( 'sending the sign-in link again and signing in are announced', async ( { page : curPagObj } ) => { // What: Sign-In Announcement Test. Why: A repeat send leaves the status paragraph's text unchanged and the sign-in swaps the account rows, so a screen reader user hears of each only through the shared live region. How: This asks for a link, sends another to the same address, checks the region, opens the link, and checks the region again.
+
+
+	const emaAdrStr = uniEmaFun( 'announce' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );  // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+
+
+	await creAccFun( emaAdrStr, false ); // What: Account Create Call. Why: The account must exist before a link can sign in to it, and an unpaid one has no sync to announce over the sign-in. How: This creates the account in the emulator with no paid claim.
+
+	await curPagObj.goto( '/' );                                                       // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
+	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click();        // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+
+
+	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: Opening the first link finishes signing in. How: This sends the first link and reads it back.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button', { exact : true, name : 'Send another link' } ).click(); // What: Resend Click. Why: This is the repeat send under test. How: This clicks "Send another link".
+
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( `Sign-in link sent to ${ emaAdrStr }.` ); // What: Resend Announcement Assertion. Why: The status paragraph reads the same after a repeat send, so only the live region tells a screen reader user. How: This expects the region's message.
+
+
+	await curPagObj.evaluate( () => localStorage.removeItem( 'easemylife.signinemail' ) ); // What: Address Forget Call. Why: A link opened where it wasn't requested leaves the sign-in to finish in the page, which announces it, while a link finished at launch is part of loading the account. How: This removes the key the request stored.
+
+	await curPagObj.goto( linAdrStr );        // What: Link Open Call. Why: Opening the emailed link is what starts finishing the sign-in. How: This opens the app's address with the link's code.
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The finish form shows in the Account section on the Settings tab. How: This switches to it.
+
+
+	const finForLoc = curPagObj.locator( '[data-element-name-hook~="accFinFor"]' ); // What: Finish Form Locator. Why: The form asks for the address the link was sent to. How: This finds it by its hook.
+
+
+	await finForLoc.locator( 'input' ).fill( emaAdrStr );                                     // What: Address Fill Call. Why: The link finishes for the address it was sent to. How: This types it.
+	await finForLoc.getByRole( 'button', { exact : true, name : 'Finish sign-in' } ).click(); // What: Finish Click Call. Why: This is the in-page sign-in under test. How: This clicks "Finish sign-in".
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toBeVisible( { timeout : 30000 } ); // What: Signed-In Assertion. Why: The link must have signed the device in. How: This waits for the sign-out button.
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Signed in.' );                                      // What: Sign-In Announcement Assertion. Why: The account rows were replaced, and a screen reader user has to hear it. How: This expects the region's message.
 
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
