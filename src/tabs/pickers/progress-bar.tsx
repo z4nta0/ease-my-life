@@ -74,7 +74,7 @@ const ProBarCom = ( { curValNum, maxValNum = 1, tonValStr = 'accent' } : PbcProT
 			<i
 				className={ cssModObj.proFilIta }
 
-				style={{ transform : `translateX( calc( ${ ( filFraNum - 1 ) * 100 }% - ${ filFraNum === 0 ? 1 : 0 }px ) )` }} // What: Fill Slide Transform. Why: The fill spans the whole track, so sliding it left by the empty share shows the clamped progress while animating on the compositor rather than through layout. How: This turns filFraNum into a 0 to -100% translateX, pushing an empty fill 1px further so its antialiased edge can't leave a hairline at the track's left end.
+				style={{ transform : `translateX( calc( ${ ( filFraNum - 1 ) * 100 }% - ${ filFraNum === 0 ? 1 : 0 }px ) )` }} // What: Fill Slide Transform. Why: The fill spans the whole track, so sliding it left by the empty share shows the clamped progress while animating on the compositor rather than through layout. How: This turns filFraNum into a 0 to -100% translateX, pushing an empty fill 1px further.
 			/>{ /* What: Progress Fill Italic Element. Why: This is the actual filled portion showing how far along curValNum is toward maxValNum. How: This is a self-closing <i> the track clips, positioned by its inline transform. */ }
 
 
