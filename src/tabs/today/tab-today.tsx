@@ -51,7 +51,7 @@ import { redMotFun    } from '../../utils/motion.ts';               // What: Red
 import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
 import { RemSecCom    } from './reminders-section.tsx';             // What: Reminder Section Component. Why: The Reminders block is one whole section rendered alongside the picker groups. How: This is rendered once per the '__reminders' sentinel in genOrdArr.
 import { RemTouCom    } from '../../onboarding/reminder-tours.tsx'; // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it is rendered directly here rather than lifted to app.tsx. How: This is rendered while minTouObj holds a 'reminder' kind entry.
-import { REO_NAM_OBJ  } from './reorder.ts';                        // What: Reorder Namespace Object. Why: Edit Mode's group and item drag-to-reorder both need the shared pointer-drag mechanism. How: This is called via REO_NAM_OBJ.staDraFun inside groDraFun/iteDraFun.
+import { REO_NAM_OBJ  } from './reorder.ts';                        // What: Reorder Namespace Object. Why: Edit Mode's group and item drag-to-reorder both need the shared pointer-drag mechanism. How: This is called via REO_NAM_OBJ.staDraFun inside staReoFun, which groDraFun and iteDraFun both call.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { samVisFun    } from './group-entries.ts';                  // What: Sample Visible Function. Why: Whether a sample picker or task keeps its launcher card is one decision shared with the cards themselves. How: This filters the samples counted toward the ring and rail.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
@@ -2548,9 +2548,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * The pointerdown handler behind every group header's grip in Edit Mode.
-	 * It resolves the drag container and handle, then starts
-	 * REO_NAM_OBJ.staDraFun with a drop callback that merges the new group
-	 * order into the saved one.
+	 * It resolves the drag container and handle, then starts the drag through
+	 * staReoFun, with a drop callback that merges the new group order into
+	 * the saved one.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -2565,7 +2565,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const groDraFun = ( poiEveObj : React.PointerEvent< HTMLElement > ) => { // What: Group Drag Function. Why: This is the actual pointerdown handler behind every GroHeaCom's own grip. How: This resolves the drag container/handle, then hands off to REO_NAM_OBJ.staDraFun with the group-specific drop callback.
+	const groDraFun = ( poiEveObj : React.PointerEvent< HTMLElement > ) => { // What: Group Drag Function. Why: This is the actual pointerdown handler behind every GroHeaCom's own grip. How: This resolves the drag container/handle, then hands off to staReoFun with the group-specific drop callback.
 
 
 		const wraCurEle = groDraRef.current;                                                           // What: Wrapper Current Element. Why: This is the drag container REO_NAM_OBJ needs. How: This reads groDraRef.current.
@@ -2611,9 +2611,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * The pointerdown handler behind every card's grip within a group in Edit
-	 * Mode. It resolves the drag container and handle, then starts
-	 * REO_NAM_OBJ.staDraFun with a drop callback that merges the new card
-	 * order into that group's saved picker order.
+	 * Mode. It resolves the drag container and handle, then starts the drag
+	 * through staReoFun, with a drop callback that merges the new card order
+	 * into that group's saved picker order.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -2630,7 +2630,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const iteDraFun = ( poiEveObj : React.PointerEvent< HTMLElement >, curGroObj : TodGroTyp ) => { // What: Item Drag Function. Why: This is the actual pointerdown handler behind every EntCarCom's own grip within a group. How: This resolves the drag container/handle, then hands off to REO_NAM_OBJ.staDraFun with the item-specific drop callback.
+	const iteDraFun = ( poiEveObj : React.PointerEvent< HTMLElement >, curGroObj : TodGroTyp ) => { // What: Item Drag Function. Why: This is the actual pointerdown handler behind every EntCarCom's own grip within a group. How: This resolves the drag container/handle, then hands off to staReoFun with the item-specific drop callback.
 
 
 		const griCurEle = poiEveObj.currentTarget;                                                     // What: Grip Current Element. Why: REO_NAM_OBJ needs the actual grip element that received the pointerdown. How: This reads poiEveObj.currentTarget.
