@@ -50,9 +50,9 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
  * anything inside it, has to be eased by a transition or an animation, its
  * focus ring included. Cards and rows that respond to hover without being
  * controls, such as a Today card, are read hovered too. Each kind of element
- * with a state that switches on and off, such as the current tab or a chosen
- * pill, is flipped off, on, and off again by its attribute, and has to look
- * different and ease each change both ways. A control that waits above the
+ * with a state that switches on and off, such as the current tab, is flipped
+ * off, on, and off again by its attribute, and has to look different and ease
+ * each change both ways. A control that waits above the
  * screen until it's focused, the skip link, is focused before it's hovered,
  * and on the plain tab states and the legal pages the probe fails when it
  * isn't found. A control whose click changes nothing, such as the current
