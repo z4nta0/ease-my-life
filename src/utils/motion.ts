@@ -32,8 +32,8 @@
  *
  * @summary
  * The easing curve of one --mot-*-eas family, read from the stylesheet, for
- * motion JavaScript plays itself (an Element.animate call), which can't read a
- * custom property through var(). The family is the token's middle segment:
+ * motion JavaScript plays itself (an Element.animate call), resolved to a
+ * curve it can use. The family is the token's middle segment:
  * 'sta' (standard), 'dec' (decelerate), 'acc' (accelerate), 'ove' (gentle
  * overshoot), or 'bou' (bounce). It falls back to the browser's own ease
  * curve when the token can't be read.
@@ -52,7 +52,7 @@
  *
 */
 
-const motEasFun = ( easFamStr : string ) : string => getComputedStyle( document.documentElement ).getPropertyValue( `--mot-${ easFamStr }-eas` ).trim() || 'ease'; // What: Motion Easing Function. Why: Element.animate can't read a custom property, yet its curves should match the stylesheet's. How: This reads the family's token from the root element's computed style, falling back to ease.
+const motEasFun = ( easFamStr : string ) : string => getComputedStyle( document.documentElement ).getPropertyValue( `--mot-${ easFamStr }-eas` ).trim() || 'ease'; // What: Motion Easing Function. Why: The curves of motion JavaScript plays itself should match the stylesheet's. How: This reads the family's token from the root element's computed style, falling back to ease.
 
 // #endregion motEasFun
 

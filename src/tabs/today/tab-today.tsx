@@ -1974,7 +1974,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const pinGroRef = React.useRef< string | null >( null );                      // What: Pinned Group Reference. Why: See the doc comment just above. How: This is set by jumGroFun and read/cleared by the scroll-spy effect below.
 
 
-	React.useEffect( () => { // What: Scroll Spy Effect. Why: See the doc comment just above. How: This computes, on every scroll, which section's own header sits closest to (without crossing) the sticky offset line, honoring any pinned bottom-cluster group first.
+	React.useEffect( () => { // What: Scroll Spy Effect. Why: See the doc comment just above. How: This computes, on every scroll, which section's own header sits closest to the sticky offset line among those at or above it, within a 16px tolerance below it, honoring any pinned bottom-cluster group first.
 
 
 		const secEntArr = Object.entries( secEleRef.current ) // What: Section Entry Array. Why: Sorting by actual document position keeps the first/last entries (used for the top default and the bottomed-out case) matching the real on-screen order, even after groups/Reminders have been reordered in Edit Mode. How: This collects every mounted section ref and sorts by offsetTop.
@@ -2038,7 +2038,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			let besDisNum = Infinity;            // What: Best Distance Number And Reassignment. Why: The search loop below needs a running best-match distance, starting unbeaten. How: This starts at Infinity so the first candidate that passes the guard below replaces it.
 
 
-			for ( const [ curNamStr, secCurEle ] of secEntArr ) { // What: Closest Section Search Loop. Why: The active group is whichever section's own header sits closest to (without crossing past) biaLinNum. How: This walks every section, tracking the smallest qualifying distance.
+			for ( const [ curNamStr, secCurEle ] of secEntArr ) { // What: Closest Section Search Loop. Why: The active group is whichever section's own header sits closest to biaLinNum among those at or above it, within a 16px tolerance below it. How: This walks every section, tracking the smallest qualifying distance.
 
 
 				const curRecObj = secCurEle.getBoundingClientRect();     // What: Current Rect Object. Why: This iteration's own distance check needs this section's own live position. How: This reads secCurEle's own bounding rect.
@@ -2914,7 +2914,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const conRcdObj = picRcdObj.conditionalId ? conIdeMap.get( picRcdObj.conditionalId ) : null; // What: Conditional Record Object. Why: This is the resolved conditional this picker's own suppression check reads. How: This looks up picRcdObj's own conditionalId in conIdeMap, or null when it has none.
 
 
-			if ( conRcdObj && CON_NAM_OBJ.supGatFun( conRcdObj ) ) { // What: Suppressed Branch. Why: See the doc comment just above. How: This surfaces (or skips, if already shown) a day-off card, then always continues past the pick attempt below.
+			if ( conRcdObj && CON_NAM_OBJ.supGatFun( conRcdObj ) ) { // What: Suppressed Branch. Why: See the doc comment just above. How: This surfaces (or skips, if already shown) a day-off card, then always skips the pick attempt below.
 
 
 				if ( !carShoSet.has( conRcdObj.id ) ) { // What: First Hit Guard. Why: Only the first picker suppressed by this exact conditional should surface its own card. How: This runs the push below only the first time conRcdObj's own ID is seen.
