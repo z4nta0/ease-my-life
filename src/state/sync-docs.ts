@@ -56,7 +56,7 @@ const COR_DOC_STR = 'core'; // What: Core Document String. Why: Everything excep
 
 
 
-const DEV_KEY_ARR : ( keyof StaAppTyp )[] = [ 'appearance', 'ui' ]; // What: Device Key Array. Why: Theme, animations, tab bar placement, and how the Data tab is collapsed and sorted suit one screen, so each device keeps its own. How: This names the state fields that never sync.
+const DEV_KEY_ARR : ( keyof StaAppTyp )[] = [ 'appearance', 'ui' ]; // What: Device Key Array. Why: Display choices such as the theme suit one screen, so each device keeps its own. How: This names the state fields that never sync.
 
 
 
