@@ -1297,6 +1297,8 @@ function RanHeaCom ( { kicTexStr, onTogSorFun, ranDirStr, sorLabStr } : RhcProTy
 
 				type='button'
 
+				aria-label={ sorLabStr.replace( ' → ', ' to ' ) } // What: Sort Button Name. Why: A screen reader would read the arrow in the visible label as noise. How: This names the button with its label's arrow written as the word "to".
+
 				onClick={ onTogSorFun }
 			>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This calls onTogSorFun when clicked. */ }
 
