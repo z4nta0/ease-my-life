@@ -48,7 +48,7 @@
 
 
 }
-.todCarArt:hover:not( [data-card-needed-active] ) { /* What: Hovered Today Card Article. Why: The card should respond to the pointer, except while it is flagged as needing attention, since that state already draws its own warm border. How: This darkens the border of every card but a needed one slightly. */
+.todCarArt:hover:not( [data-card-blocked-active] ) { /* What: Hovered Today Card Article. Why: The card should respond to the pointer unless its tutorial can't run yet, since a click then does nothing. How: This darkens the border of every runnable card slightly, a needed one included, since its selector outranks the needed rule's warm border. */
 
 
 	border-color : var( --bor-hov-col ); /* Border Hover Color = oklch( 0.83 0.005 240 ) */
