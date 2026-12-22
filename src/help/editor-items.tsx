@@ -107,7 +107,7 @@ const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help i
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]',
 		titStr    : 'Item Charge Controls',
 
-		bodEle : () => { // What: Body Element Function. Why: The unit word follows the picker's cadence (days, weeks, months, or years), which a fixed "days" would get wrong for a non-daily picker. How: This reads the unit word off the rendered unit label (its easUniSpa hook), and HelTipCom calls it when it renders the body.
+		bodEle : () => { // What: Body Element Function. Why: The unit word follows the picker's cadence (days, weeks, months, or years), which a fixed "days" would get wrong for a non-daily picker. How: This reads the unit word off the rendered unit label (its easUniSpa hook).
 
 
 			const uniWorStr = uniLabFun( 'data-ease-down-active' ); // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text through uniLabFun, falling back to 'days' if not found.
@@ -146,7 +146,7 @@ const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help i
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]',
 		titStr    : 'Item Charge Controls',
 
-		bodEle : () => { // What: Body Element Function. Why: The unit word follows the picker's cadence (days, weeks, months, or years), which a fixed "days" would get wrong for a non-daily picker. How: This reads the unit word off the rendered unit label (its easUniSpa hook), and HelTipCom calls it when it renders the body.
+		bodEle : () => { // What: Body Element Function. Why: The unit word follows the picker's cadence (days, weeks, months, or years), which a fixed "days" would get wrong for a non-daily picker. How: This reads the unit word off the rendered unit label (its easUniSpa hook).
 
 
 			const uniWorStr = uniLabFun( 'data-ease-up-active' ); // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text through uniLabFun, falling back to 'days' if not found.
