@@ -1017,13 +1017,13 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Tour-Disabled Send Button Row. Why: The Pickers tour dims "Send to Today" while it narrates a step before it. How: This flips its data-tour-disabled-active.
+	{ // What: Tour-Disabled Re-Roll Button Row. Why: The Pickers tour dims "Re-Roll" while it asks for "Send to Today". How: This flips its data-tour-disabled-active.
 
 
 		actStr : '',
 		attStr : 'data-tour-disabled-active',
 		inaStr : null,
-		selStr : '[class*="picSenBut"]',
+		selStr : '[class*="picRerBut"]',
 		staArr : [ 'pick-result-desktop' ]
 
 
