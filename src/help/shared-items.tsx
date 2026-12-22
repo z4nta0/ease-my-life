@@ -274,7 +274,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	reminderCreate : { // What: Reminder Create Body Help Entry. Why: This tip's body is the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	reminderCreate : { // What: Reminder Create Body Help Entry. Why: This tip's body is the same in every catalog that explains it. How: A catalog reads this entry's body into its own item and adds its own identifier, title, selector, and padding.
 
 
 		bodEle : <>This creates a new one-time or recurring reminder. Reminders are separate from pickers since some tasks cannot be randomly chosen and must be done on a schedule (recurring reminder) or are a one-time thing (one-time reminder).</>
