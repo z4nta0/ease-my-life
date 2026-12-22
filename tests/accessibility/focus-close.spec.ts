@@ -807,7 +807,6 @@ test( 'cancelling the reset confirm hands focus back to "Reset"', async ( { page
 	await expect( curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ) ).toBeFocused(); // What: Reset Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Reset" button holds focus.
 
 
-
 } );
 
 
@@ -857,6 +856,8 @@ test( 'cancelling the picker edit form hands focus back to "Edit"', async ( { pa
 
 
 } );
+
+
 
 test( 'a Pickers tab pool row delete confirm hands focus to the next row', async ( { page : curPagObj } ) => { // What: Pool Delete Confirm Test. Why: The confirm's "Delete" goes with the removed row, and focus must not fall to the page. How: This opens the first pool row's delete confirm, presses "Cancel" and checks focus returns to "Delete", then confirms and checks focus lands on the next row's "Delete".
 
