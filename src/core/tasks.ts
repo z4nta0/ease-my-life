@@ -521,6 +521,10 @@ function dueTodFun ( tasLisArr : TasRcdTyp[], cheDatObj : Date = new Date() ) : 
 
 
 
+			if ( tasOneObj.createdAt === tasTwoObj.createdAt ) return 0; // What: Equal Created-At Case Return. Why: Two tasks added on the same day have no newer one, so the sort keeps their saved order. How: This returns 0 when both createdAt values match.
+
+
+
 			return tasOneObj.createdAt < tasTwoObj.createdAt ? 1 : -1; // What: Newest-First Fallback Return. Why: Within the same urgency group, the most recently added task should surface first. How: This returns 1 (tasTwoObj first) when tasOneObj's own createdAt sorts earlier, -1 otherwise.
 
 

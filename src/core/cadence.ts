@@ -3,15 +3,13 @@
 
 // #region Imports
 
-import { DAY_FUL_ARR } from '../utils/date.ts';  // What: Day Full Array. Why: Cadence summaries and the locked-day tip name a weekday in full. How: This is indexed by a weekday number such as anchorDow or nthWeekday.
+import { DAY_FUL_ARR } from '../utils/date.ts';  // What: Day Full Array. Why: The locked-day tip names a weekday in full. How: This is indexed by a weekday number such as anchorDow or nthWeekday.
 import { DAY_IND_ARR } from '../utils/date.ts';  // What: Day Index Array. Why: The weekly gate falls back to every weekday when a picker has no valid daysOfWeek. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { dimCouFun   } from '../utils/date.ts';  // What: Days-In-Month Count Function. Why: Monthly and yearly anchors clamp to the month's real length. How: This is called with a year and 1-based month.
 import { isaIntFun   } from '../utils/guard.ts'; // What: Is-An Integer Function. Why: Saved anchor fields may be missing, and normalizing them needs TypeScript to know a passing value is a number. How: This replaces Number.isInteger in every anchor check.
 import { isoDayFun   } from '../utils/date.ts';  // What: ISO Day Function. Why: Period keys are local-calendar YYYY-MM-DD strings. How: This formats a Date as that key.
 import { midDatFun   } from '../utils/date.ts';  // What: Midnight Date Function. Why: Period-start comparisons must ignore whatever time-of-day a date carries. How: This rebuilds a Date from its own year, month, and day alone.
-import { MON_ABB_ARR } from '../utils/date.ts';  // What: Month Abbreviation Array. Why: A yearly nth-weekday summary names its month in short form. How: This is indexed by anchorMonth minus 1.
 import { nwmDayFun   } from '../utils/date.ts';  // What: Nth-Weekday-Month Day Function. Why: An nth-weekday cadence needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
-import { ordSufFun   } from '../utils/date.ts';  // What: Ordinal Suffix Function. Why: Cadence summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 
 
 import type { CadNamTyp } from './data-model.ts'; // What: Cadence Name Type. Why: isaCadFun narrows a checked string to a real cadence. How: This is its type guard's target.
@@ -233,7 +231,7 @@ function norCadFun ( picLikObj : CadFieTyp = {} ) : CadNorTyp {
  *
  * @summary
  * The cadence a picker runs on, 'daily' when it has none set. The weekday,
- * period, summary, and pick-log helpers in this file read a picker's cadence
+ * period, and pick-log helpers in this file read a picker's cadence
  * through this one default, so a picker with no cadence of its own behaves as
  * a daily one there.
  *
@@ -612,78 +610,6 @@ const locTipFun = ( dowValNum : number, souLabStr : string = 'How often?' ) : st
 
 
 
-// #region sumCadFun
-
-/**
- * sumCadFun = Summary Cadence Function
- *
- * @summary
- * Short human label for a picker's cadence, for chips/summaries (e.g.
- * "Weekly · Tuesday", "Monthly · 3rd").
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param picCadObj - Picker Cadence Object: The picker whose cadence is
- *                    being summarized.
- *
- * @returns The short human summary string.
- *
- * @example
- * ```ts
- * sumCadFun(picCadObj) // => summary string
- * ```
- *
-*/
-
-function sumCadFun ( picCadObj : CadFieTyp ) : string {
-
-
-	const curCadStr = resCadFun( picCadObj ); // What: Current Cadence String. Why: Every branch below needs picCadObj's own cadence, defaulted to 'daily'. How: This reads picCadObj.cadence, falling back to 'daily' when missing.
-
-
-	if ( curCadStr === 'daily' ) return 'Daily'; // What: Daily Case Return. Why: A daily cadence has no anchor to summarize at all. How: This returns the plain label unconditionally.
-
-
-
-	if ( curCadStr === 'weekly' ) return 'Weekly · ' + DAY_FUL_ARR[ picCadObj.anchorDow ?? 0 ]; // What: Weekly Case Return. Why: A weekly cadence's own summary names its anchor weekday. How: This looks picCadObj's own anchorDow (defaulted to Sunday) up in DAY_FUL_ARR.
-
-
-
-	if ( curCadStr === 'monthly' ) { // What: Monthly Case Check. Why: A monthly cadence's own summary branches on dateMode, a multi-line ternary unlike daily's and weekly's plain one-line returns. How: This branches into the nth-weekday-versus-plain-date summary below whenever curCadStr is 'monthly'.
-
-
-		return picCadObj.dateMode === 'nthWeekday' // What: Monthly Case Return. Why: A monthly cadence summarizes differently depending on dateMode. How: This branches on picCadObj's own dateMode, naming either an nth-weekday or a plain day-of-month.
-			? `Monthly · ${ ordSufFun( picCadObj.nthOrdinal ?? 1 ) } ${ DAY_FUL_ARR[ picCadObj.nthWeekday ?? 0 ] }` // What: Nth-Weekday Branch. Why: This mode names the target occurrence and weekday. How: This joins the ordinal nthOrdinal with its full weekday name.
-			: 'Monthly · ' + ordSufFun( picCadObj.anchorDom ?? 1 );                                                 // What: Plain Date Branch. Why: This mode names only the anchor day-of-month. How: This suffixes anchorDom via ordSufFun.
-
-
-	}
-
-
-
-	if ( curCadStr === 'yearly' ) { // What: Yearly Case Check. Why: A yearly cadence's own summary needs one of two entirely different string shapes depending on dateMode, unlike daily's and weekly's plain one-line returns. How: This branches into the nth-weekday-versus-plain-date summary below whenever curCadStr is 'yearly'.
-
-
-		if ( picCadObj.dateMode === 'nthWeekday' ) return `Yearly · ${ ordSufFun( picCadObj.nthOrdinal ?? 1 ) } ${ DAY_FUL_ARR[ picCadObj.nthWeekday ?? 0 ] } of ${ MON_ABB_ARR[ ( picCadObj.anchorMonth ?? 1 ) - 1 ] }`; // What: Yearly Nth-Weekday Case Return. Why: A yearly cadence in nth-weekday mode names its ordinal, weekday, and anchor month all at once. How: This builds the summary string from picCadObj's own nthOrdinal/nthWeekday/anchorMonth.
-
-
-
-		return 'Yearly · ' + new Date( 2001, ( picCadObj.anchorMonth ?? 1 ) - 1, picCadObj.anchorDay ?? 1 ).toLocaleDateString( undefined, { day : 'numeric', month : 'short' } ); // What: Yearly Plain-Date Case Return. Why: A yearly cadence in plain-date mode names its anchor month and day via the locale's own short date formatting. How: This builds a throwaway Date (year 2001 is a plain non-leap year, so a Feb 29 anchor rolls to Mar 1 there) from picCadObj's own anchorMonth/anchorDay and formats it.
-
-
-	}
-
-
-
-	return 'Daily'; // What: Fallback Return. Why: An unrecognized cadence value has no defined summary, so this defaults to the same plain label as daily. How: This returns 'Daily' for any cadence not already handled above.
-
-
-}
-
-// #endregion sumCadFun
-
-
-
 // #region tipMesFun
 
 /**
@@ -801,7 +727,6 @@ const CAD_NAM_OBJ = { // What: Cadence Namespace Object. Why: This file's cadenc
 	norCadFun : norCadFun, // What: Normalize Cadence Function. Why: Callers need every cadence-related field a picker needs filled in, defaulted consistently, by this exact name. How: This exports norCadFun under its own matching name.
 	perKeyFun : perKeyFun, // What: Period Key Function. Why: Callers need a given date's own comparable period key by this exact name. How: This exports perKeyFun under its own matching name.
 	resCadFun : resCadFun, // What: Resolve Cadence Function. Why: Callers read a picker's own cadence, defaulted to daily, by this exact name. How: This exports resCadFun under its own matching name.
-	sumCadFun : sumCadFun, // What: Summary Cadence Function. Why: This is the human-readable cadence summary this file offers through the namespace. How: This exports sumCadFun under its own matching name.
 	tipMesFun : tipMesFun, // What: Tip Message Function. Why: Callers need the explanatory tooltip text for a given cadence by this exact name. How: This exports tipMesFun under its own matching name.
 	uniWorFun : uniWorFun  // What: Unit Word Function. Why: Callers need a cadence's own human-readable unit word (day/week/month/year) by this exact name. How: This exports uniWorFun under its own matching name.
 
