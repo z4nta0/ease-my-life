@@ -66,6 +66,7 @@ const ALE_LOC_STR = '[class*="supAleSpa"]';                                     
 const LIV_LOC_STR = '.livRegDiv';                                                  // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
 const POO_EDI_STR = '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]'; // What: Pool Edit String. Why: A pool row's edit button carries only an accessible name starting with "Edit". How: This matches the pool's "Edit" buttons by that name.
 const STA_LOC_STR = '[class*="senStaSpa"]';                                        // What: Status Locator String. Why: The sent note's region sits in the support row, beside the tab's other status regions. How: This matches its module class.
+const VIS_LOC_STR = '[class*="visLivDiv"][role="status"]';                         // What: Visibility Locator String. Why: The schedule editor's visibility note sits in its own status region, and every instance of it shares this module class. How: This matches the regions by that class and their role.
 
 // #endregion Constants
 
@@ -701,6 +702,38 @@ test( 'a saved Today item is announced through the shared live region', async ( 
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click();                                                                     // What: Save Click Call. Why: This is the commit under test. How: This presses "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( "a reminder editor's visibility region is in the page and empty, and holds the advisory once a schedule hides the reminder today", async ( { page : curPagObj } ) => { // What: Visibility Region Test. Why: A live region added at the moment it speaks is often missed, and the note explaining why a reminder won't show today has to reach screen reader users. How: This opens a reminder's editor, checks its visibility regions are in the page and empty, sets a weekly schedule that skips today, and checks one region holds the advisory, politely.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+	await addRemFun( curPagObj, 'Region Reminder' ); // What: Reminder Add Call. Why: The editor opens from the new reminder's card. How: This adds the reminder through the quick-add form.
+
+
+	const remCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Region Reminder' } ); // What: Reminder Card Locator. Why: The editor opens from this one card's own buttons. How: This finds the card by the new reminder's name.
+	const visRegLoc = curPagObj.locator( VIS_LOC_STR );                                                                       // What: Visibility Region Locator. Why: Every check reads the editor's visibility regions. How: This finds them.
+	const adoLocLoc = visRegLoc.filter( { hasText : 'will not show up in your todo list today' } );                           // What: Advisory Locator. Why: The note that holds the advisory is the one under test. How: This keeps the regions holding its sentence.
+
+
+	await remCarLoc.getByRole( 'button', { name : 'Edit reminder' } ).click(); // What: Editor Open Call. Why: The schedule editor lives in the card's editor. How: This opens it.
+
+	await expect( visRegLoc.first() ).toBeAttached();                        // What: Regions Present Assertion. Why: The regions must be in the page before anything is said. How: This checks at least one is attached.
+	await expect( visRegLoc.filter( { hasText : /\S/ } ) ).toHaveCount( 0 ); // What: Regions Empty Assertion. Why: A reminder showing today needs no note. How: This checks no region holds any text.
+
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Weekly' } ).click();  // What: Weekly Choice Call. Why: A weekly schedule can skip today. How: This switches the repeat to weekly.
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Tuesday' } ).click(); // What: Tuesday On Call. Why: The reminder must show on another day. How: This adds Tuesday to its days.
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Monday' } ).click();  // What: Monday Off Call. Why: The fixture day is a Monday, so dropping it hides the reminder today. How: This removes Monday from its days.
+
+	await expect( adoLocLoc ).toHaveCount( 1 );                         // What: Advisory Present Assertion. Why: The region must hold the message once the schedule hides the reminder. How: This checks exactly one region holds the sentence.
+	await expect( adoLocLoc ).toHaveAttribute( 'aria-live', 'polite' ); // What: Advisory Politeness Assertion. Why: A deferred reminder is not urgent enough to interrupt. How: This checks the region is polite.
 
 
 } );
