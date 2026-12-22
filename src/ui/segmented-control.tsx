@@ -98,7 +98,7 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 		const thuCurEle = thuEleRef.current; // What: Thumb Current Element. Why: This gives a stable local reference to the live thumb span for this placement pass. How: This is read once from thuEleRef.current and reused below.
 
 
-		if ( !segCurEle || !thuCurEle ) return; // What: Missing Element Guard. Why: Neither ref may be attached yet, such as before the first render commits. How: This bails out of the placement early when either DOM node is unavailable.
+		if ( !segCurEle || !thuCurEle ) return; // What: Missing Element Guard. Why: Either ref can still be null, such as before the first render commits. How: This bails out of the placement early when either DOM node is unavailable.
 
 
 
