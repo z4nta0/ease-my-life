@@ -141,6 +141,7 @@ function DriBarCom ( { curValNum, shoDriBoo, tipTexStr, tonValStr, valRouNum } :
 				className={ cssModObj.pooProSpa }
 
 				labTexStr={ tipTexStr }
+				visValStr={ String( valRouNum ) } // What: Visible Value String. Why: The trigger's name must start with the value it shows. How: This passes the rounded value as the text the name leads with.
 			>{ /* What: Info Tip Component. Why: The drift bar benefits from an on-demand explanation of what its value means. How: This shows tipTexStr on hover or focus. */ }
 
 

@@ -79,20 +79,17 @@ const LEG_PAT_ARR = [ '/privacy', '/terms' ]; // What: Legal Path Array. Why: Th
  * REG_STA_ARR = Regeneration State Array
  *
  * @summary
- * The states only the feedback suite visits: Today partway through a
+ * The state only the feedback suite visits: Today partway through a
  * regeneration, with the page's longer timers held so the loader cards that
  * wait their turn stay on the page. A regeneration is a passing moment rather
  * than a look a visitor can stay on, so the accessibility suites leave it
- * out. The other is Pickers with a settled pick, whose action buttons exist
- * only then and whose progress bar trips an axe rule the accessibility
- * suites would report. The rows share the {@link StaRcdTyp} shape the shared
- * states use.
+ * out. The row shares the {@link StaRcdTyp} shape the shared states use.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
-const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The loader cards' pending look exists only while a list regenerates. How: This holds the regenerating state, which stops partway through, and the pick result state.
+const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The loader cards' pending look exists only while a list regenerates. How: This holds the regenerating state, which stops partway through.
 
 
 	{ // What: Regenerating Desktop State. Why: A regenerating list shows loader cards that wait pending, a look no other state holds. How: This opens Today at 1,280px and regenerates the list with its longer timers held, so a pending card stays.
@@ -136,20 +133,6 @@ const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The 
 		}
 
 
-	},
-
-	{ // What: Pick Result Desktop State. Why: Once a picker has run, its pick shows action buttons ("Send to Today", "Re-Roll", and "Done") that exist in no other state. How: This opens Pickers at 1,280px and presses "Pick One" on its first picker.
-
-
-		fixBoo : true,
-		heiNum : 800,
-		ideStr : 'pick-result-desktop',
-		tabStr : 'picker',
-		widNum : 1280,
-
-		actFun : picOneFun // What: Pick Result Action Function. Why: The state shows the settled pick and its actions. How: This runs the shared pick helper, which waits for "Send to Today" to enable.
-
-
 	}
 
 
@@ -167,13 +150,14 @@ const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The 
  * @summary
  * The shared states the checks visit: each tab on the real-data backup at a
  * phone width (375px) and a desktop width (1,280px), help mode turned on over
- * Today, the Privacy Policy panel open over Settings, and the welcome modal a
- * fresh install opens with at each width. Every row shares the
- * {@link StaRcdTyp} shape, so its fields carry no comments of their own, apart
- * from each action function's own note:
+ * Today, the Privacy Policy panel open over Settings, a settled pick on
+ * Pickers, and the welcome modal a fresh install opens with at each width.
+ * Every row shares the {@link StaRcdTyp} shape, so its fields carry no
+ * comments of their own, apart from each action function's own note:
  *
  * - `actFun` (Function): Action Function, run after the tab shows to open
- *   something on it. Only the help mode and privacy rows have one.
+ *   something on it. Only the help mode, privacy, and pick result rows have
+ *   one.
  *
  * - `fixBoo` (Boolean): Fixture Boolean, true when the real-data backup is
  *   loaded, false for an empty install.
@@ -233,6 +217,20 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 		widNum : 1280,
 
 		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="priRowDiv"] button' ).first().click(); } // What: Privacy Action Function. Why: The state shows the Privacy Policy panel open. How: This presses the first button in the Privacy row.
+
+
+	},
+
+	{ // What: Pick Result Desktop State. Why: Once a picker has run, its pick shows action buttons ("Send to Today", "Re-Roll", and "Done") that exist in no other state. How: This opens Pickers at 1,280px and presses "Pick One" on its first picker.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'pick-result-desktop',
+		tabStr : 'picker',
+		widNum : 1280,
+
+		actFun : picOneFun // What: Pick Result Action Function. Why: The state shows the settled pick and its actions. How: This runs the shared pick helper, which waits for "Send to Today" to enable.
 
 
 	}

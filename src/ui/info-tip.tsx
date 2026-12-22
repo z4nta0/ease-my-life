@@ -36,7 +36,7 @@ import { useLeaMouFun } from './leave-mount.ts';   // What: Use Leave Mount Func
 
 // #region Components
 
-type ItcProTyp = { actNamStr? : string | null, children : React.ReactNode, className? : string, 'data-element-name-hook'? : string, labTexStr : string, trnOnlBoo? : boolean } & { [ datAttStr : `data-${ string }` ] : string | boolean | undefined }; // What: Info-Tip-Component Props Type. Why: A tip wraps its trigger content with a label, optionally standing in for a disabled action or showing only when truncated, and forwards any data attributes. How: This types InfTipCom's props, with any data-* attribute allowed.
+type ItcProTyp = { actNamStr? : string | null, children : React.ReactNode, className? : string, 'data-element-name-hook'? : string, labTexStr : string, trnOnlBoo? : boolean, visValStr? : string } & { [ datAttStr : `data-${ string }` ] : string | boolean | undefined }; // What: Info-Tip-Component Props Type. Why: A tip wraps its trigger content with a label, optionally standing in for a disabled action, showing only when truncated, or starting its name with the value its trigger shows, and forwards any data attributes. How: This types InfTipCom's props, with any data-* attribute allowed.
 
 // #region InfTipCom
 
@@ -94,6 +94,10 @@ type ItcProTyp = { actNamStr? : string | null, children : React.ReactNode, class
  *                                       tip only activates when the trigger
  *                                       text is truncated, defaulting to
  *                                       false.
+ * @param props.visValStr              - Visible Value String: The value the
+ *                                       trigger shows, which the accessible
+ *                                       name then starts with, defaulting to
+ *                                       undefined.
  * @param props.datAttObj              - Data Attributes Object: Any other
  *                                       data-* state attributes the caller
  *                                       passes, forwarded onto whichever
@@ -109,7 +113,7 @@ type ItcProTyp = { actNamStr? : string | null, children : React.ReactNode, class
  *
 */
 
-const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-name-hook' : hooNamStr, labTexStr, trnOnlBoo = false, ...datAttObj } : ItcProTyp ) : React.JSX.Element => { // What: Info Tip Component. Why: The tooltip needs one component that owns its own open, position, and truncation state. How: This tracks its own open/position/truncation state and renders either an inert span or the full interactive trigger plus its portaled tooltip below.
+const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-name-hook' : hooNamStr, labTexStr, trnOnlBoo = false, visValStr, ...datAttObj } : ItcProTyp ) : React.JSX.Element => { // What: Info Tip Component. Why: The tooltip needs one component that owns its own open, position, and truncation state. How: This tracks its own open/position/truncation state and renders either an inert span or the full interactive trigger plus its portaled tooltip below.
 
 
 	// #region Tip State
@@ -386,7 +390,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 			{ ...datAttObj } // What: Data Attributes Spread. Why: A caller's state attributes (e.g. a selected tab) must land on the trigger its module styles. How: This spreads every remaining data-* prop onto the span.
 
 			aria-disabled={ actNamStr ? 'true' : undefined } // What: Disabled Action Flag. Why: A tip standing in for a disabled control must announce that state without losing focusability. How: This sets aria-disabled only when actNamStr names an action.
-			aria-label={ actNamStr ? `${ actNamStr }, unavailable. ${ labTexStr }` : labTexStr } // What: Accessible Name Pick. Why: A tip standing in for a disabled control must name the action and say it's unavailable. How: This prefixes the tip text with the action's name and "unavailable" when actNamStr is set, else uses the tip text alone.
+			aria-label={ `${ visValStr ? `${ visValStr }. ` : '' }${ actNamStr ? `${ actNamStr }, unavailable. ${ labTexStr }` : labTexStr }` } // What: Accessible Name Pick. Why: A tip standing in for a disabled control must name the action and say it's unavailable, and a trigger that shows a value must start its name with it (WCAG 2.5.3). How: This prefixes the tip text with the action's name and "unavailable" when actNamStr is set, and puts visValStr and a full stop ahead of that when it is set.
 			role='button'
 			tabIndex={ 0 }
 
