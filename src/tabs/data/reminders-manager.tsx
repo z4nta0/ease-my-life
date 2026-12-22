@@ -1021,7 +1021,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 							<RowAddCom
-								addButRef={ trgMapObj.setFun( 'add' ) }
+								addButRef={ trgMapObj.setFun( 'add' ) } // What: Add Button Reference. Why: A cancelled or deleted row hands focus to the "New reminder" button. How: This files the button under the add key in the trigger map.
 								addLabStr='New reminder'
 								touDisBoo
 								tutProBoo={ tutProBoo }
@@ -1092,7 +1092,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 													inpPlaStr='Take out the trash'
 													inpValStr={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj.name : curTasObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this reminder, else the reminder's own.
 													isaEdiBoo={ carOpeBoo }
-													rowButRef={ trgMapObj.setFun( curTasObj.id ) }
+													rowButRef={ trgMapObj.setFun( curTasObj.id ) } // What: Row Button Reference. Why: A closing row editor and a deleted neighbor hand focus to this row's button. How: This files the button under the reminder's ID in the trigger map.
 													rowNamStr={ curTasObj.name }
 													rowSumEle={ TAS_NAM_OBJ.sumTasFun( curTasObj ).split( ' · ' ).map( ( sumParStr, sumIndNum ) => <React.Fragment key={ sumIndNum }>{ sumIndNum > 0 && <>{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }</> }{ sumParStr }</React.Fragment> ) } // What: Row Summary Element. Why: This is the row's own secondary, schedule-summary text, whose middle dots would otherwise be read aloud in the row button's name. How: This splits TAS_NAM_OBJ.sumTasFun's summary at its dots and renders each part with a hidden dot between them.
 													selNewFun={ () => newAddRef.current === curTasObj.id } // What: Select New Function. Why: A brand-new reminder opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the new reminder, read when the input first takes focus.

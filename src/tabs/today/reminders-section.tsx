@@ -1278,10 +1278,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 						<RemCarCom
 							actStoObj={ actStoObj }
-							cheCalRef={ trgMapObj.setFun( 'che:' + curTasObj.id ) }
+							cheCalRef={ trgMapObj.setFun( 'che:' + curTasObj.id ) } // What: Check Callback Reference. Why: A leaving card hands focus to the next or previous card's check button. How: This files the card's check button under its check key in the trigger map.
 							cheDatObj={ ancDatObj }
 							draNamStr={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
-							ediCalRef={ trgMapObj.setFun( 'edi:' + curTasObj.id ) }
+							ediCalRef={ trgMapObj.setFun( 'edi:' + curTasObj.id ) } // What: Edit Callback Reference. Why: The card's inline editor hands focus back to this button when it closes. How: This files the card's Edit button under its edit key in the trigger map.
 							extClaStr={ insIdeStr === curTasObj.id // What: Extra Class String. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
 								? cssModObj.todCarArtInserting                   // What: Just Added Class. Why: A newly added card plays its entrance animation. How: This applies while insIdeStr matches this card.
 								: rmvIdeStr === curTasObj.id                     // What: Removing Check. Why: A card being deleted plays its exit animation next in priority. How: This compares rmvIdeStr against this card.
@@ -1294,7 +1294,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							}
 							isaOpeBoo={ opeTasStr === curTasObj.id }
 							jusCheStr={ jusCheStr }
-							skiCalRef={ trgMapObj.setFun( 'ski:' + curTasObj.id ) }
+							skiCalRef={ trgMapObj.setFun( 'ski:' + curTasObj.id ) } // What: Skip Callback Reference. Why: The skip confirm hands focus back to this button when it closes. How: This files the card's Skip button under its skip key in the trigger map.
 							tasRcdObj={ curTasObj }
 
 							onAniEndFun={ ( aniEveObj ) => { // What: On Animation End Function. Why: This card's own collapse-in/out animations must clear their own staged flags, and only for the card's own outer element, not a bubbled child animation. How: This guards on the real target first, then clears insIdeStr and/or runs the deferred remove/skip action.

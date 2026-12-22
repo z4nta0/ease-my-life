@@ -843,7 +843,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 					<RowAddCom
-						addButRef={ trgMapObj.setFun( 'add' ) }
+						addButRef={ trgMapObj.setFun( 'add' ) } // What: Add Button Reference. Why: A discarded or deleted row hands focus to the "Add a conditional" button. How: This files the button under the add key in the trigger map.
 						addLabStr='Add a conditional'
 						tutProBoo={ ONB_CHE_OBJ.tutProFun( staAppObj ) }
 
@@ -938,7 +938,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									inpPlaStr='Skip on rainy days'
 									inpValStr={ conDraObj?.name ?? '' } // What: Input Value String. Why: The open row's name lives in its draft. How: This shows the draft's name, or nothing while no draft exists.
 									isaEdiBoo={ isaOpeBoo && !!conDraObj } // What: Is-An Editing Boolean. Why: The row's name field is a live input only while its editor is open and a draft exists. How: This is true only while isaOpeBoo and a draft exists.
-									rowButRef={ trgMapObj.setFun( conCurObj.id ) }
+									rowButRef={ trgMapObj.setFun( conCurObj.id ) } // What: Row Button Reference. Why: A closing row editor and a deleted neighbor hand focus to this row's button. How: This files the button under the conditional's ID in the trigger map.
 									rowNamStr={ conCurObj.name }
 									rowSumEle={ <>{ /* What: Row Summary Fragment. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
 										{ SED_NAM_OBJ.modLabFun( conCurObj.mode ) }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw ID. */ }

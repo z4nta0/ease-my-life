@@ -2018,7 +2018,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								data-element-name-hook='priRowDiv'
 
-								butCalRef={ trgMapObj.setFun( 'privacy' ) }
+								butCalRef={ trgMapObj.setFun( 'privacy' ) } // What: Button Callback Reference. Why: Closing the Privacy Policy window hands focus back to this row's "View" button. How: This files the button under the 'privacy' key in the trigger map.
 								labTexStr='Privacy Policy'
 								subTexStr='How your data is collected, used, and stored.'
 
@@ -2032,7 +2032,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								data-element-name-hook='terRowDiv'
 
-								butCalRef={ trgMapObj.setFun( 'terms' ) }
+								butCalRef={ trgMapObj.setFun( 'terms' ) } // What: Button Callback Reference. Why: Closing the Terms of Service window hands focus back to this row's "View" button. How: This files the button under the 'terms' key in the trigger map.
 								labTexStr='Terms of Service'
 								subTexStr='The rules for using Ease My Life, including paid features.'
 
