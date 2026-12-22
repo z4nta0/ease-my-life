@@ -549,10 +549,10 @@
 .delMesSpa { /* What: Delete Message Span. Why: The question reads as quiet supporting text beside the buttons. How: This sets it small and muted, capped in width and wrapping cleanly. */
 
 
-	color       : var( --tex-mut-col );                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-size   : var( --fon-siz-bas );                /* Font Size Base = 11px */
-	line-height : var( --ver-rhy-bas );                /* Vertical Rhythm Base ~= 1.325 */
-	max-width   : calc( var( --ver-rhy-p11 ) * 1rem ); /* Vertical Rhythm Base Plus 11 ~= 321.273px */
+	color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-size   : var( --fon-siz-bas ); /* Font Size Base = 11px */
+	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
+	max-width   : var( --tex-wid-sma ); /* Text Width Small Maximum ~= 22.047em */
 	text-wrap   : pretty;
 
 
