@@ -1132,7 +1132,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	const maiScrRef = React.useRef< HTMLDivElement | null >( null ); // What: Main Scroll Reference. Why: Several handlers (the scroll spy, the ripple celebration, drag auto-scroll, and the regenerate scroll-to-top) need a handle on the layout wrapper, to find the scroll container and the cards. How: This is attached to the .todLayDiv div's own ref prop further down.
+	const maiScrRef = React.useRef< HTMLDivElement | null >( null ); // What: Main Scroll Reference. Why: Several handlers (the scroll spy, say) need a handle on the layout wrapper, to find the scroll container and the cards. How: This is attached to the .todLayDiv div's own ref prop further down.
 
 
 
@@ -2679,7 +2679,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const genBusRef = React.useRef( false );                                      // What: Generate Busy Reference. Why: genLisFun's own re-entrancy guard needs a value that updates synchronously, unlike React state. How: This is set true at genLisFun's own start and false at its own end.
 	const genMapRef = React.useRef< Record< string, GenSloTyp > | null >( null ); // What: Generate Map Reference. Why: The departing-entry computation inside genLisFun needs to read the live generate map synchronously, without waiting for a state update to land. How: This mirrors genMapObj, written by genLisFun alongside every setGenMapObj call.
-	const genTotNum = 3200;                                                       // What: Generate Total Number. Why: The whole reel-cascade animation shares this one fixed total duration; per-step pace flexes with how many slots are in the list (8 slots -> 400ms each; fewer slots -> slower, more -> quicker), so the reel steps always add up to this exact total. How: This is divided by ordSloArr.length inside genLisFun below.
+	const genTotNum = 3200;                                                       // What: Generate Total Number. Why: The whole reel-cascade animation shares this one fixed total duration; per-step pace flexes with how many slots are in the list (8 slots -> 400ms each; fewer slots -> slower, more -> quicker), so the reel steps add up to this total. How: This is divided by ordSloArr.length inside genLisFun below.
 
 
 
@@ -2689,14 +2689,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * genLisFun = Generate List Function
 	 *
 	 * @summary
-	 * Rolls every daily picker behind a sequential reel-cycle loader. Picks
-	 * are computed up front so the loader shows the actual candidate pool and
-	 * final pick for each, then commits to state at the end. Its reel steps
-	 * share a fixed total of genTotNum. genOptObj.autBoo is true only when the
-	 * scheduled boundary-check effect below invokes this (never for the manual
-	 * "Regenerate" button or the onboarding tour's simulated click); it is
-	 * threaded straight into actStoObj.setEntFun since only an auto-run resets
-	 * today's own streak claim, see that action's own comment for why.
+	 * Rolls the daily pickers that run today behind a sequential reel-cycle
+	 * loader. Picks are computed up front so the loader shows the actual
+	 * candidate pool and final pick for each, then commits to state at the
+	 * end. Its reel steps share a fixed total of genTotNum. genOptObj.autBoo
+	 * is true only when the scheduled boundary-check effect below invokes this
+	 * (never for the manual "Regenerate" button or the onboarding tour's
+	 * simulated click); it is threaded straight into actStoObj.setEntFun since
+	 * only an auto-run resets today's own streak claim, see that action's own
+	 * comment for why.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -3098,7 +3099,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		else { // What: Full Cascade Branch. Why: Everyone else gets the real pending-active-settled reel cascade, one slot at a time. How: This awaits perSteNum between each slot's own active-then-settled transition.
 
 
-			const perSteNum = ordSloArr.length > 0 ? genTotNum / ordSloArr.length : 0; // What: Per Step Number. Why: The reel steps must always add up to genTotNum regardless of how many slots exist. How: This divides genTotNum by ordSloArr's own length.
+			const perSteNum = ordSloArr.length > 0 ? genTotNum / ordSloArr.length : 0; // What: Per Step Number. Why: The reel steps must add up to genTotNum for any list that has slots. How: This divides genTotNum by ordSloArr's own length.
 
 
 			for ( const curSloObj of ordSloArr ) { // What: Cascade Step Loop. Why: This is the actual per-slot animation driver. How: This flips each slot to active, waits perSteNum, then flips it to settled, in encounter order.
@@ -4406,7 +4407,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					ref={ maiScrRef }
 
 					className={ cssModObj.todLayDiv }
-				>{ /* What: Today Layout Div Element. Why: This is the layout wrapper that the scroll spy, the ripple celebration, drag auto-scroll, and the regenerate scroll-to-top reach through to find the scroll container and the cards. How: This renders the group rail and the groups/footer column side by side, stacked with the rail as a pill row above the list at 760px wide and below. */ }
+				>{ /* What: Today Layout Div Element. Why: This is the layout wrapper that handlers such as the scroll spy reach through to find the scroll container and the cards. How: This renders the group rail and the groups/footer column side by side, stacked with the rail as a pill row above the list at 760px wide and below. */ }
 
 
 					<aside
