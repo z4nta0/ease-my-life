@@ -73,9 +73,10 @@ const BAT_WRI_NUM = 400;     // What: Batch Writes Number. Why: This bounds how 
  * wriBatFun = Write Batch Function
  *
  * @summary
- * Writes or deletes document versions in as few requests as Firestore
- * allows, starting a new batch once the current one holds BAT_WRI_NUM
- * writes or the next version would take it past BAT_BYT_NUM bytes of text.
+ * Writes or deletes document versions in batches, starting a new batch once
+ * the current one holds BAT_WRI_NUM writes or the next version would take it
+ * past BAT_BYT_NUM bytes of text, which keeps each request inside
+ * Firestore's size cap.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

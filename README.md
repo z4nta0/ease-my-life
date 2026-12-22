@@ -123,7 +123,8 @@ Emulator.
   into a name shows as text and that local storage holds nothing secret.
 - `npm run test:seo` checks, in all three engines, that each page's title,
   description, canonical address, link preview tags, and preview image are
-  right, and that `robots.txt` and the sitemap list exactly the three pages.
+  right, that the sitemap lists exactly the three pages, and that
+  `robots.txt` lets every crawler in and names the sitemap.
 - `npm run test:rules` checks the Firestore security rules in the emulator.
 - `npm run test:payments` checks the checkout and webhook functions against
   the emulator, with Polar stubbed.
