@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { chromium      } from '@playwright/test'; // What: Chromium. Why: Every design image is drawn or captured in a real browser. How: This launches Playwright's Chromium.
+import { chromium      } from '@playwright/test'; // What: Chromium. Why: The design images are drawn or captured in a real browser. How: This launches Playwright's Chromium.
 import { createServer  } from 'vite';             // What: Create Server. Why: A card that reads the app's own font and token stylesheets needs Vite to serve them. How: This starts a dev server from the repo root.
 import { fileURLToPath } from 'node:url';         // What: File URL To Path. Why: The Vite server runs from the repo root. How: This turns the root's file URL into a path.
 import { statSync      } from 'node:fs';          // What: Stat Sync. Why: A square card's render reports the file's size. How: This reads it once written.

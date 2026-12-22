@@ -46,13 +46,13 @@ import type { TouSteTyp } from './tour-runner.tsx'; // What: Tour Step Type. Why
  *
  * @summary
  * Target and description catalog for the Data page's own interior elements,
- * same shape/reasoning as STA_TAR_OBJ below. pgfObj/pfsObj are both disabled
- * while their own step is up (tab-data.tsx's own disGroBoo/disShoBoo, the same
- * touIdeStr plus touSteNum gating pattern as tab-picker.tsx). Narrating what
- * they do is the point, and changing filGroStr/curScoStr mid-tour would
- * otherwise leave a later step's own target (rmsObj, which shows at scope
- * 'all' or 'reminders') unable to find anything, since nothing here resets it
- * back afterward.
+ * same shape/reasoning as STA_TAR_OBJ below. pgfObj and pfsObj are both
+ * disabled while their own step is up (tab-data.tsx's disGroBoo and
+ * disShoBoo, the same touIdeStr plus touSteNum gating as tab-picker.tsx),
+ * since the tour only narrates what they do, and changing filGroStr or
+ * curScoStr mid-tour would leave a later step's target (rmsObj, which shows
+ * at scope 'all' or 'reminders') unable to find anything, because nothing
+ * here resets them afterward.
  *
  * 2 of these fields carry the exact same boilerplate What/Why/How
  * wherever they appear, so none of the entries below repeat it on
