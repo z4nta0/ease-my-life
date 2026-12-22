@@ -11,6 +11,7 @@ import { opeCasFun   } from './app.ts';           // What: Open Card-Section Fun
 import { opeConFun   } from './app.ts';           // What: Open Conditional Function. Why: The Conditionals card must be open before a row is added. How: This finds the card and opens it when it reads closed.
 import { opeDisFun   } from './app.ts';           // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
 import { opeFixFun   } from './app.ts';           // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
+import { picOneFun   } from './today.ts';         // What: Pick One Function. Why: The pick state needs a pick the reel has settled on. How: This presses "Pick One" and waits for "Send to Today" to enable.
 import { selTabFun   } from './app.ts';           // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
 import { senFilFun   } from './app.ts';           // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 import { tabTopFun   } from './scripted.ts';      // What: Tab Top Function. Why: Switching tabs moves the Tab starting point into the tab bar. How: This puts it back at the top of the page.
@@ -77,17 +78,20 @@ const LEG_PAT_ARR = [ '/privacy', '/terms' ]; // What: Legal Path Array. Why: Th
  * REG_STA_ARR = Regeneration State Array
  *
  * @summary
- * The state only the feedback suite visits: Today partway through a
+ * The states only the feedback suite visits: Today partway through a
  * regeneration, with the page's longer timers held so the loader cards that
  * wait their turn stay on the page. A regeneration is a passing moment rather
  * than a look a visitor can stay on, so the accessibility suites leave it
- * out. The row shares the {@link StaRcdTyp} shape the shared states use.
+ * out. The other is Pickers with a settled pick, whose action buttons exist
+ * only then and whose progress bar trips an axe rule the accessibility
+ * suites would report. The rows share the {@link StaRcdTyp} shape the shared
+ * states use.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
-const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The loader cards' pending look exists only while a list regenerates. How: This holds the one state that stops partway through.
+const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The loader cards' pending look exists only while a list regenerates. How: This holds the regenerating state, which stops partway through, and the pick result state.
 
 
 	{ // What: Regenerating Desktop State. Why: A regenerating list shows loader cards that wait pending, a look no other state holds. How: This opens Today at 1,280px and regenerates the list with its longer timers held, so a pending card stays.
@@ -129,6 +133,20 @@ const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The 
 
 
 		}
+
+
+	},
+
+	{ // What: Pick Result Desktop State. Why: Once a picker has run, its pick shows action buttons ("Send to Today", "Re-Roll", and "Done") that exist in no other state. How: This opens Pickers at 1,280px and presses "Pick One" on its first picker.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'pick-result-desktop',
+		tabStr : 'picker',
+		widNum : 1280,
+
+		actFun : picOneFun // What: Pick Result Action Function. Why: The state shows the settled pick and its actions. How: This runs the shared pick helper, which waits for "Send to Today" to enable.
 
 
 	}

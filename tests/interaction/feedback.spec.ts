@@ -16,7 +16,7 @@ import { movProFun   } from '../support/feedback.ts'; // What: Moving Problems F
 import { opeLegFun   } from '../support/states.ts';   // What: Open Legal Function. Why: Each legal page is probed once opened and settled. How: This sizes the viewport, opens the page, and waits for it to be still.
 import { opeStaFun   } from '../support/states.ts';   // What: Open State Function. Why: Each check opens and settles its state first. How: This loads it and waits for it.
 import { REA_STA_ARR } from '../support/states.ts';   // What: Reachable State Array. Why: Controls that show only in states a visitor opens by hand, such as the picker form's step buttons, need those states listed. How: This lists those states, of which the feedback probe takes the ones its toggle rows name.
-import { REG_STA_ARR } from '../support/states.ts';   // What: Regeneration State Array. Why: The loader cards' pending look shows only while a list regenerates. How: This lists the one state that stops partway through.
+import { REG_STA_ARR } from '../support/states.ts';   // What: Regeneration State Array. Why: The loader cards' pending look shows only while a list regenerates. How: This lists the regenerating state, which stops partway through, and the pick result state.
 import { snaEleFun   } from '../support/feedback.ts'; // What: Snapshot Element Function. Why: Each look is recorded with whether each part of it would ease. How: This runs inside the page to read it.
 import { snaProFun   } from '../support/feedback.ts'; // What: Snap Problems Function. Why: A change has to ease rather than snap. How: This turns two snapshots into a problem for each snapped change.
 import { STA_RCD_ARR } from '../support/states.ts';   // What: State Record Array. Why: The shared app states are each checked. How: This lists them.
@@ -78,7 +78,7 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
 
 const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]';                   // What: Control Selector String. Why: The elements a person can press or focus are interactions, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
 const FEE_REA_ARR = [ 'checklist-desktop', 'data-card-conditional-desktop', 'data-card-group-desktop', 'data-card-group-phone', 'picker-form-conditional-desktop', 'picker-form-group-desktop', 'picker-form-group-phone', 'picker-form-items-desktop', 'reminders-log-desktop', 'stats-picker-phone', 'tour-desktop' ]; // What: Feedback Reachable Array. Why: The toggled states of controls that show only once a visitor opens something, such as the picker form's step buttons, exist only in the states that open them. How: This names the reachable states the feedback probe adds.
-const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];                            // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration state.
+const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];                            // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration and pick result states.
 const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                                           // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
 const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                                                // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
 const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr ); // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
@@ -1013,6 +1013,18 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		inaStr : null,
 		selStr : '[class*="touNexBut"]',
 		staArr : [ 'tour-desktop' ]
+
+
+	},
+
+	{ // What: Tour-Disabled Send Button Row. Why: The Pickers tour dims "Send to Today" while it narrates a step before it. How: This flips its data-tour-disabled-active.
+
+
+		actStr : '',
+		attStr : 'data-tour-disabled-active',
+		inaStr : null,
+		selStr : '[class*="picSenBut"]',
+		staArr : [ 'pick-result-desktop' ]
 
 
 	}
