@@ -552,6 +552,50 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 
 
 
+// #region opeCarGroFun
+
+/**
+ * opeCarGroFun = Open Card Group Function
+ *
+ * @summary
+ * Opens the Data tab's first picker card the way the Data card state does,
+ * presses the last group pill in its controls, "New Group", and waits for the
+ * inline name field, so a check reads the field settled. It expects the Data
+ * tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the field shows, with no value.
+ *
+ * @example
+ * ```ts
+ * opeCarGroFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeCarGroFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await EXT_STA_ARR.find( ( staRcdObj ) => staRcdObj.ideStr === 'data-card-desktop' )?.actFun?.( curPagObj ); // What: Data Card Open Call. Why: The card, its sections, and its row open the same way as in the Data card state. How: This runs the Data card desktop state's own action.
+
+
+	const basGroLoc = curPagObj.locator( '[data-element-name-hook~="basGroDiv"]' ); // What: Base Group Locator. Why: The group pills and the field they open live in the card's controls. How: This finds that row.
+
+
+	await basGroLoc.locator( '[data-element-name-hook~="groPilBut"]' ).last().click(); // What: New Group Click. Why: The field opens from the last pill, "New Group". How: This presses it.
+
+	await basGroLoc.locator( 'input[aria-label="Group name"]' ).waitFor(); // What: Field Wait. Why: The checks read the page once the field shows. How: This waits for the new group's name field.
+
+
+}
+
+// #endregion opeCarGroFun
+
+
+
 // #region opeGroFun
 
 /**
@@ -1328,6 +1372,32 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 
 		}
+
+
+	},
+
+	{ // What: Data Card Group Desktop State. Why: The Data card's New Group field opens beside the group pills in the card's controls. How: This opens the Data card state at 1,280px and presses the last group pill, "New Group".
+
+
+		actFun : opeCarGroFun,
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'data-card-group-desktop',
+		tabStr : 'data',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Data Card Group Phone State. Why: The Data card's New Group field opens beside the group pills in the card's controls. How: This opens the Data card state at 375px and presses the last group pill, "New Group".
+
+
+		actFun : opeCarGroFun,
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'data-card-group-phone',
+		tabStr : 'data',
+		widNum : 375
 
 
 	},
