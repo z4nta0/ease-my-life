@@ -120,7 +120,7 @@ function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 
 
 
-	return { // What: Leave Mount Return. Why: The pop-up needs the value to draw, whether it is leaving, and the end handler. How: This returns the live value, else the last one while leaving, else null.
+	return { // What: Leave Mount Return. Why: The pop-up needs the value to draw, whether it is leaving, and the end handler. How: This returns the end handler, the leaving flag, and the value to draw, which is the live value, else the last one while leaving, else null.
 
 
 		onLeaEndFun, // What: On Leave End Function. Why: The pop-up calls this when its leave animation ends. How: This passes the handler declared above straight through.
