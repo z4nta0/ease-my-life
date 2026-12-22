@@ -850,7 +850,7 @@
 
 }
 
-.setNamSpa { /* What: Settings Name Span. Why: The row's name leads it. How: This sets it in bold body text. */
+.setNamSpa { /* What: Settings Name Span. Why: The row's name leads it. How: This sets it in semibold body text. */
 
 
 	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
@@ -1202,7 +1202,7 @@
 
 }
 
-.aboNamSpa { /* What: About Name Span. Why: The app's name leads the block. How: This sets it large and bold. */
+.aboNamSpa { /* What: About Name Span. Why: The app's name leads the block. How: This sets it large and semibold. */
 
 
 	font-size      : var( --fon-siz-p02 );                    /* Font Size Base Plus 2 ~= 19.304px */
@@ -1225,6 +1225,9 @@
 
 
 }
+
+
+/* #region aboLinSpa */
 
 .aboLinSpa { /* What: About Line Span. Why: The creator and source links read as quieter lines. How: This sets them small and muted. */
 
@@ -1270,6 +1273,8 @@
 
 
 }
+
+/* #endregion aboLinSpa */
 
 /* #endregion aboInfDiv */
 
