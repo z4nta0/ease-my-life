@@ -520,10 +520,6 @@ async function askPerFun ( forAskBoo : boolean ) : Promise< boolean > {
 
 
 
-	if ( !STG_NAM_OBJ ) return false; // What: No Storage Guard. Why: There is no persistence request to make at all without the storage layer this file delegates to. How: This returns false immediately when STG_NAM_OBJ itself is unavailable.
-
-
-
 	const askOkaBoo = await STG_NAM_OBJ.reqPerFun(); // What: Ask Okay Boolean. Why: The caller needs to know whether persistence is now actually granted. How: This awaits STG_NAM_OBJ's own reqPerFun call.
 
 

@@ -3460,7 +3460,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-				try { if ( NOT_NAM_OBJ ) Promise.resolve( NOT_NAM_OBJ.genNotFun() ).catch( () => {} ); } // What: Notification Attempt. Why: A failed notification must never break the run, so the call is best-effort. How: This calls NOT_NAM_OBJ.genNotFun(), swallowing any rejection/thrown error.
+				try { Promise.resolve( NOT_NAM_OBJ.genNotFun() ).catch( () => {} ); } // What: Notification Attempt. Why: A failed notification must never break the run, so the call is best-effort. How: This calls NOT_NAM_OBJ.genNotFun(), swallowing any rejection/thrown error.
 
 				catch { } // What: Notification Failure Swallow. Why: A failed notice must never break the generation it follows. How: This intentionally does nothing.
 

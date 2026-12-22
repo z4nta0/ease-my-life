@@ -907,7 +907,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Reduced Motion Note
 
-	const [ redMotBoo, setRedMotBoo ] = React.useState( () => !!( redMotFun && redMotFun() ) ); // What: Reduced Motion Boolean And Setter. Why: Both style-picker sections need to know live whether the OS currently prefers reduced motion. How: This starts from an immediate redMotFun() check, then is kept in sync by the effect below. // Both animation-choice sections are inert while the OS "reduce motion" setting is on: the app skips the pick reveal and the completion celebration entirely. The previews still play on demand (pressing "Preview" is explicit consent), so without this note the choice would look active when it isn't. Tracked live so the note appears/disappears if the OS setting changes mid-session.
+	const [ redMotBoo, setRedMotBoo ] = React.useState( () => redMotFun() ); // What: Reduced Motion Boolean And Setter. Why: Both style-picker sections need to know live whether the OS currently prefers reduced motion. How: This starts from an immediate redMotFun() check, then is kept in sync by the effect below. // Both animation-choice sections are inert while the OS "reduce motion" setting is on: the app skips the pick reveal and the completion celebration entirely. The previews still play on demand (pressing "Preview" is explicit consent), so without this note the choice would look active when it isn't. Tracked live so the note appears/disappears if the OS setting changes mid-session.
 
 
 	React.useEffect( () => { // What: Reduced Motion Listener Effect. Why: redMotBoo needs to update live if the OS setting changes while the app is open, not just reflect its value at mount. How: This subscribes a change listener to the prefers-reduced-motion media query and cleans it up on unmount.
@@ -983,14 +983,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Daily Generator Notifications
 
-	const [ notPerStr, setNotPerStr ] = React.useState( () => ( NOT_NAM_OBJ ? NOT_NAM_OBJ.perCheFun() : 'unsupported' ) ); // What: Notification Permission String And Setter. Why: The notify-me row needs the browser's own current notification permission to decide which of its 3 states to show. How: This starts from an immediate NOT_NAM_OBJ.perCheFun() check, then is kept in sync by the effect below. // Permission is asked from the run-time change gesture: that is the moment the user has shown they care when the generator runs, and a denied prompt can't be re-shown by us.
+	const [ notPerStr, setNotPerStr ] = React.useState( () => NOT_NAM_OBJ.perCheFun() ); // What: Notification Permission String And Setter. Why: The notify-me row needs the browser's own current notification permission to decide which of its 3 states to show. How: This starts from an immediate NOT_NAM_OBJ.perCheFun() check, then is kept in sync by the effect below. // Permission is asked from the run-time change gesture: that is the moment the user has shown they care when the generator runs, and a denied prompt can't be re-shown by us.
 
 
 	React.useEffect( () => { // What: Notification Permission Subscribe Effect. Why: notPerStr needs to update live if permission changes outside this row's own controls, such as via the browser's own site settings. How: This subscribes to NOT_NAM_OBJ's own change notifications and cleans up on unmount.
-
-
-		if ( !NOT_NAM_OBJ ) return; // What: No Notification Support Guard. Why: An environment without notification support at all has nothing to subscribe to. How: This bails out of the effect entirely when NOT_NAM_OBJ is unavailable.
-
 
 
 		return NOT_NAM_OBJ.subAddFun( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); // What: Permission Subscribe Return. Why: This both wires up the live subscription and returns its own unsubscribe function for cleanup. How: This calls NOT_NAM_OBJ.subAddFun with a handler that refreshes notPerStr, returning the subscription's own teardown function directly.
@@ -1028,10 +1024,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const perSetFun = () => { // What: Permission Set Function. Why: A settled prompt has to reach screen reader users too, since the "Enable" button or the chip that replaces it is the only other sign. How: This reads the permission, stores it in notPerStr, and announces a grant or a block when it changed, staying silent for a dismissed prompt or an answer given earlier.
 
 
-		if ( !NOT_NAM_OBJ ) return; // What: No Notification Support Guard. Why: Without notification support there is no permission to read. How: This returns when NOT_NAM_OBJ is unavailable.
-
-
-
 		const nowPerStr = NOT_NAM_OBJ.perCheFun(); // What: Now Permission String. Why: The announcement depends on what the prompt settled on. How: This reads the browser's current permission.
 
 
@@ -1060,14 +1052,14 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		actStoObj.daiTimFun( newTimStr ); // What: Run Time Save Call. Why: This is the actual persisted setting the Daily Generator reads to know when to run. How: This calls actStoObj.daiTimFun with newTimStr.
 
 
-		if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.askOncFun().then( () => perSetFun() ); // What: Ask Once Call. Why: This specific gesture is the one moment this app ever asks for notification permission unprompted. How: This calls NOT_NAM_OBJ.askOncFun, then perSetFun refreshes notPerStr and announces a changed answer once it resolves.
+		NOT_NAM_OBJ.askOncFun().then( () => perSetFun() ); // What: Ask Once Call. Why: This specific gesture is the one moment this app ever asks for notification permission unprompted. How: This calls NOT_NAM_OBJ.askOncFun, then perSetFun refreshes notPerStr and announces a changed answer once it resolves.
 
 
 	};
 
 
 
-	const enaNotFun = () => { if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.reqPerFun().then( () => perSetFun() ); }; // What: Enable Notification Function. Why: The notify-me row's own explicit "Enable" button needs a direct way to (re-)request permission. How: This calls NOT_NAM_OBJ.reqPerFun, then perSetFun refreshes notPerStr and announces the answer once it resolves.
+	const enaNotFun = () => { NOT_NAM_OBJ.reqPerFun().then( () => perSetFun() ); }; // What: Enable Notification Function. Why: The notify-me row's own explicit "Enable" button needs a direct way to (re-)request permission. How: This calls NOT_NAM_OBJ.reqPerFun, then perSetFun refreshes notPerStr and announces the answer once it resolves.
 
 	// #endregion Daily Generator Notifications
 
