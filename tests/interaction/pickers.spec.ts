@@ -23,8 +23,8 @@ import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function.
  *
  * @summary
  * Drives the Pickers tab's flows on real data, such as running "Pick One" and
- * sending the result to Today. Every flow checks the saved state in IndexedDB,
- * and fails on any page or console error.
+ * sending the result to Today. Each flow fails on any page or console error,
+ * and the flows that change data check the saved state in IndexedDB.
  *
  * Sections:
  *  - Constants
