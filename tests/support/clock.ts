@@ -107,7 +107,7 @@ const locTimFun = ( dayIsoStr : string, houValNum : number, minValNum : number =
 
 	const [ yeaValNum, monValNum, dayValNum ] = dayIsoStr.split( '-' ).map( Number ); // What: Year Value Number. Why: The candidate instants are built from the date's parts. How: This splits the ISO date into numbers and keeps the first. // What: Month Value Number. Why: The month is the second part. How: This keeps the second. // What: Day Value Number. Why: The day is the third part. How: This keeps the third.
 
-	const wanTimStr = `${ houValNum }:${ String( minValNum ).padStart( 2, '0' ) }`; // What: Wanted Time String. Why: A candidate instant is checked against the requested time of day. How: This formats it the way HOU_FOR_OBJ does.
+	const wanTimStr = `${ String( houValNum ).padStart( 2, '0' ) }:${ String( minValNum ).padStart( 2, '0' ) }`; // What: Wanted Time String. Why: A candidate instant is checked against the requested time of day. How: This formats it the way HOU_FOR_OBJ does.
 
 
 	for ( const offHouNum of [ 5, 6 ] ) { // What: Offset Loop. Why: Chicago is UTC-5 in daylight saving and UTC-6 otherwise. How: This tries each offset in turn.

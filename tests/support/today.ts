@@ -6,8 +6,9 @@
 import { expect } from '@playwright/test'; // What: Expect. Why: The pick helper waits for the send button to enable. How: This makes the assertion.
 
 
-import type { Page      } from '@playwright/test';             // What: Page. Why: The card finder reads the page it looks on. How: This types its page parameter.
-import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: The done count and the card finder read a saved state. How: This types it.
+import type { Locator   } from '@playwright/test';                 // What: Locator. Why: The card finder returns the card's locator. How: This types the returned card.
+import type { Page      } from '@playwright/test';                 // What: Page. Why: The card finder reads the page it looks on. How: This types its page parameter.
+import type { StaAppTyp } from '../../src/core/data-model.ts';     // What: State App Type. Why: The done count and the card finder read a saved state. How: This types it.
 
 // #endregion Imports
 
@@ -168,7 +169,7 @@ async function picOneFun ( curPagObj : Page ) : Promise< void > {
  *
 */
 
-const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : ( curEntObj : StaAppTyp[ 'today' ][ 'entries' ][ number ] ) => boolean ) => { // What: Unique Card Function. Why: "Skip" and "Re-Roll" need a card tied to a known entry. How: This matches an entry to a card by a name no other card shows.
+const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : ( curEntObj : StaAppTyp[ 'today' ][ 'entries' ][ number ] ) => boolean ) : Promise< { curEntObj : StaAppTyp[ 'today' ][ 'entries' ][ number ], uniCarLoc : Locator } | null > => { // What: Unique Card Function. Why: "Skip" and "Re-Roll" need a card tied to a known entry. How: This matches an entry to a card by a name no other card shows.
 
 
 	const namCouMap = new Map< string, number >(); // What: Name Count Map. Why: Only a unique name identifies a card. How: This counts each shown name.

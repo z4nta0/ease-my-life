@@ -1497,7 +1497,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 	},
 
-	{ // What: Checklist Desktop State. Why: Skipping the Welcome Tour on an empty install leaves the tutorial checklist and its Generate card on Today, which the backup's list never shows. How: This opens an empty install at 1,280px, presses the welcome modal's "I’ll explore myself" button, and waits for the Generate card.
+	{ // What: Checklist Desktop State. Why: Skipping the Welcome Tour on an empty install leaves the tutorial checklist and its Generate card on Today, which the backup's list never shows. How: This opens an empty install at 1,280px, presses the welcome modal's "I'll explore myself" button, and waits for the Generate card.
 
 
 		fixBoo : false,
@@ -1509,7 +1509,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Checklist Desktop Action Function. Why: The state shows the checklist phase the skipped tour leaves. How: This presses the welcome dialog's skip button and waits for the Generate card.
 
 
-			await curPagObj.getByRole( 'dialog' ).first().getByRole( 'button', { name : 'I’ll explore myself' } ).click(); // What: Skip Click Call. Why: The skip button ends the Welcome Tour on the checklist. How: This presses "I’ll explore myself" in the welcome dialog.
+			await curPagObj.getByRole( 'dialog' ).first().getByRole( 'button', { name : 'I’ll explore myself' } ).click(); // What: Skip Click Call. Why: The skip button ends the Welcome Tour on the checklist. How: This presses "I'll explore myself" in the welcome dialog.
 
 			await curPagObj.locator( '[class*="onbCarDiv--generate"]' ).waitFor(); // What: Generate Card Wait. Why: The checks read the page once the card shows. How: This waits for the Generate card.
 
