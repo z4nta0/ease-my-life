@@ -54,7 +54,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
-const CUS_PAY_STR = '<img src=x onerr>';                        // What: Custom Payload String. Why: Markup rendered as HTML would add an image, and the custom theme name field stops at 18 characters, too short for the full payload. How: This is an image tag with a bare attribute, 17 characters long, so the field keeps all of it.
+const CUS_PAY_STR = '<img src=x onerr>';                 // What: Custom Payload String. Why: Markup rendered as HTML would add an image, and the custom theme name field stops at 18 characters, too short for the full payload. How: This is an image tag with a bare attribute, 17 characters long, so the field keeps all of it.
 const INJ_PAY_STR = '<img src=x onerror=__xssRanNum=1>'; // What: Injection Payload String. Why: Markup rendered as HTML would add an image whose failed load runs its handler. How: This is an image tag with an inline error handler, short enough for the picker name field's 40-character limit.
 
 // #endregion Constants
