@@ -237,8 +237,8 @@ const steOkaFun = ( steValNum : number | undefined, thrValNum : number, easMaxNu
 
 
 	const cycCouNum = thrValNum / steValNum;                                      // What: Cycle Count Number. Why: A step is the threshold split into whole cycles. How: This recovers N.
-	const sooCouNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );         // What: Soonest Count Number. Why: The shortest cycle the range allows. How: This rounds threshold / easeMax, at least 1.
-	const latCouNum = Math.max( sooCouNum, Math.round( thrValNum / easMinNum ) ); // What: Latest Count Number. Why: The longest cycle the range allows. How: This rounds threshold / easeMin, at least the soonest.
+	const sooCouNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );         // What: Soonest Count Number. Why: This is the shortest cycle the range allows. How: This rounds threshold / easeMax, at least 1.
+	const latCouNum = Math.max( sooCouNum, Math.round( thrValNum / easMinNum ) ); // What: Latest Count Number. Why: This is the longest cycle the range allows. How: This rounds threshold / easeMin, at least the soonest.
 
 	const aftSooBoo = Math.round( cycCouNum ) >= sooCouNum;                          // What: After Soonest Boolean. Why: The cycle can't be shorter than the range allows. How: This compares N with the soonest count.
 	const befLatBoo = Math.round( cycCouNum ) <= latCouNum;                          // What: Before Latest Boolean. Why: The cycle can't be longer than the range allows. How: This compares N with the latest count.
@@ -339,7 +339,7 @@ const cmpUpdFun = ( expUpdArr : PicUpdTyp[], actUpdArr : PicUpdTyp[], issAddFun 
 	for ( const [ iteIdeStr, expRowObj ] of expUpdMap ) { // What: Expected Row Loop. Why: Every expected row must be staged as expected. How: This checks each one against its actual row.
 
 
-		const actRowObj = actUpdMap.get( iteIdeStr ); // What: Actual Row Object. Why: The staged row for the same item. How: This looks it up.
+		const actRowObj = actUpdMap.get( iteIdeStr ); // What: Actual Row Object. Why: This is the staged row for the same item. How: This looks it up.
 
 
 		if ( !actRowObj ) { issAddFun( `${ labTexStr }: no update staged for item ${ iteIdeStr }` ); continue; } // What: Missing Row Guard. Why: An expected update that wasn't staged is a failure. How: This reports it and moves on.

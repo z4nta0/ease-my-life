@@ -473,7 +473,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: "Skip" can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real "Cancel" control if Edit Mode is on, then calls cloTouFun.
 
 
-				if ( renInpFun() ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking "Skip" is also a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
+				if ( renInpFun() ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too. Clicking "Skip" is also a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
 
 
 

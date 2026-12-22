@@ -428,7 +428,8 @@ function movProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr
  *
  * @example
  * ```ts
- * handle.evaluate(snaEleFun, CON_PRO_ARR) // => [ { durArr, valArr }, ... ]
+ * handle.evaluate(snaEleFun, CON_PRO_ARR)
+ * // => [ { durArr, labStr, valArr }, ... ]
  * ```
  *
 */
