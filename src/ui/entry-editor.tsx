@@ -125,9 +125,8 @@ type EecProTyp = { isaNewBoo? : boolean, iteCouNum? : number, iteDatObj : IteRcd
  *
  * @summary
  * The shared inline editor for a picker item, shared across tabs so each of
- * them edits an item identically: a weight stepper for weighted/dynamic
- * pickers, a cadence range and a Fill or Refill row for ease-up/ease-down,
- * a Boost row for dynamic, an "Active"/"Inactive" toggle, and a
+ * them edits an item identically: the rows its picker's mode calls for (a
+ * weight stepper, for one), an "Active"/"Inactive" toggle, and a
  * confirm-gated "Delete". It shows the caller's own draft copy of the item and
  * reports each change through onPatIteFun, so nothing reaches the real item
  * until "Save" hands the draft to the caller to commit.

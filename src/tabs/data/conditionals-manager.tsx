@@ -4,7 +4,7 @@
 // #region Imports
 
 import cssModObj from './conditionals-manager.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in conditionals-manager.module.css to its hashed module class.
-import React     from 'react';                             // What: React. Why: Every component in this file is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
+import React     from 'react';                             // What: React. Why: Every component in this file is built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
