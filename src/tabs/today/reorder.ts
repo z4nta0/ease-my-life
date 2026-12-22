@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: Timers and inline transitions that wait on a CSS step must match the stylesheet's own --dur-* tokens. How: This returns a duration step's length in milliseconds.
+import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The inline shift transition must match the stylesheet's own --dur-* tokens. How: This returns a duration step's length in milliseconds.
 import { motEasFun } from '../../utils/motion.ts'; // What: Motion Easing Function. Why: An inline transition's curve should match the stylesheet. How: This reads a --mot-*-eas token as a CSS easing string.
 import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Function. Why: A user who prefers reduced motion should see siblings shift at once. How: This is checked when the shift transition is built.
 
