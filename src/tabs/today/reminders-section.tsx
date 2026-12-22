@@ -119,7 +119,6 @@ function InlEdiCom ( { draTasObj, onCloEdiFun, onDelTasFun, onPatTasFun, onSavTa
 
 
 			<SchEdiCom
-				aniExtBoo
 				layVarStr='stacked' // What: Layout Variant String. Why: Today's editor keeps each label above its control, with dividers between fields. How: SchEdiCom's own module applies its stacked layout class.
 				staAppObj={ staAppObj }
 				tasRcdObj={ draTasObj }
@@ -1199,7 +1198,6 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 							<SchEdiCom
-								aniExtBoo
 								layVarStr='stacked' // What: Layout Variant String. Why: Today's editor keeps each label above its control, with dividers between fields. How: SchEdiCom's own module applies its stacked layout class.
 								staAppObj={ staAppObj }
 								tasRcdObj={ draTasObj }

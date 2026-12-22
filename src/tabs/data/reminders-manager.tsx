@@ -1141,7 +1141,6 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 															<SchEdiCom
-																aniExtBoo // What: Animate Extra Boolean. Why: The Data tab's rows should grow and shrink the schedule's extra fields instead of snapping. How: This makes SchEdiCom wrap its once and extra fields in ColDisCom.
 																layVarStr='rows' // What: Layout Variant String. Why: The Data tab lays each field out as its own full-bleed row, matching the picker item editor. How: SchEdiCom's own module applies its rows layout class.
 																staAppObj={ staAppObj }
 																tasRcdObj={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj : curTasObj } // What: Task Record Object. Why: The open row's editor shows its draft, while one still collapsing after a close shows the reminder itself. How: This picks the draft only when it belongs to this row's own reminder.

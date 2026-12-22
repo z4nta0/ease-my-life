@@ -673,7 +673,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 type NotConTyp = { chiEle : React.JSX.Element, nevBoo : boolean }; // What: Note Content Type. Why: The note's paragraph is drawn once, whatever its wording, so the wording and its severity travel together. How: This pairs the paragraph's children with whether it is the red never warning.
 
-type VncProTyp = { kinValStr : string, notIdeStr : string, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Visibility-Note-Component Props Type. Why: The note explains why a reminder won't show today, in one of two placements. How: This types VisNotCom's props.
+type VncProTyp = { kinValStr : string, notIdeStr? : string, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Visibility-Note-Component Props Type. Why: The note explains why a reminder won't show today, in one of two placements. How: This types VisNotCom's props.
 
 // #region VisNotCom
 
@@ -703,7 +703,8 @@ type VncProTyp = { kinValStr : string, notIdeStr : string, staAppObj : StaAppTyp
  *                          'schedule' (the specific schedule subsection).
  * @param props.notIdeStr - Note Identifier String: The DOM ID to assign to
  *                          this note's own live region, so a control above it
- *                          can reference it via aria-describedby.
+ *                          can reference it via aria-describedby. Left out
+ *                          for a copy that is collapsing away.
  * @param props.staAppObj - State App Object: {@link useAppStaFun}
  * @param props.tasRcdObj - Task Record Object: The reminder/task record to
  *                          advise about.
@@ -900,7 +901,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 
-type SecProTyp = { aniExtBoo? : boolean, layVarStr : string, onPatTasFun : ( patValObj : Partial< TasRcdTyp > ) => void, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Schedule-Editor-Component Props Type. Why: The editor shows a draft reminder's schedule in one of two layouts and hands each change back as a patch. How: This types SchEdiCom's props.
+type SecProTyp = { layVarStr : string, onPatTasFun : ( patValObj : Partial< TasRcdTyp > ) => void, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Schedule-Editor-Component Props Type. Why: The editor shows a draft reminder's schedule in one of two layouts and hands each change back as a patch. How: This types SchEdiCom's props.
 
 // #region SchEdiCom
 
@@ -916,10 +917,6 @@ type SecProTyp = { aniExtBoo? : boolean, layVarStr : string, onPatTasFun : ( pat
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.aniExtBoo   - Animate Extra Boolean: Whether the extra-fields
- *                            subsection should animate open/closed via
- *                            ColDisCom, defaulting to false for a context that
- *                            doesn't need it.
  * @param props.layVarStr   - Layout Variant String: Which layout the editor
  *                            renders in, 'stacked' (Today, label above
  *                            control) or 'rows' (the Data tab, one full-bleed
@@ -935,12 +932,12 @@ type SecProTyp = { aniExtBoo? : boolean, layVarStr : string, onPatTasFun : ( pat
  *
  * @example
  * ```tsx
- * SchEdiCom({ aniExtBoo, layVarStr, onPatTasFun, ... }) // => <SchEdiCom />
+ * SchEdiCom({ layVarStr, onPatTasFun, staAppObj, ... }) // => <SchEdiCom />
  * ```
  *
 */
 
-function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTyp ) : React.JSX.Element {
+function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTyp ) : React.JSX.Element {
 
 
 	// #region Last Kind Memory
@@ -979,7 +976,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 	// #region Visibility Note IDs
 
-	const schNotStr = `schVisDiv--${ tasRcdObj.id }`; // What: Schedule Note String. Why: The schedule-subsection VisNotCom instance below needs a stable DOM ID so a control can reference it via aria-describedby. How: This is passed as that instance's own notIdeStr prop.
+	const schNotStr = `schVisDiv--${ tasRcdObj.id }`; // What: Schedule Note String. Why: The schedule-subsection VisNotCom instances below need a stable DOM ID so a control can reference it via aria-describedby. How: This is passed as the live instance's own notIdeStr prop.
 	const repNotStr = `repVisDiv--${ tasRcdObj.id }`; // What: Repeat Note String. Why: The Repeat row's own VisNotCom instance below needs its own distinct DOM ID for the same reason. How: This is passed as that instance's own notIdeStr prop.
 
 	// #endregion Visibility Note IDs
@@ -1009,15 +1006,28 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 	);
 
-	const schNotEle = staAppObj && ( // What: Schedule Note Element. Why: Each repeat kind shows the same schedule-placement advisory once, so it's built once here. How: This renders VisNotCom, gated on kinValStr 'schedule', only while staAppObj was actually passed.
+	const extNotEle = staAppObj && ( // What: Extra Note Element. Why: The extra-fields subsection shows the schedule-placement advisory, and while it collapses away beside the once subsection the two copies must not share one DOM ID. How: This renders VisNotCom, gated on kinValStr 'schedule', only while staAppObj was actually passed, carrying the ID only while repeat isn't 'once'.
 
 
 		<VisNotCom
 			kinValStr='schedule'
-			notIdeStr={ schNotStr }
+			notIdeStr={ tasRcdObj.repeat === 'once' ? undefined : schNotStr } // What: Extra Note ID. Why: While repeat is 'once' this copy is the one collapsing away, and the once subsection's copy holds the ID. How: This passes schNotStr only while repeat isn't 'once'.
 			staAppObj={ staAppObj }
 			tasRcdObj={ tasRcdObj }
-		/> // What: Visibility Note Component. Why: This is the schedule-placement advisory, which shows for a schedule-based cause or a never-showing configuration. How: This passes kinValStr 'schedule' and schNotStr as its own note ID.
+		/> // What: Visibility Note Component. Why: This is the schedule-placement advisory, which shows for a schedule-based cause or a never-showing configuration. How: This passes kinValStr 'schedule' and the conditional note ID.
+
+
+	);
+
+	const oncNotEle = staAppObj && ( // What: Once Note Element. Why: The once subsection shows the schedule-placement advisory, and while it collapses away beside the extra subsection the two copies must not share one DOM ID. How: This renders VisNotCom, gated on kinValStr 'schedule', only while staAppObj was actually passed, carrying the ID only while repeat is 'once'.
+
+
+		<VisNotCom
+			kinValStr='schedule'
+			notIdeStr={ tasRcdObj.repeat === 'once' ? schNotStr : undefined } // What: Once Note ID. Why: While repeat isn't 'once' this copy is the one collapsing away, and the extra subsection's copy holds the ID. How: This passes schNotStr only while repeat is 'once'.
+			staAppObj={ staAppObj }
+			tasRcdObj={ tasRcdObj }
+		/> // What: Visibility Note Component. Why: This is the schedule-placement advisory, which shows for a schedule-based cause or a never-showing configuration. How: This passes kinValStr 'schedule' and the conditional note ID.
 
 
 	);
@@ -1112,7 +1122,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-			{ schNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the same schedule-placement advisory beneath its controls. How: This renders schNotEle, already built once above, directly as a JSX child. */ }
+			{ oncNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the schedule-placement advisory beneath its controls. How: This renders oncNotEle, already built above, directly as a JSX child. */ }
 
 
 		</div>
@@ -1122,7 +1132,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-	const extFieEle = ( () => { // What: Extra Fields Element. Why: Every repeat kind except 'once' has its own extra schedule subsection, computed once as an IIFE and reused by both the animated and plain render paths below. How: This resolves curRepStr, then renders whichever of the 6 conditional blocks below match it.
+	const extFieEle = ( () => { // What: Extra Fields Element. Why: Every repeat kind except 'once' has its own extra schedule subsection, computed once as an IIFE and rendered inside the collapse below. How: This resolves curRepStr, then renders whichever of the 6 conditional blocks below match it.
 
 
 		const curRepStr = tasRcdObj.repeat === 'once' ? lasExtRef.current : tasRcdObj.repeat; // What: Current Repeat String. Why: While collapsing back to 'once', the subsection below should keep showing its last real kind instead of blanking. How: This picks lasExtRef's own remembered kind only while tasRcdObj.repeat is 'once'.
@@ -1188,7 +1198,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						{ schNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the same schedule-placement advisory beneath its controls. How: This renders schNotEle, already built once above, directly as a JSX child. */ }
+						{ extNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the schedule-placement advisory beneath its controls. How: This renders extNotEle, already built above, directly as a JSX child. */ }
 
 
 					</div>
@@ -1234,7 +1244,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						{ schNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the same schedule-placement advisory beneath its controls. How: This renders schNotEle, already built once above, directly as a JSX child. */ }
+						{ extNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the schedule-placement advisory beneath its controls. How: This renders extNotEle, already built above, directly as a JSX child. */ }
 
 
 					</div>
@@ -1335,7 +1345,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						{ schNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the same schedule-placement advisory beneath its controls. How: This renders schNotEle, already built once above, directly as a JSX child. */ }
+						{ extNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the schedule-placement advisory beneath its controls. How: This renders extNotEle, already built above, directly as a JSX child. */ }
 
 
 					</div>
@@ -1453,7 +1463,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						{ schNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the same schedule-placement advisory beneath its controls. How: This renders schNotEle, already built once above, directly as a JSX child. */ }
+						{ extNotEle }{ /* What: Schedule Note Render. Why: This subsection carries the schedule-placement advisory beneath its controls. How: This renders extNotEle, already built above, directly as a JSX child. */ }
 
 
 					</div>
@@ -1481,7 +1491,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 			className={` ${ cssModObj.schEdiDiv }   ${ layVarStr === 'stacked' ? cssModObj.schEdiDivStacked : '' }   ${ layVarStr === 'rows' ? cssModObj.schEdiDivRows : '' } `}
 
 			data-element-name-hook='schEdiDiv'
-		>{ /* What: Schedule Editor Div Element. Why: This is SchEdiCom's own root element, holding the Repeat row and whichever detail subsection currently applies. How: This renders the Repeat row, then the once fields (shown only while repeat is 'once') and the extra fields (hidden while repeat is 'once' only in the animated layout), and its schEdiDivStacked or schEdiDivRows class sets the layout from layVarStr. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Schedule Editor Div Element. Why: This is SchEdiCom's own root element, holding the Repeat row and whichever detail subsection currently applies. How: This renders the Repeat row, then the once fields (shown only while repeat is 'once') and the extra fields (hidden while repeat is 'once'), and its schEdiDivStacked or schEdiDivRows class sets the layout from layVarStr. Its data-element-name-hook is read by help mode. */ }
 
 
 			<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: The Repeat control is its own schedule subsection, always shown regardless of which kind is selected. How: This renders the label block (the "Repeat" label and its live summary), the segmented control, and its own visibility note while staAppObj is passed. */ }
@@ -1549,57 +1559,33 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-			{ aniExtBoo ? ( // What: Animated Once Fields Branch. Why: A caller that opted into animation needs the once-fields subsection to grow/shrink instead of snapping. How: This wraps oncFieEle in ColDisCom, open only while repeat is 'once'.
+			<ColDisCom open={ tasRcdObj.repeat === 'once' }>{ /* What: Collapse Disclosure Component. Why: The once-fields subsection grows and shrinks instead of snapping. How: This wraps oncFieEle, open only while repeat is 'once'. */ }
 
 
-				<ColDisCom open={ tasRcdObj.repeat === 'once' }>{ /* What: Collapse Disclosure Component. Why: A caller that opted into animation needs the once-fields subsection to grow/shrink instead of snapping. How: This wraps oncFieEle, open only while repeat is 'once'. */ }
+				<div
+					className={ cssModObj.remExtDiv }
+
+					data-element-name-hook='remExtDiv'
+				>{ oncFieEle }</div>{ /* What: Reminder Extra Div Element. Why: The once fields share the extra-fields subsection's own fade wrapper. How: This wraps oncFieEle inside the collapse. Its data-element-name-hook is read by the tours. */ }
 
 
-					<div
-						className={ cssModObj.remExtDiv }
-
-						data-element-name-hook='remExtDiv'
-					>{ oncFieEle }</div>{ /* What: Reminder Extra Div Element. Why: The once fields share the extra-fields subsection's own fade wrapper. How: This wraps oncFieEle inside the collapse. Its data-element-name-hook is read by the tours. */ }
-
-
-				</ColDisCom>
-
-
-			) : ( // What: Plain Once Fields Branch. Why: A caller that didn't opt into animation just needs oncFieEle shown or hidden outright. How: This renders oncFieEle directly, with no ColDisCom wrapper, only while repeat is 'once'.
-
-
-				tasRcdObj.repeat === 'once' && oncFieEle // What: Once Fields Check. Why: The one-time fields only belong with a one-time reminder. How: This renders oncFieEle only while the repeat kind is once.
-
-
-			) }
+			</ColDisCom>
 
 
 
-			{ aniExtBoo ? ( // What: Animated Extra Fields Branch. Why: A caller that opted into animation needs the extra-fields subsection to grow/shrink, and to re-key on kind switch so its own internal ColDisCom states reset cleanly. How: This wraps extFieEle in ColDisCom, open whenever repeat isn't 'once', keyed by the remembered last kind while repeat is 'once' and by the real repeat otherwise.
+			<ColDisCom open={ tasRcdObj.repeat !== 'once' }>{ /* What: Collapse Disclosure Component. Why: The extra-fields subsection grows and shrinks instead of snapping. How: This wraps extFieEle, open whenever repeat isn't 'once'. */ }
 
 
-				<ColDisCom open={ tasRcdObj.repeat !== 'once' }>{ /* What: Collapse Disclosure Component. Why: A caller that opted into animation needs the extra-fields subsection to grow/shrink instead of snapping. How: This wraps extFieEle, open whenever repeat isn't 'once'. */ }
+				<div
+					key={ tasRcdObj.repeat === 'once' ? lasExtRef.current : tasRcdObj.repeat } // What: Extra Kind Key. Why: A genuine kind switch should remount the subsection, but collapsing back to 'once' should not. How: This keys on the remembered last kind while repeat is 'once', the real repeat otherwise.
+
+					className={ cssModObj.remExtDiv }
+
+					data-element-name-hook='remExtDiv'
+				>{ extFieEle }</div>{ /* What: Reminder Extra Div Element. Why: The extra-fields subsection needs to re-key on a genuine kind switch, so its own internal ColDisCom states reset cleanly instead of carrying over stale open/closed state. How: This keys on lasExtRef's own remembered kind while collapsing back to 'once', otherwise the task's own real repeat. Its data-element-name-hook is read by the tours. */ }
 
 
-					<div
-						key={ tasRcdObj.repeat === 'once' ? lasExtRef.current : tasRcdObj.repeat } // What: Extra Kind Key. Why: A genuine kind switch should remount the subsection, but collapsing back to 'once' should not. How: This keys on the remembered last kind while repeat is 'once', the real repeat otherwise.
-
-						className={ cssModObj.remExtDiv }
-
-						data-element-name-hook='remExtDiv'
-					>{ extFieEle }</div>{ /* What: Reminder Extra Div Element. Why: The extra-fields subsection needs to re-key on a genuine kind switch, so its own internal ColDisCom states reset cleanly instead of carrying over stale open/closed state. How: This keys on lasExtRef's own remembered kind while collapsing back to 'once', otherwise the task's own real repeat. Its data-element-name-hook is read by the tours. */ }
-
-
-				</ColDisCom>
-
-
-			) : ( // What: Plain Extra Fields Branch. Why: A caller that didn't opt into animation just needs extFieEle rendered outright. How: This renders extFieEle directly, with no ColDisCom wrapper, so its own kind checks keep showing the last non-once kind's fields while repeat is 'once'.
-
-
-				extFieEle
-
-
-			) }
+			</ColDisCom>
 
 
 		</div>
