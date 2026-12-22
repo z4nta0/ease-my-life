@@ -307,7 +307,7 @@
 
 }
 
-.datLinBut { /* What: Date Link Button. Why: The anchor date inside the hint should read as something to click and change. How: This styles a bare button as a bold, underlined accent link, and eases its hover dim, press dim, and focus ring, including the ring's rounded corners. */
+.datLinBut { /* What: Date Link Button. Why: The anchor date inside the hint should read as something to click and change. How: This styles a bare button as a semibold, underlined accent link, and eases its hover dim, press dim, and focus ring, including the ring's rounded corners. */
 
 
 	background                : none;

@@ -14,7 +14,7 @@
 
 
 
-.booValSpa { /* What: Boost Value Span. Why: The accrued boost is a number the user compares at a glance. How: This sets it in bold mono type in the main text color. */
+.booValSpa { /* What: Boost Value Span. Why: The accrued boost is a number the user compares at a glance. How: This sets it in semibold mono type in the main text color. */
 
 
 	color       : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */

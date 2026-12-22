@@ -213,7 +213,7 @@
 
 }
 
-.hetYeaSpa { /* What: Heat Year Span. Why: The showing year reads between its arrows. How: This sets it in bold tabular mono at a minimum width. */
+.hetYeaSpa { /* What: Heat Year Span. Why: The showing year reads between its arrows. How: This sets it in semibold tabular mono at a minimum width. */
 
 
 	font-family          : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
@@ -434,7 +434,7 @@
 
 }
 
-.detDatSpa { /* What: Detail Date Span. Why: The date leads the detail. How: This sets it bold. */
+.detDatSpa { /* What: Detail Date Span. Why: The date leads the detail. How: This sets it semibold. */
 
 
 	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */

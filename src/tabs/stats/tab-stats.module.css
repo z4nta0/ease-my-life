@@ -1014,7 +1014,7 @@
 	text-decoration       : underline;
 	text-decoration-style : dotted;
 	text-underline-offset : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
-	transition            : color var( --dur-tra-m01 ) var( --mot-sta-eas ), font-weight var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */ /* What: Font Weight Note. Why: The chosen unit's bold weight is the state's look itself, with no transform or opacity version of it. How: This eases the weight directly, which reflows only this one inline note link. */
+	transition            : color var( --dur-tra-m01 ) var( --mot-sta-eas ), font-weight var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */ /* What: Font Weight Note. Why: The chosen unit's semibold weight is the state's look itself, with no transform or opacity version of it. How: This eases the weight directly, which reflows only this one inline note link. */
 
 
 }
@@ -1025,7 +1025,7 @@
 
 
 }
-.notLinBut[data-link-select-active] { /* What: Selected Note Link Button. Why: The showing unit should stand out. How: This sets it bold in the accent with a solid underline, keying off data-link-select-active. */
+.notLinBut[data-link-select-active] { /* What: Selected Note Link Button. Why: The showing unit should stand out. How: This sets it semibold in the accent with a solid underline, keying off data-link-select-active. */
 
 
 	color                 : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -1613,7 +1613,7 @@
 
 }
 
-.staNumStr { /* What: Stat Number Strong. Why: The number leads its label. How: This sets it large, bold, and tabular in body color. */
+.staNumStr { /* What: Stat Number Strong. Why: The number leads its label. How: This sets it large, semibold, and tabular in body color. */
 
 
 	color                : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
@@ -1728,7 +1728,7 @@
 
 }
 
-.sumRatSpa { /* What: Summary Rate Span. Why: The fire rate is the row's main number. How: This sets it bold in the accent, right-aligned at a minimum width. */
+.sumRatSpa { /* What: Summary Rate Span. Why: The fire rate is the row's main number. How: This sets it semibold in the accent, right-aligned at a minimum width. */
 
 
 	color                : var( --acc-mai-col );                /* Accent Main Color = oklch( 0.5 0.14 250 ) */

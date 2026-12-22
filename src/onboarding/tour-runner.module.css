@@ -247,7 +247,7 @@
 
 }
 
-.coaTitPar { /* What: Coach Title Paragraph. Why: The step's title leads its explanation. How: This sets it slightly larger and bold above the body. */
+.coaTitPar { /* What: Coach Title Paragraph. Why: The step's title leads its explanation. How: This sets it slightly larger and semibold above the body. */
 
 
 	font-size   : var( --fon-siz-p01 );     /* Font Size Base Plus 1 ~= 14.572px */

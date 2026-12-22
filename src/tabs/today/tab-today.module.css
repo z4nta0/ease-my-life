@@ -380,7 +380,7 @@
 
 
 		color       : var( --acc-sec-col ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ) */
-		font-weight : 600;                  /* What: Streak Count Bold Weight. Why: A heavier weight changes the glyphs themselves, so it has no transform or opacity equivalent. How: This animates font-weight directly, repainting only one short count. */
+		font-weight : 600;                  /* What: Streak Count Semibold Weight. Why: A heavier weight changes the glyphs themselves, so it has no transform or opacity equivalent. How: This animates font-weight directly, repainting only one short count. */
 
 
 	}
@@ -1281,7 +1281,7 @@
 
 /* #region banMesSpa */
 
-.banMesSpa { /* What: Banner Message Span. Why: The banner leads with its icon and message in the accent. How: This lines them up in a bold accent row. */
+.banMesSpa { /* What: Banner Message Span. Why: The banner leads with its icon and message in the accent. How: This lines them up in a semibold accent row. */
 
 
 	align-items : center;

@@ -286,7 +286,7 @@
 
 }
 
-.aniPicSpa { /* What: Animation Pick Span. Why: Before "Preview" is pressed, the stage shows the picked name on its own. How: This sets it in bold accent mono text. */
+.aniPicSpa { /* What: Animation Pick Span. Why: Before "Preview" is pressed, the stage shows the picked name on its own. How: This sets it in semibold accent mono text. */
 
 
 	color       : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
