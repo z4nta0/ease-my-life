@@ -229,7 +229,7 @@
 /* #endregion yeaNavDiv */
 
 
-.staEmpDiv { /* What: Stat Empty Div. Why: A heatmap with no active day says so quietly. How: This sets muted text with a little padding. */
+.staEmpDiv { /* What: Stats Empty Div. Why: A heatmap with no active day says so quietly. How: This sets muted text with a little padding. */
 
 
 	color     : var( --tex-mut-col );                      /* Text Muted Color = oklch( 0.5 0.012 250 ) */
