@@ -447,7 +447,7 @@ function OnbCarCom ( { carTitStr, children, className, expTexStr, icoNamStr, nee
 
 
 
-type RgcProTyp = { donCouNum : number, groNamStr : string, isaActBoo : boolean, isaRemBoo? : boolean, onJumGroFun : () => void, totCouNum : number }; // What: Rail-Group-Component Props Type. Why: Each rail entry names its block, its counts, whether it is the block in view, and what a press does. How: This types RaiGroCom's props, with the Reminders styling flag optional.
+type RgcProTyp = { donCouNum : number, groNamStr : string, isaActBoo : boolean, onJumGroFun : () => void, totCouNum : number }; // What: Rail-Group-Component Props Type. Why: Each rail entry names its block, its counts, whether it is the block in view, and what a press does. How: This types RaiGroCom's props.
 
 // #region RaiGroCom
 
@@ -456,9 +456,8 @@ type RgcProTyp = { donCouNum : number, groNamStr : string, isaActBoo : boolean, 
  *
  * @summary
  * Renders one entry of the Today tab's group rail: a list item holding a
- * button with the block's name and its done and total counts. The Reminders
- * entry carries one extra class, and the entry for the block in view is
- * marked active. It holds no state.
+ * button with the block's name and its done and total counts. The entry for
+ * the block in view is marked active. It holds no state.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -467,8 +466,6 @@ type RgcProTyp = { donCouNum : number, groNamStr : string, isaActBoo : boolean, 
  * @param props.groNamStr   - Group Name String: The block's visible label.
  * @param props.isaActBoo   - Is-An Active Boolean: Whether this entry is the
  *                            block in view.
- * @param props.isaRemBoo   - Is-A Reminders Boolean: Whether the entry also
- *                            carries the Reminders class, omitted for none.
  * @param props.onJumGroFun - On Jump Group Function: Called when the entry
  *                            is pressed, to scroll to its block.
  * @param props.totCouNum   - Total Count Number: How many items the block
@@ -483,7 +480,7 @@ type RgcProTyp = { donCouNum : number, groNamStr : string, isaActBoo : boolean, 
  *
 */
 
-function RaiGroCom ( { donCouNum, groNamStr, isaActBoo, isaRemBoo, onJumGroFun, totCouNum } : RgcProTyp ) : React.JSX.Element {
+function RaiGroCom ( { donCouNum, groNamStr, isaActBoo, onJumGroFun, totCouNum } : RgcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -493,7 +490,7 @@ function RaiGroCom ( { donCouNum, groNamStr, isaActBoo, isaRemBoo, onJumGroFun, 
 
 
 			<button
-				className={ isaRemBoo ? ` ${ cssModObj.raiGroBut }   ${ cssModObj.raiGroButReminders } ` : cssModObj.raiGroBut } // What: Rail Group Class Choice. Why: Only the Reminders entry carries the extra Reminders class. How: This adds raiGroButReminders to raiGroBut when isaRemBoo is set.
+				className={ cssModObj.raiGroBut }
 
 				data-rail-select-active={ isaActBoo || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
 
@@ -4440,11 +4437,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											donCouNum={ visDonNum + tasDonNum }
 											groNamStr='Reminders'
 											isaActBoo={ actGroStr === '__reminders' }
-											isaRemBoo
 											totCouNum={ dueTasArr.length + tasCarNum }
 
 											onJumGroFun={ () => jumGroFun( '__reminders' ) }
-										/> // What: Rail Group Component. Why: The Reminders block always gets its own rail entry, carrying the Reminders class. How: This renders one rail entry through the shared component.
+										/> // What: Rail Group Component. Why: The Reminders block always gets its own rail entry. How: This renders one rail entry through the shared component.
 
 
 									);
