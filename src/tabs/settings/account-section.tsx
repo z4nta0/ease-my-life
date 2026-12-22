@@ -299,6 +299,8 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	const [ linSenStr, setLinSenStr ] = React.useState( '' );    // What: Link Sent String And Setter. Why: After sending, the section says where the link went. How: This holds that address.
 	const [ pasUrlStr, setPasUrlStr ] = React.useState( '' );    // What: Pasted URL String And Setter. Why: The paste field is controlled. How: This holds its text.
 
+	const linSenRef = React.useRef( '' ); // What: Link Sent Reference. Why: A send that resolves later must compare against the address confirmed now, not the one its render saw. How: This mirrors linSenStr, set whenever a sent address is kept.
+
 	const accUsrObj = accSynObj.accUsrObj; // What: Account User Object. Why: Most rows depend on who is signed in. How: This reads the account.
 
 	// #endregion Form State
@@ -321,7 +323,25 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 		const senAdrStr = emaAdrStr.trim(); // What: Sent Address String. Why: The confirmation names the address as sent, even if the field changes meanwhile. How: This keeps it.
 
 
-		void accSynObj.senLinFun( senAdrStr ).then( ( senOkaBoo ) => { if ( senOkaBoo ) setLinSenStr( senAdrStr ); } ); // What: Link Send Call. Why: The section confirms only a link that went out. How: This sends it and keeps the address once it's sent.
+		void accSynObj.senLinFun( senAdrStr ).then( ( senOkaBoo ) => { // What: Link Send Call. Why: The section confirms only a link that went out. How: This sends it and keeps the address once it's sent.
+
+
+			if ( !senOkaBoo ) return; // What: Unsent Guard. Why: A link that didn't go out is confirmed nowhere. How: This returns.
+
+
+
+			const repSenBoo = linSenRef.current === senAdrStr; // What: Repeat Send Boolean. Why: A repeat send to the confirmed address leaves the status paragraph's text unchanged, so it announces nothing. How: This is true when the address equals the one already confirmed.
+
+			linSenRef.current = senAdrStr; // What: Sent Address Reference Write. Why: The next send compares against this address. How: This stores it.
+
+			setLinSenStr( senAdrStr ); // What: Link Sent Set Call. Why: The section says where the link went. How: This keeps the address.
+
+
+
+			if ( repSenBoo ) annStaFun( `Sign-in link sent to ${ senAdrStr }.` ); // What: Repeat Send Announce Call. Why: A repeat send must still reach screen reader users. How: This announces the same sentence the status paragraph shows, only for a repeat.
+
+
+		} );
 
 
 	};
