@@ -350,17 +350,17 @@ type EasStaTyp = Record< string, { activeItemId : string | null, charge : number
  * picLogFun = Pick Log Function
  *
  * @summary
- * Builds about 1 year of per-pick history (Stats reads this directly,
- * not an aggregate). For each past day, every scheduled picker
+ * Builds about 1 year of per-pick history (Stats reads this directly, not an
+ * aggregate). For each past day, each scheduled picker with an eligible item
  * contributes one pick (its own weighted choice), marked done with a
- * high-but-imperfect probability. A sprinkling of fully "off" days
- * breaks up streaks so they read honestly; the most recent 10 days are
- * forced active so the headline streak (about 11) holds. Ease Down
- * pickers are handled separately below: an item, once chosen, stays
- * picked every run and decays until its own charge hits 0 (a completed
- * depletion streak, flagged depletedEnd), at which point a new item is
- * chosen. A few streaks are abandoned early (no depletedEnd) to prove
- * Stats' own "Spent" count only tallies completed cycles.
+ * high-but-imperfect probability. A sprinkling of fully "off" days breaks up
+ * streaks so they read honestly; the most recent 10 days are forced active so
+ * the headline streak (about 11) holds. Ease Down pickers are handled
+ * separately below: an item, once chosen, stays picked every run and decays
+ * until its own charge hits 0 (a completed depletion streak, flagged
+ * depletedEnd), at which point a new item is chosen. A few streaks are
+ * abandoned early (no depletedEnd) to prove Stats' own "Spent" count only
+ * tallies completed cycles.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -727,7 +727,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-	return { easStaObj : easStaObj, hisRowArr : picRowArr }; // What: Pick Log Return. Why: The caller (scripts/build-onboarding-stats.mts) needs both the generated rows and every Ease Down picker's own final state at once. How: This returns picRowArr and easStaObj under their own external contract key names.
+	return { easStaObj : easStaObj, hisRowArr : picRowArr }; // What: Pick Log Return. Why: The caller needs both the generated rows and every Ease Down picker's own final state at once. How: This returns picRowArr and easStaObj under their own external contract key names.
 
 
 }
@@ -746,7 +746,7 @@ const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the one names
 	buiCleFun   : buiCleFun,   // What: Build Clean Function. Why: A brand-new install, and a hard reset, both need this fresh empty-state shape rather than any sample data. How: This exports buiCleFun under its own matching name.
 	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: A mode's display label and explanatory hint text are read from this one shared table. How: This exports MOD_DEF_OBJ under its own matching name.
 	modLabFun   : modLabFun,   // What: Mode Label Function. Why: A mode label lookup needs one fallback to the raw key for an unknown mode. How: This exports modLabFun under its own matching name.
-	picLogFun   : picLogFun    // What: Pick Log Function. Why: scripts/build-onboarding-stats.mts reuses this exact simulation to precompute the Welcome Tour's own sample history offline. How: This exports picLogFun under its own matching name.
+	picLogFun   : picLogFun    // What: Pick Log Function. Why: The pick-history simulation is shared so sample history can be built outside the app's own screens. How: This exports picLogFun under its own matching name.
 
 
 };
