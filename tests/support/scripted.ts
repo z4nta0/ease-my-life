@@ -351,7 +351,7 @@ function stoInfFun () : StoInfTyp | null {
 
 	const actCurEle = document.activeElement as HTMLElement | null; // What: Active Current Element. Why: The stop is whatever holds focus after the press. How: This reads the focused element. // What: Type Assertion Note. Why: activeElement types as Element, which has no blur or focus. How: Every element that can hold focus in this app is an HTMLElement.
 
-	const actBodBoo = actCurEle === document.body || actCurEle === document.documentElement; // What: Active Body Boolean. Why: Focus resting on the body, or in Firefox on the root a state's opener focused to reset the Tab start, means no stop holds it. How: This compares the focused element with the body and the root.
+	const actBodBoo = actCurEle === document.body || actCurEle === document.documentElement; // What: Active Body Boolean. Why: Focus resting on the body, or on the root, which a state's opener focused to reset the Tab start and which Firefox and WebKit leave it on, means no stop holds it. How: This compares the focused element with the body and the root.
 	const actMisBoo = !actCurEle;                                                            // What: Active Missing Boolean. Why: Some engines report no focused element at all once focus leaves. How: This is true when there is none.
 	const docBluBoo = !document.hasFocus();                                                  // What: Document Blurred Boolean. Why: Focus can leave for the browser's own interface. How: This is true when the document no longer has focus.
 

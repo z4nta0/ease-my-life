@@ -86,7 +86,7 @@ const admPosFun = ( adrPatStr : string, posBodObj : object ) : Promise< AdmRepTy
 		method  : 'POST'                       // What: Request Method. Why: The admin API takes its input in a post. How: This posts.
 
 
-	} ).then( ( resCurObj ) => resCurObj.json() );
+	} ).then( ( resCurObj ) => resCurObj.json() ); // What: Reply JSON Parse. Why: The caller reads the emulator's reply as an object. How: This parses the response body as JSON.
 
 
 };
