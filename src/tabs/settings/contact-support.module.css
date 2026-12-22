@@ -314,7 +314,7 @@
 
 /* #region supFooDiv */
 
-.supFooDiv { /* What: Support Footer Div. Why: The actions sit on the right, with any note pushed to the left, below a divider. How: This lays them out in a wrapping, right-aligned row under a hairline border, which holds the buttons on one line at 320px wide and wider, wraps onto two lines at about 375px wide and below with the validation message, and always wraps with the longer failure message. */
+.supFooDiv { /* What: Support Footer Div. Why: The actions sit on the right, with any note pushed to the left, below a divider. How: This lays them out in a wrapping, right-aligned row under a hairline border, which holds the buttons on one line at 320px wide and wider, wraps onto two lines at about 375px wide and below with the validation message, and with the longer failure message wraps at about 560px wide and below and again at about 800px wide and above, fitting on one line only in between. */
 
 
 	align-items     : center;
