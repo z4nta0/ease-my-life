@@ -325,10 +325,10 @@ const PRE_PIC_STR = ONB_EXA_OBJ.id; // What: Preselect Picker String. Why: The S
  *
  * @summary
  * Target and description catalog for the Settings page's own interior
- * elements, same shape/reasoning as PIC_TAR_OBJ above. One step per
- * covered section, each a fixed-content reference blurb (no interaction to
- * drive, unlike the Pickers tour), so GuiTouCom's own scroll-into-view
- * reaches each target without any runFun staging.
+ * elements; it has the same shape and reasoning as PIC_TAR_OBJ above. One
+ * step per covered section, each a fixed-content reference blurb (no
+ * interaction to drive, unlike the Pickers tour), so GuiTouCom's own
+ * scroll-into-view reaches each target without any runFun staging.
  *
  * 2 of these fields carry the exact same boilerplate What/Why/How
  * wherever they appear, so none of the entries below repeat it on
@@ -545,9 +545,9 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
  * @summary
  * Target and description catalog for the Today page's own interior
  * elements (as opposed to NAV_TAR_OBJ, which only covers the nav bar
- * buttons), same shape/reasoning as PIC_TAR_OBJ above. Kept here
- * rather than in onboarding/targets.tsx, since nothing outside this
- * file reads it.
+ * buttons); it has the same shape and reasoning as PIC_TAR_OBJ above. Kept
+ * here rather than in onboarding/targets.tsx, since nothing outside this file
+ * reads it.
  *
  * 2 of these fields carry the exact same boilerplate What/Why/How
  * wherever they appear, so none of the entries below repeat it on
@@ -855,10 +855,10 @@ const renInpFun = () : HTMLInputElement | null => document.querySelector< HTMLIn
  * Steps beyond Step 1 (the nav-highlight every page tour shares, see buiTs1Fun
  * above), keyed by page tour ID, empty for any other page ID. Advancing past
  * the last step here falls through GuiTouCom's own "ran off the end" safety
- * net into onSkiTouFun, same as every other mini-tour behaved before its own
- * final "Done" step existed. A function of `actStoObj` (built fresh per
- * render, like buiTs1Fun), not a static object: the Today branch's own last
- * step needs to call actStoObj.renTouFun directly (see forNamFun above).
+ * net into onSkiTouFun; every other mini-tour behaved the same way before
+ * its own final "Done" step existed. A function of `actStoObj` (built fresh
+ * per render, like buiTs1Fun), not a static object: the Today branch's own
+ * last step needs to call actStoObj.renTouFun directly (see forNamFun above).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -951,7 +951,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 				advSelStr : PIC_TAR_OBJ.atlObj.cliSelStr, // What: Advance Selector String. Why: This step must hold until the pick actually resolves, not until the next step's own target merely exists. How: GuiTouCom polls for this selector before advancing past this step. "Pick One" kicks off the multi-second spin animation, so its result (the atlObj step's own target) isn't ready the instant the click fires. This stays on this step's own already-resolved coach/highlight for the whole wait instead of advancing into a blank "not found yet" dim. Polls for picSenBut specifically (atlObj's own cliSelStr, not its selStr), since picRunDiv itself (that step's own selStr) already exists the whole time, spin animation included, so polling for that would advance immediately instead of waiting for the pick to actually resolve.
 				bacBoo    : true,                         // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-				catBoo    : true,                         // What: Coach-At-Top Boolean. Why: picRunDiv can run taller than a short viewport even before this step's own click. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. picRunDiv (stage + actions) can run taller than a short viewport on its own, before "Re-Roll"/"Done" even render alongside it, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step below. Confirmed live: without this, the coach overlapped the real "Pick One" button on an iPhone SE-sized viewport.
+				catBoo    : true,                         // What: Coach-At-Top Boolean. Why: picRunDiv can run taller than a short viewport even before this step's own click. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. picRunDiv (stage + actions) can run taller than a short viewport on its own, before "Re-Roll"/"Done" even render alongside it. This is the same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step below. Confirmed live: without this, the coach overlapped the real "Pick One" button on an iPhone SE-sized viewport.
 				cirBoo    : true,                         // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 				priStr    : 'Next',                       // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr    : 'picker'                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -980,7 +980,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				...PIC_TAR_OBJ.pivObj, // What: Picker Items Target Spread. Why: This step reuses the Pickers catalog's own pivObj entry as its base selector/copy. How: This spreads PIC_TAR_OBJ.pivObj before this step's own navigation flags.
 
 				bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-				catBoo : true,    // What: Coach-At-Top Boolean. Why: pooIteDiv grows with the picker's own item count and can run well past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. pooIteDiv grows with the picker's own item count and can run way past a short viewport's height, same reasoning as mpgObj above.
+				catBoo : true,    // What: Coach-At-Top Boolean. Why: pooIteDiv grows with the picker's own item count and can run well past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. pooIteDiv grows with the picker's own item count and can run way past a short viewport's height. This is the same reasoning as mpgObj above.
 				priStr : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr : 'picker' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -1067,7 +1067,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				...STA_TAR_OBJ.hemObj, // What: Heat-Map Target Spread. Why: This step reuses the Stats catalog's own hemObj entry as its base selector/copy. How: This spreads STA_TAR_OBJ.hemObj before this step's own navigation flags.
 
 				bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-				catBoo : true,    // What: Coach-At-Top Boolean. Why: The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport's height, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step and this tour's own pbvObj step below. Confirmed live: without this, the coach overlapped the top of the heatmap on an iPhone SE-sized viewport.
+				catBoo : true,    // What: Coach-At-Top Boolean. Why: The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport's height. This is the same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step and this tour's own pbvObj step below. Confirmed live: without this, the coach overlapped the top of the heatmap on an iPhone SE-sized viewport.
 				priStr : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr : 'stats', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -1091,7 +1091,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				...STA_TAR_OBJ.pbvObj, // What: Picker Breakdown Target Spread. Why: This step reuses the Stats catalog's own pbvObj entry as its base selector/copy. How: This spreads STA_TAR_OBJ.pbvObj before this step's own navigation flags.
 
 				bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-				catBoo : true,   // What: Coach-At-Top Boolean. Why: The breCarDiv card lists every item in the picker's pool and can run past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The breCarDiv card lists every item in the picker's pool and can run well past a short viewport's height, same as the hemObj step just above. Confirmed live: without this, the coach clipped the top of its own body text and overlapped the card on an iPhone SE-sized viewport.
+				catBoo : true,   // What: Coach-At-Top Boolean. Why: The breCarDiv card lists every item in the picker's pool and can run past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The breCarDiv card lists every item in the picker's pool and can run well past a short viewport's height; this is the same as the hemObj step just above. Confirmed live: without this, the coach clipped the top of its own body text and overlapped the card on an iPhone SE-sized viewport.
 				priStr : 'Done', // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				resBoo : false,  // What: Resumable Boolean. Why: This step's own target only exists because the hemObj step's own runFun already selected a scope, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false. `scoValStr` (tab-stats.tsx's own local useState, choosing which picker is active) is not persisted: a reload always lands back at 'all', so this step's own target wouldn't exist to resume into even though the real sample picker itself stays unhidden (a real, persisted field) across the reload. A reload mid this step falls back to the hemObj step, which is always safe to land on and re-runs the selection on its own next "Next" click.
 				tabStr : 'stats' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
