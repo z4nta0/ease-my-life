@@ -1818,7 +1818,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const othGroArr = [ ...new Set( curStaObj.pickers.filter( ( curPicObj ) => curPicObj.group && curPicObj.group !== oldNamStr ).map( ( curPicObj ) => curPicObj.group ) ) ]; // What: Other Group Array. Why: The normalizer needs every other existing group name to detect a same-name collision (a merge). How: This collects the distinct group of every picker not already in oldNamStr.
-			const nexNamStr = ( norGroFun && norGroFun( rawNamStr, othGroArr ) ) || String( rawNamStr || '' ).trim();                                                                  // What: Next Name String. Why: The normalizer both tidies rawNamStr and reuses an existing collision's own exact casing. How: This calls norGroFun with othGroArr, else falls back to a plain trim.
+			const nexNamStr = norGroFun( rawNamStr, othGroArr ) || String( rawNamStr || '' ).trim();                                                                                   // What: Next Name String. Why: The normalizer both tidies rawNamStr and reuses an existing collision's own exact casing. How: This calls norGroFun with othGroArr, falling back to a plain trim when it returns nothing.
 
 
 			if ( !nexNamStr || nexNamStr === oldNamStr ) return curStaObj; // What: No-Op Guard. Why: An empty result, or a name that didn't actually change, has nothing to rename. How: This returns curStaObj unchanged when either holds.
@@ -1864,7 +1864,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		renTouFun : ( rawNamStr ) => setAppStaObj( ( curStaObj ) => { // What: Rename Tours Function. Why: Page Tours has no pickers to rewrite (unlike renGroFun), just a label swap, so this writes the tidied name with no merge; it expects a name that doesn't collide with an existing group. How: This normalizes rawNamStr and writes it onto onboarding.pageToursName.
 
 
-			const nexNamStr = ( norGroFun && norGroFun( rawNamStr ) ) || String( rawNamStr || '' ).trim(); // What: Next Name String. Why: The write below needs a tidied, real name. How: This calls norGroFun, else falls back to a plain trim.
+			const nexNamStr = norGroFun( rawNamStr ) || String( rawNamStr || '' ).trim(); // What: Next Name String. Why: The write below needs a tidied, real name. How: This calls norGroFun, falling back to a plain trim when it returns nothing.
 
 
 			if ( !nexNamStr ) return curStaObj; // What: Empty-Name Guard. Why: An empty result has nothing meaningful to write. How: This returns curStaObj unchanged when nexNamStr is falsy.
@@ -3341,7 +3341,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const sibNamArr = curStaObj.pickers.filter( ( curPicObj ) => curPicObj.id !== picIdeStr ).map( ( curPicObj ) => curPicObj.name ); // What: Sibling Name Array. Why: A picker name only needs to be unique among every other picker. How: This filters curStaObj.pickers to every picker but the one being renamed, then maps to their own names.
-			const tidNamStr = ( norPicFun && norPicFun( newNamStr ) ) || newNamStr;                                                           // What: Tidied Name String. Why: The name must be normalized to Title Case before the collision check below. How: This calls norPicFun when available, else falls back to newNamStr.
+			const tidNamStr = norPicFun( newNamStr ) || newNamStr;                                                                            // What: Tidied Name String. Why: The name must be normalized to Title Case before the collision check below. How: This calls norPicFun, falling back to newNamStr when it returns nothing.
 			const uniNamStr = uniNamFun( tidNamStr, sibNamArr );                                                                              // What: Unique Name String. Why: The write below needs the actual de-duplicated name to apply. How: This calls uniNamFun with tidNamStr and sibNamArr.
 
 

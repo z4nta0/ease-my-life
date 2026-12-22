@@ -289,10 +289,6 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 		const reaStaFun = () => { // What: Read Status Function. Why: This centralizes the actual status read so both the immediate call and the PWA-subscribe handler share the same logic. How: This calls STG_NAM_OBJ.staRepFun() and writes the result into stoStaObj, but only while still mounted.
 
 
-			if ( !STG_NAM_OBJ ) return; // What: No Storage Guard. Why: An environment somehow missing the storage layer entirely has nothing to read. How: This bails out early when STG_NAM_OBJ is unavailable.
-
-
-
 			STG_NAM_OBJ.staRepFun().then( ( staResObj ) => { if ( mouAliBoo ) setStoStaObj( staResObj ); } ); // What: Status Read Call. Why: This is the actual async read of where/how data is currently stored. How: This resolves STG_NAM_OBJ.staRepFun() and writes its result into stoStaObj, guarded by mouAliBoo.
 
 
@@ -313,19 +309,17 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 		};
 
 
-		const pwaOffFun = PWA_NAM_OBJ // What: Progressive-Web-App Off Function. Why: The subscription needs its own unsubscribe function kept for cleanup. How: This subscribes onPwaChaFun to PWA_NAM_OBJ's own change notifications, or holds null when PWA_NAM_OBJ is unavailable.
-			? PWA_NAM_OBJ.subscribe( onPwaChaFun ) // What: Subscribe Branch. Why: The PWA layer is available to listen to. How: This keeps PWA_NAM_OBJ's own returned unsubscribe function.
-			: null;                                // What: Unavailable Branch. Why: There is nothing to subscribe to without a PWA layer. How: This holds null, checked in the cleanup below.
+		const pwaOffFun = PWA_NAM_OBJ.subscribe( onPwaChaFun ); // What: Progressive-Web-App Off Function. Why: The subscription needs its own unsubscribe function kept for cleanup. How: This subscribes onPwaChaFun to PWA_NAM_OBJ's own change notifications and keeps the unsubscribe function subscribe returns.
 
 
 
-		return () => { // What: Effect Cleanup Function. Why: Both the alive flag and the PWA subscription must be torn down together on unmount. How: This flips mouAliBoo false and calls pwaOffFun, if one was actually created.
+		return () => { // What: Effect Cleanup Function. Why: Both the alive flag and the PWA subscription must be torn down together on unmount. How: This flips mouAliBoo false and calls pwaOffFun.
 
 
 			mouAliBoo = false; // What: Mount Alive Clear. Why: A status read still in flight must not write state after unmount. How: This flips mouAliBoo false, checked before every write.
 
 
-			if ( pwaOffFun ) pwaOffFun(); // What: Progressive-Web-App Unsubscribe Call. Why: The subscription must not outlive this component. How: This calls pwaOffFun whenever one was actually created.
+			pwaOffFun(); // What: Progressive-Web-App Unsubscribe Call. Why: The subscription must not outlive this component. How: This calls pwaOffFun.
 
 
 		};
@@ -339,11 +333,11 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 	// #region App Installation State
 
-	const isaStaBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.isaStaFun() );                                   // What: Is-A Standalone Boolean. Why: Several install-related rows below need to know whether the app is already running installed/standalone. How: This calls PWA_NAM_OBJ.isaStaFun(), guarded against PWA_NAM_OBJ itself being unavailable.
-	const canInsBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.canInsFun() );                                   // What: Can Install Boolean. Why: The "Install app" button itself should only render while an install prompt is actually available. How: This calls PWA_NAM_OBJ.canInsFun(), guarded against PWA_NAM_OBJ itself being unavailable.
-	const iosInsBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.isaIosBoo && !isaStaBoo );                       // What: iOS Install Boolean. Why: iOS/iPadOS need their own "Add to Home Screen" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaIosBoo and the app is not already standalone.
-	const macInsBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.isaMacBoo && !isaStaBoo );                       // What: Mac Install Boolean. Why: macOS Safari needs its own "Add to Dock" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaMacBoo and the app is not already standalone.
-	const insStaStr = ( PWA_NAM_OBJ && PWA_NAM_OBJ.insStaFun ) ? PWA_NAM_OBJ.insStaFun() : 'pending'; // What: Install State String. Why: The Data Control section's own install-related messaging branches on this exact value. How: This calls PWA_NAM_OBJ.insStaFun(), falling back to 'pending' when that method itself is unavailable. // Feature-detected rather than named-browser: 'unsupported' means no install prompt exists, and 'pending' means support isn't known yet.
+	const isaStaBoo = PWA_NAM_OBJ.isaStaFun();             // What: Is-A Standalone Boolean. Why: Several install-related rows below need to know whether the app is already running installed/standalone. How: This calls PWA_NAM_OBJ.isaStaFun().
+	const canInsBoo = PWA_NAM_OBJ.canInsFun();             // What: Can Install Boolean. Why: The "Install app" button itself should only render while an install prompt is actually available. How: This calls PWA_NAM_OBJ.canInsFun().
+	const iosInsBoo = PWA_NAM_OBJ.isaIosBoo && !isaStaBoo; // What: iOS Install Boolean. Why: iOS/iPadOS need their own "Add to Home Screen" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaIosBoo and the app is not already standalone.
+	const macInsBoo = PWA_NAM_OBJ.isaMacBoo && !isaStaBoo; // What: Mac Install Boolean. Why: macOS Safari needs its own "Add to Dock" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaMacBoo and the app is not already standalone.
+	const insStaStr = PWA_NAM_OBJ.insStaFun();             // What: Install State String. Why: The Data Control section's own install-related messaging branches on this exact value. How: This calls PWA_NAM_OBJ.insStaFun(). // Feature-detected rather than named-browser: 'unsupported' means no install prompt exists, and 'pending' means support isn't known yet.
 
 	// #endregion App Installation State
 
@@ -377,7 +371,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 			: { okaBoo : false, texStr : 'The browser declined for now. Installing the app is the surest way to get it.' } ); // What: Declined Branch. Why: A declined grant should point at the surer alternative. How: This sets a message suggesting installing the app instead.
 
 
-		if ( STG_NAM_OBJ ) STG_NAM_OBJ.staRepFun().then( setStoStaObj ); // What: Storage Status Refresh Call. Why: A persistence grant is itself a change the storage row's own status should immediately reflect. How: This re-reads STG_NAM_OBJ.staRepFun() and writes the result straight into stoStaObj.
+		STG_NAM_OBJ.staRepFun().then( setStoStaObj ); // What: Storage Status Refresh Call. Why: A persistence grant is itself a change the storage row's own status should immediately reflect. How: This re-reads STG_NAM_OBJ.staRepFun() and writes the result straight into stoStaObj.
 
 
 	};
@@ -602,19 +596,13 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 
-		try { // What: Persisted Read Try. Why: Reading the persisted state can fail (a broken IDB, a missing storage layer). How: This wraps the read so the catch below can fall back to in-memory state.
+		try { // What: Persisted Read Try. Why: Reading the persisted state can fail (a broken IDB). How: This wraps the read so the catch below can fall back to in-memory state.
 
 
-			if ( STG_NAM_OBJ && STG_NAM_OBJ.reaPerFun ) { // What: Storage Reader Check. Why: The persisted read only exists when the storage layer does. How: This runs the read only while STG_NAM_OBJ.reaPerFun is available.
+			const perStaObj = await STG_NAM_OBJ.reaPerFun(); // What: Persisted State Object. Why: The real persisted pick log may be longer than whatever this session's in-memory state currently holds. How: This awaits STG_NAM_OBJ's own reaPerFun() call.
 
 
-				const perStaObj = await STG_NAM_OBJ.reaPerFun(); // What: Persisted State Object. Why: The real persisted pick log may be longer than whatever this session's in-memory state currently holds. How: This awaits STG_NAM_OBJ's own reaPerFun() call.
-
-
-				if ( perStaObj && Array.isArray( perStaObj.pickLog ) && perStaObj.pickLog.length > ( staAppObj.pickLog || [] ).length ) expPayObj = { ...staAppObj, pickLog : perStaObj.pickLog }; // What: Fresher Pick Log Swap. Why: Only an actually-longer persisted pick log is worth swapping in; a shorter or equal one is not. How: This overwrites expPayObj's own pickLog with perStaObj's, keeping every other field from staAppObj.
-
-
-			}
+			if ( perStaObj && Array.isArray( perStaObj.pickLog ) && perStaObj.pickLog.length > ( staAppObj.pickLog || [] ).length ) expPayObj = { ...staAppObj, pickLog : perStaObj.pickLog }; // What: Fresher Pick Log Swap. Why: Only an actually-longer persisted pick log is worth swapping in; a shorter or equal one is not. How: This overwrites expPayObj's own pickLog with perStaObj's, keeping every other field from staAppObj.
 
 
 		}
