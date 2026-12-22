@@ -187,7 +187,7 @@
 
 }
 
-.carMetDiv { /* What: Card Meta Div. Why: The picker name sits above the item like a real card's meta line. How: This sets it in small, spaced, muted mono capitals. */
+.carMetDiv { /* What: Card Meta Div. Why: The picker name sits above the item like a real card's meta line. How: This sets it in small, spaced, muted uppercase mono text. */
 
 
 	align-items    : center;

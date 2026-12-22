@@ -124,7 +124,7 @@
 
 }
 
-.carMetDiv { /* What: Card Meta Div. Why: The picker's name sits above the slot's value like a real card's meta line. How: This sets it in small, spaced, muted mono capitals, and eases its fade as its slot's pending state changes. */
+.carMetDiv { /* What: Card Meta Div. Why: The picker's name sits above the slot's value like a real card's meta line. How: This sets it in small, spaced, muted uppercase mono text, and eases its fade as its slot's pending state changes. */
 
 
 	align-items    : center;

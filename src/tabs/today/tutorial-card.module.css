@@ -293,7 +293,7 @@
 
 /* #region carMetDiv */
 
-.carMetDiv { /* What: Card Meta Div. Why: The card's meta label and time estimate sit above the call to action like a real card's meta line. How: This sets them in small, spaced, muted mono capitals. */
+.carMetDiv { /* What: Card Meta Div. Why: The card's meta label and time estimate sit above the call to action like a real card's meta line. How: This sets them in small, spaced, muted uppercase mono text. */
 
 
 	align-items    : center;

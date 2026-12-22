@@ -595,7 +595,7 @@
 
 }
 .appTabNav--side .braWorSpa,
-.appTabNav--top .braWorSpa { /* What: Brand Wordmark Span In App Tab Nav Side And Top. Why: The side and top bars lead with "Ease" over "My Life" beside the mark. How: This lays the mark and the stacked lines out in a tight row in capitals. */
+.appTabNav--top .braWorSpa { /* What: Brand Wordmark Span In App Tab Nav Side And Top. Why: The side and top bars lead with "Ease" over "My Life" beside the mark. How: This lays the mark and the stacked lines out in a tight row in uppercase. */
 
 
 	align-items    : center;

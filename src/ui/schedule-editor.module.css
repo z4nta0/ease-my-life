@@ -145,7 +145,7 @@
 
 }
 
-.fieLabSpa { /* What: Field Label Span. Why: Field labels read as small captions rather than body text. How: This sets them in small, spaced, muted mono capitals. */
+.fieLabSpa { /* What: Field Label Span. Why: Field labels read as small captions rather than body text. How: This sets them in small, spaced, muted uppercase mono text. */
 
 
 	color          : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */

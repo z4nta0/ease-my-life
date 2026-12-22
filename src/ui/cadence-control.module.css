@@ -60,7 +60,7 @@
 
 /* #region fieLabSpa */
 
-.fieLabSpa { /* What: Field Label Span. Why: Field labels read as small captions, with a help bubble on the same line. How: This sets them in small, spaced, muted mono capitals, lined up in a centered inline row with the bubble. */
+.fieLabSpa { /* What: Field Label Span. Why: Field labels read as small captions, with a help bubble on the same line. How: This sets them in small, spaced, muted uppercase mono text, lined up in a centered inline row with the bubble. */
 
 
 	align-items    : center;
