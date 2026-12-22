@@ -74,7 +74,7 @@ function PriPolCom () : React.JSX.Element {
 				href='https://www.termsfeed.com/privacy-policy-generator/'
 				rel='noopener noreferrer'
 				target='_blank'
-			>Privacy Policy Generator<span data-new-tab-note> (opens in a new tab)</span></a>{ /* What: Inline Generator Credit Link Element. Why: This credits the third-party generator this legal text was drafted with. How: This opens the linked generator page in a new tab. */ }.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
+			>Privacy Policy Generator<span data-new-tab-note> (opens in a new tab)</span></a>{ /* What: Inline Generator Credit Link Element. Why: This credits the third-party generator this legal text was drafted with. How: This opens the linked generator page in a new tab. */ }.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is static text with one inline link. */ }
 
 			<h2>Interpretation and Definitions</h2>{ /* What: Top-Level Section Heading Element. Why: This marks the start of one of the document's own major sections. How: This renders as a plain h2, styled by the prose rules of whatever container it renders into. */ }
 
