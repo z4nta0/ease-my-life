@@ -59,7 +59,7 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  *
  * @example
  * ```ts
- * useInsRepFun(opeIdeStr, preOpeRef, setInsIdeStr) // => void
+ * useInsRepFun(opeIdeStr, preOpeRef, setInsIdeFun) // => void
  * ```
  *
 */
