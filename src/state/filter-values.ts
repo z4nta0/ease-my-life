@@ -65,7 +65,7 @@ const exiGroFun = ( picLisArr : PicRcdTyp[] ) : string[] => { // What: Existing 
 	const seeGroArr : string[] = []; // What: Seen Group Array. Why: The walk below needs to track which group names have already been collected, preserving nothing about order (the final sort handles that). How: This starts empty and is pushed to below.
 
 
-	for ( const picCurObj of picLisArr ) { // What: Group Collect Loop. Why: Every non-hidden picker's own group needs collecting exactly once. How: This pushes picCurObj.group whenever it's set, the picker isn't hidden, and it isn't already collected.
+	for ( const picCurObj of picLisArr ) { // What: Group Collect Loop. Why: Each distinct group name among the non-hidden pickers needs collecting once. How: This pushes picCurObj.group whenever it's set, the picker isn't hidden, and it isn't already collected.
 
 
 		const hasGroBoo = Boolean( picCurObj.group );             // What: Has Group Boolean. Why: A picker with no group adds nothing to the list. How: This coerces picCurObj.group to a boolean.

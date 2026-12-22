@@ -725,8 +725,8 @@ const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'eas
  *
  * @summary
  * The charge ceiling a picker or conditional works to, its own threshold when
- * it has one and the shared THR_VAL_NUM otherwise. Calculations that need a
- * threshold read it through this default.
+ * it has one and the shared THR_VAL_NUM otherwise. The pick calculations that
+ * need a picker's threshold read it through this default.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

@@ -260,7 +260,7 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
 	const patIdeObj : Record< string, Partial< ConRcdTyp > > = {}; // What: Patch Identifier Object. Why: This collects every conditional's own resolved-for-today patch, to apply before this generate's own picker gating runs. How: This starts empty and is written to once per conditional in the loop below.
 
 
-	for ( const conCurObj of conAllArr || [] ) { // What: Conditional Walk Loop. Why: Every persisted conditional needs its own triggered state resolved for today, independently of every other one. How: This iterates conAllArr, falling back to an empty array when none was given.
+	for ( const conCurObj of conAllArr || [] ) { // What: Conditional Walk Loop. Why: Each persisted conditional needs its own patch for today, independently of every other one. How: This iterates conAllArr, falling back to an empty array when none was given.
 
 
 		if ( conCurObj.active === false ) { // What: Inactive Guard. Why: A disabled conditional is frozen, with no roll and no change to its triggered state. How: This writes only the charge-guard reset for conCurObj, then skips straight to the next conditional.

@@ -78,7 +78,7 @@ import type { RawSavTyp } from '../core/data-model.ts'; // What: Raw Save Type. 
 function merDocFun ( docIdeStr : string, locDocObj : RawSavTyp, rmtDocObj : RawSavTyp, locWinBoo : boolean, todDayStr : string ) : RawSavTyp {
 
 
-	const winDocObj = locWinBoo ? locDocObj : rmtDocObj;                                                     // What: Winner Document Object. Why: The winner's content leads every merge. How: This picks the local side when it saved last, the cloud's otherwise.
+	const winDocObj = locWinBoo ? locDocObj : rmtDocObj;                                                     // What: Winner Document Object. Why: The winner's content leads every merge. How: This picks the local side when locWinBoo is true, the cloud's otherwise.
 	const losDocObj = locWinBoo ? rmtDocObj : locDocObj;                                                     // What: Loser Document Object. Why: Only the other side's older rows are added. How: This picks the side that didn't win.
 	const logSpeObj = LOG_SPE_ARR.find( ( speCurObj ) => docIdeStr.startsWith( `${ speCurObj.keyStr }-` ) ); // What: Log Specification Object. Why: Only a log month merges row by row. How: This finds the log whose name prefixes the ID, or undefined for core.
 
