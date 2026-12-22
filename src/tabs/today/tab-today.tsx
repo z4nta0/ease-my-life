@@ -4340,9 +4340,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						className={` ${ cssModObj.ediBanDiv }   ${ banCloBoo ? cssModObj.ediBanDivClosing : '' } `}
 
 						data-element-name-hook='ediBanDiv'
-
-						role='status'
-					>{ /* What: Edit Banner Div Element. Why: This is the explanatory banner shown while Edit Mode is active. How: This renders the fixed explanatory copy plus a "Cancel"/"Done" pair. Its closing modifier folds it away as Edit Mode ends. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+					>{ /* What: Edit Banner Div Element. Why: This is the explanatory banner shown while Edit Mode is active, plain content rather than a live region, since it mounts with its text and a region added at the moment it speaks is often missed. How: This renders the fixed explanatory copy plus a "Cancel"/"Done" pair. Its closing modifier folds it away as Edit Mode ends. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 						<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The icon and the explanatory text read as one inline cluster. How: This wraps the grip icon and the fixed copy below. */ }
