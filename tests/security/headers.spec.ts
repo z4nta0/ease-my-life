@@ -183,6 +183,10 @@ test( 'the legal pages keep their own addresses, the well-known folder answers 4
 
 // #endregion Headers Checks
 
+
+
+// #region Build Checks
+
 test( 'the service worker passes the well-known folder and text and XML files to the network instead of the app', () => { // What: Navigation Denylist Test. Why: The worker answers every page request with the app, so an installed visitor opening llms.txt, robots.txt, sitemap.xml, or a well-known address would see the app instead of the file. How: This reads the denylist out of the built dist/sw.js and checks it covers those addresses and leaves the app's own pages out.
 
 
@@ -204,8 +208,6 @@ test( 'the service worker passes the well-known folder and text and XML files to
 } );
 
 
-
-// #region Build Checks
 
 test( 'the built app holds no secrets beyond its browser keys', () => { // What: Secret Search Test. Why: Anything in the build ships to every visitor, so a key there is public. How: This searches every built text file for each secret pattern, sets aside the two browser keys, and checks that no other match is left.
 
