@@ -931,7 +931,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			tryCouNum += 1; // What: Try Count. Why: The wait is bounded. How: This counts one more.
 
 
-			if ( tryCouNum > PUR_TRY_NUM ) { // What: Give Up Check. Why: About a minute of checks, from PUR_TRY_NUM and PUR_GAP_NUM, is long enough to tell something's wrong. How: This stops and explains.
+			if ( tryCouNum > PUR_TRY_NUM ) { // What: Give Up Check. Why: The wait is bounded by PUR_TRY_NUM checks, PUR_GAP_NUM apart, about a minute in all. How: This stops and explains.
 
 
 				window.clearInterval( purTimNum ); // What: Timer Stop. Why: No more renewals. How: This clears it.
