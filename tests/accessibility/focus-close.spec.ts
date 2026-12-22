@@ -6,6 +6,7 @@
 import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { ENT_CAR_STR } from '../support/today.ts';  // What: Entry Card String. Why: The Today item checks open an editor from an entry card. How: This is the selector for an ordinary item's card.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on where focus lands and on what the page shows. How: This asserts on what each check reads.
 import { fakInsFun   } from '../support/app.ts';    // What: Fake Install Function. Why: The install check needs the browser's install offer faked. How: This fires the install event with an outcome.
 import { fakPerFun   } from '../support/app.ts';    // What: Fake Persistence Function. Why: The protect check needs the browser's persistence request faked. How: This registers a fake that answers the request.
@@ -323,6 +324,78 @@ test( 'a Today reminder edit "Cancel" hands focus back to its "Edit" button', as
 	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Cancel Press Call. Why: "Cancel" closes the editor. How: This presses Enter on it.
 
 	await expect( ediButLoc ).toBeFocused(); // What: Edit Focus Assertion. Why: The editor left the page, so focus returns to the button that opened it. How: This checks the card's "Edit" button holds it.
+
+
+} );
+
+
+
+test( 'a Today item edit "Cancel" hands focus back to its "Edit" button', async ( { page : curPagObj } ) => { // What: Item Edit Cancel Test. Why: Closing a card's item editor removed the focused "Cancel", and focus must not fall to the page. How: This opens the first item card's editor from its "Edit" button, cancels from the keyboard, and checks the button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The day's cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	const ediButLoc = curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the first item card's "Edit" button.
+
+
+	await ediButLoc.focus();                   // What: Edit Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Edit Press Call. Why: The editor opens from the button. How: This presses Enter on it.
+
+	await curPagObj.locator( '[data-element-name-hook~="iteCanBut"]' ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                  // What: Cancel Press Call. Why: "Cancel" closes the editor. How: This presses Enter on it.
+
+	await expect( ediButLoc ).toBeFocused(); // What: Edit Focus Assertion. Why: The editor left the page, so focus returns to the button that opened it. How: This checks the card's "Edit" button holds it.
+
+
+} );
+
+
+
+test( 'a Today item edit "Save" hands focus back to its "Edit" button', async ( { page : curPagObj } ) => { // What: Item Edit Save Test. Why: Saving a card's item editor removed the focused "Save", and focus must not fall to the page. How: This opens the first item card's editor from its "Edit" button, saves from the keyboard, and checks the button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The day's cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	const ediButLoc = curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the first item card's "Edit" button.
+
+
+	await ediButLoc.focus();                   // What: Edit Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Edit Press Call. Why: The editor opens from the button. How: This presses Enter on it.
+
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).focus(); // What: Save Focus Call. Why: A keyboard user reaches "Save" by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                  // What: Save Press Call. Why: "Save" commits and closes the editor. How: This presses Enter on it.
+
+	await expect( ediButLoc ).toBeFocused(); // What: Edit Focus Assertion. Why: The editor left the page, so focus returns to the button that opened it. How: This checks the card's "Edit" button holds it.
+
+
+} );
+
+
+
+test( "deleting a Today item hands focus to a neighboring card's \"Edit\" button", async ( { page : curPagObj } ) => { // What: Item Delete Test. Why: A confirmed delete removed the focused "Delete" with its card, and focus must not fall to the page. How: This opens the editor of a card that has a neighbor, deletes the item from the keyboard, and checks the next card's "Edit" button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The day's cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	const lisLoc = curPagObj.locator( '[data-element-name-hook~="todLisDiv"]' ).filter( { has : curPagObj.locator( ENT_CAR_STR ).nth( 1 ) } ).first(); // What: List Locator. Why: A deleted card needs a neighbor in its own group. How: This finds the first group list holding at least two item cards.
+	const delCarLoc = lisLoc.locator( ENT_CAR_STR ).first();                                                                                           // What: Deleted Card Locator. Why: The first card is the one the test removes. How: This finds the list's first item card.
+	const nexCarLoc = lisLoc.locator( ENT_CAR_STR ).nth( 1 );                                                                                          // What: Next Card Locator. Why: The next card's "Edit" button is the first choice for focus. How: This finds the list's second item card.
+
+
+	await nexCarLoc.evaluate( ( nexCarEle ) => nexCarEle.setAttribute( 'data-next-card', '' ) ); // What: Next Card Mark Call. Why: The locators above count cards, so they point at other cards once this one is deleted. How: This marks the next card with an attribute the test reads back after the delete.
+
+	await delCarLoc.getByRole( 'button', { exact : true, name : 'Edit' } ).click(); // What: Edit Open Call. Why: The editor holds the delete. How: This presses the card's "Edit" button.
+
+
+	const delButLoc = curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
+
+
+	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the item. How: This focuses and presses each of the two buttons from the keyboard.
+
+	await expect( curPagObj.locator( '[data-next-card]' ).getByRole( 'button', { exact : true, name : 'Edit' } ) ).toBeFocused(); // What: Next Edit Focus Assertion. Why: The deleted card left the page, so focus lands on the next card's "Edit" button. How: This checks that button holds focus.
 
 
 } );

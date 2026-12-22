@@ -22,6 +22,7 @@ import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Eas
 import { EntCarCom    } from './entry-card.tsx';                    // What: Entry Card Component. Why: Every Today entry renders as one card row. How: This is rendered once per entry inside its group.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A Today card's own item editor is the same shared editor the Pickers and Data tabs use. How: This is rendered inline under the card being edited.
 import { FeaTipCom    } from '../../onboarding/app-features.tsx';   // What: Feature Tip Component. Why: The App Features section needs a one-time "One Last Thing…" intro the first time it is shown. How: This is rendered once shoIntBoo is true, passed actStoObj so it can mark itself seen.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item's focus names its neighbors' Edit buttons, then the Edit Mode opener. How: This builds a lookup that walks those candidates in order.
 import { forDatFun    } from '../../utils/date.ts';                 // What: Format Date Function. Why: The header's own kicker line needs today's date in the app's shared display format. How: This formats the live now clock value shown next to the streak.
 import { forLonFun    } from '../../utils/date.ts';                 // What: Format Long Function. Why: The footer's "List generated on..." line needs the long-form date of the last generation. How: This formats staAppObj.today.generatedAt for that footer line.
 import { forTimFun    } from '../../utils/date.ts';                 // What: Format Time Function. Why: Both the header's kicker line and the footer's generated-on line need a formatted time of day. How: This formats the live now clock and staAppObj.today.generatedAt respectively.
@@ -61,6 +62,7 @@ import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: The rendered tip/reserved-space fields the tour bus publishes need to be read reactively, not just written to. How: This is called to subscribe to the same bus emlTouObj writes onto.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: Closing Edit Mode removes the focused "Cancel" or "Done" button, and focus must land on the control that opens Edit Mode instead of falling to the page. How: This is called once in TabTodCom to get the request function that names where focus goes.
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each row's Edit button must be found again when its editor closes. How: This is called once inside TabTodCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';      // What: Action Store Type. Why: The tab changes state through the store's actions. How: This types TocProTyp's actStoObj.
@@ -2435,6 +2437,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A closing control names the control that takes focus next. How: This is the function useFocHanFun returns, which focuses the named control once it is mounted.
+	const trgMapObj = useTrgMapFun(); // What: Trigger Map Object. Why: Each row's inline editor hands focus back to the Edit button that opened it. How: This keeps each row's Edit button by key for the editor's ColDisCom, and for a deleted row's neighbors.
 
 
 
@@ -4908,6 +4911,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 															actStoObj={ actStoObj }
 															cheExiBoo={ cheExiBoo }
 															draNamStr={ draIteObj && draIteObj.id === entRcdObj.itemId ? draIteObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this card's own item.
+																ediCalRef={ trgMapObj.setFun( `edi:${ entRcdObj.eid }` ) } // What: Edit Callback Reference. Why: The row's inline editor hands focus back to this button when it closes. How: This files the card's Edit button under this entry's key in the trigger map.
 															ediModBoo={ ediModBoo }
 															entRcdObj={ entRcdObj }
 															isaEdiBoo={ actEdiStr === `item:${ entRcdObj.eid }` }
@@ -4929,7 +4933,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-														<ColDisCom open={ actEdiStr === `item:${ entRcdObj.eid }` && !!curIteObj }>{ /* What: Collapse Disclosure Component. Why: This row's own inline editor should only mount while it is actually open and a real item still exists to edit. How: This wraps the editor wrapper div below. */ }
+														<ColDisCom
+															open={ actEdiStr === `item:${ entRcdObj.eid }` && !!curIteObj }
+
+															trgEleFun={ trgMapObj.getFun( `edi:${ entRcdObj.eid }` ) } // What: Trigger Element Function. Why: A closing editor holding focus hands it to the button that opened it. How: This looks up this entry's Edit button in the trigger map.
+														>{ /* What: Collapse Disclosure Component. Why: This row's own inline editor should only mount while it is actually open and a real item still exists to edit. How: This wraps the editor wrapper div below. */ }
 
 
 															{ curIteObj && ( // What: Item Exists Check. Why: The inline editor needs a real item to edit, which can briefly go missing right after a delete. How: This renders the editor wrapper only while curIteObj still resolves to something.
@@ -4945,7 +4953,17 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 																		picIteArr={ staAppObj.items }
 
 																		onCanEdiFun={ () => setActEdiStr( relEdiFun( `item:${ entRcdObj.eid }` ) ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
-																		onDelIteFun={ () => hanDelFun( entRcdObj.eid, curIteObj.id ) }
+																		onDelIteFun={ () => { // What: On Delete Item Function. Why: A deleted item's row goes, and its editor's focused "Delete" goes with it, so focus must land on a control that stays. How: This asks for the next row's Edit button, else the previous row's, else the Edit Mode opener, then deletes the item.
+
+
+																			const entIndNum = curGroObj.entArr.findIndex( ( rowObj ) => rowObj.entRcdObj.eid === entRcdObj.eid ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
+
+																			reqFocFun( firTarFun( trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum + 1 ]?.entRcdObj.eid }` ), trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum - 1 ]?.entRcdObj.eid }` ), ediOpeFun ) ); // What: Focus Request Call. Why: Focus would fall to the page once the deleted row goes. How: This names the next row's Edit button first, the previous row's second, and the Edit Mode opener last.
+
+																			hanDelFun( entRcdObj.eid, curIteObj.id ); // What: Delete Call. Why: The item itself still has to go. How: This closes the editor and deletes the item, after the collapse unless motion is reduced.
+
+
+																		} }
 																		onPatIteFun={ patDraFun }
 																		onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, clears actEdiStr when it still points at this row, then announces the save.
 

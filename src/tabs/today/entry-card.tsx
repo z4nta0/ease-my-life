@@ -428,7 +428,7 @@ function SkiButCom ( { entIdeStr, onSkiEntFun } : SbcProTyp ) : React.JSX.Elemen
 
 
 
-type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : string, ediModBoo : boolean, entRcdObj : TodRowTyp[ 'entRcdObj' ], isaEdiBoo : boolean, isaRmvBoo : boolean, isaRolBoo : boolean, jusCheStr : string | null, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaTutFun : ( touKinStr : string, touIdeStr : string ) => void, onRenIteFun : ( curNamStr : string ) => void, onRerEntFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ], picRcdObj : TodRowTyp[ 'picRcdObj' ] ) => void, onSkiEntFun : ( entIdeStr : string ) => void, onTogDonFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => void, onTogEdiFun : () => void, onUncTutFun : ( touIdeStr : string ) => void, picRcdObj : TodRowTyp[ 'picRcdObj' ], staAppObj : StaAppTyp }; // What: Entry-Card-Component Props Type. Why: An entry card renders one Today row, a pick, day-off, charging, or tutorial card, with its check, skip, reroll, rename, and drag actions. How: This types EntCarCom's props, its entry and picker taken from the grouped row they come from.
+type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : string, ediCalRef? : ( curRefEle : HTMLElement | null ) => void, ediModBoo : boolean, entRcdObj : TodRowTyp[ 'entRcdObj' ], isaEdiBoo : boolean, isaRmvBoo : boolean, isaRolBoo : boolean, jusCheStr : string | null, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaTutFun : ( touKinStr : string, touIdeStr : string ) => void, onRenIteFun : ( curNamStr : string ) => void, onRerEntFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ], picRcdObj : TodRowTyp[ 'picRcdObj' ] ) => void, onSkiEntFun : ( entIdeStr : string ) => void, onTogDonFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => void, onTogEdiFun : () => void, onUncTutFun : ( touIdeStr : string ) => void, picRcdObj : TodRowTyp[ 'picRcdObj' ], staAppObj : StaAppTyp }; // What: Entry-Card-Component Props Type. Why: An entry card renders one Today row, a pick, day-off, charging, or tutorial card, with its check, skip, reroll, rename, and drag actions. How: This types EntCarCom's props, its entry and picker taken from the grouped row they come from.
 
 // #region EntCarCom
 
@@ -451,6 +451,9 @@ type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : stri
  * @param props.draNamStr   - Draft Name String: The open editor's draft name,
  *                            shown in the name input instead of the real one,
  *                            or undefined when this row isn't being edited.
+ * @param props.ediCalRef   - Edit Callback Reference: The callback ref that
+ *                            keeps this row's "Edit" button findable, so
+ *                            focus can return to it when its editor closes.
  * @param props.ediModBoo   - Edit Mode Boolean: {@link ediModBoo}
  * @param props.entRcdObj   - Entry Record Object: The entry (or synthetic
  *                            tutorial/day-off/charging row) this card renders.
@@ -488,7 +491,7 @@ type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : stri
  *
 */
 
-function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, isaEdiBoo, isaRmvBoo, isaRolBoo, jusCheStr, onGriDowFun, onPlaTutFun, onRenIteFun, onRerEntFun, onSkiEntFun, onTogDonFun, onTogEdiFun, onUncTutFun, picRcdObj, staAppObj } : EccProTyp ) : React.JSX.Element | null {
+function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, entRcdObj, isaEdiBoo, isaRmvBoo, isaRolBoo, jusCheStr, onGriDowFun, onPlaTutFun, onRenIteFun, onRerEntFun, onSkiEntFun, onTogDonFun, onTogEdiFun, onUncTutFun, picRcdObj, staAppObj } : EccProTyp ) : React.JSX.Element | null {
 
 
 	const disTipStr = 'This action is disabled for this type of item.'; // What: Disabled Tip String. Why: Every disabled action icon on a day-off or charging row shares the exact same explanation. How: This is passed as the labTexStr of each of those rows' DisActCom actions below.
@@ -935,6 +938,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 					<button
+						ref={ ediCalRef }
+
 						className={ cssModObj.actIcoBut }
 
 						aria-expanded={ isaEdiBoo }
