@@ -665,9 +665,10 @@ async function tabTopFun ( curPagObj : Page ) : Promise< void > {
  * reached but never did is a problem as well. WebKit only tabs to links with
  * Alt held, the way Safari does by default, so the walk presses Alt+Tab there.
  * It first clears its own stop records from the window, so a page can be
- * walked more than once. It expects reduced motion already requested, so the page jumps to each stop
- * instead of gliding and focus styles appear at once, and each press waits for
- * scrolling to settle, so every stop is measured where and how it ends up.
+ * walked more than once. It expects reduced motion already requested, so the
+ * page jumps to each stop instead of gliding and focus styles appear at once,
+ * and each press waits for scrolling to settle, so every stop is measured
+ * where and how it ends up.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

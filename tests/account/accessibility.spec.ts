@@ -70,9 +70,9 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * reset row), which must find no violations, and at 320px a check that the
  * page doesn't scroll sideways, measured as the main suite measures it. It
  * reports the violations by rule and target, so a failure says what to fix.
- * It also runs the main suite's scripted checks at desktop width: the names of
- * every link and button, a label and placeholder text for every text field, and
- * a Tab walk under reduced motion.
+ * It also runs the main suite's scripted checks at desktop width: the names
+ * of every link and button, a label and placeholder text for every text
+ * field, and a Tab walk under reduced motion.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

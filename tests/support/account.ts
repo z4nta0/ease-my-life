@@ -191,7 +191,7 @@ const holSavFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
  *
  * @example
  * ```ts
- * await linReqFun(curPagObj, 'sync@example.com') // => '/?apiKey=...&oobCode=...'
+ * await linReqFun(curPagObj, 'sync@example.com') // => '/?apiKey=...'
  * ```
  *
 */
