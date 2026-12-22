@@ -540,7 +540,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 		const nowCurEle = nowButRef.current; // What: Now Current Element. Why: "Sync now" is the control that takes the row's place. How: This reads the button, null while it is unmounted.
 
 
-		if ( nowCurEle && !nowCurEle.disabled ) { // What: Now Usable Branch. Why: "Sync now" can take focus once its sync ends. How: This focuses it and clears the record.
+		if ( nowCurEle && !nowCurEle.disabled ) { // What: Now Usable Branch. Why: "Sync now" can take focus once its sync ends. How: This clears the record, then focuses it unless focus has moved elsewhere.
 
 
 			choFocRef.current = null; // What: Record Clear. Why: One press hands focus on once. How: This empties the record.
