@@ -458,6 +458,48 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 
 
+test( "the account section's error alert and status regions are in the page and empty, and hold their sentences once staged", async ( { page : curPagObj } ) => { // What: Account Regions Test. Why: A live region added at the moment it speaks is often missed, and a failed sign-in or a sent link is told to a screen reader user only through these two. How: This checks both regions empty on load, sends a link and checks the status, then opens a link with a bad code and checks the alert.
+
+
+	const emaAdrStr = uniEmaFun( 'regions' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+
+
+	await curPagObj.goto( '/' );                                                // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
+	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account section is on the Settings tab. How: This switches to it.
+
+
+	const aleLoc = curPagObj.locator( '[data-element-name-hook~="accErrPar"]' ); // What: Alert Locator. Why: The section's failure sentences go to this paragraph. How: This finds it by its hook.
+	const staLoc = curPagObj.locator( '[data-element-name-hook~="accStaPar"]' ); // What: Status Locator. Why: The section's sent-link and signed-in sentences go to this paragraph. How: This finds it by its hook.
+
+
+	await expect( aleLoc ).toHaveAttribute( 'role', 'alert' );  // What: Alert Role Assertion. Why: A failed sign-in is an error. How: This checks the region's role.
+	await expect( aleLoc ).toBeEmpty();                         // What: Empty Alert Assertion. Why: Nothing has failed yet. How: This checks the region holds no text.
+	await expect( staLoc ).toHaveAttribute( 'role', 'status' ); // What: Status Role Assertion. Why: A sent link has to be announced politely. How: This checks the region's role.
+	await expect( staLoc ).toBeEmpty();                         // What: Empty Status Assertion. Why: Nothing has been sent yet. How: This checks the region holds no text.
+
+	await creAccFun( emaAdrStr, false );                                                            // What: Account Create Call. Why: The link is sent to an address the emulator knows. How: This creates the account with no paid claim.
+	await curPagObj.locator( '[data-element-name-hook~="accEmaInp"]' ).fill( emaAdrStr );           // What: Address Fill Call. Why: The link is sent to the account's address. How: This types it.
+	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button' ).click(); // What: Send Click Call. Why: The link is requested on click. How: This clicks "Email me a link".
+
+	await expect( staLoc ).toHaveText( `Sign-in link sent to ${ emaAdrStr }.` ); // What: Sent Assertion. Why: The sentence must reach the region that was in the page all along. How: This checks the region holds it.
+
+
+	await curPagObj.goto( '/?apiKey=fake-api-key&lang=en&mode=signIn&oobCode=not-a-real-code' ); // What: Bad Link Open Call. Why: A link the server refuses is the failure to stage. How: This opens the app's address with a code the emulator never issued.
+	await selTabFun( curPagObj, 'settings' );                                                    // What: Tab Return Call. Why: The account section is on the Settings tab. How: This switches back to it.
+
+	await expect( aleLoc ).not.toBeEmpty(); // What: Failure Assertion. Why: The failure's sentence must reach the region that was in the page all along. How: This checks the region now holds text.
+
+
+	expect( errMesArr.filter( ( errCurStr ) => !/400 \(Bad Request\)/.test( errCurStr ) ), errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an unexpected error failed even if it finished, while the emulator's 400 answer to the refused code is expected. How: This expects no errors but the emulator's 400 answer to the refused link.
+
+
+} );
+
+
+
 test( 'signing out ends the session and leaves nothing of it in storage', async ( { page : curPagObj } ) => { // What: Sign Out Test. Why: Signing out has to end the session for real, and a signed-in device should keep nothing secret in local storage, the sign-in library's own session aside. How: This signs in and syncs, checks local storage holds only the app's keys and the sign-in library's, signs out, and checks the sign-in button is back, the app's account flags are gone, and a reload stays signed out.
 
 

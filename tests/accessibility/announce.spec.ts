@@ -3,26 +3,27 @@
 
 // #region Imports
 
-import { addIteFun   } from '../support/app.ts';    // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
-import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
-import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
-import { crePicFun   } from '../support/app.ts';    // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
-import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
-import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
-import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
-import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
-import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
-import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
-import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
-import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
-import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
-import { opeSupFun   } from '../support/states.ts'; // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
-import { opeTabFun   } from '../support/app.ts';    // What: Open Tab Function. Why: Each check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
-import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
-import { REM_CAR_STR } from '../support/today.ts';  // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
-import { senFilFun   } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
-import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
-import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
+import { addIteFun   } from '../support/app.ts';     // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
+import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
+import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
+import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
+import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
+import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
+import { opeCasFun   } from '../support/app.ts';     // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
+import { opeDisFun   } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
+import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
+import { opeImpFun   } from '../support/states.ts';  // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
+import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
+import { opeSupFun   } from '../support/states.ts';  // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
+import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: Each check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
+import { picCarFun   } from '../support/app.ts';     // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
+import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: The duplicate-name checks type a conditional's name that is already saved. How: This reads the saved state out of IndexedDB.
+import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
+import { senFilFun   } from '../support/app.ts';     // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
+import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
+import { test        } from '@playwright/test';      // What: Test. Why: Each check is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive a Playwright page. How: This types their page parameter.
@@ -199,6 +200,94 @@ test( 'the shared live region is in the page and empty on load', async ( { page 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveCount( 1 );                    // What: One Region Assertion. Why: Two regions would announce twice. How: This checks exactly one is there.
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveAttribute( 'role', 'status' ); // What: Region Role Assertion. Why: The region has to announce politely. How: This checks its role.
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toBeEmpty();                         // What: Empty Region Assertion. Why: Nothing has been announced yet. How: This checks it holds no text.
+
+
+} );
+
+
+
+test( "a Today group header's merge status and name alert regions are in the page and empty, and the status holds the merge prompt once staged", async ( { page : curPagObj } ) => { // What: Group Header Regions Test. Why: A live region added at the moment it speaks is often missed, and the merge prompt is the result of a same-name rename. How: This checks both regions on the first header, then renames a group to another's name in Edit Mode and checks the status region holds the prompt.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The group headers live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	const aleLoc = curPagObj.locator( '[class*="banAleDiv"][role="alert"]' ).first();  // What: Alert Locator. Why: The name-collision region is the first header's alert region. How: This finds it by its class and role.
+	const staLoc = curPagObj.locator( '[class*="banAleDiv"][role="status"]' ).first(); // What: Status Locator. Why: The merge-confirm region is the first header's status region. How: This finds it by its class and role.
+
+
+	await expect( aleLoc ).toBeEmpty(); // What: Empty Alert Assertion. Why: No rename has collided yet, and a real group header's rename merges instead of blocking, so this alert only has its empty state to check here. How: This checks the region holds no text.
+	await expect( staLoc ).toBeEmpty(); // What: Empty Status Assertion. Why: No rename is pending yet. How: This checks the region holds no text.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
+
+
+	const othNamStr = ( await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).nth( 1 ).textContent() )!.trim(); // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name from its rename button. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click();                                        // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr );  // What: Name Fill Call. Why: The name matches another group. How: This types it.
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' );   // What: Rename Commit Call. Why: Enter commits the rename, which stages the merge prompt. How: This presses it.
+
+	await expect( staLoc ).toHaveAttribute( 'role', 'status' );  // What: Status Role Assertion. Why: The prompt has to be announced politely. How: This checks the region's role.
+	await expect( staLoc ).toContainText( 'already exists' );    // What: Merge Prompt Assertion. Why: The staged merge must reach the region that was in the page all along. How: This checks the region holds the prompt.
+
+
+} );
+
+
+
+test( "a Data tab conditional editor's name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Conditional Editor Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the first conditional's row, checks the region, then types another conditional's name and checks the region holds the message.
+
+
+	const conSecLoc = await odcCarFun( curPagObj );                                  // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+	const othNamStr = ( await reaStaFun( curPagObj ) )!.conditionals[ 1 ].name;      // What: Other Name String. Why: The typed name has to collide with a conditional that is already saved. How: This reads the second conditional's name from the saved state. // What: Non-Null Note. Why: The backup is loaded and saved before the card opens. How: The ! tells TypeScript the state exists.
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the alert region. How: This opens the first conditional's row.
+
+
+	const aleLoc = conSecLoc.locator( '[class*="namErrPar"]' ); // What: Alert Locator. Why: The editor's name error is its only paragraph of that class. How: This finds it by its class.
+
+
+	await expect( aleLoc ).toHaveAttribute( 'role', 'alert' ); // What: Alert Role Assertion. Why: A refused name is an error. How: This checks the region's role.
+	await expect( aleLoc ).toBeEmpty();                        // What: Empty Alert Assertion. Why: No name has collided yet. How: This checks the region holds no text.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).first().fill( othNamStr ); // What: Name Fill Call. Why: The name matches another conditional. How: This types it.
+
+	await expect( aleLoc ).toContainText( 'already exists' ); // What: Duplicate Message Assertion. Why: The error must reach the region that was in the page all along. How: This checks the region holds the message.
+
+
+} );
+
+
+
+test( "the picker form's new conditional name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Form Conditional Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the new-conditional editor in the picker form, checks the region, then types a saved conditional's name and checks the region holds the message.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+	const othNamStr = ( await reaStaFun( curPagObj ) )!.conditionals[ 0 ].name; // What: Other Name String. Why: The typed name has to collide with a conditional that is already saved. How: This reads the first conditional's name from the saved state. // What: Non-Null Note. Why: The backup is loaded and saved before the tab opens. How: The ! tells TypeScript the state exists.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click();                                    // What: Form Open Call. Why: The editor lives in the open form. How: This presses the first "Add New Picker" tab.
+	await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click();                                      // What: Attach Switch Click. Why: The conditional rail opens from the attach switch. How: This turns the first conditional switch on.
+	await curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).getByRole( 'button', { name : 'Add New Conditional' } ).click(); // What: New Conditional Click. Why: The name field opens from the new-conditional pill. How: This presses it.
+
+
+	const aleLoc = curPagObj.locator( '[class*="forErrPar"]' ); // What: Alert Locator. Why: The editor's name error is its only paragraph of that class. How: This finds it by its class.
+
+
+	await expect( aleLoc ).toHaveAttribute( 'role', 'alert' ); // What: Alert Role Assertion. Why: A refused name is an error. How: This checks the region's role.
+	await expect( aleLoc ).toBeEmpty();                        // What: Empty Alert Assertion. Why: No name has collided yet. How: This checks the region holds no text.
+
+	await curPagObj.locator( 'input[id^="conNamInp--"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches a saved conditional. How: This types it.
+
+	await expect( aleLoc ).toContainText( 'already exists' ); // What: Duplicate Message Assertion. Why: The error must reach the region that was in the page all along. How: This checks the region holds the message.
 
 
 } );
