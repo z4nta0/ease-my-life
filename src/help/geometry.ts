@@ -487,10 +487,10 @@ const defPadFun = () : number => rhyPixFun( 'm02' ); // What: Default Pad Functi
  * design, distinct from InfTipCom's own inline-trigger placement). This falls
  * back to the top-left corner instead when the top-right placement would run
  * the badge past the viewport's right edge, e.g. a target whose right edge
- * sits at or near the viewport's edge. cenBadBoo, true for groStr items,
- * centers the badge over the column's own top edge instead, since a column
- * group member's own right edge is a shared, touching boundary with its
- * neighbor rather than a free edge with neutral space past it.
+ * sits at or near the viewport's edge. When cenBadBoo is true, the badge is
+ * centered over the column's own top edge instead, since a column group
+ * member's own right edge is a shared, touching boundary with its neighbor
+ * rather than a free edge with neutral space past it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -498,8 +498,8 @@ const defPadFun = () : number => rhyPixFun( 'm02' ); // What: Default Pad Functi
  *                    own padTopNum/padRigNum/padLefNum, if any, came from
  *                    {@link claPadFun}) to anchor the badge to.
  * @param cenBadBoo - Center Badge Boolean: Whether to center the badge over
- *                    tarRecObj's own top edge (column group members)
- *                    instead of using the usual corner placement.
+ *                    tarRecObj's own top edge instead of using the usual
+ *                    corner placement.
  *
  * @returns { bottom, height, left, top, width } for the badge's own
  *          fixed-position placement.
