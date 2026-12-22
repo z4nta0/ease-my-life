@@ -20,7 +20,7 @@ import { invColFun   } from '../utils/color.ts';         // What: Invert Color F
 import { isoDayFun   } from '../utils/date.ts';          // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { logRowFun   } from './pick-log.ts';             // What: Log Row Function. Why: A pick that lands on Today appends a pick-log row. How: This is called with the state and the pick's own fields.
 import { migStaFun   } from './migrate.ts';              // What: Migrate State Function. Why: Every loaded or imported state must be brought up to the current shape. How: This is called on load and on import.
-import { MIR_KEY_STR } from './storage.ts';              // What: Mirror Key String. Why: The fallback paths keep the warm mirror's own key when the storage engine can't be used. How: This is the localStorage key the fallback reads and writes under.
+import { MIR_KEY_STR } from './storage.ts';              // What: Mirror Key String. Why: The load path's last-resort read uses the warm mirror's own key. How: This is the localStorage key that read uses.
 import { modDefFun   } from './new-item.ts';             // What: Mode Defaults Function. Why: savEdiFun resets a picker's items to the defaults for its new type. How: This is called with the new mode and threshold.
 import { newIdeFun   } from './ids.ts';                  // What: New Identifier Function. Why: Each new Today entry needs a unique entry ID. How: This is called once per entry that needs one.
 import { norConFun   } from '../core/pickers.ts';        // What: Normalize Conditional Function. Why: A newly-authored inline conditional's own name needs the same tidy Title-Case treatment as a picker's. How: This is called by madConFun on the inline conditional's name.
@@ -374,8 +374,8 @@ function daiMemFun ( memIdeArr : string[], picIdeStr : string, incDaiBoo : boole
  *
  * @summary
  * The teardown path (pagehide / tab-hide): an in-flight async IDB write
- * may not survive the page going away, so this also mirrors
- * synchronously to localStorage as a last-resort safety net.
+ * may not survive the page going away, so this hands the state to the
+ * storage layer's synchronous flush, which mirrors it to localStorage.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -393,17 +393,7 @@ function daiMemFun ( memIdeArr : string[], picIdeStr : string, incDaiBoo : boole
 function fluStaFun ( curStaObj : StaAppTyp ) : void {
 
 
-	try { // What: Flush Attempt. Why: A storage failure during teardown must never throw while the page is going away. How: This delegates to STG_NAM_OBJ.fluSynFun when available, else falls back to a raw localStorage write.
-
-
-		if ( STG_NAM_OBJ ) return STG_NAM_OBJ.fluSynFun( curStaObj ); // What: Storage Delegate Return. Why: STG_NAM_OBJ's own fluSynFun is the real synchronous-write path. How: This returns STG_NAM_OBJ.fluSynFun(curStaObj) as soon as STG_NAM_OBJ exists.
-
-
-
-		localStorage.setItem( MIR_KEY_STR, JSON.stringify( curStaObj ) ); // What: Local Storage Fallback Write. Why: This only runs when STG_NAM_OBJ itself failed to load at all. How: This writes curStaObj's own JSON string under MIR_KEY_STR.
-
-
-	}
+	try { STG_NAM_OBJ.fluSynFun( curStaObj ); } // What: Flush Attempt. Why: A storage failure during teardown must never throw while the page is going away. How: This hands curStaObj to STG_NAM_OBJ.fluSynFun, the synchronous write path.
 
 	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Flush Failure Guard. Why: A write failure must never propagate up while the page is unloading. How: This logs the error as a warning so the failure stays visible in the console, and never rethrows.
 
@@ -453,9 +443,9 @@ const iteKeyFun = ( picIdeStr : string ) : string => picIdeStr + ':items'; // Wh
  * Synchronous by design: STG_NAM_OBJ.iniStoFun() has already resolved before
  * React mounts (see the boot gate in main.tsx), so the loaded
  * state is sitting in memory and no component had to become async. The
- * localStorage read is kept as a fallback for the case where storage.ts
- * failed to load at all. A brand-new user (nothing stored anywhere)
- * starts from SED_NAM_OBJ.buiCleFun() and is met by onboarding.
+ * localStorage read is kept for the case where the cache holds nothing. A
+ * brand-new user (nothing stored anywhere) starts from
+ * SED_NAM_OBJ.buiCleFun() and is met by onboarding.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -473,10 +463,10 @@ const iteKeyFun = ( picIdeStr : string ) : string => picIdeStr + ':items'; // Wh
 function loaStaFun () {
 
 
-	try { // What: Cached-State Attempt. Why: STG_NAM_OBJ's own warm cache is the fastest, most authoritative source when it's available. How: This returns migStaFun() of STG_NAM_OBJ's own cached state, when there is one.
+	try { // What: Cached-State Attempt. Why: STG_NAM_OBJ's own warm cache is the fastest, most authoritative source when it holds one. How: This returns migStaFun() of STG_NAM_OBJ's own cached state, when there is one.
 
 
-		const cacStaObj = STG_NAM_OBJ && STG_NAM_OBJ.cacStaFun(); // What: Cached State Object And Guard. Why: STG_NAM_OBJ may not exist at all, or may have nothing cached yet. How: This reads STG_NAM_OBJ.cacStaFun(), short-circuiting to undefined when STG_NAM_OBJ itself is falsy.
+		const cacStaObj = STG_NAM_OBJ.cacStaFun(); // What: Cached State Object And Guard. Why: STG_NAM_OBJ may have nothing cached yet. How: This reads STG_NAM_OBJ.cacStaFun(), which gives null when nothing is cached.
 
 
 		if ( cacStaObj ) return migStaFun( cacStaObj ); // What: Cached-Hit Return. Why: A cached state is the normal, fast path and needs no further fallback. How: This returns migStaFun(cacStaObj) as soon as one exists.
@@ -484,11 +474,11 @@ function loaStaFun () {
 
 	}
 
-	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Cached-State Failure Guard. Why: A broken STG_NAM_OBJ module must not prevent booting from the localStorage fallback below. How: This logs the error as a warning so the failure stays visible in the console, then falls through.
+	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Cached-State Failure Guard. Why: A throwing cached-state read must not prevent booting from the localStorage fallback below. How: This logs the error as a warning so the failure stays visible in the console, then falls through.
 
 
 
-	try { // What: Local Storage Fallback Attempt. Why: This is the last-resort source when STG_NAM_OBJ itself failed to load at all. How: This returns migStaFun() of the parsed localStorage value, when there is one.
+	try { // What: Local Storage Fallback Attempt. Why: This is the last-resort source when the cached-state attempt gave nothing. How: This returns migStaFun() of the parsed localStorage value, when there is one.
 
 
 		const rawJsoStr = localStorage.getItem( MIR_KEY_STR ); // What: Raw JSON String And Guard. Why: There may be nothing stored under this key yet. How: This reads MIR_KEY_STR from localStorage, null when absent.
@@ -850,9 +840,8 @@ function undEntFun ( curStaObj : StaAppTyp, entIdeStr : string ) : { curEntObj :
  * wriStaFun = Write State Function
  *
  * @summary
- * Persists curStaObj through STG_NAM_OBJ when it's available (the real
- * persistence engine), falling back to a plain synchronous
- * localStorage.setItem only when STG_NAM_OBJ itself is absent.
+ * Persists curStaObj through STG_NAM_OBJ, the real persistence engine, and
+ * logs a storage failure rather than letting it reach the caller.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -870,17 +859,7 @@ function undEntFun ( curStaObj : StaAppTyp, entIdeStr : string ) : { curEntObj :
 function wriStaFun ( curStaObj : StaAppTyp ) : void {
 
 
-	try { // What: Persist Attempt. Why: A storage failure (quota, disabled storage, ...) must never crash the caller. How: This delegates to STG_NAM_OBJ.savStaFun when available, else falls back to a raw localStorage write.
-
-
-		if ( STG_NAM_OBJ ) return STG_NAM_OBJ.savStaFun( curStaObj ); // What: Storage Delegate Return. Why: STG_NAM_OBJ is the real persistence engine and should always be preferred. How: This returns STG_NAM_OBJ.savStaFun(curStaObj) as soon as STG_NAM_OBJ exists.
-
-
-
-		localStorage.setItem( MIR_KEY_STR, JSON.stringify( curStaObj ) ); // What: Local Storage Fallback Write. Why: This only runs when STG_NAM_OBJ itself failed to load at all. How: This writes curStaObj's own JSON string under MIR_KEY_STR.
-
-
-	}
+	try { STG_NAM_OBJ.savStaFun( curStaObj ); } // What: Persist Attempt. Why: A storage failure (quota, disabled storage, ...) must never crash the caller. How: This hands curStaObj to STG_NAM_OBJ.savStaFun.
 
 	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Persist Failure Guard. Why: A write failure must never propagate up to the caller. How: This logs the error as a warning so the failure stays visible in the console, and never rethrows.
 
@@ -1073,7 +1052,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		impDatFun : ( impRawObj ) => { // What: Import Data Function. Why: An imported backup replaces the entire state. How: This marks the next save authoritative (so an empty imported pickLog isn't treated as "nothing to save yet"), then replaces state wholesale via migStaFun().
 
 
-			try { if ( STG_NAM_OBJ ) STG_NAM_OBJ.logAutFun(); } // What: Authoritative-Write Marker Try. Why: STG_NAM_OBJ must treat the very next save as authoritative, not incremental, so an intentionally-empty imported log actually overwrites the old one. How: This calls STG_NAM_OBJ.logAutFun() when STG_NAM_OBJ exists.
+			try { STG_NAM_OBJ.logAutFun(); } // What: Authoritative-Write Marker Try. Why: STG_NAM_OBJ must treat the very next save as authoritative, not incremental, so an intentionally-empty imported log actually overwrites the old one. How: This calls STG_NAM_OBJ.logAutFun().
 
 			catch {} // What: Authoritative-Write Marker Guard. Why: A throwing logAutFun call must not abort the state replace below. How: This silently ignores any error from the call above.
 
@@ -1136,18 +1115,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		wipAppFun : async () => { // What: Wipe App Function. Why: This is the "Reset all data" action, and it must fully clear storage and reload before anything (including this file's own flush effect) can re-persist stale state. How: See the design-rationale comment directly above.
 
 
-			try { // What: Wipe Attempt. Why: A storage failure here must not prevent the clean reload below from still happening. How: This awaits STG_NAM_OBJ.wipDatFun() then STG_NAM_OBJ.logAutFun(), only when STG_NAM_OBJ itself exists.
+			try { // What: Wipe Attempt. Why: A storage failure here must not prevent the clean reload below from still happening. How: This awaits STG_NAM_OBJ.wipDatFun() then STG_NAM_OBJ.logAutFun(), in turn.
 
 
-				if ( STG_NAM_OBJ ) { // What: Storage Wipe And Log. Why: Both the actual IDB/localStorage clear and the authoritative-write marker must happen before anything else below runs. How: This awaits STG_NAM_OBJ.wipDatFun(), then calls STG_NAM_OBJ.logAutFun().
+				await STG_NAM_OBJ.wipDatFun(); // What: Storage Wipe Call. Why: The actual IDB/localStorage clear must happen before anything else below runs. How: This awaits STG_NAM_OBJ.wipDatFun().
 
-
-					await STG_NAM_OBJ.wipDatFun(); // What: Storage Wipe Call. Why: The actual IDB/localStorage clear must happen before anything else below runs. How: This awaits STG_NAM_OBJ.wipDatFun().
-
-					STG_NAM_OBJ.logAutFun(); // What: Authoritative-Write Marker Call. Why: The very next save after this wipe must be treated as authoritative, not incremental. How: This calls STG_NAM_OBJ.logAutFun().
-
-
-				}
+				STG_NAM_OBJ.logAutFun(); // What: Authoritative-Write Marker Call. Why: The very next save after this wipe must be treated as authoritative, not incremental. How: This calls STG_NAM_OBJ.logAutFun().
 
 
 			}
