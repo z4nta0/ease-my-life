@@ -129,25 +129,26 @@ tests/output/report` opens the HTML report.
 - `npm run test:security`: checks `public/_headers`' policy (only 'self',
   'none', and the named Firebase and reCAPTCHA addresses, no `data:`, and
   inline code for styles alone), the hardening headers, the legal pages'
-  rewrites ahead of the catch-all, the build for secrets (the Firebase web
-  config's API key and the reCAPTCHA site key are allowed, since both are
-  meant for the browser), and `npm audit` of the shipped dependencies, those
-  file checks in Chromium only. In all three engines, every accessibility
-  state and both legal pages load from the preview build under the headers
-  with no policy violation and every new tab link closed off, an unknown
-  address gives way to the root, markup typed into a picker, reminder, or
-  holiday name shows as text, and local storage holds only the keys under
-  "Where data lives" and no secret. Data access is checked by `test:rules`,
-  the webhook's signatures by `test:payments`, and sign-out by
-  `test:account`. The backend has no rate limits of its own to check.
+  rewrites and the `/.well-known/` 404 rule ahead of the catch-all, the build
+  for secrets (the Firebase web config's API key and the reCAPTCHA site key
+  are allowed, since both are meant for the browser), and `npm audit` of the
+  shipped dependencies, those file checks in Chromium only. In all three
+  engines, every accessibility state and both legal pages load from the
+  preview build under the headers with no policy violation and every new tab
+  link closed off, an unknown address gives way to the root, markup typed into
+  a picker, reminder, or holiday name shows as text, and local storage holds
+  only the keys under "Where data lives" and no secret. Data access is checked
+  by `test:rules`, the webhook's signatures by `test:payments`, and sign-out
+  by `test:account`. The backend has no rate limits of its own to check.
 - `npm run test:seo`: in all three engines, the raw `/`, `/privacy`, and
   `/terms` from the preview build each have one title and one description of
   their own (120 to 125 characters), one canonical address, the author, and
   no `noindex`; every app state keeps that one description; the home page
   carries every link preview tag with absolute addresses and served icons;
   the preview image is a 1,200x630 PNG under 300 KB; the JSON-LD's sync
-  offer matches `SYN_PRI_STR`; and robots.txt and the sitemap list exactly
-  the three pages.
+  offer matches `SYN_PRI_STR`; robots.txt and the sitemap list exactly
+  the three pages; and llms.txt opens with its title and summary lines and
+  links exactly those pages.
 - `npm run test:sync`: checks the sync engine in Node, with no browser,
   against an in-memory cloud copy (`tests/support/fake-backend.ts`): the
   real backup splits into documents under Firestore's size limit and joins
@@ -403,6 +404,10 @@ build, served with `_redirects`, `_headers`, and compression.
   - **Non-composited animations**: the rails' edge fades ease registered
     custom properties for their masks, and the welcome modal's focused
     button eases its focus ring's outline, both paint-only by nature.
+- **Hosts add nothing**: Netlify's "Powered by Netlify" badge and
+  Cloudflare's real-user measurements are both off (confirmed by the user),
+  and on 2026-12-21 `/`, `/privacy`, and `/terms`, fetched live with a
+  browser's user agent, carried neither script.
 - **After a deploy**, PageSpeed is rerun on `/`, `/privacy`, and `/terms`.
 
 ### Where data lives
