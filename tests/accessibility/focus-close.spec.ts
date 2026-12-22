@@ -263,8 +263,6 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 
 
-	// #region New Group Close
-
 	const newPilLoc = picCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).last(); // What: New Pill Locator. Why: The dashed pill ends the group row. How: This finds the last pill.
 
 
@@ -273,9 +271,6 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 	await picCarLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape closes the create control without adding a group. How: This presses Escape in the input.
 
 	await expect( newPilLoc ).toBeFocused(); // What: Pill Focus Assertion. Why: The input left the page, so focus returns to the pill that takes its place. How: This checks the pill holds it.
-
-	// #endregion New Group Close
-
 
 
 	await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
