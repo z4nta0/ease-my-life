@@ -521,7 +521,7 @@ function snaEleFun ( eleCurEle : Element, proNamArr : string[] ) : SnaRcdTyp[] {
 
 	const aniProMap = window.__aniProMap || new Map< Element, Record< string, number > >(); // What: Animation Property Map. Why: A property an animation moved during the last settle counts as eased. How: This reads the map the settle left, or an empty one before any settle.
 	const borIndNum = proNamArr.indexOf( 'border-color' );                                  // What: Border Index Number. Why: An unset border color follows the color, so its place is checked against color's. How: This finds its place, or -1 when it isn't probed.
-	const colIndNum = proNamArr.indexOf( 'color' );                                         // What: Color Index Number. Why: Only color is inherited among the probed properties. How: This finds its place, or -1 when it isn't probed.
+	const colIndNum = proNamArr.indexOf( 'color' );                                         // What: Color Index Number. Why: A color matching its parent's eases with the parent's transition, and a currentColor border follows the color, so color's place is checked. How: This finds its place, or -1 when it isn't probed.
 	const borColBoo = borIndNum >= 0 && colIndNum >= 0;                                     // What: Border Color Boolean. Why: The currentColor check needs both properties probed. How: This is true when the border color and the color are both in the list.
 
 
