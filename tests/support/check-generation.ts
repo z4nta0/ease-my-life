@@ -419,7 +419,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 	const namSizNum = picNamSet.size;                                                                                  // What: Name Size Number. Why: There's nothing to avoid until a name was picked. How: This reads how many names were picked.
 	const dedLenNum = dedPooArr.length;                                                                                // What: Deduplicated Length Number. Why: Duplicates are avoided only when something else remains. How: This reads the deduplicated pool's size.
 	const takDedBoo = Boolean( avoDupBoo && namSizNum && dedLenNum );                                                  // What: Take Deduplicated Boolean. Why: The deduplicated pool is used only when all three hold. How: This combines them as a real boolean.
-	const pooIteArr = takDedBoo ? dedPooArr : updPooArr;                                                               // What: Pool Item Array. Why: Duplicates are avoided only when something else remains. How: This uses the deduplicated pool when it isn't empty.
+	const pooIteArr = takDedBoo ? dedPooArr : updPooArr;                                                               // What: Pool Item Array. Why: Duplicates are avoided only when something else remains. How: This uses the deduplicated pool when takDedBoo is true, otherwise the full pool.
 
 	const actUpdArr : PicUpdTyp[] = ( entPenObj && entPenObj.updates ) || []; // What: Actual Update Array. Why: The staged updates are compared with the expected ones. How: This reads them, empty when there are none.
 

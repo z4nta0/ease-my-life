@@ -312,7 +312,7 @@ test( 'the first-sync choice keeps focus when the window regains focus', async (
 	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is the control focused. How: This reaches it.
 
 
-	const choButObj = curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ); // What: Choice Button Object. Why: The same button is checked before and after the run. How: This finds the first choice button.
+	const choButObj = curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ); // What: Choice Button Object. Why: The same button is checked before and after the run. How: This finds the choice button.
 
 
 	await choButObj.focus(); // What: Choice Focus Call. Why: A keyboard user rests on the choice. How: This focuses the button.

@@ -27,9 +27,9 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The side place
  *
  * @summary
  * Drives the Settings tab's controls on real data, such as choosing a theme,
- * which saves it and fades the page between palettes. A flow that changes data
- * checks the saved state in IndexedDB, and every flow fails on any page or
- * console error.
+ * which saves it and fades the page between palettes. A flow whose subject
+ * is a saved setting or its data checks the saved state in IndexedDB, and
+ * every flow fails on any page or console error.
  *
  * Sections:
  *  - Helpers

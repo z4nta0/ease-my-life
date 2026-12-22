@@ -20,7 +20,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  * fixture.ts = Fixture
  *
  * @summary
- * Finds and reads the real-data backup the simulation runs on. The backup is
+ * Finds and reads the real-data backup the test suites run on. The backup is
  * personal data, so it never enters the repo: it's read from the path in the
  * EML_TEST_FIXTURE environment variable, or else from the newest .json file
  * in an ease-my-life-testdata folder sitting next to the repo. A missing file
@@ -95,7 +95,7 @@ const fixPatFun = () : string => { // What: Fixture Path Function. Why: The test
 
 	try { datNamArr = readdirSync( DAT_DIR_STR ).filter( ( filNamStr ) => filNamStr.endsWith( '.json' ) ); } // What: Folder Read Attempt. Why: Only .json files are exports. How: This lists the data folder and keeps its .json names.
 
-	catch { throw new Error( MIS_BAC_STR ); } // What: Missing Folder Catch. Why: A machine without the data folder can't run the simulation. How: This throws with where to put an export.
+	catch { throw new Error( MIS_BAC_STR ); } // What: Missing Folder Catch. Why: A machine without the data folder can't run the suites on real data. How: This throws with where to put an export.
 
 
 
@@ -140,7 +140,7 @@ const fixPatFun = () : string => { // What: Fixture Path Function. Why: The test
  *
 */
 
-const reaFixFun = () : StaAppTyp => JSON.parse( readFileSync( fixPatFun(), 'utf8' ) ); // What: Read Fixture Function. Why: The simulation starts from real data. How: This parses the backup fixPatFun finds.
+const reaFixFun = () : StaAppTyp => JSON.parse( readFileSync( fixPatFun(), 'utf8' ) ); // What: Read Fixture Function. Why: The test suites start from real data. How: This parses the backup fixPatFun finds.
 
 // #endregion reaFixFun
 

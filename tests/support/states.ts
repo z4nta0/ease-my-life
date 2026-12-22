@@ -28,11 +28,12 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Opening a stat
  *
  * @summary
  * The app states the accessibility and feedback suites visit, and the helper
- * that opens one. A state is a tab at a width on the real-data backup,
- * sometimes with something opened on it, and the states are kept in lists,
- * such as the shared list of every tab at phone and desktop widths. Opening a
- * state waits for the fonts before its action and for running animations to
- * settle after it, so nothing is measured mid-fade.
+ * that opens one. A state is a tab at a width, usually on the real-data
+ * backup (an empty install for the welcome and checklist states), sometimes
+ * with something opened on it, and the states are kept in lists, such as the
+ * shared list of every tab at phone and desktop widths. Opening a state waits
+ * for the fonts before its action and for running animations to settle after
+ * it, so nothing is measured mid-fade.
  *
  * Sections:
  *  - Types

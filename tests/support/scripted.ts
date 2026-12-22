@@ -601,7 +601,7 @@ function tabStoFun ( colSkiBoo : boolean ) : string[] {
  * on a tab bar button or a control moves the starting point there, past the
  * skip link and everything earlier, so a keyboard walk would begin mid-page.
  * Focusing the root element for a moment puts the starting point at the top
- * again, and leaves no element focused.
+ * again, and moves focus to the root, which the walk treats as no stop.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
