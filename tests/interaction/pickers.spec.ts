@@ -92,7 +92,7 @@ test( 'pick one and send it to Today', async ( { page : curPagObj } ) => { // Wh
 
 
 
-test( "the drift toggle fades its label and each row's bar", async ( { page : curPagObj } ) => { // What: Drift Toggle Test. Why: The toggle's label and icon and each row's drift bar should ease between showing and hiding. How: This turns the toggle off and on, checking the label swaps, the bars leave and return, and each change plays an animation.
+test( "the drift toggle fades its label and each row's bar", async ( { page : curPagObj } ) => { // What: Drift Toggle Test. Why: The toggle's label and icon and each row's drift bar should ease between showing and hiding. How: This turns the toggle off and on, checking the label swaps, the label span plays an animation and the bars leave on the way off, and the bars return on the way back.
 
 
 	// #region Toggle Off

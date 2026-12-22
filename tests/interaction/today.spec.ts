@@ -475,7 +475,7 @@ test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // Wha
 
 
 
-test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Group Rename Test. Why: Renaming a group renames it on every picker in it. How: This renames the first group and checks the pickers.
+test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Group Rename Test. Why: Renaming a group moves its pickers to the new name. How: This renames the first group and checks the pickers.
 
 
 	// #region Rename Target
