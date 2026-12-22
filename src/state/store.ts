@@ -2814,7 +2814,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				reminderLog : nexLogArr,                                        // What: Reminder Log. Why: The toggle's own completion row must be recorded. How: This is nexLogArr.
+				reminderLog : nexLogArr,                                        // What: Reminder Log. Why: The toggle's change to the completion log, a new row when checking or a voided one when un-checking, must land in state. How: This is nexLogArr.
 				streak      : stkValNum,                                        // What: Streak. Why: The persisted streak count must reflect the reconciled verdict. How: This is stkValNum, from stkSynFun.
 				tasks       : nexTasArr,                                        // What: Tasks. Why: The toggled reminder's own done state lands here. How: This is nexTasArr.
 				today       : { ...curStaObj.today, streakClaimed : stkClaBoo } // What: Today. Why: Today's own claimed flag must reflect the reconciled verdict. How: This spreads curStaObj.today with streakClaimed set to stkClaBoo.
