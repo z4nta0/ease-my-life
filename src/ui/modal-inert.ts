@@ -49,7 +49,7 @@ import React from 'react'; // What: React. Why: useModIneFun applies and lifts t
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param insEleRef - Inside Element Reference: A ref to any element inside
- *                    the modal, such as its panel or its primary button.
+ *                    the modal, such as its panel.
  * @param isaOpeBoo - Is-An Open Boolean: Whether the modal is open now, for a
  *                    modal component that stays mounted while closed.
  *
