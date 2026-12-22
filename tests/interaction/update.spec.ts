@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { conChaFun   } from '../support/update.ts'; // What: Controller Change Function. Why: A new version taking control starts each flow. How: This fires the control change.
+import { conChaFun   } from '../support/update.ts'; // What: Controller Change Function. Why: A new version taking control is the event the update flows react to. How: This fires the control change.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on what the page shows or did. How: This compares what each check reads with what it should be.
 import { fakWorFun   } from '../support/update.ts'; // What: Fake Worker Function. Why: The suites block service workers, so the update flow's inputs are faked. How: This fakes the controller, the registration, and the visibility.
 import { isaStiFun   } from '../support/update.ts'; // What: Is-A Still Function. Why: A page that kept its mark was never reloaded. How: This reads the mark.
