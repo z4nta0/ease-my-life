@@ -198,11 +198,10 @@
 
 }
 .supSubInp::placeholder,
-.supMesTex::placeholder { /* What: Support Text Field Placeholder. Why: Placeholder text should read as a hint, not a value. How: This mutes and fades it. */
+.supMesTex::placeholder { /* What: Support Text Field Placeholder. Why: Placeholder text should read as a hint, not a value. How: This mutes it. */
 
 
-	color   : var( --tex-mut-col );     /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 
 
 }

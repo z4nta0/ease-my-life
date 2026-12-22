@@ -379,11 +379,10 @@
 
 
 }
-.addNamInp::placeholder { /* What: Add Name Input Placeholder. Why: The hint should read quieter than a real name. How: This sets it muted and faded. */
+.addNamInp::placeholder { /* What: Add Name Input Placeholder. Why: The hint should read quieter than a real name. How: This sets it muted. */
 
 
-	color   : var( --tex-mut-col );     /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 
 
 }
@@ -934,11 +933,10 @@
 
 
 }
-.remNamInp::placeholder { /* What: Reminder Name Input Placeholder. Why: The hint should read quieter than a real name. How: This sets it muted and faded. */
+.remNamInp::placeholder { /* What: Reminder Name Input Placeholder. Why: The hint should read quieter than a real name. How: This sets it muted. */
 
 
-	color   : var( --tex-mut-col );     /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 
 
 }

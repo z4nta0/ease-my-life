@@ -416,11 +416,10 @@
 
 
 }
-.forTexInp::placeholder { /* What: Form Text Input Placeholder. Why: The hint should read quieter than real input. How: This sets it muted and faded. */
+.forTexInp::placeholder { /* What: Form Text Input Placeholder. Why: The hint should read quieter than real input. How: This sets it muted. */
 
 
-	color   : var( --tex-mut-col );     /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 
 
 }
