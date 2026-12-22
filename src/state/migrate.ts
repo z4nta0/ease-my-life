@@ -140,7 +140,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && Array.isArray( curStaObj.pickers ) && curStaObj.pickers.some( ( curPicObj : RawSavTyp ) => Array.isArray( curPicObj.itemIds ) ) ) { // What: Category-Collapse Backfill Guard. Why: The old category layer (picker.itemIds + item.categoryId) is collapsed into a direct item.pickerId link; detected by any picker still carrying an itemIds array. How: This rebuilds every item's own pickerId from whichever picker's itemIds listed it, then drops itemIds/categoryId/categories entirely.
+	if ( curStaObj && Array.isArray( curStaObj.pickers ) && curStaObj.pickers.some( ( curPicObj : RawSavTyp ) => Array.isArray( curPicObj.itemIds ) ) ) { // What: Category-Collapse Backfill Guard. Why: The old category layer (picker.itemIds + item.categoryId) is collapsed into a direct item.pickerId link; detected by any picker still carrying an itemIds array. How: This fills each item's pickerId from its own existing one, else from whichever picker's itemIds listed it, then drops itemIds/categoryId/categories entirely.
 
 
 		const itePicObj : Record< string, string > = {}; // What: Item Picker Object. Why: The item map below needs O(1) lookup of which picker (if any) used to list a given item ID. How: This starts empty and is filled by the loop directly below.
