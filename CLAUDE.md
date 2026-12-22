@@ -696,7 +696,8 @@ Decided 2026-12-07, in the full audit.
   names) take their name from that row, and a Settings field (the holiday add
   form's name and date, the custom theme name, and the run time) from its
   section's heading. Each carries an `aria-label` and no visible label of its
-  own.
+  own. The Today tab's quick-add reminder field takes its name from the
+  Reminders section's header the same way (Q134, decided 2026-12-21).
 
 ### Project-scoped naming overrides
 
