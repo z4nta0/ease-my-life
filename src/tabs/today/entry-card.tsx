@@ -29,9 +29,10 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  *
  * @summary
  * One row in the Today list: a real picked item, a mini-tour launcher card, a
- * day-off card, or a charging card, chosen by the entry's kind. It carries the
- * row's done toggle, "Re-Roll" and "Skip" actions, Edit Mode grip, and an
- * Edit toggle with its inline name field.
+ * day-off card, or a charging card, chosen by the entry's kind. A real picked
+ * item's row carries the done toggle, "Re-Roll" and "Skip" actions, Edit Mode
+ * grip, and an Edit toggle with its inline name field, while the other kinds
+ * carry only the parts that apply to them.
  *
  * Sections:
  *  - Helpers
