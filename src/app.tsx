@@ -494,7 +494,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-	const [ raiOpeBoo, setRaiOpeBoo ] = React.useState( false ); // What: Rail Open Boolean And Setter. Why: On small screens the nav collapses into an off-canvas drawer that starts closed. How: This is toggled by the pull handle and closed automatically on tab selection or scrim tap.
+	const [ raiOpeBoo, setRaiOpeBoo ] = React.useState( false ); // What: Rail Open Boolean And Setter. Why: On small screens the nav collapses into an off-canvas drawer that starts closed. How: This is toggled by the pull handle and by a running tour, and closed by choosing a tab, by Escape, or by a tap on the scrim.
 
 	// #endregion Tab And Rail State
 
