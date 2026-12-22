@@ -60,7 +60,6 @@ const TAB_MAX_NUM = 300;                                    // What: Tab Maximum
  * @param curPagObj - Current Page Object: The page to read.
  *
  * @returns A promise that resolves with every field problem found.
- * @see {@link proLisArr}
  *
  * @example
  * ```ts
