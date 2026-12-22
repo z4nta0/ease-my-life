@@ -340,8 +340,9 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 			workbox : { // What: Workbox. Why: Workbox generates the service worker's precache. How: This sets what it precaches and what it imports.
 
 
-				globPatterns  : [ '**/*.{js,css,html,svg,png,ico,woff2}' ], // What: Glob Patterns. Why: The built app should work offline. How: This precaches the built scripts, styles, pages, SVG and PNG images, icons, and fonts, since the fonts are self-hosted under src/ and fingerprinted.
-				importScripts : [ '/sw-notify.js' ]                         // What: Import Scripts. Why: Notifications need a click handler in the service worker, and generateSW keeps Workbox writing the precache instead of a hand-maintained worker. How: This adds public/sw-notify.js to the generated worker.
+				globPatterns             : [ '**/*.{js,css,html,svg,png,ico,woff2}' ], // What: Glob Patterns. Why: The built app should work offline. How: This precaches the built scripts, styles, pages, SVG and PNG images, icons, and fonts, since the fonts are self-hosted under src/ and fingerprinted.
+				importScripts            : [ '/sw-notify.js' ],                        // What: Import Scripts. Why: Notifications need a click handler in the service worker, and generateSW keeps Workbox writing the precache instead of a hand-maintained worker. How: This adds public/sw-notify.js to the generated worker.
+				navigateFallbackDenylist : [ /^\/\.well-known\//, /\.(?:txt|xml)$/ ]   // What: Navigate Fallback Denylist. Why: The worker answers every page request with the app, so an installed visitor opening llms.txt, robots.txt, sitemap.xml, or a well-known address would see the app instead of the file. How: This sends the well-known folder and any .txt or .xml address to the network.
 
 
 			}
