@@ -248,7 +248,7 @@ function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, expPhrEle, fadExpBoo, on
 
 
 
-type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : ConRcdTyp[], hasNewBoo? : boolean, incDaiBoo : boolean, isaNewBoo? : boolean, iteSecBoo? : boolean, onCanNewFun : () => void, onColConFun : () => void, onOpeSecFun? : () => void, onPatNewFun? : ( patPicObj : Partial< PicForTyp > ) => void, onReqDelFun? : () => void, onSavNewFun : ( draPicObj : PicForTyp, filAllBoo : boolean ) => void, picDatObj : PicRcdTyp, picIteArr : IteRcdTyp[] }; // What: Picker-Controls-Component Props Type. Why: A picker's Controls body edits one picker, real or a brand-new draft, and hands a draft's changes, save, and cancel to its card. How: This types PicConCom's props.
+type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : ConRcdTyp[], hasNewBoo? : boolean, incDaiBoo : boolean, isaNewBoo? : boolean, iteSecBoo? : boolean, onCanNewFun : () => void, onColConFun : () => void, onOpeSecFun? : () => void, onPatNewFun? : ( patPicObj : Partial< PicForTyp > ) => void, onReqDelFun : () => void, onSavNewFun : ( draPicObj : PicForTyp, filAllBoo : boolean ) => void, picDatObj : PicRcdTyp, picIteArr : IteRcdTyp[] }; // What: Picker-Controls-Component Props Type. Why: A picker's Controls body edits one picker, real or a brand-new draft, and hands a draft's changes, save, and cancel to its card. How: This types PicConCom's props.
 
 // #region PicConCom
 
@@ -289,9 +289,7 @@ type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : Con
  * @param props.onPatNewFun - On Patch New Function: Passes each change to a
  *                            brand-new draft picker up to its card.
  * @param props.onReqDelFun - On Request Delete Function: Deletes this picker,
- *                            in place of the default actStoObj.delPicFun call,
- *                            when the caller wants to animate the removal
- *                            itself.
+ *                            letting the caller animate the removal itself.
  * @param props.onSavNewFun - On Save New Function: {@link savNewFun}
  * @param props.picDatObj   - Picker Data Object: {@link picCurObj}
  * @param props.picIteArr   - Picker Item Array: {@link picIteArr}
@@ -1702,19 +1700,17 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								kinValStr='danger'
 								sizValStr='sm'
 
-								onClick={ () => { // What: On Click Handler. Why: Deleting the picker ends this Controls, so its unmount must not commit the draft. How: This marks the close handled, then deletes through onReqDelFun or delPicFun.
+								onClick={ () => { // What: On Click Handler. Why: Deleting the picker ends this Controls, so its unmount must not commit the draft. How: This marks the close handled, then deletes through onReqDelFun.
 
 
 									hanCloRef.current = true; // What: Handled Close Mark. Why: A deleted picker's draft must never be committed. How: This flips hanCloRef.
 
 
-									if ( onReqDelFun ) onReqDelFun(); // What: Request Delete Branch. Why: The caller may animate the removal itself. How: This calls onReqDelFun when supplied.
-
-									else actStoObj.delPicFun( picDatObj.id ); // What: Direct Delete Branch. Why: Without a caller handler the picker is removed directly. How: This calls delPicFun.
+									onReqDelFun(); // What: Request Delete Call. Why: The caller animates the removal itself. How: This calls onReqDelFun.
 
 
 								} }
-							>Delete</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, final destructive action. How: This calls onReqDelFun when the caller wants to animate the removal itself, otherwise removes the picker directly. */ }
+							>Delete</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, final destructive action. How: This calls onReqDelFun, which lets the caller animate the removal. */ }
 
 
 						</div>
