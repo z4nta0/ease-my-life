@@ -14,7 +14,7 @@ import { CAD_NAM_OBJ  } from '../../core/cadence.ts';        // What: Cadence Na
 import { CAD_OPT_ARR  } from '../../ui/cadence-control.tsx'; // What: Cadence Options Array. Why: PicConCom's own daily-cadence summary needs the daily cadence's sub-explanation. How: This is looked up by key 'daily' inside PicConCom's cadence-summary block.
 import { ColDisCom    } from '../../ui/collapse.tsx';        // What: Collapse Disclosure Component. Why: PicConCom's own sub-sections open and close with the collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
 import { DAY_ABB_ARR  } from '../../utils/date.ts';          // What: Day Abbreviation Array. Why: The Days summary lists the chosen weekdays in short form. How: This is indexed by each daysOfWeek entry.
-import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The weekday selects and the cadence summary name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
+import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The cadence summary names a weekday in full. How: This is indexed by a weekday number.
 import { DAY_IND_ARR  } from '../../utils/date.ts';          // What: Day Index Array. Why: The weekday chips show every weekday chosen for a picker with none saved. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { DomSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Month Select Component. Why: The monthly and yearly date anchors offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
@@ -35,7 +35,7 @@ import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Mo
 import { scrStaFun    } from '../../utils/motion.ts';        // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the start of its row, which should be scrolled back into view. How: This is called with the rail or the group row once its pills have reordered.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx';   // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
-import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without "Save" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
+import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without "Save", "Cancel", or "Delete" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';        // What: Use Edge Fade Function. Why: The group pill row needs its edge fades wired for as long as it is mounted. How: This is called once in PicConCom's Group Picker section, with the group pill row's ref.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';        // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
@@ -1838,7 +1838,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<UnmWatCom onUnmWatFun={ cmtPicFun } />{ /* What: Unmount Watcher Component. Why: Controls that unmount without "Save" still keep their edits. How: This calls cmtPicFun when Controls unmounts, which skips a draft already saved, cancelled, or deleted. */ }
+			<UnmWatCom onUnmWatFun={ cmtPicFun } />{ /* What: Unmount Watcher Component. Why: Controls that unmount without "Save", "Cancel", or "Delete" still keep their edits. How: This calls cmtPicFun when Controls unmounts, which skips a draft already saved, cancelled, or deleted. */ }
 
 
 		</div>
