@@ -102,7 +102,7 @@ type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSki
  *   throughout the app; read wherever a picker's name needs displaying,
  *   exactly like any real, user-created picker.
  *
- * Every entry inside each `items` array above shares this exact shape
+ * Every entry inside each `items` array below shares this exact shape
  * too, and none of them repeat these same fields' own boilerplate
  * comments either. Each is one sample item in that picker's own seed
  * pool, giving the Welcome Tour something realistic to pick from, read
@@ -316,7 +316,7 @@ const ONB_ESP_ARR : ( PicForTyp & Required< Pick< PicForTyp, 'id' | 'items' > > 
  *   for a tour that prefills the form from this sample; the picker engine
  *   never reads it.
  *
- * Every entry inside `items` above shares this exact shape too, and
+ * Every entry inside `items` below shares this exact shape too, and
  * none of them repeat these same fields' own boilerplate comments
  * either. Each is one sample item in this picker's own seed pool,
  * giving the Welcome Tour something realistic to pick from, read by the
