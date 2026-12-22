@@ -142,13 +142,13 @@ tests/output/report` opens the HTML report.
   by `test:account`. The backend has no rate limits of its own to check.
 - `npm run test:seo`: in all three engines, the raw `/`, `/privacy`, and
   `/terms` from the preview build each have one title and one description of
-  their own (120 to 125 characters), one canonical address, the author, and
-  no `noindex`; every app state keeps that one description; the home page
-  carries every link preview tag with absolute addresses and served icons;
-  the preview image is a 1,200x630 PNG under 300 KB; the JSON-LD's sync
-  offer matches `SYN_PRI_STR`; robots.txt and the sitemap list exactly
-  the three pages; and llms.txt opens with its title and summary lines and
-  links exactly those pages.
+  their own (120 to 125 characters), one canonical address, the author, and no
+  `noindex`; every app state keeps that one description; the home page carries
+  every link preview tag with absolute addresses and served icons; the preview
+  image is a 1,200x630 PNG under 300 KB; the JSON-LD's sync offer matches
+  `SYN_PRI_STR`; the sitemap lists exactly the three pages, and robots.txt
+  lets every crawler in and names the sitemap; and llms.txt opens with its
+  title and summary lines and links exactly those pages.
 - `npm run test:sync`: checks the sync engine in Node, with no browser,
   against an in-memory cloud copy (`tests/support/fake-backend.ts`): the
   real backup splits into documents under Firestore's size limit and joins
