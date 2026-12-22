@@ -12,9 +12,10 @@
  * fixed height across phases so the buttons under it never jump. The view's
  * states key off presence-only data attributes or the aria attributes its
  * elements carry, such as data-row-vacation-active on an inactive pool row.
- * The row and stage animations are this file's own module classes. Pill
- * spacing inside the header and pool rows goes through PilTagCom's own --pil-*
- * properties.
+ * The stage and action-button animations are this file's own keyframes, while
+ * the pool row's insert and removal play the shared keyframes from the global
+ * sheet. Pill spacing inside the header and pool rows goes through
+ * PilTagCom's own --pil-* properties.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

@@ -1162,7 +1162,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								htmlFor='picNamInp'
 							>Name</label>{ /* What: Form Label Label Element. Why: The input below needs an associated, readable label. How: This is linked to the input via the shared 'picNamInp' ID. */ }
 
-							<p className={ cssModObj.forHelPar }>What you’ll see on the picker bar above and on your todo list cards. Short and plain works best, e.g. “Daily Chore”, “Dinner”, “Coffee Creamer”.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs guidance on what makes a good picker name. How: This renders a fixed explanatory sentence with a couple of worked examples. */ }
+							<p className={ cssModObj.forHelPar }>What you’ll see on the picker bar above and on your todo list cards. Short and plain works best, e.g. “Daily Chore”, “Dinner”, “Coffee Creamer”.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs guidance on what makes a good picker name. How: This renders a fixed explanatory sentence with three worked examples. */ }
 
 							<input
 								ref={ namInpRef }

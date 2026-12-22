@@ -5,7 +5,7 @@
 
 import { annStaFun } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes with the focused button, so the result must be announced to screen reader users. How: This is called once the item saves.
 import { ButBasCom } from '../../ui/button.tsx';       // What: Button Base Component. Why: The delete confirm's "Cancel" and "Delete" actions are buttons. How: This renders each with its own kind and size.
-import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the next row's candidates and takes the first usable one.
+import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the candidates in order and takes the first mounted, enabled one.
 import { IcoSvgCom } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The edit and delete actions each carry a glyph. How: This renders the pencil and the trash.
 import { InfTipCom } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A row's "Delete" must explain why it is unavailable once the pool is at its floor. How: This wraps the trash glyph with the explanatory tooltip.
 import { IteCarCom } from './item-card.tsx';           // What: Item Card Component. Why: The slot below a pool renders an open item's editor through the item card. How: This renders the existing item's editor with its focus handoff and closing animation.
