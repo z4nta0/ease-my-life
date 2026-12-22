@@ -368,7 +368,8 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 	await remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first reminder's row.
 	await remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder saved.' );                   // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first() ).toBeFocused(); // What: Row Button Focus Assertion. Why: Focus never falls to the page as the saved row closes. How: This checks the closed row's button holds focus.
 
 
 } );
@@ -384,7 +385,8 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first conditional's row.
 	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional saved.' );                // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first() ).toBeFocused(); // What: Row Button Focus Assertion. Why: Focus never falls to the page as the saved row closes. How: This checks the closed row's button holds focus.
 
 
 } );
@@ -408,7 +410,8 @@ test( 'a saved Data tab picker Controls is announced through the shared live reg
 
 	await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' );                      // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ).toBeFocused(); // What: Controls Toggle Focus Assertion. Why: Focus never falls to the page as the saved Controls closes. How: This checks the Controls toggle holds focus.
 
 
 } );
@@ -431,7 +434,8 @@ test( 'a saved Data tab item is announced through the shared live region', async
 	await picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first item's row.
 	await picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' );                       // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first() ).toBeFocused(); // What: Row Button Focus Assertion. Why: Focus never falls to the page as the saved row closes. How: This checks the closed row's button holds focus.
 
 
 } );
@@ -502,7 +506,8 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 
 	await remSecLoc.getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the matrix's "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminders settings saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminders settings saved.' );                                    // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ) ).toBeFocused(); // What: Controls Toggle Focus Assertion. Why: Focus never falls to the page as the saved Controls body closes. How: This checks the Controls toggle holds focus.
 
 
 } );
