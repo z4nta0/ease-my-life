@@ -725,7 +725,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 		try { meaTarFun(); } // What: Measure Try. Why: A thrown error from a single bad measurement must not escape this wrapper uncaught. How: This calls meaTarFun inside the guarded block.
 
-		catch ( errCatObj ) { console.error( '[help-mode] measure failed', errCatObj ); } // What: Measure Catch. Why: Swallowing the error here, instead of letting it propagate, is what keeps the rAF loop alive for every later frame. How: This logs errCatObj to the console and does nothing else.
+		catch ( errCatObj ) { console.warn( errCatObj ); } // What: Measure Catch. Why: Swallowing the error here, instead of letting it propagate, is what keeps the rAF loop alive for every later frame. How: This logs errCatObj to the console and does nothing else.
 
 
 	}, [ meaTarFun ] ); // What: Callback Dependency Array. Why: This callback's own identity only needs to change when meaTarFun's own identity does. How: meaTarFun is called directly inside the try block above.
