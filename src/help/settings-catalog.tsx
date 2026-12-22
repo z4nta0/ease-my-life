@@ -58,7 +58,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	},
 
-	{ // What: Sections Navigation Help Item. Why: This is the on-demand help tip for the Sections Navigation element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Section rail, at 760px and below this collapses into a horizontal sticky pill bar pinned above the sections (see setRaiAsi's own @container rule in tab-settings.module.css); above 760px it's a vertical sidebar. One combined highlight over the whole rail rather than per-button, matching the nav bar's own precedent.
+	{ // What: Sections Navigation Help Item. Why: This is the on-demand help tip for the Sections Navigation element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The section rail collapses into a horizontal sticky pill bar pinned above the sections at 760px and below (see setRaiAsi's own @container rule in tab-settings.module.css), and is a vertical sidebar above 760px. One combined highlight over the whole rail rather than per-button, matching the nav bar's own precedent.
 
 
 		ideStr    : 'settingsRail',

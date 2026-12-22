@@ -7,7 +7,7 @@ import cssModObj from './mode.module.css'; // What: CSS Module Object. Why: This
 import React     from 'react';             // What: React. Why: HelOveCom is built directly on React's own APIs. How: This is used directly (React.useCallback, for one) instead of importing individual named hooks.
 
 
-import { badRecFun    } from './geometry.ts';         // What: Badge Rect Function. Why: Each highlighted target's badge is positioned against its own rect. How: This is called once per highlighted target.
+import { badRecFun    } from './geometry.ts';         // What: Badge Rect Function. Why: Each highlighted target's badge is positioned against its own rect. How: This is called to place each badge, and again for each grouped target's badge anchor.
 import { CHR_ROW_ARR  } from './geometry.ts';         // What: Chrome Row Array. Why: Each highlight is clipped against the always-on-top chrome this table lists. How: This is mapped to the chrome elements found on the current page.
 import { claPadFun    } from './geometry.ts';         // What: Clamp Pad Function. Why: A highlight's padding must not spill past nearby app chrome. How: This is called once per highlighted target.
 import { cliChrFun    } from './geometry.ts';         // What: Clip Chrome Function. Why: A highlight must not paint over fixed app chrome above it. How: This is called once per highlighted target.

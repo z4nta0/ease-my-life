@@ -134,7 +134,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'conditionalsManager',
-		padYcoNum : 0, // padYcoNum:0, .catHeaHed has no border/gap of its own below it, but .catBodDiv (wrapping the "Add a conditional" button and every row) sits directly against it with only a hairline border, same zero-gap stacking as the rest of this card. The roughly 19px flex gap above the conCatSec section itself (from .tabPagDiv) easily absorbs losing the default pad on that side too.
+		padYcoNum : 0, // padYcoNum:0 because .catHeaHed has no border/gap of its own below it, but .catBodDiv (wrapping the "Add a conditional" button and every row) sits directly against it with only a hairline border, same zero-gap stacking as the rest of this card. The roughly 19px flex gap above the conCatSec section itself (from .tabPagDiv) easily absorbs losing the default pad on that side too.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="catHeaHed"]',
 		titStr    : 'Conditionals',
 
@@ -149,7 +149,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		ideStr    : 'conditionalRow',
 		labStr    : '[data-element-name-hook~="rowNamSpa"], [data-element-name-hook~="rowNamInp"]',
 		mulBoo    : true, // mulBoo is true because every conditional gets its own badge, not one for the whole list, since a user could be looking at any of them.
-		padYcoNum : 0, // padYcoNum:0, .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), so the default pad of about 8px bled a highlight box into both neighboring rows above and below it.
+		padYcoNum : 0, // padYcoNum:0 because .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), so the default pad of about 8px bled a highlight box into both neighboring rows above and below it.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])',
 		titStr    : ( tarRecObj ) => `${ tarRecObj?.labStr || 'This' } Conditional`, // titStr is a function because each row's own heading should read as "{its own name} Conditional" rather than one generic title shared by every conditional, falling back to "This Conditional" while labStr hasn't resolved a live name yet.
 
@@ -162,7 +162,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'dataCondAdd',
-		padYcoNum : 0, // padYcoNum:0, .rowAddBut has the same zero-gap stacking as .lisIteDiv (a hairline border, no margin), touching both the header above it and the first conditional row below it.
+		padYcoNum : 0, // padYcoNum:0 because .rowAddBut has the same zero-gap stacking as .lisIteDiv (a hairline border, no margin), touching both the header above it and the first conditional row below it.
 		selStr    : '[data-element-name-hook~="conCatSec"] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
 		titStr    : 'Create New Conditional',
 
@@ -175,7 +175,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'dataCondName',
-		padYcoNum : 0, // padYcoNum:0, the row and whatever's directly below it (the first CodConCom field) stack with zero gap, same as everywhere else on this page.
+		padYcoNum : 0, // padYcoNum:0 because the row and whatever's directly below it (the first CodConCom field) stack with zero gap, same as everywhere else on this page.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="lisIteDiv"] [data-element-name-hook~="rowNamInp"]',
 		titStr    : 'Conditional Name',
 
@@ -190,7 +190,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		...SHA_HEL_OBJ.condCardText, // What: Conditional Card Text Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier and padding below are this catalog's own.
 
 		ideStr    : 'dataCondCardText',
-		padYcoNum : 0 // padYcoNum:0, .conConDiv--inline (the variant used here, unlike the Pickers-page card variant) has gap:0 between fields, so this bleeds into its neighbors above/below without it.
+		padYcoNum : 0 // padYcoNum:0 because .conConDiv--inline (the variant used here, unlike the Pickers-page card variant) has gap:0 between fields, so this bleeds into its neighbors above/below without it.
 
 
 	},
@@ -330,7 +330,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'remindersManager',
-		padYcoNum : 0, // padYcoNum:0, same .catHeaHed/.catBodDiv zero-gap stacking as conditionalsManager.
+		padYcoNum : 0, // padYcoNum:0 because the same .catHeaHed/.catBodDiv zero-gap stacking applies as in conditionalsManager.
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="catHeaHed"]',
 		titStr    : 'Reminders',
 
@@ -339,7 +339,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// The "Controls"/"Items" disclosures share the .catTogBut class (see the matching pair on each picker below), so :nth-of-type splits them, "Controls" always renders first in .catBodDiv, "Items" second. // padYcoNum:0, .catTogBut touches its neighbor with only a hairline border, same zero-gap stacking as everywhere else on this page.
+	// The "Controls"/"Items" disclosures share the .catTogBut class (see the matching pair on each picker below), so :nth-of-type splits them, "Controls" always renders first in .catBodDiv, "Items" second. // padYcoNum:0 because .catTogBut touches its neighbor with only a hairline border, same zero-gap stacking as everywhere else on this page.
 	{ // What: Reminder Controls Help Item. Why: This is the on-demand help tip for the Reminder Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -357,7 +357,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'remControlsMatrix',
-		padYcoNum : 0, // padYcoNum:0, .remMatDiv sits flush against the "Controls" header above and the "Items" header below (no .ediBodDiv padding wrapper here, unlike PicConCom), so the default pad bled about 8px into both.
+		padYcoNum : 0, // padYcoNum:0 because .remMatDiv sits flush against the "Controls" header above and the "Items" header below (no .ediBodDiv padding wrapper here, unlike PicConCom), so the default pad bled about 8px into both.
 		selStr    : '[data-element-name-hook~="remMatDiv"]',
 		titStr    : 'Reminders Settings',
 
@@ -409,7 +409,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'remAddButton',
-		padYcoNum : 0, // padYcoNum:0, .rowAddBut has the same zero-gap stacking as .lisIteDiv (a hairline border, no margin), touching both the header above it and the first reminder row below it.
+		padYcoNum : 0, // padYcoNum:0 because .rowAddBut has the same zero-gap stacking as .lisIteDiv (a hairline border, no margin), touching both the header above it and the first reminder row below it.
 		selStr    : '[data-element-name-hook~="remCatSec"] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
 		titStr    : 'Create New Reminder',
 
@@ -418,7 +418,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// mulBoo is true because every reminder gets its own badge, not one for the whole list. Split by type (rather than by name, like conditionalRow/pickerRow) via the row's own .rowIcoSpa[data-reminder-once-active] marker, set per user request instead of the name-based labStr pattern. // padYcoNum:0, .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), same as conditionalRow/pickerRow.
+	// mulBoo is true because every reminder gets its own badge, not one for the whole list. Split by type (rather than by name, like conditionalRow/pickerRow) via the row's own .rowIcoSpa[data-reminder-once-active] marker, set per user request instead of the name-based labStr pattern. // padYcoNum:0 because .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), same as conditionalRow/pickerRow.
 	{ // What: One-Time Reminder Item Help Item. Why: This is the on-demand help tip for the One-Time Reminder Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -464,7 +464,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and everything below is this catalog's own.
 
 		ideStr    : 'dataReminderRepeat',
-		padYcoNum : 0, // padYcoNum:0, unlike Today's card-based editor, this tab's .remEdiDiv wrapper overrides .ediFooDiv's margin-top to 0 (through --edi-foo-mar in tabs/data/reminders-manager.module.css), so .schEdiDiv touches the footer row with zero gap.
+		padYcoNum : 0, // padYcoNum:0 because unlike Today's card-based editor, this tab's .remEdiDiv wrapper overrides .ediFooDiv's margin-top to 0 (through --edi-foo-mar in tabs/data/reminders-manager.module.css), so .schEdiDiv touches the footer row with zero gap.
 		scrBoo    : true // scrBoo is true here too, same reasoning as Today's addReminderRepeat.
 
 
@@ -537,7 +537,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		ideStr    : 'pickerRow',
 		labStr    : '[data-element-name-hook~="catModSpa"]', // labStr reads the visible .catModSpa pill (picker-card.tsx) in the header's catTagSpa cluster.
 		mulBoo    : true, // mulBoo is true because every picker gets its own badge.
-		padYcoNum : 0, // padYcoNum:0, same .catHeaHed/.catBodDiv zero-gap stacking as conditionalsManager; matters once a picker is expanded and .catBodDiv renders beneath it.
+		padYcoNum : 0, // padYcoNum:0 because the same .catHeaHed/.catBodDiv zero-gap stacking applies as in conditionalsManager; it matters once a picker is expanded and .catBodDiv renders beneath it.
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] > [data-element-name-hook~="catHeaHed"]',
 		titStr    : ( tarRecObj ) => tarRecObj?.labStr ? `${ tarRecObj.labStr } Picker` : 'Picker', // titStr is a function because the title reads the row's own mode pill (labStr) rather than its name, unlike conditionalRow's name-based title.
 
@@ -546,7 +546,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// mulBoo is true because each expanded picker gets its own "Controls"/"Items" pair (more than one can be open at once). Same .catTogBut class and :nth-of-type split as the Reminders manager's own pair above. .catBodDiv is a descendant, not a direct child, of .datCatSec, it's wrapped in its own <ColDisCom> div (unlike .catHeaHed, which isn't). // padYcoNum:0, .catTogBut touches its neighbor with only a hairline border.
+	// mulBoo is true because each expanded picker gets its own "Controls"/"Items" pair (more than one can be open at once). Same .catTogBut class and :nth-of-type split as the Reminders manager's own pair above. .catBodDiv is a descendant, not a direct child, of .datCatSec, it's wrapped in its own <ColDisCom> div (unlike .catHeaHed, which isn't). // padYcoNum:0 because .catTogBut touches its neighbor with only a hairline border.
 	{ // What: Picker Controls Help Item. Why: This is the on-demand help tip for the Picker Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -579,7 +579,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'dataPickerName',
-		padYcoNum : 0, // padYcoNum:0, .basRowDiv has no margin, just its own padding + a border-top, so consecutive rows (this one and Group below) touch with zero gap.
+		padYcoNum : 0, // padYcoNum:0 because .basRowDiv has no margin, just its own padding + a border-top, so consecutive rows (this one and Group below) touch with zero gap.
 		selStr    : '[data-element-name-hook~="basRowDiv"]:has([data-element-name-hook~="basNamInp"])',
 		titStr    : 'Picker Name',
 
@@ -607,7 +607,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		...SHA_HEL_OBJ.pickerTypeRule, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'dataPickerType',
-		padYcoNum : 0, // padYcoNum:0, .picConFie (this group's own wrapper) touches "When it runs" below with zero gap.
+		padYcoNum : 0, // padYcoNum:0 because .picConFie (this group's own wrapper) touches "When it runs" below with zero gap.
 		selStr    : '[data-element-name-hook~="picConFie"] [data-element-name-hook~="modRadDiv"]'
 
 
@@ -617,7 +617,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'dataPickerConditionalToggle',
-		padYcoNum : 0, // padYcoNum:0, .setLinDiv rows stack with zero gap (same pattern as .basRowDiv above), touching Daily Generator Toggle below.
+		padYcoNum : 0, // padYcoNum:0 because .setLinDiv rows stack with zero gap (same pattern as .basRowDiv above), touching Daily Generator Toggle below.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Attach a conditional"])',
 		titStr    : 'Picker Conditional',
 
@@ -643,7 +643,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'dataPickerDailyToggle',
-		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Cadence below.
+		padYcoNum : 0, // padYcoNum:0 because the same .setLinDiv zero-gap stacking applies, touching Picker Cadence below.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label*="Daily Generator"])',
 		titStr    : 'Daily Generator Toggle',
 
@@ -658,7 +658,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		...SHA_HEL_OBJ.pickerCadence, // What: Picker Cadence Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'dataPickerCadence',
-		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Day Selection below.
+		padYcoNum : 0, // padYcoNum:0 because the same .setLinDiv zero-gap stacking applies, touching Picker Day Selection below.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(select[aria-label="Cadence"])'
 
 
@@ -668,7 +668,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'dataPickerDays',
-		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Holidays Toggle below.
+		padYcoNum : 0, // padYcoNum:0 because the same .setLinDiv zero-gap stacking applies, touching Picker Holidays Toggle below.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has([data-element-name-hook~="dowChiDiv"])',
 		titStr    : 'Picker Day Selection',
 
@@ -683,7 +683,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		...SHA_HEL_OBJ.pickerSkipHolidays, // What: Picker Holidays Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'dataPickerSkipHolidays',
-		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Day Selection above.
+		padYcoNum : 0, // padYcoNum:0 because the same .setLinDiv zero-gap stacking applies, touching Picker Day Selection above.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Skip on holidays"])'
 
 
@@ -695,13 +695,13 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		...SHA_HEL_OBJ.pickerAvoidDuplicates, // What: Picker Duplicate Items Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'dataPickerAvoidDuplicates',
-		padYcoNum : 0, // padYcoNum:0, .conGroDiv--items (this group's own wrapper) touches "Item Controls" kicker above with zero gap.
+		padYcoNum : 0, // padYcoNum:0 because .conGroDiv--items (this group's own wrapper) touches "Item Controls" kicker above with zero gap.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Avoid duplicate items"])'
 
 
 	},
 
-	// "Fill"/"Refill" acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside "Avoid duplicate items" above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0, touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined "Fill"/"Refill" entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own Soonest/Latest controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
+	// "Fill"/"Refill" acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside "Avoid duplicate items" above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0 because it touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined "Fill"/"Refill" entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own Soonest/Latest controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
 	{ // What: Fill All Help Item. Why: This is the on-demand help tip for the Fill All element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -778,7 +778,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'dataAddItem',
-		padYcoNum : 0, // padYcoNum:0, .rowAddBut has the same zero-gap stacking as .lisIteDiv, touching the first item row below it.
+		padYcoNum : 0, // padYcoNum:0 because .rowAddBut has the same zero-gap stacking as .lisIteDiv, touching the first item row below it.
 		selStr    : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
 		titStr    : 'Create New Picker Item',
 
@@ -832,7 +832,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 		ideStr    : 'dataItemRow',
 		mulBoo    : true, // mulBoo is true because every item in every expanded picker gets its own badge.
-		padYcoNum : 0, // padYcoNum:0, .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), same as conditionalRow/reminderRowOnce/reminderRowRecurring.
+		padYcoNum : 0, // padYcoNum:0 because .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), same as conditionalRow/reminderRowOnce/reminderRowRecurring.
 		selStr    : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])',
 		titStr    : 'Picker Item',
 

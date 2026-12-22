@@ -730,7 +730,7 @@ function shaRadFun ( tarDomEle : HTMLElement, padWidNum : number, padHeiNum : nu
 
 // #region Exports
 
-export { badRecFun, CHR_ROW_ARR, claPadFun, cliChrFun, defPadFun, defRadFun, detEdgFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp }; // What: Named Exports. Why: The measurement math is shared through these, with the three types for its rects, pads, and shapes. How: This exports the public helpers and the three types by name; everything else stays private to this file.
+export { badRecFun, CHR_ROW_ARR, claPadFun, cliChrFun, defPadFun, defRadFun, detEdgFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp }; // What: Named Exports. Why: The measurement math is shared through these, with the three types for its rects, pads, and shapes. How: This exports the public helpers, the chrome row table, and the three types by name; everything else stays private to this file.
 
 // #endregion Exports
 
