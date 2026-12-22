@@ -87,7 +87,7 @@ const CarSurCom = ( { children, className = '', isaPadBoo = true, ...resProObj }
 
 // #region Exports
 
-export { CarSurCom }; // What: Named Export. Why: Tabs wrap their panels in this surface. How: This exports CarSurCom by name.
+export { CarSurCom }; // What: Named Export. Why: The card surface is one shared component. How: This exports CarSurCom by name.
 
 // #endregion Exports
 
