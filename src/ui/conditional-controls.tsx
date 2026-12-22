@@ -56,7 +56,7 @@ import type { ModNamTyp } from '../core/data-model.ts'; // What: Mode Name Type.
 
 // #region Constants
 
-const CON_HIN_OBJ : Record< string, string[] > = { // What: Conditional Hint Object. Why: Conditional mode explanations differ from the picker editor's own SED_NAM_OBJ.MOD_DEF_OBJ hints, since a conditional's own effect (suppressing a picker) needs its own framing. How: This is looked up by mode key inside the mode radio's own ColDisCom below, falling back to SED_NAM_OBJ.MOD_DEF_OBJ's own hint when a mode has no override here.
+const CON_HIN_OBJ : Record< string, string[] > = { // What: Conditional Hint Object. Why: Conditional mode explanations differ from the picker editor's own SED_NAM_OBJ.MOD_DEF_OBJ hints, since a conditional's own effect (suppressing a picker) needs its own framing. How: This is looked up by mode key inside the mode radio's own ColDisCom below, which holds an entry for every mode.
 
 
 	dynamic     : [ 'Ruleset: This conditional’s ruleset is exactly the same as the Weighted conditional, but it also adds a second value that increments the weighted value every time it does not trigger and then resets its value every time that it does.', 'Explanation: This is a good choice for mitigating almost all of the Truly Random drawbacks by tuning the % chance to make it more (or less) likely to trigger. Furthermore, by adding a dynamic value it makes it increasingly likely to trigger when it doesn’t and less likely when it does. For example, it can still be triggered multiple times in a row, or it can go a long time without being triggered, although it is much less likely to do so.' ], // What: Dynamic Hint. Why: The dynamic mode needs its own conditional-specific ruleset and explanation paragraphs. How: This is a 2-paragraph array rendered one span per paragraph.
@@ -500,29 +500,17 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 											<ColDisCom open={ modSelBoo }>{ /* What: Collapse Disclosure Component. Why: The longer explanation of a mode should only take up space while that mode is actually selected. How: This animates the hint text below open only while modSelBoo is true. */ }
 
 
-												{ Array.isArray( CON_HIN_OBJ[ modKeyStr ] ) ? ( // What: Hint Array Check. Why: The conditional-specific hints above are each a 2-paragraph array, while a mode with no override here falls back to the shared SED_NAM_OBJ.MOD_DEF_OBJ hint array, rendered in one span. How: This picks between rendering one span per paragraph or a single fallback span.
+												{ CON_HIN_OBJ[ modKeyStr ].map( ( parTexStr, parIndNum ) => ( // What: Hint Paragraph Map. Why: A conditional-specific hint is 2 paragraphs, each needing its own span, and CON_HIN_OBJ holds an array for every mode. How: This maps each paragraph string to one keyed span.
 
 
-													CON_HIN_OBJ[ modKeyStr ].map( ( parTexStr, parIndNum ) => ( // What: Hint Paragraph Map. Why: A conditional-specific hint is 2 paragraphs, each needing its own span. How: This maps each paragraph string to one keyed span.
+													<span
+														key={ parIndNum }
+
+														className={ cssModObj.modHinSpa }
+													>{ parTexStr }</span> // What: Mode Hint Span Element. Why: This is one paragraph of the selected mode's own explanation. How: This renders parTexStr, keyed by its own index.
 
 
-														<span
-															key={ parIndNum }
-
-															className={ cssModObj.modHinSpa }
-														>{ parTexStr }</span> // What: Mode Hint Span Element. Why: This is one paragraph of the selected mode's own explanation. How: This renders parTexStr, keyed by its own index.
-
-
-													) )
-
-
-												) : ( // What: Fallback Hint Branch. Why: A mode with no conditional-specific override still needs its own hint text. How: This renders a single span of modConObj's own hint from SED_NAM_OBJ.MOD_DEF_OBJ, since this branch runs only when CON_HIN_OBJ holds no array for the mode.
-
-
-													<span className={ cssModObj.modHinSpa }>{ CON_HIN_OBJ[ modKeyStr ] || modConObj.hinArr }</span> // What: Mode Hint Span Element. Why: This is the selected mode's own fallback hint, shown when CON_HIN_OBJ holds no array for the mode. How: This renders modConObj's own hint, which the || fallback reaches since CON_HIN_OBJ holds no value for the mode here.
-
-
-												) }
+												))}
 
 
 											</ColDisCom>
