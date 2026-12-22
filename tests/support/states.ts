@@ -221,7 +221,7 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 
 	},
 
-	{ // What: Pick Result Desktop State. Why: Once a picker has run, its pick shows action buttons ("Send to Today", "Re-Roll", and "Done") that exist in no other state. How: This opens Pickers at 1,280px and presses "Pick One" on its first picker.
+	{ // What: Pick Result Desktop State. Why: Once a picker has run, its settled pick shows a result with its own action buttons ("Send to Today", "Re-Roll", and "Done"), a look the plain Pickers tab doesn't show. How: This opens Pickers at 1,280px and presses "Pick One" on its first picker.
 
 
 		fixBoo : true,
@@ -1133,7 +1133,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Support Form Desktop State. Why: The support form holds its message fields and its send controls, which only show once it opens. How: This opens Settings at 1,280px and opens the form.
 
 
-		actFun : opeSupFun, // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
+		actFun : opeSupFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'support-form-desktop',

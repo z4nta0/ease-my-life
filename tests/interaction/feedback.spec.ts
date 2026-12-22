@@ -1164,7 +1164,7 @@ async function focSetFun ( hanCurObj : ElementHandle< Element >, isaFocBoo : boo
 	await hanCurObj.evaluate( ( conCurEle, focCurBoo ) => { // What: Focus Set Call. Why: The focus look is read with the control focused the way a keyboard focuses it, and the unfocused look with it blurred. How: This runs in the page, where the control's own focus and blur methods are.
 
 
-		if ( !( conCurEle instanceof HTMLElement ) ) return; // What: Element Guard. Why: Only an HTML element can take focus. How: This returns for any other element.
+		if ( !( conCurEle instanceof HTMLElement ) ) return; // What: Element Guard. Why: The focus and blur calls below are typed for HTML elements, and the probed controls are HTML elements. How: This returns for any other element.
 
 
 
