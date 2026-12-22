@@ -132,6 +132,13 @@
 
 
 }
+.groNamInp::placeholder { /* What: Group Name Input Placeholder. Why: Placeholder text should read as a hint, not a value. How: This mutes it. */
+
+
+	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
 .groNamInp[data-name-invalid-active] { /* What: Invalid Group Name Input. Why: A name that collides with another group should be flagged once its commit is refused. How: This switches the frame to the warm color until the next keystroke. */
 
 

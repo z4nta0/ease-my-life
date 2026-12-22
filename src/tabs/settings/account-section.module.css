@@ -249,6 +249,14 @@
 
 
 }
+.accEmaInp::placeholder,
+.accPasInp::placeholder { /* What: Account Email Input And Account Paste Input Placeholder. Why: Placeholder text should read as a hint, not a value. How: This mutes it. */
+
+
+	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
 .accEmaInp:focus,
 .accPasInp:focus { /* What: Focused Account Email Input And Account Paste Input. Why: A focused field needs a visible cue. How: This switches its border to the accent color. */
 

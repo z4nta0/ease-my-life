@@ -108,6 +108,13 @@
 
 
 }
+.numSteInp::placeholder { /* What: Number Stepper Input Placeholder. Why: Placeholder text should read as a hint, not a value. How: This mutes it. */
+
+
+	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
 .numSteInp:focus { /* What: Focused Number Stepper Input. Why: Typing needs a visible field to type into. How: This gives the input a surface background and rounded corners while focused. */
 
 
