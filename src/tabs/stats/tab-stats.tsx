@@ -1543,7 +1543,7 @@ type TtcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun
  * Renders the Stats tab. The history shown here is derived on the fly from the
  * app's flat, append-only logs (staAppObj.pickLog, .conditionalLog,
  * .reminderLog, .reminderSkipLog, .vacationLog) rather than from any dedicated
- * stats storage of its own, so the Show and Range rows narrow every card below
+ * stats storage of its own, so the Show and Range rows narrow the cards below
  * them (the heatmap, for one) from the same logs, while the Group and Type
  * rows choose which pickers the Show row offers, and the Type row's
  * "Conditionals" and "Reminders" pills also switch the whole scope to that
@@ -1691,7 +1691,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const picLisArr = staAppObj.pickers; // What: Picker List Array. Why: The Show/Group/Type filter rows and every picker lookup below need the live picker list. How: This reads staAppObj.pickers, which every state carries, so it stays the same array until a picker changes.
 
 
-	const hidPicSet = React.useMemo( () => ( // What: Hidden Picker Set Memo. Why: Excluding a hidden picker's own rows from every rollup needs a fast ID lookup, not a repeated array scan. How: This collects every picker flagged hidden into a Set of IDs. // Hidden pickers/tasks (see store.ts's own hidden flag) keep their history rows in picLogArr/reminderLog/reminderSkipLog (nothing here is ever deleted), but every rollup below excludes them by ID so the numbers reflect only what's currently visible, same as Today/Pickers/Data.
+	const hidPicSet = React.useMemo( () => ( // What: Hidden Picker Set Memo. Why: Excluding a hidden picker's own rows from every rollup needs a fast ID lookup, not a repeated array scan. How: This collects every picker flagged hidden into a Set of IDs. // Hidden pickers/tasks (see store.ts's own hidden flag) keep their history rows in picLogArr/reminderLog/reminderSkipLog (nothing here is ever deleted), but the pick and reminder rollups below exclude them by ID so the numbers reflect only what's currently visible, same as Today/Pickers/Data.
 
 
 		new Set( picLisArr.filter( ( picCurObj ) => picCurObj.hidden ).map( ( picCurObj ) => picCurObj.id ) ) // What: Hidden Picker ID Set. Why: This is the finished lookup. How: This keeps hidden pickers, maps them to IDs, and wraps the IDs in a Set.
@@ -3671,7 +3671,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								</React.Fragment>
 
 
-							) : ( // What: Pick Headline Branch. Why: Every non-Reminders scope needs the pick-shaped headline cards instead. How: This renders the else branch, taken while isaRemBoo is false.
+							) : ( // What: Pick Headline Branch. Why: Every scope but Reminders and Conditionals needs the pick-shaped headline cards instead. How: This renders the else branch, taken while isaRemBoo is false.
 
 
 								<React.Fragment>{ /* What: Pick Headline Fragment. Why: The 4 pick-shaped headline cards need grouping without an extra DOM wrapper. How: This wraps those 4 HeaCarCom elements. */ }
