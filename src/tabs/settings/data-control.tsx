@@ -128,7 +128,7 @@ function forBytFun ( bytCouNum : number | null ) : string { // What: Format Byte
  *
 */
 
-function forWheFun ( isoTimStr : string | null ) : string { // What: Format When Function. Why: The storage row's "fallback copy" fact needs a friendly relative-or-absolute label, not a raw ISO timestamp. How: This returns 'not yet this install' for a missing timestamp and "today at TIME" for a same-day one, otherwise a short absolute date, falling back to 'unknown' if formatting throws.
+function forWheFun ( isoTimStr : string | null ) : string { // What: Format When Function. Why: The storage row's "fallback copy" fact needs a friendly relative-or-absolute label, not a raw ISO timestamp. How: This returns 'not yet this install' for a missing timestamp and "today at TIME" for a same-day one, otherwise a short absolute date, falling back to 'unknown' if the timestamp is invalid or formatting throws.
 
 
 	if ( !isoTimStr ) return 'not yet this install'; // What: Missing Timestamp Guard. Why: A fallback copy that has never actually been written needs its own distinct label. How: This returns a fixed "not yet this install" string whenever isoTimStr is falsy.
@@ -142,6 +142,10 @@ function forWheFun ( isoTimStr : string | null ) : string { // What: Format When
 		const nowDatObj = new Date();                                                                   // What: Now Date Object. Why: Deciding between "today" and an absolute date requires comparing against the current moment. How: This captures the current time.
 		const samDayBoo = mirDatObj.toDateString() === nowDatObj.toDateString();                        // What: Same Day Boolean. Why: A same-calendar-day timestamp reads more naturally as "today" than as a repeated date. How: This compares mirDatObj's own toDateString() against nowDatObj's.
 		const timLabStr = mirDatObj.toLocaleTimeString( [], { hour : 'numeric', minute : '2-digit' } ); // What: Time Label String. Why: Both the "today" and absolute-date branches need the same formatted time-of-day suffix. How: This formats mirDatObj as a locale time with no seconds.
+
+
+
+		if ( isNaN( mirDatObj.getTime() ) ) return 'unknown'; // What: Invalid Date Guard. Why: A malformed timestamp parses to an Invalid Date without throwing, which would otherwise read "Invalid Date at Invalid Date". How: This returns the same 'unknown' label as the catch below whenever mirDatObj's own time is not a number.
 
 
 
