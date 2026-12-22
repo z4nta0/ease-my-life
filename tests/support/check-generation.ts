@@ -133,10 +133,11 @@ const aveEasFun = ( iteRcdArr : IteRcdTyp[] ) : { easMaxNum : number, easMinNum 
  * issFacFun = Issue Factory Function
  *
  * @summary
- * Builds the problem list a check fills and the callback that adds to it:
- * each message the callback is given is stored behind the prefix, so every
- * report names the day, entry, or reminder it came from. Every check starts
- * from one, so they collect and word their problems the same way.
+ * Builds the problem list a check fills and the callback that adds to it: each
+ * message the callback is given is stored behind the prefix, so every report
+ * names the day, entry, or reminder it came from. A check that reports through
+ * this callback starts from one, so every problem it collects is worded the
+ * same way.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -688,7 +689,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 	const genConMap = new Map< string, ConRcdTyp >( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Generate Conditional Map. Why: Gates read the conditionals as resolved for today. How: This keys them by ID.
 	const preConMap = new Map< string, ConRcdTyp >( preStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Previous Conditional Map. Why: Ease triggers must carry over from before. How: This keys the previous conditionals by ID.
-	const entRcdArr = genStaObj.today.entries;                                                                                    // What: Entry Record Array. Why: Every check reads the generated entries. How: This is today's list.
+	const entRcdArr = genStaObj.today.entries;                                                                                    // What: Entry Record Array. Why: The per-picker, day-off card, and stray-entry checks read the generated entries. How: This is today's list.
 	const accIdeSet = new Set< string >();                                                                                        // What: Accounted Identifier Set. Why: Entries no rule called for are failures. How: This collects every entry a rule explained.
 	const expDaoSet = new Set< string >();                                                                                        // What: Expected Day-Off Set. Why: Each triggered conditional shows one day-off card. How: This collects their IDs.
 	const picNamSet = new Set< string >();                                                                                        // What: Pick Name Set. Why: Avoiding duplicates reads the names picked so far. How: This collects them in list order.
