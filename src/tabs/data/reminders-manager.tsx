@@ -58,7 +58,8 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  * the shared schedule editor as its body, and an add button above the list.
  * OptMatCom is the section's own Controls body, the participation matrix of
  * global reminder settings (one row per REM_MAT_ARR entry, whose
- * sub-explanations paiSubFun builds), with its own "Cancel"/"Save".
+ * sub-explanations come from paiSubFun, bar the Stats row's, which is
+ * written out directly), with its own "Cancel"/"Save".
  *
  * Sections:
  *  - Constants
