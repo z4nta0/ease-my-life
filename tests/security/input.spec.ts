@@ -54,6 +54,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
+const CUS_PAY_STR = '<img src=x onerr>';                        // What: Custom Payload String. Why: Markup rendered as HTML would add an image, and the custom theme name field stops at 18 characters, too short for the full payload. How: This is an image tag with a bare attribute, 17 characters long, so the field keeps all of it.
 const INJ_PAY_STR = '<img src=x onerror=__xssRanNum=1>'; // What: Injection Payload String. Why: Markup rendered as HTML would add an image whose failed load runs its handler. How: This is an image tag with an inline error handler, short enough for the picker name field's 40-character limit.
 
 // #endregion Constants
@@ -330,6 +331,28 @@ test( 'a holiday name typed as markup shows as text', async ( { page : curPagObj
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === INJ_PAY_STR ), 'holiday added' ); // What: Name Save Wait. Why: The name is checked once saved. How: This waits for it in IndexedDB.
 
 	await texCheFun( curPagObj, INJ_PAY_STR ); // What: Text Check Call. Why: The saved name shows in the holiday list. How: This checks it shows as text and ran nothing.
+
+
+} );
+
+
+
+test( 'a custom theme name typed as markup shows as text', async ( { page : curPagObj } ) => { // What: Custom Theme Name Test. Why: A custom theme's name shows again in its Settings row. How: This types the payload into the Light card's custom name field, waits for it to save, and checks the field shows it as text.
+
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: Themes are chosen on the Settings tab. How: This switches to it.
+
+
+	const namInpLoc = curPagObj.getByRole( 'textbox', { name : 'Name for your custom light theme' } ); // What: Name Input Locator. Why: The Light card's custom row holds its own name field. How: This finds it by its accessible name.
+
+
+	await namInpLoc.fill( CUS_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a custom theme's name goes. How: This fills the name field.
+
+	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.appearance.customLight?.name === CUS_PAY_STR, 'custom theme named' ); // What: Name Save Wait. Why: The name is checked once saved. How: This waits for it in IndexedDB.
+
+	await expect( namInpLoc ).toHaveValue( CUS_PAY_STR ); // What: Shown Value Assertion. Why: The field should read back exactly what was saved. How: This checks its value is the payload.
+
+	await texCheFun( curPagObj, CUS_PAY_STR, namInpLoc ); // What: Text Check Call. Why: The saved name shows again in the custom row's field. How: This checks the field is on screen as text and the payload ran nothing.
 
 
 } );
