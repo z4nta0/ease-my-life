@@ -1598,13 +1598,6 @@
 
 
 }
-.raiGroBut--reminders[data-rail-select-active] .raiNamSpa { /* What: Rail Name Span In Selected Rail Group Button Reminders. Why: The Reminders entry's name follows its selected color. How: This colors it in the accent. */
-
-
-	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
 
 .raiCouSpa { /* What: Rail Count Span. Why: The done and total counts read as a quiet mono cluster, while still meeting text contrast. How: This sets them on one baseline in small tabular mono type, in the button's own current color rather than faded. */
 
