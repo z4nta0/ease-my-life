@@ -832,7 +832,7 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 
 
 
-test( 'a granted "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Granted Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data" from the keyboard, and checks the shared region.
+test( 'a granted "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Granted Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data", and checks the shared region.
 
 
 	await fakPerFun( curPagObj, true );       // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This registers the fake before the app loads.
@@ -849,7 +849,7 @@ test( 'a granted "Protect Data" request is announced through the shared live reg
 
 
 
-test( 'a declined "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Declined Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data" from the keyboard, and checks the shared region.
+test( 'a declined "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Declined Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data", and checks the shared region.
 
 
 	await fakPerFun( curPagObj, false );      // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is declined when asked. How: This registers the fake before the app loads.
