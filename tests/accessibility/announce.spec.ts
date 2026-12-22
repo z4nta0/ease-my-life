@@ -645,6 +645,7 @@ test( 'a saved Pickers tab pool item is announced through the shared live region
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: This is the commit under test. How: This presses "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( POO_EDI_STR ).first() ).toBeFocused();       // What: Pool Edit Focus Assertion. Why: The saved editor left the page, so focus returns to the row's "Edit" button that opened it. How: This checks the first pool item's "Edit" button holds it.
 
 
 } );
@@ -662,7 +663,8 @@ test( 'a saved new Pickers tab pool item is announced through the shared live re
 	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Announced New Item' ); // What: Item Name Call. Why: A new item needs a name. How: This types it.
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click();                      // What: Item Save Call. Why: This is the commit under test. How: This presses "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' );               // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: The saved editor left the page, so focus lands on the "Add Item" button that took its slot back. How: This checks that button holds it.
 
 
 } );
@@ -684,7 +686,8 @@ test( "a saved new item in the picker form's pool is announced through the share
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Announced Form Item' ] ); // What: Item Add Call. Why: The saved item is what gets announced. How: This adds it through the form's row and presses its "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' );               // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: The saved editor left the page, so focus lands on the "Add Item" button that took its slot back. How: This checks that button holds it.
 
 
 } );
@@ -701,7 +704,8 @@ test( 'a saved Today item is announced through the shared live region', async ( 
 	await curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( '[aria-label="Edit"]' ) } ).first().locator( '[aria-label="Edit"]' ).click(); // What: Editor Open Call. Why: The editor holds the "Save". How: This opens the first editable card's item editor.
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click();                                                                     // What: Save Click Call. Why: This is the commit under test. How: This presses "Save".
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' );                                                  // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ) ).toBeFocused(); // What: Edit Focus Assertion. Why: The saved editor left the page, so focus returns to the card's "Edit" button that opened it. How: This checks the first item card's "Edit" button holds it.
 
 
 } );
