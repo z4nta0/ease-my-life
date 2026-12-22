@@ -315,9 +315,9 @@ const tarDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : numbe
  *
  * @summary
  * The first day of the cadence period a date falls in. A daily picker's
- * period is the day itself. A monthly anchor that doesn't exist this month
- * clamps, so with an anchor of 31, March 30 still belongs to the period
- * that began on the last day of February.
+ * period is the day itself. A monthly anchor that a month is too short for
+ * clamps to that month's last day, so with an anchor of 31, March 30 still
+ * belongs to the period that began on the last day of February.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
