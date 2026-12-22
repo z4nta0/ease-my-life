@@ -92,6 +92,53 @@ test( 'pick one and send it to Today', async ( { page : curPagObj } ) => { // Wh
 
 
 
+test( "the drift toggle fades its label and each row's bar", async ( { page : curPagObj } ) => { // What: Drift Toggle Test. Why: The toggle's label and icon and each row's drift bar should ease between showing and hiding. How: This turns the toggle off and on, checking the label swaps, the bars leave and return, and each change plays an animation.
+
+
+	// #region Toggle Off
+
+	const togButLoc = curPagObj.getByRole( 'button', { name : /drift$/i } ); // What: Toggle Button Locator. Why: The toggle's own words say what a click does. How: This finds the one button whose name ends in "drift".
+	const barSpaLoc = curPagObj.locator( '[data-element-name-hook~="driBarSpa"]' ); // What: Bar Span Locator. Why: Each pool row's drift bar sits in one. How: This finds them all.
+
+
+	await expect( togButLoc, 'toggle reads hide' ).toHaveText( 'Hide drift' ); // What: Hide Label Assertion. Why: The bars start showing, so the toggle offers to hide them. How: This checks its text.
+
+	const barCouNum = await barSpaLoc.count(); // What: Bar Count Number. Why: The same bars have to return when the toggle turns back on. How: This counts them while shown.
+
+	expect( barCouNum, 'bars shown' ).toBeGreaterThan( 0 ); // What: Bars Shown Assertion. Why: The test means nothing without bars to fade. How: This checks at least one shows.
+
+
+	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The leave is confirmed. How: This starts recording.
+
+	const hidAniArr = await togButLoc.evaluate( ( butCurEle ) => { ( butCurEle as HTMLButtonElement ).click(); return butCurEle.querySelector( 'span' )!.getAnimations().map( ( aniCurObj ) => ( aniCurObj as CSSAnimation ).animationName ); } ); // What: Hide Animation Array. Why: The label and icon fade as the toggle flips. How: This clicks the toggle and reads the animations its label span plays at once. // What: Type Assertion Note. Why: A span's animations from a CSS animation are CSSAnimations. How: The as reads the animation's name. // What: Non-Null Note. Why: The toggle always holds its label span. How: The ! tells TypeScript it exists.
+
+	expect( hidAniArr.length, 'label fades' ).toBeGreaterThan( 0 ); // What: Label Fade Assertion. Why: The label must not swap at once. How: This checks the span plays an animation.
+
+	expect( await seeAniFun( curPagObj, '[data-drift-leave-active]' ), 'bars leave' ).toBe( true ); // What: Bar Leave Assertion. Why: The bars fade out rather than vanish. How: This checks the leave attribute appeared.
+
+	await expect( barSpaLoc, 'bars gone' ).toHaveCount( 0 ); // What: Bars Gone Assertion. Why: A hidden bar unmounts once its leave ends. How: This waits for none to remain.
+
+	await expect( togButLoc, 'toggle reads show' ).toHaveText( 'Show drift' ); // What: Show Label Assertion. Why: The toggle now offers to show them. How: This checks its text.
+
+	// #endregion Toggle Off
+
+
+
+	// #region Toggle On
+
+	await togButLoc.click(); // What: Toggle On Click Call. Why: Turning it on brings the bars back. How: This clicks the toggle.
+
+	await expect( barSpaLoc, 'bars return' ).toHaveCount( barCouNum ); // What: Bars Return Assertion. Why: Every row shows its bar again. How: This waits for the same count.
+
+	await expect( togButLoc, 'toggle reads hide again' ).toHaveText( 'Hide drift' ); // What: Hide Again Assertion. Why: The toggle offers to hide them again. How: This checks its text.
+
+	// #endregion Toggle On
+
+
+} );
+
+
+
 test( 'a pool item can be edited and deleted', async ( { page : curPagObj } ) => { // What: Pool Item Test. Why: Pool edits and deletes must save. How: This renames an item, then deletes it, waiting for IndexedDB to show each change.
 
 

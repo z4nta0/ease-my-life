@@ -36,6 +36,7 @@ import { useDelConFun } from './delete-confirm.ts';          // What: Use Delete
 import { useEmlTouFun } from '../../state/tour-bus.ts';      // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once to subscribe to the tour bus's phase, tour ID, step, and nonces.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A pool row's delete confirm must not drop focus to the page. How: This is called once inside PicVieCom.
 import { useIteDraFun } from '../../ui/record-draft.ts';     // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
+import { useLeaMouFun } from '../../ui/leave-mount.ts';      // What: Use Leave Mount Function. Why: A pool row's drift bar plays a leave before it unmounts. How: This is called once in DriBarCom to keep the bar mounted through its fade out.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';    // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicVieCom.
 
 
@@ -70,6 +71,104 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 
 
 // #region Components
+
+type DbcProTyp = { curValNum : number, shoDriBoo : boolean, tipTexStr : string, tonValStr : 'accent' | 'warm', valRouNum : number }; // What: Drift-Bar-Component Props Type. Why: A pool row's drift bar needs its readiness, whether the toggle shows it, its tooltip, its tone, and its value. How: This types DriBarCom's props.
+
+// #region DriBarCom
+
+/**
+ * DriBarCom = Drift Bar Component
+ *
+ * @summary
+ * One pool row's drift bar and value, shown while the pool header's toggle is
+ * on. Once the toggle has been turned off, turning it back on fades the bar
+ * in, and turning it off fades the bar out before it unmounts, through
+ * useLeaMouFun's leave. A row that mounts with the toggle already on shows
+ * its bar at once, with no fade.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.curValNum - Current Value Number: The item's readiness from
+ *                          0 to 1.
+ * @param props.shoDriBoo - Show Drift Boolean: Whether the toggle shows the
+ *                          bar.
+ * @param props.tipTexStr - Tip Text String: The tooltip explaining what the
+ *                          value means for the picker's mode.
+ * @param props.tonValStr - Tone Value String: The bar's tint, 'warm' or
+ *                          'accent'.
+ * @param props.valRouNum - Value Rounded Number: The item's value, rounded.
+ *
+ * @returns The bar while it is shown or leaving, and null otherwise.
+ *
+ * @example
+ * ```tsx
+ * DriBarCom({ curValNum, shoDriBoo, tipTexStr, ... }) // => <DriBarCom />
+ * ```
+ *
+*/
+
+function DriBarCom ( { curValNum, shoDriBoo, tipTexStr, tonValStr, valRouNum } : DbcProTyp ) : React.JSX.Element | null {
+
+
+	const [ hidEveBoo, setHidEveBoo ] = React.useState( false ); // What: Hidden Ever Boolean And Setter. Why: The fade in belongs to a toggle turned back on, not to a row that mounts with the bar already showing. How: This turns true once the toggle has been off, and stays true.
+
+	const barLeaObj = useLeaMouFun< boolean >( shoDriBoo ? true : null ); // What: Bar Leave Object. Why: The bar must stay mounted through its fade out after the toggle turns off. How: This holds the bar until its leave animation's end event, then gives null.
+
+
+
+	React.useEffect( () => { if ( !shoDriBoo ) setHidEveBoo( true ); }, [ shoDriBoo ] ); // What: Hidden Ever Effect. Why: A toggle turned back on is the one case the bar fades in. How: This records that the toggle was off whenever shoDriBoo is false. // What: Effect Dependency Array. Why: This effect only needs to re-run when the toggle changes. How: shoDriBoo is read directly inside the effect.
+
+
+
+	if ( barLeaObj.valAny === null ) return null; // What: Hidden Guard. Why: A bar that is neither shown nor leaving has nothing to draw. How: This returns null once the leave has ended, or while the toggle was never on.
+
+
+
+	return (
+
+
+		<span
+			className={` ${ cssModObj.driBarSpa }   ${ hidEveBoo ? cssModObj.driBarSpaEnter : '' } `}
+
+			data-drift-leave-active={ barLeaObj.cloBoo || undefined } // What: Drift Leave Active Attribute. Why: The bar eases away once the toggle turns off. How: This sets the presence-only attribute while the leave plays.
+			data-element-name-hook='driBarSpa'
+
+			onAnimationEnd={ barLeaObj.onLeaEndFun } // What: Animation End Handler. Why: The bar unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the span's own.
+		>{ /* What: Drift Bar Span Element. Why: The bar and its value need one box to fade in and out together. How: This plays the arrival after a toggle back on and the leave once the toggle turns off, and its data-element-name-hook is read by the test suites. */ }
+
+
+			<InfTipCom
+				className={ cssModObj.pooProSpa }
+
+				labTexStr={ tipTexStr }
+			>{ /* What: Info Tip Component. Why: The drift bar benefits from an on-demand explanation of what its value means. How: This shows tipTexStr on hover or focus. */ }
+
+
+				<ProBarCom
+					curValNum={ curValNum }
+					maxValNum={ 1 }
+					tonValStr={ tonValStr }
+				/>{ /* What: Progress Bar Component. Why: A visual bar reads faster than the raw number alone. How: This renders curValNum against a max of 1, in the tone it was given. */ }
+
+
+
+				<span className={ cssModObj.pooValSpa }>{ valRouNum }</span>{ /* What: Pool Value Span Element. Why: The exact underlying number is still useful alongside the bar. How: This renders the rounded value. */ }
+
+
+			</InfTipCom>
+
+
+		</span>
+
+
+	);
+
+
+}
+
+// #endregion DriBarCom
+
+
 
 type PvcProTyp = { actStoObj : ActStoTyp, aniStyStr : string, picDatObj : PicRcdTyp, staAppObj : StaAppTyp }; // What: Picker-View-Component Props Type. Why: The view runs, edits, and lists one picker against the whole app state. How: This types PicVieCom's props.
 
@@ -1301,16 +1400,26 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							>{ /* What: Drift Toggle Button Element. Why: The user needs a way to reveal or hide each row's own drift/readiness bar. How: This flips shoDriBoo on click. */ }
 
 
-								<IcoSvgCom
-									className={ cssModObj.driTogSvg }
+								<span
+									key={ shoDriBoo ? 'hide' : 'show' } // What: Drift Label Key. Why: The icon and label fade between their show and hide looks. How: This keys the span by shoDriBoo, so the change remounts it.
 
-									icoNamStr={ shoDriBoo ? 'eyoEle' : 'eyeEle' } // What: Icon Name String. Why: The glyph shows whether the drift bars are showing. How: This picks the eye-off icon while shoDriBoo is true and the eye otherwise.
-									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-								/>{ /* What: Icon SVG Component. Why: An eye/eye-off glyph reads faster than text alone for a show/hide toggle. How: This switches icon name based on shoDriBoo. */ }
-
+									className={` ${ cssModObj.driLabSpa }   ${ cssModObj.driLabSpaFade } `}
+								>{ /* What: Drift Label Span Element. Why: The icon and label cross-fade together as the toggle flips. How: This is keyed by shoDriBoo, so React remounts it and replays the fade that driLabSpaFade plays when the toggle changes. */ }
 
 
-								{ shoDriBoo ? 'Hide drift' : 'Show drift' }{ /* What: Drift Label Expression. Why: The toggle's text names what clicking it will do. How: This reads "Hide drift" while shoDriBoo is on, otherwise "Show drift". */ }
+									<IcoSvgCom
+										className={ cssModObj.driTogSvg }
+
+										icoNamStr={ shoDriBoo ? 'eyoEle' : 'eyeEle' } // What: Icon Name String. Why: The glyph shows whether the drift bars are showing. How: This picks the eye-off icon while shoDriBoo is true and the eye otherwise.
+										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+									/>{ /* What: Icon SVG Component. Why: An eye/eye-off glyph reads faster than text alone for a show/hide toggle. How: This switches icon name based on shoDriBoo. */ }
+
+
+
+									{ shoDriBoo ? 'Hide drift' : 'Show drift' }{ /* What: Drift Label Expression. Why: The toggle's text names what clicking it will do. How: This reads "Hide drift" while shoDriBoo is on, otherwise "Show drift". */ }
+
+
+								</span>
 
 
 							</button>
@@ -1409,28 +1518,16 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 											<div className={ cssModObj.pooMetDiv }>{ /* What: Pool Meta Div Element. Why: The optional drift bar and the optional weight pill sit side by side. How: This wraps both, each independently gated. */ }
 
 
-												{ shoDriBoo && reaValNum != null && ( // What: Drift Bar Check. Why: The drift bar only makes sense once the toggle is on and this mode actually has a readiness value at all. How: This renders the InfTipCom-wrapped bar only when both conditions hold.
+												{ reaValNum != null && ( // What: Drift Bar Check. Why: The drift bar only makes sense once this mode actually has a readiness value at all. How: This renders the drift bar component only when reaValNum isn't null, leaving it to show or fade out the bar by the toggle.
 
 
-													<InfTipCom
-														className={ cssModObj.pooProSpa }
-
-														labTexStr={ valTipStr }
-													>{ /* What: Info Tip Component. Why: The drift bar benefits from an on-demand explanation of what its value means. How: This shows valTipStr on hover or focus. */ }
-
-
-														<ProBarCom
-															curValNum={ reaValNum }
-															maxValNum={ 1 }
-															tonValStr={ picDatObj.mode === 'ease-down' ? 'warm' : 'accent' } // What: Tone Value String. Why: An Ease Down picker's bar takes the warm tint. How: This picks 'warm' for an Ease Down picker and 'accent' otherwise.
-														/>{ /* What: Progress Bar Component. Why: A visual bar reads faster than the raw number alone. How: This renders reaValNum against a max of 1, tinted warm for Ease Down and accent otherwise. */ }
-
-
-
-														<span className={ cssModObj.pooValSpa }>{ Math.round( curIteObj.value ) }</span>{ /* What: Pool Value Span Element. Why: The exact underlying number is still useful alongside the bar. How: This renders curIteObj.value, rounded. */ }
-
-
-													</InfTipCom>
+													<DriBarCom
+														curValNum={ reaValNum }
+														shoDriBoo={ shoDriBoo }
+														tipTexStr={ valTipStr }
+														tonValStr={ picDatObj.mode === 'ease-down' ? 'warm' : 'accent' } // What: Tone Value String. Why: An Ease Down picker's bar takes the warm tint. How: This picks 'warm' for an Ease Down picker and 'accent' otherwise.
+														valRouNum={ Math.round( curIteObj.value ) }
+													/> // What: Drift Bar Component. Why: The row's drift bar and value fade in and out with the toggle. How: This passes the readiness, the toggle's state, the tooltip, the tone, and the rounded value.
 
 
 												) }
