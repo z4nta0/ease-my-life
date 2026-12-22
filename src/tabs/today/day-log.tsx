@@ -278,7 +278,7 @@ function conSubFun ( conRcdObj : ConRcdTyp ) : string {
 
 		const thrValNum = PIC_NAM_OBJ.thrValFun( conRcdObj.threshold ); // What: Threshold Value Number. Why: This conditional's own range is relative to its own threshold, falling back to the shared default. How: This reads conRcdObj's own threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM.
 
-		const { latDayNum, sooDayNum } = easRanFun( thrValNum, conRcdObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, conRcdObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin ); // What: Soonest Day Number And Latest Day Number. Why: The range needs its earliest and latest day counts. How: This takes both from easRanFun, using the conditional's own ease values or the shared defaults.
+		const { latDayNum, sooDayNum } = easRanFun( thrValNum, conRcdObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, conRcdObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin ); // What: Latest Day Number. Why: The range needs its latest day count. How: This takes it from easRanFun, using the conditional's own ease values or the shared defaults. // What: Soonest Day Number. Why: The range needs its earliest day count. How: This takes it from easRanFun, using the conditional's own ease values or the shared defaults.
 
 
 
@@ -482,7 +482,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 		const easMinNum = iteRcdObj.easeMin ?? picRcdObj.easeMin ?? 1; // What: Ease Minimum Number. Why: The range below needs this item's own effective ease-min, falling back to its picker's own. How: This reads iteRcdObj's own easeMin, then picRcdObj's own, then 1.
 		const easMaxNum = iteRcdObj.easeMax ?? picRcdObj.easeMax ?? 1; // What: Ease Maximum Number. Why: The range below needs this item's own effective ease-max, falling back to its picker's own. How: This reads iteRcdObj's own easeMax, then picRcdObj's own, then 1.
 
-		const { latDayNum, sooDayNum } = easRanFun( PIC_NAM_OBJ.THR_VAL_NUM, easMaxNum, easMinNum ); // What: Soonest Day Number And Latest Day Number. Why: The range needs its earliest and latest day counts. How: This takes both from easRanFun, using this item's own ease values.
+		const { latDayNum, sooDayNum } = easRanFun( PIC_NAM_OBJ.THR_VAL_NUM, easMaxNum, easMinNum ); // What: Latest Day Number. Why: The range needs its latest day count. How: This takes it from easRanFun, using this item's own ease values. // What: Soonest Day Number. Why: The range needs its earliest day count. How: This takes it from easRanFun, using this item's own ease values.
 
 		const uniWorStr = ( picRcdObj.cadence && picRcdObj.cadence !== 'daily' ) ? CAD_NAM_OBJ.uniWorFun( picRcdObj.cadence, latDayNum ) : 'days'; // What: Unit Word String. Why: A non-daily cadence needs its own scaled unit word (e.g. "weeks") instead of always "days". How: This calls CAD_NAM_OBJ.uniWorFun for a real non-daily cadence, otherwise falls back to the literal word "days".
 

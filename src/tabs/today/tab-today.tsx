@@ -3993,7 +3993,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 			const redMotBoo = redMotFun();                                         // What: Reduced Motion Boolean. Why: Every timing below needs to collapse almost to nothing for a user who prefers reduced motion. How: This checks redMotFun once, reused for both delay numbers below.
-			const celDelNum = redMotBoo ? 200 : durMilFun( 'p09' );                // What: Celebration Delay Number. Why: The exit animation must wait for the celebration to actually finish playing first. How: This is a short reduced-motion beat or the p09 duration step that outlasts the whole celebration. // Duration Base Plus 9 ~= 1,983.0ms
+			const celDelNum = redMotBoo ? 200 : durMilFun( 'p09' );                // What: Celebration Delay Number. Why: The exit animation should start only after the ring and the confetti or sparkle particles have played. How: This is a short reduced-motion beat or the p09 duration step, which outlasts every particle and the ring's own ripple. // Duration Base Plus 9 ~= 1,983.0ms
 			const exiDelNum = redMotBoo ? 0 : durMilFun( 'p03' );                  // What: Exit Delay Number. Why: The checklist's own conclusion must wait for the card-exit animation to finish too. How: This is 0 under reduced motion or the exit animation's own p03 duration step. // Duration Base Plus 3 ~= 366.9ms
 			const celTimNum = setTimeout( () => setCheExiBoo( true ), celDelNum ); // What: Celebrate Timeout Number. Why: The exit animation should only start once the celebration has had its own moment first. How: This flips cheExiBoo true after celDelNum.
 
