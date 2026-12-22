@@ -487,7 +487,7 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 
 
 
-test( 'a saved Data tab picker Controls is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Picker Controls Saved Test. Why: "Save" closes Controls with the focused button, so the result has to be announced. How: This opens the first picker card's Controls and presses its "Save", then checks the shared region.
+test( "a saved Data tab picker's Controls section is announced through the shared live region", async ( { page : curPagObj } ) => { // What: Picker Controls Saved Test. Why: "Save" closes Controls with the focused button, so the result has to be announced. How: This opens the first picker card's Controls and presses its "Save", then checks the shared region.
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.

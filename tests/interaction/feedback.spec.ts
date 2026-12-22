@@ -573,7 +573,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Scrolled Start Conditional Rail Row. Why: The Conditional Rail rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+	{ // What: Scrolled Start Conditional Rail Row. Why: The Conditional rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
 
 
 		actStr : '',
@@ -585,7 +585,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Scrolled End Conditional Rail Row. Why: The Conditional Rail rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+	{ // What: Scrolled End Conditional Rail Row. Why: The Conditional rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
 
 
 		actStr : '',
@@ -669,7 +669,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Scrolled Start Group Rail Row. Why: The Group Rail rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+	{ // What: Scrolled Start Group Rail Row. Why: The Group rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
 
 
 		actStr : '',
@@ -681,7 +681,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Scrolled End Group Rail Row. Why: The Group Rail rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+	{ // What: Scrolled End Group Rail Row. Why: The Group rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
 
 
 		actStr : '',
