@@ -1762,7 +1762,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						className={ cssModObj.setHolSec }
 
 						data-element-name-hook='setHolSec'
-					>{ /* What: Settings Holidays Section Element. Why: This is the Holidays section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and HolEdiCom's own CarSurCom. Its data-element-name-hook is read by the tours. */ }
+					>{ /* What: Settings Holidays Section Element. Why: This is the Holidays section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the card surface holding HolEdiCom. Its data-element-name-hook is read by the tours. */ }
 
 
 						<SecHeaCom heaTexStr='Holidays' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Holidays". */ }
