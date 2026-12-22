@@ -18,11 +18,12 @@ import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Li
  * axe.spec.ts = Axe Spec
  *
  * @summary
- * Scans every app state, opened editors and forms, and open tips included,
- * with axe-core against WCAG 2.2 A and AA plus axe's best-practice rules, in
- * whichever engine the project runs, every test in parallel, since each opens
- * its own page. A state passes only with zero violations, and each failure
- * names its rule, its impact, and the elements it found. Anything axe can't
+ * Scans each app state in the shared, opened, and reachable state lists,
+ * opened editors and forms and open tips included, with axe-core against
+ * WCAG 2.2 A and AA plus axe's best-practice rules, in whichever engine the
+ * project runs, every test in parallel, since each opens its own page. A
+ * state passes only with zero violations, and each failure names its rule,
+ * its impact, and the elements it found. Anything axe can't
  * decide on its own (its "incomplete" results, such as text over an image)
  * can't fail the run, so it's printed and attached to the test as needing
  * review by hand.
@@ -36,7 +37,7 @@ import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Li
 test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another. How: This lets the file's tests run across every worker at once.
 
 
-for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Every app state must pass the scan. How: This declares one axe test per state.
+for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each state in those lists must pass the scan. How: This declares one axe test per state.
 
 
 	test( `${ staRcdObj.ideStr } has no axe violations`, async ( { page : curPagObj }, tesInfObj ) => { // What: Axe Test. Why: A state passes only with zero axe violations. How: This opens the state, scans it, reports anything needing review, and fails on any violation.
