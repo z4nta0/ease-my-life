@@ -489,7 +489,7 @@ function covHexFun ( cssColStr : string ) : string | null {
 			canProEle.height = 1; // What: Canvas Height Assignment. Why: The probe only ever paints and reads back a single pixel. How: This shrinks the canvas from its 300x150 default to 1 pixel tall.
 			canProEle.width  = 1; // What: Canvas Width Assignment. Why: The probe only ever paints and reads back a single pixel. How: This shrinks the canvas from its 300x150 default to 1 pixel wide.
 
-			__tinProObj = canProEle.getContext && canProEle.getContext( '2d', { willReadFrequently : true } ); // What: Tint Probe Object Assignment. Why: The created canvas must actually support a 2D context for this technique to work at all, and every call reads a pixel back. How: This requests a 2D context flagged for frequent readback, leaving __tinProObj null when getContext is unavailable.
+			__tinProObj = canProEle.getContext && canProEle.getContext( '2d', { willReadFrequently : true } ); // What: Tint Probe Object Assignment. Why: The created canvas must actually support a 2D context for this technique to work at all, and every call reads a pixel back. How: This requests a 2D context flagged for frequent readback, leaving __tinProObj empty when the canvas has no getContext or refuses a 2D context.
 
 
 		}

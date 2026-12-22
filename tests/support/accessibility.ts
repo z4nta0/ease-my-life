@@ -244,7 +244,7 @@ async function skiLinFun ( curPagObj : Page ) : Promise< void > {
 function vioLinFun ( vioResArr : Result[] ) : string[] {
 
 
-	return vioResArr.map( ( vioCurObj ) => `${ vioCurObj.id } (${ vioCurObj.impact || 'no impact' }): ${ vioCurObj.help } at ${ vioCurObj.nodes.map( ( nodCurObj ) => nodCurObj.target.join( ' ' ) ).join( ', ' ) }` ); // What: Violation Line Return. Why: A failure should say what broke and where. How: This joins each violation's rule, help text, and its elements' selectors.
+	return vioResArr.map( ( vioCurObj ) => `${ vioCurObj.id } (${ vioCurObj.impact || 'no impact' }): ${ vioCurObj.help } at ${ vioCurObj.nodes.map( ( nodCurObj ) => nodCurObj.target.join( ' ' ) ).join( ', ' ) }` ); // What: Violation Line Return. Why: A failure should say what broke and where. How: This joins each violation's rule, impact, help text, and its elements' selectors.
 
 
 }

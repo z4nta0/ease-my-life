@@ -248,7 +248,7 @@ test( "a Today group header's merge status and name alert regions are in the pag
 test( "a Data tab conditional editor's name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Conditional Editor Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the first conditional's row, checks the region, then types another conditional's name and checks the region holds the message.
 
 
-	const conSecLoc = await odcCarFun( curPagObj );                                  // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj );                                  // What: Conditional Section Locator. Why: The steps that act on a row work inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 	const othNamStr = ( await reaStaFun( curPagObj ) )!.conditionals[ 1 ].name;      // What: Other Name String. Why: The typed name has to collide with a conditional that is already saved. How: This reads the second conditional's name from the saved state. // What: Non-Null Note. Why: The backup is loaded and saved before the card opens. How: The ! tells TypeScript the state exists.
 
 
@@ -424,7 +424,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This finds it.
 
 
 	await opeCasFun( remSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
@@ -452,7 +452,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This finds it.
 
 
 	await opeCasFun( remSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
@@ -473,7 +473,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 test( 'a saved Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first conditional's row and presses its "Save", then checks the shared region.
 
 
-	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: The steps that act on a row work inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first conditional's row.
@@ -493,7 +493,7 @@ test( 'a saved Data tab picker Controls is announced through the shared live reg
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
 
 
 	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
@@ -518,7 +518,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
 
 
 	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
@@ -542,7 +542,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
 
 
 	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
@@ -567,7 +567,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 test( 'a deleted Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first conditional's row, confirms its delete from the keyboard, and checks the shared region holds the note.
 
 
-	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: The steps that act on a row work inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
@@ -591,7 +591,7 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This finds it.
 
 
 	await opeCasFun( remSecLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
