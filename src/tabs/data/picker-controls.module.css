@@ -491,7 +491,7 @@
 
 }
 
-.groNewInp { /* What: Group New Input. Why: The new group's name is typed into a pill-shaped field that grows open. How: This draws an accent-outlined pill that widens from a width equal to the pill's height. */
+.groNewInp { /* What: Group New Input. Why: The new group's name is typed into a pill-shaped field that grows open. How: This draws an accent-outlined pill that widens from a width equal to the pill's height, and eases its border color on focus. */
 
 
 	animation     : groNewInpOpenGrow var( --dur-ani-p01 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
@@ -504,17 +504,26 @@
 	height        : calc( var( --ver-rhy-p03 ) * 1rem );                              /* Vertical Rhythm Base Plus 3 ~= 33.876px */
 	outline       : none;
 	padding       : 0 var( --spa-hor-m01 );                                           /* Spacing Horizontal Base Minus 1 = 11px */
+	transition    : border-color var( --dur-tra-m01 ) var( --mot-sta-eas );           /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
 	width         : calc( var( --ver-rhy-p08 ) * 1rem );                              /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+}
+.groNewInp:focus { /* What: Focused Group New Input. Why: The field's border is always the accent, so keyboard focus needs its own cue. How: This darkens the border to the dark accent. */
+
+
+	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
 
 
 }
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Group New Input. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
-	.groNewInp { /* What: Still Group New Input. Why: The change should happen at once. How: This turns its animation off. */
+	.groNewInp { /* What: Still Group New Input. Why: The change should happen at once. How: This turns its animation and border fade off. */
 
 
-		animation : none;
+		animation  : none;
+		transition : none;
 
 
 	}
