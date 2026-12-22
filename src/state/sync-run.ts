@@ -1291,8 +1291,8 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	 * sigGooFun = Sign Google Function
 	 *
 	 * @summary
-	 * Signs in through Google's window. A closed or blocked window is the
-	 * usual failure, and it is shown on the account screen.
+	 * Signs in through Google's window. A failure, such as a closed or blocked
+	 * window, is shown on the account screen.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1321,7 +1321,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 		}
 
-		catch ( errCatObj ) { // What: Google Sign-In Catch. Why: A closed or blocked window is the usual cause. How: This logs and explains it.
+		catch ( errCatObj ) { // What: Google Sign-In Catch. Why: A closed or blocked window is one cause the person can fix. How: This logs and explains it.
 
 
 			console.warn( errCatObj ); // What: Failure Log. Why: The cause stays visible to anyone debugging. How: This logs it.
