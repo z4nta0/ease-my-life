@@ -410,7 +410,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 			style={{
 				animationDelay : ( isaDraBoo ? 0 : entIndNum * 45 ) + 'ms',
 
-				...( isaDraBoo ? { scrollMarginTop : 'var( --spa-ver-bas )' } : {} ),                        // Spacing Vertical Base ~= 14.572px
+				...( isaDraBoo ? { scrollMarginTop : 'var( --spa-ver-bas )' } : {} ),                        // What: Draft Scroll Margin Spread. Why: A draft card scrolled into view must not sit flush against the top edge. How: This adds scrollMarginTop to the draft card's style and nothing to any other card. // Spacing Vertical Base ~= 14.572px
 				...( rmvPicStr === picCurObj.id && rmvHeiNum ? { '--cat-rmv-hei' : rmvHeiNum + 'px' } : {} ) // What: Removing Height Spread. Why: A removing card's collapse must start from its own measured height. How: This sets --cat-rmv-hei for the datCatSecRemoveFold keyframes only while this card is the one being removed.
 			}}
 

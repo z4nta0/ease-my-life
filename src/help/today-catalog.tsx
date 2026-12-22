@@ -161,7 +161,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	// ediBanSpa is the "Cancel"/"Done" pair in Edit Mode's own sticky banner. ediActDiv (tab-today.tsx) is the identical pair repeated in the footer, distinguished from the other (non-editing) footer actions row that shares fooActDiv with it, finTarFun's comma syntax is fallback-only (see groupNameEdit's own comment in this file for why that distinction matters), so this needs its own hook rather than reusing the shared one, and can't be combined with ediBanSpa into one selStr either, for the same reason (both are always present together while Edit Mode is on, so the first one found would always win).
+	// ediBanSpa is the "Cancel"/"Done" pair in Edit Mode's own sticky banner. ediActDiv (tab-today.tsx) is the identical pair repeated in the footer, distinguished from the other (non-editing) footer actions row that shares fooActDiv with it. finTarFun's comma syntax is fallback-only (see groupNameEdit's own comment in this file for why that distinction matters), so this needs its own hook rather than reusing the shared one, and can't be combined with ediBanSpa into one selStr either, for the same reason (both are always present together while Edit Mode is on, so the first one found would always win).
 	{ // What: Cancel / Done Help Item. Why: This is the on-demand help tip for the Cancel / Done element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -480,7 +480,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing An Existing Reminder
 
-	// RemCarCom's name input + the InlEdiCom/EdiFooCom pair it expands into, same underlying editor as Add a Reminder above, so these reuse its exact copy where the content is identical (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat: "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
+	// RemCarCom's name input + the InlEdiCom/EdiFooCom pair it expands into, which is the same underlying editor as Add a Reminder above, so these reuse its exact copy where the content is identical (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat: "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

@@ -349,7 +349,7 @@ function resCusFun ( modKeyStr : string, usrColObj : Pick< CusPalTyp, 'accent' |
 	return { // What: Palette Object Return. Why: The derived custom palette must be handed back to the caller in the same 8-token shape as a PAL_SET_OBJ entry. How: This builds the object literal below from the 3 anchor colors and the CSS relative-color expressions computed above.
 
 
-		accStr : accColStr,                                                                      // What: Accent String. Why: The user's own chosen accent color is used as-is, no derivation needed. How: This is just accColStr, computed above from usrColObj.accent.
+		accStr : accColStr,       // What: Accent String. Why: The user's own chosen accent color is used as-is, no derivation needed. How: This is just accColStr, computed above from usrColObj.accent.
 		acsStr : `oklch( from ${ accColStr } calc( l + ${ modSigNum * -0.42 } ) calc( c - 0.08 ) h )`, // What: Accent-Soft String. Why: The softened accent token needs a lighter or darker, less saturated version of the chosen accent. How: This computes an oklch relative-color expression off accColStr, shifting both lightness (via modSigNum) and chroma.
 		bacStr : bacColStr,                                                                            // What: Background String. Why: The user's own chosen background color is used as-is, no derivation needed. How: This is just bacColStr, computed above from usrColObj.bg.
 		borStr : `oklch( from ${ bacColStr } ${ calOffFun( 0.12, 0.26 ) } c h )`,                      // What: Border String. Why: The border token needs a stronger lightness shift off the background than surface does. How: This computes an oklch relative-color expression off bacColStr using calOffFun's larger offset/floor pair.
