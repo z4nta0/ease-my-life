@@ -5,12 +5,10 @@
  * legal-page.css = Legal Page
  *
  * @summary
- * Styles for the standalone /privacy and /terms pages: the skip link that
- * slides in on focus, one centered reading column for the header, document,
- * and footer, the document's own prose, and the eased feedback on the page's
- * text links. It's a plain stylesheet rather than a CSS module, since the
- * pages are static HTML that can't read a module's hashed class names, so
- * its class names are written as they are.
+ * Styles for the standalone /privacy and /terms pages, such as the skip link
+ * that slides in on focus. It's a plain stylesheet rather than a CSS module,
+ * since the pages are static HTML that can't read a module's hashed class
+ * names, so its class names are written as they are.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

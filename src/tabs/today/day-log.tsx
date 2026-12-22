@@ -44,10 +44,9 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * listing the pickers they affect). Reminders get a schedule-based log
  * instead.
  *
- * All picker-event data already lives in state.pickLog (source:
- * auto/manual/reroll, outcome: rejected/skipped, done). The only
- * capture added for this feature is the per-generation value snapshot
- * at state.today.genLog.
+ * The picker events it shows are read from state.pickLog (source:
+ * auto/manual/reroll, outcome: rejected/skipped, done), and the values at
+ * generation from the per-generation snapshot at state.today.genLog.
  *
  * Sections:
  *  - Types

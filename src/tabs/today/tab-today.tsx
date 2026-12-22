@@ -2492,8 +2492,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * Starts the shared pointer-drag from a grip in Edit Mode: it hands
 	 * REO_NAM_OBJ.staDraFun the container, handle, and row selector it is
 	 * given, the tour bus callbacks that hide the mini-tour coach for the
-	 * gesture, and the scroll container Today scrolls in. Its caller keeps
-	 * its own guards and its own drop callback.
+	 * gesture, and the scroll container Today scrolls in. It applies no guards
+	 * of its own and persists nothing itself; the drop callback it is handed
+	 * does the persisting.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -2813,7 +2814,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const empEasArr : EntDesTyp[]                                                                        = [];        // What: Empty Ease Array. Why: One card per ease-up picker with nothing eligible today is collected here before the commit. How: This is pushed to inside the main loop below.
 		const newPicArr : { ideStr : string, perStr : string | null, picStr : string, resObj : PicResTyp }[] = [];        // What: New Pick Array. Why: Every fresh pick this generation actually produced is collected here before the commit. How: This is pushed to inside the main loop below.
 		const ordSloArr : { infObj : GenSloTyp, picStr : string }[]                                          = [];        // What: Ordered Slot Array. Why: Ordered animation slots (encounter order) let day-off/charging cards settle during the cascade alongside picks, instead of popping in at the final commit; each slot is keyed by the picker whose list position it occupies during the loader. How: This is pushed to inside the main loop below.
-		const carEntArr : EntDesTyp[]                                                                        = [];        // What: Carried Entry Array. Why: A cadence pick persisting from a prior day still needs its own encounter-order slot, wrapped so the commit step below can tell it apart from a fresh pick. How: This is pushed to inside the main loop below.
+		const carEntArr : EntDesTyp[]                                                                        = [];        // What: Carried Entry Array. Why: A cadence pick persisting from a prior day is wrapped so the commit step below can tell it apart from a fresh pick. How: This is pushed to inside the main loop below.
 
 		const picNamSet = new Set< string >(); // What: Picked Name Set. Why: Item names already committed to today's list so far (lowercased) are fed to any avoidDuplicates picker below so it won't re-surface an item another picker already put on today's list; seeded with carried-over cadence picks (still "on the list" today, just not freshly picked), then grown as each fresh pick lands, in encounter order, matching "as it is being built" rather than checking against the final list. How: This is read by PIC_NAM_OBJ.picIteFun's own excNamSet option and added to throughout the loop below.
 
