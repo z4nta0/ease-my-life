@@ -337,14 +337,14 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
  * buiTesFun = Build Tour-Extra-Steps Function
  *
  * @summary
- * Steps beyond Step 1 (the shared nav-highlight every App Feature tour starts
- * with, built fresh per render below), keyed by feature ID, empty for any
- * other feature ID. Mirrors onboarding/page-steps.tsx's own buiTesFun (same
- * reasoning: filled in incrementally as each tutorial gets its own pass, not
- * all at once). Takes actStoObj (built fresh per render, like that file's own
- * buiTesFun) since feat_edit_item's own Step 2 needs to call
- * actStoObj.togColFun directly, see that step's own runFun comment for why a
- * real click won't do.
+ * Steps beyond Step 1 (the shared nav-highlight every App Feature tour except
+ * feat_highlights starts with, built fresh per render below), keyed by
+ * feature ID, empty for any other feature ID. Mirrors
+ * onboarding/page-steps.tsx's own buiTesFun (same reasoning: filled in
+ * incrementally as each tutorial gets its own pass, not all at once). Takes
+ * actStoObj (built fresh per render, like that file's own buiTesFun) since
+ * feat_edit_item's own Step 2 needs to call actStoObj.togColFun directly, see
+ * that step's own runFun comment for why a real click won't do.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
