@@ -1444,7 +1444,7 @@
 
 /* #region delConDiv */
 
-.delConDiv { /* What: Delete Confirm Div. Why: Deleting asks first, in place of the row's content. How: This spreads the question and its actions across a wrapping row and slides it in, wrapping its actions under the question at about 560px wide and below for its longest name. */
+.delConDiv { /* What: Delete Confirm Div. Why: Deleting asks first, in place of the row's content. How: This spreads the question and its actions across a wrapping row and slides it in, wrapping its actions under the question once the name and buttons no longer fit one row (a 60-character name of mixed letters does so at about 752px wide and below). */
 
 
 	align-items     : center;

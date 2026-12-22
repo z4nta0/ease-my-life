@@ -1399,7 +1399,7 @@
 
 /* #region bloSumSpa */
 
-.bloSumSpa { /* What: Block Summary Span. Why: A picker's header ends with its done counts, pushed right. How: This lays them out in a right-aligned wrapping mono row, holding one line at 320px. */
+.bloSumSpa { /* What: Block Summary Span. Why: A picker's header ends with its done counts, pushed right. How: This lays them out in a right-aligned wrapping mono row, whose done count wraps below the item count at 320px. */
 
 
 	align-items     : center;
