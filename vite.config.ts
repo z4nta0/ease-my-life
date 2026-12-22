@@ -204,9 +204,9 @@ const minCssFun = ( styTexStr : string ) => traCssFun({ // What: Minify CSS Func
  *
  * @summary
  * Builds the Vite plugin that compacts the files Vite ships exactly as
- * written. Vite minifies the src/ bundle, but index.html and everything in
- * public/ keep the repo's full comments and formatting, so for production
- * builds only, this strips index.html's comments (its HTML ones, and the JS
+ * written. Vite minifies the src/ bundle, but the HTML pages and everything
+ * in public/ keep the repo's full comments and formatting, so for production
+ * builds only, this strips each page's comments (its HTML ones, and the JS
  * ones inside an external script tag) and indentation, minifies its inline
  * styles with lightningcss and its JSON-LD, and minifies the copied public/
  * scripts listed in MIN_SCR_ARR with Vite's own minify. The boot splash
@@ -228,7 +228,7 @@ const minCssFun = ( styTexStr : string ) => traCssFun({ // What: Minify CSS Func
  *
 */
 
-const minShiFun = () : Plugin => { // What: Minify Shipped Function. Why: index.html and public/ files ship as written unless something minifies them. How: This returns a build-only Vite plugin that does.
+const minShiFun = () : Plugin => { // What: Minify Shipped Function. Why: The HTML pages and public/ files ship as written unless something minifies them. How: This returns a build-only Vite plugin that does.
 
 
 	let outDirStr = 'dist'; // What: Output Directory String. Why: The script step has to find the copied scripts in whatever folder the build writes to. How: configResolved replaces this default with the resolved build.outDir.
@@ -269,7 +269,7 @@ const minShiFun = () : Plugin => { // What: Minify Shipped Function. Why: index.
 
 		},
 
-		transformIndexHtml : { // What: Transform Index HTML Hook. Why: Vite processes index.html but doesn't minify it. How: This compacts the page after Vite's own changes.
+		transformIndexHtml : { // What: Transform Index HTML Hook. Why: Vite processes each HTML page but doesn't minify it. How: This compacts the page after Vite's own changes.
 
 
 			order : 'post', // What: Order. Why: The page should be compacted only after Vite has injected the bundle's script and stylesheet tags. How: This runs after Vite's own transforms.
