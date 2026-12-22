@@ -946,7 +946,7 @@
 
 
 }
-.breMetBut:hover { /* What: Hovered Breakdown Metric Button. Why: The pill should respond to the pointer. How: This darkens its border and text. */
+.breMetBut:hover:not( [data-pill-select-active] ) { /* What: Hovered Breakdown Metric Button. Why: The pill should respond to the pointer, except the selected one, which a click leaves as it is. How: This darkens the border and text of every pill but the selected one. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -1018,7 +1018,7 @@
 
 
 }
-.notLinBut:hover { /* What: Hovered Note Link Button. Why: The link should respond to the pointer. How: This darkens it. */
+.notLinBut:hover:not( [data-link-select-active] ) { /* What: Hovered Note Link Button. Why: The link should respond to the pointer, except the selected one, which a click leaves as it is. How: This darkens every link but the selected one. */
 
 
 	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
