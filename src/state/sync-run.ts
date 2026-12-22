@@ -116,7 +116,34 @@ const SYN_FRE_NUM = 15000;  // What: Sync Fresh Number. Why: A sync that just fi
 
 // #region Helpers
 
+// #region hasDatFun
+
+/**
+ * hasDatFun = Has Data Function
+ *
+ * @summary
+ * Tells whether a device holds data worth keeping when it first meets an
+ * account's cloud copy. The onboarding's hidden sample pickers and reminders
+ * don't count, so a fresh install that only carries them is treated as empty
+ * and adopts the cloud copy without being asked.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: The device's current app state.
+ *
+ * @returns True when the state holds any picker or reminder of the person's
+ *          own.
+ *
+ * @example
+ * ```ts
+ * hasDatFun(staAppObj) // => true
+ * ```
+ *
+*/
+
 const hasDatFun = ( staAppObj : StaAppTyp ) => ( staAppObj.pickers || [] ).some( ( picCurObj ) => !ONB_SPI_ARR.includes( picCurObj.id ) ) || ( staAppObj.tasks || [] ).some( ( tasCurObj ) => !ONB_STI_ARR.includes( tasCurObj.id ) ); // What: Has Data Function. Why: A first sync only asks which copy to keep when this device has something worth keeping, and the onboarding's hidden samples aren't. How: This is true when it holds any picker or reminder of the person's own.
+
+// #endregion hasDatFun
 
 
 

@@ -1230,7 +1230,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						<div className={ cssModObj.staEmpDiv }>{ /* What: Stage Empty Div Element. Why: The placeholder number, its explanation, and (for Ease Down) a "Refill" button read as one block. How: This wraps those pieces. */ }
 
 
-							<div className={ cssModObj.staNumDiv }>&mdash;</div>{ /* What: Stage Number Div Element. Why: In the empty stage, a dash stands in for "nothing to count" in the same slot the idle count normally uses. How: This renders a literal em dash glyph, the documented display-character exception to the no-em-dash copy rule. */ }
+							<div className={ cssModObj.staNumDiv }>—</div>{ /* What: Stage Number Div Element. Why: In the empty stage, a dash stands in for "nothing to count" in the same slot the idle count normally uses. How: This renders a literal em dash glyph, the documented display-character exception to the no-em-dash copy rule. */ }
 
 							<div className={ cssModObj.staLabDiv }>{ /* What: Stage Label Div Element. Why: In the empty stage, each mode empties out for a different reason and needs its own explanation. How: This picks one of three fixed sentences based on picDatObj.mode. */ }
 								{ picDatObj.mode === 'ease-up' // What: Ease Up Check. Why: An ease-up picker empties because nothing has drifted to eligibility yet. How: This picks the ease-up sentence when the mode matches.

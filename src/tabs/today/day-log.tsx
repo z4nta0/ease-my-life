@@ -359,7 +359,7 @@ function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
 
-const forTimFun = ( isoTimStr : string | null ) => { // What: Format Time Function. Why: GroLogCom's kicker needs a plain "3:42 PM" style time for when the day was generated, and a day not yet generated must show no time, where utils/date.ts's forTimFun would format now. How: This builds a Date from isoTimStr and formats it via toLocaleTimeString, returning an empty string when isoTimStr is missing.
+const genTimFun = ( isoTimStr : string | null ) => { // What: Generated Time Function. Why: GroLogCom's kicker needs a plain "3:42 PM" style time for when the day was generated, and a day not yet generated must show no time, where utils/date.ts's forTimFun would format now. How: This builds a Date from isoTimStr and formats it via toLocaleTimeString, returning an empty string when isoTimStr is missing.
 
 
 	if ( !isoTimStr ) return ''; // What: Missing Time Guard. Why: A day that hasn't been generated yet has no time to show, and new Date( null ) would read as the epoch. How: This returns an empty string when isoTimStr is missing.
@@ -1903,7 +1903,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 			<PanHeaCom
 				icoKeyStr='logEle'
-				kicTexStr={ `${ groNamStr } log · generated ${ forTimFun( staAppObj.today.generatedAt ) }` } // What: Kicker Text String. Why: The kicker names which group the panel covers and when its list was generated. How: This joins groNamStr, the word "log", and forTimFun's formatted generation time.
+				kicTexStr={ `${ groNamStr } log · generated ${ genTimFun( staAppObj.today.generatedAt ) }` } // What: Kicker Text String. Why: The kicker names which group the panel covers and when its list was generated. How: This joins groNamStr, the word "log", and genTimFun's formatted generation time.
 
 				onCloLogFun={ onCloLogFun }
 			/>{ /* What: Panel Header Component. Why: The panel opens with a log glyph, its group's name and generation time, and its close button. How: This renders the shared panel header with the log glyph. */ }

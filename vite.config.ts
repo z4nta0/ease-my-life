@@ -44,6 +44,7 @@ import type { Plugin            } from 'vite';  // What: Plugin. Why: The font p
  *  - Constants
  *  - Module State
  *  - Helpers
+ *  - Module Init
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -301,7 +302,11 @@ const minShiFun = () : Plugin => { // What: Minify Shipped Function. Why: The HT
 
 // #endregion minShiFun
 
+// #endregion Helpers
 
+
+
+// #region Module Init
 
 const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads its whole configuration from this file's default export. How: This builds the config, including the minShiFun plugin above.
 
@@ -356,7 +361,7 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 
 });
 
-// #endregion Helpers
+// #endregion Module Init
 
 
 
