@@ -40,12 +40,12 @@ import type { TodVisTyp } from '../core/tasks.ts';      // What: Today Visibilit
  *
  * @summary
  * A reminder's own schedule editor, shared by more than one tab: SchEdiCom
- * edits the caller's draft of a reminder's repeat kind (REP_OPT_ARR, one of
- * the shared SegConCom's options) and that kind's own schedule fields, and
- * VisNotCom, rendered inside SchEdiCom beside its Repeat row or schedule
+ * edits the caller's draft of a reminder's repeat kind (REP_OPT_ARR, the
+ * options it hands the shared SegConCom) and that kind's own schedule fields,
+ * and VisNotCom, rendered inside SchEdiCom beside its Repeat row or schedule
  * subsection, explains when a reminder won't show today, with reaPhrFun
- * naming the settings behind it. Scheduling logic comes from
- * tasks.ts; this file is presentation plus small local form state.
+ * naming the settings behind it. Scheduling logic comes from tasks.ts; this
+ * file is presentation plus small local form state.
  *
  * Sections:
  *  - Constants
@@ -1492,7 +1492,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 				>{ /* What: Field Label Component. Why: This is the live sub-explanation matching the currently-selected repeat kind. How: This looks up REP_OPT_ARR by tasRcdObj's own repeat and renders that entry's own subEle. */ }
 
 
-					{ ( REP_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === tasRcdObj.repeat ) || {} ).subEle }
+					{ ( REP_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === tasRcdObj.repeat ) || {} ).subEle }{ /* What: Repeat Sub-Explanation Render. Why: The Repeat label's live summary names what the chosen kind does. How: This finds the REP_OPT_ARR entry matching tasRcdObj.repeat and renders its subEle. */ }
 
 
 				</FieLabCom>
