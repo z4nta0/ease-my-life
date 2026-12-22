@@ -31,7 +31,7 @@
 
 		<!-- #region Web App -->
 
-		<link href='manifest.webmanifest' rel='manifest' />                                 <!-- What: Manifest Link. Why: Browsers install the app as a PWA from its manifest. How: This points at the hand-written public/manifest.webmanifest. -->
+		<link href='/manifest.webmanifest' rel='manifest' />                                <!-- What: Manifest Link. Why: Browsers install the app as a PWA from its manifest. How: This points at the hand-written public/manifest.webmanifest. -->
 		<meta name='theme-color' content='#fafbfc' media='(prefers-color-scheme: light)' /> <!-- What: Light Theme Color Meta. Why: The browser and OS chrome around the app should match its light page color. How: This applies only in the light color scheme. --><!-- Stands in for the page color (--bac-pag-col) until the app writes the active theme's own color, so the OS chrome blends with the app shell before it loads. -->
 		<meta name='theme-color' content='#16181c' media='(prefers-color-scheme: dark)' />  <!-- What: Dark Theme Color Meta. Why: The browser and OS chrome around the app should match its dark page color. How: This applies only in the dark color scheme. --><!-- Stands in for the page color (--bac-pag-col) until the app writes the active theme's own color, so the OS chrome blends with the app shell before it loads. -->
 
@@ -57,11 +57,11 @@
 
 
 
-		<link href='assets/icon.svg'       rel='icon' type='image/svg+xml' />             <!-- What: SVG Icon Link. Why: The page needs a vector favicon that stays sharp at any size. How: This lists the SVG first. -->
-		<link href='assets/favicon-32.png' rel='icon' sizes='32x32'   type='image/png' /> <!-- What: Large PNG Icon Link. Why: A browser without SVG favicons needs a raster fallback. How: This offers the 32px PNG. -->
-		<link href='assets/favicon-16.png' rel='icon' sizes='16x16'   type='image/png' /> <!-- What: Small PNG Icon Link. Why: Small tab icons look crisper drawn at their own size. How: This offers the 16px PNG. -->
-		<link href='favicon.ico'           rel='icon' sizes='48x48 32x32 16x16' />        <!-- What: ICO Icon Link. Why: A root favicon.ico covers browsers that request it on their own. How: This points at the root favicon.ico, which also answers the request browsers make for it on their own. -->
-		<link href='assets/icon-192.png'   rel='icon' sizes='192x192' type='image/png' /> <!-- What: Large PNG App Icon Link. Why: A larger raster icon should be on offer for uses beyond the tab. How: This offers the 192px PNG. -->
+		<link href='/assets/icon.svg'       rel='icon' type='image/svg+xml' />             <!-- What: SVG Icon Link. Why: The page needs a vector favicon that stays sharp at any size. How: This lists the SVG first. -->
+		<link href='/assets/favicon-32.png' rel='icon' sizes='32x32'   type='image/png' /> <!-- What: Large PNG Icon Link. Why: A browser without SVG favicons needs a raster fallback. How: This offers the 32px PNG. -->
+		<link href='/assets/favicon-16.png' rel='icon' sizes='16x16'   type='image/png' /> <!-- What: Small PNG Icon Link. Why: Small tab icons look crisper drawn at their own size. How: This offers the 16px PNG. -->
+		<link href='/favicon.ico'           rel='icon' sizes='48x48 32x32 16x16' />        <!-- What: ICO Icon Link. Why: A root favicon.ico covers browsers that request it on their own. How: This points at the root favicon.ico, which also answers the request browsers make for it on their own. -->
+		<link href='/assets/icon-192.png'   rel='icon' sizes='192x192' type='image/png' /> <!-- What: Large PNG App Icon Link. Why: A larger raster icon should be on offer for uses beyond the tab. How: This offers the 192px PNG. -->
 
 		<!-- #endregion Icons -->
 
@@ -81,7 +81,7 @@
 
 
 
-		<link href='assets/apple-touch-icon.png' rel='apple-touch-icon' />           <!-- What: Apple Touch Icon Link. Why: iOS reads the home screen icon from this link. How: This points at the 180px touch icon. -->
+		<link href='/assets/apple-touch-icon.png' rel='apple-touch-icon' />          <!-- What: Apple Touch Icon Link. Why: iOS reads the home screen icon from this link. How: This points at the 180px touch icon. -->
 		<meta name='apple-mobile-web-app-capable'          content='yes' />          <!-- What: Apple Web App Capable Meta. Why: iOS should open the saved app full screen instead of in Safari. How: This marks the page as capable of running standalone. -->
 		<meta name='apple-mobile-web-app-status-bar-style' content='default' />      <!-- What: Apple Status Bar Style Meta. Why: The installed app's status bar should match the system's own. How: This keeps the default style. -->
 		<meta name='apple-mobile-web-app-title'            content='Ease My Life' /> <!-- What: Apple Web App Title Meta. Why: The home screen label should be the app's full name. How: This sets the name iOS shows under its icon. -->

@@ -483,8 +483,8 @@ test( 'every icon the head links to is served at its size', async ( { page : cur
 
 	// #region Icon List Checks
 
-	expect( icoLinArr.map( ( [ icoHreStr ] ) => icoHreStr ) ).toContain( 'assets/apple-touch-icon.png' ); // What: Touch Icon Assertion. Why: iOS and some apps draw the app's mark from this link. How: This checks it's linked.
-	expect( icoLinArr.length ).toBe( 6 );                                                                 // What: Icon Count Assertion. Why: The set is the SVG, two small PNGs, the ICO, the large PNG, and the Apple touch icon. How: This checks six icon links are present.
+	expect( icoLinArr.map( ( [ icoHreStr ] ) => icoHreStr ) ).toContain( '/assets/apple-touch-icon.png' ); // What: Touch Icon Assertion. Why: iOS and some apps draw the app's mark from this link. How: This checks it's linked.
+	expect( icoLinArr.length ).toBe( 6 );                                                                  // What: Icon Count Assertion. Why: The set is the SVG, two small PNGs, the ICO, the large PNG, and the Apple touch icon. How: This checks six icon links are present.
 
 	// #endregion Icon List Checks
 
