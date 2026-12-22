@@ -42,17 +42,17 @@ const PIC_BAS_OBJ = { activeItemId : null, anchorDay : 1, anchorDom : 1, anchorD
 const SIM_ITE_ARR : [ string, string ][] = [ // What: Simulation Item Array. Why: Each added picker needs items, some sharing names across pickers. How: Each row is a picker ID and an item name.
 
 
-	[ 'pkr_sim_month',   'Sim Deep Clean' ],     // What: Monthly Item One. Why: The monthly picker needs a pool. How: This is its first item.
-	[ 'pkr_sim_month',   'Sim Filters' ],        // What: Monthly Item Two. Why: The monthly picker needs a pool. How: This is its second item.
-	[ 'pkr_sim_year',    'Sim Taxes' ],          // What: Yearly Item One. Why: The yearly picker needs a pool. How: This is its first item.
-	[ 'pkr_sim_year',    'Sim Checkup' ],        // What: Yearly Item Two. Why: The yearly picker needs a pool. How: This is its second item.
-	[ 'pkr_sim_week',    'Sim Laundry' ],        // What: Weekly Item One. Why: The weekly picker needs a pool. How: This is its first item.
-	[ 'pkr_sim_week',    'Sim Groceries' ],      // What: Weekly Item Two. Why: The weekly picker needs a pool. How: This is its second item.
-	[ 'pkr_sim_holiday', 'Sim Shared Walk' ],    // What: Holiday Item One. Why: This name is shared with the weekday picker. How: This is the holiday picker's first item.
+	[ 'pkr_sim_month',   'Sim Deep Clean'     ], // What: Monthly Item One. Why: The monthly picker needs a pool. How: This is its first item.
+	[ 'pkr_sim_month',   'Sim Filters'        ], // What: Monthly Item Two. Why: The monthly picker needs a pool. How: This is its second item.
+	[ 'pkr_sim_year',    'Sim Taxes'          ], // What: Yearly Item One. Why: The yearly picker needs a pool. How: This is its first item.
+	[ 'pkr_sim_year',    'Sim Checkup'        ], // What: Yearly Item Two. Why: The yearly picker needs a pool. How: This is its second item.
+	[ 'pkr_sim_week',    'Sim Laundry'        ], // What: Weekly Item One. Why: The weekly picker needs a pool. How: This is its first item.
+	[ 'pkr_sim_week',    'Sim Groceries'      ], // What: Weekly Item Two. Why: The weekly picker needs a pool. How: This is its second item.
+	[ 'pkr_sim_holiday', 'Sim Shared Walk'    ], // What: Holiday Item One. Why: This name is shared with the weekday picker. How: This is the holiday picker's first item.
 	[ 'pkr_sim_holiday', 'Sim Shared Stretch' ], // What: Holiday Item Two. Why: This name is shared with the weekday picker. How: This is the holiday picker's second item.
-	[ 'pkr_sim_weekday', 'Sim Shared Walk' ],    // What: Weekday Item One. Why: Sharing a name exercises duplicate avoidance. How: This is the weekday picker's first item.
+	[ 'pkr_sim_weekday', 'Sim Shared Walk'    ], // What: Weekday Item One. Why: Sharing a name exercises duplicate avoidance. How: This is the weekday picker's first item.
 	[ 'pkr_sim_weekday', 'Sim Shared Stretch' ], // What: Weekday Item Two. Why: Sharing a name exercises duplicate avoidance. How: This is the weekday picker's second item.
-	[ 'pkr_sim_weekday', 'Sim Journal' ]         // What: Weekday Item Three. Why: An unshared name lets duplicates be avoided. How: This is the weekday picker's third item.
+	[ 'pkr_sim_weekday', 'Sim Journal'        ]  // What: Weekday Item Three. Why: An unshared name lets duplicates be avoided. How: This is the weekday picker's third item.
 
 
 ];
