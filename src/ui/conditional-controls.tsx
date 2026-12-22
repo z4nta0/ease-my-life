@@ -606,8 +606,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 							<WeiSteCom
 								claModObj={ cssModObj }
-								isaLowBoo={ oddPerNum <= 10 }
-								isaRaiBoo={ oddPerNum >= 90 }
+								isaLowBoo={ oddPerNum <= 10 } // What: Is-A Low Boolean. Why: The lower button disables at the 10% floor. How: This is true once oddPerNum is 10 or less.
+								isaRaiBoo={ oddPerNum >= 90 } // What: Is-A Raise Boolean. Why: The raise button disables at the 90% ceiling. How: This is true once oddPerNum is 90 or more.
 								lowButRef={ lowButRef }
 								raiButRef={ raiButRef }
 								valTexStr={ `${ oddPerNum }%` }
@@ -722,7 +722,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							maxValNum={ 100 }
 							subKeyStr={ String( sooDayNum ) }
 							subTexEle={ sooSubStr }
-							uniWorStr={ sooDayNum === 1 ? 'day' : 'days' }
+							uniWorStr={ sooDayNum === 1 ? 'day' : 'days' } // What: Unit Word String. Why: The unit word must agree with the day count. How: This picks "day" for 1, else "days".
 
 							ariLabStr={ sooLabStr }
 
@@ -739,7 +739,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							maxValNum={ 100 }
 							subKeyStr={ String( latDayNum ) }
 							subTexEle={ latSubStr }
-							uniWorStr={ latDayNum === 1 ? 'day' : 'days' }
+							uniWorStr={ latDayNum === 1 ? 'day' : 'days' } // What: Unit Word String. Why: The unit word must agree with the day count. How: This picks "day" for 1, else "days".
 
 							ariLabStr={ latLabStr }
 
