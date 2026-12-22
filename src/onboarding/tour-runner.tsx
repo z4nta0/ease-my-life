@@ -1304,8 +1304,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * @param cliEveObj - Click Event Object: The mousedown or click event
 	 *                    being guarded.
 	 *
-	 * @returns True when the live step names a cptSelStr and one of its
-	 *          elements contains the event's own target.
+	 * @returns True when the event's target sits inside the skip link, or when
+	 *          the live step names a cptSelStr and one of its elements
+	 *          contains the event's own target.
 	 *
 	 * @example
 	 * ```ts
@@ -1314,7 +1315,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const isaPasFun = ( cliEveObj : MouseEvent ) => { // What: Is-A Pass-Through Function. Why: A step's optional cptSelStr names element(s) that should reach their own real click handler normally, unlike cliSelStr (which also satisfies cirBoo and advances the tour): a pass-through click does neither, it is neither blocked nor treated as "the" action. How: This checks whether cliEveObj's own target sits inside any element matched by the current step's own cptSelStr; built for App Features' own manual-pick tour, where "Re-Roll" needs to stay genuinely usable (a real re-roll, its own animation) without also counting as the step's advancing click the way clicking "Send to Today" does.
+	const isaPasFun = ( cliEveObj : MouseEvent ) => { // What: Is-A Pass-Through Function. Why: A step's optional cptSelStr names element(s) that should reach their own real click handler normally, unlike cliSelStr (which also satisfies cirBoo and advances the tour): a pass-through click does neither, it is neither blocked nor treated as "the" action. How: This returns true for a click inside the skip link, otherwise it checks whether cliEveObj's own target sits inside any element matched by the current step's own cptSelStr; built for App Features' own manual-pick tour, where "Re-Roll" needs to stay genuinely usable (a real re-roll, its own animation) without also counting as the step's advancing click the way clicking "Send to Today" does.
 
 
 		const livSteObj = curSteRef.current; // What: Live Step Object. Why: The freshest step object must be read off the ref, not a stale render closure. How: This reads curSteRef.current directly.
