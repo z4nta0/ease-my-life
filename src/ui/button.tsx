@@ -126,7 +126,7 @@ function ButBasCom ( { children, className = '', icoClaStr, icoNamStr, kinValStr
 
 // #region Exports
 
-export { ButBasCom }; // What: Named Export. Why: Action buttons render this base. How: This exports ButBasCom by name.
+export { ButBasCom }; // What: Named Export. Why: The shared base button is this file's one public binding. How: This exports ButBasCom by name.
 
 // #endregion Exports
 
