@@ -161,6 +161,7 @@
 
 
 }
+
 @keyframes groNamInpOpenFadeIn { /* What: Group Name Input Open Fade In Keyframes. Why: A short slide reads as the name turning into a field. How: This fades the field in from slightly left. */
 
 
@@ -514,6 +515,7 @@
 
 
 }
+
 @keyframes bannerOpenFadeIn { /* What: Banner Open Fade In Keyframes. Why: A short drop reads as the bar arriving under its header. How: This fades the bar in from slightly above. */
 
 

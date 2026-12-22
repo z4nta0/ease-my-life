@@ -394,6 +394,7 @@
 
 
 }
+
 @keyframes groPilButReturnPopIn { /* What: Group Pill Button Return Pop In Keyframes. Why: The pill springs back in from smaller. How: This fades it in while scaling it up to full size. */
 
 
@@ -468,6 +469,7 @@
 
 
 }
+
 @keyframes groNewSpaOpenFadeIn { /* What: Group New Span Open Fade In Keyframes. Why: The control fades in as it replaces the pill. How: This runs its opacity up from zero. */
 
 
@@ -520,6 +522,7 @@
 
 
 }
+
 @keyframes groNewInpOpenGrow { /* What: Group New Input Open Grow Keyframes. Why: The field grows out of the pill it replaces. How: This widens it from a width equal to the pill's height while fading it in. */
 
 
@@ -615,6 +618,7 @@
 
 
 }
+
 @keyframes confirmOpenPopIn { /* What: Confirm Open Pop In Keyframes. Why: The buttons pop in beside the field. How: This fades them in while scaling them up to full size. */
 
 

@@ -98,6 +98,7 @@
 
 
 }
+
 @keyframes datCatSecRemoveFold { /* What: Data Category Section Remove Fold Keyframes. Why: The card fades and folds to nothing as it leaves. How: This runs opacity and max-height down to zero while clearing its spacing. */
 
 
@@ -435,6 +436,7 @@
 
 
 }
+
 @keyframes lisIteDivTourBorderFade { /* What: List Item Div Tour Border Fade Keyframes. Why: A target row's borders should fade in and out the way the plain tour outline does. How: This dims the border color to about 18.5% opacity at the midpoint and back. */
 
 

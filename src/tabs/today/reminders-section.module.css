@@ -216,6 +216,7 @@
 
 
 }
+
 @keyframes addMesParOpenFadeIn { /* What: Added Message Paragraph Open Fade In Keyframes. Why: A short drop reads as the note arriving. How: This fades the note in from slightly above. */
 
 
@@ -303,6 +304,7 @@
 
 
 }
+
 @keyframes remAddDivCloseFadeOut { /* What: Reminder Add Div Close Fade Out Keyframes. Why: The form should leave upward. How: This fades it out while lifting it slightly. */
 
 
@@ -611,6 +613,7 @@
 
 
 }
+
 @keyframes todCarArtInsertFadeIn { /* What: Today Card Article Insert Fade In Keyframes. Why: A short drop reads as the card arriving. How: This fades the card in from slightly above. */
 
 

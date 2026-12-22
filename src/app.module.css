@@ -340,6 +340,7 @@
 
 
 }
+
 @keyframes appTabNavBottomSlideOut { /* What: App Tab Nav Bottom Slide Out Keyframes. Why: The bottom bar leaves downward. How: This slides the centered bar below the screen while fading it. */
 
 
@@ -1043,6 +1044,7 @@
 
 
 }
+
 @keyframes raiScrDivOpenFadeIn { /* What: Rail Scrim Div Open Fade In Keyframes. Why: The scrim should dim the page in rather than snap on. How: This fades it in from nothing. */
 
 

@@ -62,6 +62,7 @@
 
 
 }
+
 @keyframes intScrDivCloseFadeOut { /* What: Intro Scrim Div Close Fade Out Keyframes. Why: The backdrop should leave the way it came. How: This fades the backdrop out. */
 
 
@@ -131,6 +132,7 @@
 
 
 }
+
 @keyframes intCarDivOpenRise { /* What: Intro Card Div Open Rise Keyframes. Why: A card that fades up a little reads as arriving rather than blinking in. How: This fades the card in from slightly lower and smaller to its resting place. */
 
 

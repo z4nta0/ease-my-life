@@ -54,6 +54,7 @@
 
 
 }
+
 @keyframes legBacDivOpenFadeIn { /* What: Legal Backdrop Div Open Fade In Keyframes. Why: The dim should ease in. How: This fades the backdrop from transparent. */
 
 
@@ -141,6 +142,7 @@
 
 
 }
+
 @keyframes legPanDivOpenRise { /* What: Legal Panel Div Open Rise Keyframes. Why: A panel that rises a little reads as arriving rather than blinking in. How: This fades the panel in from slightly lower and smaller. */
 
 

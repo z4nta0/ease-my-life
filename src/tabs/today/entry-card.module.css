@@ -214,6 +214,7 @@
 
 
 }
+
 @keyframes todCarArtReorderFadeIn { /* What: Today Card Article Reorder Fade In Keyframes. Why: The cards fade up as they come loose for dragging, animating opacity only, since a held transform would override the drag's inline translate and freeze the card in place. How: This fades the card from about 43% to full opacity. */
 
 
@@ -483,6 +484,7 @@
 
 
 }
+
 @keyframes carBodDivRollFlip { /* What: Card Body Div Roll Flip Keyframes. Why: A single-direction tumble reads as the card rolling to a new pick. How: This turns the body a full turn backward around its X axis. */
 
 
@@ -797,6 +799,7 @@
 
 
 }
+
 @keyframes rolIcoSvgRollSpin { /* What: Roll Icon SVG Roll Spin Keyframes. Why: The icon spins the same way the card tumbles. How: This turns it a full turn backward. */
 
 

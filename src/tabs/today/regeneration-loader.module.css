@@ -228,6 +228,7 @@
 
 
 }
+
 @keyframes reeNamSpaTickFadeIn { /* What: Reel Name Span Tick Fade In Keyframes. Why: A short drop reads as the reel ticking to the next name. How: This fades a name in from slightly above. */
 
 
@@ -276,6 +277,7 @@
 
 
 }
+
 @keyframes setNamSpaLandBounce { /* What: Settled Name Span Land Bounce Keyframes. Why: A rise, a slight overshoot, and a color ease read as the pick locking in. How: This lifts the name in, scales it past and back to size, and fades its color from accent to text. */
 
 

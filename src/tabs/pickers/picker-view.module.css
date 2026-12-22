@@ -254,6 +254,7 @@
 
 
 }
+
 @keyframes staSenDivOpenFadeIn { /* What: Stage Sent Div Open Fade In Keyframes. Why: A short rise reads as the confirmation arriving. How: This fades it in from slightly below. */
 
 
@@ -308,6 +309,7 @@
 
 
 }
+
 @keyframes senCheDivOpenPopIn { /* What: Sent Check Div Open Pop In Keyframes. Why: An overshooting scale reads as the check landing. How: This grows it from nothing past full size and back. */
 
 
@@ -454,6 +456,7 @@
 
 
 }
+
 @keyframes picActButSentPop { /* What: Picker Action Button Sent Pop Keyframes. Why: A brief swell reads as the send landing. How: This scales the button up slightly and back. */
 
 
@@ -1107,6 +1110,7 @@
 
 
 }
+
 @keyframes senCheSvgSentPopIn { /* What: Sent Check SVG Sent Pop In Keyframes. Why: An overshooting scale reads as the check landing. How: This grows the check from small past full size and back while fading it in. */
 
 

@@ -231,6 +231,7 @@
 
 
 }
+
 @keyframes todStkDivBumpBounce { /* What: Today Streak Div Bump Bounce Keyframes. Why: The chip swells briefly. How: This scales it up and back. */
 
 
@@ -299,6 +300,7 @@
 
 
 }
+
 @keyframes stkFlaSvgBumpFlare { /* What: Streak Flame SVG Bump Flare Keyframes. Why: The flame flares and settles. How: This scales, tilts, and glows it, then eases back. */
 
 
@@ -362,6 +364,7 @@
 
 
 }
+
 @keyframes stkCouSpaBumpFlash { /* What: Streak Count Span Bump Flash Keyframes. Why: The count warms and bolds for a beat. How: This runs its color to warm and back. */
 
 
@@ -626,6 +629,7 @@
 
 
 }
+
 @keyframes titWorSpaRiseFadeIn { /* What: Title Word Span Rise Fade In Keyframes. Why: Each word fades up into place. How: This runs opacity up while lifting it about 8px. */
 
 
@@ -744,6 +748,7 @@
 
 
 }
+
 @keyframes rinGraSvgPulseBounce { /* What: Ring Graphic SVG Pulse Bounce Keyframes. Why: The ring swells briefly without losing its rotation. How: This scales it up and back while keeping the quarter turn. */
 
 
@@ -870,6 +875,7 @@
 
 
 }
+
 @keyframes rinNumSpaPulseBounce { /* What: Ring Number Span Pulse Bounce Keyframes. Why: The count swells in the accent and settles. How: This scales it and flashes its color. */
 
 
@@ -1000,6 +1006,7 @@
 
 
 }
+
 @keyframes rinGloItaPulseFade { /* What: Ring Glow Italic Pulse Fade Keyframes. Why: The glow blooms and fades. How: This raises its opacity while scaling it slightly. */
 
 
@@ -1099,6 +1106,7 @@
 
 
 }
+
 @keyframes rinRipItaCompleteRipple { /* What: Ring Ripple Italic Complete Ripple Keyframes. Why: The ripple grows off the ring and fades as it thins. How: This scales it to about 2.3 times while fading it from 0.85 and thinning its border. */
 
 
@@ -1213,6 +1221,7 @@
 
 
 }
+
 @keyframes ediBanDivOpenFadeIn { /* What: Edit Banner Div Open Fade In Keyframes. Why: The banner drops into place. How: This fades it in from about 6px up. */
 
 
@@ -2025,6 +2034,7 @@
 
 
 }
+
 @keyframes onbCarDivPulsePing { /* What: Onboarding Card Div Pulse Ping Keyframes. Why: The ring spreads and fades. How: This grows an accent box shadow to the p01 rhythm step while fading it out. */ /* What: Box Shadow Spread Note. Why: A box-shadow ring has no transform version that keeps its look, and the pulse runs on one card at a time. How: This animates the spread directly instead of scaling an overlay. */
 
 
