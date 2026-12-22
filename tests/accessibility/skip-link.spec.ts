@@ -7,6 +7,7 @@ import { ALL_STA_ARR } from '../support/states.ts';        // What: All State Ar
 import { expect      } from '@playwright/test';            // What: Expect. Why: Each check asserts on what it reads from the page. How: This compares each reading with what the app should show.
 import { opeStaFun   } from '../support/states.ts';        // What: Open State Function. Why: Each state has to be opened and settled before its first Tab press. How: This loads it and waits for it.
 import { skiLinFun   } from '../support/accessibility.ts'; // What: Skip Link Function. Why: Each state's skip link is walked the same way. How: This tabs to it, checks it sits on screen, and clicks it.
+import { tabTopFun   } from '../support/scripted.ts';      // What: Tab Top Function. Why: A state's action clicks or focuses a control, which moves the Tab starting point past the skip link. How: This puts it back at the top of the page.
 import { test        } from '@playwright/test';            // What: Test. Why: Each state's check is its own test. How: This declares them.
 
 // #endregion Imports
@@ -54,18 +55,7 @@ for ( const staRcdObj of SKI_STA_ARR ) { // What: Skip State Loop. Why: Every ta
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The first Tab press should meet the settled tab. How: This loads and settles it.
 
 
-		await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: A state's action clicks or focuses a control, which moves the browser's Tab starting point there, past the skip link. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
-
-
-			document.documentElement.tabIndex = -1; // What: Root Tab Index Set. Why: Only a focusable element can take focus from a script. How: This makes the root focusable without adding it to the Tab order.
-
-
-			document.documentElement.focus(); // What: Root Focus Call. Why: Focusing an element moves the Tab starting point to it. How: This focuses the root.
-
-			document.documentElement.removeAttribute( 'tabindex' ); // What: Root Tab Index Removal. Why: The root shouldn't stay focusable after the reset. How: This removes the attribute again.
-
-
-		} );
+		await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The walk should begin at the top, not at the control an earlier step clicked. How: This moves the Tab starting point there.
 
 
 		await skiLinFun( curPagObj ); // What: Skip Link Call. Why: The first Tab, the link's place on screen, and a plain click on it are checked the same way on every state. How: This walks the link.
