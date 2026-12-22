@@ -4370,7 +4370,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							className={ cssModObj.ediBanSpa }
 
 							data-element-name-hook='ediBanSpa'
-						>{ /* What: Edit Banner Span Element. Why: The "Cancel"/"Done" pair reads as one right-aligned cluster. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours and help mode. */ }
+						>{ /* What: Edit Banner Span Element. Why: The "Cancel"/"Done" pair reads as one right-aligned cluster. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 							<ButBasCom
@@ -4558,7 +4558,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								type='button'
 
 								onClick={ togModFun }
-							>{ /* What: Edit Rail Button Element. Why: This is the actual toggle control, disabled while a generation is in flight since dragging mid-cascade makes no sense. How: This calls togModFun, swapping its own label per ediModBoo. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+							>{ /* What: Edit Rail Button Element. Why: This is the actual toggle control, disabled while a generation is in flight since dragging mid-cascade makes no sense. How: This calls togModFun, swapping its own label per ediModBoo. Its data-element-name-hook is read by the tours, help mode, this file's own Edit Mode opener lookup, and the test suites. */ }
 
 
 								<IcoSvgCom
@@ -4769,7 +4769,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 												className={ cssModObj.todLisDiv }
 
 												data-element-name-hook='todLisDiv'
-											>{ /* What: Today List Div Element. Why: Every visible tour card shares this one list column. How: This maps visTouArr to one PagTouCom per entry. Its data-element-name-hook is read by the drag-to-reorder code. */ }
+											>{ /* What: Today List Div Element. Why: Every visible tour card shares this one list column. How: This maps visTouArr to one PagTouCom per entry. Its data-element-name-hook is read by the drag-to-reorder code and the test suites. */ }
 
 
 												{ visTouArr.map( ( curTouObj ) => ( // What: Page Tour Card List Render. Why: One card is needed per visible page tour. How: This maps visTouArr to one PagTouCom per entry, keyed by its own ID.
@@ -4874,7 +4874,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											className={ cssModObj.todLisDiv }
 
 											data-element-name-hook='todLisDiv'
-										>{ /* What: Today List Div Element. Why: Every row in this group (real, loader, or tutorial) shares this one list column. How: This maps curGroObj's own entries to one EntCarCom (or LoaCarCom, mid-generation) per row, then any incoming placeholder slots. Its data-element-name-hook is read by the drag-to-reorder code. */ }
+										>{ /* What: Today List Div Element. Why: Every row in this group (real, loader, or tutorial) shares this one list column. How: This maps curGroObj's own entries to one EntCarCom (or LoaCarCom, mid-generation) per row, then any incoming placeholder slots. Its data-element-name-hook is read by the drag-to-reorder code and the test suites. */ }
 
 
 											{ curGroObj.entArr.map( ( { entRcdObj, picRcdObj } ) => { // What: Group Row Map. Why: Every row in this group needs rendering, either as a live loader slot (mid-generation) or as a normal EntCarCom. How: This dispatches per genActBoo/genMapObj first, otherwise resolves the row's own item and renders EntCarCom plus its own inline editor.
@@ -5057,7 +5057,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									className={ cssModObj.todLisDiv }
 
 									data-element-name-hook='todLisDiv'
-								>{ /* What: Today List Div Element. Why: Every still-relevant feature card shares this one list column. How: This maps the filtered APP_FEA_ARR list to one AppFeaCom per entry. Its data-element-name-hook is read by the drag-to-reorder code. */ }
+								>{ /* What: Today List Div Element. Why: Every still-relevant feature card shares this one list column. How: This maps the filtered APP_FEA_ARR list to one AppFeaCom per entry. Its data-element-name-hook is read by the drag-to-reorder code and the test suites. */ }
 
 
 									{ APP_FEA_ARR.filter( ( curFeaObj ) => !( fecDonBoo && feaStaObj[ curFeaObj.ideStr ] ) ).map( ( curFeaObj ) => ( // What: App Feature Card List Render. Why: Every still-relevant feature needs its own card; a resolved one during replay drops out immediately instead of lingering with an Undo toggle. How: This maps APP_FEA_ARR, filtered per the replay note after this comment, to one AppFeaCom per entry, keyed by its own ideStr. // During a replay (fecDonBoo), a resolved card drops out the instant it resolves instead of sticking around with an Undo toggle, same "no closing card to synchronize a batch disappearance against anymore" reasoning as groEntFun's own replay-continuation cards. The original first-time pass is unaffected: every card stays until the whole section resolves together at the next real generation.
@@ -5253,7 +5253,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									className={ cssModObj.fooActDiv }
 
 									data-element-name-hook='fooActDiv ediActDiv'
-								>{ /* What: Footer Actions Div Element. Why: Edit Mode replaces the normal footer actions with its own "Cancel"/"Done" pair. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours and help mode. */ }
+								>{ /* What: Footer Actions Div Element. Why: Edit Mode replaces the normal footer actions with its own "Cancel"/"Done" pair. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 									<ButBasCom
@@ -5300,7 +5300,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											kinValStr='secondary'
 
 											onClick={ togModFun }
-										>Edit Mode</ButBasCom>{ /* What: Button Base Component. Why: This is the actual Edit Mode entry point. How: This calls togModFun, disabled while a generation is in flight. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+										>Edit Mode</ButBasCom>{ /* What: Button Base Component. Why: This is the actual Edit Mode entry point. How: This calls togModFun, disabled while a generation is in flight. Its data-element-name-hook is read by the tours, help mode, this file's own Edit Mode opener lookup, and the test suites. */ }
 
 
 

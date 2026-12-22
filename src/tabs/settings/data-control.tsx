@@ -954,7 +954,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 							} }
-						>Install app</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the native install prompt. How: This calls onInsAppFun when clicked. Its data-element-name-hook is read by the tours.
+						>Install app</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the native install prompt. How: This calls onInsAppFun when clicked. Its data-element-name-hook is read by the tours, the test suites, and this file's own focus handoff.
 
 
 					) }
@@ -995,7 +995,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 							} }
-						>Protect Data</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the storage-persistence request. How: This calls onProDatFun when clicked. Its data-element-name-hook is read by the tours.
+						>Protect Data</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the storage-persistence request. How: This calls onProDatFun when clicked. Its data-element-name-hook is read by the tours, the test suites, and this file's own focus handoff.
 
 
 					) }

@@ -1074,7 +1074,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 							} }
-						>{ /* What: Reminder Add Button Element. Why: This is the real, clickable entry point into the quick-add form. How: This toggles between canAddFun and staAddFun based on whether the form is already open. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+						>{ /* What: Reminder Add Button Element. Why: This is the real, clickable entry point into the quick-add form. How: This toggles between canAddFun and staAddFun based on whether the form is already open. Its data-element-name-hook is read by the tours, help mode, this file's own focus handoff, and the test suites. */ }
 
 
 							<IcoSvgCom
@@ -1125,7 +1125,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 				className={ cssModObj.todLisDiv }
 
 				data-element-name-hook='todLisDiv'
-			>{ /* What: Today List Div Element. Why: This is the vertical list the cards and forms below stack inside. How: This renders the added-message banner, the quick-add form, the tutorial cards, and the real reminder rows with their inline editors and skip confirms. Its data-element-name-hook is read by the drag-to-reorder code. */ }
+			>{ /* What: Today List Div Element. Why: This is the vertical list the cards and forms below stack inside. How: This renders the added-message banner, the quick-add form, the tutorial cards, and the real reminder rows with their inline editors and skip confirms. Its data-element-name-hook is read by the drag-to-reorder code and the test suites. */ }
 
 
 				<div role='status'>{ /* What: Added Status Div Element. Why: The note after adding a reminder has to reach screen reader users, and a region added at the moment it speaks is often missed. How: This stays in the list from the first render, empty until a reminder is added. */ }
@@ -1158,7 +1158,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 						className={` ${ cssModObj.remAddDiv }   ${ addCloBoo ? cssModObj.remAddDivClosing : '' } `}
 
 						data-element-name-hook='remAddDiv'
-					>{ /* What: Reminder Add Div Element. Why: The name input row and the full schedule editor need to collapse together as one unit. How: This wraps both below, marking itself closing while addCloBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+					>{ /* What: Reminder Add Div Element. Why: The name input row and the full schedule editor need to collapse together as one unit. How: This wraps both below, marking itself closing while addCloBoo is true. Its data-element-name-hook is read by the tours, help mode, this file's own focus handoff, and the test suites. */ }
 
 
 						<div

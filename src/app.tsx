@@ -269,7 +269,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 			aria-hidden={ tbcGhoBoo || undefined } // What: ARIA Hidden Attribute. Why: A ghost copy is purely decorative during its exit animation. How: This hides the bar from assistive technology only while tbcGhoBoo is true and leaves the attribute off otherwise.
 			aria-label='Sections'
-		>{ /* What: App Tab Nav Element. Why: This is TabBarCom's own root element, holding the tab buttons, the brand button, the rail handle, and the sliding indicator. How: This renders as an actual <nav> landmark, positioned and laid out per tabPlaStr and styled with the caller's own className. Its data-element-name-hook is read by the tours, help mode, and the support form. */ }
+		>{ /* What: App Tab Nav Element. Why: This is TabBarCom's own root element, holding the tab buttons, the brand button, the rail handle, and the sliding indicator. How: This renders as an actual <nav> landmark, positioned and laid out per tabPlaStr and styled with the caller's own className. Its data-element-name-hook is read by the tours, help mode, the support form, and the test suites. */ }
 
 
 			{ indRecObj && ( // What: Indicator Visibility Check. Why: There is nothing to position until a measurement has actually happened. How: This renders the indicator span only while indRecObj holds a value, otherwise it renders nothing at all.
@@ -388,7 +388,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 				aria-label={ raiOpeBoo ? 'Collapse menu' : 'Expand menu' } // What: ARIA Label. Why: The handle's name should say what pressing it will do. How: This reads "Collapse menu" while raiOpeBoo is true and "Expand menu" otherwise.
 
 				onClick={ onTogRaiFun }
-			>{ /* What: Rail Handle Button Element. Why: On small screens the rail collapses into an off-canvas drawer that needs a visible, CSS-gated pull handle to open and close it, riding the rail's outer edge. How: This toggles raiOpeBoo via onTogRaiFun and flips its own chevron icon to reflect the current state. Its data-element-name-hook is read by help mode. */ }
+			>{ /* What: Rail Handle Button Element. Why: On small screens the rail collapses into an off-canvas drawer that needs a visible, CSS-gated pull handle to open and close it, riding the rail's outer edge. How: This toggles raiOpeBoo via onTogRaiFun and flips its own chevron icon to reflect the current state. Its data-element-name-hook is read by help mode, this file's own focus handoff, and the test suites. */ }
 
 
 				<svg
@@ -771,7 +771,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 				} }
-			>Skip to main content</a>{ /* What: Skip Link Anchor Element. Why: A keyboard user's first Tab should offer a way straight past the tab bar to the open tab. How: This sits above the screen until focused, then slides into view. Its data-element-name-hook is read by the test suites. */ }
+			>Skip to main content</a>{ /* What: Skip Link Anchor Element. Why: A keyboard user's first Tab should offer a way straight past the tab bar to the open tab. How: This sits above the screen until focused, then slides into view. Its data-element-name-hook is read by help mode, the tours, the legal pages' script, and the test suites. */ }
 
 
 
@@ -823,7 +823,7 @@ function AppRooCom () : React.JSX.Element {
 
 					onAnimationEnd={ () => { if ( !raiOpeBoo ) setScrMouBoo( false ); } } // What: Scrim Animation End Handler. Why: The scrim can only leave the page once its fade-out has played. How: This unmounts it when an animation ends while the rail is closed.
 					onClick={ cloRaiFun }
-				/> // What: Rail Scrim Div Element. Why: A tap on the dimmed area outside an open rail drawer should close it. How: This renders a full-screen overlay that closes the rail when clicked, drawn only in the side placement when the app is 720px wide or less, and hidden from screen readers since it's purely a visual/interaction affordance. Its data-element-name-hook is read by help mode, which leaves a tap on it through so the drawer can close.
+				/> // What: Rail Scrim Div Element. Why: A tap on the dimmed area outside an open rail drawer should close it. How: This renders a full-screen overlay that closes the rail when clicked, drawn only in the side placement when the app is 720px wide or less, and hidden from screen readers since it's purely a visual/interaction affordance. Its data-element-name-hook is read by help mode, which leaves a tap on it through so the drawer can close, and by the test suites.
 
 
 			) }

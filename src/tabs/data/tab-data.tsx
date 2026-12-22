@@ -1422,7 +1422,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						ariLabStr='Filter pickers by type'
 
 						onAllPilFun={ () => setFilTypStr( 'all' ) }
-					/> // What: Filter Rail Component. Why: The "Type" label and its own pill rail narrow the list by type. How: This renders the shared rail with an "All" pill, then every mode, Conditionals, and Reminders entry sorted together by name, disabled during the tour's Group filter step, which disGroBoo marks. Its data-element-name-hook is read by the tours and help mode.
+					/> // What: Filter Rail Component. Why: The "Type" label and its own pill rail narrow the list by type. How: This renders the shared rail with an "All" pill, then every mode, Conditionals, and Reminders entry sorted together by name, disabled during the tour's Group filter step, which disGroBoo marks. Its data-element-name-hook is read by the tours, help mode, this file's own focus handoff, and the test suites.
 
 
 				) }
@@ -1731,7 +1731,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						type='button'
 
 						onClick={ staNewFun }
-					>{ /* What: Data Create Button Element. Why: This is the only place a brand-new picker can be started from this tab. How: This calls staNewFun on click, disabled during the guarded tour step. Its data-element-name-hook is read by the tours and help mode. */ }
+					>{ /* What: Data Create Button Element. Why: This is the only place a brand-new picker can be started from this tab. How: This calls staNewFun on click, disabled during the guarded tour step. Its data-element-name-hook is read by the tours, help mode, this file's own focus handoff, and the test suites. */ }
 
 
 						<IcoSvgCom

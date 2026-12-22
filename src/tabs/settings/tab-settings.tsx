@@ -2037,7 +2037,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								subTexStr='The rules for using Ease My Life, including paid features.'
 
 								onOpeLegFun={ () => setLegDocStr( 'terms' ) }
-							/>{ /* What: Legal Row Component. Why: The Terms of Service needs the tab's usual info-plus-action row, with a "View" button. How: This renders the name, its description, and a "View" button that sets legDocStr to 'terms'. Its data-element-name-hook is read by help mode. */ }
+							/>{ /* What: Legal Row Component. Why: The Terms of Service needs the tab's usual info-plus-action row, with a "View" button. How: This renders the name, its description, and a "View" button that sets legDocStr to 'terms'. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 						</CarSurCom>

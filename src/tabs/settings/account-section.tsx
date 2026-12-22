@@ -662,7 +662,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								sizValStr='sm'
 
 								onClick={ accSynObj.sigGooFun }
-							>Sign in with Google</ButBasCom>{ /* What: Button Base Component. Why: Google is one way in. How: This opens Google's sign-in window. Its data-element-name-hook is read by the test suites. */ }
+							>Sign in with Google</ButBasCom>{ /* What: Button Base Component. Why: Google is one way in. How: This opens Google's sign-in window. Its data-element-name-hook is read by the test suites and this file's own focus handoff. */ }
 
 
 						</div>
@@ -762,7 +762,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								sizValStr='sm'
 
 								onClick={ accSynObj.sigOutFun }
-							>Sign out</ButBasCom>{ /* What: Button Base Component. Why: A device can leave its account. How: This signs out. Its data-element-name-hook is read by the test suites. */ }
+							>Sign out</ButBasCom>{ /* What: Button Base Component. Why: A device can leave its account. How: This signs out. Its data-element-name-hook is read by the test suites and this file's own focus handoff. */ }
 
 
 						</div>

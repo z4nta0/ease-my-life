@@ -960,7 +960,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			role='region'
 
 			onAnimationEnd={ oveLeaObj.onLeaEndFun }
-		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element, a labelled region so the tips and badges sit inside a landmark. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below, and stays mounted and inert through its own fade out once help mode turns off. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay. */ }
+		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element, a labelled region so the tips and badges sit inside a landmark. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below, and stays mounted and inert through its own fade out once help mode turns off. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay, and by the test suites. */ }
 
 
 			<svg

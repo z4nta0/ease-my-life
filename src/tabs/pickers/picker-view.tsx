@@ -1670,7 +1670,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					className={ cssModObj.iteAddDiv }
 
 					data-element-name-hook='iteAddDiv'
-				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three IteAddCom currently resolves to. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three IteAddCom currently resolves to. Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
 					<IteAddCom
