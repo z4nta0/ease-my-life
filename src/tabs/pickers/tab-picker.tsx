@@ -17,7 +17,7 @@ import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Fil
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: The create form's cancel names the control that opened it, then the selected picker's tab, then the picker heading, as the places focus may land. How: This is called once in the cancel step to combine those three lookups.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This page needs its own toggle for entering/exiting help mode. How: This is rendered in the page header, wired to the local helOpeBoo boolean.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own highlighted-tooltip overlay layered above the page. How: This is rendered once, fed this page's own PIC_HEL_ARR.
-import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The tab's header and add controls show small glyphs. How: This is rendered inside those controls.
+import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The add tab shows a plus glyph. How: This is rendered inside AddLabCom for the plus icon.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: The "Add New Picker" button is disabled until the tutorials are complete and must say so. How: This wraps that button with the reason as its tip.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The "Add New Picker" button must stay disabled while the guided-tour checklist is still in progress. How: This is checked via ONB_CHE_OBJ.tutProFun against the shared state.
 import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Picker Help Array. Why: Help mode needs this page's own list of highlighted elements and their explanations. How: This is passed straight through to HelOveCom.
@@ -847,7 +847,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-								const finAniFun = () => { // What: Finish Animation Function. Why: Both the reduced-motion and animated paths below need the same final state change. How: This closes the form and selects the freshly-created picker.
+								const finAniFun = () => { // What: Finish Animation Function. Why: scrFinFun runs the same final state change after its scroll glide or at once, so the change is written once. How: This closes the form and selects the freshly-created picker.
 
 
 									setCreOpeBoo( false ); // What: Create Close Call. Why: A successful create closes the form. How: This resets creOpeBoo to false.
