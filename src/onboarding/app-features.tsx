@@ -659,7 +659,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 		return [ // What: Theme Tour Steps Return. Why: The caller needs this feature tour's own full ordered step array beyond Step 1. How: This returns the app-theme tour's own remaining steps, each carrying its own selector/copy/navigation fields.
 
 
-			{ // What: System Preferences Toggle Step. Why: This is the theme tour's own 2nd step. How: This spotlights the real System Preferences toggle as a reference blurb. // The sysPreDiv hook, added to tab-settings.tsx for exactly this, tells this subsection apart from its siblings, the celStyDiv/picAniDiv/setLayDiv subsections further down the same Appearance section. catBoo: true, same reasoning as every other Settings section step in this app: content can easily run taller than the viewport.
+			{ // What: System Preferences Toggle Step. Why: This is the theme tour's own 2nd step. How: This spotlights the real System Preferences toggle as a reference blurb. // The sysPreDiv hook, added to tab-settings.tsx for exactly this, tells this subsection apart from the other subsections of the same Appearance section, such as the celebration style one. catBoo: true, same reasoning as every other Settings section step in this app: content can easily run taller than the viewport.
 
 
 				bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to Step 1's own nav highlight. How: GuiTouCom shows its own "Back" button whenever this is true.
@@ -1199,7 +1199,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 			steObjArr={ steObjArr }
 			touIdeStr={ `appfeature-${ feaIdeStr }` }
 
-			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: A real, one-way UI transition (Edit Mode-style collapses, or the highlights toggle) must be reversed by a real control so a "Back" click finds its target step's own selector again. How: This branches on feaIdeStr first, then on tarSteNum, driving whichever real DOM control or direct action reverses that specific transition.
+			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: A real, one-way UI transition (the Data tab's picker and section expansions, or the highlights toggle) must be reversed by a real control so a "Back" click finds its target step's own selector again. How: This branches on feaIdeStr first, then on tarSteNum, driving whichever real DOM control or direct action reverses that specific transition.
 
 
 				if ( feaIdeStr === 'feat_edit_item' ) { // What: Edit Item Back Branch Check. Why: Only the edit-item tour's own steps have this one-way collapse/expand state to reverse. How: This branches on feaIdeStr matching 'feat_edit_item'.
