@@ -225,6 +225,18 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
+	{ // What: Selected Note Link Row. Why: Stats' metric notes mark the unit shown, in the accent color and a bolder weight. How: This flips the first reachable note link's data-link-select-active.
+
+
+		actStr : '',
+		attStr : 'data-link-select-active',
+		inaStr : null,
+		selStr : '[class*="notLinBut"]',
+		staArr : STA_IDE_ARR
+
+
+	},
+
 	{ // What: Chosen Group Chip Row. Why: The picker form's group chips mark the group chosen. How: This flips the first reachable chip's data-chip-select-active.
 
 
