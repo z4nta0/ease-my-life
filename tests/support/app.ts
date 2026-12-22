@@ -267,6 +267,102 @@ const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : stri
 
 
 
+// #region fakInsFun
+
+/**
+ * fakInsFun = Fake Install Function
+ *
+ * @summary
+ * Makes the browser offer to install the app, so the "Install app" button
+ * shows and its press can be answered by script. It fires the event the app
+ * listens for, with a prompt that does nothing and a choice that resolves to
+ * the given outcome. It expects the app already loaded.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param outStr    - Outcome String: What the prompt's choice resolves to,
+ *                    'accepted' or 'dismissed'.
+ *
+ * @returns A promise that settles once the event has fired, with no value.
+ *
+ * @example
+ * ```ts
+ * await fakInsFun(curPagObj, 'accepted') // => Promise<void>
+ * ```
+ *
+*/
+
+const fakInsFun = async ( curPagObj : Page, outStr : string ) : Promise< void > => { // What: Fake Install Function. Why: The browser offers an install only on its own cue, which a test can't wait for. How: This dispatches a beforeinstallprompt event whose choice resolves to the given outcome.
+
+
+	await curPagObj.evaluate( ( outValStr ) => { // What: Install Prompt Fire Call. Why: The app captures this event to power its own button. How: This builds the event with a prompt and a choice, and fires it on the window.
+
+
+		const insEveObj = Object.assign( new Event( 'beforeinstallprompt' ), { prompt : () => Promise.resolve(), userChoice : Promise.resolve( { outcome : outValStr, platform : 'web' } ) } ); // What: Install Event Object. Why: The app calls the event's prompt and reads its choice. How: This builds the event with both.
+
+
+		window.dispatchEvent( insEveObj ); // What: Event Dispatch Call. Why: The app listens for the event on the window. How: This fires it.
+
+
+	}, outStr );
+
+
+};
+
+// #endregion fakInsFun
+
+
+
+// #region fakPerFun
+
+/**
+ * fakPerFun = Fake Persistence Function
+ *
+ * @summary
+ * Replaces the browser's storage persistence with one that starts undecided
+ * and answers the app's request the given way, so the "Protect Data" press can
+ * be answered by script. The calls sit on the storage manager's prototype,
+ * since WebKit ignores a property set on the instance. It has to run before
+ * the app loads.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page that will run the app.
+ * @param graBoo    - Granted Boolean: Whether the request is granted.
+ *
+ * @returns A promise that settles once the fake is registered, with no value.
+ *
+ * @example
+ * ```ts
+ * await fakPerFun(curPagObj, true) // => Promise<void>
+ * ```
+ *
+*/
+
+const fakPerFun = async ( curPagObj : Page, graBoo : boolean ) : Promise< void > => { // What: Fake Persistence Function. Why: The prompt can't be answered by hand in a test. How: This registers an init script that shares one flag between the persisted and persist calls.
+
+
+	await curPagObj.addInitScript( ( graValBoo ) => { // What: Persistence Fake Call. Why: The app reads the grant after asking for it. How: This replaces the two calls with ones that share one flag, which starts false.
+
+
+		let curGraBoo = false; // What: Current Granted Boolean. Why: The app reads the grant after asking for it. How: This starts false and takes the answer on the request.
+
+
+		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persisted', { configurable : true, value : () => Promise.resolve( curGraBoo ) } ); // What: Persisted Define Call. Why: The app reads whether persistence is granted through this call. How: This returns the flag.
+
+		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persist', { configurable : true, value : () => { curGraBoo = graValBoo; return Promise.resolve( graValBoo ); } } ); // What: Persist Define Call. Why: The request answers itself. How: This sets the flag to the answer and resolves with it.
+
+
+	}, graBoo );
+
+
+};
+
+// #endregion fakPerFun
+
+
+
 // #region neiRemFun
 
 /**
@@ -927,7 +1023,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 

@@ -9,6 +9,8 @@ import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Fun
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: The Today item editor opens from an entry card. How: This selects the day's cards.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
+import { fakInsFun   } from '../support/app.ts';     // What: Fake Install Function. Why: The install results need the browser's install offer faked. How: This fires the install event with an outcome.
+import { fakPerFun   } from '../support/app.ts';     // What: Fake Persistence Function. Why: The protect results need the browser's persistence request faked. How: This registers a fake that answers the request.
 import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
@@ -790,6 +792,76 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 
 
 }
+
+
+
+test( 'a granted "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Granted Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data" from the keyboard, and checks the shared region.
+
+
+	await fakPerFun( curPagObj, true );       // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This registers the fake before the app loads.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ).click(); // What: Protect Click Call. Why: The press asks for persistence. How: This presses "Protect Data".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Granted. This browser will not evict your data.' ); // What: Result Announcement Assertion. Why: A screen-reader user must hear the browser's answer. How: This checks the shared region holds the result.
+
+
+} );
+
+
+
+test( 'a declined "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Declined Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data" from the keyboard, and checks the shared region.
+
+
+	await fakPerFun( curPagObj, false );      // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is declined when asked. How: This registers the fake before the app loads.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ).click(); // What: Protect Click Call. Why: The press asks for persistence. How: This presses "Protect Data".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'The browser declined for now. Installing the app is the surest way to get it.' ); // What: Result Announcement Assertion. Why: A screen-reader user must hear the browser's answer. How: This checks the shared region holds the result.
+
+
+} );
+
+
+
+test( 'an accepted "Install app" prompt is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Install Accepted Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fires a faked install offer that resolves accepted, presses "Install app", and checks the shared region.
+
+
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
+
+	await fakInsFun( curPagObj, 'accepted' ); // What: Install Prompt Fire Call. Why: The browser offers an install only on its own cue. How: This dispatches a faked prompt event whose choice resolves accepted.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click Call. Why: The press runs the install prompt. How: This presses "Install app".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Installed. Your data is now protected from browser cleanup.' ); // What: Result Announcement Assertion. Why: A screen-reader user must hear the prompt's outcome. How: This checks the shared region holds the result.
+
+
+} );
+
+
+
+test( 'a dismissed "Install app" prompt is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Install Dismissed Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fires a faked install offer that resolves dismissed, presses "Install app", and checks the shared region.
+
+
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
+
+	await fakInsFun( curPagObj, 'dismissed' ); // What: Install Prompt Fire Call. Why: The browser offers an install only on its own cue. How: This dispatches a faked prompt event whose choice resolves dismissed.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click Call. Why: The press runs the install prompt. How: This presses "Install app".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Install dismissed.' ); // What: Result Announcement Assertion. Why: A screen-reader user must hear the prompt's outcome. How: This checks the shared region holds the result.
+
+
+} );
 
 
 

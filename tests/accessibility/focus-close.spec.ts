@@ -7,6 +7,8 @@ import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Functi
 import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on where focus lands and on what the page shows. How: This asserts on what each check reads.
+import { fakInsFun   } from '../support/app.ts';    // What: Fake Install Function. Why: The install check needs the browser's install offer faked. How: This fires the install event with an outcome.
+import { fakPerFun   } from '../support/app.ts';    // What: Fake Persistence Function. Why: The protect check needs the browser's persistence request faked. How: This registers a fake that answers the request.
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
 import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: The conditional checks work inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
@@ -436,21 +438,7 @@ test( 'a Data tab "Fill all" or "Refill all" hands focus on once it has nothing 
 test( 'granting "Protect Data" hands focus to the label of its row', async ( { page : curPagObj } ) => { // What: Protect Data Focus Test. Why: A granted request removes the focused "Protect Data" button, and focus must not fall to the page. How: This fakes a browser that grants persistence, presses the button from the keyboard, and checks focus lands on the row's label, since no install prompt is offered.
 
 
-	await curPagObj.addInitScript( () => { // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This replaces the storage manager's persisted and persist calls with ones that share one flag, on its prototype, since WebKit ignores a property set on the instance.
-
-
-		let graBoo = false; // What: Granted Boolean. Why: The app reads the grant after asking for it. How: This starts false and turns true on the request.
-
-
-		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persisted', { configurable : true, value : () => Promise.resolve( graBoo ) } ); // What: Persisted Define Call. Why: The app reads whether persistence is granted through this call. How: This returns the flag.
-
-		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persist', { configurable : true, value : () => { graBoo = true; return Promise.resolve( true ); } } ); // What: Persist Define Call. Why: The prompt can't be answered by hand in a test. How: This grants it and resolves true.
-
-
-	} );
-
-
-
+	await fakPerFun( curPagObj, true );       // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This registers the fake before the app loads.
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
@@ -474,17 +462,7 @@ test( 'accepting "Install app" hands focus to "Protect Data"', async ( { page : 
 
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
-
-	await curPagObj.evaluate( () => { // What: Install Prompt Fire Call. Why: The browser offers an install only on its own cue, so the test fires the event the app listens for. How: This dispatches a beforeinstallprompt event whose prompt does nothing and whose choice resolves accepted.
-
-
-		const insEveObj = Object.assign( new Event( 'beforeinstallprompt' ), { prompt : () => Promise.resolve(), userChoice : Promise.resolve( { outcome : 'accepted', platform : 'web' } ) } ); // What: Install Event Object. Why: The app calls the event's prompt and reads its choice. How: This builds the event with both.
-
-
-		window.dispatchEvent( insEveObj ); // What: Event Dispatch Call. Why: The app captures the event to power its own button. How: This fires it on the window.
-
-
-	} );
+	await fakInsFun( curPagObj, 'accepted' ); // What: Install Prompt Fire Call. Why: The browser offers an install only on its own cue, so the test fires the event the app listens for. How: This dispatches a faked prompt event whose choice resolves accepted.
 
 
 
