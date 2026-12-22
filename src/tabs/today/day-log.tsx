@@ -77,9 +77,9 @@ type IteFlaTyp = { anyBoo : boolean, autBoo : boolean, donBoo : boolean, pusBoo 
  * STA_TAB_OBJ = Status Table Object
  *
  * @summary
- * The five statuses an item can earn in the Day Log, keyed by status. Every
- * place that draws a status chip, its legend entry, or a reminder's status
- * glyph reads its glyph and stroke weight here, so they can't drift apart.
+ * The five statuses an item can earn in the Day Log, keyed by status. The
+ * status chips, the legend, and the reminder rows' done and skipped glyphs
+ * read their glyph and stroke weight here, so those can't drift apart.
  * Each row holds:
  *
  * - `icoStr` (String): Icon String: Which glyph the status draws.
@@ -1519,11 +1519,11 @@ type PlcProTyp = { dayKeyStr : string, isaSupBoo : boolean, picRcdObj : PicRcdTy
  *
  * @summary
  * One picker's own collapsible table within a group's log panel: a
- * header (name, mode pill, item/done summary or expand chevron) plus,
- * while expanded, one row per item showing its own subline, value
- * cells, and status chips. A picker suppressed today by a triggered
- * conditional (and with no pick-log rows of its own today) instead
- * renders as a single static "Rested" row.
+ * header (an expand chevron, the name and mode pill, and an item/done
+ * summary) plus, while expanded, one row per item showing its own subline,
+ * value cells, and status chips. A picker suppressed today by a triggered
+ * conditional (and with no pick-log rows of its own today) instead renders
+ * as a single static "Rested" row.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1834,9 +1834,9 @@ type GlcProTyp = { groNamStr : string, onCloLogFun : () => void, staAppObj : Sta
  * @summary
  * The whole log panel for one group (or the Reminders section calling
  * through {@link RemLogCom} instead), opened inline beneath its own
- * header. Renders the shared key/legend, ConSecCom's own conditionals
- * section, then one PicBloCom per picker in the group, in the group's
- * own saved picker order.
+ * header. Renders the panel header, the shared key/legend, ConSecCom's own
+ * conditionals section, then one PicBloCom per picker in the group, in the
+ * group's own saved picker order.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
