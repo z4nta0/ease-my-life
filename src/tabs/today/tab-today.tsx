@@ -5122,7 +5122,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										className={ cssModObj.onbGenSpa }
 
 										actNamStr='Generate your list'
-										labTexStr='Complete at least one “Create a picker” tutorial above first.'
+										labTexStr='Finish or skip the tutorials above first, including at least one “Create a picker” tutorial.'
 									>Generate your list</InfTipCom> // What: Info Tip Component. Why: A not-yet-ready Generate button still needs to explain itself. How: This wraps a disabled-looking button with a fixed explanation.
 
 
