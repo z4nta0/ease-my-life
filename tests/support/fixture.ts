@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { fileURLToPath } from 'node:url';  // What: File URL To Path. Why: The default folder is found relative to this file. How: This turns import.meta.url into a path.
+import { fileURLToPath } from 'node:url';  // What: File URL To Path. Why: The default folder is found relative to this file. How: This turns a file URL built from import.meta.url into a path.
 import { readdirSync   } from 'node:fs';   // What: Read Directory Sync. Why: With no path given, the newest backup in the test data folder is used. How: This lists that folder's files.
 import { readFileSync  } from 'node:fs';   // What: Read File Sync. Why: The backup is read from disk before any page opens. How: This reads its JSON text.
 import { resolve       } from 'node:path'; // What: Resolve. Why: The default folder sits beside the repo, not inside it. How: This builds its absolute path.
