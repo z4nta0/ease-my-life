@@ -390,7 +390,8 @@ const ONB_ASP_ARR = [ ONB_EXA_OBJ, ...ONB_ESP_ARR ]; // What: Onboarding All-Sam
  * @summary
  * Same idea as ONB_RCT_OBJ's own timStr field below, but pickers
  * have no card-text override table to hang it off of, so this is a
- * standalone map keyed by sample picker ID.
+ * standalone map keyed by sample picker ID. Each row is one sample picker's
+ * time string, read by that picker's own mini-tour launcher card.
  * Real, user-confirmed estimates, manually timed 2026-08-14.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -400,12 +401,12 @@ const ONB_ASP_ARR = [ ONB_EXA_OBJ, ...ONB_ESP_ARR ]; // What: Onboarding All-Sam
 const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card-Time Object. Why: This is the manually-timed card estimate table described above, keyed by sample picker ID. How: This is read by whatever component renders a still-hidden sample picker's own mini-tour launcher card.
 
 
-	pkr_ob_coffee   : '2.5 min', // What: Picker Onboarding Coffee Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
-	pkr_ob_daily    : '2.5 min', // What: Picker Onboarding Daily Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
-	pkr_ob_dinner   : '2.5 min', // What: Picker Onboarding Dinner Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
-	pkr_ob_monthly  : '2.5 min', // What: Picker Onboarding Monthly Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
-	pkr_ob_relax    : '2.5 min', // What: Picker Onboarding Relax Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
-	pkr_ob_workouts : '2.5 min'  // What: Picker Onboarding Workouts Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
+	pkr_ob_coffee   : '2.5 min',
+	pkr_ob_daily    : '2.5 min',
+	pkr_ob_dinner   : '2.5 min',
+	pkr_ob_monthly  : '2.5 min',
+	pkr_ob_relax    : '2.5 min',
+	pkr_ob_workouts : '2.5 min'
 
 
 };
