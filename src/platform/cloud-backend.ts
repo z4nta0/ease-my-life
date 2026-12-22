@@ -58,8 +58,8 @@ import type { SynBacTyp } from '../state/sync-engine.ts';   // What: Sync Backen
 
 // #region Constants
 
-const BAT_BYT_NUM = 4194304; // What: Batch Bytes Number. Why: Firestore caps one request at 10 MiB, and a log month can be large. How: This keeps each batch to about 4 MiB of text.
-const BAT_WRI_NUM = 400;     // What: Batch Writes Number. Why: Firestore caps one batch at 500 writes. How: This keeps each batch below it.
+const BAT_BYT_NUM = 4194304; // What: Batch Bytes Number. Why: Firestore's quotas page caps one API request at 18 MiB, and a log month can be large. How: This keeps each batch to about 4 MiB of text.
+const BAT_WRI_NUM = 400;     // What: Batch Writes Number. Why: This bounds how many writes one commit carries, so a large upload goes up in several smaller commits. How: A batch is sent once it holds this many writes.
 
 // #endregion Constants
 
