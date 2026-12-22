@@ -50,7 +50,7 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
 
 // #region Components
 
-type ElcProTyp = { children : React.ReactNode, heaTexStr : string, namKeyStr? : string, subKeyStr : string }; // What: Editor-Label-Component Props Type. Why: Each editor row shows its heading beside a live subtitle that fades when it changes, and in one row the heading fades too. How: This types the subtitle children, the heading, its optional key, and the subtitle key EdiLabCom takes.
+type ElcProTyp = { children : React.ReactNode, heaTexStr : string, namKeyStr? : string, subKeyStr : string }; // What: Editor-Label-Component Props Type. Why: Each editor row shows its heading over a live subtitle that fades when it changes, and in one row the heading fades too. How: This types the subtitle children, the heading, its optional key, and the subtitle key EdiLabCom takes.
 
 // #region EdiLabCom
 

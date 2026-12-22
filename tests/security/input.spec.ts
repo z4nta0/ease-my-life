@@ -394,7 +394,7 @@ test( 'a conditional card text typed as markup shows as text on its Today day-of
 
 	// #region Day-Off Card Open
 
-	savStaObj.today.entries.push({ // What: Day-Off Entry Push. Why: A day-off card only appears once the generator triggers the conditional, which a coin flip decides. How: This adds the card the generator would build for the saved conditional.
+	savStaObj.today.entries.push({ // What: Day-Off Entry Push. Why: A day-off card only appears once the generator triggers the conditional, which depends on its mode and can't be forced from the page. How: This adds the card the generator would build for the saved conditional.
 
 
 		cardText      : savConObj.cardText,   // What: Card Text. Why: The card shows the conditional's own text. How: This copies the saved payload.
