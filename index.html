@@ -23,7 +23,7 @@
 		<!-- #region Search -->
 
 		<meta name='author'      content='techgeek.dev' />      <!-- What: Author Meta. Why: Search engines and readers can see who built the app. How: This names its developer. -->
-		<meta name='description' content='Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.' /> <!-- What: Description Meta. Why: Search results show a short summary under the title. How: This gives the app's one-line pitch. -->
+		<meta name='description' content='Pick what to do today, without deciding. Your pickers choose for you on your schedule, on your device, with optional sync.' /> <!-- What: Description Meta. Why: Search results show a short summary under the title. How: This gives the app's one-line pitch. -->
 		<link href='https://easemylife.app/' rel='canonical' /> <!-- What: Canonical Link. Why: www, non-www, and query-string variants of the page should be indexed as one. How: This names the one absolute URL search engines should index. --><!-- The URL has to be absolute. -->
 
 		<!-- #endregion Search -->
@@ -32,8 +32,8 @@
 		<!-- #region Web App -->
 
 		<link href='/manifest.webmanifest' rel='manifest' />                                <!-- What: Manifest Link. Why: Browsers install the app as a PWA from its manifest. How: This points at the hand-written public/manifest.webmanifest. -->
-		<meta name='theme-color' content='#fafbfc' media='(prefers-color-scheme: light)' /> <!-- What: Light Theme Color Meta. Why: The browser and OS chrome around the app should match its light page color. How: This applies only in the light color scheme. --><!-- Stands in for the page color (--bac-pag-col) until the app writes the active theme's own color, so the OS chrome blends with the app shell before it loads. -->
-		<meta name='theme-color' content='#16181c' media='(prefers-color-scheme: dark)' />  <!-- What: Dark Theme Color Meta. Why: The browser and OS chrome around the app should match its dark page color. How: This applies only in the dark color scheme. --><!-- Stands in for the page color (--bac-pag-col) until the app writes the active theme's own color, so the OS chrome blends with the app shell before it loads. -->
+		<meta name='theme-color' content='#f8fafc' media='(prefers-color-scheme: light)' /> <!-- What: Light Theme Color Meta. Why: The browser and OS chrome around the app should match its light page color. How: This applies only in the light color scheme. --><!-- Matches the default themes' page color (--bac-pag-col) until the app writes the active theme's own color, so the OS chrome blends with the app shell before it loads. -->
+		<meta name='theme-color' content='#0e1217' media='(prefers-color-scheme: dark)' />  <!-- What: Dark Theme Color Meta. Why: The browser and OS chrome around the app should match its dark page color. How: This applies only in the dark color scheme. --><!-- Matches the default themes' page color (--bac-pag-col) until the app writes the active theme's own color, so the OS chrome blends with the app shell before it loads. -->
 
 		<!-- #endregion Web App -->
 
@@ -92,7 +92,7 @@
 
 		<!-- #region Open Graph -->
 
-		<meta property='og:description'  content='Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.' /> <!-- What: Open Graph Description Meta. Why: A shared link's preview shows a short summary. How: This gives the app's one-line pitch. -->
+		<meta property='og:description'  content='Pick what to do today, without deciding. Your pickers choose for you on your schedule, on your device, with optional sync.' /> <!-- What: Open Graph Description Meta. Why: A shared link's preview shows a short summary. How: This gives the app's one-line pitch. -->
 		<meta property='og:image'        content='https://easemylife.app/assets/og-image-3.png' />           <!-- What: Open Graph Image Meta. Why: A shared link's preview shows a large image. How: This points at the 1,200 by 630 preview image. --><!-- og:url and og:image must be absolute URLs, since social scrapers do not resolve relative paths. -->
 		<meta property='og:image:alt'    content='Ease My Life: pick what to do today, without deciding.' /> <!-- What: Open Graph Image Alt Meta. Why: The preview image needs a text alternative. How: This describes it with the app's name and promise. -->
 		<meta property='og:image:height' content='630' />                                                    <!-- What: Open Graph Image Height Meta. Why: A scraper can lay the preview out before fetching the image. How: This gives its height in pixels. -->
@@ -110,7 +110,7 @@
 		<!-- #region Twitter Card -->
 
 		<meta name='twitter:card'        content='summary_large_image' />                                    <!-- What: Twitter Card Meta. Why: X picks a preview layout from the card type. How: This asks for the large-image summary card. -->
-		<meta name='twitter:description' content='Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.' /> <!-- What: Twitter Description Meta. Why: The card shows a short summary. How: This gives the app's one-line pitch. -->
+		<meta name='twitter:description' content='Pick what to do today, without deciding. Your pickers choose for you on your schedule, on your device, with optional sync.' /> <!-- What: Twitter Description Meta. Why: The card shows a short summary. How: This gives the app's one-line pitch. -->
 		<meta name='twitter:image'       content='https://easemylife.app/assets/og-image-3.png' />           <!-- What: Twitter Image Meta. Why: The large-image card needs its image. How: This reuses the Open Graph preview image. --><!-- twitter:image must be an absolute URL, since social scrapers do not resolve relative paths. -->
 		<meta name='twitter:image:alt'   content='Ease My Life: pick what to do today, without deciding.' /> <!-- What: Twitter Image Alt Meta. Why: The card image needs a text alternative. How: This describes it with the app's name and promise. -->
 		<meta name='twitter:title'       content='Ease My Life' />                                           <!-- What: Twitter Title Meta. Why: The card leads with a title. How: This gives the app's name. -->

@@ -46,7 +46,7 @@ import type { APIRequestContext } from '@playwright/test'; // What: API Request 
 // #region Constants
 
 const CON_PAT_STR = fileURLToPath( new URL( '../../src/constants.ts', import.meta.url ) );                                                        // What: Constants Path String. Why: The sync price lives in the app's constants. How: This resolves src/constants.ts.
-const HOM_DES_STR = 'Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.'; // What: Home Description String. Why: The raw home page and every state in the shared list carry this one description. How: This is the exact text it should hold.
+const HOM_DES_STR = 'Pick what to do today, without deciding. Your pickers choose for you on your schedule, on your device, with optional sync.'; // What: Home Description String. Why: The raw home page and every state in the shared list carry this one description. How: This is the exact text it should hold.
 const HOM_TIT_STR = 'Ease My Life: pick what to do today, without deciding';                                                                      // What: Home Title String. Why: The app keeps index.html's title on every screen. How: This is the exact text it should hold.
 const LIV_URL_STR = 'https://easemylife.app/';                                                                                                    // What: Live URL String. Why: The addresses the checks expect start from the live site's. How: This is its address.
 const OPG_IMA_STR = 'assets/og-image-3.png'; // What: Open-Graph Image String. Why: The tags and the image check name the same file, which sits under the site's root. How: This is its path from the root, with no leading slash.

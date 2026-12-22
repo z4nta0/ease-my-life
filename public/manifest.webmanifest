@@ -1,14 +1,14 @@
 {
 	"name": "Ease My Life",
 	"short_name": "Ease My Life",
-	"description": "Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.",
+	"description": "Pick what to do today, without deciding. Your pickers choose for you on your schedule, on your device, with optional sync.",
 	"id": "/",
 	"start_url": ".",
 	"scope": ".",
 	"display": "standalone",
 	"orientation": "any",
-	"background_color": "#fafbfc",
-	"theme_color": "#fafbfc",
+	"background_color": "#f8fafc",
+	"theme_color": "#f8fafc",
 	"related_applications": [
 		{
 			"platform": "webapp",
