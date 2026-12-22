@@ -1189,9 +1189,10 @@ async function focSetFun ( hanCurObj : ElementHandle< Element >, isaFocBoo : boo
  *
  * @summary
  * Collects a sample of the elements a person can reach on the page as it
- * stands: each element the selector matches that's drawn with a size, not
- * taken out of the tab order with tabindex -1, not disabled, and not inside
- * inert or hidden content, grouped into kinds by its tag, class list, type,
+ * stands: each element the selector matches that's drawn with a size and
+ * visible (not hidden by display, visibility, or a zero opacity), not taken
+ * out of the tab order with tabindex -1, not disabled, and not inside inert
+ * or aria-hidden content, grouped into kinds by its tag, class list, type,
  * role, and state attributes, and returns up to a few of each kind in page
  * order, so a later step can take the first of a kind the pointer reaches.
  * Handles are taken once, so the list stays fixed while the checks scroll. It
