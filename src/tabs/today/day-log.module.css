@@ -252,7 +252,7 @@
 
 /* #region keyIteSpa */
 
-.keyIteSpa { /* What: Key Items Span. Why: The icons and their meanings flow into columns as wide as they need. How: This lays them out on an auto-fitting grid, breaking onto more rows at about 555px wide and below, and briefly at about 770px just above the 760px switch. */
+.keyIteSpa { /* What: Key Items Span. Why: The icons and their meanings flow into columns as wide as they need. How: This lays them out on an auto-fitting grid, breaking onto more rows at about 560px wide and below, and briefly at about 775px, just above the 760px switch. */
 
 
 	align-items           : center;
@@ -1399,7 +1399,7 @@
 
 /* #region bloSumSpa */
 
-.bloSumSpa { /* What: Block Summary Span. Why: A picker's header ends with its done counts, pushed right. How: This lays them out in a right-aligned wrapping mono row, whose done count wraps below the item count at 320px. */
+.bloSumSpa { /* What: Block Summary Span. Why: A picker's header ends with its done counts, pushed right. How: This lays them out in a right-aligned wrapping mono row, whose done count wraps below the item count at about 500px wide and below. */
 
 
 	align-items     : center;

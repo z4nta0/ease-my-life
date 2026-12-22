@@ -414,7 +414,7 @@
 
 
 }
-.lisIteDiv--tour:last-of-type { /* What: List Item Div Tour Last. Why: The last target row closes the box. How: This rounds its bottom corners. */
+.lisIteDiv--tour:last-of-type { /* What: List Item Div Tour Last. Why: The last target row closes the box. How: This rounds its bottom corners, since the item rows are the last divs in their parent and nothing follows them. */
 
 
 	border-bottom-left-radius  : var( --rad-bor-med ); /* Radius Border Medium = 11px */

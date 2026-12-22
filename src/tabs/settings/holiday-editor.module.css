@@ -209,7 +209,7 @@
 
 
 }
-.holDatSpa--custom { /* What: Holiday Date Span Custom. Why: A custom day's date and "every year" tag sit on one line when there is room. How: This lays them out in a baseline row that wraps when they don't fit, which holds even the longest date on one line at 320px wide. */
+.holDatSpa--custom { /* What: Holiday Date Span Custom. Why: A custom day's date and "every year" tag sit on one line when there is room. How: This lays them out in a baseline row that wraps when they don't fit, though the date and tag stay on one line at 320px wide and wider. */
 
 
 	align-items    : baseline;

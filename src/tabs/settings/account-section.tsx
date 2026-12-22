@@ -121,8 +121,8 @@ type AocProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'dat
  * @summary
  * Renders one of the Account section's sign-in forms: a name label, a
  * sentence that describes the field, and the field beside its submit button,
- * which wraps under the field at about 550px wide and below for the longest
- * button label.
+ * which wraps under the field at about 550px wide and below, and briefly at
+ * about 770px, for the longest button label.
  * The three forms (finishing a link that waits for its address, emailing a
  * link, and pasting a link) take their ids, class names, text, button, field
  * attributes, value, and handlers as props.
@@ -213,7 +213,7 @@ function AccForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamSt
 
 
 
-				<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 550px wide and below for the longest button label. */ }
+				<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 550px wide and below, and briefly at about 770px, for the longest button label. */ }
 
 
 					<input
@@ -829,7 +829,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-								<div className={ cssModObj.accChoDiv }>{ /* What: Account Choice Div Element. Why: The two choices sit side by side, wrapping onto two lines at about 450px wide and below. How: This holds both buttons. */ }
+								<div className={ cssModObj.accChoDiv }>{ /* What: Account Choice Div Element. Why: The two choices sit side by side, wrapping onto two lines at about 455px wide and below. How: This holds both buttons. */ }
 
 
 									<ButBasCom

@@ -19,7 +19,7 @@
 
 /* #region dowChiDiv */
 
-.dowChiDiv { /* What: Day-Of-Week Chips Div. Why: The seven days read as one row that wraps on a narrow screen. How: This lays the chips out in a wrapping row with a small gap, wrapping onto two lines at 344px wide and below in the reminder editors, 313px and below in the picker form, and 286px and below in the Data tab's picker controls. */
+.dowChiDiv { /* What: Day-Of-Week Chips Div. Why: The seven days read as one row that wraps on a narrow screen. How: This lays the chips out in a wrapping row with a small gap, wrapping onto two lines at about 345px wide and below in the reminder editors, and holding one line at 320px wide and wider in the picker form and the Data tab's picker controls. */
 
 
 	display   : flex;
