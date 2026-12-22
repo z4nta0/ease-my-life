@@ -22,6 +22,7 @@ import { ordSufFun    } from '../utils/date.ts';        // What: Ordinal Suffix 
 import { SegConCom    } from './segmented-control.tsx'; // What: Segment Control Component. Why: The schedule editor's own repeat choices use the shared segmented control. How: This is rendered once, as the Repeat kind picker.
 import { TAS_NAM_OBJ  } from '../core/tasks.ts';        // What: Tasks Namespace Object. Why: The editor's own summaries, visibility notes, and schedule defaults defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout SchEdiCom and VisNotCom.
 import { useFocHanFun } from './focus-handoff.ts';      // What: Use Focus Handoff Function. Why: Closing the inline date input must hand focus back to the date link that opened it. How: This is called once inside DatLinCom.
+import { useLeaMouFun } from './leave-mount.ts';        // What: Use Leave Mount Function. Why: The visibility note stays mounted through its fade out. How: This holds the last note until its leave animation ends.
 import { WdyChiCom    } from './weekday-chips.tsx';     // What: Weekday Chip Component. Why: A weekly schedule needs a multi-select control for its own chosen days. How: This is rendered inside SchEdiCom's own weekly schedule subsection.
 
 
@@ -668,6 +669,8 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 
 
+type NotConTyp = { chiEle : React.JSX.Element, nevBoo : boolean }; // What: Note Content Type. Why: The note's paragraph is drawn once, whatever its wording, so the wording and its severity travel together. How: This pairs the paragraph's children with whether it is the red never warning.
+
 type VncProTyp = { kinValStr : string, notIdeStr : string, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Visibility-Note-Component Props Type. Why: The note explains why a reminder won't show today, in one of two placements. How: This types VisNotCom's props.
 
 // #region VisNotCom
@@ -724,7 +727,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 	const nevShoBoo = !!visResObj && !visResObj.visBoo && !visResObj.nexObj; // What: Never Show Boolean. Why: A reminder with no eligible day at all is a dead configuration, not a deferred one, and needs a red warning instead of the calm advisory. How: This is true only when visResObj exists, isn't visible, and has no next eligible date either.
 
 
-	const notConEle = ( () => { // What: Note Content Element. Why: The actual advisory content depends on several branches below, computed once as an IIFE rather than duplicated at each return point. How: This returns null when nothing applies to this instance's own kinValStr, otherwise the advisory paragraph.
+	const notConObj = ( () : NotConTyp | null => { // What: Note Content Object. Why: The actual advisory content depends on several branches below, computed once as an IIFE rather than duplicated at each return point. How: This returns null when nothing applies to this instance's own kinValStr, otherwise the advisory paragraph.
 
 
 		if ( !visResObj || visResObj.visBoo ) return null; // What: Already-Visible Guard. Why: A reminder that's already showing today needs no advisory at all. How: This returns null when there's no result yet, or the reminder is already visible.
@@ -767,16 +770,23 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 
-			return (
+			return { // What: Never Note Return. Why: The warning's children and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
 
 
-				<p className={` ${ cssModObj.visNotPar }   ${ cssModObj.visNotParNever } `}>{ /* What: Visibility Note Paragraph Element. Why: This is the red dead-configuration warning shown only in kinValStr 'schedule'. How: This holds the warning label, the reason sentence, and the bolded word "never". Its visNotParNever class turns the note red. */ }
-					<strong>Warning:</strong>{ /* What: Warning Label Element. Why: This flags the paragraph's own severity ahead of the explanation. How: This renders the literal bolded word "Warning:". */ } Because of the values that you are using and because { whyTexEle }, this
-					item will <strong>never</strong>{ /* What: Never Emphasis Element. Why: This is the paragraph's own key word, bolded for emphasis. How: This renders the literal bolded word "never". */ } show up in your todo list.
-				</p>
+				chiEle : ( // What: Never Note Children. Why: This is the red dead-configuration warning's wording, shown only in kinValStr 'schedule'. How: This holds the warning label, the reason sentence, and the bolded word "never".
 
 
-			);
+					<>
+						<strong>Warning:</strong>{ /* What: Warning Label Element. Why: This flags the paragraph's own severity ahead of the explanation. How: This renders the literal bolded word "Warning:". */ } Because of the values that you are using and because { whyTexEle }, this
+						item will <strong>never</strong>{ /* What: Never Emphasis Element. Why: This is the paragraph's own key word, bolded for emphasis. How: This renders the literal bolded word "never". */ } show up in your todo list.
+					</>
+
+
+				),
+				nevBoo : true // What: Never Boolean. Why: The paragraph turns red only for this warning. How: This is true for the never note.
+
+
+			};
 
 
 		}
@@ -820,18 +830,29 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 
-		return (
+		return { // What: Advisory Note Return. Why: The advisory's children and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
 
 
-			<p className={ cssModObj.visNotPar }>{ /* What: Visibility Note Paragraph Element. Why: This is the calm advisory shown for every non-dead mismatch, in whichever placement (settings or schedule) actually caused it. How: This renders bodTexEle followed by the next-appearance date when one is known. */ }
-				{ bodTexEle }{ nexLabStr ? <> It will next appear on <strong>{ nexLabStr }</strong>.</> : null }{ /* What: Note Body Render. Why: The advisory sentence itself, plus an optional next-appearance clause when nexLabStr resolved to something. How: This renders bodTexEle directly, followed by the extra sentence only while nexLabStr holds a value. */ }
-			</p>
+			chiEle : ( // What: Advisory Note Children. Why: This is the calm advisory shown for every non-dead mismatch, in whichever placement (settings or schedule) actually caused it. How: This renders bodTexEle followed by the next-appearance date when one is known.
 
 
-		);
+				<>
+					{ bodTexEle }{ nexLabStr ? <> It will next appear on <strong>{ nexLabStr }</strong>.</> : null }{ /* What: Note Body Render. Why: The advisory sentence itself, plus an optional next-appearance clause when nexLabStr resolved to something. How: This renders bodTexEle directly, followed by the extra sentence only while nexLabStr holds a value. */ }
+				</>
+
+
+			),
+			nevBoo : false // What: Never Boolean. Why: The paragraph stays its calm color for an advisory. How: This is false for the advisory note.
+
+
+		};
 
 
 	} )();
+
+
+
+	const notLeaObj = useLeaMouFun< NotConTyp >( notConObj ); // What: Note Leave Object. Why: The note must stay mounted through its fade out when the advisory clears or changes placement. How: This holds the last note until its leave animation's end event, then gives null.
 
 
 
@@ -845,7 +866,27 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 			aria-live={ nevShoBoo ? 'assertive' : 'polite' } // What: Live Urgency Pick. Why: A reminder that will never show is urgent enough to interrupt, while a deferred one is not. How: This is assertive only for the never-show case.
 			role='status'
-		>{ notConEle }</div> // What: Visibility Live Div Element. Why: This must stay mounted even with nothing to say, so an aria-describedby reference from the control above always resolves to a real element, and so the live region announces reliably once notConEle changes. How: This renders notConEle inside a role="status" region, assertive only for the dead-configuration case.
+		>{ /* What: Visibility Live Div Element. Why: This must stay mounted even with nothing to say, so an aria-describedby reference from the control above always resolves to a real element, and so the live region announces reliably once the note changes. How: This renders the note, kept through its leave, inside a role="status" region, assertive only for the dead-configuration case. */ }
+
+
+			{ notLeaObj.valAny && ( // What: Note Presence Check. Why: A note exists only while one applies or is fading out. How: This draws the paragraph while the leave hook holds a note.
+
+
+				<p
+					className={` ${ cssModObj.visNotPar }   ${ notLeaObj.valAny.nevBoo ? cssModObj.visNotParNever : '' } `}
+
+					data-note-leave-active={ notLeaObj.cloBoo || undefined } // What: Note Leave Active Attribute. Why: The note eases away once nothing applies. How: This sets the presence-only attribute while the leave plays.
+
+					onAnimationEnd={ notLeaObj.onLeaEndFun } // What: Animation End Handler. Why: The note unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the paragraph's own.
+				>{ /* What: Visibility Note Paragraph Element. Why: A schedule that won't show today should say so under the control that caused it, in the red never style when no day is ever eligible. How: This renders the note's children, fading in on mount and out through the leave. */ }
+					{ notLeaObj.valAny.chiEle }
+				</p>
+
+
+			) }
+
+
+		</div>
 
 
 	);

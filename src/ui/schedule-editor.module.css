@@ -213,9 +213,10 @@
 
 }
 
-.visNotPar { /* What: Visibility Note Paragraph. Why: A schedule that won't show today should say so under the control that caused it, calmly, since nothing is broken. How: This sets the note in small warm text. */
+.visNotPar { /* What: Visibility Note Paragraph. Why: A schedule that won't show today should say so under the control that caused it, calmly, since nothing is broken. How: This sets the note in small warm text that fades in as it mounts. */
 
 
+	animation   : global( subtitleChangeFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: This names them through global( ) so the module doesn't rename them. */
 	color       : var( --war-dar-col );     /* Warning Dark Color = oklch( 0.45 0.13 50 ) */ /* What: Darkened Warm Text. Why: The raw warm color doesn't reach AA contrast at this size. How: This darkens it until it does. */
 	font-size   : var( --fon-siz-bas );     /* Font Size Base = 11px */
 	line-height : var( --ver-rhy-bas );     /* Vertical Rhythm Base ~= 1.325 */
@@ -224,10 +225,60 @@
 
 
 }
+.visNotPar[data-note-leave-active] { /* What: Leaving Visibility Note Paragraph. Why: A note that stops applying should ease away rather than vanish. How: This plays the visNotParCloseFadeOut leave on the accelerating curve and lets clicks pass through while it goes. */
+
+
+	animation      : visNotParCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	pointer-events : none;
+
+
+}
 .visNotPar--never { /* What: Visibility Note Paragraph Never. Why: A schedule that can never show is a dead configuration, not a deferral. How: This turns the note red, darkened for AA contrast. */
 
 
 	color : var( --err-dar-col ); /* Error Dark Color = oklch( 0.5 0.18 25 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Visibility Note Paragraph. Why: Someone who asked for less motion shouldn't see the note fade in or out. How: This applies only when the reduced-motion preference is set. */
+
+
+	.visNotPar { /* What: Still Visibility Note Paragraph. Why: The note should simply appear. How: This turns the fade in off. */
+
+
+		animation : none;
+
+
+	}
+	.visNotPar[data-note-leave-active] { /* What: Still Leaving Visibility Note Paragraph. Why: The note should simply go, yet its leave still has to end for the note to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+
+@keyframes visNotParCloseFadeOut { /* What: Visibility Note Paragraph Close Fade Out Keyframes. Why: The note should leave the way it came. How: This fades the note out. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
+
+
+	}
 
 
 }
