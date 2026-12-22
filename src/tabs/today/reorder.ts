@@ -383,13 +383,13 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 
 
-			iteCurEle.style.transform = eleOffNum ? `translateY(${ eleOffNum }px)` : ''; // What: Sibling Transform Write. Why: A sibling outside both ranges above must have any earlier shift cleared, not left stuck. How: This writes the computed offset, or clears the transform entirely when eleOffNum is still 0.
+			iteCurEle.style.transform = eleOffNum ? `translateY( ${ eleOffNum }px )` : ''; // What: Sibling Transform Write. Why: A sibling outside both ranges above must have any earlier shift cleared, not left stuck. How: This writes the computed offset, or clears the transform entirely when eleOffNum is still 0.
 
 
 		} );
 
 
-		hanDraEle.style.transform = `translateY(${ delCliNum }px)`; // What: Dragged Element Transform Write. Why: The dragged element itself floats directly under the pointer, independent of the sibling-shift logic above. How: This translates hanDraEle by the current running delta.
+		hanDraEle.style.transform = `translateY( ${ delCliNum }px )`; // What: Dragged Element Transform Write. Why: The dragged element itself floats directly under the pointer, independent of the sibling-shift logic above. How: This translates hanDraEle by the current running delta.
 
 
 	}

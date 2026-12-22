@@ -280,7 +280,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 					style={{
 						height    : indRecObj.heiNum + 'px',
-						transform : `translate(${ indRecObj.lefNum }px, ${ indRecObj.topNum }px)`,
+						transform : `translate( ${ indRecObj.lefNum }px, ${ indRecObj.topNum }px )`,
 						width     : indRecObj.widNum + 'px'
 					}}
 

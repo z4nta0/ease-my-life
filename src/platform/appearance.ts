@@ -118,15 +118,15 @@ const PAL_SET_OBJ : Record< string, PalTokTyp > = { // What: Palette Set Object.
 	ember : { // What: Ember Palette Object. Why: This is one of the app's built-in themes. How: This holds Ember's own 8 color tokens plus display name, read via PAL_SET_OBJ[theKeyStr] dynamic lookup when this key is the active theme.
 
 
-		accStr : 'oklch(0.72 0.13 42)',
-		acsStr : 'oklch(0.32 0.05 42)',
-		bacStr : 'oklch(0.17 0.014 45)',
-		borStr : 'oklch(0.28 0.018 45)',
-		mutStr : 'oklch(0.65 0.016 50)',
+		accStr : 'oklch( 0.72 0.13 42 )',
+		acsStr : 'oklch( 0.32 0.05 42 )',
+		bacStr : 'oklch( 0.17 0.014 45 )',
+		borStr : 'oklch( 0.28 0.018 45 )',
+		mutStr : 'oklch( 0.65 0.016 50 )',
 		namStr : 'Ember',
-		surStr : 'oklch(0.21 0.016 45)',
-		texStr : 'oklch(0.95 0.012 50)',
-		warStr : 'oklch(0.78 0.13 60)'
+		surStr : 'oklch( 0.21 0.016 45 )',
+		texStr : 'oklch( 0.95 0.012 50 )',
+		warStr : 'oklch( 0.78 0.13 60 )'
 
 
 	},
@@ -134,15 +134,15 @@ const PAL_SET_OBJ : Record< string, PalTokTyp > = { // What: Palette Set Object.
 	ink : { // What: Ink Palette Object. Why: This is one of the app's built-in themes. How: This holds Ink's own 8 color tokens plus display name, read via PAL_SET_OBJ[theKeyStr] dynamic lookup when this key is the active theme.
 
 
-		accStr : 'oklch(0.5 0.14 250)',
-		acsStr : 'oklch(0.95 0.025 250)',
-		bacStr : 'oklch(0.985 0.003 240)',
-		borStr : 'oklch(0.91 0.005 240)',
-		mutStr : 'oklch(0.5 0.012 250)',
+		accStr : 'oklch( 0.5 0.14 250 )',
+		acsStr : 'oklch( 0.95 0.025 250 )',
+		bacStr : 'oklch( 0.985 0.003 240 )',
+		borStr : 'oklch( 0.91 0.005 240 )',
+		mutStr : 'oklch( 0.5 0.012 250 )',
 		namStr : 'Ink',
-		surStr : 'oklch(0.975 0.004 240)',
-		texStr : 'oklch(0.17 0.012 250)',
-		warStr : 'oklch(0.62 0.13 50)'
+		surStr : 'oklch( 0.975 0.004 240 )',
+		texStr : 'oklch( 0.17 0.012 250 )',
+		warStr : 'oklch( 0.62 0.13 50 )'
 
 
 	},
@@ -150,15 +150,15 @@ const PAL_SET_OBJ : Record< string, PalTokTyp > = { // What: Palette Set Object.
 	moss : { // What: Moss Palette Object. Why: This is one of the app's built-in themes. How: This holds Moss's own 8 color tokens plus display name, read via PAL_SET_OBJ[theKeyStr] dynamic lookup when this key is the active theme.
 
 
-		accStr : 'oklch(0.7 0.1 155)',
-		acsStr : 'oklch(0.3 0.035 150)',
-		bacStr : 'oklch(0.17 0.01 150)',
-		borStr : 'oklch(0.28 0.016 150)',
-		mutStr : 'oklch(0.65 0.012 150)',
+		accStr : 'oklch( 0.7 0.1 155 )',
+		acsStr : 'oklch( 0.3 0.035 150 )',
+		bacStr : 'oklch( 0.17 0.01 150 )',
+		borStr : 'oklch( 0.28 0.016 150 )',
+		mutStr : 'oklch( 0.65 0.012 150 )',
 		namStr : 'Moss',
-		surStr : 'oklch(0.21 0.014 150)',
-		texStr : 'oklch(0.95 0.008 150)',
-		warStr : 'oklch(0.78 0.13 60)'
+		surStr : 'oklch( 0.21 0.014 150 )',
+		texStr : 'oklch( 0.95 0.008 150 )',
+		warStr : 'oklch( 0.78 0.13 60 )'
 
 
 	},
@@ -166,15 +166,15 @@ const PAL_SET_OBJ : Record< string, PalTokTyp > = { // What: Palette Set Object.
 	night : { // What: Night Palette Object. Why: This is one of the app's built-in themes. How: This holds Night's own 8 color tokens plus display name, read via PAL_SET_OBJ[theKeyStr] dynamic lookup when this key is the active theme.
 
 
-		accStr : 'oklch(0.75 0.14 250)',
-		acsStr : 'oklch(0.3 0.04 250)',
-		bacStr : 'oklch(0.18 0.012 250)',
-		borStr : 'oklch(0.3 0.014 250)',
-		mutStr : 'oklch(0.65 0.012 250)',
+		accStr : 'oklch( 0.75 0.14 250 )',
+		acsStr : 'oklch( 0.3 0.04 250 )',
+		bacStr : 'oklch( 0.18 0.012 250 )',
+		borStr : 'oklch( 0.3 0.014 250 )',
+		mutStr : 'oklch( 0.65 0.012 250 )',
 		namStr : 'Night',
-		surStr : 'oklch(0.22 0.014 250)',
-		texStr : 'oklch(0.95 0.005 250)',
-		warStr : 'oklch(0.78 0.13 60)'
+		surStr : 'oklch( 0.22 0.014 250 )',
+		texStr : 'oklch( 0.95 0.005 250 )',
+		warStr : 'oklch( 0.78 0.13 60 )'
 
 
 	},
@@ -182,15 +182,15 @@ const PAL_SET_OBJ : Record< string, PalTokTyp > = { // What: Palette Set Object.
 	sage : { // What: Sage Palette Object. Why: This is one of the app's built-in themes. How: This holds Sage's own 8 color tokens plus display name, read via PAL_SET_OBJ[theKeyStr] dynamic lookup when this key is the active theme.
 
 
-		accStr : 'oklch(0.48 0.09 155)',
-		acsStr : 'oklch(0.95 0.03 150)',
-		bacStr : 'oklch(0.985 0.005 130)',
-		borStr : 'oklch(0.9 0.012 130)',
-		mutStr : 'oklch(0.5 0.012 150)',
+		accStr : 'oklch( 0.48 0.09 155 )',
+		acsStr : 'oklch( 0.95 0.03 150 )',
+		bacStr : 'oklch( 0.985 0.005 130 )',
+		borStr : 'oklch( 0.9 0.012 130 )',
+		mutStr : 'oklch( 0.5 0.012 150 )',
 		namStr : 'Sage',
-		surStr : 'oklch(0.97 0.008 130)',
-		texStr : 'oklch(0.19 0.015 150)',
-		warStr : 'oklch(0.62 0.12 60)'
+		surStr : 'oklch( 0.97 0.008 130 )',
+		texStr : 'oklch( 0.19 0.015 150 )',
+		warStr : 'oklch( 0.62 0.12 60 )'
 
 
 	},
@@ -198,15 +198,15 @@ const PAL_SET_OBJ : Record< string, PalTokTyp > = { // What: Palette Set Object.
 	sand : { // What: Sand Palette Object. Why: This is one of the app's built-in themes. How: This holds Sand's own 8 color tokens plus display name, read via PAL_SET_OBJ[theKeyStr] dynamic lookup when this key is the active theme.
 
 
-		accStr : 'oklch(0.5 0.12 40)',
-		acsStr : 'oklch(0.94 0.03 60)',
-		bacStr : 'oklch(0.98 0.008 80)',
-		borStr : 'oklch(0.9 0.015 75)',
-		mutStr : 'oklch(0.5 0.018 50)',
+		accStr : 'oklch( 0.5 0.12 40 )',
+		acsStr : 'oklch( 0.94 0.03 60 )',
+		bacStr : 'oklch( 0.98 0.008 80 )',
+		borStr : 'oklch( 0.9 0.015 75 )',
+		mutStr : 'oklch( 0.5 0.018 50 )',
 		namStr : 'Sand',
-		surStr : 'oklch(0.96 0.012 80)',
-		texStr : 'oklch(0.2 0.018 50)',
-		warStr : 'oklch(0.6 0.14 30)'
+		surStr : 'oklch( 0.96 0.012 80 )',
+		texStr : 'oklch( 0.2 0.018 50 )',
+		warStr : 'oklch( 0.6 0.14 30 )'
 
 
 	}
@@ -336,8 +336,8 @@ function resCusFun ( modKeyStr : string, usrColObj : Pick< CusPalTyp, 'accent' |
 
 
 		modKeyStr === 'dark' // What: Dark Mode Check. Why: Dark and light mode need different lightness offsets. How: This tests the active mode key against 'dark'.
-			? `calc(max(l + ${ offAmoNum }, ${ floValNum }))` // What: Dark Mode Calc Expression. Why: Flooring the result keeps surface/border from vanishing into true black. How: This raises the lightness by offAmoNum, but never below floValNum.
-			: `calc(l - ${ offAmoNum })`                      // What: Light Mode Calc Expression. Why: Light mode has no black-end hazard, so a plain offset is enough. How: This simply lowers the lightness by offAmoNum.
+			? `calc( max( l + ${ offAmoNum }, ${ floValNum } ) )` // What: Dark Mode Calc Expression. Why: Flooring the result keeps surface/border from vanishing into true black. How: This raises the lightness by offAmoNum, but never below floValNum.
+			: `calc( l - ${ offAmoNum } )`                        // What: Light Mode Calc Expression. Why: Light mode has no black-end hazard, so a plain offset is enough. How: This simply lowers the lightness by offAmoNum.
 
 
 	);
@@ -350,13 +350,13 @@ function resCusFun ( modKeyStr : string, usrColObj : Pick< CusPalTyp, 'accent' |
 
 
 		accStr : accColStr,                                                                      // What: Accent String. Why: The user's own chosen accent color is used as-is, no derivation needed. How: This is just accColStr, computed above from usrColObj.accent.
-		acsStr : `oklch(from ${ accColStr } calc(l + ${ modSigNum * -0.42 }) calc(c - 0.08) h)`, // What: Accent-Soft String. Why: The softened accent token needs a lighter or darker, less saturated version of the chosen accent. How: This computes an oklch relative-color expression off accColStr, shifting both lightness (via modSigNum) and chroma.
-		bacStr : bacColStr,                                                                      // What: Background String. Why: The user's own chosen background color is used as-is, no derivation needed. How: This is just bacColStr, computed above from usrColObj.bg.
-		borStr : `oklch(from ${ bacColStr } ${ calOffFun( 0.12, 0.26 ) } c h)`,                  // What: Border String. Why: The border token needs a stronger lightness shift off the background than surface does. How: This computes an oklch relative-color expression off bacColStr using calOffFun's larger offset/floor pair.
-		mutStr : `oklch(from ${ texColStr } calc(l + ${ modSigNum * -0.32 }) c h)`,              // What: Muted String. Why: The muted token needs to sit between text and background in lightness. How: This computes an oklch relative-color expression off texColStr, shifted by modSigNum's signed offset.
-		surStr : `oklch(from ${ bacColStr } ${ calOffFun( 0.04, 0.17 ) } c h)`,                  // What: Surface String. Why: The surface token needs to sit slightly toward/away from the background depending on mode. How: This computes an oklch relative-color expression off bacColStr using calOffFun's smaller offset/floor pair.
-		texStr : texColStr,                                                                      // What: Text String. Why: The user's own chosen text color is used as-is, no derivation needed. How: This is just texColStr, computed above from usrColObj.text.
-		warStr : modKeyStr === 'dark' ? 'oklch(0.78 0.13 60)' : 'oklch(0.62 0.13 50)'            // What: Warm String. Why: The warm/celebration token isn't derived from user input at all, unlike the other 7. How: This picks one of 2 fixed oklch values based on whether modKeyStr is 'dark' or 'light'.
+		acsStr : `oklch( from ${ accColStr } calc( l + ${ modSigNum * -0.42 } ) calc( c - 0.08 ) h )`, // What: Accent-Soft String. Why: The softened accent token needs a lighter or darker, less saturated version of the chosen accent. How: This computes an oklch relative-color expression off accColStr, shifting both lightness (via modSigNum) and chroma.
+		bacStr : bacColStr,                                                                            // What: Background String. Why: The user's own chosen background color is used as-is, no derivation needed. How: This is just bacColStr, computed above from usrColObj.bg.
+		borStr : `oklch( from ${ bacColStr } ${ calOffFun( 0.12, 0.26 ) } c h )`,                      // What: Border String. Why: The border token needs a stronger lightness shift off the background than surface does. How: This computes an oklch relative-color expression off bacColStr using calOffFun's larger offset/floor pair.
+		mutStr : `oklch( from ${ texColStr } calc( l + ${ modSigNum * -0.32 } ) c h )`,                // What: Muted String. Why: The muted token needs to sit between text and background in lightness. How: This computes an oklch relative-color expression off texColStr, shifted by modSigNum's signed offset.
+		surStr : `oklch( from ${ bacColStr } ${ calOffFun( 0.04, 0.17 ) } c h )`,                      // What: Surface String. Why: The surface token needs to sit slightly toward/away from the background depending on mode. How: This computes an oklch relative-color expression off bacColStr using calOffFun's smaller offset/floor pair.
+		texStr : texColStr,                                                                            // What: Text String. Why: The user's own chosen text color is used as-is, no derivation needed. How: This is just texColStr, computed above from usrColObj.text.
+		warStr : modKeyStr === 'dark' ? 'oklch( 0.78 0.13 60 )' : 'oklch( 0.62 0.13 50 )'              // What: Warm String. Why: The warm/celebration token isn't derived from user input at all, unlike the other 7. How: This picks one of 2 fixed oklch values based on whether modKeyStr is 'dark' or 'light'.
 
 
 	};

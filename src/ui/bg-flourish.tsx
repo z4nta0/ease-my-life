@@ -771,7 +771,7 @@ function FloColCom ( { floIteArr, sidKeyStr } : FccProTyp ) : React.JSX.Element 
 						fontSize  : `var( --fon-siz-${ floCurObj.sizStr } )`,
 						opacity   : floCurObj.opaNum,
 						top       : `${ floCurObj.topNum }px`,
-						transform : `rotate(${ floCurObj.rotNum }deg)`
+						transform : `rotate( ${ floCurObj.rotNum }deg )`
 					}}
 				>{ floCurObj.symStr }</span> // What: Flourish Glyph Span Element. Why: This is the actual decorative glyph, absolutely positioned within its own parent gutter. How: This renders floCurObj's own symbol, sized, rotated, and offset by the inline style above.
 

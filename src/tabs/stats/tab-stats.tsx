@@ -132,7 +132,7 @@ const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Tod
 	{ // What: Auto Source Object. Why: Auto-generated picks come from the Daily Generator. How: This colors them with the plain accent.
 
 
-		colStr : 'var(--acc-mai-col)', // Accent Main Color = oklch( 0.5 0.14 250 )
+		colStr : 'var( --acc-mai-col )', // Accent Main Color = oklch( 0.5 0.14 250 )
 		keyStr : 'auto',
 		labStr : 'Auto-Generated'
 
@@ -142,7 +142,7 @@ const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Tod
 	{ // What: Reroll Source Object. Why: A re-rolled pick replaced an earlier one on Today. How: This colors it with a lighter, softer accent.
 
 
-		colStr : 'oklch(from var(--acc-mai-col) calc(l + 0.22) calc(c - 0.05) h)', // Accent Main Color = oklch( 0.5 0.14 250 ), lightened by 0.22 and desaturated by 0.05
+		colStr : 'oklch( from var( --acc-mai-col ) calc( l + 0.22 ) calc( c - 0.05 ) h )', // Accent Main Color = oklch( 0.5 0.14 250 ), lightened by 0.22 and desaturated by 0.05
 		keyStr : 'reroll',
 		labStr : 'Re-Rolled'
 
@@ -152,7 +152,7 @@ const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Tod
 	{ // What: Manual Source Object. Why: A hand-picked item was chosen with "Pick One" on the Pickers page. How: This colors it with the warm tone.
 
 
-		colStr : 'var(--acc-sec-col)', // Accent Secondary Color = oklch( 0.62 0.13 50 )
+		colStr : 'var( --acc-sec-col )', // Accent Secondary Color = oklch( 0.62 0.13 50 )
 		keyStr : 'manual',
 		labStr : 'Hand Picked'
 
@@ -240,8 +240,8 @@ const STA_RAN_ARR = [ // What: Stat Range Array. Why: This defines the fixed set
 const TYP_MET_ARR = [ // What: Type Meta Array. Why: This defines the one-time versus recurring split shown for reminders, sharing the same visual language as SOU_MET_ARR. How: This is joined with each type's own live count for the "By reminder type" BreBarCom card.
 
 
-	{ colStr : 'var(--acc-mai-col)', keyStr : 'recurring', labStr : 'Recurring' }, // What: Recurring Type Object. Why: This is the recurring half of the one-time versus recurring split. How: This colors them with the plain accent. // Accent Main Color = oklch( 0.5 0.14 250 )
-	{ colStr : 'var(--acc-sec-col)', keyStr : 'once',      labStr : 'One-Time'  }  // What: Once Type Object. Why: This is the one-time half of the one-time versus recurring split. How: This colors them with the warm tone. // Accent Secondary Color = oklch( 0.62 0.13 50 )
+	{ colStr : 'var( --acc-mai-col )', keyStr : 'recurring', labStr : 'Recurring' }, // What: Recurring Type Object. Why: This is the recurring half of the one-time versus recurring split. How: This colors them with the plain accent. // Accent Main Color = oklch( 0.5 0.14 250 )
+	{ colStr : 'var( --acc-sec-col )', keyStr : 'once',      labStr : 'One-Time'  }  // What: Once Type Object. Why: This is the one-time half of the one-time versus recurring split. How: This colors them with the warm tone. // Accent Secondary Color = oklch( 0.62 0.13 50 )
 
 
 ];

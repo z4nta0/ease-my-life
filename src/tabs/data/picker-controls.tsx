@@ -590,7 +590,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 				const difXcoNum = oldXcoNum - pilCurEle.offsetLeft; // What: Difference X-Coordinate Number. Why: The tween's own starting transform is the distance this pill needs to travel back from its new position. How: This subtracts the pill's own current offsetLeft from oldXcoNum.
 
 
-				if ( Math.abs( difXcoNum ) > 1 ) pilCurEle.animate( [ { transform : `translateX(${ difXcoNum }px)` }, { transform : 'none' } ], { // What: Flip Animation Guard. Why: A pill that didn't actually move by more than a rounding pixel needs no tween at all. How: This plays the invert-then-play transform over the p03 duration step only when difXcoNum is meaningfully non-zero.
+				if ( Math.abs( difXcoNum ) > 1 ) pilCurEle.animate( [ { transform : `translateX( ${ difXcoNum }px )` }, { transform : 'none' } ], { // What: Flip Animation Guard. Why: A pill that didn't actually move by more than a rounding pixel needs no tween at all. How: This plays the invert-then-play transform over the p03 duration step only when difXcoNum is meaningfully non-zero.
 
 
 					duration : durMilFun( 'p03' ), // What: Duration. Why: The slide back into place must match the app's own motion scale. How: This reads the p03 duration step through durMilFun. // Duration Base Plus 3 ~= 366.9ms

@@ -114,7 +114,7 @@ function BraMarCom ( { claNamStr, cliIdeStr, isaHidBoo } : BmcProTyp ) : React.J
 
 					<g
 						style={{
-							stroke      : 'var(--acc-tin-col)', // Accent Tint Color = oklch( 0.95 0.025 250 )
+							stroke      : 'var( --acc-tin-col )', // Accent Tint Color = oklch( 0.95 0.025 250 )
 							strokeWidth : 16
 						}}
 					>{ /* What: Grid Group Element. Why: This groups the 8 decorative background lines so they can share one stroke style instead of repeating it 8 times. How: This sets the shared stroke/strokeWidth once, applied to every child path below. */ }
