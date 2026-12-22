@@ -631,7 +631,7 @@
 
 /* #region setSecDiv */
 
-.setSecDiv { /* What: Settings Sections Div. Why: The sections stack in the right-hand column. How: This stacks them in a spaced column that can shrink. */
+.setSecDiv { /* What: Settings Sections Div. Why: The sections stack in the right-hand column beside the rail, and below it at 760px wide and below. How: This stacks them in a spaced column that can shrink. */
 
 
 	display        : flex;

@@ -844,7 +844,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 					<RowAddCom
-						addButRef={ trgMapObj.setFun( 'add' ) } // What: Add Button Reference. Why: A discarded or deleted row hands focus to the "Add a conditional" button. How: This files the button under the add key in the trigger map.
+						addButRef={ trgMapObj.setFun( 'add' ) } // What: Add Button Reference. Why: A discarded new row, or a deleted last row, hands focus to the "Add a conditional" button. How: This files the button under the add key in the trigger map.
 						addLabStr='Add a conditional'
 						tutProBoo={ ONB_CHE_OBJ.tutProFun( staAppObj ) }
 

@@ -1046,7 +1046,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const onRunChaFun = ( newTimStr : string ) => { // What: On Run Change Function. Why: Changing the run-time is a deliberate gesture this section can ask notification permission from. How: This saves the new run time, then (if supported) calls askOncFun, which prompts only until the user has answered.
+	const onRunChaFun = ( newTimStr : string ) => { // What: On Run Change Function. Why: Changing the run-time is a deliberate gesture this section can ask notification permission from. How: This saves the new run time, then calls askOncFun, which prompts only until the user has answered and does nothing where notifications are unsupported.
 
 
 		actStoObj.daiTimFun( newTimStr ); // What: Run Time Save Call. Why: This is the actual persisted setting the Daily Generator reads to know when to run. How: This calls actStoObj.daiTimFun with newTimStr.
@@ -1858,7 +1858,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								className={ cssModObj.aboInfDiv }
 
 								data-element-name-hook='aboInfDiv'
-							>{ /* What: About Info Div Element. Why: The brand name, version, and links all belong to one identity block. How: This wraps the brand span and the version/creator/GitHub spans. Its data-element-name-hook is read by help mode. */ }
+							>{ /* What: About Info Div Element. Why: The brand name, version, and links all belong to one identity block. How: This wraps the brand div and the version, creator, and GitHub spans. Its data-element-name-hook is read by help mode. */ }
 
 
 								<div className={ cssModObj.aboBraDiv }>{ /* What: About Brand Div Element. Why: The brand name needs its own small wrapper, separate from the version/link lines below it. How: This wraps the single aboNamSpa span. */ }
