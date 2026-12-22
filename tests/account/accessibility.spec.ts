@@ -5,17 +5,17 @@
 
 import { creAccFun   } from '../support/account.ts';       // What: Create Account Function. Why: Each screen needs its own emulator account. How: This creates one.
 import { expect      } from '@playwright/test';            // What: Expect. Why: A screen passes only with no violations and no sideways scroll. How: This makes the assertions.
-import { fieProFun   } from '../support/scripted.ts';      // What: Field Problems Function. Why: The signed-in screens' text fields need labels and placeholder text, as the main suite checks. How: This lists each field problem on the page.
+import { fieProFun   } from '../support/scripted.ts';      // What: Field Problems Function. Why: The Account screens' text fields need labels and placeholder text, as the main suite checks. How: This lists each field problem on the page.
 import { freSigFun   } from '../support/account.ts';       // What: Fresh Sign-In Function. Why: The unpaid screen starts on a fresh install. How: This opens the app, skips the welcome tour, and signs in.
-import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The signed-in screens must be usable without a mouse, as the main suite checks. How: This walks the page with the Tab key and lists each problem.
+import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The Account screens must be usable without a mouse, as the main suite checks. How: This walks the page with the Tab key and lists each problem.
 import { linNeeFun   } from '../support/account.ts';       // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
 import { linReqFun   } from '../support/account.ts';       // What: Link Request Function. Why: The link-sent state is reached by requesting a link. How: This sends one and leaves the page showing the state.
 import { manUrlFun   } from '../support/emulator.ts';      // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
-import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the signed-in screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
+import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';       // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
-import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The signed-in screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
+import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The Account screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
 import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
 import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
 import { synWaiFun   } from '../support/account.ts';       // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
@@ -37,15 +37,15 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * accessibility.spec.ts = Account Accessibility Spec
  *
  * @summary
- * Scans the Settings tab's signed-in Account screens, which the main
- * accessibility suite can't reach since signing in needs the Firebase Emulator
- * that npm run test:account starts around this suite. Each screen gets the
- * main suite's axe-core scan, limited to the Account section and the reset
- * row, since the main suite scans the rest of Settings (WCAG 2.2 AA plus best
- * practices, zero violations) at 1,280px and 375px wide, and a reflow check at
- * 320px. The screens cover the section's signed-in states, such as the
- * first-sync choice for a device with its own data joining an account that
- * already has a cloud copy.
+ * Scans the Settings tab's Account screens that the main accessibility suite
+ * can't reach, since most need the Firebase Emulator that npm run test:account
+ * starts around this suite. Each screen gets the main suite's axe-core scan,
+ * limited to the Account section and the reset row, since the main suite scans
+ * the rest of Settings (WCAG 2.2 AA plus best practices, zero violations) at
+ * 1,280px and 375px wide, and a reflow check at 320px. The screens cover the
+ * section's states past the plain signed-out one, such as the first-sync
+ * choice for a device with its own data joining an account that already has a
+ * cloud copy, and further tests check where focus lands on that choice.
  *
  * Sections:
  *  - Helpers
@@ -319,7 +319,7 @@ test( 'the first-sync choice keeps focus when the window regains focus', async (
 
 	await curPagObj.evaluate( () => window.dispatchEvent( new Event( 'focus' ) ) ); // What: Window Focus Call. Why: Returning to the window pulls a sync, which reads the account again. How: This fires the window's focus event the sync listens for.
 
-	await curPagObj.evaluate( () => new Promise( ( finFun ) => setTimeout( finFun, 1500 ) ) ); // What: Run Settle Wait. Why: The run's remount, if any, happens a moment after the event. How: This waits in the page for the run to finish.
+	await curPagObj.evaluate( () => new Promise( ( finFun ) => setTimeout( finFun, 1500 ) ) ); // What: Run Settle Wait. Why: The run's remount, if any, happens a moment after the event. How: This waits 1,500ms in the page, which gives the run time to finish.
 
 
 	await expect( choButObj, 'the choice button still holds focus after the window-focus sync' ).toBeFocused(); // What: Focus Kept Assertion. Why: A remounted row would leave focus on the page. How: This expects the same button focused.
