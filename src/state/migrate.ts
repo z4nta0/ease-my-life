@@ -198,7 +198,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && !curStaObj.holidays && HOL_NAM_OBJ ) curStaObj.holidays = HOL_NAM_OBJ.defStaFun(); // What: Holidays Backfill. Why: The daily-schedule config (a global editable holiday list) was added later than this file's own first save shape. How: This backfills curStaObj.holidays to HOL_NAM_OBJ's own default state when it's missing.
+	if ( curStaObj && !curStaObj.holidays ) curStaObj.holidays = HOL_NAM_OBJ.defStaFun(); // What: Holidays Backfill. Why: The daily-schedule config (a global editable holiday list) was added later than this file's own first save shape. How: This backfills curStaObj.holidays to HOL_NAM_OBJ's own default state when it's missing.
 
 
 
@@ -240,7 +240,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && Array.isArray( curStaObj.tasks ) && TAS_NAM_OBJ ) { // What: Stale One-Time Task Purge Guard. Why: A one-time reminder completed on a previous day shouldn't linger forever. How: This drops every task TAS_NAM_OBJ itself considers stale-once.
+	if ( curStaObj && Array.isArray( curStaObj.tasks ) ) { // What: Stale One-Time Task Purge Guard. Why: A one-time reminder completed on a previous day shouldn't linger forever. How: This drops every task TAS_NAM_OBJ itself considers stale-once.
 
 
 		curStaObj.tasks = curStaObj.tasks.filter( ( curTasObj : RawSavTyp ) => !TAS_NAM_OBJ.isaStaFun( curTasObj ) ); // What: Stale-Once Filter. Why: The staleness rule for a one-time reminder belongs to TAS_NAM_OBJ. How: This keeps every task TAS_NAM_OBJ.isaStaFun reports false for.
@@ -346,7 +346,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && TAS_NAM_OBJ ) curStaObj.reminderOpts = TAS_NAM_OBJ.norOptFun( curStaObj.reminderOpts ); // What: Reminder Options Normalize. Why: Per-type reminder participation options were added later; partial or absent state must get the full default switch set. How: This calls TAS_NAM_OBJ.norOptFun on whatever curStaObj.reminderOpts currently holds.
+	if ( curStaObj ) curStaObj.reminderOpts = TAS_NAM_OBJ.norOptFun( curStaObj.reminderOpts ); // What: Reminder Options Normalize. Why: Per-type reminder participation options were added later; partial or absent state must get the full default switch set. How: This calls TAS_NAM_OBJ.norOptFun on whatever curStaObj.reminderOpts currently holds.
 
 
 
@@ -768,7 +768,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-			if ( CAD_NAM_OBJ ) nexPicObj.daysOfWeek = CAD_NAM_OBJ.enfWeeFun( nexPicObj ); // What: Weekly-Anchor Enforce. Why: For weekly cadence, the anchor day must always be one of the allowed days, backfilling state saved before this rule existed. How: This calls CAD_NAM_OBJ.enfWeeFun to fold nexPicObj's own anchor into its daysOfWeek.
+			nexPicObj.daysOfWeek = CAD_NAM_OBJ.enfWeeFun( nexPicObj ); // What: Weekly-Anchor Enforce. Why: For weekly cadence, the anchor day must always be one of the allowed days, backfilling state saved before this rule existed. How: This calls CAD_NAM_OBJ.enfWeeFun to fold nexPicObj's own anchor into its daysOfWeek.
 
 
 
@@ -835,79 +835,73 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	if ( curStaObj && Array.isArray( curStaObj.pickers ) ) { // What: Today Ordering Backfill Guard. Why: groupOrder/pickerOrder and the group/name tidy pass below all need a real pickers array to backfill from, per the design-rationale comment above. How: This gates the whole block below on curStaObj carrying a real pickers array.
 
 
-		if ( norGroFun ) { // What: Name-Tidy Guard. Why: The tidy/normalize pass below only makes sense when the normalizer itself is actually available. How: This runs the whole tidy pass only when norGroFun is truthy.
+		curStaObj.pickers.forEach( ( curPicObj : RawSavTyp ) => { // What: Picker Tidy Loop. Why: Every picker's own group and name need the same Title-Case tidy applied in place. How: This normalizes curPicObj.group and curPicObj.name, each only when the normalizer actually returns something.
 
 
-			curStaObj.pickers.forEach( ( curPicObj : RawSavTyp ) => { // What: Picker Tidy Loop. Why: Every picker's own group and name need the same Title-Case tidy applied in place. How: This normalizes curPicObj.group and curPicObj.name, each only when the normalizer actually returns something.
+			if ( curPicObj.group ) { // What: Group Tidy Guard. Why: A picker with no group at all has nothing to tidy. How: This normalizes curPicObj.group only when it's truthy.
 
 
-				if ( curPicObj.group ) { // What: Group Tidy Guard. Why: A picker with no group at all has nothing to tidy. How: This normalizes curPicObj.group only when it's truthy.
+				const norGroStr = norGroFun( curPicObj.group ); // What: Normalized Group String And Guard. Why: The normalizer may decline to return anything for an unusual input. How: This calls norGroFun on curPicObj's own group.
 
 
-					const norGroStr = norGroFun( curPicObj.group ); // What: Normalized Group String And Guard. Why: The normalizer may decline to return anything for an unusual input. How: This calls norGroFun on curPicObj's own group.
-
-
-					if ( norGroStr ) curPicObj.group = norGroStr; // What: Group Tidy Write. Why: Only a genuine normalized result should overwrite the picker's own group. How: This writes norGroStr back onto curPicObj.group when it's truthy.
-
-
-				}
-
-
-
-				if ( curPicObj.name && norPicFun ) { // What: Name Tidy Guard. Why: A picker with no name, or with no normalizer available, has nothing to tidy. How: This normalizes curPicObj.name only when both are truthy.
-
-
-					const norNamStr = norPicFun( curPicObj.name ); // What: Normalized Name String And Guard. Why: The normalizer may decline to return anything for an unusual input. How: This calls norPicFun on curPicObj's own name.
-
-
-					if ( norNamStr ) curPicObj.name = norNamStr; // What: Name Tidy Write. Why: Only a genuine normalized result should overwrite the picker's own name. How: This writes norNamStr back onto curPicObj.name when it's truthy.
-
-
-				}
-
-
-			} );
-
-
-			if ( Array.isArray( curStaObj.groupOrder ) ) { // What: Group-Order Normalize. Why: Stored order structures must land on the same normalized group names the tidy pass above just applied to every picker. How: This maps every groupOrder entry through norGroFun, except the 2 fixed sentinels which are never real group names.
-
-
-				curStaObj.groupOrder = curStaObj.groupOrder.map( ( curGroStr : string ) => ( // What: Group-Order Normalize Map. Why: Every stored group name must match the normalized form the tidy pass above just wrote onto each picker, or ordering lookups would miss. How: This passes the '__reminders'/'__pageTours' sentinels through untouched, else normalizes curGroStr via norGroFun, falling back to itself.
-
-
-					( curGroStr === '__reminders' || curGroStr === '__pageTours' ) ? curGroStr : ( norGroFun( curGroStr ) || curGroStr ) // What: Group Name Pick. Why: The two built-in pseudo-groups must keep their exact keys. How: This passes '__reminders' and '__pageTours' through and normalizes every other group name.
-
-
-				) );
+				if ( norGroStr ) curPicObj.group = norGroStr; // What: Group Tidy Write. Why: Only a genuine normalized result should overwrite the picker's own group. How: This writes norGroStr back onto curPicObj.group when it's truthy.
 
 
 			}
 
 
 
-			if ( curStaObj.pickerOrder && typeof curStaObj.pickerOrder === 'object' ) { // What: Picker-Order Remap Guard. Why: pickerOrder's own keys are group names too, so they need the exact same normalization, merging any pre-existing/post-existing keys that collide once normalized. How: This rebuilds pickerOrder keyed by normalized group name.
+			if ( curPicObj.name ) { // What: Name Tidy Guard. Why: A picker with no name has nothing to tidy. How: This normalizes curPicObj.name only when it's truthy.
 
 
-				const rmpOrdObj : Record< string, string[] > = {}; // What: Remapped Order Object. Why: The loop below needs somewhere to accumulate the re-keyed pickerOrder. How: This starts empty and is filled by the loop directly below.
+				const norNamStr = norPicFun( curPicObj.name ); // What: Normalized Name String And Guard. Why: The normalizer may decline to return anything for an unusual input. How: This calls norPicFun on curPicObj's own name.
 
 
-				for ( const [ curGroStr, picIdeArr ] of Object.entries( curStaObj.pickerOrder as Record< string, string[] > ) ) { // What: Picker-Order Remap Loop. Why: Every old group key must be normalized and merged into rmpOrdObj before it replaces curStaObj's own pickerOrder. How: This iterates curStaObj.pickerOrder's own entries, concatenating each onto its own normalized key's bucket. // What: Type Assertion Note. Why: A raw save types pickerOrder loosely. How: The entries are read as group names mapped to picker ID lists, the shape every save has stored.
-
-
-					const norKeyStr = norGroFun( curGroStr ) || curGroStr; // What: Normalized Key String. Why: The new pickerOrder must be keyed the same way groupOrder now is. How: This normalizes curGroStr, falling back to itself when the normalizer declines.
-
-
-					rmpOrdObj[ norKeyStr ] = ( rmpOrdObj[ norKeyStr ] || [] ).concat( picIdeArr ); // What: Remapped Bucket Concat. Why: 2 old keys that normalize to the same new key must have their own picker-ID lists merged, not overwrite each other. How: This concatenates picIdeArr onto whatever's already filed under norKeyStr.
-
-
-				}
-
-
-
-				curStaObj.pickerOrder = rmpOrdObj; // What: Picker-Order Writeback. Why: The remapped object must actually replace the old one. How: This assigns rmpOrdObj onto curStaObj.pickerOrder.
+				if ( norNamStr ) curPicObj.name = norNamStr; // What: Name Tidy Write. Why: Only a genuine normalized result should overwrite the picker's own name. How: This writes norNamStr back onto curPicObj.name when it's truthy.
 
 
 			}
+
+
+		} );
+
+
+		if ( Array.isArray( curStaObj.groupOrder ) ) { // What: Group-Order Normalize. Why: Stored order structures must land on the same normalized group names the tidy pass above just applied to every picker. How: This maps every groupOrder entry through norGroFun, except the 2 fixed sentinels which are never real group names.
+
+
+			curStaObj.groupOrder = curStaObj.groupOrder.map( ( curGroStr : string ) => ( // What: Group-Order Normalize Map. Why: Every stored group name must match the normalized form the tidy pass above just wrote onto each picker, or ordering lookups would miss. How: This passes the '__reminders'/'__pageTours' sentinels through untouched, else normalizes curGroStr via norGroFun, falling back to itself.
+
+
+				( curGroStr === '__reminders' || curGroStr === '__pageTours' ) ? curGroStr : ( norGroFun( curGroStr ) || curGroStr ) // What: Group Name Pick. Why: The two built-in pseudo-groups must keep their exact keys. How: This passes '__reminders' and '__pageTours' through and normalizes every other group name.
+
+
+			) );
+
+
+		}
+
+
+
+		if ( curStaObj.pickerOrder && typeof curStaObj.pickerOrder === 'object' ) { // What: Picker-Order Remap Guard. Why: pickerOrder's own keys are group names too, so they need the exact same normalization, merging any pre-existing/post-existing keys that collide once normalized. How: This rebuilds pickerOrder keyed by normalized group name.
+
+
+			const rmpOrdObj : Record< string, string[] > = {}; // What: Remapped Order Object. Why: The loop below needs somewhere to accumulate the re-keyed pickerOrder. How: This starts empty and is filled by the loop directly below.
+
+
+			for ( const [ curGroStr, picIdeArr ] of Object.entries( curStaObj.pickerOrder as Record< string, string[] > ) ) { // What: Picker-Order Remap Loop. Why: Every old group key must be normalized and merged into rmpOrdObj before it replaces curStaObj's own pickerOrder. How: This iterates curStaObj.pickerOrder's own entries, concatenating each onto its own normalized key's bucket. // What: Type Assertion Note. Why: A raw save types pickerOrder loosely. How: The entries are read as group names mapped to picker ID lists, the shape every save has stored.
+
+
+				const norKeyStr = norGroFun( curGroStr ) || curGroStr; // What: Normalized Key String. Why: The new pickerOrder must be keyed the same way groupOrder now is. How: This normalizes curGroStr, falling back to itself when the normalizer declines.
+
+
+				rmpOrdObj[ norKeyStr ] = ( rmpOrdObj[ norKeyStr ] || [] ).concat( picIdeArr ); // What: Remapped Bucket Concat. Why: 2 old keys that normalize to the same new key must have their own picker-ID lists merged, not overwrite each other. How: This concatenates picIdeArr onto whatever's already filed under norKeyStr.
+
+
+			}
+
+
+
+			curStaObj.pickerOrder = rmpOrdObj; // What: Picker-Order Writeback. Why: The remapped object must actually replace the old one. How: This assigns rmpOrdObj onto curStaObj.pickerOrder.
 
 
 		}
