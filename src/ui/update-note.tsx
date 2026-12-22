@@ -87,8 +87,6 @@ function UpdNotCom () : React.JSX.Element {
 
 
 					<ButBasCom
-						data-element-name-hook='updRelBut'
-
 						kinValStr='secondary'
 						sizValStr='sm'
 

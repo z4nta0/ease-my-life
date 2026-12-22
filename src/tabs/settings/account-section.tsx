@@ -844,8 +844,6 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 									<ButBasCom
-										data-element-name-hook='accDevBut'
-
 										kinValStr='secondary'
 										sizValStr='sm'
 
