@@ -2120,11 +2120,10 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * delIteFun = Delete Item Function
 		 *
 		 * @summary
-		 * Deletes an item along with every trace of it on Today: the entries
-		 * pointing at it, today's own live log rows for it, and any picker's
-		 * activeItemId pointer at it, then reconciles the streak as a removal
-		 * would. Historical log rows are kept, so Stats still counts past
-		 * picks.
+		 * Deletes an item along with what points at it: the Today entries for
+		 * it, today's own live log rows for it, and any picker's activeItemId
+		 * pointer at it, then reconciles the streak as a removal would.
+		 * Historical log rows are kept, so Stats still counts past picks.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
