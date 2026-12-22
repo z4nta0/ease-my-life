@@ -991,7 +991,15 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 											setConDraObj={ setConDraObj }
 											tidNamStr={ tidNamStr }
 
-											onCloEdiFun={ cloEdiFun }
+											onCloEdiFun={ () => { // What: On Close Editor Function. Why: "Save" and "Cancel" on an existing row close it with the focused button, so focus would fall to the page once the editor unmounts. How: This asks for focus on the closed row's button, then closes the editor.
+
+
+												reqFocFun( trgMapObj.getFun( conCurObj.id ) ); // What: Focus Request Call. Why: The editor's footer button goes with the editor, so focus must move to the row's button. How: This asks for focus on that row button.
+
+												cloEdiFun(); // What: Close Editor Call. Why: The row must close after the focus request. How: This clears the open row's state.
+
+
+											} }
 											onDelConFun={ () => { // What: On Delete Conditional Function. Why: A confirmed delete removes the focused "Delete" along with the row. How: This asks for focus on the next row's button, then starts the animated delete.
 
 
