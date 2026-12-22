@@ -472,18 +472,20 @@ test( 'a group name typed as markup in the picker controls shows as text', async
 
 
 
-test( 'a new group name typed as markup in the picker form shows as text', async ( { page : curPagObj } ) => { // What: Form Group Name Test. Why: A new picker's group shows again in the Pickers tab's group rail. How: This creates a picker in a new group through the form and checks the name shows as text.
+test( 'a picker name and a new group name typed as markup in the picker form show as text', async ( { page : curPagObj } ) => { // What: Form Name Test. Why: A new picker's own name and its group show again on the Pickers tab, the name in the picker's heading and the group in the group rail. How: This creates a picker through the form with the payload as both its name and a new group's name, and checks each shows as text.
 
 
 	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: The form lives on the Pickers tab. How: This switches to it.
 
-	await crePicFun( curPagObj, 'Markup Group Picker', [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as a new group, adds two items, and creates the picker.
+	await crePicFun( curPagObj, INJ_PAY_STR, [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where the picker's name goes and where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as the picker's name and as a new group, adds two items, and creates the picker.
 
 
-	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'picker created' ); // What: Saved Name String. Why: The tidied name is what the group rail shows. How: This reads it from the saved state.
+	const savGroStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'picker created' ); // What: Saved Group String. Why: The tidied group name is what the group rail shows. How: This reads it from the saved state.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.name ), 'picker name saved' ); // What: Saved Name String. Why: The tidied picker name is what its heading shows. How: This reads it from the saved state.
 
 
-	await texCheFun( curPagObj, savNamStr, curPagObj.getByRole( 'tab', { name : `${ savNamStr } 1` } ) ); // What: Text Check Call. Why: The saved name shows again in the Pickers tab's group rail, beside its picker count. How: This checks the group's tab reads the name and its count of one, and the name ran nothing.
+	await texCheFun( curPagObj, savGroStr, curPagObj.getByRole( 'tab', { name : `${ savGroStr } 1` } ) );                                              // What: Group Text Check Call. Why: The saved group shows again in the Pickers tab's group rail, beside its picker count. How: This checks the group's tab reads the name and its count of one, and the name ran nothing.
+	await texCheFun( curPagObj, savNamStr, curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ); // What: Name Text Check Call. Why: The saved picker name shows again in the heading of the picker just created. How: This checks the heading is on screen as text and the name ran nothing.
 
 
 } );
