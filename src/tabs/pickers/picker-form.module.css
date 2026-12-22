@@ -35,7 +35,7 @@
 
 /* #region forHeaHed */
 
-.forHeaHed { /* What: Form Header Header. Why: The kicker and title head the form. How: This lays them out in a top-aligned row. */
+.forHeaHed { /* What: Form Header Header. Why: The form's title block (the kicker and title) heads the form. How: This sets the header as a top-aligned flex row that spaces its children apart. */
 
 
 	align-items     : flex-start;
