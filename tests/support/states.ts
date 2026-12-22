@@ -523,6 +523,26 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		}
 
 
+	},
+
+	{ // What: Data Card Phone State. Why: At phone width an open Data card's group pills scroll sideways in a row instead of wrapping. How: This opens the Data card state's own action at 375px.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'data-card-phone',
+		tabStr : 'data',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Data Card Phone Action Function. Why: The state shows the same open card as the desktop one, at phone width. How: This runs the Data card desktop state's own action.
+
+
+			await EXT_STA_ARR.find( ( staRcdObj ) => staRcdObj.ideStr === 'data-card-desktop' )?.actFun?.( curPagObj ); // What: Data Card Open Call. Why: The card, its sections, and its row open the same way at either width. How: This runs the Data card desktop state's action, when that state exists.
+
+
+		}
+
+
 	}
 
 
@@ -1482,6 +1502,28 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		ideStr : 'import-confirm-phone',
 		tabStr : 'settings',
 		widNum : 375
+
+
+	},
+
+	{ // What: Stats Picker Phone State. Why: A single picker's scope adds the Pick breakdown card, whose metric pills scroll sideways in a row, and the metric's note with its unit links. How: This opens Stats at 375px and presses the first picker's scope tab.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'stats-picker-phone',
+		tabStr : 'stats',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Stats Picker Action Function. Why: The Pick breakdown card only shows while one picker is the scope. How: This presses the first picker's scope tab and waits for the card.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="scoTabBut"][data-picker-row-identifier]' ).first().click(); // What: Picker Scope Click. Why: Only a picker's own tab carries its identifier, and pressing it narrows the scope to that picker. How: This presses the first one.
+
+			await curPagObj.locator( '[data-element-name-hook~="breCarDiv"]' ).waitFor(); // What: Breakdown Card Wait. Why: The checks read the page once the card shows. How: This waits for the Pick breakdown card.
+
+
+		}
 
 
 	}

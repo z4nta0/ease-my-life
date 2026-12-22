@@ -77,7 +77,7 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
 // #region Constants
 
 const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]';                   // What: Control Selector String. Why: The elements a person can press or focus are interactions, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
-const FEE_REA_ARR = [ 'checklist-desktop', 'data-card-conditional-desktop', 'picker-form-conditional-desktop', 'picker-form-items-desktop', 'reminders-log-desktop', 'tour-desktop' ]; // What: Feedback Reachable Array. Why: The toggled states of controls that show only once a visitor opens something, such as the picker form's step buttons, exist only in the states that open them. How: This names the reachable states the feedback probe adds.
+const FEE_REA_ARR = [ 'checklist-desktop', 'data-card-conditional-desktop', 'picker-form-conditional-desktop', 'picker-form-items-desktop', 'reminders-log-desktop', 'stats-picker-phone', 'tour-desktop' ]; // What: Feedback Reachable Array. Why: The toggled states of controls that show only once a visitor opens something, such as the picker form's step buttons, exist only in the states that open them. How: This names the reachable states the feedback probe adds.
 const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];                            // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration state.
 const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                                           // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
 const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                                                // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
@@ -232,7 +232,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		attStr : 'data-link-select-active',
 		inaStr : null,
 		selStr : '[class*="notLinBut"]',
-		staArr : STA_IDE_ARR
+		staArr : [ 'stats-picker-phone' ]
 
 
 	},
@@ -545,6 +545,150 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		inaStr : null,
 		selStr : '[class*="picTabDiv"]',
 		staArr : [ 'pickers-phone' ]
+
+
+	},
+
+	{ // What: Scrolled Start Group Pills Row. Why: The Group Pills rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="groPilDiv"]',
+		staArr : [ 'data-card-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Group Pills Row. Why: The Group Pills rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="groPilDiv"]',
+		staArr : [ 'data-card-phone' ]
+
+
+	},
+
+	{ // What: Scrolled Start Conditional Rail Row. Why: The Conditional Rail rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="conRaiDiv"]',
+		staArr : [ 'data-card-conditional-desktop', 'picker-form-conditional-desktop' ]
+
+
+	},
+
+	{ // What: Scrolled End Conditional Rail Row. Why: The Conditional Rail rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="conRaiDiv"]',
+		staArr : [ 'data-card-conditional-desktop', 'picker-form-conditional-desktop' ]
+
+
+	},
+
+	{ // What: Scrolled Start Scope Tab Row. Why: The Scope Tab rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="scoTabDiv"]',
+		staArr : [ 'data-desktop', 'data-phone', 'stats-desktop', 'stats-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Scope Tab Row. Why: The Scope Tab rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="scoTabDiv"]',
+		staArr : [ 'data-desktop', 'data-phone', 'stats-desktop', 'stats-phone' ]
+
+
+	},
+
+	{ // What: Scrolled Start Range Pills Row. Why: The Range Pills rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="ranPilDiv"]',
+		staArr : [ 'stats-desktop', 'stats-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Range Pills Row. Why: The Range Pills rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="ranPilDiv"]',
+		staArr : [ 'stats-desktop', 'stats-phone' ]
+
+
+	},
+
+	{ // What: Scrolled Start Breakdown Metrics Row. Why: The Breakdown Metrics rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="breMetDiv"]',
+		staArr : [ 'stats-picker-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Breakdown Metrics Row. Why: The Breakdown Metrics rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="breMetDiv"]',
+		staArr : [ 'stats-picker-phone' ]
+
+
+	},
+
+	{ // What: Scrolled Start Group Rail Row. Why: The Group Rail rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="groRaiAsi"]',
+		staArr : [ 'today-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Group Rail Row. Why: The Group Rail rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="groRaiAsi"]',
+		staArr : [ 'today-phone' ]
 
 
 	},
