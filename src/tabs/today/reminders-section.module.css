@@ -1107,7 +1107,7 @@
 
 /* #region skiMesDiv */
 
-.skiMesDiv { /* What: Skip Message Div. Why: The question reads as body text, with the date in bold. How: This sets it in the text color. */
+.skiMesDiv { /* What: Skip Message Div. Why: The question reads as body text, with the date in semibold. How: This sets it in the text color. */
 
 
 	color     : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
@@ -1116,7 +1116,7 @@
 
 }
 
-.skiDatStr { /* What: Skip Date Strong. Why: The date the reminder skips to is the answer that matters. How: This sets it bold. */
+.skiDatStr { /* What: Skip Date Strong. Why: The date the reminder skips to is the answer that matters. How: This sets it semibold. */
 
 
 	font-weight : 600;

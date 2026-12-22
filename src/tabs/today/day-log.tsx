@@ -313,8 +313,8 @@ function conSubFun ( conRcdObj : ConRcdTyp ) : string {
  *
  * @summary
  * Phrases a not-yet-due reminder's own next occurrence as a short
- * relative label ("Due tomorrow", "Due in N days") or, past 2 weeks
- * out, a plain calendar date.
+ * relative label ("Due tomorrow", "Due in N days") or, from 2 weeks out
+ * on, a plain calendar date.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -346,11 +346,11 @@ function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
 
-	if ( dayDifNum <= 13 ) return `Due in ${ dayDifNum } days`; // What: Due In Days Return. Why: Up to 2 weeks out still reads well as a relative count. How: This returns once dayDifNum falls at or below 13.
+	if ( dayDifNum <= 13 ) return `Due in ${ dayDifNum } days`; // What: Due In Days Return. Why: Under 2 weeks out still reads well as a relative count. How: This returns once dayDifNum falls at or below 13.
 
 
 
-	return 'Due ' + dueDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Due Date Return. Why: Further out than 2 weeks reads better as a plain calendar date than a large day count. How: This formats dueDatObj as e.g. "Due Jun 12".
+	return 'Due ' + dueDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Due Date Return. Why: Two weeks out or more reads better as a plain calendar date than a large day count. How: This formats dueDatObj as e.g. "Due Jun 12".
 
 
 }
