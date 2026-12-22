@@ -38,10 +38,11 @@ import type { Page    } from '@playwright/test'; // What: Page. Why: The round t
  * focus-close.spec.ts = Focus Close Spec
  *
  * @summary
- * Checks that closing a part of a screen from the keyboard never drops
- * focus to the page: the control that was focused is replaced, so focus
- * lands on the control that opened the closed part or on what took its
- * place, such as a delete confirm's "Cancel" handing focus back to "Delete".
+ * Checks that closing a part of a screen from the keyboard leaves focus on a
+ * control rather than dropping it to the page: the control that was focused is
+ * replaced, so focus lands on the control that opened the closed part or on
+ * what took its place, such as a delete confirm's "Cancel" handing focus back
+ * to "Delete".
  *
  * Sections:
  *  - Helpers
@@ -269,7 +270,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 	await newPilLoc.focus();                                                  // What: Pill Focus Call. Why: A keyboard user reaches the pill by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                // What: Pill Press Call. Why: The inline create control opens in its place. How: This presses Enter on it.
-	await picCarLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape discards the typed text and closes the create control. How: This presses Escape in the input.
+	await picCarLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape closes the create control without adding a group. How: This presses Escape in the input.
 
 	await expect( newPilLoc ).toBeFocused(); // What: Pill Focus Assertion. Why: The input left the page, so focus returns to the pill that takes its place. How: This checks the pill holds it.
 
@@ -798,7 +799,7 @@ test( 'cancelling a tutorial card hands focus to its undo check', async ( { page
 	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: The press cancels the card. How: This presses Enter on the button.
 
-	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The Cancel button left the page, so focus lands on the card's undo check, the one button named "Undo" in the checklist. How: This checks the focused element's name starts with "Undo".
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The Cancel button left the page, so focus lands on the card's undo check, whose label starts with "Undo ". How: This checks the focused element's name starts with "Undo".
 
 
 } );
