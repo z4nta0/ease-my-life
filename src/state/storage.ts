@@ -1311,11 +1311,12 @@ async function reaPerFun () : Promise< RawSavTyp > {
  * Measures the exact byte size of the actual saved data.
  * navigator.storage.estimate() cannot answer this on its own: it is
  * origin-wide (IDB, localStorage, and the service worker precache all
- * combined), and browsers deliberately distort it besides: Chromium
- * pads opaque cached responses by roughly 7 MB each, and Firefox has
- * been observed returning a usage figure three orders of magnitude
- * above both its own site-data figure and the real bytes (1,838 MB
- * reported against 1.3 MB actual). Presenting that to a user as "used"
+ * combined), and browsers deliberately distort it besides. Measured in
+ * this app's Settings during the 0.9.14 site usage fix, Chromium padded
+ * opaque cached responses by roughly 7 MB each, and Firefox returned a
+ * usage figure three orders of magnitude above both its own site-data
+ * figure and the real bytes (1,838 MB reported against 1.3 MB actual).
+ * Presenting that to a user as "used"
  * would read as a bug in the app, so this measures what was actually
  * written instead, keeping estimate() only for headroom, where an
  * enforced approximation is the right input.
