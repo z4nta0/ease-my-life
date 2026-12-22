@@ -28,10 +28,60 @@
 .touOveDiv { /* What: Tour Overlay Div. Why: The tour's dim, spotlight, and coach card must sit above the app shell and help mode's layers, while clicks still reach the real target underneath. How: This fixes a full-screen layer above help mode's own layer that ignores the pointer, with only the coach card opting back in. */
 
 
+	animation      : global( overlayOpenFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global overlayOpenFadeIn Keyframes. Why: The overlayOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	inset          : 0;
 	pointer-events : none;
 	position       : fixed;
-	z-index        : 20;    /* What: Tour Layer Height. Why: A tour step can run while help mode's own dim layer (z-index 19) is up, and two equal layers fall back to DOM order, which put help mode's dim over the tour. How: 20 keeps the tour one level above it. */
+	z-index        : 20;                                                                         /* What: Tour Layer Height. Why: A tour step can run while help mode's own dim layer (z-index 19) is up, and two equal layers fall back to DOM order, which put help mode's dim over the tour. How: 20 keeps the tour one level above it. */
+
+
+}
+.touOveDiv[data-tour-leave-active] { /* What: Leaving Tour Overlay Div. Why: The dim, spotlight, and coach should ease away when the tour ends rather than vanish. How: This fades the copy of the overlay left behind at the tour's end out on the accelerating curve, ending in the animation end event that removes it. */
+
+
+	animation : touOveDivCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tour Overlay Div. Why: Someone who asked for less motion shouldn't see the overlay fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.touOveDiv { /* What: Motionless Tour Overlay Div. Why: The overlay should simply appear. How: This turns its fade in off. */
+
+
+		animation : none;
+
+
+	}
+	.touOveDiv[data-tour-leave-active] { /* What: Still Leaving Tour Overlay Div. Why: The overlay copy should simply go, yet its leave still has to end for it to be removed. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+
+@keyframes touOveDivCloseFadeOut { /* What: Tour Overlay Div Close Fade Out Keyframes. Why: The overlay should fade out. How: This takes the layer from fully shown to clear. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
+
+
+	}
 
 
 }

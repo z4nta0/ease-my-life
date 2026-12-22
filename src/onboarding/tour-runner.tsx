@@ -8,6 +8,7 @@ import React     from 'react';                    // What: React. Why: This is t
 
 
 import { createPortal } from 'react-dom';             // What: Create Portal. Why: The dim layer, spotlight, and coach card must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with GuiTouCom's own JSX and document.body inside the porBodFun helper below.
+import { durMilFun    } from '../utils/rhythm.ts';    // What: Duration Millisecond Function. Why: The overlay copy left behind at a tour's end needs a removal fallback as long as its leave animation. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { emlTouObj    } from '../state/tour-bus.ts';  // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below and never read synchronously here.
 import { finTarFun    } from '../ui/target-rects.ts'; // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
 import { InfTipCom    } from '../ui/info-tip.tsx';    // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
@@ -796,10 +797,61 @@ type TvcProTyp = { children : React.ReactNode }; // What: Tour Overlay Component
 function TouOveCom ( { children } : TvcProTyp ) : React.JSX.Element {
 
 
+	const oveEleRef = React.useRef< HTMLDivElement | null >( null ); // What: Overlay Element Reference. Why: The tour's end needs the overlay's own element to leave a fading copy of it behind. How: This is attached to the overlay div below.
+
+
+	React.useLayoutEffect( () => { // What: Leave Copy Effect. Why: The tour's parent unmounts the overlay the moment the tour ends, so the dim, spotlight, and coach would vanish at once. How: This returns a cleanup that, as the overlay unmounts, puts an inert copy of it on the page, fades it out, and removes it when the fade ends.
+
+
+		const oveEle = oveEleRef.current; // What: Overlay Element. Why: The cleanup must copy the element this effect saw mount, since the ref clears as it unmounts. How: This reads the ref once, as the overlay mounts.
+
+
+
+		return () => { // What: Leave Copy Cleanup Return. Why: This runs as the overlay unmounts, while its element is still in the page. How: This builds the fading copy.
+
+
+			if ( !oveEle ) return; // What: Missing Element Guard. Why: There is nothing to copy without the element. How: This returns whenever the ref was empty.
+
+
+
+			const leaEle = oveEle.cloneNode( true ) as HTMLDivElement; // What: Leaving Overlay Element. Why: The copy keeps the overlay's look for the fade. How: This deep copies the overlay, its spotlight position and card text included. // What: Type Assertion Note. Why: cloneNode returns a plain Node, while the copy of a div is a div. How: The as HTMLDivElement lets it be read as one.
+
+			leaEle.removeAttribute( 'aria-live' ); // What: Live Region Removal. Why: The copy must not announce the card's text a second time. How: This drops the live region attribute from the copy.
+
+			leaEle.setAttribute( 'aria-hidden', 'true' ); // What: Hidden Attribute. Why: The copy is only a picture and must stay out of the accessibility tree. How: This hides it from assistive technology.
+
+			leaEle.setAttribute( 'data-tour-leave-active', '' ); // What: Leave Active Attribute. Why: The module's leave rule plays on this presence-only attribute. How: This adds it to the copy.
+
+			leaEle.setAttribute( 'inert', '' ); // What: Inert Attribute. Why: The fading copy must take no click, focus, or Tab stop. How: This makes the copy and everything in it inert.
+
+			leaEle.removeAttribute( 'data-element-name-hook' ); // What: Hook Removal. Why: Lookups by the overlay's hook must never find the copy. How: This drops the hook from the copy itself.
+
+			leaEle.querySelectorAll( '[data-element-name-hook]' ).forEach( ( hooEle ) => hooEle.removeAttribute( 'data-element-name-hook' ) ); // What: Descendant Hook Removal. Why: Lookups by the coach card's hook must never find the copy's card either. How: This drops every hook from the copy's descendants.
+
+			document.body.appendChild( leaEle ); // What: Copy Attach. Why: The copy has to be in the page for its fade to show. How: This appends it to the body, where the overlay's own portal sits.
+
+
+
+			const remCopFun = () => leaEle.remove(); // What: Remove Copy Function. Why: The copy must go once its fade is over, however the end is noticed. How: This removes the copy from the page.
+
+			leaEle.addEventListener( 'animationend', remCopFun ); // What: Fade End Listener. Why: The copy is removed when its own fade ends, which still fires under reduced motion. How: This calls remCopFun on the animation's end event.
+
+			window.setTimeout( remCopFun, durMilFun( 'p03' ) ); // What: Removal Fallback Timer. Why: A fade that never ends, such as one in a hidden tab, must not leave the copy behind. How: This removes the copy a few duration steps after the fade's own length. // Duration Base Plus 3 ~= 366.9ms
+
+
+		};
+
+
+	}, [] ); // What: Effect Dependency Array. Why: The copy is made once, as the overlay unmounts. How: An empty array means nothing re-runs the effect.
+
+
+
 	return (
 
 
 		<div
+			ref={ oveEleRef }
+
 			className={ cssModObj.touOveDiv }
 
 			data-element-name-hook='touOveDiv'
