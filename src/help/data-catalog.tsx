@@ -604,7 +604,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to PicConCom's own "How it picks" group, ConEdiCom has its own separate .conModDiv inside .conConDiv, which doesn't live under .picConFie.
 
 
-		...SHA_HEL_OBJ.pickerTypeRule, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.pickerTypeRule, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier, selector, and padding below are this catalog's own.
 
 		ideStr    : 'dataPickerType',
 		padYcoNum : 0, // padYcoNum:0 because .picConFie (this group's own wrapper) touches "When it runs" below with zero gap.
@@ -655,7 +655,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Cadence Help Item. Why: This is the on-demand help tip for the Picker Cadence element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.pickerCadence, // What: Picker Cadence Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.pickerCadence, // What: Picker Cadence Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier, selector, and padding below are this catalog's own.
 
 		ideStr    : 'dataPickerCadence',
 		padYcoNum : 0, // padYcoNum:0 because the same .setLinDiv zero-gap stacking applies, touching Picker Day Selection below.
@@ -680,7 +680,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the last "When it runs" row now, "Avoid duplicate items" moved out to its own Item Controls section below (see that entry's own comment), so nothing follows this one here.
 
 
-		...SHA_HEL_OBJ.pickerSkipHolidays, // What: Picker Holidays Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.pickerSkipHolidays, // What: Picker Holidays Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier, selector, and padding below are this catalog's own.
 
 		ideStr    : 'dataPickerSkipHolidays',
 		padYcoNum : 0, // padYcoNum:0 because the same .setLinDiv zero-gap stacking applies, touching Picker Day Selection above.
@@ -692,7 +692,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own Item Controls section (alongside "Fill"/"Refill" below), avoiding duplicate item names has nothing to do with the Daily Generator/schedule that section is about.
 
 
-		...SHA_HEL_OBJ.pickerAvoidDuplicates, // What: Picker Duplicate Items Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.pickerAvoidDuplicates, // What: Picker Duplicate Items Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier, selector, and padding below are this catalog's own.
 
 		ideStr    : 'dataPickerAvoidDuplicates',
 		padYcoNum : 0, // padYcoNum:0 because .conGroDiv--items (this group's own wrapper) touches "Item Controls" kicker above with zero gap.
