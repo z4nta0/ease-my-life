@@ -269,6 +269,11 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 
 	await dowFilObj.saveAs( filPatStr ); // What: Download Save Call. Why: The import reads the file from disk. How: This saves it.
 
+
+	await subHolFun( curPagObj, 'Import Probe', '2026-11-03' ); // What: Holiday Submit Call. Why: A change made after the export gives the import something to undo. How: This adds a custom holiday the exported file lacks.
+
+	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.length === preStaObj.holidays.custom.length + 1, 'probe holiday saved' ); // What: Probe Save Wait. Why: The import must start from a state that differs from the file. How: This waits for the holiday to reach storage.
+
 	// #endregion Backup Export
 
 
@@ -282,7 +287,7 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 	await expect( curPagObj.locator( '[data-element-name-hook~="impRowDiv"] [data-message-ok-active]' ), 'import message' ).toBeVisible(); // What: Import Message Assertion. Why: A good import says so. How: This checks the success message.
 
 
-	const impStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.length === preStaObj.pickers.length, 'import saved' ); // What: Import State Object. Why: The imported data reaches storage. How: This waits for it.
+	const impStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.length === preStaObj.holidays.custom.length, 'import saved' ); // What: Import State Object. Why: The import removes the probe holiday the file lacks, so the state matches the export only once the import is saved. How: This waits for the custom holiday count to return to the export's.
 
 
 	expect( [ impStaObj.items.length, impStaObj.tasks.length, impStaObj.pickLog.length ], 'round trip' ).toEqual( [ preStaObj.items.length, preStaObj.tasks.length, preStaObj.pickLog.length ] ); // What: Round Trip Assertion. Why: The record counts survive the round trip. How: This compares the record counts.

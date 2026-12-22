@@ -497,7 +497,7 @@ test( 'every icon the head links to is served at its size', async ( { page : cur
 		const icoBufObj = await icoResObj.body();           // What: Icon Buffer Object. Why: A file's type and a PNG's size are read from its bytes. How: This reads them.
 
 
-		expect( [ icoHreStr, icoResObj.ok() ] ).toEqual( [ icoHreStr, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML. How: This checks the file is served, naming it on failure.
+		expect( [ icoHreStr, icoResObj.ok(), ( icoResObj.headers()[ 'content-type' ] || '' ).startsWith( 'image/' ) ] ).toEqual( [ icoHreStr, true, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML, which a 200 status alone would pass. How: This checks the file is served as an image, naming it on failure.
 
 
 
@@ -570,7 +570,10 @@ for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Icon Loop. Wh
 		for ( const icoHreStr of icoHreArr ) { // What: Icon Served Loop. Why: Every linked icon has to be real. How: This fetches each one in turn.
 
 
-			expect( [ icoHreStr, ( await reqCotObj.get( icoHreStr ) ).ok() ] ).toEqual( [ icoHreStr, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML. How: This checks the file is served, naming it on failure.
+			const icoResObj = await reqCotObj.get( icoHreStr ); // What: Icon Response Object. Why: The icon has to exist where its link points. How: This fetches it.
+
+
+			expect( [ icoHreStr, icoResObj.ok(), ( icoResObj.headers()[ 'content-type' ] || '' ).startsWith( 'image/' ) ] ).toEqual( [ icoHreStr, true, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML, which a 200 status alone would pass. How: This checks the file is served as an image, naming it on failure.
 
 
 		}
