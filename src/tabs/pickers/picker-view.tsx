@@ -13,6 +13,7 @@ import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Bas
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { EdiDelCom    } from './pool-row-parts.tsx';         // What: Edit Delete Component. Why: A pool row's edit and delete buttons are the same markup in the picker view and in the create form. How: This renders the row's edit button and its delete control, passed this module's classes.
 import { exiGroFun    } from '../../state/filter-values.ts'; // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
+import { firTarFun    } from '../../ui/focus-handoff.ts';    // What: First Target Function. Why: The edit form's cancel names the Edit button and, behind it, the picker's heading as the places focus may land. How: This is called once in the cancel handler to combine both lookups.
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
 import { isaTruFun    } from '../../utils/guard.ts';         // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
@@ -606,6 +607,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const [ ediOpeBoo, setEdiOpeBoo ] = React.useState( false ); // What: Editing Open Boolean And Setter. Why: Editing this picker's own Details reuses PicForCom's Details step, pre-filled from its current settings, in place of the normal run/pool view. How: The branch that returns PicForCom sits after every hook call in this component, so every hook still runs each render whatever ediOpeBoo is.
 
+	const ediButRef = React.useRef< HTMLButtonElement | null >( null );  // What: Edit Button Reference. Why: Cancelling the edit form must hand focus back to the "Edit" button that opened it. How: This is attached to that button and holds it while the view shows.
 	const ediSavRef = React.useRef( false );                             // What: Edit Saved Reference. Why: Focus should move to the heading only after a save closes the form, not after a cancel. How: This is set true by the save handler and cleared by the focus effect below.
 	const titHeaRef = React.useRef< HTMLHeadingElement | null >( null ); // What: Title Heading Reference. Why: The focus effect below needs the picker's heading element. How: This is attached to the heading and holds it while the view shows.
 
@@ -613,7 +615,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	React.useEffect( () => { // What: Saved Edit Focus Effect. Why: The edit form disappears on save, so focus must land on what replaces it instead of falling to the page. How: This focuses the picker's heading once the form has closed after a save.
 
 
-		if ( ediOpeBoo || !ediSavRef.current ) return; // What: Not Saved Guard. Why: A cancel, or the form still being open, has nothing to move focus to. How: This returns unless the form just closed after a save.
+		if ( ediOpeBoo || !ediSavRef.current ) return; // What: Not Saved Guard. Why: A cancel hands focus on through its own handler, and the form still being open has nothing to move yet. How: This returns unless the form just closed after a save.
 
 
 
@@ -936,7 +938,15 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 				iniGroStr={ picDatObj.group }
 				isaEdiBoo
 
-				onCanForFun={ () => setEdiOpeBoo( false ) }
+				onCanForFun={ () => { // What: On Cancel Form Function. Why: Cancelling the edit form removes the focused "Cancel", and focus must not fall to the page. How: This asks for focus on the "Edit" button, else the heading, then closes the form.
+
+
+					reqFocFun( firTarFun( () => ediButRef.current, () => titHeaRef.current ) ); // What: Focus Request Call. Why: The closed form's "Cancel" unmounts, so focus goes to the control that opened the form. How: This names the "Edit" button first and the picker's heading behind it, which the hook focuses once the view is back.
+
+					setEdiOpeBoo( false ); // What: Edit Close Call. Why: The edit form closes once cancelled. How: This resets ediOpeBoo to false.
+
+
+				} }
 				onSavEdiFun={ ( payForObj ) => { // What: On Save Edit Function. Why: Saving the edit form commits its fields and closes it. How: This calls savEdiFun, then closes the form.
 
 
@@ -1004,6 +1014,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 				<ButBasCom
+					ref={ ediButRef }
+
 					data-element-name-hook='picEdiBut'
 
 					icoNamStr='ediEle'

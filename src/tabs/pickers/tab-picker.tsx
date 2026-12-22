@@ -14,6 +14,7 @@ import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Eas
 import { exiGroFun    } from '../../state/filter-values.ts';        // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { exiModFun    } from '../../state/filter-values.ts';        // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: The create form's cancel names the control that opened it and, behind it, the picker heading as the places focus may land. How: This is called once in the cancel step to combine both lookups.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This page needs its own toggle for entering/exiting help mode. How: This is rendered in the page header, wired to the local helOpeBoo boolean.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own highlighted-tooltip overlay layered above the page. How: This is rendered once, fed this page's own PIC_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The tab's header and add controls show small glyphs. How: This is rendered inside those controls.
@@ -27,6 +28,7 @@ import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: See
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs real pickers of every mode, plus a conditional-gated one, to point its tooltips at. How: This is called the moment help mode turns on.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the shared tour bus.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: Cancelling the create form removes the focused "Cancel", and focus must not fall to the page. How: This is called once in TabPicCom and its request function is used by the cancel step.
 import { visCouFun    } from '../../state/filter-values.ts';        // What: Visible Count Function. Why: The "All" pill of a Group or Type filter row needs the total of visible pickers. How: This is called with the full picker list.
 
 
@@ -401,11 +403,15 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 	const creFocRef = React.useRef( false ); // What: Created Focus Reference. Why: Focus should move to the new picker's heading only after a create closes the form, not after a cancel or a tab pick. How: This is set true by the create handler and cleared by the focus effect below.
 
+	const addButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Add Button Reference. Why: Cancelling the create form must hand focus back to the "Add New Picker" button that opened it. How: This is attached to that button and holds it while the tab strip shows it.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The create form's "Cancel" unmounts on close, and focus must land on a control that stays. How: This is called by the cancel step, naming the control that takes focus.
+
 
 	React.useEffect( () => { // What: Created Picker Focus Effect. Why: The create form disappears on save, so focus must land on what replaces it instead of falling to the page. How: This focuses the new picker's heading once the form has closed after a create.
 
 
-		if ( creOpeBoo || !creFocRef.current ) return; // What: Not Created Guard. Why: A cancel, or the form still being open, has nothing to move focus to. How: This returns unless the form just closed after a create.
+		if ( creOpeBoo || !creFocRef.current ) return; // What: Not Created Guard. Why: A cancel hands focus on through its own step, and the form still being open has nothing to move yet. How: This returns unless the form just closed after a create.
 
 
 
@@ -503,7 +509,23 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const canCreFun = () => { // What: Cancel Create Function. Why: Backing out of the create form should scroll up first (while the tall form is still mounted, so there's real distance to glide), then swap back to the picker view. How: This scrolls to the top first and closes the form 240ms later, once the glide has had time to play.
 
 
-		scrFinFun( () => setCreOpeBoo( false ) ); // What: Scroll Finish Call. Why: Backing out should scroll up first while the tall form is still mounted, then close it. How: This passes the close step to scrFinFun, which scrolls and closes after the glide, or at once under reduced motion.
+		scrFinFun( () => { // What: Scroll Finish Call. Why: Backing out should scroll up first while the tall form is still mounted, then close it. How: This passes the close step to scrFinFun, which scrolls and runs it after the glide, or at once under reduced motion.
+
+
+			reqFocFun( firTarFun( // What: Focus Request Call. Why: The closed form's "Cancel" unmounts, so focus goes to the control that opened the form. How: This names the "Add New Picker" button first, then the selected picker's tab, then the picker's heading, which the hook focuses once the view is back.
+
+
+				() => addButRef.current,                                                                                      // What: Add Button Lookup. Why: The "Add New Picker" button opens the form from this tab. How: This returns the button while it is mounted.
+				() => document.querySelector< HTMLElement >( '[data-element-name-hook~="picTabBut"][data-tab-select-active]' ), // What: Selected Tab Lookup. Why: A form opened from the empty-state card has no add button of its own to return to, though the selected picker's tab shows. How: This finds the tab marked selected.
+				() => document.querySelector< HTMLElement >( '[data-element-name-hook~="picTitHea"]' )                          // What: Heading Lookup. Why: A last choice keeps focus on the page's content. How: This finds the picker view's heading.
+
+
+			) );
+
+			setCreOpeBoo( false ); // What: Create Close Call. Why: Cancelling closes the create form. How: This resets creOpeBoo to false.
+
+
+		} );
 
 
 	};
@@ -705,6 +727,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 								<button
+									ref={ addButRef }
+
 									className={ cssModObj.picAddBut }
 
 									style={{ animationDelay : '0ms' }}

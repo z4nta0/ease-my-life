@@ -706,6 +706,55 @@ test( 'cancelling the reset confirm hands focus back to "Reset"', async ( { page
 	await expect( curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ) ).toBeFocused(); // What: Reset Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Reset" button holds focus.
 
 
+
+} );
+
+
+
+test( 'cancelling the picker create form hands focus back to "Add New Picker"', async ( { page : curPagObj } ) => { // What: Create Cancel Focus Test. Why: The create form's "Cancel" unmounts with the form, so focus has to land on the control that opened it. How: This opens the form from its add tab, cancels it from the keyboard, and checks focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The add tab lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+	const addButLoc = curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first(); // What: Add Button Locator. Why: Focus must return to the button that opened the form. How: This finds the first "Add New Picker" tab.
+	const canButLoc = curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The form's "Cancel" is the control under test. How: This finds it in the form's actions row.
+
+
+	await addButLoc.focus();                   // What: Add Focus Call. Why: A keyboard user reaches the tab by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Form Open Call. Why: The form opens from the tab. How: This presses Enter on it.
+
+	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: This is the cancel under test. How: This presses Enter on it.
+
+	await expect( canButLoc ).toHaveCount( 0 ); // What: Form Closed Assertion. Why: The form must be gone before focus is read. How: This checks no "Cancel" shows.
+	await expect( addButLoc ).toBeFocused();    // What: Add Focus Assertion. Why: The form left the page, so focus returns to the tab that opened it. How: This checks the tab holds it.
+
+
+} );
+
+
+
+test( 'cancelling the picker edit form hands focus back to "Edit"', async ( { page : curPagObj } ) => { // What: Edit Cancel Focus Test. Why: The edit form's "Cancel" unmounts with the form, so focus has to land on the control that opened it. How: This opens the form from the picker's "Edit" button, cancels it from the keyboard, and checks focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The edit button lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+	const ediButLoc = curPagObj.locator( '[data-element-name-hook~="picEdiBut"]' ); // What: Edit Button Locator. Why: Focus must return to the button that opened the form. How: This finds the picker's "Edit" button.
+	const canButLoc = curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The form's "Cancel" is the control under test. How: This finds it in the form's actions row.
+
+
+	await ediButLoc.focus();                   // What: Edit Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Form Open Call. Why: The form opens from the button. How: This presses Enter on it.
+
+	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: This is the cancel under test. How: This presses Enter on it.
+
+	await expect( canButLoc ).toHaveCount( 0 ); // What: Form Closed Assertion. Why: The form must be gone before focus is read. How: This checks no "Cancel" shows.
+	await expect( ediButLoc ).toBeFocused();    // What: Edit Focus Assertion. Why: The form left the page, so focus returns to the button that opened it. How: This checks the button holds it.
+
+
 } );
 
 // #endregion Module Init
