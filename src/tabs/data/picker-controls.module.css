@@ -1682,7 +1682,7 @@
 
 }
 
-.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right. How: This lays them out in a fixed-size row pushed right. */
+.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and the primary button ("Add Items" or "Save" on a new draft, "Save" otherwise) pair up on the right. How: This lays them out in a fixed-size row pushed right. */
 
 
 	display     : flex;

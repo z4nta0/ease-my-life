@@ -422,7 +422,7 @@
 
 
 }
-.namErrPar[data-error-leave-active] { /* What: Leaving Name Error Paragraph. Why: A message that is done should ease away rather than vanish. How: This fades the text out on the accelerating curve once the error clears, keeping it mounted until the animation ends. */
+.namErrPar[data-error-leave-active] { /* What: Leaving Name Error Paragraph. Why: A message that is done should ease away rather than vanish. How: This fades the text out on the accelerating curve while the leaving attribute is set, which its hook holds until the animation ends. */
 
 
 	animation : namErrParCloseFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */

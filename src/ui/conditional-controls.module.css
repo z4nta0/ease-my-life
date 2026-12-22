@@ -394,7 +394,7 @@
 
 /* #region modOptLab */
 
-.modOptLab { /* What: Mode Option Label. Why: Each conditional type is a full-width option whose details open under it. How: This lays the dot and text out in a padded row divided from the next, and sets the pace ColDisCom's option details open at, and eases its hover shade and focus ring in. */
+.modOptLab { /* What: Mode Option Label. Why: Each conditional type is a full-width option whose details open under it. How: This lays the dot and text out in a padded row divided from the next, sets the pace ColDisCom's option details open at, and eases in its hover shade and focus ring. */
 
 
 	--col-inn-del : var( --dur-tra-m03 );              /* Duration Transition Base Minus 3 ~= 67.9ms */

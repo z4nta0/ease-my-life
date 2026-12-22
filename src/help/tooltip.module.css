@@ -30,7 +30,7 @@
 	padding        : var( --spa-ver-bas ) var( --spa-hor-bas );                                                                 /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
 	pointer-events : auto;
 	position       : fixed;
-	width          : calc( var( --cdn-pow-011 ) * var( --fon-siz-bas ) + ( var( --spa-hor-bas ) + var( --bor-wid-sma ) ) * 2 ); /* Core-Design-Number to the Power of 11 ~= 22.047, Font Size Base = 11px, Spacing Horizontal Base ~= 14.572px, Border Width Small ~= 0.499px */ /* What: Help Tip Width. Why: The tip exists to hold a short explanation, so it should fit its body text at the small text width. How: This is the small text width at the body's base font size plus the card's side padding and side border, each counted twice. */
+	width          : calc( var( --cdn-pow-011 ) * var( --fon-siz-bas ) + ( var( --spa-hor-bas ) + var( --bor-wid-sma ) ) * 2 ); /* Core-Design-Number to the Power of 11 ~= 22.047, Font Size Base = 11px, Spacing Horizontal Base ~= 14.572px, Border Width Small ~= 0.499px */ /* What: Help Tip Width. Why: The tip exists to hold a short explanation, so it should fit its body text at the small text width. How: This is the small text width at the tip body's font size (the base step) plus the card's side padding and side border, each counted twice. */
 
 
 }
