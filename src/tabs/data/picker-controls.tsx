@@ -256,11 +256,11 @@ type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : Con
  * PicConCom = Picker Controls Component
  *
  * @summary
- * A picker's own "How it picks", "When it runs", and "Item Controls" body,
- * rendered only while the Controls disclosure is open. Every field edits a
- * local draft of the picker, plus any pending "Fill all", so nothing reaches
- * the picker until "Controls" is saved or closed: "Cancel" and "Delete" drop
- * the draft,
+ * A picker's own Controls body, made of groups of settings such as "How it
+ * picks", rendered only while the Controls disclosure is open. Every field
+ * edits a local draft of the picker, plus any pending "Fill all", so nothing
+ * reaches the picker until "Controls" is saved or closed: "Cancel" and
+ * "Delete" drop the draft,
  * while "Save", or "Controls" closing any other way (collapsing, a tab
  * switch), commits it through savEdiFun, the Pickers tab's own edit save,
  * which also resets the items when the type changes. A brand-new draft picker
@@ -819,7 +819,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 		cmtPicFun(); // What: Commit Picker Call. Why: "Save" keeps every change. How: This calls cmtPicFun.
 
-		annStaFun( 'Picker saved.' ); // What: Picker Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since Controls closes. How: This announces a fixed confirmation, and "Cancel" does not.
+		annStaFun( 'Picker saved.' ); // What: Picker Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since Controls closes. How: This announces a fixed confirmation.
 
 		onColConFun(); // What: Collapse Controls Call. Why: "Save" closes the Controls disclosure. How: This calls the parent's own collapse callback.
 

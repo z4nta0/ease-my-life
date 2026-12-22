@@ -772,7 +772,7 @@
 
 
 
-.iteEdiDiv { /* What: Item Editor Div. Why: The editor sits under its row without drawing its own card, and its footer runs edge to edge. How: This pads the editor, clears the card chrome IteEdiCom reads from the --ent-* properties, and sets the --edi-foo-* properties its footer reads. */
+.iteEdiDiv { /* What: Item Editor Div. Why: The editor sits under its row without drawing its own card, and its footer runs edge to edge. How: This pads the editor, clears the card chrome EntEdiCom reads from the --ent-* properties, and sets the --edi-foo-* properties its footer reads. */
 
 
 	--edi-foo-bor : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */ /* What: Footer Divider. Why: The footer needs a hairline above it. How: EdiFooCom reads this for its top border. */

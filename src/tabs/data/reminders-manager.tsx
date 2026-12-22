@@ -863,7 +863,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const conColBoo = !!colMaiObj[ REM_CON_STR ];                      // What: Controls Collapsed Boolean. Why: The Controls disclosure defaults open, so absent means open. How: This checks colMaiObj's own '__reminders' entry.
 	const iteColBoo = !!colMaiObj[ REM_ITE_STR ];                      // What: Items Collapsed Boolean. Why: The Items disclosure likewise defaults open. How: This checks colMaiObj's own '__reminders:items' entry.
 	const norOptObj = TAS_NAM_OBJ.norOptFun( staAppObj.reminderOpts ); // What: Normalized Options Object. Why: OptMatCom needs a fully-shaped { once, recurring } object even from an older or partial saved staAppObj. How: This calls TAS_NAM_OBJ.norOptFun against staAppObj's own reminderOpts.
-	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj );              // What: Tutorial Progress Boolean. Why: "New reminder" is a second, independent path to a real reminder, reachable from this page, and must stay disabled during any onboarding tutorial the same way RemSecCom's own add button does. How: This calls ONB_CHE_OBJ.tutProFun against staAppObj.
+	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj );              // What: Tutorial Progress Boolean. Why: "New reminder" is a second, independent path to a real reminder, reachable from this page, and must stay disabled while the onboarding checklist's tutorials are in progress. How: This calls ONB_CHE_OBJ.tutProFun against staAppObj.
 
 	// #endregion Category State
 

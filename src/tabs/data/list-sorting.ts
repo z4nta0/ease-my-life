@@ -254,7 +254,7 @@ function sorEntFun ( rowOneObj : SorRowTyp, rowTwoObj : SorRowTyp, sorKeyStr : s
 
 	// #region Comparison Helpers
 
-	const namSorFun = () => rowOneObj.namStr.localeCompare( rowTwoObj.namStr ); // What: Name Sort Function. Why: The tie-breaks and the unrecognized-field fallback all need the same plain A-Z name comparison. How: This calls String.localeCompare between the two rows' own name fields.
+	const namSorFun = () => rowOneObj.namStr.localeCompare( rowTwoObj.namStr ); // What: Name Sort Function. Why: The name case, the tie-breaks, and the unrecognized-field fallback all need the same plain A-Z name comparison. How: This calls String.localeCompare between the two rows' own name fields.
 
 
 
