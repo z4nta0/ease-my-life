@@ -22,9 +22,8 @@ import { test        } from '@playwright/test';            // What: Test. Why: E
  *
  * @summary
  * The accessibility checks axe-core can't make, such as a Tab walk, run on
- * the app states, opened editors and forms and open tips included, in
- * whichever engine the project runs. Every test opens its own page, so they
- * run in parallel.
+ * the app states, opened editors included, in whichever engine the project
+ * runs. Every test opens its own page, so they run in parallel.
  *
  * Sections:
  *  - Helpers
