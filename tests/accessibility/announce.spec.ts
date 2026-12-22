@@ -608,7 +608,7 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 
 
 
-test( 'a saved Today reminder is announced and focus returns to its "Edit" button', async ( { page : curPagObj } ) => { // What: Today Reminder Saved Test. Why: "Save" closes the card's editor with the focused button, so the result has to be announced and focus must not fall to the page. How: This adds a reminder, opens its editor from the keyboard, presses "Save" from the keyboard, and checks the shared region and the card's "Edit" button.
+test( 'a saved Today reminder is announced and focus returns to its "Edit reminder" button', async ( { page : curPagObj } ) => { // What: Today Reminder Saved Test. Why: "Save" closes the card's editor with the focused button, so the result has to be announced and focus must not fall to the page. How: This adds a reminder, opens its editor from the keyboard, presses "Save" from the keyboard, and checks the shared region and the card's "Edit reminder" button.
 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
@@ -617,7 +617,7 @@ test( 'a saved Today reminder is announced and focus returns to its "Edit" butto
 
 
 	const remCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Save Reminder' } ); // What: Reminder Card Locator. Why: The editor opens from this one card's own buttons. How: This finds the card by the new reminder's name.
-	const ediButLoc = remCarLoc.getByRole( 'button', { name : 'Edit reminder' } );                                          // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the card's "Edit" button.
+	const ediButLoc = remCarLoc.getByRole( 'button', { name : 'Edit reminder' } );                                          // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the card's "Edit reminder" button.
 
 
 	await ediButLoc.focus();                   // What: Edit Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
@@ -627,7 +627,7 @@ test( 'a saved Today reminder is announced and focus returns to its "Edit" butto
 	await curPagObj.keyboard.press( 'Enter' );                                                                                         // What: Save Press Call. Why: "Save" commits the draft and closes the editor. How: This presses Enter on it.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
-	await expect( ediButLoc ).toBeFocused();                                          // What: Edit Focus Assertion. Why: The editor left the page, so focus returns to the button that opened it. How: This checks the card's "Edit" button holds it.
+	await expect( ediButLoc ).toBeFocused();                                          // What: Edit Focus Assertion. Why: The editor left the page, so focus returns to the button that opened it. How: This checks the card's "Edit reminder" button holds it.
 
 
 } );
