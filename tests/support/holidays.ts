@@ -153,7 +153,7 @@ const holSetFun = ( holStaObj : HolStaTyp | undefined, yeaValNum : number ) : Se
 
 
 
-		for ( const cusHolObj of ( holStaObj && holStaObj.custom ) || [] ) holDatSet.add( utcIsoFun( rulYeaNum, cusHolObj.month, cusHolObj.day ) ); // What: Custom Holiday Loop. Why: Custom holidays fall on their exact date. How: This adds each one, letting February 29 roll to March 1 in a common year.
+		for ( const cusHolObj of ( holStaObj && holStaObj.custom ) || [] ) holDatSet.add( utcIsoFun( rulYeaNum, cusHolObj.month, Math.min( cusHolObj.day, dimValFun( rulYeaNum, cusHolObj.month ) ) ) ); // What: Custom Holiday Loop. Why: Custom holidays fall on their exact date, and the user decided on 2026-12-22 that a February 29 holiday falls on February 28 in a year that isn't a leap year. How: This adds each one, holding its day to the month's length.
 
 
 	}

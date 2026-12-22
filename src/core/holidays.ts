@@ -499,7 +499,8 @@ function actYeaFun ( holStaObj : HolStaTyp | null | undefined, yeaValNum : numbe
 	const cusDayArr = ( resHolObj.custom || [] ).map( ( cusDefObj ) => { // What: Custom Day Array. Why: The user's own recurring custom days off need resolving to this specific year too, each flagged as custom. How: This maps every saved custom definition to a concrete date for yeaValNum.
 
 
-		const cusDatObj = new Date( yeaValNum, cusDefObj.month - 1, cusDefObj.day ); // What: Custom Date Object. Why: A custom definition only stores month/day; the specific year still needs resolving here. How: This constructs the Date from yeaValNum plus the definition's own month/day.
+		const cusLasNum = new Date( yeaValNum, cusDefObj.month, 0 ).getDate();                              // What: Custom Last Day Number. Why: A February 29 custom holiday has no February 29 in a year that isn't a leap year, and Date would roll it to March 1. How: This reads the month's last day for yeaValNum, since day 0 of the next month is the last day of this one.
+		const cusDatObj = new Date( yeaValNum, cusDefObj.month - 1, Math.min( cusDefObj.day, cusLasNum ) ); // What: Custom Date Object. Why: A custom definition only stores month/day; the specific year still needs resolving here, and a day past the month's end belongs on its last day. How: This constructs the Date from yeaValNum plus the definition's own month and its day, held to cusLasNum.
 
 
 
