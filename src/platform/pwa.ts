@@ -386,10 +386,10 @@ function proSupFun () : void {
 
 
 
-	try { // What: Probe Support Try. Why: navigator.serviceWorker itself may not exist, and reading a missing property must not crash module load. How: This wraps the whole ready-check-and-race sequence below, falling back to finProFun in its own catch.
+	try { // What: Probe Support Try. Why: navigator.serviceWorker itself may not exist, and reading a missing property must not crash module load. How: This wraps the whole ready-check-and-wait sequence below, falling back to finProFun in its own catch.
 
 
-		if ( navigator.serviceWorker && 'ready' in navigator.serviceWorker ) { // What: Service Worker Ready Check. Why: The grace-period clock should only start once the service worker is actually ready, or once it is clear this browser has no service worker support at all. How: This gates the capped race below on that API existing.
+		if ( navigator.serviceWorker && 'ready' in navigator.serviceWorker ) { // What: Service Worker Ready Check. Why: The grace-period clock should only start once the service worker is actually ready, or once it is clear this browser has no service worker support at all. How: This gates the capped worker wait below on that API existing.
 
 
 			waiWorFun().then( finProFun, finProFun ); // What: Service Worker Ready Wait. Why: A worker that never activates must not leave the UI stuck on "checking" forever. How: This waits for the worker's ready promise, capped at 3 seconds, and runs finProFun once it settles, whether it resolved, timed out, or rejected.
@@ -397,7 +397,7 @@ function proSupFun () : void {
 
 		}
 
-		else { finProFun(); } // What: No Service Worker Fallback. Why: A browser with no service worker support at all still needs its own grace-period clock started. How: This calls finProFun directly, skipping the race above entirely.
+		else { finProFun(); } // What: No Service Worker Fallback. Why: A browser with no service worker support at all still needs its own grace-period clock started. How: This calls finProFun directly, skipping the worker wait above entirely.
 
 
 	}
