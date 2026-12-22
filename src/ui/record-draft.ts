@@ -95,7 +95,33 @@ function useRcdDraFun< T extends { id : string } > ( rcdDatObj : T | null ) : { 
 
 
 
+	// #region patDraFun
+
+	/**
+	 * patDraFun = Patch Draft Function
+	 *
+	 * @summary
+	 * Merges fields into the draft record, leaving the record it started from
+	 * alone. When no draft is open, such as a click landing on an editor that
+	 * is already closing, it changes nothing.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param patRcdObj - Patch Record Object: The fields to merge into the
+	 *                    draft record.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * patDraFun({ name : 'Rice' }) // => void
+	 * ```
+	 *
+	*/
+
 	const patDraFun = ( patRcdObj : Partial< T > ) => setDraStaObj( ( preStaObj ) => preStaObj.draRcdObj ? { ...preStaObj, draRcdObj : { ...preStaObj.draRcdObj, ...patRcdObj } } : preStaObj ); // What: Patch Draft Function. Why: Editor controls change a field or two of the draft, while a click landing on an editor already closing has no draft left to change. How: This merges patRcdObj into the draft record, or leaves the state alone when there's no draft.
+
+	// #endregion patDraFun
 
 
 

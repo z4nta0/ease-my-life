@@ -33,7 +33,7 @@ import React from 'react'; // What: React. Why: useEscCanFun registers and clean
 
 // #region Module State
 
-window.__escStack = window.__escStack || []; // What: Escape Stack Global. Why: Multiple inline editors can be open across different components at once, and only the innermost one should react to Escape. How: This is a plain array of { runFun } entries, pushed/spliced by every useEscCanFun call below and read by the document-level listener further down.
+window.__escStack = window.__escStack || []; // What: Escape Stack Global. Why: Multiple inline editors can be open across different components at once, and only the innermost one should react to Escape. How: This is a plain array of { runFun } entries, pushed and spliced by useEscCanFun while its editor is active and read by the document-level listener further down.
 
 // #endregion Module State
 
