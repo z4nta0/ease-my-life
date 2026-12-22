@@ -112,7 +112,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 		if ( donCouNum > preDonRef.current ) { // What: Done Increase Branch. Why: Only a genuine rise in donCouNum should trigger the cascade cue, never a drop (an uncheck) or a no-op re-render. How: This compares the fresh donCouNum against preDonRef's own remembered prior value.
 
 
-			const curIndNum = donCouNum - 1; // What: Current Index Number. Why: The freshly-lit dash is always the one at this position. How: This is one less than the new donCouNum.
+			const curIndNum = donCouNum - 1; // What: Current Index Number. Why: The dash flagged as fresh is the last one lit. How: This is one less than the new donCouNum.
 
 
 			setFreIndNum( curIndNum ); // What: Fresh Index Set. Why: The dash-row map below needs to know which single dash to flag as freshly lit. How: This publishes curIndNum into freIndNum.
