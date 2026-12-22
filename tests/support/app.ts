@@ -119,7 +119,7 @@ const addIteFun = async ( curPagObj : Page, scoLocObj : Locator | Page, addHooSt
  * @summary
  * Adds a reminder through the Today tab's quick-add form the way a person
  * does: it presses the add button in the Reminders header, types the name,
- * and presses "Save". It expects the Today tab open, and returns once the
+ * and presses "Add". It expects the Today tab open, and returns once the
  * click lands, without waiting for the reminder to be saved.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -127,7 +127,7 @@ const addIteFun = async ( curPagObj : Page, scoLocObj : Locator | Page, addHooSt
  * @param curPagObj - Current Page Object: The page running the app.
  * @param remNamStr - Reminder Name String: The name to give the reminder.
  *
- * @returns A promise that settles once "Save" is clicked, with no value.
+ * @returns A promise that settles once "Add" is clicked, with no value.
  *
  * @example
  * ```ts
