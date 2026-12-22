@@ -8,7 +8,7 @@ import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Funct
 import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: The Today item editor opens from an entry card. How: This selects the day's cards.
-import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the result is announced, and, where its control goes away, when focus lands where it should. How: This asserts on what each check reads.
+import { expect      } from '@playwright/test';      // What: Expect. Why: The checks assert what each result announces, and many also assert where focus lands. How: This asserts on what each check reads.
 import { fakInsFun   } from '../support/app.ts';     // What: Fake Install Function. Why: The install results need the browser's install offer faked. How: This fires the install event with an outcome.
 import { fakPerFun   } from '../support/app.ts';     // What: Fake Persistence Function. Why: The protect results need the browser's persistence request faked. How: This registers a fake that answers the request.
 import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
@@ -40,12 +40,12 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  *
  * @summary
  * Checks that the app's forms and buttons tell screen reader users what
- * happened once they're used, in whichever engine the project runs. The
- * shared live region starts out in the page and empty, each form's own
- * regions start out the same way, and each kind of result fills its region
- * or the shared one, and moves focus to what replaces the control it came
- * from where that control goes away, such as a failed send putting the
- * fallback note in the alert region and handing focus back to "Send".
+ * happened once they're used, in whichever engine the project runs. The shared
+ * live region starts out in the page and empty, each form's own regions start
+ * out the same way, and each kind of result fills its region or the shared
+ * one. Many results also check that focus lands on what replaces the control
+ * it came from, such as a failed send putting the fallback note in the alert
+ * region and handing focus back to "Send".
  * Adapted from TechGeek.support's own.
  *
  * Sections:
