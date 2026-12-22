@@ -34,11 +34,10 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  * today.spec.ts = Today Spec
  *
  * @summary
- * Drives the Today tab's controls on real data and checks each one both ways:
- * the saved state in IndexedDB changed as it should, and the animation tied to
- * it played, such as checking a card off pulsing the progress ring and
- * checking it again undoing it. Every flow also fails on any page or console
- * error.
+ * Drives the Today tab's controls on real data and checks what each one does,
+ * such as the saved state in IndexedDB changing and the animation tied to it
+ * playing, as when checking a card off pulses the progress ring and checking
+ * it again undoes it. Every flow also fails on any page or console error.
  *
  * Sections:
  *  - Constants
