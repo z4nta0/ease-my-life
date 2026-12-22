@@ -516,7 +516,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 				() => addButRef.current,                                                                                      // What: Add Button Lookup. Why: The "Add New Picker" button opens the form from this tab. How: This returns the button while it is mounted.
-				() => document.querySelector< HTMLElement >( '[data-element-name-hook~="picTabBut"][data-tab-select-active]' ), // What: Selected Tab Lookup. Why: A form opened from the empty-state card has no add button of its own to return to, though the selected picker's tab shows. How: This finds the tab marked selected.
+				() => document.querySelector< HTMLElement >( '[data-element-name-hook~="picTabBut"][data-tab-select-active]' ), // What: Selected Tab Lookup. Why: While tutorials are in progress the add tab is a disabled tip with no button to return to, so focus goes to the selected picker's tab when one shows. How: This finds the tab marked selected.
 				() => document.querySelector< HTMLElement >( '[data-element-name-hook~="picTitHea"]' )                          // What: Heading Lookup. Why: A last choice keeps focus on the page's content. How: This finds the picker view's heading.
 
 
