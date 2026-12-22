@@ -1543,7 +1543,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 	},
 
-	{ // What: Reset Confirm Desktop State. Why: Pressing "Reset all data" swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 1,280px and presses the row's "Reset".
+	{ // What: Reset Confirm Desktop State. Why: Pressing "Reset" in the "Reset all data" row swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 1,280px and presses the row's "Reset".
 
 
 		actFun : opeResFun,
@@ -1556,7 +1556,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 	},
 
-	{ // What: Reset Confirm Phone State. Why: Pressing "Reset all data" swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 375px and presses the row's "Reset".
+	{ // What: Reset Confirm Phone State. Why: Pressing "Reset" in the "Reset all data" row swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 375px and presses the row's "Reset".
 
 
 		actFun : opeResFun,
