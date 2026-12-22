@@ -398,7 +398,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone: "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The selStr comes from EDI_HEL_OBJ.itemFoot, the shared item.
 
 
 		...EDI_HEL_OBJ.itemFoot // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
