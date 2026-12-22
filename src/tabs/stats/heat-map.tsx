@@ -317,7 +317,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 
 
-							const heaTexStr = isaRemBoo // What: Head Text String. Why: The tooltip's own first line differs in shape between a Reminders day and a pick day. How: This phrases either a "done" count or a "done/total" fraction.
+							const heaTexStr = isaRemBoo // What: Heat Text String. Why: The tooltip's own first line differs in shape between a Reminders day and a pick day. How: This phrases either a "done" count or a "done/total" fraction.
 								? `${ dayCurObj.datStr } · ${ dayCurObj.donNum } done`                   // What: Reminders Head Branch. Why: A reminder day has no separate total. How: This shows the done count.
 								: `${ dayCurObj.datStr } · ${ dayCurObj.donNum }/${ dayCurObj.totNum }`; // What: Picks Head Branch. Why: A pick day has a real total. How: This shows done over total.
 

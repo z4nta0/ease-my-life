@@ -61,7 +61,7 @@
 }
 
 .hetCelIta,
-.hetCelBut { /* What: Heat Cell Italic And Button. Why: Each day is a small square tinted by how much got done. How: This draws a rounded square on the faint track color, and eases its press and focus ring. */
+.hetCelBut { /* What: Heat Cell Italic And Button. Why: Each cell, a day in the grid or a sample in the legend, is a small square tinted by how much got done. How: This draws a rounded square on the faint track color, and eases its press and focus ring. */
 
 
 	aspect-ratio  : 1;
