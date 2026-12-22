@@ -53,11 +53,10 @@ let insCapObj : BipEveTyp | null = null; // What: Install Captured Object. Why: 
  * beforeinstallprompt is never coming. There is no synchronous way to
  * ask a browser "do you support installing?"; the only real signal is
  * the event actually firing, so its absence has to be inferred from a
- * grace period instead. Chromium also needs its own criteria met first
- * (served over HTTPS, manifest parsed, service worker activated),
- * which is why proSupFun waits on serviceWorker.ready before starting
- * that clock, rather than declaring the browser incapable while the
- * service worker is still installing.
+ * grace period instead. Chromium also needs its own install criteria met
+ * first, which is why proSupFun waits on serviceWorker.ready before
+ * starting that clock, rather than declaring the browser incapable while
+ * the service worker is still installing.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

@@ -756,9 +756,9 @@ function logAutFun () : void { logSusBoo = false; } // What: Log Authoritative B
  * @summary
  * Decides whether the localStorage copy is newer than IndexedDB's, and if so
  * builds the state to boot from. Both copies carry a __savedAt stamp, and the
- * mirror can end up newer in two ways: a whole session ran on localStorage
- * because IndexedDB hung at boot, or the async IndexedDB write fired as the
- * tab hid never finished. Before this check, IndexedDB always won, so every
+ * mirror can end up newer when a session ran on localStorage, such as when
+ * IndexedDB hung at boot, or when the async IndexedDB write fired as the tab
+ * hid never finished. Before this check, IndexedDB always won, so every
  * change in such a session (custom holidays included) was silently rolled
  * back on the next launch and then overwritten in the mirror too.
  *

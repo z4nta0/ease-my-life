@@ -21,9 +21,9 @@ import type { TouSteTyp } from './tour-runner.tsx'; // What: Tour Step Type. Why
  * @summary
  * The steps of each page mini-tour: buiTs1Fun builds the shared Step 1 that
  * points at a page's own nav tab, and buiTesFun builds the rest of a page's
- * tour from its own target catalog (DAT_TAR_OBJ, PIC_TAR_OBJ, SET_TAR_OBJ,
- * STA_TAR_OBJ, TOD_TAR_OBJ). canRenFun and forNamFun guard the Today tour's
- * own group-rename step, tracking the group's real name in pgtNamStr.
+ * tour from its own target catalog (the Pickers page's PIC_TAR_OBJ, say).
+ * canRenFun and forNamFun guard the Today tour's own group-rename step,
+ * tracking the group's real name in pgtNamStr.
  *
  * Sections:
  *  - Constants
