@@ -1023,7 +1023,7 @@
 
 
 }
-.pooSenBut:hover { /* What: Hovered Pool Send Button. Why: The button should respond to the pointer. How: This tints it in the accent. */
+.pooSenBut:where( :not( :disabled ) ):hover { /* What: Hovered Pool Send Button. Why: The button should respond to the pointer, but a disabled one takes no hover. How: This tints an enabled button in the accent, with :where keeping the rule's specificity the same as :hover alone. */
 
 
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
@@ -1081,10 +1081,17 @@
 
 
 }
-.pooSenBut:active { /* What: Pressed Pool Send Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.pooSenBut:where( :not( :disabled ) ):active { /* What: Pressed Pool Send Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+.pooSenBut:disabled { /* What: Disabled Pool Send Button. Why: An unavailable action should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
 
 
 }
@@ -1176,7 +1183,7 @@
 
 
 }
-.pooEdiBut:hover { /* What: Hovered Pool Edit Button. Why: The button should respond to the pointer. How: This tints it in the accent. */
+.pooEdiBut:where( :not( :disabled ) ):hover { /* What: Hovered Pool Edit Button. Why: The button should respond to the pointer, but a disabled one takes no hover. How: This tints an enabled button in the accent, with :where keeping the rule's specificity the same as :hover alone. */
 
 
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
@@ -1198,10 +1205,17 @@
 
 
 }
-.pooEdiBut:active { /* What: Pressed Pool Edit Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.pooEdiBut:where( :not( :disabled ) ):active { /* What: Pressed Pool Edit Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+.pooEdiBut:disabled { /* What: Disabled Pool Edit Button. Why: An unavailable action should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
 
 
 }
@@ -1240,7 +1254,7 @@
 
 
 }
-.pooDelBut:hover { /* What: Hovered Pool Delete Button. Why: The button should warn before it's pressed. How: This tints it in the danger color. */
+.pooDelBut:where( :not( :disabled ) ):hover { /* What: Hovered Pool Delete Button. Why: The button should warn before it's pressed, but a disabled one takes no hover. How: This tints an enabled button in the danger color, with :where keeping the rule's specificity the same as :hover alone. */
 
 
 	background   : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
@@ -1271,10 +1285,17 @@
 
 
 }
-.pooDelBut:active { /* What: Pressed Pool Delete Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.pooDelBut:where( :not( :disabled ) ):active { /* What: Pressed Pool Delete Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+.pooDelBut:disabled { /* What: Disabled Pool Delete Button. Why: An unavailable action should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
 
 
 }
@@ -1334,7 +1355,7 @@
 
 
 }
-.iteAddBut:hover { /* What: Hovered Item Add Button. Why: The button should respond to the pointer. How: This tints it in the accent. */
+.iteAddBut:where( :not( :disabled ) ):hover { /* What: Hovered Item Add Button. Why: The button should respond to the pointer, but a disabled one takes no hover. How: This tints an enabled button in the accent, with :where keeping the rule's specificity the same as :hover alone. */
 
 
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
@@ -1356,10 +1377,17 @@
 
 
 }
-.iteAddBut:active { /* What: Pressed Item Add Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.iteAddBut:where( :not( :disabled ) ):active { /* What: Pressed Item Add Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+.iteAddBut:disabled { /* What: Disabled Item Add Button. Why: An unavailable action should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
 
 
 }
