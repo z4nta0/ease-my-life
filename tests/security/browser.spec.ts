@@ -194,6 +194,16 @@ test( 'an unknown address loads the app and is replaced by the root', async ( { 
 	// #endregion Address And Policy Checks
 
 
+
+	// #region Replaced Address Check
+
+	await curPagObj.goBack(); // What: Back Navigation Call. Why: A replaced address leaves no entry for back to return to. How: This steps back one history entry.
+
+	expect( curPagObj.url(), 'back never returns to the mistyped address' ).not.toContain( 'no-such-page' ); // What: Replaced Address Assertion. Why: A pushed address would still be one step back. How: This checks the address after going back isn't the unknown path.
+
+	// #endregion Replaced Address Check
+
+
 } );
 
 
