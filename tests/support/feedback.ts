@@ -231,9 +231,10 @@ function chaValFun ( proNamStr : string, froValStr : string, tarValStr : string 
  * The comparison the snap and motion probes share: walks two snapshots of the
  * same element, taken before and after a change, and finds each probed
  * property that changed on the element or anything inside it while the later
- * snapshot's duration for it passes the given test. A property that does so on
- * several inner elements is one problem, naming the first part it did so on.
- * Each problem is worded by the message function it's given.
+ * snapshot's duration for it is one the given test marks as a problem. A
+ * property that does so on several inner elements is one problem, naming the
+ * first part it did so on. Each problem is worded by the message function
+ * it's given.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -247,7 +248,8 @@ function chaValFun ( proNamStr : string, froValStr : string, tarValStr : string 
  *                    property's name and the label of the part it first
  *                    changed on.
  *
- * @returns One problem per changed property that fails the duration test.
+ * @returns One problem per changed property whose later duration the test
+ *          marks as a problem.
  *
  * @example
  * ```ts
@@ -274,7 +276,7 @@ function chaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr
 
 
 
-		for ( const [ proIndNum, proNamStr ] of proNamArr.entries() ) if ( chaValFun( proNamStr, froCurObj.valArr[ proIndNum ], tarCurObj.valArr[ proIndNum ] ) && durChkFun( tarCurObj.durArr[ proIndNum ] ) && !chaNamMap.has( proNamStr ) ) chaNamMap.set( proNamStr, tarCurObj.labStr ); // What: Property Compare Loop. Why: A property whose value changed and whose later duration fails the test is a problem. How: This records each one with the label of the first part it changed on.
+		for ( const [ proIndNum, proNamStr ] of proNamArr.entries() ) if ( chaValFun( proNamStr, froCurObj.valArr[ proIndNum ], tarCurObj.valArr[ proIndNum ] ) && durChkFun( tarCurObj.durArr[ proIndNum ] ) && !chaNamMap.has( proNamStr ) ) chaNamMap.set( proNamStr, tarCurObj.labStr ); // What: Property Compare Loop. Why: A property whose value changed and whose later duration the test flags as a problem is a problem. How: This records each one with the label of the first part it changed on.
 
 
 	}
