@@ -20,8 +20,8 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  *
  * @summary
  * The app's shared segmented control: a row of mutually exclusive option
- * buttons with a sliding thumb behind the selected one, used wherever a
- * person picks one option from a short row, such as the cadence controls.
+ * buttons with a sliding thumb behind the selected one, used to pick one
+ * option from a short row, such as the cadence controls.
  *
  * Sections:
  *  - Components

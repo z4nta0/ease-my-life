@@ -1958,7 +1958,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										const hasReaBoo = staAppObj.pickers.some( ( picCurObj ) => !ONB_SPI_ARR.includes( picCurObj.id ) ); // What: Has Real Boolean. Why: Only a real, established account (one holding at least 1 non-sample picker) needs this self-healing correction applied. How: This is true whenever any of staAppObj.pickers is not one of the seeded sample picker IDs. // Self-healing for accounts whose checklistDone and appFeaturesIntroSeen were left false by an old migration gap: an account with a real picker is past onboarding, so both are set true before the replay starts.
 
 
-										actStoObj.setOnbFun({ // What: Set Onboarding Call. Why: This is the actual reset of the tour's own onboarding flags, always clearing the core 5 and conditionally correcting the 2 self-healing ones. How: This spreads in appFeaturesIntroSeen/checklistDone only while hasReaBoo is true.
+										actStoObj.setOnbFun({ // What: Set Onboarding Call. Why: This is the actual reset of the tour's own onboarding flags, always writing the core 5 and conditionally correcting the 2 self-healing ones. How: This spreads in appFeaturesIntroSeen/checklistDone only while hasReaBoo is true.
 
 
 											appFeatures                : {},    // What: App Features. Why: Replaying should show every App Features card as unseen again. How: This resets the per-feature seen map to empty.
@@ -2076,7 +2076,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 // #region Exports
 
-export { TabSetCom }; // What: Named Export. Why: The Settings tab is this file's one public binding. How: This exports TabSetCom; every other binding in this file is private to it.
+export { TabSetCom }; // What: Named Export. Why: The Settings tab is this file's one public binding. How: This exports TabSetCom by name, and every other binding stays private to this file.
 
 // #endregion Exports
 

@@ -133,7 +133,7 @@
 
 
 }
-.butBasBut--secondary:where( :not( :disabled ) ):hover { /* What: Hovered Button Base Button Secondary. Why: An outlined button should respond to the pointer. How: This darkens its border to the muted color on an enabled button only, since a disabled one takes no hover, and :where keeps the rule's specificity the same as :hover alone. */
+.butBasBut--secondary:where( :not( :disabled ) ):hover { /* What: Hovered Button Base Button Secondary. Why: An outlined button should respond to the pointer. How: This switches its border to the muted color on an enabled button only, since a disabled one takes no hover, and :where keeps the rule's specificity the same as :hover alone. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
