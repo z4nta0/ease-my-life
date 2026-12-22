@@ -561,7 +561,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 					<CatTogCom
-						ref={ trgMapObj.setFun( conKeyFun( picCurObj.id ) ) }
+						ref={ trgMapObj.setFun( conKeyFun( picCurObj.id ) ) } // What: Reference. Why: The Controls disclosure's body hands focus back to this toggle when it closes. How: This files the toggle under the picker's Controls key in the trigger map.
 
 						colValBoo={ conColBoo }
 						disValBoo={ detConBoo }
@@ -577,7 +577,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 					<ColDisCom
 						isaInsBoo={ isaDraBoo }
 						open={ !conColBoo }
-						trgEleFun={ trgMapObj.getFun( conKeyFun( picCurObj.id ) ) }
+						trgEleFun={ trgMapObj.getFun( conKeyFun( picCurObj.id ) ) } // What: Trigger Element Function. Why: A closing Controls disclosure that holds focus hands it to the toggle that opened it. How: This looks up the toggle filed under the Controls key.
 					>{ /* What: Collapse Disclosure Component. Why: PicConCom only needs to exist while the Controls disclosure is actually open. How: This opens per !conColBoo. */ }
 
 
@@ -632,7 +632,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 							<RowAddCom
-								addButRef={ trgMapObj.setFun( picCurObj.id + ':add' ) }
+								addButRef={ trgMapObj.setFun( picCurObj.id + ':add' ) } // What: Add Button Reference. Why: A closing item editor hands focus back to the add button. How: This files the add button under this picker's ':add' key in the trigger map.
 								addLabStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
 								disValBoo={ detAddBoo }
 								touDisBoo
@@ -705,7 +705,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 											inpPlaStr='Vacuum'
 											inpValStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 											isaEdiBoo={ iteOpeBoo }
-											rowButRef={ trgMapObj.setFun( iteCurObj.id ) }
+											rowButRef={ trgMapObj.setFun( iteCurObj.id ) } // What: Row Button Reference. Why: A closing item row hands focus back to its button. How: This files the row's button under the item's ID in the trigger map.
 											rowNamStr={ iteCurObj.name }
 											rowSumEle={ rowSumStr } // What: Row Summary Element. Why: The closed row's meta line summarizes the item's state. How: This passes rowSumStr.
 											selNewFun={ () => newIteRef.current === iteCurObj.id } // What: Select New Function. Why: A brand-new item opens with a default name that typing should replace outright, while an existing item's name is edited in place. How: This is true only for the not-yet-kept new item, read when the input first takes focus.
@@ -738,7 +738,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 										<ColDisCom
 											open={ iteOpeBoo }
-											trgEleFun={ trgMapObj.getFun( iteCurObj.id ) }
+											trgEleFun={ trgMapObj.getFun( iteCurObj.id ) } // What: Trigger Element Function. Why: A closing item editor that holds focus hands it to the button that opened it. How: This looks up the row's button filed under the item's ID.
 										>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open. How: This opens only while iteOpeBoo is true. */ }
 
 
