@@ -44,6 +44,8 @@ const APP_KEY_ARR = [ // What: App Key Array. Why: Every key the app writes is d
 
 	'easemylife.idbboots',         // What: IndexedDB Boots Key. Why: The boot sweep counts clean IndexedDB boots. How: This holds the count.
 	'easemylife.mirrorat',         // What: Mirror At Key. Why: The app compares the mirror's age with IndexedDB's. How: This holds when the mirror was written.
+	'easemylife.notifiedday',      // What: Notified Day Key. Why: A notification fires once a day. How: This holds the last local day one fired.
+	'easemylife.notifyasked',      // What: Notify Asked Key. Why: The app asks for notification permission only once. How: This records whether it asked.
 	'easemylife.persistasked',     // What: Persist Asked Key. Why: The app asks for persistent storage only once. How: This records that it asked.
 	'easemylife.signedin',         // What: Signed In Key. Why: Firebase loads at launch only on a device that signed in. How: This holds a flag, never a token.
 	'easemylife.signinemail',      // What: Sign-In Email Key. Why: An emailed link finishes in the browser that asked for it. How: This holds the address until the link is used.
