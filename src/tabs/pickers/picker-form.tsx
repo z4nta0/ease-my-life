@@ -8,6 +8,7 @@ import React     from 'react';                    // What: React. Why: PicForCom
 
 
 import { aniEndFun    } from './pool-row-parts.tsx';              // What: Animation End Function. Why: A pool row's slide-in and removal both finish on its own animation end. How: This is called from the row's animation end handler with the insert and removal state.
+import { annStaFun    } from '../../ui/announce.ts';              // What: Announce Status Function. Why: A saved item's editor closes with the focused button, so the result must be announced to screen reader users. How: This is called once the item saves.
 import { ButBasCom    } from '../../ui/button.tsx';               // What: Button Base Component. Why: The form's footer and confirm actions need consistently-styled controls. How: This is rendered for each of those actions.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';             // What: Cadence Namespace Object. Why: This is the namespace of pure functions this file uses to normalize and edit a picker's own cadence. How: This is called for its cadence helpers, such as norCadFun, throughout PicForCom.
 import { CadConCom    } from '../../ui/cadence-control.tsx';      // What: Cadence Control Component. Why: This is the shared editor for a picker's cadence settings. How: This is rendered inside PicForCom's daily-schedule block, wired to the local cadence state.
@@ -2035,12 +2036,14 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										onNamChaFun={ ( namValStr ) => draActObj.updIteFun( newIteObj.id, { name : namValStr } ) }
 										onNamCmtFun={ ( namValStr ) => draActObj.renIteFun( newIteObj.id, namValStr ) } // What: On Name Commit Function. Why: Leaving the name field commits a tidied name. How: This renames the draft item to the trimmed name.
 										onPatIteFun={ ( patIteObj ) => draActObj.updIteFun( newIteObj.id, patIteObj ) } // What: On Patch Item Function. Why: A brand-new pool item is still unsaved, since "Cancel" removes it from the pool, so its edits can go straight onto it. How: This merges each change into the new item through the pool's own updIteFun.
-										onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, then starts the editor's closing animation as a save.
+										onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, starts the editor's closing animation as a save, then announces the save.
 
 
 											reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
 
 											setActCloStr( 'save' ); // What: Save Close Call. Why: A saved new item plays its closing animation, then becomes a row. How: This sets actCloStr to 'save'.
+
+											annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
 
 										} }

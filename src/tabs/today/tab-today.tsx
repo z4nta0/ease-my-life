@@ -7,6 +7,7 @@ import cssModObj from './tab-today.module.css'; // What: CSS Module Object. Why:
 import React     from 'react';                  // What: React. Why: This is the UI library every component in this file is built on. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
+import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A saved item's editor closes with the focused button, so the result must be announced to screen reader users. How: This is called once the item saves.
 import { APP_FEA_ARR  } from '../../onboarding/app-features.tsx';   // What: App Feature Array. Why: This is the fixed catalog of App Features tutorial cards rendered once the checklist concludes. How: This is mapped over to render one AppFeaCom per entry and to compute the section's own done/total counts.
 import { AppFeaCom    } from './app-feature-card.tsx';              // What: App Feature Component. Why: Each app feature gets a launcher card in the App Features group. How: This is rendered once per feature.
 import { BacFloCom    } from '../../ui/bg-flourish.tsx';            // What: Background Flourish Component. Why: The decorative background glyphs render behind Today's own centered column too, same as every other tab. How: This is passed Today's own body ref and the fixed 'today' tab ID.
@@ -4876,12 +4877,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 																		onCanEdiFun={ () => setActEdiStr( relEdiFun( `item:${ entRcdObj.eid }` ) ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
 																		onDelIteFun={ () => hanDelFun( entRcdObj.eid, curIteObj.id ) }
 																		onPatIteFun={ patDraFun }
-																		onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then clears actEdiStr when it still points at this row.
+																		onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, clears actEdiStr when it still points at this row, then announces the save.
 
 
 																			cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
 
 																			setActEdiStr( relEdiFun( `item:${ entRcdObj.eid }` ) ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This clears actEdiStr when it still points at this row.
+
+																			annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
 
 																		} }

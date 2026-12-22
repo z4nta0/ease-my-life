@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { annStaFun } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes with the focused button, so the result must be announced to screen reader users. How: This is called once the item saves.
 import { ButBasCom } from '../../ui/button.tsx';       // What: Button Base Component. Why: The delete confirm's "Cancel" and "Delete" actions are buttons. How: This renders each with its own kind and size.
 import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the next row's candidates and takes the first usable one.
 import { IcoSvgCom } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The edit and delete actions each carry a glyph. How: This renders the pencil and the trash.
@@ -362,7 +363,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 				} }
 				onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
 				onPatIteFun={ patDraFun }
-				onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
+				onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, starts the editor's closing animation, then announces the save.
 
 
 					cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
@@ -370,6 +371,8 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 					reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
 
 					setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+
+					annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
 
 				} }

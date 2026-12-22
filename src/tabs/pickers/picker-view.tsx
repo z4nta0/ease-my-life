@@ -1724,12 +1724,14 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								onNamChaFun={ ( namValStr ) => patNewFun( { name : namValStr } ) }
 								onNamCmtFun={ ( namValStr ) => patNewFun( { name : namValStr } ) } // What: On Name Commit Function. Why: Leaving the name field commits its final name. How: This writes the committed name into the draft through patNewFun.
 								onPatIteFun={ patNewFun }
-								onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, then starts the editor's closing animation as a save.
+								onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, starts the editor's closing animation as a save, then announces the save.
 
 
 									reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
 
 									setNewCloStr( 'save' ); // What: Save Close Call. Why: A saved new item plays its closing animation, then becomes a row. How: This sets newCloStr to 'save'.
+
+									annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
 
 								} }

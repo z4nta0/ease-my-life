@@ -7,6 +7,7 @@ import { addIteFun   } from '../support/app.ts';     // What: Add Items Function
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
+import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: The Today item editor opens from an entry card. How: This selects the day's cards.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
 import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
@@ -58,10 +59,11 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 // #region Constants
 
-const ADD_LOC_STR = '[class*="todLisDiv"] > [role="status"]'; // What: Added Locator String. Why: The reminder form's note sits in its own classless region at the top of the Reminders list. How: This matches that status region by its place in the list.
-const ALE_LOC_STR = '[class*="supAleSpa"]';                   // What: Alert Locator String. Why: The tab holds other alert and status regions, so the form's own is found by its class. How: This matches the alert region's module class, which the dev server keeps in the hashed name.
-const LIV_LOC_STR = '.livRegDiv';                             // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
-const STA_LOC_STR = '[class*="senStaSpa"]';                   // What: Status Locator String. Why: The sent note's region sits in the support row, beside the tab's other status regions. How: This matches its module class.
+const ADD_LOC_STR = '[class*="todLisDiv"] > [role="status"]';                      // What: Added Locator String. Why: The reminder form's note sits in its own classless region at the top of the Reminders list. How: This matches that status region by its place in the list.
+const ALE_LOC_STR = '[class*="supAleSpa"]';                                        // What: Alert Locator String. Why: The tab holds other alert and status regions, so the form's own is found by its class. How: This matches the alert region's module class, which the dev server keeps in the hashed name.
+const LIV_LOC_STR = '.livRegDiv';                                                  // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
+const POO_EDI_STR = '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]'; // What: Pool Edit String. Why: A pool row's edit button carries only an accessible name starting with "Edit". How: This matches the pool's "Edit" buttons by that name.
+const STA_LOC_STR = '[class*="senStaSpa"]';                                        // What: Status Locator String. Why: The sent note's region sits in the support row, beside the tab's other status regions. How: This matches its module class.
 
 // #endregion Constants
 
@@ -623,6 +625,80 @@ test( 'a saved Today reminder is announced and focus returns to its "Edit" butto
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
 	await expect( ediButLoc ).toBeFocused();                                          // What: Edit Focus Assertion. Why: The editor left the page, so focus returns to the button that opened it. How: This checks the card's "Edit" button holds it.
+
+
+} );
+
+
+
+test( 'a saved Pickers tab pool item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Pool Item Saved Test. Why: "Save" closes the pool row's editor with the focused button, so the result has to be announced. How: This opens the first pool item's editor and presses its "Save", then checks the shared region.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pool lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	await curPagObj.locator( POO_EDI_STR ).first().click();                             // What: Editor Open Call. Why: The editor holds the "Save". How: This opens the first pool item's editor.
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: This is the commit under test. How: This presses "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a saved new Pickers tab pool item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: New Pool Item Saved Test. Why: "Save" closes a new item's editor with the focused button, so the result has to be announced. How: This adds an item to the pool and presses its "Save", then checks the shared region.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pool lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click();                             // What: Item Add Call. Why: A new item starts from the add button. How: This opens a new row.
+	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Announced New Item' ); // What: Item Name Call. Why: A new item needs a name. How: This types it.
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click();                      // What: Item Save Call. Why: This is the commit under test. How: This presses "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( "a saved new item in the picker form's pool is announced through the shared live region", async ( { page : curPagObj } ) => { // What: Form Item Saved Test. Why: "Save" closes a new item's editor in the create form with the focused button, so the result has to be announced. How: This opens the create form's items step, adds an item, and checks the shared region.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click();                                // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
+	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' );                                   // What: Name Fill Call. Why: The form needs a name before the items step. How: This types it.
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: The form needs a group before the items step. How: This picks the first group.
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: The form needs a mode before the items step. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
+
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Announced Form Item' ] ); // What: Item Add Call. Why: The saved item is what gets announced. How: This adds it through the form's row and presses its "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a saved Today item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Today Item Saved Test. Why: "Save" closes the card's item editor with the focused button, so the result has to be announced. How: This opens the first editable card's item editor and presses its "Save", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The day's cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+
+	await curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( '[aria-label="Edit"]' ) } ).first().locator( '[aria-label="Edit"]' ).click(); // What: Editor Open Call. Why: The editor holds the "Save". How: This opens the first editable card's item editor.
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click();                                                                     // What: Save Click Call. Why: This is the commit under test. How: This presses "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
 
 
 } );
