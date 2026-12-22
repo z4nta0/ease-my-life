@@ -797,6 +797,34 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
+	// #region jumSecFun
+
+	/**
+	 * jumSecFun = Jump Section Function
+	 *
+	 * @summary
+	 * Jumps to one of the Settings sections from its rail link. It marks the
+	 * section active at once and flags scroll-spy to stand down, scrolls the
+	 * shared main scroller (or the window when there is none) so the section
+	 * sits below the sticky offset, and clears the flag 620ms later. The first
+	 * section scrolls to the very top, so the tab's own header shows too, an
+	 * unregistered section is ignored, and the scroll jumps instead of
+	 * animating under reduced motion.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param secIdeStr - Section Identifier String: The ID of the section to
+	 *                    jump to.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * jumSecFun('daily') // => void
+	 * ```
+	 *
+	*/
+
 	const jumSecFun = ( secIdeStr : string ) => { // What: Jump Section Function. Why: Clicking a rail link should scroll straight to that section and mark it active immediately, rather than waiting on the scroll-spy to catch up. How: This marks the target active, then scrolls the right container to the right offset.
 
 
@@ -870,6 +898,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	};
+
+	// #endregion jumSecFun
 
 	// #endregion Scroll-Spy And Jump-To
 
@@ -970,6 +1000,31 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
+	// #region perSetFun
+
+	/**
+	 * perSetFun = Permission Set Function
+	 *
+	 * @summary
+	 * Refreshes the notify-me row once a notification prompt has settled. It
+	 * reads the browser's current permission, stores it in notPerStr, and
+	 * announces a grant or a block when the answer differs from what the row
+	 * already showed, staying silent for a dismissed prompt or an answer given
+	 * earlier. It does nothing where notifications are unsupported.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * perSetFun() // => void
+	 * ```
+	 *
+	*/
+
 	const perSetFun = () => { // What: Permission Set Function. Why: A settled prompt has to reach screen reader users too, since the "Enable" button or the chip that replaces it is the only other sign. How: This reads the permission, stores it in notPerStr, and announces a grant or a block when it changed, staying silent for a dismissed prompt or an answer given earlier.
 
 
@@ -994,6 +1049,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	};
+
+	// #endregion perSetFun
 
 
 
