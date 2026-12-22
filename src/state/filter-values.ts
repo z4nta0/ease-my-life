@@ -17,11 +17,10 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * filter-values.ts = Filter Values
  *
  * @summary
- * The distinct groups and modes a list of pickers actually uses, which the
- * Group and Type filter rows of the Data, Pickers, and Stats tabs offer as
- * pills and the picker form offers as chips, and how many of those pickers
- * are visible, which the "All" pill of those rows counts. A hidden picker adds
- * to none of them.
+ * The distinct groups and modes a list of pickers actually uses, which a
+ * filter row offers as pills and a form offers as chips, and how many of
+ * those pickers are visible, which a filter row's "All" pill counts. A hidden
+ * picker adds to none of them.
  *
  * Sections:
  *  - Helpers
