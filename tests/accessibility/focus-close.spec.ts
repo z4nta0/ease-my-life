@@ -18,6 +18,8 @@ import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
 import { opeTabFun   } from '../support/app.ts';    // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
+import { SCA_WID_ARR } from '../support/app.ts';    // What: Scan Width Array. Why: Edit Mode's buttons are checked at a phone and a desktop width, where a different opener shows. How: This lists the two widths.
+import { sizPagFun   } from '../support/app.ts';    // What: Size Page Function. Why: Each width is set before the app loads. How: This sizes the viewport.
 import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
 
@@ -885,6 +887,46 @@ test( 'a Pickers tab pool row delete confirm hands focus to the next row', async
 
 	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ) ).toHaveCount( 0 ); // What: Row Gone Assertion. Why: The row must be gone before focus is read. How: This checks its "Delete" no longer shows.
 	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ secLabStr }"]` ) ).toBeFocused();    // What: Next Focus Assertion. Why: The removed row took its confirm with it, so focus lands on the next row's "Delete". How: This checks that button holds it.
+
+
+} );
+
+
+
+test( 'closing Edit Mode from its banner or footer buttons hands focus to the Edit Mode opener', async ( { page : curPagObj } ) => { // What: Edit Mode Close Focus Test. Why: "Cancel" and "Done" leave the page with Edit Mode, and focus must not fall to the page. How: At a phone and a desktop width, this opens Edit Mode, presses each of the banner's and footer's buttons from the keyboard, and checks the opener that shows at that width holds focus.
+
+
+	for ( const vieWidNum of SCA_WID_ARR ) { // What: Width Loop. Why: A different opener shows at each width, the footer's at a phone width and the rail's at a desktop one. How: This runs the checks at each width.
+
+
+		await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: The width decides which opener is drawn. How: This sizes the viewport before the app loads.
+
+		await opeTabFun( curPagObj, 'today' ); // What: Today Tab Open Call. Why: Edit Mode lives there. How: This loads the backup, opens the app, and switches to the Today tab.
+
+
+		const opeButLoc = curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must return to the opener drawn at this width. How: This finds the rail's toggle or the footer's button, whichever shows.
+
+
+		for ( const scoHooStr of [ 'ediBanSpa', 'ediActDiv' ] ) for ( const butNamStr of [ 'Done', 'Cancel' ] ) { // What: Button Loop. Why: The banner and the footer each carry both buttons. How: This presses each pair's button once.
+
+
+			const edoButLoc = curPagObj.locator( `[data-element-name-hook~="${ scoHooStr }"]` ).getByRole( 'button', { exact : true, name : butNamStr } ); // What: Edit Mode Button Locator. Why: This is the button under test. How: This finds it inside the banner's or the footer's own row.
+
+
+			await opeButLoc.focus();                   // What: Opener Focus Call. Why: A keyboard user reaches the opener by Tab. How: This focuses it.
+			await curPagObj.keyboard.press( 'Enter' ); // What: Edit Mode Open Call. Why: The pair shows only while Edit Mode is on. How: This presses Enter on it.
+
+			await edoButLoc.focus();                   // What: Button Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+			await curPagObj.keyboard.press( 'Enter' ); // What: Button Press Call. Why: This is the close under test. How: This presses Enter on it.
+
+			await expect( edoButLoc ).toHaveCount( 0 ); // What: Button Gone Assertion. Why: The button must be gone before focus is read. How: This checks it no longer shows.
+			await expect( opeButLoc ).toBeFocused();    // What: Opener Focus Assertion. Why: The button left the page, so focus returns to the opener. How: This checks the opener holds it.
+
+
+		}
+
+
+	}
 
 
 } );

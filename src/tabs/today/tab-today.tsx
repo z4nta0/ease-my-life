@@ -59,6 +59,7 @@ import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tas
 import { TOD_HEL_ARR  } from '../../help/today-catalog.tsx';        // What: Today Help Array. Why: Help mode needs this tab's own catalog of coach-mark targets. How: This is passed straight to HelOveCom.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: The rendered tip/reserved-space fields the tour bus publishes need to be read reactively, not just written to. How: This is called to subscribe to the same bus emlTouObj writes onto.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: Closing Edit Mode removes the focused "Cancel" or "Done" button, and focus must land on the control that opens Edit Mode instead of falling to the page. How: This is called once in TabTodCom to get the request function that names where focus goes.
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
 
 
@@ -105,6 +106,37 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
 
 
 // #region Helpers
+
+// #region ediOpeFun
+
+/**
+ * ediOpeFun = Edit Opener Function
+ *
+ * @summary
+ * Finds the control that opens Edit Mode where the page shows one: the
+ * rail's toggle or the footer's "Edit Mode" button, whichever is drawn and
+ * enabled at the current width. It returns null while neither is, such as
+ * the moment the footer's button is still mounting. It is the lookup a focus
+ * request takes as its target, so it runs again on later renders.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The drawn, enabled opener, or null.
+ *
+ * @example
+ * ```ts
+ * ediOpeFun() // => HTMLElement | null
+ * ```
+ *
+*/
+
+const ediOpeFun = () : HTMLElement | null => [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ) ].find( ( curOpeEle ) => curOpeEle.getClientRects().length > 0 && !curOpeEle.matches( ':disabled' ) ) ?? null; // What: Edit Opener Function. Why: Only one of the two openers is drawn at a width, and the hidden one cannot take focus. How: This keeps the first opener with a box on the page that is not disabled.
+
+// #endregion ediOpeFun
+
+
 
 // #region feaDonFun
 
@@ -2405,6 +2437,50 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A closing control names the control that takes focus next. How: This is the function useFocHanFun returns, which focuses the named control once it is mounted.
+
+
+
+	// #region cloEdiFun
+
+	/**
+	 * cloEdiFun = Close Edit Function
+	 *
+	 * @summary
+	 * Closes Edit Mode from one of its own "Cancel" or "Done" buttons. The
+	 * pressed button leaves the page with the mode, so it first asks for focus
+	 * on the control that opens Edit Mode, then closes the mode through
+	 * cloModFun. Escape closes through cloModFun alone and keeps its focus
+	 * where it was.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param cmtEdiBoo - Commit Edit Boolean: True keeps every drag made this
+	 *                    session, false discards them.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * cloEdiFun(true) // => void
+	 * ```
+	 *
+	*/
+
+	const cloEdiFun = ( cmtEdiBoo : boolean ) => { // What: Close Edit Function. Why: The banner's and footer's "Cancel" and "Done" buttons vanish with Edit Mode, and focus must not fall to the page. How: This asks for focus on the Edit Mode opener, then calls cloModFun.
+
+
+		reqFocFun( ediOpeFun ); // What: Focus Request Call. Why: Focus would fall to the page once the pressed button unmounts. How: This asks for focus on whichever Edit Mode opener is drawn.
+
+		cloModFun( cmtEdiBoo ); // What: Close Mode Call. Why: The mode itself still has to close. How: This keeps or discards the session's drags as cmtEdiBoo says.
+
+
+	};
+
+	// #endregion cloEdiFun
+
+
+
 	// #region staReoFun
 
 	/**
@@ -4301,8 +4377,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => cloModFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloModFun restores the order snapshot.
-							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloModFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
+								onClick={ () => cloEdiFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun restores the order snapshot.
+							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloEdiFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
 
@@ -4311,8 +4387,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								kinValStr='primary'
 								sizValStr='sm'
 
-								onClick={ () => cloModFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloModFun skips the revert and keeps the new order.
-							>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloModFun(true). */ }
+								onClick={ () => cloEdiFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun skips the revert and keeps the new order.
+							>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloEdiFun(true). */ }
 
 
 						</span>
@@ -5169,8 +5245,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 										kinValStr='ghost'
 
-										onClick={ () => cloModFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloModFun restores the order snapshot.
-									>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloModFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
+										onClick={ () => cloEdiFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun restores the order snapshot.
+									>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloEdiFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
 
@@ -5178,8 +5254,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										icoNamStr='cheEle'
 										kinValStr='primary'
 
-										onClick={ () => cloModFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloModFun skips the revert and keeps the new order.
-									>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloModFun(true). */ }
+										onClick={ () => cloEdiFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun skips the revert and keeps the new order.
+									>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloEdiFun(true). */ }
 
 
 								</div>
