@@ -1169,7 +1169,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 	},
 
-	{ // What: Support Sent Desktop State. Why: A sent message closes the form and leaves a thank-you note in its place. How: This opens Settings at 1,280px, opens the form, and sends it with the server answering 200.
+	{ // What: Support Sent Desktop State. Why: A sent message closes the form and leaves a thank-you note in the Contact Support row. How: This opens Settings at 1,280px, opens the form, and sends it with the server answering 200.
 
 
 		fixBoo : true,
