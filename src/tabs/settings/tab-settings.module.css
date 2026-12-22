@@ -665,7 +665,7 @@
 
 /* #region secHeaDiv */
 
-.secHeaDiv { /* What: Section Header Div. Why: Each section opens with its kicker over a dividing line, matching the Data tab. How: This lines the kicker up in a row above a hairline. */
+.secHeaDiv { /* What: Section Header Div. Why: Each section opens with its kicker over a dividing line. How: This lines the kicker up in a row above a hairline. */
 
 
 	align-items    : center;
