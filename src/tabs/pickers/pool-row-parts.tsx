@@ -363,7 +363,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 				} }
 				onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
 				onPatIteFun={ patDraFun }
-				onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, starts the editor's closing animation, then announces the save.
+				onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, asks for focus on the item's own "Edit" button, starts the editor's closing animation, then announces the save.
 
 
 					cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
