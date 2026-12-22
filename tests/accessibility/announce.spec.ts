@@ -659,7 +659,7 @@ test( 'a skipped Today reminder is announced through the shared live region', as
 for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answer Loop. Why: A grant and a block have their own announcements. How: This declares one test per answer.
 
 
-	test( `a ${ perAnsStr } notification prompt is announced through the shared live region`, async ( { page : curPagObj } ) => { // What: Notification Answer Test. Why: Pressing "Enable" swaps the button for a chip, which a screen reader user doesn't hear. How: This fakes an undecided permission that the prompt answers, presses "Enable", and checks the shared region announces the answer.
+	test( `a ${ perAnsStr } notification prompt is announced through the shared live region`, async ( { page : curPagObj } ) => { // What: Notification Answer Test. Why: Pressing "Enable" swaps the button for a chip, which a screen reader user doesn't hear. How: This fakes an undecided permission that the prompt answers, presses "Enable", and checks the shared region announces the answer and focus lands on the row's label.
 
 
 		await curPagObj.addInitScript( ( fakAnsStr ) => { // What: Permission Fake Call. Why: The test needs a permission that starts undecided and answers the prompt on cue. How: This replaces the permission with one that starts undecided and takes the prompt's answer.
@@ -707,6 +707,7 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 		await curPagObj.getByRole( 'button', { exact : true, name : 'Enable' } ).click(); // What: Enable Click Call. Why: The press raises the prompt. How: This presses "Enable".
 
 		await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( perAnsStr === 'granted' ? 'Notifications on.' : 'Notifications are blocked for this site.' ); // What: Permission Announcement Assertion. Why: The shared region announces the answer. How: This checks it holds the note for this answer.
+		await expect( curPagObj.getByText( 'Notify me when it runs', { exact : true } ), 'focus lands on the row label' ).toBeFocused();                           // What: Label Focus Assertion. Why: The "Enable" button is gone once the permission is answered, and focus must not fall to the page. How: This checks the notify-me row's label holds focus.
 
 
 	} );

@@ -401,6 +401,107 @@ test( 'the odds stepper hands focus to its other button at a limit', async ( { p
 
 
 
+test( 'a Data tab "Fill all" or "Refill all" hands focus on once it has nothing left to fill', async ( { page : curPagObj } ) => { // What: Fill Limit Test. Why: A press that charges every item disables the focused "Fill all" or "Refill all", and focus must not fall to the page. How: This opens the first picker's Controls, presses the button from the keyboard, and checks it disables itself while focus lands on a control still in the card.
+
+
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
+	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: The first picker's card holds the button. How: This finds the first card.
+
+
+	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+
+	await picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ).click(); // What: Controls Open Call. Why: The fill row lives inside Controls. How: This presses its toggle.
+
+
+	const filButLoc = picCarLoc.getByRole( 'button', { name : /^(Fill|Refill) all$/ } ); // What: Fill Button Locator. Why: The press goes through this button. How: This finds the card's "Fill all" or "Refill all".
+
+
+	await filButLoc.focus();                   // What: Fill Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Fill Press Call. Why: The press charges every item in the draft. How: This presses Enter on it.
+
+
+	await expect( filButLoc ).toBeDisabled();                                                               // What: Fill Disabled Assertion. Why: The button has nothing left to do once every item is charged. How: This checks it is disabled.
+	await expect( picCarLoc.locator( ':focus' ), 'focus stays on a control in the card' ).toHaveCount( 1 ); // What: Focus Kept Assertion. Why: The disabled button left the Tab order, so focus lands on the nearest control still usable instead of the page. How: This checks one element inside the card holds focus.
+	await expect( picCarLoc.locator( ':focus' ), 'focus is on an enabled button' ).toBeEnabled();           // What: Focus Enabled Assertion. Why: The control that takes focus has to be one a person can use. How: This checks it is enabled.
+
+
+} );
+
+
+
+test( 'granting "Protect Data" hands focus to the label of its row', async ( { page : curPagObj } ) => { // What: Protect Data Focus Test. Why: A granted request removes the focused "Protect Data" button, and focus must not fall to the page. How: This fakes a browser that grants persistence, presses the button from the keyboard, and checks focus lands on the row's label, since no install prompt is offered.
+
+
+	await curPagObj.addInitScript( () => { // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This replaces the storage manager's persisted and persist calls with ones that share one flag, on its prototype, since WebKit ignores a property set on the instance.
+
+
+		let graBoo = false; // What: Granted Boolean. Why: The app reads the grant after asking for it. How: This starts false and turns true on the request.
+
+
+		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persisted', { configurable : true, value : () => Promise.resolve( graBoo ) } ); // What: Persisted Define Call. Why: The app reads whether persistence is granted through this call. How: This returns the flag.
+
+		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persist', { configurable : true, value : () => { graBoo = true; return Promise.resolve( true ); } } ); // What: Persist Define Call. Why: The prompt can't be answered by hand in a test. How: This grants it and resolves true.
+
+
+	} );
+
+
+
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
+
+
+	const proButLoc = curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ); // What: Protect Button Locator. Why: The press goes through this button. How: This finds it.
+
+
+	await proButLoc.focus();                   // What: Protect Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Protect Press Call. Why: The press asks for persistence. How: This presses Enter on it.
+
+
+	await expect( proButLoc ).toHaveCount( 0 );                                                     // What: Button Gone Assertion. Why: A granted request removes the button. How: This checks it no longer shows.
+	await expect( curPagObj.getByText( 'Where your data lives', { exact : true } ) ).toBeFocused(); // What: Label Focus Assertion. Why: No other button is left in the row, so focus lands on its label. How: This checks the label holds it.
+
+
+} );
+
+
+
+test( 'accepting "Install app" hands focus to "Protect Data"', async ( { page : curPagObj } ) => { // What: Install App Focus Test. Why: An accepted install removes the focused "Install app" button, and focus must not fall to the page. How: This fires a faked install prompt event, presses the button from the keyboard, and checks focus lands on "Protect Data".
+
+
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
+
+
+	await curPagObj.evaluate( () => { // What: Install Prompt Fire Call. Why: The browser offers an install only on its own cue, so the test fires the event the app listens for. How: This dispatches a beforeinstallprompt event whose prompt does nothing and whose choice resolves accepted.
+
+
+		const insEveObj = Object.assign( new Event( 'beforeinstallprompt' ), { prompt : () => Promise.resolve(), userChoice : Promise.resolve( { outcome : 'accepted', platform : 'web' } ) } ); // What: Install Event Object. Why: The app calls the event's prompt and reads its choice. How: This builds the event with both.
+
+
+		window.dispatchEvent( insEveObj ); // What: Event Dispatch Call. Why: The app captures the event to power its own button. How: This fires it on the window.
+
+
+	} );
+
+
+
+	const insButLoc = curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ); // What: Install Button Locator. Why: The press goes through this button. How: This finds it.
+	const proButLoc = curPagObj.locator( '[data-element-name-hook~="proDatBut"]' );  // What: Protect Button Locator. Why: Focus should land on it. How: This finds it.
+
+
+	await insButLoc.focus();                   // What: Install Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Install Press Call. Why: The press runs the install prompt. How: This presses Enter on it.
+
+
+	await expect( insButLoc ).toHaveCount( 0 ); // What: Button Gone Assertion. Why: An accepted install removes the button. How: This checks it no longer shows.
+	await expect( proButLoc ).toBeFocused();    // What: Protect Focus Assertion. Why: "Protect Data" is the row's other button, so focus lands there. How: This checks it holds focus.
+
+
+} );
+
+
+
 test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { page : curPagObj } ) => { // What: New Item Cancel Test. Why: A new item's "Cancel" goes with its dropped row, and focus must not fall to the page. How: This opens a picker card's Items, adds an item, presses its "Cancel" from the keyboard, and checks the "Add to" button holds focus.
 
 
@@ -753,6 +854,36 @@ test( 'cancelling the picker edit form hands focus back to "Edit"', async ( { pa
 
 	await expect( canButLoc ).toHaveCount( 0 ); // What: Form Closed Assertion. Why: The form must be gone before focus is read. How: This checks no "Cancel" shows.
 	await expect( ediButLoc ).toBeFocused();    // What: Edit Focus Assertion. Why: The form left the page, so focus returns to the button that opened it. How: This checks the button holds it.
+
+
+} );
+
+test( 'a Pickers tab pool row delete confirm hands focus to the next row', async ( { page : curPagObj } ) => { // What: Pool Delete Confirm Test. Why: The confirm's "Delete" goes with the removed row, and focus must not fall to the page. How: This opens the first pool row's delete confirm, presses "Cancel" and checks focus returns to "Delete", then confirms and checks focus lands on the next row's "Delete".
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pool lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+	const pooDelLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Delete "]' ); // What: Pool Delete Locator. Why: Each row's delete button is named for its item. How: This finds every row's "Delete" button.
+	const pooConLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Pool Cancel Locator. Why: The confirm's "Cancel" is the control the round trip passes through. How: This finds it.
+
+	const firLabStr = ( await pooDelLoc.nth( 0 ).getAttribute( 'aria-label' ) )!; // What: First Label String. Why: The first row's own button is the one pressed. How: This reads its accessible name. // What: Non-Null Note. Why: Every row's button carries a label. How: The ! tells TypeScript the attribute exists.
+	const secLabStr = ( await pooDelLoc.nth( 1 ).getAttribute( 'aria-label' ) )!; // What: Second Label String. Why: Focus lands on the row that takes the first's place. How: This reads its accessible name. // What: Non-Null Note. Why: Every row's button carries a label. How: The ! tells TypeScript the attribute exists.
+
+
+
+	await conRotFun( curPagObj, curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ), pooConLoc ); // What: Confirm Round-Trip Call. Why: Backing out of the confirm must hand focus back to "Delete". How: This presses "Delete", then "Cancel", checking focus each time.
+
+
+
+	await curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ).focus(); // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                                               // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ) ).toHaveCount( 0 ); // What: Row Gone Assertion. Why: The row must be gone before focus is read. How: This checks its "Delete" no longer shows.
+	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ secLabStr }"]` ) ).toBeFocused();    // What: Next Focus Assertion. Why: The removed row took its confirm with it, so focus lands on the next row's "Delete". How: This checks that button holds it.
 
 
 } );
