@@ -2153,7 +2153,7 @@
 
 
 .onbGenSpa,
-.genLisSpa { /* What: Onboarding Generate Span And Generate List Span. Why: A blocked action stands in as an info tip styled like the button it replaces. How: This lays out the label in a rounded pill that eases its fill, border color, text color, press, and focus ring. */
+.genLisSpa { /* What: Onboarding Generate Span And Generate List Span. Why: A blocked action stands in as an info tip styled like the button it replaces. How: This lays out the label in a rounded pill that eases its fill, border color, text color, and focus ring. */
 
 
 	align-items    : center;
@@ -2165,15 +2165,7 @@
 	height         : calc( var( --ver-rhy-p03 ) * 1rem );     /* Vertical Rhythm Base Plus 3 ~= 33.876px */
 	letter-spacing : calc( var( --cdn-pow-019-rec ) * -1em ); /* Core-Design-Number to the Power of 19 Reciprocal ~= -0.005em */
 	padding        : 0 var( --spa-hor-bas );                  /* Spacing Horizontal Base ~= 14.572px */
-	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-m02 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Duration Transition Base ~= 157.8ms */
-
-
-}
-.onbGenSpa:active:not( [aria-disabled='true'] ),
-.genLisSpa:active:not( [aria-disabled='true'] ) { /* What: Pressed Onboarding Generate Span And Generate List Span. Why: A press should register before anything else happens, except on the disabled stand-in, whose action can't run. How: This presses in slightly every one but the stand-in. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
 
 
 }
@@ -2187,13 +2179,6 @@
 	gap           : var( --spa-hor-m04 );                /* Spacing Horizontal Base Minus 4 ~= 4.732px */
 	height        : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */
 	padding       : 0 var( --spa-hor-m01 );              /* Spacing Horizontal Base Minus 1 = 11px */
-
-
-}
-.onbGenSpa:hover:not( [aria-disabled='true'] ) { /* What: Hovered Onboarding Generate Span. Why: The main action should respond to the pointer, except while it is the disabled stand-in. How: This lightens its fill slightly. */
-
-
-	background : oklch( from var( --tex-mai-col ) calc( l + 0.06 ) c h ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
 
 
 }
@@ -2324,13 +2309,6 @@
 	border               : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	color                : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
 	font-variant-numeric : tabular-nums;
-
-
-}
-.genLisSpa:hover:not( [aria-disabled='true'] ) { /* What: Hovered Generate List Span. Why: An outlined button should respond to the pointer, except while it is the disabled stand-in. How: This darkens its border. */
-
-
-	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 
 
 }

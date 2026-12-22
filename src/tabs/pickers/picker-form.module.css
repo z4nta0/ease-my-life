@@ -1652,15 +1652,6 @@
 
 
 }
-.pooDelBut[aria-disabled='true']:hover { /* What: Hovered Blocked Pool Delete Button. Why: A blocked button shouldn't react like a live one. How: This keeps its resting look. */
-
-
-	background   : none;
-	border-color : var( --bor-mai-col ); /* Border Main Color = oklch( 0.91 0.005 240 ) */
-	color        : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-
-
-}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Delete Button And Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
