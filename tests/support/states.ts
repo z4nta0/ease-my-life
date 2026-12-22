@@ -13,6 +13,7 @@ import { opeDisFun   } from './app.ts';           // What: Open Disclosure Funct
 import { opeFixFun   } from './app.ts';           // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
 import { selTabFun   } from './app.ts';           // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
 import { senFilFun   } from './app.ts';           // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
+import { tabTopFun   } from './scripted.ts';      // What: Tab Top Function. Why: Switching tabs moves the Tab starting point into the tab bar. How: This puts it back at the top of the page.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: Opening a state drives a Playwright page. How: This types opeStaFun's page parameter.
@@ -867,18 +868,7 @@ async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< 
 		await selTabFun( curPagObj, staRcdObj.tabStr ); // What: Tab Switch Call. Why: The state shows one tab. How: This switches to it through the navigation.
 
 
-		await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: Switching tabs clicks a button in the tab bar, which moves the browser's Tab starting point there, past the skip link and the bar's earlier buttons. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
-
-
-			document.documentElement.tabIndex = -1; // What: Root Tab Index Set. Why: Only a focusable element can take focus from a script. How: This makes the root focusable without adding it to the Tab order.
-
-
-			document.documentElement.focus(); // What: Root Focus Call. Why: Focusing an element moves the Tab starting point to it. How: This focuses the root.
-
-			document.documentElement.removeAttribute( 'tabindex' ); // What: Root Tab Index Removal. Why: The root shouldn't stay focusable after the reset. How: This removes the attribute again.
-
-
-		} );
+		await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: Switching tabs clicks a button in the tab bar, which moves the browser's Tab starting point there, past the skip link and the bar's earlier buttons. How: This puts the starting point back at the top of the page.
 
 
 	}

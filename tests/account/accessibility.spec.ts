@@ -5,8 +5,13 @@
 
 import { creAccFun   } from '../support/account.ts';       // What: Create Account Function. Why: Each screen needs its own emulator account. How: This creates one.
 import { expect      } from '@playwright/test';            // What: Expect. Why: A screen passes only with no violations and no sideways scroll. How: This makes the assertions.
+import { fieProFun   } from '../support/scripted.ts';      // What: Field Problems Function. Why: The signed-in screens' text fields need labels and placeholder text, as the main suite checks. How: This lists each field problem on the page.
 import { freSigFun   } from '../support/account.ts';       // What: Fresh Sign-In Function. Why: The unpaid screen starts on a fresh install. How: This opens the app, skips the welcome tour, and signs in.
+import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The signed-in screens must be usable without a mouse, as the main suite checks. How: This walks the page with the Tab key and lists each problem.
+import { linNeeFun   } from '../support/account.ts';       // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
+import { linReqFun   } from '../support/account.ts';       // What: Link Request Function. Why: The link-sent state is reached by requesting a link. How: This sends one and leaves the page showing the state.
 import { manUrlFun   } from '../support/emulator.ts';      // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
+import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the signed-in screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';       // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
@@ -14,6 +19,7 @@ import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Fun
 import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
 import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
 import { synWaiFun   } from '../support/account.ts';       // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
+import { tabTopFun   } from '../support/scripted.ts';      // What: Tab Top Function. Why: A click moves the Tab starting point, and the keyboard walk should begin at the top. How: This puts it back there.
 import { test        } from '@playwright/test';            // What: Test. Why: Each screen is its own test. How: This declares them.
 import { uniEmaFun   } from '../support/account.ts';       // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This lists each violation by rule and target.
@@ -64,21 +70,25 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * reset row), which must find no violations, and at 320px a check that the
  * page doesn't scroll sideways, measured as the main suite measures it. It
  * reports the violations by rule and target, so a failure says what to fix.
+ * It also runs the main suite's scripted checks at desktop width: the names of
+ * every link and button, a label and placeholder text for every text field, and
+ * a Tab walk under reduced motion.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPagObj - Current Page Object: The page showing the screen.
+ * @param engNamStr - Engine Name String: The browser the project runs in.
  *
  * @returns A promise that settles once every width passed, with no value.
  *
  * @example
  * ```ts
- * await chePagFun(curPagObj) // => Promise<void>
+ * await chePagFun(curPagObj, 'chromium') // => Promise<void>
  * ```
  *
 */
 
-async function chePagFun ( curPagObj : Page ) : Promise< void > {
+async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< void > {
 
 
 	for ( const widValNum of [ 1280, 375 ] ) { // What: Width Loop. Why: The section lays out differently on a phone. How: This scans at desktop and phone widths.
@@ -99,6 +109,24 @@ async function chePagFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+	await curPagObj.setViewportSize( { height : 900, width : 1280 } ); // What: Scripted Width Set Call. Why: The scripted checks run at desktop width, where the loop above ended on the phone's. How: This resizes the page.
+
+	await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: Container queries and transitions finish after a resize. How: This waits a moment.
+
+	expect( await namProFun( curPagObj ), 'link and button names' ).toEqual( [] ); // What: No Name Problems Assertion. Why: A screen passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
+
+	expect( await fieProFun( curPagObj ), 'text field labels and placeholders' ).toEqual( [] ); // What: No Field Problems Assertion. Why: A screen passes only when every shown text field has a label and placeholder text. How: This compares the problems with an empty list, so a failure prints each one.
+
+	await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The walk expects the page to jump to each stop rather than glide. How: This makes the page match prefers-reduced-motion.
+
+	await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The walk should begin at the top, not at the control an earlier step clicked. How: This moves the Tab starting point there.
+
+	expect( await keyProFun( curPagObj, engNamStr, null ), 'keyboard walk' ).toEqual( [] ); // What: No Keyboard Problems Assertion. Why: A screen passes only when its keyboard walk finds no problems. How: This compares the problems with an empty list, so a failure prints each one.
+
+	await curPagObj.emulateMedia( { reducedMotion : null } ); // What: Motion Restore Call. Why: Later steps and screens run with the visitor's usual motion. How: This clears the emulation.
+
+
+
 	await curPagObj.setViewportSize( { height : 900, width : REF_WID_NUM } ); // What: Reflow Width Set Call. Why: WCAG reflow allows no sideways scroll at 320px. How: This resizes the page.
 
 	await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: The layout settles after a resize. How: This waits a moment.
@@ -110,13 +138,66 @@ async function chePagFun ( curPagObj : Page ) : Promise< void > {
 
 // #endregion chePagFun
 
+// #region opeChoFun
+
+/**
+ * opeChoFun = Open Choice Function
+ *
+ * @summary
+ * Reaches the first-sync choice: creates a paid account whose cloud copy
+ * already exists, loads the real-data backup on the device, signs in, and
+ * waits for the choice button to show.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that settles once the choice shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeChoFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeChoFun ( curPagObj : Page ) : Promise< void > {
+
+
+	const emaAdrStr = uniEmaFun( 'a11y-choice' );   // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
+	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
+
+	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
+
+
+		method : 'PATCH', // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
+
+		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
+
+
+	} );
+
+
+	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: The device has data of its own. How: This writes the backup.
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The app boots on the backup. How: This opens it.
+
+	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeVisible(); // What: Choice Wait. Why: The screen is ready once the choice shows. How: This waits for it.
+
+
+}
+
+// #endregion opeChoFun
+
 // #endregion Helpers
 
 
 
 // #region Module Init
 
-test( 'the signed-in Account screens pass the accessibility checks', async ( { page : curPagObj } ) => { // What: Signed-In Screens Test. Why: The main suite only reaches the signed-out section. How: This signs in unpaid, then paid, and checks each screen and the reset confirm.
+test( 'the signed-in Account screens pass the accessibility checks', async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Signed-In Screens Test. Why: The main suite only reaches the signed-out section. How: This signs in unpaid, then paid, and checks each screen and the reset confirm.
 
 
 	// #region Test Setup
@@ -137,7 +218,7 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { p
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ) ).toBeVisible(); // What: Unlock Row Wait. Why: The screen is ready once "Unlock sync" shows. How: This waits for it.
 
-	await chePagFun( curPagObj ); // What: Unpaid Check Call. Why: The unpaid screen must pass. How: This checks it.
+	await chePagFun( curPagObj, engNamStr ); // What: Unpaid Check Call. Why: The unpaid screen must pass. How: This checks it.
 
 	// #endregion Unpaid Screen
 
@@ -155,7 +236,7 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { p
 
 	await synWaiFun( curPagObj ); // What: Sync Wait Call. Why: The paid screen is scanned once synced. How: This waits for it.
 
-	await chePagFun( curPagObj ); // What: Paid Check Call. Why: The synced screen must pass. How: This checks it.
+	await chePagFun( curPagObj, engNamStr ); // What: Paid Check Call. Why: The synced screen must pass. How: This checks it.
 
 	// #endregion Paid Screens
 
@@ -169,7 +250,7 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { p
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="resCldBut"]' ) ).toBeVisible(); // What: Confirm Wait. Why: The screen is ready once the cloud option shows. How: This waits for it.
 
-	await chePagFun( curPagObj ); // What: Confirm Check Call. Why: The reset confirm must pass. How: This checks it.
+	await chePagFun( curPagObj, engNamStr ); // What: Confirm Check Call. Why: The reset confirm must pass. How: This checks it.
 
 	// #endregion Reset Confirm
 
@@ -182,54 +263,78 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { p
 
 
 
-test( 'the first-sync choice passes the accessibility checks and hands focus on', async ( { page : curPagObj } ) => { // What: Choice Screen Test. Why: A device with its own data joining an account with a cloud copy asks which to keep. How: This sets that up and checks the choice.
+test( 'the first-sync choice passes the accessibility checks', async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Choice Screen Test. Why: A device with its own data joining an account with a cloud copy asks which to keep. How: This sets that up and checks the choice.
 
 
-	// #region Choice Account Setup
-
-	const emaAdrStr = uniEmaFun( 'a11y-choice' );   // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );       // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
-	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
+	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice screen is the one checked. How: This reaches it.
+
+	await chePagFun( curPagObj, engNamStr ); // What: Choice Check Call. Why: The choice must pass. How: This checks it.
 
 
-		method : 'PATCH', // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
-
-		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
 
 
-	} );
-
-	// #endregion Choice Account Setup
+} );
 
 
 
-	// #region First Sync Choice
-
-	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: The device has data of its own. How: This writes the backup.
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The app boots on the backup. How: This opens it.
-
-	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeVisible(); // What: Choice Wait. Why: The screen is ready once the choice shows. How: This waits for it.
-
-	await chePagFun( curPagObj ); // What: Choice Check Call. Why: The choice must pass. How: This checks it.
-
-	// #endregion First Sync Choice
+test( 'the first-sync choice hands focus on', async ( { page : curPagObj } ) => { // What: Choice Focus Test. Why: Pressing the choice removes the row holding focus, which must not fall to the page. How: This reaches the choice, presses it from the keyboard, and checks where focus lands.
 
 
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
-	// #region Choice Focus
+
+	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is the control pressed. How: This reaches it.
+
 
 	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).focus(); // What: Choice Focus Call. Why: A keyboard user presses the choice with focus on it. How: This focuses the choice button.
 	await curPagObj.keyboard.press( 'Enter' );                                  // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.
 
-	// #endregion Choice Focus
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
+
+
+} );
+
+
+
+test( 'the link-sent and link-needs-address screens pass the accessibility checks', async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Link Screens Test. Why: A signed-out device shows a paste form once a link is sent and a finish form when a link opens where it wasn't requested, and neither is reached by signing in. How: This reaches each and checks it.
+
+
+	const emaAdrStr = uniEmaFun( 'a11y-link' ); // What: Email Address String. Why: The links need an address the emulator can record them for. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );   // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+
+
+	// #region Link Sent Screen
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
+
+	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+
+	await linReqFun( curPagObj, emaAdrStr ); // What: Link Request Call. Why: Sending a link shows the paste form. How: This sends one and leaves the page on that state.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ) ).toBeVisible(); // What: Paste Field Wait. Why: The screen is ready once the paste field shows. How: This waits for it.
+
+	await chePagFun( curPagObj, engNamStr ); // What: Link Sent Check Call. Why: The link-sent screen must pass. How: This checks it.
+
+	// #endregion Link Sent Screen
+
+
+
+	// #region Link Needs Address Screen
+
+	await curPagObj.setViewportSize( { height : 900, width : 1280 } ); // What: Width Reset Call. Why: The earlier check left the page at a narrow width. How: This restores the width.
+
+	await linNeeFun( curPagObj, emaAdrStr ); // What: Link Needs Address Call. Why: Opening a link with no remembered address shows the finish form. How: This reaches that state.
+
+	await chePagFun( curPagObj, engNamStr ); // What: Finish Form Check Call. Why: The finish form must pass. How: This checks it.
+
+	// #endregion Link Needs Address Screen
 
 
 

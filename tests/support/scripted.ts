@@ -591,6 +591,55 @@ function tabStoFun ( colSkiBoo : boolean ) : string[] {
 
 
 
+// #region tabTopFun
+
+/**
+ * tabTopFun = Tab Top Function
+ *
+ * @summary
+ * Moves the browser's Tab starting point back to the top of the page. A click
+ * on a tab bar button or a control moves the starting point there, past the
+ * skip link and everything earlier, so a keyboard walk would begin mid-page.
+ * Focusing the root element for a moment puts the starting point at the top
+ * again, and leaves no element focused.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose starting point moves.
+ *
+ * @returns A promise that settles once the starting point is at the top, with
+ *          no value.
+ *
+ * @example
+ * ```ts
+ * await tabTopFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function tabTopFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: A click moves the browser's Tab starting point to the clicked control, past the skip link and the earlier stops. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
+
+
+		document.documentElement.tabIndex = -1; // What: Root Tab Index Set. Why: Only a focusable element can take focus from a script. How: This makes the root focusable without adding it to the Tab order.
+
+
+		document.documentElement.focus(); // What: Root Focus Call. Why: Focusing an element moves the Tab starting point to it. How: This focuses the root.
+
+		document.documentElement.removeAttribute( 'tabindex' ); // What: Root Tab Index Removal. Why: The root shouldn't stay focusable after the reset. How: This removes the attribute again.
+
+
+	} );
+
+
+}
+
+// #endregion tabTopFun
+
+
+
 // #region keyProFun
 
 /**
@@ -615,7 +664,8 @@ function tabStoFun ( colSkiBoo : boolean ) : string[] {
  * element from the first stop on that {@link tabStoFun} says Tab should have
  * reached but never did is a problem as well. WebKit only tabs to links with
  * Alt held, the way Safari does by default, so the walk presses Alt+Tab there.
- * It expects reduced motion already requested, so the page jumps to each stop
+ * It first clears its own stop records from the window, so a page can be
+ * walked more than once. It expects reduced motion already requested, so the page jumps to each stop
  * instead of gliding and focus styles appear at once, and each press waits for
  * scrolling to settle, so every stop is measured where and how it ends up.
  *
@@ -640,6 +690,15 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 
 
 	// #region Walk Setup
+
+	await curPagObj.evaluate( () => { // What: Walk Memory Clear Call. Why: The walk remembers its first, previous, and reached stops on the window, so a second walk on the same page would end at once or compare against the first walk's stops. How: This deletes each of those records, which a freshly loaded page doesn't have.
+
+
+		for ( const memKeyStr of [ '__firStoEle', '__preStoEle', '__reaStoArr', '__samCouNum' ] ) Reflect.deleteProperty( window, memKeyStr ); // What: Memory Key Loop. Why: Each record is cleared the same way. How: This deletes the property named by each key.
+
+
+	} );
+
 
 	const tabKeyStr = engNamStr === 'webkit' ? 'Alt+Tab' : 'Tab'; // What: Tab Key String. Why: WebKit skips links on a plain Tab, the way Safari does by default. How: This picks Alt+Tab there and Tab everywhere else.
 
@@ -723,7 +782,7 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 
 // #region Exports
 
-export { fieProFun, keyProFun, namProFun }; // What: Named Exports. Why: The field, name, and keyboard checks are written once, here. How: This exports each check by name.
+export { fieProFun, keyProFun, namProFun, tabTopFun }; // What: Named Exports. Why: The field, name, and keyboard checks and the Tab starting point reset are written once, here. How: This exports each by name.
 
 // #endregion Exports
 

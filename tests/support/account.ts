@@ -170,6 +170,105 @@ const holSavFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 
 
+// #region linReqFun
+
+/**
+ * linReqFun = Link Request Function
+ *
+ * @summary
+ * Types the address on the Settings tab, asks for a sign-in link, waits for
+ * the status to say it went, and reads the link the emulator recorded for the
+ * address back, built as the app's own address with the link's code, as the
+ * real email's link would land. It leaves the page showing the link-sent
+ * state, with the address remembered on the device.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The account's address.
+ *
+ * @returns A promise that resolves with the link's address inside the app.
+ *
+ * @example
+ * ```ts
+ * await linReqFun(curPagObj, 'sync@example.com') // => '/?apiKey=...&oobCode=...'
+ * ```
+ *
+*/
+
+async function linReqFun ( curPagObj : Page, emaAdrStr : string ) : Promise< string > {
+
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The sign-in form is on the Settings tab. How: This switches to it.
+
+	await curPagObj.locator( '[data-element-name-hook~="accEmaInp"]' ).fill( emaAdrStr ); // What: Address Fill Call. Why: The link is sent to the account's address. How: This types it.
+
+	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button' ).click(); // What: Send Click Call. Why: The link is requested on click. How: This clicks "Email me a link".
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accStaPar"]' ) ).toHaveText( /Sign-in link sent/ ); // What: Sent Assertion. Why: The link must have gone out before it's read back. How: This waits for the status region's news.
+
+
+
+	const oobResObj = await fetch( `${ AUT_EMU_STR }/emulator/v1/projects/${ EMU_PRO_STR }/oobCodes` ).then( ( resCurObj ) => resCurObj.json() );                                                          // What: Out-Of-Band Result Object. Why: The emulator records every sign-in link instead of emailing it. How: This reads them.
+	const oobCodStr = oobResObj.oobCodes.filter( ( oobCurObj : { email : string, requestType : string } ) => oobCurObj.email === emaAdrStr && oobCurObj.requestType === 'EMAIL_SIGNIN' ).at( -1 ).oobCode; // What: Out-Of-Band Code String. Why: The newest link for this address is this device's. How: This picks its code.
+
+
+
+	return `/?apiKey=fake-api-key&lang=en&mode=signIn&oobCode=${ oobCodStr }`; // What: Link Address Return. Why: Opening it is what finishes signing in. How: This builds the app's address with the link's code.
+
+
+}
+
+// #endregion linReqFun
+
+
+
+// #region linNeeFun
+
+/**
+ * linNeeFun = Link Needs Address Function
+ *
+ * @summary
+ * Reaches the state where a sign-in link was opened on a device that doesn't
+ * remember the address it was sent to: it requests a link, forgets the
+ * remembered address, opens the link, and waits for the finish form that asks
+ * for the address.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The account's address.
+ *
+ * @returns A promise that settles once the finish form shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await linNeeFun(curPagObj, 'sync@example.com') // => Promise<void>
+ * ```
+ *
+*/
+
+async function linNeeFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
+
+
+	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The link is opened once the address is forgotten. How: This requests the link and reads it back.
+
+
+	await curPagObj.evaluate( () => localStorage.removeItem( 'easemylife.signinemail' ) ); // What: Address Forget Call. Why: A device that never asked for the link has no remembered address. How: This removes the key the request stored.
+
+	await curPagObj.goto( linAdrStr ); // What: Link Open Call. Why: Opening the link with no remembered address leaves it waiting for one. How: This opens the app's address with the link's code.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The finish form shows in the Account section on the Settings tab. How: This switches to it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accFinFor"]' ) ).toBeVisible(); // What: Finish Form Wait. Why: The state is ready once the form asking for the address shows. How: This waits for it.
+
+
+}
+
+// #endregion linNeeFun
+
+
+
 // #region sigLinFun
 
 /**
@@ -201,29 +300,10 @@ const holSavFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 async function sigLinFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
 
 
-	// #region Link Request
-
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The sign-in form is on the Settings tab. How: This switches to it.
-
-	await curPagObj.locator( '[data-element-name-hook~="accEmaInp"]' ).fill( emaAdrStr ); // What: Address Fill Call. Why: The link is sent to the account's address. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button' ).click(); // What: Send Click Call. Why: The link is requested on click. How: This clicks "Email me a link".
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accStaPar"]' ) ).toHaveText( /Sign-in link sent/ ); // What: Sent Assertion. Why: The link must have gone out before it's read back. How: This waits for the status region's news.
-
-	// #endregion Link Request
+	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: Opening the emailed link is what finishes signing in. How: This requests the link and reads it back.
 
 
-
-	// #region Emailed Link Follow
-
-	const oobResObj = await fetch( `${ AUT_EMU_STR }/emulator/v1/projects/${ EMU_PRO_STR }/oobCodes` ).then( ( resCurObj ) => resCurObj.json() );                                                          // What: Out-Of-Band Result Object. Why: The emulator records every sign-in link instead of emailing it. How: This reads them.
-	const oobCodStr = oobResObj.oobCodes.filter( ( oobCurObj : { email : string, requestType : string } ) => oobCurObj.email === emaAdrStr && oobCurObj.requestType === 'EMAIL_SIGNIN' ).at( -1 ).oobCode; // What: Out-Of-Band Code String. Why: The newest link for this address is this device's. How: This picks its code.
-
-
-	await curPagObj.goto( `/?apiKey=fake-api-key&lang=en&mode=signIn&oobCode=${ oobCodStr }` ); // What: Link Open Call. Why: Opening the emailed link is what finishes signing in. How: This opens the app's address with the link's code.
-
-	// #endregion Emailed Link Follow
+	await curPagObj.goto( linAdrStr ); // What: Link Open Call. Why: Opening the emailed link is what finishes signing in. How: This opens the app's address with the link's code.
 
 
 
@@ -432,7 +512,7 @@ const uniEmaFun = ( emaPrfStr : string ) : string => `${ emaPrfStr }-${ Date.now
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 
