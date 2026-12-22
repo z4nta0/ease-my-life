@@ -10,7 +10,7 @@
 
 		<loc>https://easemylife.app/</loc><!-- What: Location Element. Why: Every entry needs the page's address. How: This gives the root's absolute URL. -->
 
-		<lastmod>2026-10-03</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the page's last meaningful content change. -->
+		<lastmod>2026-12-06</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the page's last meaningful content change. -->
 
 		<changefreq>monthly</changefreq><!-- What: Change Frequency Element. Why: The sitemap protocol lets an entry state how often its page changes. How: This hints at a monthly change. -->
 
@@ -24,7 +24,7 @@
 
 		<loc>https://easemylife.app/privacy</loc><!-- What: Location Element. Why: Every entry needs the page's address. How: This gives the policy's absolute URL. -->
 
-		<lastmod>2026-10-20</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the policy's own last update. -->
+		<lastmod>2026-12-01</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the policy's own last update. -->
 
 		<changefreq>yearly</changefreq><!-- What: Change Frequency Element. Why: The sitemap protocol lets an entry state how often its page changes. How: This hints that the policy rarely changes. -->
 
@@ -38,7 +38,7 @@
 
 		<loc>https://easemylife.app/terms</loc><!-- What: Location Element. Why: Every entry needs the page's address. How: This gives the terms' absolute URL. -->
 
-		<lastmod>2026-10-20</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the terms' own last update. -->
+		<lastmod>2026-12-01</lastmod><!-- What: Last Modified Element. Why: The sitemap protocol lets an entry state when its page last changed. How: This dates the terms' own last update. -->
 
 		<changefreq>yearly</changefreq><!-- What: Change Frequency Element. Why: The sitemap protocol lets an entry state how often its page changes. How: This hints that the terms rarely change. -->
 
