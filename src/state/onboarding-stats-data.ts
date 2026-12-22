@@ -43,10 +43,12 @@ import type { RawStaTyp } from './onboarding-seed-data.ts'; // What: Raw Stats T
  * CLAUDE.md). Keys every row carries come first, alphabetized and
  * column-aligned, then any optional ones. The rows mirror
  * state.pickLog/.reminderLog/.reminderSkipLog, minus the fields hydStaFun in
- * onboarding-seed-data.ts fills in at hydration time (date, eid, id, and
- * completedAt for a pick row, rowId plus completedAt or skippedAt for a
- * reminder row) from each row's own dayNum, houNum, and minNum. Their fields
- * are described by RawPicTyp and RawRemTyp in that same file.
+ * onboarding-seed-data.ts adds at hydration time: the IDs (id for a pick row,
+ * rowId for a reminder row, and eid, which is null), and the dates and times
+ * (date and completedAt for a pick row, completedAt or skippedAt for a
+ * reminder row), which it works out from each row's own dayNum, houNum, and
+ * minNum. Their fields are described by RawPicTyp and RawRemTyp in that same
+ * file.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
