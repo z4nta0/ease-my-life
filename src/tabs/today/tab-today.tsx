@@ -1767,14 +1767,16 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * @summary
 	 * Re-roll plays a card-flip animation. The card body does a full 360deg
 	 * rotation on its X axis (single direction) so it reads as a tumble; the
-	 * state update lands exactly at 180deg, the apex of the flip, so the new
-	 * item name comes in upside-down for a moment, then rolls right-side up.
+	 * state update lands at the halfway point of the flip's duration (the
+	 * rotation is eased, so it is already past half its angle by then), so the
+	 * new item name arrives mid-turn and the card keeps rolling the same way.
 	 * Reduced motion keeps a short deliberate beat rather than swapping
 	 * instantly: with no flip to watch, an immediate swap can read as "nothing
 	 * happened", especially when the two item names are similar in length.
 	 * 200ms is still clearly a response. The full p06 duration step is the
-	 * flip's own duration (the swap lands at its halfway apex), so inheriting
-	 * it here would just be the ghost of an animation that no longer plays.
+	 * flip's own duration (the swap lands at half of that duration), so
+	 * inheriting it here would just be the ghost of an animation that no
+	 * longer plays.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1811,7 +1813,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const hanRerFun = ( entRcdObj : TodRowTyp[ 'entRcdObj' ], picRcdObj : TodRowTyp[ 'picRcdObj' ] ) => { // What: Handle Reroll Function. Why: This is the actual re-roll trigger, shared by every EntCarCom's own onRerEntFun prop. How: This stages entRcdObj's own eid as rolling, computes and stages a new pending pick at the flip's own apex, then clears the rolling flag once the flip finishes.
+	const hanRerFun = ( entRcdObj : TodRowTyp[ 'entRcdObj' ], picRcdObj : TodRowTyp[ 'picRcdObj' ] ) => { // What: Handle Reroll Function. Why: This is the actual re-roll trigger, shared by every EntCarCom's own onRerEntFun prop. How: This stages entRcdObj's own eid as rolling, computes and stages a new pending pick at half of the flip's duration, then clears the rolling flag once the flip finishes.
 
 
 		if ( rolIdeSet.has( entRcdObj.eid ) ) return; // What: Already Rolling Guard. Why: A row already mid-flip must not be re-triggered by a second click. How: This bails out early when entRcdObj's own eid is already in rolIdeSet.
@@ -1821,7 +1823,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		setRolIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet, entRcdObj.eid ] ) ); // What: Rolling ID Add. Why: The card needs to start its own flip animation immediately. How: This adds entRcdObj's own eid into a fresh copy of rolIdeSet.
 
 
-		setTimeout( () => { // What: Flip Apex Timeout. Why: The pick happens at the midpoint of the flip (when the card is fully upside-down), so the new content rolls in continuing the same direction. How: This runs at half of rolAniNum, computing and staging the new pick.
+		setTimeout( () => { // What: Flip Apex Timeout. Why: The pick happens at the midpoint of the flip's duration, so the new content rolls in continuing the same direction. How: This runs at half of rolAniNum, computing and staging the new pick.
 
 
 			if ( picRcdObj.mode === 'ease-up' ) { // What: Ease-Up Reroll Branch. Why: Ease Up re-roll is a manual cycle through eligible (charged >= threshold) items, highest-to-lowest value, wrapping back to the highest, rather than a fresh random pick. How: This computes a deterministic ordering, finds the current item's own position, and steps to the next one.
