@@ -927,28 +927,6 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 }
 
-@keyframes dashFreshSweep { /* What: Dash Fresh Sweep Keyframes. Why: A group's progress dash should draw in from the left. How: This scales it from nothing to full width. */
-
-
-	0% {
-
-
-		transform : scaleX( 0 );
-
-
-	}
-
-	100% {
-
-
-		transform : scaleX( 1 );
-
-
-	}
-
-
-}
-
 @keyframes editorOpenFadeIn { /* What: Editor Open Fade In Keyframes. Why: A newly opened editor row should settle into place. How: This fades it in while dropping 3px. */
 
 
