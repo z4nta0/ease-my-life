@@ -46,9 +46,10 @@ import { test        } from 'node:test';                     // What: Test. Why:
 
 // #region Constants
 
-const LIV_COT_OBJ = { deploy : { context : 'production' } };     // What: Live Context Object. Why: Most cases run as the production site. How: This stands in for Netlify's context there.
-const PRE_COT_OBJ = { deploy : { context : 'deploy-preview' } }; // What: Preview Context Object. Why: A preview deploy sells from the sandbox and needs its own Polar token. How: This stands in for Netlify's context there.
-const WEB_SEC_STR = 'test-webhook-secret';                       // What: Webhook Secret String. Why: Test webhooks are signed with a known secret. How: This is it.
+const LIV_COT_OBJ = { deploy : { context : 'production' } };                   // What: Live Context Object. Why: Most cases run as the production site. How: This stands in for Netlify's context there.
+const PRE_COT_OBJ = { deploy : { context : 'deploy-preview' } };               // What: Preview Context Object. Why: A preview deploy sells from the sandbox and needs its own Polar token. How: This stands in for Netlify's context there.
+const WEB_SEC_STR = 'test-webhook-secret';                                     // What: Webhook Secret String. Why: Test webhooks are signed with a known secret. How: This is it.
+const WEB_URL_STR = 'https://easemylife.app/.netlify/functions/polar-webhook'; // What: Webhook URL String. Why: The webhook handler is called with a Request for this address. How: This is the address both webhook requests are built for.
 
 // #endregion Constants
 
@@ -264,7 +265,7 @@ function webReqFun ( webEveObj : object, sigSecAny : string | Buffer = WEB_SEC_S
 
 
 
-	return new Request( 'https://easemylife.app/.netlify/functions/polar-webhook', { // What: Request Return. Why: The handler takes a Request. How: This builds it with Polar's three headers.
+	return new Request( WEB_URL_STR, { // What: Request Return. Why: The handler takes a Request. How: This builds it with Polar's three headers.
 
 
 		body   : bodTexStr, // What: Body Value. Why: The handler reads the event text. How: This passes the signed text.
@@ -387,7 +388,7 @@ test( 'an unsigned webhook with none of the signature headers is refused and cha
 	const accNewObj = await accNewFun( true );               // What: Account New Object. Why: This is the target of the unsigned order. How: This creates it.
 	const ordEveObj = ordEveFun( accNewObj.uidStr, 'ord3' ); // What: Order Event Object. Why: The unsigned post carries an order that would unlock the account if it were trusted. How: This builds it.
 
-	const unsReqObj = new Request( 'https://easemylife.app/.netlify/functions/polar-webhook', { // What: Unsigned Request Object. Why: The handler takes a Request, and this one has no webhook-id, webhook-signature, or webhook-timestamp header. How: This builds a plain post with the order as its body.
+	const unsReqObj = new Request( WEB_URL_STR, { // What: Unsigned Request Object. Why: The handler takes a Request, and this one has no webhook-id, webhook-signature, or webhook-timestamp header. How: This builds a plain post with the order as its body.
 
 
 		body   : JSON.stringify( ordEveObj ), // What: Body String. Why: The unsigned post carries the order as its body. How: This serializes the order event.
