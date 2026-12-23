@@ -170,6 +170,40 @@ const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : n
 
 
 
+// #region isaRunFun
+
+/**
+ * isaRunFun = Is-A Run Function
+ *
+ * @summary
+ * Whether a picker can run on a day by its two schedule gates: the day's
+ * weekday has to be one the picker is scheduled for, and a picker set to
+ * skip holidays sits out a holiday. The generator and the idle empty state
+ * both ask it, so they apply the same two gates. Whether the picker is
+ * hidden or in the Daily Generator is left to the caller.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picRcdObj - Picker Record Object: The picker to check.
+ * @param dowTodNum - Day-Of-Week Today Number: The day's weekday, 0 to 6.
+ * @param holTodStr - Holiday Today String: The day's holiday name, or null
+ *                    when it isn't one.
+ *
+ * @returns Whether the picker runs on that day.
+ *
+ * @example
+ * ```ts
+ * isaRunFun(picRcdObj, 1, null) // => true
+ * ```
+ *
+*/
+
+const isaRunFun = ( picRcdObj : PicRcdTyp, dowTodNum : number, holTodStr : string | null ) : boolean => CAD_NAM_OBJ.isaDayFun( picRcdObj, dowTodNum ) && !( picRcdObj.skipHolidays && holTodStr ); // What: Is-A Run Function. Why: See the doc comment just above. How: This is true when the weekday gate passes and the picker doesn't skip a holiday that today is.
+
+// #endregion isaRunFun
+
+
+
 // #region plaClaFun
 
 /**
@@ -353,6 +387,64 @@ const tarOffFun = ( tarScrEle : HTMLElement, tabCurEle : Element ) : number => t
 const touDonFun = ( staAppObj : StaAppTyp ) : number => ONB_EPT_ARR.filter( ( curTouObj ) => !!ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ).length; // What: Tour Done Function. Why: The rail entry, the section header, and the done total all count the same resolved tours. How: This counts the ONB_EPT_ARR entries the checklist has an entry for.
 
 // #endregion touDonFun
+
+
+
+// #region unrTouFun
+
+/**
+ * unrTouFun = Unresolved Tour Function
+ *
+ * @summary
+ * The page tour cards the onboarding checklist holds no entry for yet, in
+ * their own order. A replay of the page tours keeps showing only these.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: {@link useAppStaFun}
+ *
+ * @returns The unresolved page tours.
+ *
+ * @example
+ * ```ts
+ * unrTouFun(staAppObj) // => [ { ideStr : 'explore_data', ... } ]
+ * ```
+ *
+*/
+
+const unrTouFun = ( staAppObj : StaAppTyp ) : typeof ONB_EPT_ARR => ONB_EPT_ARR.filter( ( curTouObj ) => !ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ); // What: Unresolved Tour Function. Why: See the doc comment just above. How: This keeps the tours the checklist holds no entry for.
+
+// #endregion unrTouFun
+
+
+
+// #region shoTouFun
+
+/**
+ * shoTouFun = Show Tour Function
+ *
+ * @summary
+ * The page tour cards the Page Tours block shows: every one while the
+ * checklist is up, and only the unresolved ones once a replay carries on
+ * after it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: {@link useAppStaFun}
+ * @param shoCheBoo - Show Checklist Boolean: Whether the checklist is up.
+ *
+ * @returns The page tours the block shows.
+ *
+ * @example
+ * ```ts
+ * shoTouFun(staAppObj, false) // => [ { ideStr : 'explore_data', ... } ]
+ * ```
+ *
+*/
+
+const shoTouFun = ( staAppObj : StaAppTyp, shoCheBoo : boolean ) : typeof ONB_EPT_ARR => shoCheBoo ? ONB_EPT_ARR : unrTouFun( staAppObj ); // What: Show Tour Function. Why: See the doc comment just above. How: This returns every tour while the checklist is up, else the unresolved ones.
+
+// #endregion shoTouFun
 
 // #endregion Helpers
 
@@ -806,9 +898,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const rptVisBoo = cheDonBoo && maiEndBoo && ONB_EPT_ARR.some( ( curTouObj ) => !ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ); // What: Replay-Page-Tours Visible Boolean. Why: See the doc comment just above. How: This is true only post-checklistDone, post-maiEndBoo, while at least one page tour is still unresolved.
+	const rptVisBoo = cheDonBoo && maiEndBoo && unrTouFun( staAppObj ).length > 0; // What: Replay-Page-Tours Visible Boolean. Why: See the doc comment just above. How: This is true only post-checklistDone, post-maiEndBoo, while at least one page tour is still unresolved.
 
 	// #endregion rptVisBoo
+
+
+
+	const pagVisBoo = shoCheBoo || rptVisBoo; // What: Page Visible Boolean. Why: A hidden Page Tours block renders nothing, so its rail entry, its section, and its slot in the block order all follow one answer. How: This is true while the checklist is up or a replay still has unresolved tours.
 
 
 
@@ -1037,11 +1133,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		? tasAllArr.filter( ( curTasObj ) => samDonFun( curTasObj, ONB_STI_ARR ) ).length // What: Done Count Branch. Why: The checklist phase is showing. How: This counts the tasks samDonFun accepts.
 		: 0;                                                                              // What: Closed Branch. Why: Outside the first-time phase nothing counts as done here. How: This returns 0.
 
-	const pagCarNum = shoCheBoo // What: Page Card Number. Why: Same replay-continuation treatment as the picker/task counts above: still counted while rptVisBoo cards are on screen, but (matching the render map's own resolved-cards-vanish behavior) only the still-unresolved ones. How: This is every tour during the first-time phase, only the unresolved ones during a replay, otherwise 0.
-		? ONB_EPT_ARR.length                                                                                  // What: Checklist Branch. Why: The first-time phase shows every tour card. How: This counts all of ONB_EPT_ARR.
-		: rptVisBoo                                                                                           // What: Replay Check. Why: A replay only shows the still-unresolved tours. How: This tests rptVisBoo next.
-		? ONB_EPT_ARR.filter( ( curTouObj ) => !ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ).length // What: Replay Branch. Why: Only unresolved tours are on screen. How: This counts the tours with no checklist entry.
-		: 0;                                                                                                  // What: Hidden Branch. Why: No Page Tours cards are showing. How: This returns 0.
+	const pagCarNum = pagVisBoo // What: Page Card Number. Why: Same replay-continuation treatment as the picker/task counts above: still counted while rptVisBoo cards are on screen, but (matching the render map's own resolved-cards-vanish behavior) only the still-unresolved ones. How: This is every tour during the first-time phase, only the unresolved ones during a replay, otherwise 0.
+		? shoTouFun( staAppObj, shoCheBoo ).length // What: Shown Count Branch. Why: The Page Tours block is showing, so its tour cards count. How: This counts the tours shoTouFun returns for the current phase.
+		: 0;                                       // What: Hidden Branch. Why: No Page Tours cards are showing. How: This returns 0.
 
 	const pagDonNum = shoCheBoo ? touDonFun( staAppObj ) : 0;                                   // What: Page Done Number. Why: The first-time phase counts every resolved page tour as done. How: This counts resolved page tours with touDonFun, 0 outside shoCheBoo.
 	const genCarNum = shoCheBoo ? 1 : 0;                                                        // What: Generate Card Number. Why: The closing Generate card only ever contributes 1 slot to the total, and only during the first-time checklist phase. How: This is 1 while shoCheBoo, otherwise 0.
@@ -2830,11 +2924,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			if ( !CAD_NAM_OBJ.isaDayFun( picRcdObj, dowTodNum ) ) continue; // What: Weekday Gate. Why: A picker scoped to specific weekdays must not run on any other day. How: This skips picIdeStr when daysOfWeek is a real array that doesn't include dowTodNum.
-
-
-
-			if ( picRcdObj.skipHolidays && holTodBoo ) continue; // What: Holiday Gate. Why: A picker opted into skipping holidays must not run on an active one. How: This skips picIdeStr when both flags hold.
+			if ( !isaRunFun( picRcdObj, dowTodNum, holTodBoo ) ) continue; // What: Run Gate. Why: A picker scoped to other weekdays, or opted into skipping an active holiday, must not run today. How: This skips picIdeStr when isaRunFun says the picker doesn't run.
 
 
 
@@ -3546,14 +3636,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		const extGroArr = Object.keys( sloGroObj ).filter( ( curNamStr ) => !bloOrdArr.includes( curNamStr ) ); // What: Extra Group Array. Why: This is the actual set of groups bloOrdArr is missing but sloGroObj needs. How: This filters sloGroObj's own keys down to ones bloOrdArr doesn't already include.
 		const padOrdArr = extGroArr.length ? [ ...bloOrdArr, ...extGroArr ] : bloOrdArr;                        // What: Padded Order Array. Why: The content column needs the padded order whenever a placeholder group exists. How: This appends extGroArr onto bloOrdArr, or reuses bloOrdArr unchanged when there is nothing to add.
-		const pagVisBoo = shoCheBoo || rptVisBoo;                                                               // What: Page Visible Boolean. Why: A hidden Page Tours block renders nothing, so it must not hold a slot here, or every group drop past it would resolve to the wrong group. How: This is true while the checklist is up or a replay still has unresolved tours, the same condition as the content column's own Page Tours guard.
 
 
 
 		return pagVisBoo ? padOrdArr : padOrdArr.filter( ( curIdeStr ) => curIdeStr !== '__pageTours' ); // What: Generate Block Order Return. Why: The content column and every group drop both need the blocks actually rendered, in order. How: This returns padOrdArr as is while Page Tours is showing, else without its own '__pageTours' sentinel.
 
 
-	}, [ bloOrdArr, rptVisBoo, shoCheBoo, sloGroObj ] ); // What: Memo Dependency Array. Why: The rendered order changes when the base order, the placeholder groups, or the Page Tours block's own visibility changes. How: bloOrdArr is the base, sloGroObj supplies the extra groups, and shoCheBoo/rptVisBoo decide whether Page Tours keeps its slot.
+	}, [ bloOrdArr, pagVisBoo, sloGroObj ] ); // What: Memo Dependency Array. Why: The rendered order changes when the base order, the placeholder groups, or the Page Tours block's own visibility changes. How: bloOrdArr is the base, sloGroObj supplies the extra groups, and pagVisBoo decides whether Page Tours keeps its slot.
 
 
 	shoOrdRef.current = genOrdArr; // What: Shown Order Set. Why: groDraFun's own onDroOrdFun needs to resolve a drop's own DOM-position indices against whatever order was actually rendered, which is genOrdArr, not the unpadded bloOrdArr. How: This overwrites shoOrdRef on every render.
@@ -3636,17 +3725,16 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		return !staAppObj.pickers.some( ( curPicObj ) => { // What: Runnable Picker Check. Why: A single picker able to run today means this empty state doesn't apply. How: This tests pickers one by one against the four gates below until one passes, and the leading ! makes this true only when none of them passes all 4 conditions (visible, in the Daily Generator, scheduled today, not sitting out today's holiday).
+		return !staAppObj.pickers.some( ( curPicObj ) => { // What: Runnable Picker Check. Why: A single picker able to run today means this empty state doesn't apply. How: This tests pickers one by one against the three gates below until one passes, and the leading ! makes this true only when none of them passes all 4 conditions (visible, in the Daily Generator, scheduled today, not sitting out today's holiday).
 
 
-			const holOkaBoo = !( curPicObj.skipHolidays && holNowBoo );           // What: Holiday Okay Boolean. Why: A picker set to skip holidays doesn't run on one. How: This is false only when the picker skips holidays and today is one.
 			const isaDaiBoo = staAppObj.daily.pickerIds.includes( curPicObj.id ); // What: Is-A Daily Boolean. Why: Only pickers in the Daily Generator run on their own. How: This checks the daily picker list.
 			const isaVisBoo = !curPicObj.hidden;                                  // What: Is-A Visible Boolean. Why: A still-hidden sample picker never runs. How: This negates the hidden flag.
-			const schTodBoo = CAD_NAM_OBJ.isaDayFun( curPicObj, dowTodNum );      // What: Scheduled Today Boolean. Why: A picker limited to certain weekdays skips the others. How: This is true with no weekday list, or when today is in it.
+			const runTodBoo = isaRunFun( curPicObj, dowTodNum, holNowBoo );       // What: Run Today Boolean. Why: A picker limited to certain weekdays skips the others, and one set to skip holidays doesn't run on one. How: This asks isaRunFun for the weekday and holiday gates.
 
 
 
-			return isaVisBoo && isaDaiBoo && schTodBoo && holOkaBoo; // What: Runnable Return. Why: The picker runs today only when every gate passes. How: This returns their combination.
+			return isaVisBoo && isaDaiBoo && runTodBoo; // What: Runnable Return. Why: The picker runs today only when every gate passes. How: This returns their combination.
 
 
 		} );
@@ -4460,7 +4548,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								if ( curIdeStr === '__pageTours' ) { // What: Page Tours Rail Branch. Why: Page Tours only ever gets a rail entry while it is actually meant to be showing. How: This returns null unless either shoCheBoo or rptVisBoo holds, otherwise the Page Tours rail button.
 
 
-									if ( !shoCheBoo && !rptVisBoo ) return null; // What: Page Tours Hidden Guard. Why: The Page Tours block only renders while the checklist is up or a replay still has unresolved tours. How: This returns null otherwise.
+									if ( !pagVisBoo ) return null; // What: Page Tours Hidden Guard. Why: The Page Tours block only renders while the checklist is up or a replay still has unresolved tours. How: This returns null otherwise.
 
 
 
@@ -4727,13 +4815,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								if ( curIdeStr === '__pageTours' ) { // What: Page Tours Section Branch. Why: Page Tours only ever gets a section while it is actually meant to be showing. How: This returns null unless either shoCheBoo or rptVisBoo holds, otherwise the full Page Tours section.
 
 
-									if ( !shoCheBoo && !rptVisBoo ) return null; // What: Page Tours Hidden Guard. Why: The Page Tours block only renders while the checklist is up or a replay still has unresolved tours. How: This returns null otherwise.
+									if ( !pagVisBoo ) return null; // What: Page Tours Hidden Guard. Why: The Page Tours block only renders while the checklist is up or a replay still has unresolved tours. How: This returns null otherwise.
 
 
 
-									const visTouArr = shoCheBoo // What: Visible Tour Array. Why: Post-cheDonBoo (replay continuation, see rptVisBoo's own comment), only the still-unresolved tours keep showing; the original first-time checklist still shows every one of them, done or not, unchanged. How: This is every tour during shoCheBoo, only the unresolved ones during rptVisBoo.
-										? ONB_EPT_ARR                                                                                   // What: Checklist Branch. Why: The first-time checklist shows every tour. How: This returns the whole ONB_EPT_ARR.
-										: ONB_EPT_ARR.filter( ( curTouObj ) => !ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ); // What: Replay Branch. Why: A replay only keeps the still-unresolved tours. How: This drops every tour with a checklist entry.
+									const visTouArr = shoTouFun( staAppObj, shoCheBoo ); // What: Visible Tour Array. Why: Post-cheDonBoo (replay continuation, see rptVisBoo's own comment), only the still-unresolved tours keep showing; the original first-time checklist still shows every one of them, done or not, unchanged. How: This is every tour during shoCheBoo, only the unresolved ones during rptVisBoo.
 
 									const touDonNum = touDonFun( staAppObj ); // What: Tour Done Number. Why: The section's own header needs this same live done count. How: This calls touDonFun.
 
