@@ -107,9 +107,9 @@ const CHR_PRI_OBJ : Record< string, number > = Object.fromEntries( CHR_ROW_ARR.m
  * cliChrFun = Clip Chrome Function
  *
  * @summary
- * Clips a rect against each piece of always-on-top navigation chrome it
- * actually intersects and that outranks the target's own home chrome,
- * in the "natural" direction for that chrome item's own edge (e.g. for a
+ * Clips a rect against each piece of always-on-top chrome it actually
+ * intersects and that outranks the target's own home chrome, in the
+ * "natural" direction for that chrome item's own edge (e.g. for a
  * bottom-anchored tab bar, keeping whatever is above it, since that is
  * already in view without scrolling further) rather than whichever side
  * happens to have more raw span; it only falls back to the opposite side when

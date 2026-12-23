@@ -2032,7 +2032,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const dayAggMap = React.useMemo( () => { // What: Day Aggregate Map Memo. Why: The heatmap, streak, and full-days count all need one shared per-day rollup, built once instead of separately per card. How: This walks either remRowArr or picRowArr (whichever scope is active) into a Map keyed by calendar day. // Per-day aggregation, one { donNum, iteArr, totNum } entry per calendar day, each iteArr entry a { donBoo, namStr } pair. A pick day counts every logged row toward totNum and only completed ones toward donNum; a reminder day counts every completion toward both.
+	const dayAggMap = React.useMemo( () => { // What: Day Aggregate Map Memo. Why: The heatmap, streak, and full-days count all need one shared per-day rollup, built once instead of separately per card. How: This walks either remRowArr or picRowArr (whichever scope is active) into a Map keyed by calendar day. // Per-day aggregation, one { donNum, iteArr, totNum } entry per calendar day, each iteArr entry a { donBoo, namStr } pair. A pick day counts every active pick row toward totNum and only completed ones toward donNum; a reminder day counts every completion toward both.
 
 
 		const outDayMap = new Map< string, { donNum : number, iteArr : { donBoo : boolean, namStr : string }[], totNum : number } >(); // What: Output Day Map. Why: The per-day rollup needs a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled by whichever branch below runs.
@@ -2069,7 +2069,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		}
 
-		else { // What: Pick Aggregation Branch. Why: A pick day has a real "possible total" (every row logged that day, done or not), unlike a reminder completion. How: This walks picRowArr, incrementing total for every row and done only for a completed one.
+		else { // What: Pick Aggregation Branch. Why: A pick day has a real "possible total" (every active pick row logged that day, done or not), unlike a reminder completion. How: This walks picRowArr, incrementing total for every row and done only for a completed one.
 
 
 			for ( const rowCurObj of picRowArr ) { // What: Pick Row Aggregation Loop. Why: Every logged pick needs folding into its own calendar day's entry. How: This looks up (or lazily creates) that day's entry, then increments it and appends the item's own name/done state.
@@ -2078,7 +2078,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 				const dayEntObj = outDayMap.get( rowCurObj.date ) || { donNum : 0, iteArr : [], totNum : 0 }; // What: Day Entry Object. Why: A day's own entry might already exist from an earlier pick the same day. How: This looks it up, or starts a fresh zeroed entry.
 
 
-				dayEntObj.totNum++; // What: Total Increment. Why: Every logged row counts toward the day's total. How: This increments totNum.
+				dayEntObj.totNum++; // What: Total Increment. Why: Every active pick row counts toward the day's total. How: This increments totNum.
 
 
 				if ( rowCurObj.done ) dayEntObj.donNum++; // What: Done Increment. Why: Only a completed row counts toward done. How: This increments donNum whenever rowCurObj.done is truthy.
