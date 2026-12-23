@@ -1452,12 +1452,12 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							const thrValNum = PIC_NAM_OBJ.thrValFun( picDatObj.threshold ); // What: Threshold Value Number. Why: Two of the three explanations below need to quote the picker's own threshold. How: This falls back to PIC_NAM_OBJ.THR_VAL_NUM when the picker has no explicit threshold set.
 
 							const valTipStr = picDatObj.mode === 'dynamic' // What: Value Tip String. Why: The value pill's tooltip explains what the drifting number means for this picker's mode. How: This picks one sentence per mode, empty for modes with no drifting value.
-								? 'Drift bonus. It climbs by 1 every time it isn’t picked, and resets to 0 when it is.'                                                                                                         // What: Dynamic Value Branch. Why: A dynamic item's value is its drift bonus. How: This explains how the bonus climbs and resets.
-								: picDatObj.mode === 'ease-up' // What: Ease Up Check. Why: Ease Up's value means progress toward eligibility. How: This checks the picker's mode.
-								? `Progress toward eligibility. It starts at 0 and rises by a random amount each run it isn’t picked. The item becomes pickable at ${ thrValNum }, then resets to 0.`                           // What: Ease Up Value Branch. Why: An ease-up item's value climbs toward the threshold. How: This explains how it rises and resets.
-								: picDatObj.mode === 'ease-down' // What: Ease Down Check. Why: Ease Down's value means remaining charge. How: This checks the picker's mode.
+								? 'Drift bonus. It climbs by 1 every time it isn’t picked, and resets to 0 when it is.' // What: Dynamic Value Branch. Why: A dynamic item's value is its drift bonus. How: This explains how the bonus climbs and resets.
+								: picDatObj.mode === 'ease-up'                                                          // What: Ease Up Check. Why: Ease Up's value means progress toward eligibility. How: This checks the picker's mode.
+								? `Progress toward eligibility. It starts at 0 and rises by a random amount each run it isn’t picked. The item becomes pickable at ${ thrValNum }, then resets to 0.` // What: Ease Up Value Branch. Why: An ease-up item's value climbs toward the threshold. How: This explains how it rises and resets.
+								: picDatObj.mode === 'ease-down'                                                        // What: Ease Down Check. Why: Ease Down's value means remaining charge. How: This checks the picker's mode.
 								? `Remaining charge. It starts at ${ thrValNum } and drops by a random amount each time it’s picked. At 0 it refills automatically, and a new item is chosen; this one sits out the next pick.` // What: Ease Down Value Branch. Why: An ease-down item's value is its remaining charge. How: This explains how it drains and refills.
-								: ''; // What: Empty Value Branch. Why: Random and Weighted have no drifting value at all. How: This returns an empty string.
+								: '';                                                                                   // What: Empty Value Branch. Why: Random and Weighted have no drifting value at all. How: This returns an empty string.
 
 
 
