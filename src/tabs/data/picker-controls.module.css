@@ -490,7 +490,7 @@
 
 }
 
-.groNewInp { /* What: Group New Input. Why: The new group's name is typed into a pill-shaped field that grows open. How: This draws an accent-outlined pill that widens from a width equal to the pill's height, and eases its border color on focus. */
+.groNewInp { /* What: Group New Input. Why: The new group's name is typed into a pill-shaped field that grows open. How: This draws an accent-outlined pill that widens from a width equal to the pill's height, and eases its border color and focus ring on focus. */
 
 
 	animation     : groNewInpOpenGrow var( --dur-ani-p01 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
@@ -501,9 +501,8 @@
 	font-family   : inherit;
 	font-size     : var( --fon-siz-p01 );                                             /* Font Size Base Plus 1 ~= 14.572px */
 	height        : calc( var( --ver-rhy-p03 ) * 1rem );                              /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-	outline       : none;
 	padding       : 0 var( --spa-hor-m01 );                                           /* Spacing Horizontal Base Minus 1 = 11px */
-	transition    : border-color var( --dur-tra-m01 ) var( --mot-sta-eas );           /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
+	transition    : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
 	width         : calc( var( --ver-rhy-p08 ) * 1rem );                              /* Vertical Rhythm Base Plus 8 ~= 138.199px */
 
 

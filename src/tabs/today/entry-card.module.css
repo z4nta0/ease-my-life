@@ -600,29 +600,28 @@
 
 
 
-.entNamInp { /* What: Entry Name Input. Why: An editing card renames its item in place, styled like the name it replaces. How: This draws a field with no box border and just an underline, and eases the underline's color. */
+.entNamInp { /* What: Entry Name Input. Why: An editing card renames its item in place, styled like the name it replaces. How: This draws a field with no box border and just an underline, and eases the underline's color and focus ring. */
 
 
 	background     : none;
 	border         : none;
-	border-bottom  : var( --bor-wid-bas ) solid var( --bor-mai-col );        /* Border Width Base ~= 1.160px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	color          : var( --tex-mai-col );                                   /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-family    : var( --fon-fam-mai );                                   /* Font Family Main = 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif */
-	font-size      : var( --fon-siz-p02 );                                   /* Font Size Base Plus 2 ~= 19.304px */
+	border-bottom  : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	color          : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-family    : var( --fon-fam-mai );                            /* Font Family Main = 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif */
+	font-size      : var( --fon-siz-p02 );                            /* Font Size Base Plus 2 ~= 19.304px */
 	font-weight    : 500;
 	letter-spacing : -0.01em;
 	margin         : 0;
-	padding        : var( --spa-ver-m09 ) 0;                                 /* Spacing Vertical Base Minus 9 ~= 1.160px */
-	transition     : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
+	padding        : var( --spa-ver-m09 ) 0;                          /* Spacing Vertical Base Minus 9 ~= 1.160px */
+	transition     : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
 	width          : 100%;
 
 
 }
-.entNamInp:focus { /* What: Focused Entry Name Input. Why: The focused field should show it's being edited. How: This drops the outline and turns the underline to the accent color. */
+.entNamInp:focus { /* What: Focused Entry Name Input. Why: The focused field should show it's being edited. How: This turns the underline to the accent color. */
 
 
 	border-bottom-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	outline             : none;
 
 
 }

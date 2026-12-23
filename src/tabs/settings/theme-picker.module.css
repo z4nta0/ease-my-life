@@ -295,25 +295,24 @@
 
 }
 
-.cusNamInp { /* What: Custom Name Input. Why: The custom theme's name should sit where a preset's label does, but be editable. How: This pins a small translucent field in the bottom-left corner, styled like the preset labels, and eases its focus fill. */
+.cusNamInp { /* What: Custom Name Input. Why: The custom theme's name should sit where a preset's label does, but be editable. How: This pins a small translucent field in the bottom-left corner, styled like the preset labels, and eases its focus fill and focus ring. */
 
 
 	background     : rgba( 255, 255, 255, .55 );
 	border         : 0;
-	border-radius  : var( --rad-bor-xsm );                                                                                  /* Radius Border Extra Small ~= 3.572px */
-	bottom         : var( --spa-ver-m03 );                                                                                  /* Spacing Vertical Base Minus 3 ~= 6.268px */
+	border-radius  : var( --rad-bor-xsm );                      /* Radius Border Extra Small ~= 3.572px */
+	bottom         : var( --spa-ver-m03 );                      /* Spacing Vertical Base Minus 3 ~= 6.268px */
 	color          : rgba( 0, 0, 0, .5 );
-	font-family    : var( --fon-fam-sec );                                                                                  /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                                                                                  /* Font Size Base = 11px */
-	left           : var( --spa-hor-m01 );                                                                                  /* Spacing Horizontal Base Minus 1 = 11px */
-	letter-spacing : calc( var( --cdn-pow-011-rec ) * 1em );                                                                /* Core-Design-Number to the Power of 11 Reciprocal ~= 0.045em */
-	max-width      : calc( 100% - var( --spa-hor-p01 ) );                                                                   /* Spacing Horizontal Base Plus 1 ~= 19.304px */
-	outline        : none;
-	padding        : var( --spa-ver-m09 ) var( --spa-hor-m05 );                                                             /* Spacing Vertical Base Minus 9 ~= 1.160px, Spacing Horizontal Base Minus 5 ~= 3.572px */
+	font-family    : var( --fon-fam-sec );                      /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                      /* Font Size Base = 11px */
+	left           : var( --spa-hor-m01 );                      /* Spacing Horizontal Base Minus 1 = 11px */
+	letter-spacing : calc( var( --cdn-pow-011-rec ) * 1em );    /* Core-Design-Number to the Power of 11 Reciprocal ~= 0.045em */
+	max-width      : calc( 100% - var( --spa-hor-p01 ) );       /* Spacing Horizontal Base Plus 1 ~= 19.304px */
+	padding        : var( --spa-ver-m09 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 9 ~= 1.160px, Spacing Horizontal Base Minus 5 ~= 3.572px */
 	position       : absolute;
 	text-transform : uppercase;
-	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
-	width          : calc( var( --ver-rhy-p07 ) * 1rem );                                                                   /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
+	width          : calc( var( --ver-rhy-p07 ) * 1rem );       /* Vertical Rhythm Base Plus 7 ~= 104.323px */
 
 
 }

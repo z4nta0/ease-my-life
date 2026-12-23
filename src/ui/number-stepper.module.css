@@ -89,7 +89,7 @@
 
 }
 
-.numSteInp { /* What: Number Stepper Input. Why: The number can also be typed directly, so it's a real input styled to look like plain text. How: This removes the input's own chrome and centers the number in the stepper's mono type, and eases its focus fill and corner rounding. */
+.numSteInp { /* What: Number Stepper Input. Why: The number can also be typed directly, so it's a real input styled to look like plain text. How: This removes the input's own chrome and centers the number in the stepper's mono type, and eases its focus fill, corner rounding, and focus ring. */
 
 
 	-moz-appearance : textfield;                           /* What: Firefox Appearance. Why: The prefixed property resets the field's native styling in Firefox. How: This resets the input to a plain text field, the same as the standard appearance line below. */
@@ -100,10 +100,9 @@
 	font-family     : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
 	font-size       : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
 	font-weight     : 600;
-	outline         : none;
 	padding         : 0;
 	text-align      : center;
-	transition      : background var( --dur-tra-m01 ) var( --mot-sta-eas ), border-radius var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */ /* What: Radius Transition. Why: A corner rounding has no transform or opacity form, and this one small field repaints once as it gains focus. How: This eases border-radius directly with the fill. */
+	transition      : background var( --dur-tra-m01 ) var( --mot-sta-eas ), border-radius var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */ /* What: Radius Transition. Why: A corner rounding has no transform or opacity form, and this one small field repaints once as it gains focus. How: This eases border-radius directly with the fill. */
 	width           : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
 
 
