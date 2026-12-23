@@ -1095,7 +1095,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const daiModStr = ( staAppObj.daily && staAppObj.daily.mode ) || 'auto'; // What: Daily Mode String. Why: The Daily Generator section's own copy and controls all branch on whether the generator runs automatically or manually. How: This reads staAppObj.daily's own mode, defaulting to 'auto'.
+	const daiModStr = ( staAppObj.daily && staAppObj.daily.mode ) || 'auto';                     // What: Daily Mode String. Why: The Daily Generator section's own copy and controls all branch on whether the generator runs automatically or manually. How: This reads staAppObj.daily's own mode, defaulting to 'auto'.
+	const picAniStr = ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel';       // What: Pick Animation String. Why: The reveal style is read in several places and needs one fallback. How: This reads the saved pickAnim, defaulting to 'reel' when appearance or the style is missing.
+	const runTimStr = ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00';                 // What: Run Time String. Why: The run time is read in several places and needs one fallback. How: This reads the saved runTime, defaulting to '04:00' when daily or the time is missing.
+	const tabPlaStr = ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom'; // What: Tab Placement String. Why: The tab-bar placement is read in several places and needs one fallback. How: This reads the saved tabPlacement, defaulting to 'bottom' when appearance or the placement is missing.
 
 
 
@@ -1404,7 +1407,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								<PicAniCom
 									repTokNum={ picTokNum }
-									styKeyStr={ picPreStr || ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Style Key String. Why: A preview plays its own style in place of the saved one. How: This picks picPreStr while a preview runs, then the saved pickAnim, then 'reel'.
+									styKeyStr={ picPreStr || picAniStr } // What: Style Key String. Why: A preview plays its own style in place of the saved one. How: This picks picPreStr while a preview runs, then the saved pickAnim, then 'reel'.
 								/> // What: Picker Animation Component. Why: This is the actual preview stage. How: This plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
@@ -1419,7 +1422,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							] }
-							value={ ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved pickAnim, or 'reel' when appearance or the style is missing.
+							value={ picAniStr } // What: Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved pickAnim, or 'reel' when appearance or the style is missing.
 
 							onChange={ ( newValStr ) => { // What: On Change Handler. Why: Choosing a new style must also drop any stale preview, so the stage shows the newly selected style. How: This clears picPreStr, then saves the new style.
 
@@ -1464,17 +1467,17 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										<span className={ cssModObj.setNamSpa }>Tab bar placement</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Tab bar placement". */ }
 
 										<span
-											key={ ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom' } // What: Placement Description Key. Why: The description fades whenever the placement changes. How: This keys the span on the saved tabPlacement, or 'bottom' when none is saved.
+											key={ tabPlaStr } // What: Placement Description Key. Why: The description fades whenever the placement changes. How: This keys the span on the saved tabPlacement, or 'bottom' when none is saved.
 
 											className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade }   ${ cssModObj.setSubSpaLayout } `}
 										>{ /* What: Settings Sub Span Element. Why: This row's own description changes meaning based on the selected placement, and should fade between versions. How: This remounts (via its own placement key) and renders whichever of 3 explanatory sentences matches the current placement. Its layout modifier caps its width so the segmented control keeps room on its line, and the cap lifts once the row stacks at 500px wide or less. */ }
-											{ ( ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom' ) === 'bottom' ? ( // What: Bottom Placement Check. Why: The description names wherever the tab bar currently sits. How: This renders the bottom copy while tabPlacement is 'bottom' (or unset).
+											{ tabPlaStr === 'bottom' ? ( // What: Bottom Placement Check. Why: The description names wherever the tab bar currently sits. How: This renders the bottom copy while tabPlacement is 'bottom' (or unset).
 
 
 												<React.Fragment>The main navigation is now a floating bar towards the <strong>bottom of the screen</strong>.</React.Fragment> // What: Bottom Copy Fragment. Why: This describes the default floating bottom bar. How: This renders fixed copy with the location in bold.
 
 
-											) : ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) === 'side' ? ( // What: Side Placement Check. Why: A side placement needs its own description. How: This renders the side copy while tabPlacement is 'side'.
+											) : tabPlaStr === 'side' ? ( // What: Side Placement Check. Why: A side placement needs its own description. How: This renders the side copy while tabPlacement is 'side'.
 
 
 												<React.Fragment>The main navigation is now a sidebar on the <strong>left side of the screen</strong>.</React.Fragment> // What: Side Copy Fragment. Why: This describes the vertical sidebar placement. How: This renders fixed copy with the location in bold.
@@ -1504,7 +1507,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 										] }
-										value={ ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom' } // What: Value. Why: The control needs a placement chosen even when none is saved. How: This reads the saved tabPlacement, or 'bottom' when appearance or the placement is missing.
+										value={ tabPlaStr } // What: Value. Why: The control needs a placement chosen even when none is saved. How: This reads the saved tabPlacement, or 'bottom' when appearance or the placement is missing.
 
 										ariLabStr='Tab bar placement'
 
@@ -1565,7 +1568,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										{ daiModStr === 'auto' ? ( // What: Auto Mode Check. Why: The description reads differently depending on whether the generator runs on its own. How: This renders the scheduled copy while daiModStr is 'auto', otherwise the manual copy.
 
 
-											<React.Fragment>The Daily Generator will run automatically every day at <strong>{ forRunFun( ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00' ) }</strong>.</React.Fragment> // What: Scheduled Copy Fragment. Why: This tells the user exactly when the generator will next run. How: This renders the formatted run time in bold via forRunFun.
+											<React.Fragment>The Daily Generator will run automatically every day at <strong>{ forRunFun( runTimStr ) }</strong>.</React.Fragment> // What: Scheduled Copy Fragment. Why: This tells the user exactly when the generator will next run. How: This renders the formatted run time in bold via forRunFun.
 
 
 										) : ( // What: Manual Mode Branch. Why: With auto mode off, the generator only runs by hand. How: This renders the else branch, taken while daiModStr is 'manual'.
@@ -1625,7 +1628,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 									disabled={ daiModStr !== 'auto' }
 									type='time'
-									value={ ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00' } // What: Run Time Value. Why: The time field needs a time to show even when none is saved. How: This reads the saved runTime, or '04:00' when daily or runTime is missing.
+									value={ runTimStr } // What: Run Time Value. Why: The time field needs a time to show even when none is saved. How: This reads the saved runTime, or '04:00' when daily or runTime is missing.
 
 									aria-label='Daily Generator run time'
 
