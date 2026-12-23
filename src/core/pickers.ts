@@ -69,6 +69,10 @@ const EAS_TOL_NUM = 0.5; // What: Ease Tolerance Number. Why: A threshold/N char
 
 
 
+const OTH_GRO_STR = 'Other'; // What: Other Group String. Why: A picker with no group files under one catch-all group, and that name is kept in one place. How: This is the group name read wherever a picker's own group is missing.
+
+
+
 const THR_VAL_NUM = 100; // What: Threshold Value Number. Why: The ease drift/day conversions and full-charge checks share this one fixed ceiling value. How: This is divided by an item's own easeMin/easeMax to get a day count, and compared against an item's own charge value.
 
 // #endregion Constants
@@ -1435,6 +1439,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	getSteFun   : getSteFun,   // What: Get Step Function. Why: This gives the step an ease item or conditional moves by, its own kept one or a fresh roll. How: This exports getSteFun under its own matching name.
 	iteEasFun   : iteEasFun,   // What: Item Ease Function. Why: This gives an item's own resolved ease band. How: This exports iteEasFun under its own matching name.
 	modEliFun   : modEliFun,   // What: Mode Eligible Function. Why: This gives a pool item's own mode-specific eligibility. How: This exports modEliFun under its own matching name.
+	OTH_GRO_STR : OTH_GRO_STR, // What: Other Group String. Why: The catch-all group name is shared outside this file. How: This exports OTH_GRO_STR under its own matching name.
 	picIteFun   : picIteFun,   // What: Pick Item Function. Why: This picks a new item from a picker's own pool. How: This exports picIteFun under its own matching name.
 	reaValFun   : reaValFun,   // What: Readiness Value Function. Why: This gives a pool item's own readiness value. How: This exports reaValFun under its own matching name.
 	rolSteFun   : rolSteFun,   // What: Roll Step Function. Why: This plans a fresh fixed step for an ease item or conditional. How: This exports rolSteFun under its own matching name.

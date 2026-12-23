@@ -3833,12 +3833,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				...( curDesObj.kind ? { // What: Day-Off Card Fields Spread. Why: A day-off card entry carries a kind + conditional link + display text and has no itemId, and never writes to the pick log (excluded from stats). How: This spreads kind/conditionalId/cardText/group/pickerName/condName only when curDesObj.kind is present.
 
 
-					cardText      : curDesObj.cardText || '',        // What: Card Text. Why: The day-off card shows its own explanatory line. How: This reads curDesObj.cardText, defaulting to ''.
-					conditionalId : curDesObj.conditionalId || null, // What: Conditional ID. Why: The card must stay linked to the conditional that suppressed its picker today. How: This reads curDesObj.conditionalId, defaulting to null.
-					condName      : curDesObj.condName || '',        // What: Conditional Name. Why: The card's own title shows the conditional's name, denormalized so it survives a later rename. How: This reads curDesObj.condName, defaulting to ''.
-					group         : curDesObj.group || 'Other',      // What: Group. Why: The card must render inside its picker's own Today group. How: This reads curDesObj.group, defaulting to 'Other'.
-					kind          : curDesObj.kind,                  // What: Kind. Why: This marks the entry as a day-off card rather than a real pick. How: This copies curDesObj.kind, which is always truthy on this branch.
-					pickerName    : curDesObj.pickerName || ''       // What: Picker Name. Why: The card's own title shows the suppressed picker's name, denormalized so it survives a later rename. How: This reads curDesObj.pickerName, defaulting to ''.
+					cardText      : curDesObj.cardText || '',                   // What: Card Text. Why: The day-off card shows its own explanatory line. How: This reads curDesObj.cardText, defaulting to ''.
+					conditionalId : curDesObj.conditionalId || null,            // What: Conditional ID. Why: The card must stay linked to the conditional that suppressed its picker today. How: This reads curDesObj.conditionalId, defaulting to null.
+					condName      : curDesObj.condName || '',                   // What: Conditional Name. Why: The card's own title shows the conditional's name, denormalized so it survives a later rename. How: This reads curDesObj.condName, defaulting to ''.
+					group         : curDesObj.group || PIC_NAM_OBJ.OTH_GRO_STR, // What: Group. Why: The card must render inside its picker's own Today group. How: This reads curDesObj.group, defaulting to 'Other'.
+					kind          : curDesObj.kind,                             // What: Kind. Why: This marks the entry as a day-off card rather than a real pick. How: This copies curDesObj.kind, which is always truthy on this branch.
+					pickerName    : curDesObj.pickerName || ''                  // What: Picker Name. Why: The card's own title shows the suppressed picker's name, denormalized so it survives a later rename. How: This reads curDesObj.pickerName, defaulting to ''.
 
 
 				} : {} )

@@ -9,6 +9,7 @@ import { HOL_NAM_OBJ } from '../core/holidays.ts'; // What: Holidays Namespace O
 import { newIdeFun   } from './ids.ts';            // What: New Identifier Function. Why: An entry saved without an eid needs a unique one. How: This is called once per entry that needs one.
 import { norGroFun   } from '../core/pickers.ts';  // What: Normalize Group Function. Why: A saved picker's group label is Title Cased on load. How: This is called from migStaFun without an existing-group list.
 import { norPicFun   } from '../core/pickers.ts';  // What: Normalize Picker Function. Why: A saved picker's display name is tidied on load. How: This is called from migStaFun.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The catch-all group name for a picker with no group is read from the pickers module. How: This is read as PIC_NAM_OBJ.OTH_GRO_STR where a missing group falls back.
 import { TAS_NAM_OBJ } from '../core/tasks.ts';    // What: Tasks Namespace Object. Why: Stale one-time reminders are identified, and reminder options normalized, by the reminders engine rather than this file. How: This is called (isaStaFun/norOptFun) from migStaFun.
 
 
@@ -915,7 +916,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 		for ( const curPicObj of curStaObj.pickers ) { // What: Group/Bucket Fill Loop. Why: Every picker must contribute its own group (once) to seeGroArr and its own ID to groIdeObj's matching bucket. How: This iterates curStaObj.pickers, updating both structures per picker.
 
 
-			const curGroStr = curPicObj.group || 'Other'; // What: Current Group String. Why: A picker with no group at all still needs a real bucket to file under. How: This reads curPicObj's own group, defaulting to 'Other'.
+			const curGroStr = curPicObj.group || PIC_NAM_OBJ.OTH_GRO_STR; // What: Current Group String. Why: A picker with no group at all still needs a real bucket to file under. How: This reads curPicObj's own group, defaulting to 'Other'.
 
 
 			if ( !seeGroArr.includes( curGroStr ) ) seeGroArr.push( curGroStr ); // What: First-Occurrence Push Guard. Why: Each group must appear in seeGroArr exactly once, in its own first-seen order. How: This pushes curGroStr only when it isn't already present.

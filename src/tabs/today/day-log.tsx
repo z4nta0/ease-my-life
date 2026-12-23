@@ -1862,7 +1862,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 
 	const dayKeyStr = isoDayFun();                                                                                                    // What: Day Key String. Why: The picker blocks below scope their pick-log lookups to today's own date key. How: This calls isoDayFun with no argument, defaulting to right now.
-	const groPicArr = staAppObj.pickers.filter( ( picRcdObj ) => ( picRcdObj.group || 'Other' ) === groNamStr && !picRcdObj.hidden ); // What: Group Picker Array. Why: This panel only ever shows the pickers actually belonging to this exact group. How: This filters staAppObj's own pickers down to a matching (or defaulted) group, excluding a hidden one.
+	const groPicArr = staAppObj.pickers.filter( ( picRcdObj ) => ( picRcdObj.group || PIC_NAM_OBJ.OTH_GRO_STR ) === groNamStr && !picRcdObj.hidden ); // What: Group Picker Array. Why: This panel only ever shows the pickers actually belonging to this exact group. How: This filters staAppObj's own pickers down to a matching (or defaulted) group, excluding a hidden one.
 	const picOrdArr = ( staAppObj.pickerOrder && staAppObj.pickerOrder[ groNamStr ] ) || [];                                          // What: Picker Order Array. Why: The sort below needs this group's own saved manual order, if any. How: This reads staAppObj's own pickerOrder entry for groNamStr, or an empty array when there is none.
 
 

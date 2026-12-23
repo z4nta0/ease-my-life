@@ -3020,12 +3020,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					daoCarArr.push({ // What: Day-Off Card Push. Why: This is the actual card the commit step below turns into a real entry. How: This builds the full day-off record, tagging a period key only for a non-daily picker.
 
 
-						cardText      : carTexStr,                  // What: Card Text. Why: The card shows the conditional's own message. How: This passes carTexStr.
-						conditionalId : conRcdObj.id,               // What: Conditional ID. Why: The card must know which conditional produced it. How: This passes conRcdObj's own ID.
-						condName      : conRcdObj.name,             // What: Condition Name. Why: The card's title names the conditional. How: This passes conRcdObj's own name.
-						group         : picRcdObj.group || 'Other', // What: Group. Why: The card sits in the suppressed picker's own group. How: This passes that group, falling back to Other.
-						kind          : 'dayoff',                   // What: Kind. Why: The entry must render as a day-off card. How: This is the fixed 'dayoff' kind.
-						pickerName    : picRcdObj.name,             // What: Picker Name. Why: The card's title also names the suppressed picker. How: This passes picRcdObj's own name.
+						cardText      : carTexStr,                                  // What: Card Text. Why: The card shows the conditional's own message. How: This passes carTexStr.
+						conditionalId : conRcdObj.id,                               // What: Conditional ID. Why: The card must know which conditional produced it. How: This passes conRcdObj's own ID.
+						condName      : conRcdObj.name,                             // What: Condition Name. Why: The card's title names the conditional. How: This passes conRcdObj's own name.
+						group         : picRcdObj.group || PIC_NAM_OBJ.OTH_GRO_STR, // What: Group. Why: The card sits in the suppressed picker's own group. How: This passes that group, falling back to Other.
+						kind          : 'dayoff',                                   // What: Kind. Why: The entry must render as a day-off card. How: This is the fixed 'dayoff' kind.
+						pickerName    : picRcdObj.name,                             // What: Picker Name. Why: The card's title also names the suppressed picker. How: This passes picRcdObj's own name.
 
 						...( picCadStr !== 'daily' ? { periodKey : CAD_NAM_OBJ.perKeyFun( picRcdObj, genNowObj ) } : {} ) // What: Period Key Spread. Why: A non-daily picker's card belongs to one specific period. How: This adds a periodKey only when the picker is not daily.
 
@@ -3112,10 +3112,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				empEasArr.push({ // What: Charging Card Push. Why: This is the actual pending-commit record for this charging card. How: This bundles picIdeStr, its own group, the charging kind, the staged drift updates, and an optional period key.
 
 
-					group    : picRcdObj.group || 'Other',     // What: Group. Why: The card sits in its picker's own group. How: This passes that group, falling back to Other.
-					kind     : 'charging',                     // What: Kind. Why: The entry must render as a charging card. How: This is the fixed 'charging' kind.
-					pending  : { updates : picResObj.updArr }, // What: Pending. Why: Today's drift still applies once the card is checked off. How: This stages the pick result's own updates.
-					pickerId : picIdeStr,                      // What: Picker ID. Why: The card belongs to one picker. How: This passes picIdeStr.
+					group    : picRcdObj.group || PIC_NAM_OBJ.OTH_GRO_STR, // What: Group. Why: The card sits in its picker's own group. How: This passes that group, falling back to Other.
+					kind     : 'charging',                                 // What: Kind. Why: The entry must render as a charging card. How: This is the fixed 'charging' kind.
+					pending  : { updates : picResObj.updArr },             // What: Pending. Why: Today's drift still applies once the card is checked off. How: This stages the pick result's own updates.
+					pickerId : picIdeStr,                                  // What: Picker ID. Why: The card belongs to one picker. How: This passes picIdeStr.
 
 					...( perKeyStr ? { periodKey : perKeyStr } : {} ) // What: Period Key Spread. Why: A non-daily picker's card belongs to one specific period. How: This adds a periodKey only when perKeyStr is set.
 
@@ -3614,7 +3614,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			const groNamStr = picRcdObj.group || 'Other'; // What: Group Name String. Why: The placeholder needs a real group to slot into, matching every other row's own grouping. How: This reads picRcdObj.group, falling back to 'Other'.
+			const groNamStr = picRcdObj.group || PIC_NAM_OBJ.OTH_GRO_STR; // What: Group Name String. Why: The placeholder needs a real group to slot into, matching every other row's own grouping. How: This reads picRcdObj.group, falling back to 'Other'.
 
 
 			( outMapObj[ groNamStr ] = outMapObj[ groNamStr ] || [] ).push( picRcdObj ); // What: Output Map Push. Why: This is the actual placeholder collection for this group. How: This pushes picRcdObj into outMapObj's own array for groNamStr, creating it first if needed.

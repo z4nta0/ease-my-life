@@ -5,6 +5,7 @@
 
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Once the first checklist is done, a sample picker's launcher card goes when its tutorial is done. How: This is called via ONB_CHE_OBJ.entLooFun.
 import { ONB_SPI_ARR } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Sample pickers get launcher cards instead of picked entries. How: This is passed to samVisFun, which checks each picker's ID against it.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: The catch-all group name for a picker with no group is read from the pickers module. How: This is read as PIC_NAM_OBJ.OTH_GRO_STR where a missing group falls back.
 
 
 import type { EntKinTyp } from '../../core/data-model.ts'; // What: Entry Kind Type. Why: A row's entry kind extends the saved kinds with a tutorial launcher. How: This types TodRowTyp's kind.
@@ -311,7 +312,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 		if ( curEntObj.kind === 'dayoff' ) { // What: Day-Off Branch. Why: A day-off card has no real picker of its own, so it needs a synthetic picker-like row to slot into its group like any other entry. How: This builds that synthetic row and pushes it, then skips the normal picker lookup below entirely.
 
 
-			const groNamStr = curEntObj.group || 'Other'; // What: Group Name String. Why: A day-off card still needs a real group to bucket into. How: This reads curEntObj's own group, falling back to 'Other'.
+			const groNamStr = curEntObj.group || PIC_NAM_OBJ.OTH_GRO_STR; // What: Group Name String. Why: A day-off card still needs a real group to bucket into. How: This reads curEntObj's own group, falling back to 'Other'.
 
 
 			bucArrFun( groNamStr ).push({ // What: Day-Off Row Push. Why: This is the synthetic row EntCarCom's own day-off branch renders. How: This pairs curEntObj with a picker-shaped stand-in carrying just enough fields (id/name/group) to sort and render like a real one.
@@ -348,7 +349,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 
-		const groNamStr = picRcdObj.group || 'Other'; // What: Group Name String. Why: This entry needs a real group to bucket into. How: This reads picRcdObj's own group, falling back to 'Other'.
+		const groNamStr = picRcdObj.group || PIC_NAM_OBJ.OTH_GRO_STR; // What: Group Name String. Why: This entry needs a real group to bucket into. How: This reads picRcdObj's own group, falling back to 'Other'.
 
 
 		bucArrFun( groNamStr ).push( { entRcdObj : curEntObj, picRcdObj : picRcdObj } ); // What: Entry Row Push. Why: This is the real row EntCarCom renders. How: This pairs curEntObj with its own resolved picRcdObj.
@@ -391,7 +392,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 
-		const groNamStr = curPicObj.group || 'Other'; // What: Group Name String. Why: A launcher card still needs a real group to bucket into, same as any other row. How: This reads curPicObj's own group, falling back to 'Other'.
+		const groNamStr = curPicObj.group || PIC_NAM_OBJ.OTH_GRO_STR; // What: Group Name String. Why: A launcher card still needs a real group to bucket into, same as any other row. How: This reads curPicObj's own group, falling back to 'Other'.
 
 
 		bucArrFun( groNamStr ).push({ // What: Tutorial Row Push. Why: This is the synthetic row EntCarCom's own tutorial branch renders. How: This pairs a synthetic { done, eid, kind } entry with the real curPicObj.
@@ -446,7 +447,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 
-	if ( groBucMap.has( 'Other' ) && !disOrdArr.includes( 'Other' ) ) disOrdArr.push( 'Other' ); // What: Other Group Trailing Guard. Why: The catch-all "Other" group always sorts last when nothing else already positioned it. How: This appends 'Other' only when it has a bucket and isn't already in disOrdArr.
+	if ( groBucMap.has( PIC_NAM_OBJ.OTH_GRO_STR ) && !disOrdArr.includes( PIC_NAM_OBJ.OTH_GRO_STR ) ) disOrdArr.push( PIC_NAM_OBJ.OTH_GRO_STR ); // What: Other Group Trailing Guard. Why: The catch-all "Other" group always sorts last when nothing else already positioned it. How: This appends 'Other' only when it has a bucket and isn't already in disOrdArr.
 
 	// #endregion Compute Group Display Order
 
