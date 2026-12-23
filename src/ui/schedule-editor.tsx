@@ -671,8 +671,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 
 
-type NotConTyp = { chiEle : React.JSX.Element, nevBoo : boolean }; // What: Note Content Type. Why: The note's paragraph is drawn once, whatever its wording, so the wording and its severity travel together. How: This pairs the paragraph's children with whether it is the red never warning.
-
+type NotConTyp = { chiEle : React.JSX.Element, nevBoo : boolean };                                          // What: Note Content Type. Why: The note's paragraph is drawn once, whatever its wording, so the wording and its severity travel together. How: This pairs the paragraph's children with whether it is the red never warning.
 type VncProTyp = { kinValStr : string, notIdeStr? : string, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Visibility-Note-Component Props Type. Why: The note explains why a reminder won't show today, in one of two placements. How: This types VisNotCom's props.
 
 // #region VisNotCom
