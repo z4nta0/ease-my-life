@@ -97,18 +97,21 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 	// #region Toggle Off
 
-	const togButLoc = curPagObj.getByRole( 'button', { name : /drift$/i } ); // What: Toggle Button Locator. Why: The toggle's own words say what a click does. How: This finds the one button whose name ends in "drift".
+	const togButLoc = curPagObj.getByRole( 'button', { name : /drift$/i } );        // What: Toggle Button Locator. Why: The toggle's own words say what a click does. How: This finds the one button whose name ends in "drift".
 	const barSpaLoc = curPagObj.locator( '[data-element-name-hook~="driBarSpa"]' ); // What: Bar Span Locator. Why: Each pool row's drift bar sits in one. How: This finds them all.
 
 
 	await expect( togButLoc, 'toggle reads hide' ).toHaveText( 'Hide drift' ); // What: Hide Label Assertion. Why: The bars start showing, so the toggle offers to hide them. How: This checks its text.
 
+
 	const barCouNum = await barSpaLoc.count(); // What: Bar Count Number. Why: The same bars have to return when the toggle turns back on. How: This counts them while shown.
+
 
 	expect( barCouNum, 'bars shown' ).toBeGreaterThan( 0 ); // What: Bars Shown Assertion. Why: The test means nothing without bars to fade. How: This checks at least one shows.
 
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The leave is confirmed. How: This starts recording.
+
 
 	await curPagObj.evaluate( () => { // What: Label Animation Recorder. Why: The label's animation starts once React commits the click, which can land after the click call returns, so reading the span right away can find none yet. How: This records the name of every animation that starts on an element inside a button whose text ends in "drift".
 
@@ -117,7 +120,6 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 
 		winAnyObj.__labAniArr = []; // What: Record Reset. Why: Only animations from now on count. How: This empties the record.
-
 
 
 		window.addEventListener( 'animationstart', ( aniEveObj ) => { // What: Animation Start Listener. Why: A CSS animation's start reaches the window as an animationstart event. How: This records the animation's name when the animated element sits inside the drift toggle.
@@ -133,6 +135,7 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 
 	} );
+
 
 	await togButLoc.evaluate( ( butCurEle ) => { ( butCurEle as HTMLButtonElement ).click(); } ); // What: Hide Click Call. Why: The label and icon fade as the toggle flips. How: This clicks the toggle. // What: Type Assertion Note. Why: The toggle is a button. How: The element is read as a button.
 

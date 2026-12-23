@@ -224,13 +224,12 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 	{ // What: Pick Result Desktop State. Why: Once a picker has run, its settled pick shows a result with its own action buttons ("Send to Today", "Re-Roll", and "Done"), a look the plain Pickers tab doesn't show. How: This opens Pickers at 1,280px and presses "Pick One" on its first picker.
 
 
+		actFun : picOneFun,             // What: Pick Result Action Function. Why: The state shows the settled pick and its actions. How: This runs the shared pick helper, which waits for "Send to Today" to enable.
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'pick-result-desktop',
 		tabStr : 'picker',
-		widNum : 1280,
-
-		actFun : picOneFun // What: Pick Result Action Function. Why: The state shows the settled pick and its actions. How: This runs the shared pick helper, which waits for "Send to Today" to enable.
+		widNum : 1280
 
 
 	}
@@ -851,6 +850,7 @@ async function opeRemFun ( curPagObj : Page ) : Promise< void > {
 
 	const catSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Category Section Locator. Why: Every step works inside this one section's card. How: This opens the card and its Items section, then hands the card back.
 
+
 	await catSecLoc.getByRole( 'button', { name : 'New reminder' } ).first().click(); // What: Add Click. Why: The new row opens from the Reminders section's add button. How: This presses the first "New reminder" button.
 
 	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
@@ -944,7 +944,6 @@ async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< 
 		await opeFixFun( curPagObj ); // What: Backup Open Call. Why: Real names and lists show real layouts. How: This loads the backup on the fixed day and waits for its list.
 
 		await selTabFun( curPagObj, staRcdObj.tabStr ); // What: Tab Switch Call. Why: The state shows one tab. How: This switches to it through the navigation.
-
 
 		await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: Switching tabs clicks a button in the tab bar, which moves the browser's Tab starting point there, past the skip link and the bar's earlier buttons. How: This puts the starting point back at the top of the page.
 
