@@ -68,6 +68,36 @@ const dayGapFun = ( latDatObj : Date, earDatObj : Date ) : number => ( latDatObj
 
 
 
+// #region dayLisFun
+
+/**
+ * dayLisFun = Day List Function
+ *
+ * @summary
+ * The weekday numbers of a selection as one comma-separated list of short
+ * names in week order. It sorts a copy, so the caller's array keeps its own
+ * order, and a repeated number is listed as often as it appears.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dowSetArr - Day-Of-Week Set Array: The weekday numbers to list, 0
+ *                    for Sunday through 6 for Saturday.
+ *
+ * @returns The short weekday names joined with a comma and a space.
+ *
+ * @example
+ * ```ts
+ * dayLisFun([ 5, 1, 3 ]) // => 'Mon, Wed, Fri'
+ * ```
+ *
+*/
+
+const dayLisFun = ( dowSetArr : number[] ) : string => [ ...dowSetArr ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ).map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' ); // What: Day List Function. Why: Two summaries and a label list chosen weekdays by short name in week order. How: This sorts a copy of dowSetArr ascending, maps each number to its abbreviation, and joins them with a comma and a space.
+
+// #endregion dayLisFun
+
+
+
 // #region dimCouFun
 
 /**
@@ -573,36 +603,6 @@ const forTimFun = ( isoDatStr? : string | null ) : string => { // What: Format T
 };
 
 // #endregion forTimFun
-
-
-
-// #region dayLisFun
-
-/**
- * dayLisFun = Day List Function
- *
- * @summary
- * The weekday numbers of a selection as one comma-separated list of short
- * names in week order. It sorts a copy, so the caller's array keeps its own
- * order, and a repeated number is listed as often as it appears.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param dowSetArr - Day-Of-Week Set Array: The weekday numbers to list, 0
- *                    for Sunday through 6 for Saturday.
- *
- * @returns The short weekday names joined with a comma and a space.
- *
- * @example
- * ```ts
- * dayLisFun([ 5, 1, 3 ]) // => 'Mon, Wed, Fri'
- * ```
- *
-*/
-
-const dayLisFun = ( dowSetArr : number[] ) : string => [ ...dowSetArr ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ).map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' ); // What: Day List Function. Why: Two summaries and a label list chosen weekdays by short name in week order. How: This sorts a copy of dowSetArr ascending, maps each number to its abbreviation, and joins them with a comma and a space.
-
-// #endregion dayLisFun
 
 
 
