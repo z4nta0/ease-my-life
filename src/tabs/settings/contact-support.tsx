@@ -155,6 +155,57 @@ function detBroFun () : string {
 
 // #region Components
 
+type DfcProTyp = { labTexStr : string, valTexStr : string }; // What: Diagnostic-Field-Component Props Type. Why: Each read-only diagnostic row shows a label and the value it reports. How: This types DiaFieCom's two props.
+
+// #region DiaFieCom
+
+/**
+ * DiaFieCom = Diagnostic Field Component
+ *
+ * @summary
+ * Renders one read-only diagnostic row of the support form: a visible label
+ * beside the value it reports.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.labTexStr - Label Text String: The row's visible label.
+ * @param props.valTexStr - Value Text String: The diagnostic value shown.
+ *
+ * @returns The diagnostic row.
+ *
+ * @example
+ * ```tsx
+ * DiaFieCom({ labTexStr, valTexStr }) // => <DiaFieCom />
+ * ```
+ *
+*/
+
+function DiaFieCom ( { labTexStr, valTexStr } : DfcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.diaFieDiv }>{ /* What: Diagnostic Field Div Element. Why: Each diagnostic value needs its own labeled row. How: This wraps its own label span and value span. */ }
+
+
+			<span className={ cssModObj.supLabSpa }>{ labTexStr }</span>{ /* What: Support Label Span Element. Why: The diagnostic value needs a visible label. How: This renders labTexStr. */ }
+
+			<span className={ cssModObj.diaValSpa }>{ valTexStr }</span>{ /* What: Diagnostic Value Span Element. Why: The actual diagnostic value needs to render. How: This renders valTexStr. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion DiaFieCom
+
+
+
 // #region ConSupCom
 
 /**
@@ -613,25 +664,16 @@ function ConSupCom () : React.JSX.Element {
 						<div className={ cssModObj.supDiaDiv }>{ /* What: Support Diagnostics Div Element. Why: The 2 read-only diagnostic fields need their own grouping, separate from the editable fields above. How: This wraps the app-version field and the browser field. */ }
 
 
-							<div className={ cssModObj.diaFieDiv }>{ /* What: Diagnostic Field Div Element. Why: The app version needs its own labeled diagnostic row. How: This wraps its own label span and value span. */ }
+							<DiaFieCom
+								labTexStr='App version'
+								valTexStr={ appVerStr }
+							/>{ /* What: Diagnostic Field Component. Why: The app version needs its own labeled diagnostic row. How: This renders the fixed label "App version" and appVerStr. */ }
 
 
-								<span className={ cssModObj.supLabSpa }>App version</span>{ /* What: Support Label Span Element. Why: The diagnostic value needs a visible label. How: This renders the fixed text "App version". */ }
-
-								<span className={ cssModObj.diaValSpa }>{ appVerStr }</span>{ /* What: Diagnostic Value Span Element. Why: The actual diagnostic value needs to render. How: This renders appVerStr. */ }
-
-
-							</div>
-
-							<div className={ cssModObj.diaFieDiv }>{ /* What: Diagnostic Field Div Element. Why: The detected browser needs its own labeled diagnostic row. How: This wraps its own label span and value span. */ }
-
-
-								<span className={ cssModObj.supLabSpa }>Browser</span>{ /* What: Support Label Span Element. Why: The diagnostic value needs a visible label. How: This renders the fixed text "Browser". */ }
-
-								<span className={ cssModObj.diaValSpa }>{ broNamStr }</span>{ /* What: Diagnostic Value Span Element. Why: The actual diagnostic value needs to render. How: This renders broNamStr. */ }
-
-
-							</div>
+							<DiaFieCom
+								labTexStr='Browser'
+								valTexStr={ broNamStr }
+							/>{ /* What: Diagnostic Field Component. Why: The detected browser needs its own labeled diagnostic row. How: This renders the fixed label "Browser" and broNamStr. */ }
 
 
 						</div>
