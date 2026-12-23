@@ -678,9 +678,9 @@ function reaValFun ( iteRcdObj : IteRcdTyp, modKeyStr : string, thrValNum : numb
 const rolSteFun = ( curIteObj : Pick< IteRcdTyp, 'easeMax' | 'easeMin' >, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => { // What: Roll Step Function. Why: A freshly reset or freshly chosen item needs a brand new fixed step planned, uniformly across its own eligible cycle-count range. How: This rolls a target cycle count in [sooCycNum, latCycNum], then returns the fixed step that crosses thrValNum in exactly that many cycles.
 
 
-	const sooCycNum = driDayFun( curIteObj.easeMax ?? falEasObj.easeMax, thrValNum );                             // What: Soonest Cycle Number. Why: This is the fewest cycles this item's own band allows. How: This calls driDayFun with the item's easeMax (or the fallback) and thrValNum, at least 1.
-	const latCycNum = Math.max( sooCycNum, driDayFun( curIteObj.easeMin ?? falEasObj.easeMin, thrValNum ) );       // What: Latest Cycle Number. Why: This is the most cycles this item's own band allows. How: This divides thrValNum by the item's easeMin (or the fallback), never below sooCycNum.
-	const tarCycNum = sooCycNum + Math.floor( Math.random() * ( latCycNum - sooCycNum + 1 ) );                     // What: Target Cycle Number. Why: Every duration in [sooCycNum, latCycNum] should have equal odds of being this item's own plan. How: This rolls a whole number in that range.
+	const sooCycNum = driDayFun( curIteObj.easeMax ?? falEasObj.easeMax, thrValNum );                        // What: Soonest Cycle Number. Why: This is the fewest cycles this item's own band allows. How: This calls driDayFun with the item's easeMax (or the fallback) and thrValNum, at least 1.
+	const latCycNum = Math.max( sooCycNum, driDayFun( curIteObj.easeMin ?? falEasObj.easeMin, thrValNum ) ); // What: Latest Cycle Number. Why: This is the most cycles this item's own band allows. How: This divides thrValNum by the item's easeMin (or the fallback), never below sooCycNum.
+	const tarCycNum = sooCycNum + Math.floor( Math.random() * ( latCycNum - sooCycNum + 1 ) );               // What: Target Cycle Number. Why: Every duration in [sooCycNum, latCycNum] should have equal odds of being this item's own plan. How: This rolls a whole number in that range.
 
 
 
