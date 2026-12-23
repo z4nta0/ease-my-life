@@ -42,7 +42,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 
 
-test( 'every scope and range shows its cards', async ( { page : curPagObj } ) => { // What: Scope And Range Test. Why: Every combination of controls must render. How: This walks each scope and range, checking each is selected and shows its headline cards.
+test( 'every scope and range shows its cards', async ( { page : curPagObj } ) => { // What: Scope And Range Test. Why: Every scope and range must render. How: This walks each scope and range, checking each is selected and shows its headline cards.
 
 
 	const scoTabLoc = curPagObj.locator( '[data-element-name-hook~="scoTabBut"]' ); // What: Scope Tab Locator. Why: Each scope is selected in turn. How: This finds the scope tabs.

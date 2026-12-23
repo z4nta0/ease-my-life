@@ -202,7 +202,7 @@ const addSimFun = ( staAppObj : StaAppTyp ) : StaAppTyp => ( { // What: Add Simu
 			name       : namTexStr,               // What: Name String. Why: The item is known by its row's name. How: This reads the row's name.
 			pickerId   : picIdeStr,               // What: Picker ID String. Why: The item belongs to its row's picker. How: This reads the row's picker ID.
 			picks      : 0,                       // What: Picks Number. Why: A new item has no picks yet. How: This is 0.
-			vacation   : false,                   // What: Vacation Boolean. Why: A new item starts off vacation. How: This is false.
+			vacation   : false,                   // What: Vacation Boolean. Why: A new item starts out of vacation mode. How: This is false.
 			value      : 0,                       // What: Value Number. Why: A new item starts at no drift. How: This is 0.
 			weight     : 1                        // What: Weight Number. Why: A new item starts at the default weight. How: This is 1.
 

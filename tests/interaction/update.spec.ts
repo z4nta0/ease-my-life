@@ -11,7 +11,7 @@ import { marStiFun   } from '../support/update.ts'; // What: Mark Still Function
 import { NOT_MES_STR } from '../support/update.ts'; // What: Note Message String. Why: The note is found by its message. How: This is the text it shows.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The app should hold real data, the way it's used. How: This loads the backup and opens the app.
 import { test        } from '@playwright/test';     // What: Test. Why: Each case of the update flow is its own test. How: This declares them.
-import { visSetFun   } from '../support/update.ts'; // What: Visibility Set Function. Why: Each case decides when the app counts as hidden. How: This sets the faked visibility and fires its event.
+import { visSetFun   } from '../support/update.ts'; // What: Visibility Set Function. Why: A case that needs the app hidden decides when it counts as hidden. How: This sets the faked visibility and fires its event.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive a Playwright page. How: This types their page parameter.

@@ -34,7 +34,7 @@ import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Li
 
 
 
-test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another. How: This lets the file's tests run across every worker at once.
+test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another. How: This lets the file's tests run in parallel across the available workers.
 
 
 for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each state in those lists must pass the scan. How: This declares one axe test per state.

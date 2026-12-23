@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { creAccFun   } from '../support/account.ts';       // What: Create Account Function. Why: Each screen needs its own emulator account. How: This creates one.
+import { creAccFun   } from '../support/account.ts';       // What: Create Account Function. Why: A signed-in screen needs its own emulator account. How: This creates one.
 import { expect      } from '@playwright/test';            // What: Expect. Why: A screen passes only with no violations and no sideways scroll. How: This makes the assertions.
 import { fieProFun   } from '../support/scripted.ts';      // What: Field Problems Function. Why: The Account screens' text fields need labels and placeholder text, as the main suite checks. How: This lists each field problem on the page.
 import { freSigFun   } from '../support/account.ts';       // What: Fresh Sign-In Function. Why: The unpaid screen starts on a fresh install. How: This opens the app, skips the welcome tour, and signs in.
