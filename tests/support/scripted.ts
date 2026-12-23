@@ -590,55 +590,6 @@ function tabStoFun ( colSkiBoo : boolean ) : string[] {
 
 
 
-// #region tabTopFun
-
-/**
- * tabTopFun = Tab Top Function
- *
- * @summary
- * Moves the browser's Tab starting point back to the top of the page. A click
- * on a tab bar button or a control moves the starting point there, past the
- * skip link and everything earlier, so a keyboard walk would begin mid-page.
- * Focusing the root element for a moment puts the starting point at the top
- * again, and moves focus to the root, which the walk treats as no stop.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page whose starting point moves.
- *
- * @returns A promise that settles once the starting point is at the top, with
- *          no value.
- *
- * @example
- * ```ts
- * await tabTopFun(curPagObj) // => Promise<void>
- * ```
- *
-*/
-
-async function tabTopFun ( curPagObj : Page ) : Promise< void > {
-
-
-	await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: A click moves the browser's Tab starting point to the clicked control, past the skip link and the earlier stops. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
-
-
-		document.documentElement.tabIndex = -1; // What: Root Tab Index Set. Why: Only a focusable element can take focus from a script. How: This makes the root focusable without adding it to the Tab order.
-
-
-		document.documentElement.focus(); // What: Root Focus Call. Why: Focusing an element moves the Tab starting point to it. How: This focuses the root.
-
-		document.documentElement.removeAttribute( 'tabindex' ); // What: Root Tab Index Removal. Why: The root shouldn't stay focusable after the reset. How: This removes the attribute again.
-
-
-	} );
-
-
-}
-
-// #endregion tabTopFun
-
-
-
 // #region keyProFun
 
 /**
@@ -775,6 +726,55 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 }
 
 // #endregion keyProFun
+
+
+
+// #region tabTopFun
+
+/**
+ * tabTopFun = Tab Top Function
+ *
+ * @summary
+ * Moves the browser's Tab starting point back to the top of the page. A click
+ * on a tab bar button or a control moves the starting point there, past the
+ * skip link and everything earlier, so a keyboard walk would begin mid-page.
+ * Focusing the root element for a moment puts the starting point at the top
+ * again, and moves focus to the root, which the walk treats as no stop.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose starting point moves.
+ *
+ * @returns A promise that settles once the starting point is at the top, with
+ *          no value.
+ *
+ * @example
+ * ```ts
+ * await tabTopFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function tabTopFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: A click moves the browser's Tab starting point to the clicked control, past the skip link and the earlier stops. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
+
+
+		document.documentElement.tabIndex = -1; // What: Root Tab Index Set. Why: Only a focusable element can take focus from a script. How: This makes the root focusable without adding it to the Tab order.
+
+
+		document.documentElement.focus(); // What: Root Focus Call. Why: Focusing an element moves the Tab starting point to it. How: This focuses the root.
+
+		document.documentElement.removeAttribute( 'tabindex' ); // What: Root Tab Index Removal. Why: The root shouldn't stay focusable after the reset. How: This removes the attribute again.
+
+
+	} );
+
+
+}
+
+// #endregion tabTopFun
 
 // #endregion Helpers
 
