@@ -480,8 +480,6 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	// #region Create Form Closing
-
 	// #region canCreFun
 
 	/**
@@ -531,8 +529,6 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	};
 
 	// #endregion canCreFun
-
-	// #endregion Create Form Closing
 
 
 
