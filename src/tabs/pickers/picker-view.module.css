@@ -1028,6 +1028,9 @@
 
 }
 
+
+/* #region pooProSpa */
+
 .pooProSpa { /* What: Pool Progress Span. Why: The progress bar and value hold a steady width across rows. How: This lines them up in a row at least a rhythm step wide, and eases its hover color, press, and focus ring. */
 
 
@@ -1089,6 +1092,8 @@
 
 
 }
+
+/* #endregion pooProSpa */
 
 /* #endregion driBarSpa */
 
