@@ -157,7 +157,7 @@ function PagHeaCom ( { cliIdeStr, helButNod, intNodArr, isaTigBoo, kicTexStr, on
 				>{ intNodEle }</p> // What: Page Sub Paragraph Element. Why: Each intro paragraph explains the page under its title. How: This wraps the caller's content for that paragraph.
 
 
-			) ) }
+			))}
 
 
 		</header>

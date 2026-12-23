@@ -209,7 +209,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 				>Delete</ButBasCom> // What: Button Base Component. Why: This opens the delete confirm prompt above instead of deleting immediately. How: This sets conOpeBoo to true. Its data-element-name-hook is read by help mode.
 
 
-			) ) }
+			))}
 
 
 

@@ -97,7 +97,7 @@ function ModHinCom ( { hinClaStr, hinTagStr, hinTexAny, hooNamStr } : MhcProTyp 
 				>{ parCurStr }</ModHinTag> // What: Mode Hint Tag Element. Why: Each hint paragraph needs its own element. How: This renders parCurStr.
 
 
-			) ) }
+			))}
 
 
 		</>

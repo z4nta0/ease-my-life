@@ -130,7 +130,7 @@ function HeaLegCom () : React.JSX.Element {
 				/> // What: Heat Cell Italic Element. Why: Each swatch is a reference cell for one heat level. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes.
 
 
-			) ) }
+			))}
 
 			<span>more</span>{ /* What: More Span Element. Why: The scale needs a label at its dark end. How: This renders the literal word "more". */ }
 
