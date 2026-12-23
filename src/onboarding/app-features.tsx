@@ -331,6 +331,86 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
 
 
 
+// #region cliHelFun
+
+/**
+ * cliHelFun = Click Help Function
+ *
+ * @summary
+ * Turns help mode off by clicking its toggle, but only while the toggle is
+ * pressed. Help mode's own on/off flag is local React state inside the Today
+ * tab, unreachable from here, so the highlights tour undoes the click its
+ * second step needed through the real control. Does nothing when help mode is
+ * already off.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * cliHelFun() // => void
+ * ```
+ *
+*/
+
+const cliHelFun = () : void => { // What: Click Help Function. Why: Back and Skip must leave help mode off. How: This looks up the pressed help toggle and clicks it when it exists.
+
+
+	const helButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Help Button Element. Why: This is the real control that must be clicked back off. How: This looks it up fresh, since it only exists while help mode is on.
+
+
+	if ( helButEle ) helButEle.click(); // What: Help Button Click. Why: This must only fire when the control actually exists. How: This clicks helButEle.
+
+
+};
+
+// #endregion cliHelFun
+
+
+
+// #region picIdeFun
+
+/**
+ * picIdeFun = Picker Identifier Function
+ *
+ * @summary
+ * Reads the ID of the picker whose Data tab card holds the given element. It
+ * walks up from the element (or starts at it, when it is the card itself) to
+ * its closest category section and reads the picker ID that section carries.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curTarEle - Current Target Element: The element inside a picker's
+ *                    card, the card itself, or null when none was found.
+ *
+ * @returns The picker's ID, or null when the element is missing or sits in no
+ *          picker card.
+ *
+ * @example
+ * ```ts
+ * picIdeFun(conHeaEle) // => 'p_abc'
+ * ```
+ *
+*/
+
+const picIdeFun = ( curTarEle : HTMLElement | null ) : string | null => { // What: Picker Identifier Function. Why: Several tour steps need the picker ID of the card they are working in. How: This finds the closest category section and reads its picker row identifier.
+
+
+	const catSecEle = curTarEle && curTarEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from curTarEle to its closest datCatSec ancestor, or is null for no element.
+
+
+	return ( catSecEle && catSecEle.dataset.pickerRowIdentifier ) || null; // What: Picker Identifier Return. Why: A missing section or an absent attribute both mean no picker was found. How: This returns the section's own data-picker-row-identifier value, or null.
+
+
+};
+
+// #endregion picIdeFun
+
+
+
 // #region buiTesFun
 
 /**
@@ -865,86 +945,6 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 };
 
 // #endregion buiTesFun
-
-
-
-// #region cliHelFun
-
-/**
- * cliHelFun = Click Help Function
- *
- * @summary
- * Turns help mode off by clicking its toggle, but only while the toggle is
- * pressed. Help mode's own on/off flag is local React state inside the Today
- * tab, unreachable from here, so the highlights tour undoes the click its
- * second step needed through the real control. Does nothing when help mode is
- * already off.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param void - This function takes no parameters.
- *
- * @returns This function does not return anything.
- *
- * @example
- * ```ts
- * cliHelFun() // => void
- * ```
- *
-*/
-
-const cliHelFun = () : void => { // What: Click Help Function. Why: Back and Skip must leave help mode off. How: This looks up the pressed help toggle and clicks it when it exists.
-
-
-	const helButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Help Button Element. Why: This is the real control that must be clicked back off. How: This looks it up fresh, since it only exists while help mode is on.
-
-
-	if ( helButEle ) helButEle.click(); // What: Help Button Click. Why: This must only fire when the control actually exists. How: This clicks helButEle.
-
-
-};
-
-// #endregion cliHelFun
-
-
-
-// #region picIdeFun
-
-/**
- * picIdeFun = Picker Identifier Function
- *
- * @summary
- * Reads the ID of the picker whose Data tab card holds the given element. It
- * walks up from the element (or starts at it, when it is the card itself) to
- * its closest category section and reads the picker ID that section carries.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curTarEle - Current Target Element: The element inside a picker's
- *                    card, the card itself, or null when none was found.
- *
- * @returns The picker's ID, or null when the element is missing or sits in no
- *          picker card.
- *
- * @example
- * ```ts
- * picIdeFun(conHeaEle) // => 'p_abc'
- * ```
- *
-*/
-
-const picIdeFun = ( curTarEle : HTMLElement | null ) : string | null => { // What: Picker Identifier Function. Why: Several tour steps need the picker ID of the card they are working in. How: This finds the closest category section and reads its picker row identifier.
-
-
-	const catSecEle = curTarEle && curTarEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from curTarEle to its closest datCatSec ancestor, or is null for no element.
-
-
-	return ( catSecEle && catSecEle.dataset.pickerRowIdentifier ) || null; // What: Picker Identifier Return. Why: A missing section or an absent attribute both mean no picker was found. How: This returns the section's own data-picker-row-identifier value, or null.
-
-
-};
-
-// #endregion picIdeFun
 
 // #endregion Helpers
 
