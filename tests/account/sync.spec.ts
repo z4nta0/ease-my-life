@@ -17,6 +17,7 @@ import { insClcFun   } from '../support/clock.ts';           // What: Install Cl
 import { linReqFun   } from '../support/account.ts';         // What: Link Request Function. Why: The announcement test asks for a sign-in link and reads the emulator's copy back. How: This types the address, sends the link, and builds the link's address.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
+import { opeAppFun   } from '../support/account.ts';         // What: Open App Function. Why: Each flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
 import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first device starts on real data. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';         // What: Read State Function. Why: The new-day flow compares what each device saved. How: This reads a device's state.
@@ -423,8 +424,7 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 	await creAccFun( emaAdrStr, false ); // What: Account Create Call. Why: The account must exist before a link can sign in to it, and an unpaid one has no sync to announce over the sign-in. How: This creates the account in the emulator with no paid claim.
 
-	await curPagObj.goto( '/' );                                                       // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
-	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click();        // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
 
 
 	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: Opening the first link finishes signing in. How: This sends the first link and reads it back.
@@ -465,8 +465,7 @@ test( "the account section's error alert and status regions are in the page and 
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
 
-	await curPagObj.goto( '/' );                                                // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
-	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account section is on the Settings tab. How: This switches to it.
 

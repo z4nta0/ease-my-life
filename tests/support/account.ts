@@ -316,6 +316,43 @@ async function sigLinFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 
 
 
+// #region opeAppFun
+
+/**
+ * opeAppFun = Open App Function
+ *
+ * @summary
+ * Opens the app on a fresh install and skips the welcome modal's tour, so
+ * the device lands on the app itself.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that settles once the welcome tour is skipped, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await opeAppFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeAppFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
+
+	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+
+
+}
+
+// #endregion opeAppFun
+
+
+
 // #region freSigFun
 
 /**
@@ -344,9 +381,7 @@ async function sigLinFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 async function freSigFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
 
 
-	await curPagObj.goto( '/' ); // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
-
-	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
 
 	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The device joins the account. How: This signs it in through the emailed link.
 
@@ -506,7 +541,7 @@ const uniEmaFun = ( emaPrfStr : string ) : string => `${ emaPrfStr }-${ Date.now
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, opeAppFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 
