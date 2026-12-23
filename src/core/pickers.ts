@@ -61,7 +61,7 @@ type PicResTyp = { // What: Pick Result Type. Why: Every mode's branch hands bac
 
 // #region Constants
 
-const DEF_EAS_OBJ = { easeMax : 14, easeMin : 7 }; // What: Default Ease Object. Why: A brand new picker with no items yet (or an ease-mode switch before any item has its own band) needs some flat drift band to fall back to. How: This is read directly by aveEasFun below, as the whole band when a picker has no items and for any single field an item lacks.
+const DEF_EAS_OBJ = { easeMax : 14, easeMin : 7 }; // What: Default Ease Object. Why: A brand new picker with no items yet (or an ease-mode switch before any item has its own band) needs some flat drift band to fall back to. How: Its two ends are the band an item falls back to when neither the item nor its picker's items set one.
 
 
 

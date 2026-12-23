@@ -1539,7 +1539,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		};
 
 
-	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The three document listeners are registered once, and isaOffFun and isaPasFun read only refs and module helpers, so the mount-time copies stay current. How: Listing the two would re-register every listener on every render.
+	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The three document listeners are registered once, and tarHitFun, isaOffFun, and isaPasFun read only refs, one another, and the imported finTarFun, so the mount-time copies stay current. How: Listing the three would re-register every listener on every render.
 	}, [] ); // What: Effect Dependency Array. Why: This listener setup should only ever run once for this component's own mounted lifetime; every closure inside reads live state via refs instead of depending on it directly. How: An empty array means there is no dependency that could ever change to trigger a re-run.
 
 	// #endregion Click Guard Machinery

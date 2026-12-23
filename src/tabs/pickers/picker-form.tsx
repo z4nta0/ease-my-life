@@ -1842,7 +1842,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 				>{ /* What: Step Fade Div Element. Why: Switching steps should play a fade transition, and React needs a stable key to treat each step as a distinct mounted instance. How: This wraps the whole Items step's own hint text, pool, and footer. */ }
 
 
-					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs to be reminded which picker/mode they're building items for. How: This renders the live-typed name (or a fallback) and the chosen mode's own label. */ }
+					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs to be reminded which picker/mode they're building items for. How: This renders the live-typed name in curly quotes when there is one, and the chosen mode's own label. */ }
 						This is the list of items that your
 						{ newNamStr.trim() ? ` “${ newNamStr.trim() }”` : '' }{ /* What: Picker Name Phrase. Why: The hint should name the picker being built, with nothing added while the name is empty. How: This renders a space and the trimmed name in curly quotes, or nothing when it is blank. */ } picker chooses from.
 						Each time it runs it picks one of these items, following the

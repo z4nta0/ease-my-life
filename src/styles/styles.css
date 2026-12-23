@@ -502,7 +502,7 @@ body { /* What: Page Root. Why: The page fills the viewport with no default spac
 
 
 
-body { /* What: Page Body Text. Why: All text starts from the app's own typeface, size, and colors. How: This sets the main font one step above the base size with its stylistic sets, the main text and page background colors, and smoothed rendering. */
+body { /* What: Page Body Text. Why: All text starts from the app's own typeface, size, and colors. How: This sets the main font one step above the base size with its stylistic set and character variant, the main text and page background colors, and smoothed rendering. */
 
 
 	-moz-osx-font-smoothing : grayscale;

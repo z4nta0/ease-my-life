@@ -147,7 +147,7 @@ function PagHeaCom ( { cliIdeStr, helButNod, intNodArr, isaTigBoo, kicTexStr, on
 
 
 
-			{ intNodArr.map( ( intNodEle, intIndNum ) => ( // What: Intro Paragraph Loop. Why: A header explains its page in one or more paragraphs. How: This renders one paragraph for each entry in intNodArr, keyed by position since the list never reorders.
+			{ intNodArr.map( ( intNodEle, intIndNum ) => ( // What: Intro Paragraph Loop. Why: A header explains its page in one or more paragraphs. How: This renders one paragraph for each entry in intNodArr, keyed by position, since it expects a fixed list.
 
 
 				<p

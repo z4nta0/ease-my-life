@@ -83,7 +83,7 @@ function PagLinCom ( { children, onLinCliFun } : PicProTyp ) : React.JSX.Element
 
 // #region Exports
 
-export { PagLinCom }; // What: Named Export. Why: Each tab's page header intro needs this link. How: This exports PagLinCom by name.
+export { PagLinCom }; // What: Named Export. Why: A page header's intro paragraph needs an inline link to another tab. How: This exports PagLinCom by name.
 
 // #endregion Exports
 

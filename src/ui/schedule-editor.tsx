@@ -690,10 +690,11 @@ type VncProTyp = { kinValStr : string, notIdeStr? : string, staAppObj : StaAppTy
  * belongs next to the specific schedule subsection whose own values caused it.
  * Each mounted instance shows its note only when its own kinValStr matches the
  * placement that currently applies, so the note appears beside the Repeat row
- * or beside the schedule subsections, never both. It names the next day the
- * reminder will appear whenever one is known: for a schedule mismatch that is
- * reassurance (the reminder is still working), and for an exclusion it is the
- * answer the user actually wants.
+ * or beside the schedule subsections, and a note that changes placement
+ * fades out of the old one as it arrives in the new one. It names the next
+ * day the reminder will appear whenever one is known: for a schedule mismatch
+ * that is reassurance (the reminder is still working), and for an exclusion it
+ * is the answer the user actually wants.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

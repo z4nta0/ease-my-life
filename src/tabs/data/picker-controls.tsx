@@ -1533,7 +1533,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								value={ draPicObj.daysOfWeek || [ ...DAY_IND_ARR ] } // What: Value. Why: A picker with no saved daysOfWeek runs on every day. How: This passes daysOfWeek, or all seven weekday numbers when it's unset.
 
 								onChange={ ( dayValArr ) => patPicFun( { daysOfWeek : dayValArr } ) }
-							/>{ /* What: Weekday Chip Component. Why: This is the actual multi-select for which weekdays this picker runs on. How: This locks the anchor weekday when draPicObj.cadence is 'weekly', otherwise every day is freely toggleable. */ }
+							/>{ /* What: Weekday Chip Component. Why: This is the actual multi-select for which weekdays this picker runs on. How: This locks the anchor weekday when draPicObj.cadence is 'weekly', and otherwise leaves the days toggleable, apart from the last one selected, which stays on. */ }
 
 
 						</div>

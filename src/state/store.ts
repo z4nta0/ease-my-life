@@ -55,7 +55,7 @@ import type { RemKinTyp } from '../core/data-model.ts'; // What: Reminder Kind T
 import type { RslRowTyp } from '../core/data-model.ts'; // What: Reminder-Skip-Log Row Type. Why: Skipping a reminder logs a row. How: This types skiTasFun's skip row so its type stays a known value.
 import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type. Why: The hook holds the whole app state. How: This types useAppStaFun's returned state and sedHisFun's logs.
 import type { TasArgTyp } from '../core/data-model.ts'; // What: Task Argument Type. Why: Adding a reminder takes the editor's fields. How: This types addTasFun's argument.
-import type { TasRcdTyp } from '../core/data-model.ts'; // What: Task Record Type. Why: Reminder actions take reminder fields. How: This types updTasFun's patch and TasArgTyp's base.
+import type { TasRcdTyp } from '../core/data-model.ts'; // What: Task Record Type. Why: Reminder actions take reminder fields. How: This types updTasFun's patch and stkSynFun's tasks.
 import type { TodEntTyp } from '../core/data-model.ts'; // What: Today Entry Type. Why: Generating carries Today entries forward. How: This types EntDesTyp's entry fields.
 
 // #endregion Imports
