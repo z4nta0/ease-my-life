@@ -12,16 +12,16 @@ import { expect      } from '@playwright/test';      // What: Expect. Why: The c
 import { fakInsFun   } from '../support/app.ts';     // What: Fake Install Function. Why: The install results need the browser's install offer faked. How: This fires the install event with an outcome.
 import { fakPerFun   } from '../support/app.ts';     // What: Fake Persistence Function. Why: The protect results need the browser's persistence request faked. How: This registers a fake that answers the request.
 import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
-import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
+import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: A conditional check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';     // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeDisFun   } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
-import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
+import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: A check that starts on the Today tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts';  // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
 import { opeSupFun   } from '../support/states.ts';  // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
-import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: Each check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
-import { picCarFun   } from '../support/app.ts';     // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
+import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: A check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
+import { picCarFun   } from '../support/app.ts';     // What: Picker Card Function. Why: A picker check works in the first picker's card. How: This finds the card.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: The duplicate-name checks type a conditional's name that is already saved. How: This reads the saved state out of IndexedDB.
 import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
 import { remCarFun   } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder results work inside the Reminders card. How: This opens the card and its section and hands the card back.

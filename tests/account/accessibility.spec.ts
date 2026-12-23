@@ -12,7 +12,7 @@ import { linNeeFun   } from '../support/account.ts';       // What: Link Needs A
 import { linReqFun   } from '../support/account.ts';       // What: Link Request Function. Why: The link-sent state is reached by requesting a link. How: This sends one and leaves the page showing the state.
 import { manUrlFun   } from '../support/emulator.ts';      // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
-import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: Each flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
+import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: A flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
 import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';       // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.

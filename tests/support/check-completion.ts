@@ -13,7 +13,7 @@ import { updMapFun   } from './check-generation.ts'; // What: Update Map Functio
 
 import type { ConRcdTyp } from '../../src/core/data-model.ts'; // What: Conditional Record Type. Why: Completions can change conditionals. How: This types the conditional expectations.
 import type { IssAddTyp } from './check-generation.ts';        // What: Issue Add Type. Why: The conditional check reports through one callback. How: This types it.
-import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: Each check compares the state before and after a click. How: This types both states.
+import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: A check compares the state before and after a click. How: This types both states.
 import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today Entry Type. Why: The checks read the toggled entry. How: This types it.
 
 // #endregion Imports
