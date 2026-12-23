@@ -142,7 +142,7 @@ function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 
 // #region Exports
 
-export { useLeaMouFun, type LeaMouTyp }; // What: Named Exports. Why: Pop-ups across the app share this leave. How: This exports useLeaMouFun and its return type by name.
+export { useLeaMouFun }; // What: Named Export. Why: Pop-ups across the app share this leave. How: This exports useLeaMouFun by name.
 
 // #endregion Exports
 
