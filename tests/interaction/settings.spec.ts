@@ -154,6 +154,8 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 
 	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
 
+
+
 	await raiHanLoc.click(); // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
 
 	await expect( appMaiLoc, 'main area while the drawer is open' ).toHaveAttribute( 'inert', '' ); // What: Main Inert Assertion. Why: An open drawer holds the visitor in itself. How: This expects the main area inert.
@@ -181,6 +183,8 @@ test( 'a tap on the rail drawer scrim still closes the drawer while help mode is
 
 
 	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+
+
 
 	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click();                              // What: Help Toggle Click Call. Why: The guard under test only runs while help mode is on. How: This turns help mode on.
 	await raiHanLoc.click();                                                                                         // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
@@ -370,6 +374,8 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 
 
 	await opeResFun( curPagObj ); // What: Reset Open Call. Why: "Reset" asks to confirm. How: This opens the confirm and waits for its pair.
+
+
 
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Cancel Click Call. Why: "Cancel" keeps the data. How: This clicks it.
 

@@ -819,11 +819,9 @@ function TouOveCom ( { children } : TvcProTyp ) : React.JSX.Element {
 
 			leaEle.removeAttribute( 'aria-live' ); // What: Live Region Removal. Why: The copy must not announce the card's text a second time. How: This drops the live region attribute from the copy.
 
-			leaEle.setAttribute( 'aria-hidden', 'true' ); // What: Hidden Attribute. Why: The copy is only a picture and must stay out of the accessibility tree. How: This hides it from assistive technology.
-
+			leaEle.setAttribute( 'aria-hidden', 'true' );        // What: Hidden Attribute. Why: The copy is only a picture and must stay out of the accessibility tree. How: This hides it from assistive technology.
 			leaEle.setAttribute( 'data-tour-leave-active', '' ); // What: Leave Active Attribute. Why: The module's leave rule plays on this presence-only attribute. How: This adds it to the copy.
-
-			leaEle.setAttribute( 'inert', '' ); // What: Inert Attribute. Why: The fading copy must take no click, focus, or Tab stop. How: This makes the copy and everything in it inert.
+			leaEle.setAttribute( 'inert', '' );                  // What: Inert Attribute. Why: The fading copy must take no click, focus, or Tab stop. How: This makes the copy and everything in it inert.
 
 			leaEle.removeAttribute( 'data-element-name-hook' ); // What: Hook Removal. Why: Lookups by the overlay's hook must never find the copy. How: This drops the hook from the copy itself.
 
