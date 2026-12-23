@@ -542,8 +542,6 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 		await actStoObj.wipAppFun(); // What: Wipe App Call. Why: This is the actual store mutation that resets every piece of data. How: This clears storage and starts the reload, and settles once the wipe is done.
 
-
-
 		annAftFun(); // What: Reset Note Call. Why: The reload that follows the wipe loses any announcement made now, and the wipe can no longer clear the note. How: This leaves the one-time note that the next launch announces.
 
 
