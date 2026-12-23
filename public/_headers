@@ -21,9 +21,9 @@
 # are the ones Google's reCAPTCHA FAQ lists for a CSP. None of it loads unless
 # someone uses an account.
 #
-# default-src 'self' is the fallback for the fetch directives left unlisted, so
-# font-src, img-src, manifest-src, and worker-src need no lines of their
-# own. The directives listed either need a different value than 'self'
+# font-src, img-src, and manifest-src fall back to default-src 'self' and need
+# no lines of their own, and worker-src falls back to script-src, which allows
+# 'self'. The directives listed either need a different value than 'self'
 # (connect-src, object-src, frame-src, script-src, style-src), or are never
 # covered by default-src at all (base-uri, frame-ancestors, form-action).
 #

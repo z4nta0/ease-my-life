@@ -1907,7 +1907,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 	const proLisArr : string[] = []; // What: Problem List Array. Why: Every problem should be reported, not just the first. How: This collects them.
 
 
-	for ( const togTarObj of TOG_TAR_ARR ) { // What: Toggle Kind Loop. Why: Every switched state has to show and ease. How: This flips the first reachable element of each kind off, on, and off again.
+	for ( const togTarObj of TOG_TAR_ARR ) { // What: Toggle Kind Loop. Why: Each kind of switched state a row names for this state has to show and ease. How: This flips the first reachable element of each such kind off, on, and off again.
 
 
 		if ( !togTarObj.staArr.includes( staIdeStr ) ) continue; // What: State Guard. Why: A kind is probed only in the states its row names, since the same element can sit in another state where its look doesn't change. How: This skips the kind for any other state.
