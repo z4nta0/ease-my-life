@@ -269,6 +269,43 @@ async function linNeeFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 
 
 
+// #region opeAppFun
+
+/**
+ * opeAppFun = Open App Function
+ *
+ * @summary
+ * Opens the app on a fresh install and skips the welcome modal's tour, so
+ * the device lands on the app itself.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that settles once the welcome tour is skipped, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await opeAppFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeAppFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
+
+	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
+
+
+}
+
+// #endregion opeAppFun
+
+
+
 // #region sigLinFun
 
 /**
@@ -313,43 +350,6 @@ async function sigLinFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 }
 
 // #endregion sigLinFun
-
-
-
-// #region opeAppFun
-
-/**
- * opeAppFun = Open App Function
- *
- * @summary
- * Opens the app on a fresh install and skips the welcome modal's tour, so
- * the device lands on the app itself.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The device's page.
- *
- * @returns A promise that settles once the welcome tour is skipped, with no
- *          value.
- *
- * @example
- * ```ts
- * await opeAppFun(curPagObj) // => Promise<void>
- * ```
- *
-*/
-
-async function opeAppFun ( curPagObj : Page ) : Promise< void > {
-
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The device starts as a fresh install. How: This opens the app.
-
-	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: A fresh install opens on the welcome modal. How: This skips the tour.
-
-
-}
-
-// #endregion opeAppFun
 
 
 
