@@ -9,8 +9,8 @@ import React     from 'react';                        // What: React. Why: SchEd
 
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The editor's own schedule subsections need to animate open and closed instead of snapping. How: This wraps the counted-from hint inside AncFadCom and the once and extra fields in SchEdiCom.
 import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and annual subsections offer the same Date-vs-Weekday toggle the cadence editor does. How: This is rendered once inside each of those subsections.
-import { DAY_ABB_ARR  } from '../utils/date.ts';        // What: Day Abbreviation Array. Why: The weekly summary names a multi-day list in short form. How: This is indexed by each daysOfWeek entry.
 import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The nth-weekday summaries name a weekday in full. How: This is indexed by tasRcdObj.nthWeekday.
+import { dayLisFun    } from '../utils/date.ts';        // What: Day List Function. Why: The weekly summary names a multi-day list in short form. How: This joins the chosen weekday numbers into one ordered list of short names.
 import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and annual default date modes offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { isoMidFun    } from '../utils/date.ts';        // What: ISO Midnight Function. Why: The label for a chosen date needs its string turned into a Date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is passed to MonSelCom as the month names its options show.
@@ -1158,7 +1158,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 							{ ( tasRcdObj.daysOfWeek && tasRcdObj.daysOfWeek.length ) // What: Days Chosen Check. Why: The summary can only name days once at least one is chosen. How: This picks the chosen-days phrase while daysOfWeek has entries, the prompt otherwise.
-								? <>shows on the Today page <strong>every { ( tasRcdObj.interval || 1 ) > 1 ? `${ tasRcdObj.interval } weeks on ` : '' }{ [ ...tasRcdObj.daysOfWeek ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ).map( ( dowIndNum ) => DAY_ABB_ARR[ dowIndNum ] ).join( ', ' ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is selected, so the summary names every chosen weekday in order. How: This sorts a copy of daysOfWeek ascending, maps each to its abbreviation, and joins them, prefixed by the every-N-weeks clause when interval is above 1.
+								? <>shows on the Today page <strong>every { ( tasRcdObj.interval || 1 ) > 1 ? `${ tasRcdObj.interval } weeks on ` : '' }{ dayLisFun( tasRcdObj.daysOfWeek ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is selected, so the summary names every chosen weekday in order. How: This lists daysOfWeek through dayLisFun, prefixed by the every-N-weeks clause when interval is above 1.
 								: 'pick at least one day' // What: No Days Fallback. Why: No day is selected yet, an invalid, incomplete configuration. How: This renders a plain prompt instead of a broken summary.
 							}
 

@@ -6,6 +6,7 @@
 import { DAY_ABB_ARR } from '../utils/date.ts';      // What: Day Abbreviation Array. Why: A weekly multi-day or yearly nth-weekday summary names its weekdays in short form. How: This is indexed by a weekday number from daysOfWeek or nthWeekday.
 import { DAY_FUL_ARR } from '../utils/date.ts';      // What: Day Full Array. Why: Single-day weekly and monthly nth-weekday summaries name their weekday in full. How: This is indexed by a weekday number from daysOfWeek or nthWeekday.
 import { dayGapFun   } from '../utils/date.ts';      // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
+import { dayLisFun   } from '../utils/date.ts';      // What: Day List Function. Why: A multi-day weekly or every-N-weeks label names its weekdays in short form. How: This joins a weekday number list into one ordered list of short names.
 import { dimCouFun   } from '../utils/date.ts';      // What: Days-In-Month Count Function. Why: Monthly and yearly clamping need a month's real length. How: This is called with a year and 1-based month.
 import { HOL_NAM_OBJ } from './holidays.ts';         // What: Holidays Namespace Object. Why: A reminder's own weekend/holiday participation switches need to know whether a given date is an active day off. How: This is called for holiday lookups when a reminder's visibility or next occurrence is worked out.
 import { isoDayFun   } from '../utils/date.ts';      // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
@@ -823,7 +824,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 
 
-				return 'Every ' + dowSetArr.map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' ); // What: Fallback Day List Return. Why: Any other day combination falls back to a plain comma-separated abbreviated list. How: This maps every dowSetArr entry through DAY_ABB_ARR and joins them.
+				return 'Every ' + dayLisFun( dowSetArr ); // What: Fallback Day List Return. Why: Any other day combination falls back to a plain comma-separated abbreviated list. How: This lists dowSetArr's entries through dayLisFun.
 
 
 			}
@@ -839,14 +840,14 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 
 			const dayLabStr = dowSetArr.length === 7 // What: Day Label String. Why: This is the secondary day-set clause the unit phrase is joined with below. How: This chains 4 mutually exclusive day-set shapes, falling back to a raw comma list, reusing isaWdyFun and isaWkdFun for the weekday and weekend shapes.
-				? 'every day'                                                              // What: Full Week Branch. Why: All 7 days selected reads better as a single plain phrase than a 7-day list. How: This returns the plain phrase when dowSetArr's own length is 7.
-				: isaWdyFun( dowSetArr )                                                   // What: Weekdays Check. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase. How: This tests isaWdyFun next.
-				? 'weekdays'                                                               // What: Weekdays Branch. Why: See the check above. How: This returns the plain phrase when that check holds.
-				: isaWkdFun( dowSetArr )                                                   // What: Weekend Check. Why: Exactly Sun+Sat also deserves its own plain phrase. How: This tests isaWkdFun next.
-				? 'weekends'                                                               // What: Weekends Branch. Why: See the check above. How: This returns the plain phrase when isaWkdFun says the set is a weekend.
-				: dowSetArr.length === 1                                                   // What: Single Day Check. Why: Exactly one selected day reads best as its own full weekday name. How: This tests for a single entry next.
-				? DAY_FUL_ARR[ dowSetArr[ 0 ] ]                                            // What: Single Day Branch. Why: See the check above. How: This looks dowSetArr's own only entry up in DAY_FUL_ARR.
-				: dowSetArr.map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' ); // What: Fallback Day List Branch. Why: Any other day combination falls back to a plain comma-separated abbreviated list. How: This maps every dowSetArr entry through DAY_ABB_ARR and joins them.
+				? 'every day'                   // What: Full Week Branch. Why: All 7 days selected reads better as a single plain phrase than a 7-day list. How: This returns the plain phrase when dowSetArr's own length is 7.
+				: isaWdyFun( dowSetArr )        // What: Weekdays Check. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase. How: This tests isaWdyFun next.
+				? 'weekdays'                    // What: Weekdays Branch. Why: See the check above. How: This returns the plain phrase when that check holds.
+				: isaWkdFun( dowSetArr )        // What: Weekend Check. Why: Exactly Sun+Sat also deserves its own plain phrase. How: This tests isaWkdFun next.
+				? 'weekends'                    // What: Weekends Branch. Why: See the check above. How: This returns the plain phrase when isaWkdFun says the set is a weekend.
+				: dowSetArr.length === 1        // What: Single Day Check. Why: Exactly one selected day reads best as its own full weekday name. How: This tests for a single entry next.
+				? DAY_FUL_ARR[ dowSetArr[ 0 ] ] // What: Single Day Branch. Why: See the check above. How: This looks dowSetArr's own only entry up in DAY_FUL_ARR.
+				: dayLisFun( dowSetArr );       // What: Fallback Day List Branch. Why: Any other day combination falls back to a plain comma-separated abbreviated list. How: This lists dowSetArr's entries through dayLisFun.
 
 
 
