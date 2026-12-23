@@ -418,6 +418,8 @@ test( "a returning user skips onboarding and lands on Settings' Account section"
 test( 'sending the sign-in link again and signing in are announced', async ( { page : curPagObj } ) => { // What: Sign-In Announcement Test. Why: A repeat send leaves the status paragraph's text unchanged and the sign-in swaps the account rows, so a screen reader user hears of each only through the shared live region. How: This asks for a link, sends another to the same address, checks the region, opens the link, and checks the region again.
 
 
+	// #region Sign-In Link Setup
+
 	const emaAdrStr = uniEmaFun( 'announce' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );  // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
@@ -429,11 +431,21 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: Opening the first link finishes signing in. How: This sends the first link and reads it back.
 
+	// #endregion Sign-In Link Setup
+
+
+
+	// #region Resend Announcement
 
 	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button', { exact : true, name : 'Send another link' } ).click(); // What: Resend Click. Why: This is the repeat send under test. How: This clicks "Send another link".
 
 	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( `Sign-in link sent to ${ emaAdrStr }.` ); // What: Resend Announcement Assertion. Why: The status paragraph reads the same after a repeat send, so only the live region tells a screen reader user. How: This expects the region's message.
 
+	// #endregion Resend Announcement
+
+
+
+	// #region Link Sign-In Announcement
 
 	await curPagObj.evaluate( () => localStorage.removeItem( 'easemylife.signinemail' ) ); // What: Address Forget Call. Why: A link opened where it wasn't requested leaves the sign-in to finish in the page, which announces it, while a link finished at launch is part of loading the account. How: This removes the key the request stored.
 
@@ -450,6 +462,9 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toBeVisible( { timeout : 30000 } ); // What: Signed-In Assertion. Why: The link must have signed the device in. How: This waits for the sign-out button.
 	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Signed in.' );                                      // What: Sign-In Announcement Assertion. Why: The account rows were replaced, and a screen reader user has to hear it. How: This expects the region's message.
 
+	// #endregion Link Sign-In Announcement
+
+
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
@@ -460,6 +475,8 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 test( "the account section's error alert and status regions are in the page and empty, and hold their sentences once staged", async ( { page : curPagObj } ) => { // What: Account Regions Test. Why: A live region added at the moment it speaks is often missed, and a failed sign-in or a sent link is told to a screen reader user only through these two. How: This checks both regions empty on load, sends a link and checks the status, then opens a link with a bad code and checks the alert.
 
+
+	// #region Region Setup
 
 	const emaAdrStr = uniEmaFun( 'regions' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
@@ -473,11 +490,22 @@ test( "the account section's error alert and status regions are in the page and 
 	const aleLoc = curPagObj.locator( '[data-element-name-hook~="accErrPar"]' ); // What: Alert Locator. Why: The section's failure sentences go to this paragraph. How: This finds it by its hook.
 	const staLoc = curPagObj.locator( '[data-element-name-hook~="accStaPar"]' ); // What: Status Locator. Why: The section's sent-link and signed-in sentences go to this paragraph. How: This finds it by its hook.
 
+	// #endregion Region Setup
+
+
+
+	// #region Empty Regions Check
 
 	await expect( aleLoc ).toHaveAttribute( 'role', 'alert' );  // What: Alert Role Assertion. Why: A failed sign-in is an error. How: This checks the region's role.
 	await expect( aleLoc ).toBeEmpty();                         // What: Empty Alert Assertion. Why: Nothing has failed yet. How: This checks the region holds no text.
 	await expect( staLoc ).toHaveAttribute( 'role', 'status' ); // What: Status Role Assertion. Why: A sent link has to be announced politely. How: This checks the region's role.
 	await expect( staLoc ).toBeEmpty();                         // What: Empty Status Assertion. Why: Nothing has been sent yet. How: This checks the region holds no text.
+
+	// #endregion Empty Regions Check
+
+
+
+	// #region Sent Announcement
 
 	await creAccFun( emaAdrStr, false );                                                            // What: Account Create Call. Why: The link is sent to an address the emulator knows. How: This creates the account with no paid claim.
 	await curPagObj.locator( '[data-element-name-hook~="accEmaInp"]' ).fill( emaAdrStr );           // What: Address Fill Call. Why: The link is sent to the account's address. How: This types it.
@@ -485,11 +513,19 @@ test( "the account section's error alert and status regions are in the page and 
 
 	await expect( staLoc ).toHaveText( `Sign-in link sent to ${ emaAdrStr }.` ); // What: Sent Assertion. Why: The sentence must reach the region that was in the page all along. How: This checks the region holds it.
 
+	// #endregion Sent Announcement
+
+
+
+	// #region Failure Announcement
 
 	await curPagObj.goto( '/?apiKey=fake-api-key&lang=en&mode=signIn&oobCode=not-a-real-code' ); // What: Bad Link Open Call. Why: A link the server refuses is the failure to stage. How: This opens the app's address with a code the emulator never issued.
 	await selTabFun( curPagObj, 'settings' );                                                    // What: Tab Return Call. Why: The account section is on the Settings tab. How: This switches back to it.
 
 	await expect( aleLoc ).not.toBeEmpty(); // What: Failure Assertion. Why: The failure's sentence must reach the region that was in the page all along. How: This checks the region now holds text.
+
+	// #endregion Failure Announcement
+
 
 
 	expect( errMesArr.filter( ( errCurStr ) => !/400 \(Bad Request\)/.test( errCurStr ) ), errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an unexpected error failed even if it finished, while the emulator's 400 answer to the refused code is expected. How: This expects no errors but the emulator's 400 answer to the refused link.
