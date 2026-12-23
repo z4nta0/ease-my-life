@@ -109,7 +109,6 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 	expect( barCouNum, 'bars shown' ).toBeGreaterThan( 0 ); // What: Bars Shown Assertion. Why: The test means nothing without bars to fade. How: This checks at least one shows.
 
-
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The leave is confirmed. How: This starts recording.
 
 
