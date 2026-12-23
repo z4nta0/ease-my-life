@@ -186,7 +186,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	// These three only exist in the DOM while Edit Mode is on, same "finTarFun returns nothing, item silently skipped" handling as the side-placement rail handle (see help/mode.tsx). mulBoo is true on all three because every group's own grip/card/name gets its own badge, since a user editing a long list could be looking at any one of them, not just the first.
+	// These three only exist in the DOM while Edit Mode is on, so finTarFun returns nothing for them otherwise and help mode silently skips the item, the same as for the side-placement rail handle (see help/mode.tsx). mulBoo is true on all three because every group's own grip/card/name gets its own badge, since a user editing a long list could be looking at any one of them, not just the first.
 	{ // What: Reorder Group Help Item. Why: This is the on-demand help tip for the Reorder Group element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -351,7 +351,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemName, // What: Item Name Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
+		...EDI_HEL_OBJ.itemName, // What: Item Name Spread. Why: This item's identifier, title, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
 		selStr : '[data-element-name-hook~="entNamInp"]'
 
@@ -401,7 +401,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The selStr comes from EDI_HEL_OBJ.itemFoot, the shared item.
 
 
-		...EDI_HEL_OBJ.itemFoot // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
+		...EDI_HEL_OBJ.itemFoot // What: Item Footer Spread. Why: This item's identifier, title, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -549,7 +549,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Each picker group section (Chores, say) gets the same "Log" chip as Reminders, :not(remGroSec):not(pagTouSec) excludes Reminders itself (already covered above) and the Page Tours onboarding section.
+	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Each picker group section (Chores, say) gets the same "Log" chip as Reminders. :not(remGroSec):not(pagTouSec) excludes Reminders itself (already covered above) and the Page Tours onboarding section.
 
 
 		ideStr : 'dayLogPicker',
@@ -581,7 +581,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Reminders Log Panel
 
-	// day-log.tsx's RemLogCom, each column's header cell and data cells share one data-element-name-hook value, so one selector highlights the whole column without the header borrowing the data rows' font styling. // groStr (see help/mode.tsx) makes the 3 highlights meet edge-to-edge with no gap or overlap between them, rather than each shrinking to its own content.
+	// day-log.tsx's RemLogCom gives each column's header cell and data cells one shared data-element-name-hook value, so one selector highlights the whole column without the header borrowing the data rows' font styling. // groStr (see help/mode.tsx) makes the 3 highlights meet edge-to-edge with no gap or overlap between them, rather than each shrinking to its own content.
 	{ // What: Reminder Column Help Item. Why: This is the on-demand help tip for the Reminder Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -627,7 +627,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Picker/Conditional Log Panel
 
-	// day-log.tsx's GroLogCom, these column hooks work the same way. Deliberately two separate column groups (picker item rows vs. Conditionals section rows) rather than one shared set: the Conditionals section has its own full-width "Rested: .../Attached: ..." line between rows, which a single highlight spanning both sections would otherwise stretch across, making it look like that unrelated text was part of the column.
+	// day-log.tsx's GroLogCom sets its column hooks up the same way. Deliberately two separate column groups (picker item rows vs. Conditionals section rows) rather than one shared set: the Conditionals section has its own full-width "Rested: .../Attached: ..." line between rows, which a single highlight spanning both sections would otherwise stretch across, making it look like that unrelated text was part of the column.
 	{ // What: Key Help Item. Why: This is the on-demand help tip for the Key element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

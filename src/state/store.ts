@@ -1684,7 +1684,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			return { // What: Next State Return. Why: A fresh generatedAt timestamp and the snapshot genLog must be written onto today. How: This spreads curStaObj.today with generatedAt/genLog replaced.
+			return { // What: Next State Return. Why: A fresh generatedAt timestamp and the snapshot genLog must be written onto today. How: This spreads curStaObj with today rebuilt to carry the new generatedAt and genLog.
 
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.

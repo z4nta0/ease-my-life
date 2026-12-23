@@ -754,7 +754,7 @@
 	text-decoration       : underline;
 	text-decoration-style : dotted;
 	text-underline-offset : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
-	transition            : color var( --dur-tra-m01 ) var( --mot-sta-eas ), font-weight var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */ /* What: Font Weight Note. Why: The chosen unit's semibold weight is the state's look itself, with no transform or opacity version of it. How: This eases the weight directly, which reflows only this one inline note link. */
+	transition            : color var( --dur-tra-m01 ) var( --mot-sta-eas ), font-weight var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */ /* What: Font Weight Note. Why: The chosen unit's semibold weight is the state's look itself, with no transform or opacity version of it. How: This eases the weight directly, since the chosen unit's look is its weight, at the cost of a reflow within this one inline note. */
 
 
 }

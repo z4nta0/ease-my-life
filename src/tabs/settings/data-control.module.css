@@ -6,11 +6,12 @@
  *
  * @summary
  * Styles for DatConCom, the Settings tab's Data control card: its storage,
- * install, export, import, and reset rows, each a name and description beside
- * its control, with the storage facts as chips and an action's result as a
- * message that pops in. Its states key off presence-only data-*-active
- * attributes. The rows' text and chips share their look with the rest of the
- * Settings tab, so their declarations are copied here from its module.
+ * install note, export, import, and reset rows, each a name and description,
+ * beside its control where it has one, with the storage facts as chips and an
+ * action's result as a message that pops in. Its states key off presence-only
+ * data-*-active attributes. The rows' text and chips share their look with the
+ * rest of the Settings tab, so their declarations are copied here from its
+ * module.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -24,7 +25,7 @@
 .insRowDiv,
 .expRowDiv,
 .impRowDiv,
-.resRowDiv { /* What: Data Control Rows. Why: Each row puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, and hands the buttons their no-shrink, no-wrap sizing. */
+.resRowDiv { /* What: Data Control Rows. Why: Each row puts its text on the left and any control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, and hands the buttons their no-shrink, no-wrap sizing. */
 
 
 	--but-bas-fle : 0 0 auto; /* What: Button Base Flex. Why: A row's button should keep its size. How: ButBasCom reads this for its own flex. */

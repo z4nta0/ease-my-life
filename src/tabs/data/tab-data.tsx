@@ -34,7 +34,7 @@ import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Pag
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A draft picker's threshold comes from the picking engine's own values. How: This is called through thrValFun to resolve a draft's threshold, and its full-charge constant THR_VAL_NUM is read as a new draft's threshold.
 import { PicCarCom    } from './picker-card.tsx';                   // What: Picker Card Component. Why: Each picker, and the in-progress draft, renders as one card in a file of its own. How: This is rendered once for each picker entry in the section list.
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
-import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this tab's script-driven scrolls and removals happen instantly. How: This is checked before the tab's script-driven animated steps.
+import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see a picker's removal happen instantly. How: This is checked before the removal animation starts.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
 import { ScoTabCom    } from '../../ui/scope-tab.tsx';              // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All", Conditionals, Reminders, and picker boxes below.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
@@ -1325,7 +1325,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 				titPreStr='The knobs and levers that '
 
 				onNavHomFun={ onNavHomFun }
-			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, and its own logo clip ID. */ }
+			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, its own logo clip ID, the tight intro flag, and the handler that returns to the Today tab. */ }
 
 
 

@@ -807,7 +807,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 		const cliCapFun = ( cliEveObj : MouseEvent ) => { // What: Click Capture Function. Why: This is the capture-phase guard that blocks a click landing outside every target and exempt region. How: This lets a genuine target click through (re-measuring shortly after), otherwise swallows the click and closes whatever tip is open.
 
 
-			if ( hitTarFun( cliEveObj ) ) { // What: On Target Branch. Why: A click that lands on a real target (e.g. "Save"/"Cancel"/"Delete" closing an editor) must not be blocked, just re-measured. How: This defers to a macrotask so the resulting DOM/React commit has already landed before recomputing.
+			if ( hitTarFun( cliEveObj ) ) { // What: On Target Branch. Why: A click that lands on a real target (such as "Save" closing an editor) must not be blocked, just re-measured. How: This defers to a macrotask so the resulting DOM/React commit has already landed before recomputing.
 
 
 				setTimeout( safMeaFun, 0 ); // What: Deferred Measure Schedule. Why: The click's own resulting DOM/React commit (e.g. an editor closing) needs a tick to actually land before recomputing rects. How: This schedules safMeaFun on a macrotask via a 0ms timeout.

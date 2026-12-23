@@ -318,7 +318,7 @@
 
 
 }
-.groPilBut:hover:not( [aria-checked='true'] ) { /* What: Hovered Group Pill Button. Why: The pill should respond to the pointer, except the checked one, which a click leaves as it is. How: This darkens the border and text of every pill but the checked one. */
+.groPilBut:hover:not( [aria-checked='true'] ) { /* What: Hovered Group Pill Button. Why: The pill should respond to the pointer, except the checked one, which a click leaves as it is. How: This darkens the border and text of an unchecked pill, apart from the new-group pill, whose own hover rule below turns it the accent color. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */

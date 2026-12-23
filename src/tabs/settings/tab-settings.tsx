@@ -1155,7 +1155,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 				titPreStr='Behind the scenes, of your '
 
 				onNavHomFun={ onNavHomFun }
-			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, and its own logo clip ID. */ }
+			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, its own logo clip ID, and the handler that returns to the Today tab. */ }
 
 
 
