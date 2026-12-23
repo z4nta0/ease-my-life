@@ -856,7 +856,6 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 	} )();
 
 
-
 	const notLeaObj = useLeaMouFun< NotConTyp >( notConObj ); // What: Note Leave Object. Why: The note must stay mounted through its fade out when the advisory clears or changes placement. How: This holds the last note until its leave animation's end event, then gives null.
 
 
