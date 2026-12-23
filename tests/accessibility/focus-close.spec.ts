@@ -203,10 +203,12 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
+
 	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
 
 	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
 
 
 	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
@@ -224,6 +226,8 @@ test( 'cancelling a Data tab picker draft with the Type filter on "Reminders" ha
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The draft lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
 
 	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click();                                             // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
 	await curPagObj.locator( '[data-element-name-hook~="typFilDiv"]' ).getByRole( 'tab', { name : /^Reminders/ } ).click(); // What: Type Filter Call. Why: The filter hides "Create Picker" and chooses the Reminders tab. How: This presses the "Reminders" pill.
@@ -250,10 +254,12 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
+
 	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
 
 	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+
 
 
 	const conTogLoc = picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: Closing Controls should hand focus back to it. How: This finds the toggle.
@@ -291,6 +297,8 @@ test( "removing a custom holiday moves focus to the add form's name field", asyn
 
 	await subHolFun( curPagObj, 'Focus Holiday', '2026-11-03' ); // What: Holiday Submit Call. Why: The removal needs a custom holiday. How: This names, dates, and adds one.
 
+
+
 	await curPagObj.locator( '[aria-label="Remove Focus Holiday"]' ).focus(); // What: Remove Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                // What: Remove Press Call. Why: Pressing it removes the row. How: This presses Enter on it.
 
@@ -308,6 +316,7 @@ test( 'a Today reminder edit "Cancel" hands focus back to its "Edit" button', as
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 	await addRemFun( curPagObj, 'Focus Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
+
 
 
 	const remCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Focus Reminder' } ); // What: Reminder Card Locator. Why: The editor opens from this one card's own buttons. How: This finds the card by the new reminder's name.
@@ -333,6 +342,7 @@ test( 'a Today item edit "Cancel" hands focus back to its "Edit" button', async 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The day's cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
+
 	const ediButLoc = curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the first item card's "Edit" button.
 
 
@@ -355,6 +365,7 @@ test( 'a Today item edit "Save" hands focus back to its "Edit" button', async ( 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The day's cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
+
 	const ediButLoc = curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the first item card's "Edit" button.
 
 
@@ -375,6 +386,7 @@ test( "deleting a Today item hands focus to a neighboring card's \"Edit\" button
 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The day's cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
 
 
 	const lisLoc = curPagObj.locator( '[data-element-name-hook~="todLisDiv"]' ).filter( { has : curPagObj.locator( ENT_CAR_STR ).nth( 1 ) } ).first(); // What: List Locator. Why: A deleted card needs a neighbor in its own group. How: This finds the first group list holding at least two item cards.
@@ -405,6 +417,7 @@ test( 'the Today quick-add "Cancel" hands focus back to "Add a Reminder"', async
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
+
 	const addButLoc = curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ); // What: Add Button Locator. Why: Focus must return to the button that opened the form. How: This finds the Reminders add button.
 
 
@@ -426,12 +439,14 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
+
 	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' );                                                                                                 // What: All Card Locator. Why: The next card is whatever card follows the deleted one in the list, a picker or not. How: This finds every card in page order.
 	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' );                                                                     // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
 	const posIndNum = ( await allCarLoc.evaluateAll( ( carEleArr ) => carEleArr.map( ( curRefEle ) => curRefEle.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
 
 
 	await opeCasFun( picCarLoc.first(), 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
 
 
 	const delButLoc = picCarLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
@@ -481,6 +496,7 @@ test( 'a Data tab "Fill all" or "Refill all" hands focus on once it has nothing 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
+
 	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: The first picker's card holds the button. How: This finds the first card.
 
 
@@ -510,6 +526,7 @@ test( 'granting "Protect Data" hands focus to the label of its row', async ( { p
 	await fakPerFun( curPagObj, true ); // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This registers the fake before the app loads.
 
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
+
 
 
 	const proButLoc = curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ); // What: Protect Button Locator. Why: The press goes through this button. How: This finds it.
@@ -718,6 +735,7 @@ test( 'closing the Privacy or Terms window hands focus back to its "View" button
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The Legal section lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
+
 	const priButLoc = curPagObj.locator( '[data-element-name-hook~="priRowDiv"] button' ); // What: Privacy Button Locator. Why: Focus must return to the button that opened the window. How: This finds the Privacy Policy's "View" button.
 	const terButLoc = curPagObj.locator( '[data-element-name-hook~="terRowDiv"] button' ); // What: Terms Button Locator. Why: Focus must return to the button that opened the window. How: This finds the Terms of Service's "View" button.
 
@@ -751,6 +769,7 @@ test( 'leaving help mode with Escape hands focus from a badge to the help toggle
 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Today tab needs the app loaded with data. How: This loads the backup and opens the app.
+
 
 
 	const togButLoc = curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first(); // What: Toggle Button Locator. Why: Focus must land on the page's help toggle. How: This finds it.
@@ -787,6 +806,7 @@ test( 'cancelling a tutorial card hands focus to its undo check', async ( { page
 	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
 
 
+
 	const canButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Cancel tutorial' } ).first(); // What: Cancel Button Locator. Why: The first card's Cancel is where focus starts. How: This finds the button.
 
 
@@ -806,11 +826,14 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The import row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
+
 	const impRowLoc = curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ); // What: Import Row Locator. Why: Every step works inside the import row. How: This finds it.
 
 
 
 	await opeImpFun( curPagObj ); // What: Import Confirm Open Call. Why: The pair holds the "Import" button to confirm. How: This chooses the app's own backup and waits for the pair.
+
+
 
 	await impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ).click(); // What: Import Confirm Click Call. Why: This is the confirmed import. How: This presses the pair's "Import".
 
@@ -819,6 +842,8 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 
 	await opeImpFun( curPagObj ); // What: Import Confirm Reopen Call. Why: A second pair holds the "Cancel" button. How: This chooses the backup again and waits for the pair.
+
+
 
 	await impRowLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Import Cancel Click Call. Why: This is the cancelled import. How: This presses the pair's "Cancel".
 
@@ -850,6 +875,8 @@ test( 'cancelling the reset confirm hands focus back to "Reset"', async ( { page
 
 	await opeResFun( curPagObj ); // What: Reset Confirm Open Call. Why: The pair holds the "Cancel" button. How: This presses "Reset" and waits for the pair.
 
+
+
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Reset Cancel Click Call. Why: This is the cancel under test. How: This presses the pair's "Cancel".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ) ).toBeFocused(); // What: Reset Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Reset" button holds focus.
@@ -863,6 +890,7 @@ test( 'cancelling the picker create form hands focus back to "Add New Picker"', 
 
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The add tab lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
 
 
 	const addButLoc = curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first();                                                  // What: Add Button Locator. Why: Focus must return to the button that opened the form. How: This finds the first "Add New Picker" tab.
@@ -889,6 +917,7 @@ test( 'cancelling the picker edit form hands focus back to "Edit"', async ( { pa
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The edit button lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
 
 
+
 	const ediButLoc = curPagObj.locator( '[data-element-name-hook~="picEdiBut"]' );                                                          // What: Edit Button Locator. Why: Focus must return to the button that opened the form. How: This finds the picker's "Edit" button.
 	const canButLoc = curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The form's "Cancel" is the control under test. How: This finds it in the form's actions row.
 
@@ -911,6 +940,7 @@ test( 'a Pickers tab pool row delete confirm hands focus to the next row', async
 
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pool lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
 
 
 	const pooDelLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Delete "]' );                                  // What: Pool Delete Locator. Why: Each row's delete button is named for its item. How: This finds every row's "Delete" button.
@@ -948,6 +978,7 @@ test( 'closing Edit Mode from its banner or footer buttons hands focus to the Ed
 		await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: The width decides which opener is drawn. How: This sizes the viewport before the app loads.
 
 		await opeTabFun( curPagObj, 'today' ); // What: Today Tab Open Call. Why: Edit Mode lives there. How: This loads the backup, opens the app, and switches to the Today tab.
+
 
 
 		const opeButLoc = curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must return to the opener drawn at this width. How: This finds the rail's toggle or the footer's button, whichever shows.
