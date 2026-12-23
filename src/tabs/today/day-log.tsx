@@ -16,7 +16,7 @@ import { isoDayFun   } from '../../utils/date.ts';        // What: ISO Day Funct
 import { isoMidFun   } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { midDatFun   } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
 import { parDatFun   } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
-import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file divides the shared full-charge ceiling by a drift band, and a conditional's own range falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in iteSubFun, calls PIC_NAM_OBJ.thrValFun in conSubFun, and reads DEF_EAS_OBJ in conSubFun's fallback.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file converts a drift band to days against the shared full-charge ceiling, and a conditional's own range falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in iteSubFun, calls driDayFun in easRanFun, calls PIC_NAM_OBJ.thrValFun in conSubFun, and reads DEF_EAS_OBJ in conSubFun's fallback.
 import { SED_NAM_OBJ } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
 import { TAS_NAM_OBJ } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the check for which tasks are due today. How: These are called in RemLogCom below.
 
@@ -230,11 +230,11 @@ function dayFlaFun ( picLogArr : PclRowTyp[], picIdeStr : string, dayKeyStr : st
  *
 */
 
-const easRanFun = ( thrValNum : number, easMaxNum : number, easMinNum : number ) => { // What: Ease Range Function. Why: See the doc comment just above. How: This divides thrValNum by each ease value, rounds, and keeps the latest day from falling before the soonest.
+const easRanFun = ( thrValNum : number, easMaxNum : number, easMinNum : number ) => { // What: Ease Range Function. Why: See the doc comment just above. How: This converts each ease value to days through driDayFun and keeps the latest day from falling before the soonest.
 
 
-	const sooDayNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );         // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This divides thrValNum by easMaxNum, rounds, and floors the result at 1.
-	const latDayNum = Math.max( sooDayNum, Math.round( thrValNum / easMinNum ) ); // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This divides thrValNum by easMinNum, rounds, and floors the result at sooDayNum.
+	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum, thrValNum );                             // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This calls driDayFun with easMaxNum and thrValNum, which floors the result at 1.
+	const latDayNum = Math.max( sooDayNum, PIC_NAM_OBJ.driDayFun( easMinNum, thrValNum ) );      // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This takes the larger of sooDayNum and driDayFun of easMinNum and thrValNum.
 
 
 

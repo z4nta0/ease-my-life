@@ -396,7 +396,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	*/
 
 	const conRanFun = ( conCurObj : ConRcdTyp ) => ( conCurObj.mode === 'ease-up' || conCurObj.mode === 'ease-down' ) // What: Conditional Range Function. Why: Ease-mode conditionals expose a sortable Range value, the same soonest/latest-band math their own editor uses, collapsed to its near end. How: This computes it only for ease-up/ease-down, null otherwise.
-		? Math.max( 1, Math.round( ( PIC_NAM_OBJ.thrValFun( conCurObj.threshold ) ) / ( conCurObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax ) ) ) // What: Ease Range Branch. Why: An ease-mode conditional's range is roughly how many days it takes to fully charge. How: This divides threshold by easeMax, never below 1.
+		? PIC_NAM_OBJ.driDayFun( conCurObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, PIC_NAM_OBJ.thrValFun( conCurObj.threshold ) ) // What: Ease Range Branch. Why: An ease-mode conditional's range is roughly how many days it takes to fully charge. How: This converts easeMax to days against the threshold through driDayFun, never below 1.
 		: null; // What: No Range Branch. Why: Every other mode has no range to sort by. How: This returns null.
 
 	// #endregion conRanFun

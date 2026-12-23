@@ -395,7 +395,9 @@ const claDriFun = ( dayCouNum : number, maxDayNum : number ) : number => dayDriF
  *
  * @summary
  * Converts an ease drift value into the whole number of days it takes to cross
- * the threshold, at least 1, treating a missing or zero drift as 1. Ease
+ * the threshold, at least 1, treating a missing or zero drift as 1. The
+ * threshold is the picker's or conditional's own, defaulting to the shared
+ * THR_VAL_NUM. Ease
  * cadence is per item, since a fridge clean and a counter wipe want different
  * rhythms, so each item carries its own drift band { easeMin, easeMax }, asked
  * as two human questions: the soonest days (least time before it can come up)
@@ -410,17 +412,20 @@ const claDriFun = ( dayCouNum : number, maxDayNum : number ) : number => dayDriF
  *
  * @param driValNum - Drift Value Number: The drift value to convert, easeMax
  *                    for the soonest day or easeMin for the latest.
+ * @param thrValNum - Threshold Value Number: The threshold the drift crosses,
+ *                    defaulting to THR_VAL_NUM.
  *
  * @returns The day count, rounded and at least 1.
  *
  * @example
  * ```ts
  * driDayFun(14) // => 7
+ * driDayFun(10, 50) // => 5
  * ```
  *
 */
 
-const driDayFun = ( driValNum : number | undefined ) : number => Math.max( 1, Math.round( THR_VAL_NUM / ( driValNum || 1 ) ) ); // What: Drift Day Function. Why: A soonest or latest day count is the human face of an ease drift value. How: This divides THR_VAL_NUM by driValNum (1 when missing or zero), rounds, and floors the result at 1 day.
+const driDayFun = ( driValNum : number | undefined, thrValNum : number = THR_VAL_NUM ) : number => Math.max( 1, Math.round( thrValNum / ( driValNum || 1 ) ) ); // What: Drift Day Function. Why: A soonest or latest day count is the human face of an ease drift value. How: This divides thrValNum, THR_VAL_NUM by default, by driValNum (1 when missing or zero), rounds, and floors the result at 1 day.
 
 // #endregion driDayFun
 
@@ -669,8 +674,8 @@ function reaValFun ( iteRcdObj : IteRcdTyp, modKeyStr : string, thrValNum : numb
 const rolSteFun = ( curIteObj : Pick< IteRcdTyp, 'easeMax' | 'easeMin' >, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => { // What: Roll Step Function. Why: A freshly reset or freshly chosen item needs a brand new fixed step planned, uniformly across its own eligible cycle-count range. How: This rolls a target cycle count in [sooCycNum, latCycNum], then returns the fixed step that crosses thrValNum in exactly that many cycles.
 
 
-	const sooCycNum = Math.max( 1, Math.round( thrValNum / ( curIteObj.easeMax ?? falEasObj.easeMax ) ) );         // What: Soonest Cycle Number. Why: This is the fewest cycles this item's own band allows. How: This divides thrValNum by the item's easeMax (or the fallback), at least 1.
-	const latCycNum = Math.max( sooCycNum, Math.round( thrValNum / ( curIteObj.easeMin ?? falEasObj.easeMin ) ) ); // What: Latest Cycle Number. Why: This is the most cycles this item's own band allows. How: This divides thrValNum by the item's easeMin (or the fallback), never below sooCycNum.
+	const sooCycNum = driDayFun( curIteObj.easeMax ?? falEasObj.easeMax, thrValNum );                             // What: Soonest Cycle Number. Why: This is the fewest cycles this item's own band allows. How: This calls driDayFun with the item's easeMax (or the fallback) and thrValNum, at least 1.
+	const latCycNum = Math.max( sooCycNum, driDayFun( curIteObj.easeMin ?? falEasObj.easeMin, thrValNum ) );       // What: Latest Cycle Number. Why: This is the most cycles this item's own band allows. How: This divides thrValNum by the item's easeMin (or the fallback), never below sooCycNum.
 	const tarCycNum = sooCycNum + Math.floor( Math.random() * ( latCycNum - sooCycNum + 1 ) );                     // What: Target Cycle Number. Why: Every duration in [sooCycNum, latCycNum] should have equal odds of being this item's own plan. How: This rolls a whole number in that range.
 
 
