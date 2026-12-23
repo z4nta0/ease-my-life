@@ -389,9 +389,9 @@ test( "deleting a Today item hands focus to a neighboring card's \"Edit\" button
 
 
 
-	const lisLoc = curPagObj.locator( '[data-element-name-hook~="todLisDiv"]' ).filter( { has : curPagObj.locator( ENT_CAR_STR ).nth( 1 ) } ).first(); // What: List Locator. Why: A deleted card needs a neighbor in its own group. How: This finds the first group list holding at least two item cards.
-	const delCarLoc = lisLoc.locator( ENT_CAR_STR ).first();                                                                                           // What: Deleted Card Locator. Why: The first card is the one the test removes. How: This finds the list's first item card.
-	const nexCarLoc = lisLoc.locator( ENT_CAR_STR ).nth( 1 );                                                                                          // What: Next Card Locator. Why: The next card's "Edit" button is the first choice for focus. How: This finds the list's second item card.
+	const lisLoc    = curPagObj.locator( '[data-element-name-hook~="todLisDiv"]' ).filter( { has : curPagObj.locator( ENT_CAR_STR ).nth( 1 ) } ).first(); // What: List Locator. Why: A deleted card needs a neighbor in its own group. How: This finds the first group list holding at least two item cards.
+	const delCarLoc = lisLoc.locator( ENT_CAR_STR ).first();                                                                                              // What: Deleted Card Locator. Why: The first card is the one the test removes. How: This finds the list's first item card.
+	const nexCarLoc = lisLoc.locator( ENT_CAR_STR ).nth( 1 );                                                                                             // What: Next Card Locator. Why: The next card's "Edit" button is the first choice for focus. How: This finds the list's second item card.
 
 
 	await nexCarLoc.evaluate( ( nexCarEle ) => nexCarEle.setAttribute( 'data-next-card', '' ) ); // What: Next Card Mark Call. Why: The locators above count cards, so they point at other cards once this one is deleted. How: This marks the next card with an attribute the test reads back after the delete.
