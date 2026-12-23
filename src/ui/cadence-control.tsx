@@ -294,6 +294,8 @@ type CccProTyp = { onChange : ( patValObj : CadFieTyp ) => void, value : CadFieT
 function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
+	// #region Cadence Patching
+
 	const norCadObj = CAD_NAM_OBJ.norCadFun( value || {} );                                                         // What: Normalized Cadence Object. Why: Every field read throughout this component needs a fully-defaulted cadence value, not a possibly-partial draft. How: This calls CAD_NAM_OBJ.norCadFun against the caller's own value, falling back to an empty object for a brand-new draft.
 	const curSubEle = ( CAD_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === norCadObj.cadence ) || {} ).subEle; // What: Current Subtitle Element. Why: The cadence picker's own live sub-explanation needs whichever CAD_OPT_ARR entry matches the currently-selected cadence. How: This looks up norCadObj's own cadence in CAD_OPT_ARR and reads that entry's own subEle field.
 
@@ -301,7 +303,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 	const setPatFun = ( patValObj : CadFieTyp ) => onChange( patValObj ); // What: Set Patch Function. Why: Every field editor below needs one shared way to forward a partial change up to the caller. How: This calls onChange directly with whatever patch object it is given.
 
+	// #endregion Cadence Patching
 
+
+
+	// #region Anchor Field Elements
 
 	const cadLabEle = ( // What: Cadence Label Element. Why: The top field's label asks how often and, on the daily cadence, explains it with an inline "?" help bubble, so it's built once here. How: This renders the plain label span holding the literal text "How often?" and, while norCadObj.cadence is 'daily', the help bubble.
 
@@ -419,6 +425,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 	);
+
+	// #endregion Anchor Field Elements
 
 
 
