@@ -6,7 +6,7 @@
 import React from 'react'; // What: React. Why: useRaiFocFun attaches and removes its listener from an effect. How: This is used directly (React.useEffect).
 
 
-import { scrBehFun } from '../utils/motion.ts'; // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { scrBehFun } from '../utils/motion.ts'; // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
 
 // #endregion Imports
 

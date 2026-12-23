@@ -103,7 +103,7 @@ function ColDisCom ( { children, className = '', isaInsBoo = false, open, trgEle
 
 
 
-		if ( trgFunRef.current && rooEleRef.current?.contains( document.activeElement ) ) trgFunRef.current()?.focus( { preventScroll : true } ); // What: Focus Handoff Guard. Why: A control inside this section that closes it (a "Cancel", a row's own close) would otherwise drop focus to the page when its content unmounts. How: This focuses the trigger when one was given and focus is inside the section as it starts to close.
+		if ( trgFunRef.current && rooEleRef.current?.contains( document.activeElement ) ) trgFunRef.current()?.focus( { preventScroll : true } ); // What: Focus Handoff Guard. Why: A control inside this section that closes it (such as a "Cancel") would otherwise drop focus to the page when its content unmounts. How: This focuses the trigger when one was given and focus is inside the section as it starts to close.
 
 
 

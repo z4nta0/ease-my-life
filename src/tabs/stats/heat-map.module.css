@@ -508,7 +508,7 @@
 
 }
 
-.detMarSpa { /* What: Detail Mark Span. Why: Each item ends in a check or a dash. How: This sets it in faded mono. */
+.detMarSpa { /* What: Detail Mark Span. Why: Each pick item ends in a check or a dash. How: This sets it in faded mono. */
 
 
 	color       : oklch( from var( --tex-mut-col ) l c h / var( --cdn-pow-002-rec ) ); /* Text Muted Color = oklch( 0.5 0.012 250 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */

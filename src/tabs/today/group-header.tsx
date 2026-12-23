@@ -10,7 +10,7 @@ import React     from 'react';                     // What: React. Why: GroHeaCo
 import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: The merge confirmation's buttons are shared styled buttons. How: This renders its "Merge" and "Cancel" actions.
 import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The header's Edit Mode grip and rename controls show small glyphs. How: This is rendered inside those controls.
-import { LogChiCom    } from './day-log.tsx';             // What: Log Chip Component. Why: Each group header toggles its own Day Log panel. How: This is rendered next to the done/total count.
+import { LogChiCom    } from './day-log.tsx';             // What: Log Chip Component. Why: A group header can toggle its own Day Log panel. How: This is rendered next to the done/total count.
 import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A name editor closed by Enter or Escape must hand focus to the rename button that replaces it. How: This is called once inside GroHeaCom.
 import { useLeaMouFun } from '../../ui/leave-mount.ts';   // What: Use Leave Mount Function. Why: The merge and name-error banners play a leave before they unmount. How: This is called once per banner to keep its last value mounted through the leave.
 
