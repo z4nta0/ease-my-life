@@ -218,11 +218,11 @@
 
 
 	animation   : global( subtitleChangeFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: This names them through global( ) so the module doesn't rename them. */
-	color       : var( --war-dar-col );     /* Warning Dark Color = oklch( 0.45 0.13 50 ) */ /* What: Darkened Warm Text. Why: The raw warm color doesn't reach AA contrast at this size. How: This darkens it until it does. */
-	font-size   : var( --fon-siz-bas );     /* Font Size Base = 11px */
-	line-height : var( --ver-rhy-bas );     /* Vertical Rhythm Base ~= 1.325 */
-	margin      : var( --spa-ver-m02 ) 0 0; /* Spacing Vertical Base Minus 2 ~= 8.304px */
-	max-width   : var( --tex-wid-sma );     /* Text Width Small Maximum ~= 22.047em */
+	color       : var( --war-dar-col );                                                     /* Warning Dark Color = oklch( 0.45 0.13 50 ) */ /* What: Darkened Warm Text. Why: The raw warm color doesn't reach AA contrast at this size. How: This darkens it until it does. */
+	font-size   : var( --fon-siz-bas );                                                     /* Font Size Base = 11px */
+	line-height : var( --ver-rhy-bas );                                                     /* Vertical Rhythm Base ~= 1.325 */
+	margin      : var( --spa-ver-m02 ) 0 0;                                                 /* Spacing Vertical Base Minus 2 ~= 8.304px */
+	max-width   : var( --tex-wid-sma );                                                     /* Text Width Small Maximum ~= 22.047em */
 
 
 }

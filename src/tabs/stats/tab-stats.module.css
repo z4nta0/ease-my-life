@@ -1059,7 +1059,6 @@
 
 
 }
-
 .conValSpa .kinTagSpa { /* What: Kind Tag Span In Conditional Value Span. Why: Every row's pill should be the same size. How: This fixes it at a rhythm step with its label centered. */
 
 
@@ -1109,7 +1108,6 @@
 
 
 }
-
 .conValSpa .ranFraSpa { /* What: Rank Fraction Span In Conditional Value Span. Why: A wider fraction would shift this row's pill out of line. How: This fixes it at a rhythm step. */
 
 

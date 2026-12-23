@@ -125,6 +125,8 @@ test( 'the status and alert regions are in the page and empty before anything is
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The alert region lives in the open form. How: This opens it.
 
+
+
 	await expect( curPagObj.locator( STA_LOC_STR ) ).toHaveAttribute( 'role', 'status' ); // What: Status Role Assertion. Why: The sent note has to be announced politely. How: This checks the region's role.
 	await expect( curPagObj.locator( STA_LOC_STR ) ).toBeEmpty();                         // What: Empty Status Assertion. Why: Nothing has been sent yet. How: This checks the region holds no text.
 	await expect( curPagObj.locator( ALE_LOC_STR ) ).toHaveAttribute( 'role', 'alert' );  // What: Alert Role Assertion. Why: A refused or failed send is an error. How: This checks the region's role.
@@ -139,6 +141,8 @@ test( 'an empty send puts the validation note in the alert region', async ( { pa
 
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
+
+
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Send Click Call. Why: An empty send is refused. How: This presses "Send" with nothing typed.
 
@@ -155,6 +159,8 @@ test( 'a failed send puts the fallback note in the alert region and hands focus 
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
 
+
+
 	await senFilFun( curPagObj, 0 ); // What: Failed Send Call. Why: The fallback note shows only after a failed send. How: This sends with the connection dropped.
 
 	await expect( curPagObj.locator( ALE_LOC_STR ) ).toContainText( 'Couldn’t send.' );             // What: Fallback Alert Assertion. Why: The alert region announces the failure. How: This checks it holds the fallback note.
@@ -170,6 +176,8 @@ test( 'a sent message fills the status region and moves focus to "Contact Suppor
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
 
+
+
 	await senFilFun( curPagObj, 200 ); // What: Sent Send Call. Why: The note shows only after a sent message. How: This sends with the root's POST answered by a 200.
 
 	await expect( curPagObj.locator( STA_LOC_STR ) ).toHaveText( 'Message sent, thanks! I’ll be in touch.' );  // What: Sent Status Assertion. Why: The status region announces the send. How: This checks it holds the sent note.
@@ -184,6 +192,8 @@ test( "the reminder form's status region is empty on load and fills once a remin
 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
 
 	await expect( curPagObj.locator( ADD_LOC_STR ) ).toHaveCount( 1 ); // What: One Region Assertion. Why: The region has to be in the list from the first render. How: This checks exactly one is there.
 	await expect( curPagObj.locator( ADD_LOC_STR ) ).toBeEmpty();      // What: Empty Region Assertion. Why: Nothing has been added yet. How: This checks it holds no text.
@@ -203,6 +213,8 @@ test( 'the shared live region is in the page and empty on load', async ( { page 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The region has to be there from a normal launch. How: This loads the backup and opens the app.
 
+
+
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveCount( 1 );                    // What: One Region Assertion. Why: Two regions would announce twice. How: This checks exactly one is there.
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveAttribute( 'role', 'status' ); // What: Region Role Assertion. Why: The region has to announce politely. How: This checks its role.
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toBeEmpty();                         // What: Empty Region Assertion. Why: Nothing has been announced yet. How: This checks it holds no text.
@@ -216,6 +228,7 @@ test( "a Today group header's merge status and name alert regions are in the pag
 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The group headers live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
 
 
 	const aleLoc = curPagObj.locator( '[class*="banAleDiv"][role="alert"]' ).first();  // What: Alert Locator. Why: The name-collision region is the first header's alert region. How: This finds it by its class and role.
@@ -233,10 +246,11 @@ test( "a Today group header's merge status and name alert regions are in the pag
 	const othNamStr = ( await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).nth( 1 ).textContent() )!.trim(); // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name from its rename button. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click();                                        // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
 
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr );  // What: Name Fill Call. Why: The name matches another group. How: This types it.
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' );   // What: Rename Commit Call. Why: Enter commits the rename, which stages the merge prompt. How: This presses it.
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename, which stages the merge prompt. How: This presses it.
 
 	await expect( staLoc ).toHaveAttribute( 'role', 'status' );  // What: Status Role Assertion. Why: The prompt has to be announced politely. How: This checks the region's role.
 	await expect( staLoc ).toContainText( 'already exists' );    // What: Merge Prompt Assertion. Why: The staged merge must reach the region that was in the page all along. How: This checks the region holds the prompt.
@@ -275,6 +289,7 @@ test( "the picker form's new conditional name alert region is in the page and em
 
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
 
 
 	const othNamStr = ( await reaStaFun( curPagObj ) )!.conditionals[ 0 ].name; // What: Other Name String. Why: The typed name has to collide with a conditional that is already saved. How: This reads the first conditional's name from the saved state. // What: Non-Null Note. Why: The backup is loaded and saved before the tab opens. How: The ! tells TypeScript the state exists.
@@ -321,6 +336,8 @@ test( 'a saved picker edit is announced and focus moves to its heading', async (
 
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The edit button lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
 
 	await curPagObj.locator( '[data-element-name-hook~="picEdiBut"]' ).click();                                                        // What: Edit Open Call. Why: The edit form opens from the picker's own button. How: This presses it.
 	await curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Edit Save Click Call. Why: Saving closes the form. How: This presses "Save" with the details as they were.
@@ -374,6 +391,8 @@ test( 'an added holiday is announced and focus moves to the name field', async (
 
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The holiday form lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
+
+
 	await subHolFun( curPagObj, 'Announced Holiday', '2026-11-03' ); // What: Holiday Submit Call. Why: The note shows once a holiday is added. How: This names, dates, and adds one.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Added Announced Holiday.' ); // What: Added Announcement Assertion. Why: The shared region announces the holiday. How: This checks it holds the note.
@@ -425,6 +444,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
+
 	const remSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This opens the card and the named section, then hands the card back.
 
 
@@ -448,6 +468,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+
 
 
 	const remSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This opens the card and the named section, then hands the card back.
@@ -488,6 +509,7 @@ test( "a saved Data tab picker's Controls section is announced through the share
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
+
 	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
 
 
@@ -513,6 +535,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
+
 	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
 
 
@@ -535,6 +558,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
 
 
 	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
@@ -584,6 +608,7 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+
 
 
 	const remSecLoc = await remCarFun( curPagObj, 'Controls' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This opens the card and the named section, then hands the card back.
@@ -651,9 +676,11 @@ test( 'a saved new Pickers tab pool item is announced through the shared live re
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click();                             // What: Item Add Call. Why: A new item starts from the add button. How: This opens a new row.
+	await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: A new item starts from the add button. How: This opens a new row.
+
 	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Announced New Item' ); // What: Item Name Call. Why: A new item needs a name. How: This types it.
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click();                      // What: Item Save Call. Why: This is the commit under test. How: This presses "Save".
+
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: This is the commit under test. How: This presses "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' );               // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: The saved editor left the page, so focus lands on the "Add Item" button that took its slot back. How: This checks that button holds it.
@@ -670,8 +697,10 @@ test( "a saved new item in the picker form's pool is announced through the share
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click();                                // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' );                                   // What: Name Fill Call. Why: The form needs a name before the items step. How: This types it.
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
+
+	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' ); // What: Name Fill Call. Why: The form needs a name before the items step. How: This types it.
+
 	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: The form needs a group before the items step. How: This picks the first group.
 	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: The form needs a mode before the items step. How: This picks "Truly Random".
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
@@ -811,6 +840,8 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 
 		await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The notify-me row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
+
+
 		await curPagObj.getByRole( 'button', { exact : true, name : 'Enable' } ).click(); // What: Enable Click Call. Why: The press raises the prompt. How: This presses "Enable".
 
 		await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( perAnsStr === 'granted' ? 'Notifications on.' : 'Notifications are blocked for this site.' ); // What: Permission Announcement Assertion. Why: The shared region announces the answer. How: This checks it holds the note for this answer.
@@ -827,7 +858,8 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 test( 'a granted "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Granted Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data", and checks the shared region.
 
 
-	await fakPerFun( curPagObj, true );       // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This registers the fake before the app loads.
+	await fakPerFun( curPagObj, true ); // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is granted when asked. How: This registers the fake before the app loads.
+
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
@@ -844,7 +876,8 @@ test( 'a granted "Protect Data" request is announced through the shared live reg
 test( 'a declined "Protect Data" request is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Protect Declined Test. Why: The result line is only a message span, so a screen reader user hears it only through the shared live region. How: This fakes the browser's answer, presses "Protect Data", and checks the shared region.
 
 
-	await fakPerFun( curPagObj, false );      // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is declined when asked. How: This registers the fake before the app loads.
+	await fakPerFun( curPagObj, false ); // What: Persistence Fake Call. Why: The test needs persistence that starts undecided and is declined when asked. How: This registers the fake before the app loads.
+
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The storage row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
