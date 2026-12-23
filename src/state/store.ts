@@ -215,7 +215,7 @@ function cadSchFun ( picArgObj : PicForTyp ) : ReturnType< typeof CAD_NAM_OBJ.no
 	return { // What: Cadence Schedule Return. Why: The caller spreads the schedule onto the picker record, daysOfWeek first and the cadence fields after. How: This returns the resolved daysOfWeek and then norCadObj's own cadence fields.
 
 
-		daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily Generator Schedule. Why: Which weekdays this picker may run on must be resolved before the generator can use it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
+		daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Days Of Week. Why: Which weekdays this picker may run on must be resolved before the generator can use it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
 
 
 			...norCadObj, // What: Normalized Cadence Spread. Why: enfWeeFun needs the picker's own resolved cadence and anchor to force a weekly picker's anchor day into its days. How: This spreads norCadObj before the daysOfWeek override below.

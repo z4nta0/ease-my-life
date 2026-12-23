@@ -92,7 +92,7 @@ const dayGapFun = ( latDatObj : Date, earDatObj : Date ) : number => ( latDatObj
  *
 */
 
-const dayLisFun = ( dowSetArr : number[] ) : string => [ ...dowSetArr ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ).map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' ); // What: Day List Function. Why: Two summaries and a label list chosen weekdays by short name in week order. How: This sorts a copy of dowSetArr ascending, maps each number to its abbreviation, and joins them with a comma and a space.
+const dayLisFun = ( dowSetArr : number[] ) : string => [ ...dowSetArr ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ).map( ( dowValNum ) => DAY_ABB_ARR[ dowValNum ] ).join( ', ' ); // What: Day List Function. Why: Schedule summaries and sentences list chosen weekdays by short name in week order. How: This sorts a copy of dowSetArr ascending, maps each number to its abbreviation, and joins them with a comma and a space.
 
 // #endregion dayLisFun
 

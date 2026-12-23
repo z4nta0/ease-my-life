@@ -19,7 +19,7 @@ import { dayLisFun    } from '../../utils/date.ts';          // What: Day List F
 import { DomSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Month Select Component. Why: The monthly and yearly date anchors offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside PicConCom's Item Controls group.
+import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside FilRowCom, the fill row that PicConCom's Item Controls group shows.
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: PicConCom's own buttons and rows need recognizable glyphs. How: This is rendered throughout PicConCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: A disabled control or a truncated label still needs to explain itself on demand. How: This wraps those controls throughout PicConCom.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this editor's own tag, class, and hint text.
@@ -1615,7 +1615,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 							<FilRowCom
 								butLabStr={ isaDowBoo ? 'Refill all' : 'Fill all' } // What: Button Label String. Why: Ease-down reads "Refill all" and ease-up reads "Fill all". How: This picks the label by isaDowBoo.
-								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: The bulk-charge button has nothing left to do once every item is charged, or once one is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: The bulk-charge button has nothing left to do once every item is charged, or once a bulk charge is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
 								rowNamStr={ isaDowBoo ? 'Refill' : 'Fill' } // What: Row Name String. Why: Ease-down reads "Refill" and ease-up reads "Fill". How: This picks the name by isaDowBoo.
 								rowSumEle={ filSubEle }
 

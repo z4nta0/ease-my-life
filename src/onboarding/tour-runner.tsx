@@ -2877,7 +2877,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			carClaStr={ cssModObj.coaCarDiv }
 
-			carStyObj={{
+			carStyObj={{ // What: Card Style Object. Why: The measurer has to lay out at the coach's real size without being seen. How: This parks the card off screen, hidden and unclickable.
 				left          : -9999,
 				pointerEvents : 'none',
 				position      : 'fixed',
@@ -2972,7 +2972,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					carClaStr={` ${ cssModObj.coaCarDiv }   ${ coaLayObj.arrStr === 'coaCarDiv--up' ? cssModObj.coaCarDivUp : '' }   ${ coaLayObj.arrStr === 'coaCarDiv--down' ? cssModObj.coaCarDivDown : '' } `}
 
-					carStyObj={{
+					carStyObj={{ // What: Card Style Object. Why: The coach has to sit beside its target with its arrow pointing at it. How: This places the card from the measured layout and hands the arrow its offset through a custom property.
 						'--coa-arr-off' : arrHorNum + 'px',
 						left            : coaLayObj.left,
 						top             : coaLayObj.top,
