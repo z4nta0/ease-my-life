@@ -440,7 +440,8 @@
 @keyframes lisIteDivTourBorderFade { /* What: List Item Div Tour Border Fade Keyframes. Why: A target row's borders should fade in and out the way the plain tour outline does. How: This dims the border color to about 18.5% opacity at the midpoint and back. */
 
 
-	0%, 100% {
+	0%,
+	100% {
 
 
 		border-color : oklch( from var( --acc-mai-col ) l c h / 1 ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
