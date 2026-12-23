@@ -237,8 +237,8 @@ function dayFlaFun ( picLogArr : PclRowTyp[], picIdeStr : string, dayKeyStr : st
 const easRanFun = ( thrValNum : number, easMaxNum : number, easMinNum : number ) => { // What: Ease Range Function. Why: See the doc comment just above. How: This converts each ease value to days through driDayFun and keeps the latest day from falling before the soonest.
 
 
-	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum, thrValNum );                             // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This calls driDayFun with easMaxNum and thrValNum, which floors the result at 1.
-	const latDayNum = Math.max( sooDayNum, PIC_NAM_OBJ.driDayFun( easMinNum, thrValNum ) );      // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This takes the larger of sooDayNum and driDayFun of easMinNum and thrValNum.
+	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum, thrValNum );                        // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This calls driDayFun with easMaxNum and thrValNum, which floors the result at 1.
+	const latDayNum = Math.max( sooDayNum, PIC_NAM_OBJ.driDayFun( easMinNum, thrValNum ) ); // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This takes the larger of sooDayNum and driDayFun of easMinNum and thrValNum.
 
 
 
