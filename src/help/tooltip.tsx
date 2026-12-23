@@ -46,10 +46,10 @@ import type { HelRecTyp } from './geometry.ts';     // What: Help Rect Type. Why
  * plaTipFun = Place Tip Function
  *
  * @summary
- * Where the open tip should sit relative to the target it describes, the same
- * "prefer below, flip above if it would clip, clamp horizontally" idea as both
- * InfTipCom's own plaTipFun and the tour's own coach placement. Both axes are
- * target-relative (the badge only marks where to click), except that a column
+ * Where the open tip should sit relative to the target it describes, using
+ * the "prefer below, flip above if it would clip, clamp horizontally"
+ * approach. Both axes are target-relative (the badge only marks where to
+ * click), except that a column
  * group member's above placement anchors to its badge (badAncNum), since that
  * badge sits well above the member's own rect: vertically it clears the
  * target's own rect so a big target cannot have "below" still land inside its
@@ -176,10 +176,10 @@ type HtcProTyp = { isaCloBoo : boolean, onLeaEndFun : ( aniEveObj : React.Animat
  * HelTipCom = Help Tip Component
  *
  * @summary
- * One tip, positioned once its own size is known, mirroring InfTipCom's own
- * measure-after-mount approach; simpler than the guided tour's permanent
- * hidden measurer. tipIteObj.mtwBoo (set by a tip with long copy, such as the
- * nav tip) sizes the tip to tarRecObj.tipWidNum instead of the usual fixed
+ * One tip, positioned once its own size is known: it renders off-screen,
+ * measures itself after mount, then places itself. tipIteObj.mtwBoo (set by
+ * a tip with long copy, such as the nav tip) sizes the tip to
+ * tarRecObj.tipWidNum instead of the usual fixed
  * width, applied as an inline style so it already wins by the time offsetWidth
  * first measures it. tipIteObj.scrBoo caps the tip to whatever vertical room
  * plaTipFun found and scrolls internally past that instead of overflowing the

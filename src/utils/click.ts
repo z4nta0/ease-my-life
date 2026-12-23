@@ -36,12 +36,12 @@ type CliEveTyp = Pick< MouseEvent, 'altKey' | 'button' | 'ctrlKey' | 'metaKey' |
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.altKeyBoo - Alt Key Boolean: Whether Alt is held.
- * @param props.butIndNum - Button Index Number: Which button was pressed, 0
- *                          for the main one.
- * @param props.conKeyBoo - Control Key Boolean: Whether Ctrl is held.
- * @param props.metKeyBoo - Meta Key Boolean: Whether Cmd is held.
- * @param props.shiKeyBoo - Shift Key Boolean: Whether Shift is held.
+ * @param props.altKey   - Alt Key: Whether Alt is held.
+ * @param props.button   - Button: Which button was pressed, 0 for the main
+ *                         one.
+ * @param props.ctrlKey  - Ctrl Key: Whether Ctrl is held.
+ * @param props.metaKey  - Meta Key: Whether Cmd is held.
+ * @param props.shiftKey - Shift Key: Whether Shift is held.
  *
  * @returns Whether the click is a modified one.
  *

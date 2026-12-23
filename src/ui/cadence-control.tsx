@@ -196,7 +196,7 @@ function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : React.JSX.Element 
 
 
 
-type FecProTyp = { children : React.ReactNode, fadSumBoo : boolean, fieLabEle : React.JSX.Element, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each cadence field shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label element, and the optional summary key FieLabCom takes, named Fec since Flc already belongs to schedule-editor's FieLabCom.
+type FecProTyp = { children : React.ReactNode, fadSumBoo : boolean, fieLabEle : React.JSX.Element, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each cadence field shows its own label with a live summary under it that may fade when it changes. How: This types the summary children, the fade flag, the label element, and the optional summary key FieLabCom takes, named Fec since Flc already belongs to schedule-editor's FieLabCom.
 
 // #region FieLabCom
 

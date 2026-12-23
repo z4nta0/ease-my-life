@@ -13,7 +13,7 @@ import { AppFeaCom    } from './app-feature-card.tsx';              // What: App
 import { BacFloCom    } from '../../ui/bg-flourish.tsx';            // What: Background Flourish Component. Why: The decorative background glyphs render behind Today's own centered column too, same as every other tab. How: This is passed Today's own body ref and the fixed 'today' tab ID.
 import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: Nearly every action button in this file (such as a confirm button) is a shared styled button. How: This is used throughout instead of a bare <button> for anything that needs the app's own button styling.
-import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: Non-daily pickers need period-key math shared with the rest of the app. How: This is called for its weekday, cadence, and period helpers, such as perKeyFun, inside genLisFun and the idle-state check.
+import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: Non-daily pickers need period-key math shared with the rest of the app. How: This is called for its weekday, cadence, and period helpers, such as perKeyFun inside genLisFun and isaDayFun inside isaRunFun.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: A group's Day Log panel and an entry's inline editor both need an animated expand/collapse wrapper. How: This wraps GroLogCom and EntEdiCom, gated on whichever key/eid currently owns the open state.
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';          // What: Conditionals Namespace Object. Why: Day-off suppression during genLisFun needs the shared conditional-evaluation logic. How: This is called via CON_NAM_OBJ.supGatFun against each picker's own resolved conditional.
 import { createPortal } from 'react-dom';                           // What: Create Portal. Why: The completion celebration's confetti/sparkle overlay must escape the tabFadDiv wrapper's own containing block. How: This portals the celebration overlay straight onto document.body.
@@ -3807,7 +3807,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		return { // What: Resumed Mini-Tour Return. Why: The caller needs a real { ideStr, kinStr } pair to resume against. How: This maps 'once' to the meds sample task, everything else to the trash sample task.
+		return { // What: Resumed Mini-Tour Return. Why: The caller needs a real { ideStr, kinStr } pair to resume against. How: This pairs the sample task ID samIdeFun returns for the saved variant key with the fixed 'reminder' kind.
 
 
 			ideStr : samIdeFun( varKeyStr ), // What: Identifier String. Why: The resumed tour needs the concrete sample task to run against. How: This reads the sample task paired with the variant through samIdeFun.

@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { DAY_ABB_ARR } from '../utils/date.ts';      // What: Day Abbreviation Array. Why: A weekly multi-day or yearly nth-weekday summary names its weekdays in short form. How: This is indexed by a weekday number from daysOfWeek or nthWeekday.
+import { DAY_ABB_ARR } from '../utils/date.ts';      // What: Day Abbreviation Array. Why: A yearly nth-weekday summary names its weekday in short form. How: This is indexed by the task's nthWeekday number.
 import { DAY_FUL_ARR } from '../utils/date.ts';      // What: Day Full Array. Why: Single-day weekly and monthly nth-weekday summaries name their weekday in full. How: This is indexed by a weekday number from daysOfWeek or nthWeekday.
 import { dayGapFun   } from '../utils/date.ts';      // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
 import { dayLisFun   } from '../utils/date.ts';      // What: Day List Function. Why: A multi-day weekly or every-N-weeks label names its weekdays in short form. How: This joins a weekday number list into one ordered list of short names.

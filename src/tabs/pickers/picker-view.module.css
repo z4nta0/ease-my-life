@@ -565,11 +565,11 @@
 /* #endregion picSenBut */
 
 
-/* What: Picker Re-Roll Button Pointer. Why: The "Re-Roll" button rises in with the same entrance and tour-disabled look as the "Send to Today" button, and leaves with the same exit as the "Done" button. How: Its rules are shared with the other action buttons and sit in the picSenBut region. */
+/* What: Picker Re-Roll Button Pointer. Why: The "Re-Roll" button rises in with the same entrance as the "Send to Today" button, shares the "Done" button's tour-disabled look, and leaves with the same exit as the "Done" button. How: Its rules are shared with the other action buttons and sit in the picSenBut region. */
 
-/* What: Picker Done Button Pointer. Why: The "Done" button rises in with the same entrance and tour-disabled look as the "Send to Today" button, and leaves with the same exit as the "Re-Roll" button. How: Its rules are shared with the other action buttons and sit in the picSenBut region. */
+/* What: Picker Done Button Pointer. Why: The "Done" button rises in with the same entrance as the "Send to Today" button, shares the "Re-Roll" button's tour-disabled look, and leaves with the same exit as the "Re-Roll" button. How: Its rules are shared with the other action buttons and sit in the picSenBut region. */
 
-/* What: Picker Pick One Button Pointer. Why: The "Pick One" button rises in with the same entrance and tour-disabled look as the "Send to Today" button. How: Its rules are shared with the picker send button and sit in the picSenBut region. */
+/* What: Picker Pick One Button Pointer. Why: The "Pick One" button rises in with the same entrance as the "Send to Today" button. How: Its rules are shared with the picker send button and sit in the picSenBut region. */
 
 /* #endregion picActDiv */
 

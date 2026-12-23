@@ -412,7 +412,7 @@
 
 /* #region inlEdiDiv */
 
-.inlEdiDiv { /* What: Inline Editor Div. Why: Editing a reminder or filling in a new one opens a recessed card of fields, whose rows run edge to edge. How: This draws the card with no side padding, sets the --edi-foo-* properties EdiFooCom reads for its divider, and fades it in. */
+.inlEdiDiv { /* What: Inline Editor Div. Why: Editing a reminder or filling in a new one opens a recessed card of fields, whose rows run edge to edge. How: This draws the card with no side padding, sets the --edi-foo-* properties EdiFooCom reads for its footer's divider, margin, and padding, and fades it in. */
 
 
 	--edi-foo-bor : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */ /* What: Footer Divider. Why: The footer needs a hairline above it. How: EdiFooCom reads this for its top border. */

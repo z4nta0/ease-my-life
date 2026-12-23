@@ -74,7 +74,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 
 // #region Constants
 
-const DEF_RUN_STR = '04:00'; // What: Default Run String. Why: The Daily Generator's auto-run time needs one default, 4:00am, that every reader of it agrees on. How: This is the 24-hour "HH:MM" string a fresh install, a backfill, and the run-time fallbacks all read.
+const DEF_RUN_STR = '04:00'; // What: Default Run String. Why: The Daily Generator's auto-run time needs one default, 4:00am, wherever a run time isn't set. How: This is that time as a 24-hour "HH:MM" string.
 
 
 
@@ -748,7 +748,7 @@ const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the one names
 
 
 	buiCleFun   : buiCleFun,   // What: Build Clean Function. Why: A brand-new install, and a hard reset, both need this fresh empty-state shape rather than any sample data. How: This exports buiCleFun under its own matching name.
-	DEF_RUN_STR : DEF_RUN_STR, // What: Default Run String. Why: The migration and both tabs fall back to this one default run time. How: This exports DEF_RUN_STR under its own matching name.
+	DEF_RUN_STR : DEF_RUN_STR, // What: Default Run String. Why: Code that needs a run time when none is set reads this one default. How: This exports DEF_RUN_STR under its own matching name.
 	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: A mode's display label and explanatory hint text are read from this one shared table. How: This exports MOD_DEF_OBJ under its own matching name.
 	modLabFun   : modLabFun,   // What: Mode Label Function. Why: A mode label lookup needs one fallback to the raw key for an unknown mode. How: This exports modLabFun under its own matching name.
 	picLogFun   : picLogFun    // What: Pick Log Function. Why: The pick-history simulation is shared so sample history can be built outside the app's own screens. How: This exports picLogFun under its own matching name.
