@@ -1174,6 +1174,164 @@
 
 /* #endregion setRowDiv */
 
+/* #endregion setAppSec */
+
+
+
+/* #region setDaiSec */
+
+/* What: Settings Daily Section Pointer. Why: The Daily Generator section stacks its heading, intro, and rows like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
+
+
+/* #region secHeaDiv */
+
+/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+
+/* #endregion secHeaDiv */
+
+
+
+/* What: Section Sub Paragraph Pointer. Why: The section's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+
+
+/* #region setRowDiv */
+
+/* What: Settings Row Div Pointer. Why: The automatic-run row puts its text on the left and its toggle on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion setRowDiv */
+
+
+
+/* #region runTimDiv */
+
+/* What: Run Time Div Pointer. Why: The run time row puts its text on the left and its time field on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion runTimDiv */
+
+
+
+/* #region notRowDiv */
+
+/* What: Notify Row Div Pointer. Why: The notification row puts its text on the left and its controls on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion notRowDiv */
+
+/* #endregion setDaiSec */
+
+
+
+/* #region setHolSec */
+
+/* What: Settings Holiday Section Pointer. Why: The Holidays section stacks its heading and intro like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
+
+
+/* #region secHeaDiv */
+
+/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+
+/* #endregion secHeaDiv */
+
+
+
+/* What: Section Sub Paragraph Pointer. Why: The section's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+/* #endregion setHolSec */
+
+
+
+/* #region setDatSec */
+
+/* What: Settings Data Section Pointer. Why: The Data control section stacks its heading and intro like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
+
+
+/* #region secHeaDiv */
+
+/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+
+/* #endregion secHeaDiv */
+
+
+
+/* What: Section Sub Paragraph Pointer. Why: The section's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+/* #endregion setDatSec */
+
+
+
+/* #region setAccSec */
+
+/* What: Settings Account Section Pointer. Why: The Account section stacks its heading like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
+
+
+/* #region secHeaDiv */
+
+/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+
+/* #endregion secHeaDiv */
+
+/* #endregion setAccSec */
+
+
+
+/* #region setAboSec */
+
+/* What: Settings About Section Pointer. Why: The About section stacks its heading, intro, and rows like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
+
+
+/* #region secHeaDiv */
+
+/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+
+/* #endregion secHeaDiv */
+
+
+
+/* What: Section Sub Paragraph Pointer. Why: The section's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
 
 
 /* #region aboInfDiv */
@@ -1277,7 +1435,104 @@
 
 /* #endregion aboInfDiv */
 
-/* #endregion setAppSec */
+
+
+/* #region supProDiv */
+
+/* What: Support Project Div Pointer. Why: The support row puts its text on the left and its button on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion supProDiv */
+
+
+
+/* #region repTouDiv */
+
+/* What: Replay Tour Div Pointer. Why: The replay row puts its text on the left and its button on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion repTouDiv */
+
+/* #endregion setAboSec */
+
+
+
+/* #region setLegSec */
+
+/* What: Settings Legal Section Pointer. Why: The Legal section stacks its heading, intro, and rows like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
+
+
+/* #region secHeaDiv */
+
+/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+
+/* #endregion secHeaDiv */
+
+
+
+/* What: Section Sub Paragraph Pointer. Why: The section's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+
+
+/* #region priRowDiv */
+
+/* What: Privacy Row Div Pointer. Why: The privacy row puts its text on the left and its button on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion priRowDiv */
+
+
+
+/* #region terRowDiv */
+
+/* What: Terms Row Div Pointer. Why: The terms row puts its text on the left and its button on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion terRowDiv */
+
+/* #endregion setLegSec */
 
 /* #endregion setSecDiv */
 
