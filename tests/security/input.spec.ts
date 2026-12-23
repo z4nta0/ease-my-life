@@ -482,11 +482,11 @@ test( 'a picker name and a new group name typed as markup in the picker form sho
 	await crePicFun( curPagObj, INJ_PAY_STR, [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where the picker's name goes and where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as the picker's name and as a new group, adds two items, and creates the picker.
 
 
-	const savGroStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'picker created' ); // What: Saved Group String. Why: The tidied group name is what the group rail shows. How: This reads it from the saved state.
+	const savGroStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'picker created' );   // What: Saved Group String. Why: The tidied group name is what the group rail shows. How: This reads it from the saved state.
 	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.name ), 'picker name saved' ); // What: Saved Name String. Why: The tidied picker name is what its heading shows. How: This reads it from the saved state.
 
 
-	await texCheFun( curPagObj, savGroStr, curPagObj.getByRole( 'tab', { name : `${ savGroStr } 1` } ) );                                              // What: Group Text Check Call. Why: The saved group shows again in the Pickers tab's group rail, beside its picker count. How: This checks the group's tab reads the name and its count of one, and the name ran nothing.
+	await texCheFun( curPagObj, savGroStr, curPagObj.getByRole( 'tab', { name : `${ savGroStr } 1` } ) );  // What: Group Text Check Call. Why: The saved group shows again in the Pickers tab's group rail, beside its picker count. How: This checks the group's tab reads the name and its count of one, and the name ran nothing.
 	await texCheFun( curPagObj, savNamStr, curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ); // What: Name Text Check Call. Why: The saved picker name shows again in the heading of the picker just created. How: This checks the heading is on screen as text and the name ran nothing.
 
 

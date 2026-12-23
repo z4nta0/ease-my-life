@@ -4823,8 +4823,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 									const visTouArr = shoTouFun( staAppObj, shoCheBoo ); // What: Visible Tour Array. Why: Post-cheDonBoo (replay continuation, see rptVisBoo's own comment), only the still-unresolved tours keep showing; the original first-time checklist still shows every one of them, done or not, unchanged. How: This is every tour during shoCheBoo, only the unresolved ones during rptVisBoo.
-
-									const touDonNum = touDonFun( staAppObj ); // What: Tour Done Number. Why: The section's own header needs this same live done count. How: This calls touDonFun.
+									const touDonNum = touDonFun( staAppObj );            // What: Tour Done Number. Why: The section's own header needs this same live done count. How: This calls touDonFun.
 
 
 
@@ -5004,7 +5003,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 															actStoObj={ actStoObj }
 															cheExiBoo={ cheExiBoo }
 															draNamStr={ draIteObj && draIteObj.id === entRcdObj.itemId ? draIteObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this card's own item.
-																ediCalRef={ trgMapObj.setFun( `edi:${ entRcdObj.eid }` ) } // What: Edit Callback Reference. Why: The row's inline editor hands focus back to this button when it closes. How: This files the card's Edit button under this entry's key in the trigger map.
+															ediCalRef={ trgMapObj.setFun( `edi:${ entRcdObj.eid }` ) } // What: Edit Callback Reference. Why: The row's inline editor hands focus back to this button when it closes. How: This files the card's Edit button under this entry's key in the trigger map.
 															ediModBoo={ ediModBoo }
 															entRcdObj={ entRcdObj }
 															isaEdiBoo={ actEdiStr === `item:${ entRcdObj.eid }` }
