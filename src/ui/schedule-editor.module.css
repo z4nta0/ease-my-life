@@ -16,8 +16,9 @@
  * (.schEdiDiv--rows) puts each field on its own full-bleed row, matching the
  * picker item editor: the Repeat field's control takes its own line under the
  * label, while a field like the days keeps its label left and control right.
- * The segmented controls inside a row read --seg-max-wid and --seg-gri-fle,
- * which the rows layout sets, rather than being styled from here.
+ * The segmented controls inside a row read --seg-max-wid, and the
+ * grid-layout one also reads --seg-gri-fle, which the rows layout sets,
+ * rather than being styled from here.
  *
  * The fields share their look with the cadence editor and the app's other
  * forms, so those declarations are copied here from the shared classes.
@@ -99,7 +100,7 @@
 .schEdiDiv--rows .forFieDiv { /* What: Form Field Div In Schedule Editor Div Rows. Why: In the Data tab each field is one full-bleed row with its label at the start. The Repeat field always puts its control on its own line under the label, while a field like the days keeps its label and control on one line only from about 400px of screen width up. How: This lays the field out as a wrapping row pulled out to the edges with a bottom divider, and sets the segmented control's row sizing. */
 
 
-	--seg-gri-fle : 100%; /* What: Segment Grid Flex. Why: The Repeat control takes its own full-width line under the label. How: Segmented controls inside the row read this as their flex basis. */
+	--seg-gri-fle : 100%; /* What: Segment Grid Flex. Why: The Repeat control takes its own full-width line under the label. How: The grid-layout segmented control (.segConDiv--grid) inside the row reads this as its flex basis. */
 	--seg-max-wid : 100%; /* What: Segment Maximum Width. Why: A segmented control in a row must never grow past the row. How: The segmented control reads this as its max width. */
 
 	align-items     : center;

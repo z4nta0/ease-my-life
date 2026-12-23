@@ -1124,7 +1124,7 @@
 
 /* #region togSwiBut */
 
-.togSwiBut { /* What: Toggle Switch Button. Why: Each schedule and item setting turns on or off with a switch. How: This draws a pill track whose knob slides across, fading its color, and eases its hover, press, and focus ring. */
+.togSwiBut { /* What: Toggle Switch Button. Why: The schedule and item settings that turn on or off use a switch. How: This draws a pill track whose knob slides across, fading its color, and eases its hover, press, and focus ring. */
 
 
 	background    : var( --bor-mai-col );                /* Border Main Color = oklch( 0.91 0.005 240 ) */

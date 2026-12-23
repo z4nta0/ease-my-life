@@ -57,8 +57,9 @@ import type { TrgMapTyp } from '../../ui/focus-handoff.ts'; // What: Trigger Map
  * header's toggle, the item rows' collapse, and an item's edit, save, and
  * delete all reach the Data tab's state through the props the tab passes
  * in, so the tab keeps every hook and this file renders one card. Its
- * layout is the same at every width, except that the mode and group tags
- * stack in place at 500px wide and below, per this file's own module.
+ * layout is the same at every width, except that at 500px wide and below the
+ * mode and group tags stack in place and the active toggle drops below them,
+ * per this file's own module.
  *
  * Sections:
  *  - Helpers
@@ -459,7 +460,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 				} }
-			>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the card's own name, counts, open state, and toggle handler, with a header click handler that toggles the card from a click outside a real button, and holds the tags and the active toggle after the toggle. */ }
+			>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the card's own name, counts, open state, and toggle handler, with a header click handler that toggles the card from a click outside a real button, and holds the tags and the active toggle as its children, at the header's end. */ }
 
 
 				<span className={ cssModObj.catRigSpa }>{ /* What: Category Right Span Element. Why: The mode/group tags and the vacation toggle need one grouped slot so that, at 500px wide and below, they stack together in place, freeing width for the name. How: This wraps the tags span and the vacTogBut button below. */ }

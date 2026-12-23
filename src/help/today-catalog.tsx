@@ -424,7 +424,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to remFieDiv specifically, not the wider remAddDiv, since addNamInp's old shared class was reused by the Repeat editor's own extra fields (the "N Days" number input, the "Monthly"/"Yearly" selects), so the wider scope was unioning the name field with whichever of those happened to be visible, stretching this highlight down into the Repeat section.
+	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is scoped to remFieDiv specifically, not the wider remAddDiv, since addNamInp's old shared class was reused by the Repeat editor's own extra fields (the "N Days" number input, the "Monthly"/"Yearly" selects), so the wider scope unioned the name field with whichever of those happened to be visible, stretching this highlight down into the Repeat section.
 
 
 		ideStr : 'addReminderName',
@@ -436,7 +436,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .schEdiDiv (not just segConDiv, the pill row) so this always covers whatever extra fields the current selection reveals below the pills (the weekday chips for "Weekly", the day/date pickers for the others), every option's own extra fields, not just whichever ones happened to share a class with the Reminder Name field above. No pinning to a separate element here (unlike a first attempt at this): the highlighted rect is .schEdiDiv itself, so the tip's normal "below the target" placement already tracks its own bottom edge as it grows/shrinks with the selection, without needing to pin to some other, unrelated element.
+	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This targets .schEdiDiv (not just segConDiv, the pill row) so the highlight always covers whatever extra fields the current selection reveals below the pills (the weekday chips for "Weekly", the day/date pickers for the others), not just the fields that happened to share a class with the Reminder Name field above. It needs no pinning to a separate element (unlike a first attempt at this): the highlighted rect is .schEdiDiv itself, so the tip's normal "below the target" placement already tracks its own bottom edge as it grows and shrinks with the selection.
 
 
 		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
@@ -448,7 +448,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Cancel / Add Help Item. Why: This is the on-demand help tip for the Cancel / Add element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The buttons themselves, not the ediFooDiv row, since that row is right-aligned/space-between and wider than its own buttons, which left a big empty gap included in the highlight.
+	{ // What: Cancel / Add Help Item. Why: This is the on-demand help tip for the Cancel / Add element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This targets the buttons themselves, not the ediFooDiv row, since that row is right-aligned/space-between and wider than its own buttons, which left a big empty gap inside the highlight.
 
 
 		ideStr : 'addReminderFoot',
@@ -480,7 +480,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing An Existing Reminder
 
-	// RemCarCom's name input + the InlEdiCom/EdiFooCom pair it expands into, which is the same underlying editor as Add a Reminder above, so these reuse its exact copy where the content is identical (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat: "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
+	// These items target RemCarCom's name input and the InlEdiCom/EdiFooCom pair it expands into, which is the same underlying editor as Add a Reminder above, so they reuse its exact copy where the content is identical (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat: "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
