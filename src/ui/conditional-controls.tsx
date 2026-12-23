@@ -737,7 +737,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 						<ChrRowCom
-							key={ isaDowBoo ? 'down' : 'up' } // What: Charge Row Key. Why: A mode switch must remount the row, as when each direction had its own row. How: This is 'down' while isaDowBoo is true, and 'up' otherwise.
+							key={ isaDowBoo ? 'down' : 'up' } // What: Charge Row Key. Why: A mode switch between ease-up and ease-down must remount the row. How: This is 'down' while isaDowBoo is true, and 'up' otherwise.
 
 							claModObj={ cssModObj }
 							isaDisBoo={ isaFulBoo }

@@ -14,7 +14,7 @@ import { dayGapFun    } from '../../utils/date.ts';           // What: Day Gap F
 import { exiGroFun    } from '../../state/filter-values.ts';  // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { exiModFun    } from '../../state/filter-values.ts';  // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';      // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
-import { groEntFun    } from '../../ui/filter-rail.tsx';      // What: Group Entry Function. Why: The Group filter row's pills are built the same way on every tab. How: This is called with the group list, the chosen group, the pickers, and the group filter's setter.
+import { groEntFun    } from '../../ui/filter-rail.tsx';      // What: Group Entry Function. Why: The Group filter row's pills are built by one shared helper rather than by this tab. How: This is called with the group list, the chosen group, the pickers, and the group filter's setter.
 import { HeaMapCom    } from './heat-map.tsx';                // What: Heat Map Component. Why: The heatmap card is its own component file, drawn from the tab's range, scope, and selection. How: This is rendered once, outside the Conditionals scope.
 import { HelButCom    } from '../../help/button.tsx';         // What: Help Button Component. Why: This page needs its own header toggle for entering and leaving help mode. How: This is rendered in the header, flipping helModBoo on click.
 import { HelOveCom    } from '../../help/mode.tsx';           // What: Help Overlay Component. Why: Help mode needs a dimmed overlay with per-element tooltips layered above the real page. How: This is rendered while helModBoo is true, fed STA_HEL_ARR as its copy source.
@@ -22,7 +22,7 @@ import { hidHisFun    } from '../../state/sample-history.ts'; // What: Hide Hist
 import { IcoSvgCom    } from '../../ui/icon.tsx';             // What: Icon SVG Component. Why: Several small glyphs, such as the streak flame, are needed throughout this page. How: This is rendered with a specific name and size wherever one of those glyphs is shown.
 import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that N/A value.
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
-import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built the same way on every tab. How: This builds one entry per mode in use for the rail's entry list.
+import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built by one shared helper rather than by this tab. How: This builds one entry per mode in use for the rail's entry list.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { PagHeaCom    } from '../../ui/page-header.tsx';      // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';        // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
@@ -4266,14 +4266,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 														<span className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}>every { freDisObj.numStr } { freDisObj.worStr }</span> // What: Metric Value Span Element. Why: A gapped item shows its own average gap. How: This renders freDisObj's own number and unit word. Its frequency modifier fixes its width, so the tag before it holds still.
 
 
-													) : ( // What: No Frequency Branch. Why: An item picked fewer than twice has no gap. How: This renders the else branch, taken while freDisObj is null.
+													) : ( // What: No Frequency Branch. Why: An item with fewer than two distinct pick days has no gap. How: This renders the else branch, taken while freDisObj is null.
 
 
 														<span
 															className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}
 
 															data-value-dim-active
-														>{ iteCurObj.freNum === 1 ? 'Picked Once' : 'Not Picked' }</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This says whether it was picked once or never. Its frequency modifier fixes its width, so the tag before it holds still.
+														>{ iteCurObj.freNum === 1 ? 'Picked Once' : 'Not Picked' }</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This says whether the item has one pick day or none. Its frequency modifier fixes its width, so the tag before it holds still.
 
 
 													))}

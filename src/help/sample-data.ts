@@ -271,8 +271,8 @@ const helIdeFun = ( rawIdeStr : string ) => `hlp_${ rawIdeStr }`; // What: Help 
 const clePicFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Pickers Function. Why: Every picker/conditional seeded by sedPicFun must be torn back down the moment help mode turns off. How: This removes each onboarding-sample copy and help-only picker by ID, then removes the day-off conditional.
 
 
-	ONB_ASP_ARR.forEach( ( curPicObj ) => actStoObj.delPicFun( helIdeFun( curPicObj.id ) ) );        // What: Onboarding Sample Copy Removal Loop. Why: Every copy seeded by sedPicFun's own onboarding-sample loop must be removed again. How: This maps each entry's own ID through helIdeFun to find its copy's ID, then removes it.
-	[ ...EXT_PIC_ARR, PIC_GAT_OBJ ].forEach( ( curPicObj ) => actStoObj.delPicFun( curPicObj.id ) ); // What: Help-Only Picker Removal Loop. Why: Every help-only picker seeded by sedPicFun's own second loop must be removed again. How: This removes each entry directly by its own already-hlp_-prefixed ID.
+	ONB_ASP_ARR.forEach( ( curPicObj ) => actStoObj.delPicFun( helIdeFun( curPicObj.id ) ) );        // What: Onboarding Sample Copy Removal Loop. Why: Every copy seeded through sedSamFun in sedPicFun must be removed again. How: This maps each entry's own ID through helIdeFun to find its copy's ID, then removes it.
+	[ ...EXT_PIC_ARR, PIC_GAT_OBJ ].forEach( ( curPicObj ) => actStoObj.delPicFun( curPicObj.id ) ); // What: Help-Only Picker Removal Loop. Why: Every help-only picker seeded by sedPicFun's help-only picker loop must be removed again. How: This removes each entry directly by its own already-hlp_-prefixed ID.
 
 	actStoObj.delConFun( CON_GAT_STR ); // What: Conditional Removal Call. Why: The day-off conditional seeded alongside the gated picker must be removed once every picker that could depend on it is already gone. How: This removes the conditional by its own CON_GAT_STR ID.
 
@@ -326,7 +326,7 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 
 
-		actStoObj.addPicFun( curPicObj ); // What: Help-Only Picker Add Call. Why: The picker must be a real, editable entry, exactly like any user-created picker. How: This adds curPicObj directly; unlike the onboarding-sample loop above, it needs no ID remapping.
+		actStoObj.addPicFun( curPicObj ); // What: Help-Only Picker Add Call. Why: The picker must be a real, editable entry, exactly like any user-created picker. How: This adds curPicObj directly; unlike the onboarding-sample copies seeded through sedSamFun above, it needs no ID remapping.
 
 
 	} );
