@@ -114,8 +114,7 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 	await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: Container queries and transitions finish after a resize. How: This waits a moment.
 
-	expect( await namProFun( curPagObj ), 'link and button names' ).toEqual( [] ); // What: No Name Problems Assertion. Why: A screen passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
-
+	expect( await namProFun( curPagObj ), 'link and button names' ).toEqual( [] );              // What: No Name Problems Assertion. Why: A screen passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
 	expect( await fieProFun( curPagObj ), 'text field labels and placeholders' ).toEqual( [] ); // What: No Field Problems Assertion. Why: A screen passes only when every shown text field has a label and placeholder text. How: This compares the problems with an empty list, so a failure prints each one.
 
 	await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The walk expects the page to jump to each stop rather than glide. How: This makes the page match prefers-reduced-motion.
@@ -179,7 +178,6 @@ async function opeChoFun ( curPagObj : Page ) : Promise< void > {
 
 
 	} );
-
 
 	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: The device has data of its own. How: This writes the backup.
 
@@ -274,7 +272,10 @@ test( 'the first-sync choice passes the accessibility checks', async ( { browser
 
 	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice screen is the one checked. How: This reaches it.
 
+
+
 	await chePagFun( curPagObj, engNamStr ); // What: Choice Check Call. Why: The choice must pass. How: This checks it.
+
 
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
@@ -293,10 +294,12 @@ test( 'the first-sync choice hands focus on', async ( { page : curPagObj } ) => 
 	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is the control pressed. How: This reaches it.
 
 
+
 	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).focus(); // What: Choice Focus Call. Why: A keyboard user presses the choice with focus on it. How: This focuses the choice button.
 	await curPagObj.keyboard.press( 'Enter' );                                  // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.
+
 
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
@@ -315,6 +318,7 @@ test( 'the first-sync choice keeps focus when the window regains focus', async (
 	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is the control focused. How: This reaches it.
 
 
+
 	const choButObj = curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ); // What: Choice Button Object. Why: The same button is checked before and after the run. How: This finds the choice button.
 
 
@@ -324,8 +328,8 @@ test( 'the first-sync choice keeps focus when the window regains focus', async (
 
 	await curPagObj.evaluate( () => new Promise( ( finFun ) => setTimeout( finFun, 1500 ) ) ); // What: Run Settle Wait. Why: The run's remount, if any, happens a moment after the event. How: This waits 1,500ms in the page, which gives the run time to finish.
 
-
 	await expect( choButObj, 'the choice button still holds focus after the window-focus sync' ).toBeFocused(); // What: Focus Kept Assertion. Why: A remounted row would leave focus on the page. How: This expects the same button focused.
+
 
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
