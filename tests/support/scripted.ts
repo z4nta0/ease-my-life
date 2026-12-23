@@ -509,14 +509,14 @@ function stoInfFun () : StoInfTyp | null {
  * Runs inside the page once the Tab walk ends and lists the elements a Tab
  * press should have reached but never did: links with an address, buttons, and
  * form fields, plus anything else given a tabindex of 0 or more, leaving out
- * what's disabled, inert, or not drawn, a radio the browser skips (every one
- * but the checked one in its group, or but the first when none is checked), a
- * color field when colSkiBoo says the engine is WebKit, what sits outside an
- * open modal dialog, what comes before the walk's first stop, and every stop
- * {@link stoInfFun} recorded, along with what sits inside help mode's
- * overlay, which replaces its badges with copies as it places them. Each one
- * is described the way stoInfFun describes a stop. Passed to Playwright's
- * evaluate, so it can't read anything from this file.
+ * what's disabled, inert, not drawn, or given a negative tabindex, a radio the
+ * browser skips (every one but the checked one in its group, or but the first
+ * when none is checked), a color field when colSkiBoo says the engine is
+ * WebKit, what sits outside an open modal dialog, what comes before the walk's
+ * first stop, and every stop {@link stoInfFun} recorded, along with what sits
+ * inside help mode's overlay, which replaces its badges with copies as it
+ * places them. Each one is described the way stoInfFun describes a stop.
+ * Passed to Playwright's evaluate, so it can't read anything from this file.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
