@@ -8,7 +8,7 @@ import React     from 'react';                             // What: React. Why: 
 
 
 import { BooResCom    } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode Boost row below.
-import { ChrRowCom    } from './ease-rows.tsx';         // What: Charge Row Component. Why: The ease modes' full-charge row, "Fill" or "Refill", is shared with the item editor. How: This is rendered once per direction in the ease-mode settings below.
+import { ChrRowCom    } from './ease-rows.tsx';         // What: Charge Row Component. Why: The ease modes' full-charge row, "Fill" or "Refill", is shared with the item editor. How: This is rendered once in the ease-mode settings below, with its words picked by direction.
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
 import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' "Soonest"/"Latest" bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
@@ -736,41 +736,18 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-						{ !isaDowBoo && ( // What: Fill Row Visibility Check. Why: Only ease-up's own charge can be jumped straight to full via this shortcut. How: This renders the Fill row only while isaDowBoo is false.
+						<ChrRowCom
+							key={ isaDowBoo ? 'down' : 'up' } // What: Charge Row Key. Why: A mode switch must remount the row, as when each direction had its own row. How: This is 'down' while isaDowBoo is true, and 'up' otherwise.
 
+							claModObj={ cssModObj }
+							isaDisBoo={ isaFulBoo }
+							isaDowBoo={ isaDowBoo } // What: Is-A Down Boolean. Why: The row belongs to ease-down or ease-up by direction. How: This marks the row as an ease-down row while true, and as an ease-up row otherwise, for help mode.
+							isaFulBoo={ isaFulBoo }
+							labTexStr={ isaDowBoo ? 'Refill' : 'Fill' } // What: Label Text String. Why: Ease-down reads "Refill" and ease-up reads "Fill". How: This picks the label by isaDowBoo.
+							subTexEle={ chrSubEle }
 
-							<ChrRowCom
-								claModObj={ cssModObj }
-								isaDisBoo={ isaFulBoo }
-								isaDowBoo={ false } // What: Is-A Down Boolean. Why: The Fill row belongs to ease-up. How: This is false, marking the row as an ease-up row for help mode.
-								isaFulBoo={ isaFulBoo }
-								labTexStr='Fill'
-								subTexEle={ chrSubEle }
-
-								onFilActFun={ () => patSetFun( { triggered : true, value : thrValNum } ) } // What: On Fill Action Function. Why: A fully charged conditional is triggered in both ease directions, so filling must set both fields together. How: This sets value to thrValNum and triggered to true.
-							/> // What: Charge Row Component. Why: Ease-up's own charge can be jumped straight to full instead of waiting out the drift. How: This renders the Fill row, marked as an ease-up row.
-
-
-						) }
-
-
-
-						{ isaDowBoo && ( // What: Refill Row Visibility Check. Why: Only ease-down's own charge can be jumped straight back to full via this shortcut. How: This renders the Refill row only while isaDowBoo is true.
-
-
-							<ChrRowCom
-								claModObj={ cssModObj }
-								isaDisBoo={ isaFulBoo }
-								isaDowBoo={ true } // What: Is-A Down Boolean. Why: The Refill row belongs to ease-down. How: This is true, marking the row as an ease-down row for help mode.
-								isaFulBoo={ isaFulBoo }
-								labTexStr='Refill'
-								subTexEle={ chrSubEle }
-
-								onFilActFun={ () => patSetFun( { triggered : true, value : thrValNum } ) } // What: On Fill Action Function. Why: A fully charged conditional is triggered in both ease directions, so filling must set both fields together. How: This sets value to thrValNum and triggered to true.
-							/> // What: Charge Row Component. Why: Ease-down's own charge can be jumped straight back to full instead of waiting out a fresh streak. How: This renders the Refill row, marked as an ease-down row.
-
-
-						) }
+							onFilActFun={ () => patSetFun( { triggered : true, value : thrValNum } ) } // What: On Fill Action Function. Why: A fully charged conditional is triggered in both ease directions, so filling must set both fields together. How: This sets value to thrValNum and triggered to true.
+						/>{ /* What: Charge Row Component. Why: Either ease direction's own charge can be jumped straight to full instead of waiting out the drift or a fresh streak. How: This renders the Fill row under ease-up and the Refill row under ease-down. */ }
 
 
 					</div>
