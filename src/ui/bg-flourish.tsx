@@ -514,8 +514,7 @@ function plaGriFun ( colCouNum : number, rowCouNum : number ) : { colIndNum : nu
  * leave a strip of dead space beyond it, defeating the bleed entirely.
  * Anchoring flush against the real edge instead means a glyph's own rendered
  * width can exceed that leftover band and does the bleeding on its own;
- * body's own overflow-x: hidden clips whatever crosses the actual viewport
- * edge.
+ * .appConMai's own overflow-x: hidden clips whatever crosses its edge.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

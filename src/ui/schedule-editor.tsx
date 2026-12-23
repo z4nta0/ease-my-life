@@ -21,7 +21,7 @@ import { NthSelCom    } from './date-selects.tsx';      // What: Nth Select Comp
 import { ordSufFun    } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Monthly and yearly schedules read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { SegConCom    } from './segmented-control.tsx'; // What: Segment Control Component. Why: The schedule editor's own repeat choices use the shared segmented control. How: This is rendered once, as the Repeat kind picker.
 import { TAS_NAM_OBJ  } from '../core/tasks.ts';        // What: Tasks Namespace Object. Why: The editor's own summaries, visibility notes, and schedule defaults defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout SchEdiCom and VisNotCom.
-import { useFocHanFun } from './focus-handoff.ts';      // What: Use Focus Handoff Function. Why: Closing the inline date input must hand focus back to the date link that opened it. How: This is called once inside DatLinCom.
+import { useFocHanFun } from './focus-handoff.ts';      // What: Use Focus Handoff Function. Why: Closing the inline date input with Enter or Escape must hand focus back to the date link that opened it. How: This is called once inside DatLinCom.
 import { useLeaMouFun } from './leave-mount.ts';        // What: Use Leave Mount Function. Why: The visibility note stays mounted through its fade out. How: This holds the last note until its leave animation ends.
 import { WdyChiCom    } from './weekday-chips.tsx';     // What: Weekday Chip Component. Why: A weekly schedule needs a multi-select control for its own chosen days. How: This is rendered inside SchEdiCom's own weekly schedule subsection.
 

@@ -5,10 +5,8 @@
  * list-sorting.ts = List Sorting
  *
  * @summary
- * The Data tab's shared list-sorting helpers: one comparator that sorts rows
- * by a shared vocabulary of keys, a helper that keeps the row being edited
- * from jumping around a live sort, and the sort menu options that more than
- * one list offers.
+ * The Data tab's shared list-sorting code, such as the one comparator that
+ * sorts rows by a shared vocabulary of keys.
  *
  * Sections:
  *  - Types

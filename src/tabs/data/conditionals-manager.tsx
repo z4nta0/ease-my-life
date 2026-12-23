@@ -765,7 +765,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	// #region Focus Handoff
 
 	const focInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Focused Input Reference. Why: The row header's name input is handed this ref so it can focus itself without scrolling. How: This is passed to RowHeaCom as focInpRef.
-	const reqFocFun = useFocHanFun();                                  // What: Request Focus Function. Why: The open row's collapse chevron is replaced by the closed row's button, and focus must land on it. How: This is called by the chevron's click handler, naming the control that takes its place.
+	const reqFocFun = useFocHanFun();                                  // What: Request Focus Function. Why: A handler that closes, removes, or discards a row takes away the focused control, so focus has to land on one that remains. How: This takes the control to focus, by reference or lookup, and hands it focus once it is mounted.
 	const trgMapObj = useTrgMapFun();                                  // What: Trigger Map Object. Why: Each row hands focus back to the button that opened it when it closes. How: This keeps those buttons by conditional ID for the row disclosures' own lookups.
 
 

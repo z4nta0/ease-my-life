@@ -313,7 +313,7 @@ type RslRowTyp = { // What: Reminder-Skip-Log Row Type. Why: Stats counts skippe
 type TasRcdTyp = { // What: Task Record Type. Why: A reminder is a scheduled task, separate from the randomly picked items. How: This describes one entry of state.tasks.
 
 
-	anchor             : string;        // What: Anchor. Why: Interval and annual reminders count their repeats from a starting day. How: This is that 'YYYY-MM-DD' day.
+	anchor             : string;        // What: Anchor. Why: Weekly, interval, monthly, and annual reminders count their repeats from a starting day. How: This is that 'YYYY-MM-DD' day.
 	createdAt          : string;        // What: Created At. Why: A reminder can't be due before it existed. How: This is its creation's ISO timestamp.
 	createdFromSample? : string;        // What: Created From Sample. Why: A tour's replay has to find the reminder it made before. How: This is the sample's ID, absent on the user's own reminders.
 	dateMode           : DatModTyp;     // What: Date Mode. Why: A monthly or annual reminder falls on a day of the month or on the Nth weekday. How: This names which.
@@ -322,7 +322,7 @@ type TasRcdTyp = { // What: Task Record Type. Why: A reminder is a scheduled tas
 	daysOfWeek         : number[];      // What: Days Of Week. Why: A weekly reminder falls on chosen weekdays. How: This lists them, 0 for Sunday.
 	hidden             : boolean;       // What: Hidden. Why: Sample reminders stay saved but out of sight until a tour shows them. How: This is true while hidden.
 	id                 : string;        // What: ID. Why: Log rows refer to a reminder by it. How: This is its stable identifier.
-	interval           : number;        // What: Interval. Why: Interval and annual reminders repeat every N days or years. How: This is N.
+	interval           : number;        // What: Interval. Why: Interval, weekly, monthly, and annual reminders repeat every N days, weeks, months, or years. How: This is N.
 	lastDone           : string | null; // What: Last Done. Why: A reminder done today shouldn't show again until it's next due. How: This is the last completion's day, or null.
 	month              : number;        // What: Month. Why: An annual reminder falls in one month. How: This is that month, 1 through 12.
 	name               : string;        // What: Name. Why: The reminder is shown and logged by name. How: This is the user's own label for it.

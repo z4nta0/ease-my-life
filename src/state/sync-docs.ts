@@ -24,6 +24,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * per-device settings, and storage's own __ markers, and each log is stored
  * one month per document, named like pickLog-2026-10. A month in the past
  * rarely changes, so its document's hash rarely changes either.
+ *
  * Each document is fingerprinted with a hash of its canonical JSON (keys
  * sorted), so a sync sends only the documents whose content changed, and two
  * devices that hold the same content agree on its hash whatever order their
