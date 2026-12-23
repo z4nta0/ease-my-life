@@ -90,13 +90,13 @@ const UNC_BUT_STR = '[data-element-name-hook~="carCheBut"][aria-pressed="false"]
 const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Check All Function. Why: Finishing the day means checking every card off. How: This presses the first unchecked check button until none is left.
 
 
-	const uncCarObj = curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ); // What: Unchecked Card Object. Why: The loop's test and its click read the same unchecked check buttons. How: This finds every unchecked check button on an entry or reminder card, re-querying each time it is read.
+	const uncCarLoc = curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ); // What: Unchecked Card Locator. Why: The loop's test and its click read the same unchecked check buttons. How: This finds every unchecked check button on an entry or reminder card, re-querying each time it is read.
 
 
-	for ( let cliCouNum = 0; cliCouNum < 60 && await uncCarObj.count(); cliCouNum++ ) { // What: Check-Off Loop. Why: Every entry and reminder card must be done. How: This clicks the next unchecked one, up to 60 times.
+	for ( let cliCouNum = 0; cliCouNum < 60 && await uncCarLoc.count(); cliCouNum++ ) { // What: Check-Off Loop. Why: Every entry and reminder card must be done. How: This clicks the next unchecked one, up to 60 times.
 
 
-		await uncCarObj.first().click(); // What: Next Click Call. Why: Each card is checked off in turn. How: This clicks the first unchecked one.
+		await uncCarLoc.first().click(); // What: Next Click Call. Why: Each card is checked off in turn. How: This clicks the first unchecked one.
 
 		await curPagObj.waitForTimeout( 150 ); // What: Click Gap Wait. Why: Each click re-renders the list. How: This waits a moment.
 
