@@ -421,10 +421,10 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'today',
 		widNum : 375,
 
-		actFun : async ( curPagObj ) => { // What: Editor Action Function. Why: The state shows an item's editor open, and the feedback probe flips its boost reset, which a boost of 0 leaves disabled and so unreachable, while the list is drawn at random and any card's item may hold no boost. How: This presses each card's "Edit" button in turn, closing it again, until an editor shows an enabled boost reset, and leaves the first card's editor open when none does.
+		actFun : async ( curPagObj ) => { // What: Editor Action Function. Why: The state shows an item's editor open, and the feedback probe flips its boost reset, which a boost of 0 leaves disabled and so unreachable, while the list is drawn at random and any card's item may hold no boost. How: This presses each item card's "Edit" button in turn, closing it again, until an editor shows an enabled boost reset, and leaves the first card's editor open when none does.
 
 
-			const ediButLoc = curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ); // What: Edit Button Locator. Why: Each card's "Edit" button is tried in page order. How: This matches the "Edit" button of every Today card.
+			const ediButLoc = curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ); // What: Edit Button Locator. Why: Each card's "Edit" button is tried in page order. How: This matches the "Edit" button of each item card on Today, which leaves out the reminder cards, whose button is named "Edit reminder".
 			const ediCouNum = await ediButLoc.count();                                                          // What: Edit Count Number. Why: The loop below tries each button once. How: This counts the matches.
 
 

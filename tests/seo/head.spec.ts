@@ -561,7 +561,7 @@ for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Icon Loop. Wh
 
 		// #region Icon List Checks
 
-		expect( icoHreArr ).toEqual( expect.arrayContaining( [ '/assets/apple-touch-icon.png', '/assets/favicon-16.png', '/assets/favicon-32.png', '/assets/icon.svg', '/favicon.ico' ] ) ); // What: Icon Links Assertion. Why: The page links the same vector, raster, ICO, and touch icons the app does. How: This checks each is among its icon links.
+		expect( icoHreArr ).toEqual( expect.arrayContaining( [ '/assets/apple-touch-icon.png', '/assets/favicon-16.png', '/assets/favicon-32.png', '/assets/icon.svg', '/favicon.ico' ] ) ); // What: Icon Links Assertion. Why: The page links the app's own icons, all but its 192px app icon. How: This checks each is among its icon links.
 
 		// #endregion Icon List Checks
 

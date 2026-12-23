@@ -110,7 +110,7 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The leave is confirmed. How: This starts recording.
 
-	await curPagObj.evaluate( () => { // What: Label Animation Recorder. Why: The label's animation starts once React commits the click, which can land after the click call returns, so reading the span right away can find none yet. How: This records the name of every animation that starts on a span inside a button ending in "drift".
+	await curPagObj.evaluate( () => { // What: Label Animation Recorder. Why: The label's animation starts once React commits the click, which can land after the click call returns, so reading the span right away can find none yet. How: This records the name of every animation that starts on an element inside a button whose text ends in "drift".
 
 
 		const winAnyObj = window as unknown as { __labAniArr : string[] }; // What: Window Any Object. Why: The record lives on the page's window. How: This reads the window with the recorder's field. // What: Type Assertion Note. Why: This test-only field isn't on the app's Window type. How: The window is read as holding it, since this script sets it.
@@ -120,13 +120,13 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 
 
-		window.addEventListener( 'animationstart', ( aniEveObj ) => { // What: Animation Start Listener. Why: Every animation start passes through it. How: This records the ones on a span inside the drift toggle.
+		window.addEventListener( 'animationstart', ( aniEveObj ) => { // What: Animation Start Listener. Why: Every animation start passes through it. How: This records the animation's name when the animated element sits inside the drift toggle.
 
 
-			const butAncEle = ( aniEveObj.target as Element ).closest( 'button' ); // What: Button Ancestor Element. Why: Only a span inside the toggle counts. How: This finds the button the animated element sits in. // What: Type Assertion Note. Why: An animation's event target is an element. How: The target is read as an Element.
+			const butAncEle = ( aniEveObj.target as Element ).closest( 'button' ); // What: Button Ancestor Element. Why: Only an animated element inside the toggle counts. How: This finds the button the animated element sits in. // What: Type Assertion Note. Why: An animation's event target is an element. How: The target is read as an Element.
 
 
-			if ( butAncEle && /drift$/i.test( butAncEle.textContent || '' ) ) winAnyObj.__labAniArr.push( aniEveObj.animationName ); // What: Toggle Animation Record. Why: The label span's animation is the one the test confirms. How: This records the animation's name when the button's text ends in "drift".
+			if ( butAncEle && /drift$/i.test( butAncEle.textContent || '' ) ) winAnyObj.__labAniArr.push( aniEveObj.animationName ); // What: Toggle Animation Record. Why: The toggle's own animation is the one the test confirms. How: This records the animation's name when the button's text ends in "drift".
 
 
 		} );
@@ -136,7 +136,7 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 	await togButLoc.evaluate( ( butCurEle ) => { ( butCurEle as HTMLButtonElement ).click(); } ); // What: Hide Click Call. Why: The label and icon fade as the toggle flips. How: This clicks the toggle. // What: Type Assertion Note. Why: The toggle is a button. How: The element is read as a button.
 
-	await expect.poll( () => curPagObj.evaluate( () => ( window as unknown as { __labAniArr : string[] } ).__labAniArr.length ), 'label fades' ).toBeGreaterThan( 0 ); // What: Label Fade Assertion. Why: The label must not swap at once. How: This waits for the recorded list to hold an animation that started on the label. // What: Type Assertion Note. Why: This test-only field isn't on the app's Window type. How: The window is read as holding it.
+	await expect.poll( () => curPagObj.evaluate( () => ( window as unknown as { __labAniArr : string[] } ).__labAniArr.length ), 'label fades' ).toBeGreaterThan( 0 ); // What: Label Fade Assertion. Why: The label must not swap at once. How: This waits for the recorded list to hold an animation that started inside the toggle. // What: Type Assertion Note. Why: This test-only field isn't on the app's Window type. How: The window is read as holding it.
 
 	expect( await seeAniFun( curPagObj, '[data-drift-leave-active]' ), 'bars leave' ).toBe( true ); // What: Bar Leave Assertion. Why: The bars fade out rather than vanish. How: This checks the leave attribute appeared.
 

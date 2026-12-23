@@ -335,7 +335,7 @@ type StoInfTyp = { // What: Stop Information Type. Why: The keyboard walk judges
  *
  * @param void - This function takes no parameters.
  *
- * @returns The stop's description, or null when the walk has ended.
+ * @returns The stop's information, or null when the walk has ended.
  *
  * @example
  * ```ts
