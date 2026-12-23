@@ -53,6 +53,7 @@ import { RemSecCom    } from './reminders-section.tsx';             // What: Rem
 import { RemTouCom    } from '../../onboarding/reminder-tours.tsx'; // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it is rendered directly here rather than lifted to app.tsx. How: This is rendered while minTouObj holds a 'reminder' kind entry.
 import { REO_NAM_OBJ  } from './reorder.ts';                        // What: Reorder Namespace Object. Why: Edit Mode's group and item drag-to-reorder both need the shared pointer-drag mechanism. How: This is called via REO_NAM_OBJ.staDraFun inside staReoFun, which groDraFun and iteDraFun both call.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
+import { samIdeFun    } from '../../onboarding/reminder-tours.tsx'; // What: Sample Identifier Function. Why: A resumed reminder mini-tour needs the sample task its variant teaches with. How: This returns the sample task ID paired with a tour variant key.
 import { samVisFun    } from './group-entries.ts';                  // What: Sample Visible Function. Why: Whether a sample picker or task keeps its launcher card is one decision shared with the cards themselves. How: This filters the samples counted toward the ring and rail.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { staFreFun    } from './fresh-cue.ts';                      // What: Stage Fresh Function. Why: A just-checked row stages its brief fresh cue the same way in every list. How: This is called with the state setter, the row's ID, and the duration step the cue lasts.
@@ -63,6 +64,7 @@ import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: Closing Edit Mode removes the focused "Cancel" or "Done" button, and focus must land on the control that opens Edit Mode instead of falling to the page. How: This is called once in TabTodCom to get the request function that names where focus goes.
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each row's Edit button must be found again when its editor closes. How: This is called once inside TabTodCom.
+import { varKeyFun    } from '../../onboarding/reminder-tours.tsx'; // What: Variant Key Function. Why: A reminder mini-tour runs the variant matching its sample reminder. How: This returns the tour variant key paired with a sample task ID.
 
 
 import type { ActStoTyp } from '../../state/store.ts';      // What: Action Store Type. Why: The tab changes state through the store's actions. How: This types TocProTyp's actStoObj.
@@ -3807,8 +3809,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		return { // What: Resumed Mini-Tour Return. Why: The caller needs a real { ideStr, kinStr } pair to resume against. How: This maps 'once' to the meds sample task, everything else to the trash sample task.
 
 
-			ideStr : varKeyStr === 'once' ? 'tk_ob_meds' : 'tk_ob_trash', // What: Identifier String. Why: The resumed tour needs the concrete sample task to run against. How: This picks the meds task for the once variant and the trash task otherwise.
-			kinStr : 'reminder'                                           // What: Kind String. Why: The caller resumes reminder tours differently from picker tours. How: This is the fixed reminder kind.
+			ideStr : samIdeFun( varKeyStr ), // What: Identifier String. Why: The resumed tour needs the concrete sample task to run against. How: This reads the sample task paired with the variant through samIdeFun.
+			kinStr : 'reminder'              // What: Kind String. Why: The caller resumes reminder tours differently from picker tours. How: This is the fixed reminder kind.
 
 
 		};
@@ -5461,7 +5463,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				<RemTouCom
 					actStoObj={ actStoObj }
 					staAppObj={ staAppObj }
-					varKeyStr={ minTouObj.ideStr === 'tk_ob_meds' ? 'once' : 'recurring' } // What: Variant Key String. Why: The tour runs the variant matching its sample reminder. How: This picks 'once' for the tk_ob_meds sample and 'recurring' otherwise.
+					varKeyStr={ varKeyFun( minTouObj.ideStr ) } // What: Variant Key String. Why: The tour runs the variant matching its sample reminder. How: This reads the variant paired with the sample through varKeyFun.
 
 					onCloForFun={ () => setActEdiStr( relEdiFun( 'reminder-add' ) ) } // What: On Close Form Function. Why: The tour's close should only shut the reminder add form, never another editor opened since. How: This clears actEdiStr while it holds 'reminder-add' and keeps it otherwise.
 					onCloTouFun={ () => setMinTouObj( null ) }

@@ -448,6 +448,66 @@ const buiSubFun = ( varKeyStr : string ) : TouSteTyp => ({ // What: Build Submit
 
 // #endregion buiSubFun
 
+
+
+// #region samIdeFun
+
+/**
+ * samIdeFun = Sample Identifier Function
+ *
+ * @summary
+ * The ID of the sample reminder a mini-tour variant teaches with, read from
+ * VAR_COP_OBJ so the pairing lives in one place. 'once' gives the one-time
+ * sample's ID, and any other variant key gives the recurring one's.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param varKeyStr - Variant Key String: The tour variant, 'once' or
+ *                    'recurring'.
+ *
+ * @returns The sample task ID paired with varKeyStr.
+ *
+ * @example
+ * ```ts
+ * samIdeFun('once') // => 'tk_ob_meds'
+ * ```
+ *
+*/
+
+const samIdeFun = ( varKeyStr : string ) : string => varKeyStr === 'once' ? VAR_COP_OBJ.once.ideStr : VAR_COP_OBJ.recurring.ideStr; // What: Sample Identifier Function. Why: A resumed tour needs the sample task its variant teaches with. How: This returns the once entry's ideStr for 'once' and the recurring entry's for every other key.
+
+// #endregion samIdeFun
+
+
+
+// #region varKeyFun
+
+/**
+ * varKeyFun = Variant Key Function
+ *
+ * @summary
+ * The mini-tour variant a sample reminder belongs to, the reverse of
+ * samIdeFun, read from VAR_COP_OBJ. The one-time sample's ID gives 'once',
+ * and any other ID gives 'recurring'.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param samIdeStr - Sample Identifier String: The sample task ID a tour
+ *                    runs against.
+ *
+ * @returns The tour variant key paired with samIdeStr.
+ *
+ * @example
+ * ```ts
+ * varKeyFun('tk_ob_trash') // => 'recurring'
+ * ```
+ *
+*/
+
+const varKeyFun = ( samIdeStr : string ) : string => samIdeStr === VAR_COP_OBJ.once.ideStr ? 'once' : 'recurring'; // What: Variant Key Function. Why: A tour started from a sample task needs the variant that sample belongs to. How: This returns 'once' when samIdeStr is the once entry's ideStr and 'recurring' otherwise.
+
+// #endregion varKeyFun
+
 // #endregion Helpers
 
 
@@ -638,7 +698,7 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 
 // #region Exports
 
-export { RemTouCom }; // What: Named Export. Why: The Reminders section's guided tour is this file's one public binding. How: This exports RemTouCom; every other binding in this file is internal-only.
+export { RemTouCom, samIdeFun, varKeyFun }; // What: Named Exports. Why: The Reminders section's guided tour and the sample pairing helpers are this file's public bindings. How: This exports RemTouCom, samIdeFun, and varKeyFun; every other binding in this file is internal-only.
 
 // #endregion Exports
 
