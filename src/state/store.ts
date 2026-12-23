@@ -2887,8 +2887,6 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const curCheObj = patMapFun( curStaObj.onboarding && curStaObj.onboarding.checklist, iteIdeStr, patValObj ); // What: Current Checklist Object. Why: The resolve or unresolve must land in a patched copy of the checklist, never curStaObj.onboarding.checklist directly. How: This patches iteIdeStr's own entry in a copy of curStaObj's onboarding.checklist.
 
-
-
 			const nexStaObj = { // What: Next State Object. Why: The caller needs a fresh state with the patched checklist written on. How: This spreads curStaObj with onboarding's own checklist replaced by curCheObj.
 
 
