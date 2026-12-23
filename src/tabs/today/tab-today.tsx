@@ -3494,11 +3494,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			const cheNowObj = new Date(); // What: Check Now Object. Why: The boundary math below needs "now" as a real Date. How: This is a fresh Date, read once.
+			const cheNowObj = new Date();            // What: Check Now Object. Why: The boundary math below needs "now" as a real Date. How: This is a fresh Date, read once.
+			const bouDatObj = new Date( cheNowObj ); // What: Boundary Date Object. Why: The most recent occurrence of the run time needs its own mutable Date to adjust below. How: This starts as a copy of cheNowObj.
 
 			const [ runHouNum, runMinNum ] = ( daiRcdObj.runTime || SED_NAM_OBJ.DEF_RUN_STR ).split( ':' ).map( Number ); // What: Run Hour Number. Why: The boundary below is built from the configured run time's own hour and minute. How: This splits daiRcdObj.runTime (or its default run time) on ':', parses both halves as numbers, and keeps the first. // What: Run Minute Number. Why: The boundary needs the minute too. How: This keeps the second half.
-
-			const bouDatObj = new Date( cheNowObj ); // What: Boundary Date Object. Why: The most recent occurrence of the run time needs its own mutable Date to adjust below. How: This starts as a copy of cheNowObj.
 
 
 			bouDatObj.setHours( runHouNum, runMinNum, 0, 0 ); // What: Boundary Hours Set. Why: This pins bouDatObj to today's own run time, before the day-back adjustment below. How: This sets bouDatObj's own hours/minutes/seconds/ms.
@@ -5049,6 +5048,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 																			const entIndNum = curGroObj.entArr.findIndex( ( rowObj ) => rowObj.entRcdObj.eid === entRcdObj.eid ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
+
 
 																			reqFocFun( firTarFun( trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum + 1 ]?.entRcdObj.eid }` ), trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum - 1 ]?.entRcdObj.eid }` ), ediOpeFun ) ); // What: Focus Request Call. Why: Focus would fall to the page once the deleted row goes. How: This names the next row's Edit button first, the previous row's second, and the Edit Mode opener last.
 
