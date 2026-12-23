@@ -185,6 +185,8 @@ test( 'a new version reaching a visible app shows the note, whose "Reload" butto
 
 	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the note shows over a real tab. How: This fakes the worker, loads the backup, and opens the app.
 
+
+
 	await conChaFun( curPagObj ); // What: Control Change Call. Why: A new version has taken over. How: This fires the event.
 
 	await expect( curPagObj.getByText( NOT_MES_STR ) ).toBeVisible(); // What: Note Shown Assertion. Why: A visible app doesn't reload under the person. How: This checks the note shows.
@@ -201,6 +203,8 @@ test( 'a new version reaching a hidden app with nothing being edited reloads it'
 
 	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the app should hold real data. How: This fakes the worker, loads the backup, and opens the app.
 
+
+
 	await visSetFun( curPagObj, 'hidden' ); // What: Hide Call. Why: The quiet reload happens only out of sight. How: This hides the app.
 
 	await Promise.all( [ curPagObj.waitForEvent( 'load' ), conChaFun( curPagObj ) ] ); // What: Hidden Reload Wait. Why: Nothing is being edited, so the app reloads at once. How: This fires the control change and waits for the page to load again.
@@ -216,6 +220,8 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 	// #region Update Setup
 
 	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the reminder form opens on the Today tab. How: This fakes the worker, loads the backup, and opens the app.
+
+
 
 	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Form Open Call. Why: An open add form is something being edited. How: This opens the reminder form.
 
@@ -248,6 +254,8 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 	// #region Busy Sync Setup
 
 	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the app should hold real data. How: This fakes the worker, loads the backup, and opens the app.
+
+
 
 	await synSetFun( curPagObj, true ); // What: Sync Busy Call. Why: A sync is running or a change is waiting. How: This marks sync busy.
 

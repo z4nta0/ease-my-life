@@ -169,7 +169,7 @@ const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.
 
 		latNum : 62,
 		preStr : 'Wash the windows',
-		sooNum : 31, // What: Soonest Number. Why: This overrides the generic 7/14-day default drift band for just this tour's own added item; a monthly-cadence picker's own sample item should look the part instead of a daily/weekly one. How: This is read as picCopObj.sooNum inside buiAddFun's runFun() below, converted into iteMaxNum there.
+		sooNum : 31,                 // What: Soonest Number. Why: This overrides the generic 7/14-day default drift band for just this tour's own added item; a monthly-cadence picker's own sample item should look the part instead of a daily/weekly one. How: This is read as picCopObj.sooNum inside buiAddFun's runFun() below, converted into iteMaxNum there.
 
 		bodEle : <>This tutorial will guide you through creating a Monthly Chores picker. This type of picker is an Ease Up and is <b>perfect for something like chore tasks where you don’t want an item to be picked twice within, say, 1 month</b>. For example, once it picks “Deep clean the oven”, you don’t want that task picked again for at least 1 month but also no later than 2 months. Let’s create one of these now.</>,
 		sooEle : <>This controls the <b>minimum number of days that a task item must wait before it becomes eligible to be picked again</b>. This is useful since most chores do not usually need to be done again within a certain timeframe.</>
@@ -182,7 +182,7 @@ const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.
 
 		latNum : 5,
 		preStr : 'Take a nap',
-		sooNum : 3, // What: Soonest Number. Why: This overrides the generic 7/14-day default decay band; a Relax picker's own sample item should stick around on a shorter cadence. How: This is read as picCopObj.sooNum inside buiAddFun's runFun() below, converted into iteMaxNum there.
+		sooNum : 3,            // What: Soonest Number. Why: This overrides the generic 7/14-day default decay band; a Relax picker's own sample item should stick around on a shorter cadence. How: This is read as picCopObj.sooNum inside buiAddFun's runFun() below, converted into iteMaxNum there.
 
 		bodEle : <>This tutorial will guide you through creating a Relax picker. This type of picker is an Ease Down and is <b>perfect for activities you want to stick with for a few days at a time instead of changing every day</b>. For example, once it picks “Read a book”, that activity will stay as the picked item for at least 5 days but no more than a week before a new activity is chosen. Let’s create one of these now.</>,
 		latEle : <>This controls the <b>maximum number of days that an activity item will stay picked before it discharges</b> and another item is picked. This is also useful since you usually don’t want an activity to stay picked past a certain timeframe.</>,
@@ -197,7 +197,7 @@ const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.
 
 		latNum : 6,
 		preStr : 'Cardio',
-		sooNum : 3, // What: Soonest Number. Why: This overrides the generic 7/14-day default drift band; a workout picker's own sample item should recharge on a much shorter cadence. How: This is read as picCopObj.sooNum inside buiAddFun's runFun() below, converted into iteMaxNum there.
+		sooNum : 3,        // What: Soonest Number. Why: This overrides the generic 7/14-day default drift band; a workout picker's own sample item should recharge on a much shorter cadence. How: This is read as picCopObj.sooNum inside buiAddFun's runFun() below, converted into iteMaxNum there.
 
 		bodEle : <>This tutorial will guide you through creating a Workouts picker. This type of picker is an Ease Up and is <b>perfect for something like workouts where you don’t want the same workout to be picked twice within, say, a few days</b>. For example, once it picks “Chest”, you don’t want that workout item picked again for at least 5 days but also no later than a week. Let’s create one of these now.</>,
 		latEle : <>This controls the <b>maximum number of days that a workout item must wait before it should be picked again</b>. This is also useful since you usually want a workout to be picked again within a certain timeframe.</>,
