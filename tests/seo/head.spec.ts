@@ -9,7 +9,7 @@ import { heaPatFun     } from '../support/headers.ts'; // What: Headers Path Fun
 import { opeStaFun     } from '../support/states.ts';  // What: Open State Function. Why: Each app state is opened the way the accessibility suite opens it. How: This loads the state and waits until it's settled.
 import { PRE_URL_STR   } from '../support/servers.ts'; // What: Preview URL String. Why: Link scrapers read the shipped page, which the build minifies, so the raw pages are read from the build rather than the dev server. How: This is the address the preview server answers on.
 import { readFileSync  } from 'node:fs';               // What: Read File Sync. Why: The structured data's price is checked against the app's own. How: This reads src/constants.ts.
-import { STA_RCD_ARR   } from '../support/states.ts';  // What: State Record Array. Why: Every state's document has to keep one description. How: This lists the states to load.
+import { STA_RCD_ARR   } from '../support/states.ts';  // What: State Record Array. Why: Each shared state's document has to keep one description. How: This lists the shared states to load.
 import { test          } from '@playwright/test';      // What: Test. Why: Each page and each file is its own test. How: This declares them.
 import { watErrFun     } from '../support/watch.ts';   // What: Watch Errors Function. Why: A page error during a check is a failure even when the check itself passes. How: This collects page and console errors.
 

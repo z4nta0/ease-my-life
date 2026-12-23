@@ -165,9 +165,9 @@ async function opeDapFun ( curPagObj : Page ) : Promise< Locator > {
  *
  * @summary
  * Waits until the app has saved a name carrying the injection payload in one
- * of a list of names (a picker's name or group, a conditional's or item's
- * name), then returns it as the app tidied and saved it, since that is the
- * text the page must show back as plain text.
+ * of a list of names (such as a picker's name), then returns it as the app
+ * tidied and saved it, since that is the text the page must show back as
+ * plain text.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
