@@ -5,12 +5,13 @@
  * tab-settings.module.css = Settings Tab Module
  *
  * @summary
- * Styles for TabSetCom, the Settings tab, from its header and section rail (a
- * sticky column on wide screens, a sticky scrolling pill bar with edge fades
- * on narrow ones) to the sections' rows, such as their status chips.
- * Its states key off presence-only data-*-active attributes, and a switch off
- * its own aria-pressed. Each settings row hands the segmented control and the
- * button their no-shrink, no-wrap sizing through custom properties.
+ * Styles for TabSetCom, the Settings tab, from its section rail (a sticky
+ * column on wide screens, a sticky scrolling pill bar with edge fades on
+ * narrow ones) to the sections' rows, such as their status chips. Its page
+ * header comes from the shared page header's own module. Its states key off
+ * presence-only data-*-active attributes, and a switch off its own
+ * aria-pressed. Each settings row hands the segmented control and the button
+ * their no-shrink, no-wrap sizing through custom properties.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

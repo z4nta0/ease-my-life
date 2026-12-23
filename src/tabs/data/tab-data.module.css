@@ -5,8 +5,9 @@
  * tab-data.module.css = Data Tab Module
  *
  * @summary
- * Styles for the Data tab's own markup, from the page header to the dashed
- * "Create Picker" button. The rail filter rows, such as the Group row, draw
+ * Styles for the Data tab's own markup, from its filter block to the dashed
+ * "Create Picker" button. The page header is styled by the shared page
+ * header's own module, the rail filter rows, such as the Group row, draw
  * their rails from the shared filter rail's own module, and each picker's
  * card is styled by picker-card.module.css. Its states key off presence-only
  * data attributes or the aria attributes its elements carry.

@@ -5,10 +5,11 @@
  * tab-stats.module.css = Stats Tab Module
  *
  * @summary
- * Styles for TabStaCom, the Stats tab: its header and scope filters, then the
- * body that fades in under them, holding the stat panels, such as the
- * breakdown bars. Selected, dimmed, and scrolled-to-an-end looks key off
- * presence-only data-*-active attributes, such as data-pill-select-active.
+ * Styles for TabStaCom, the Stats tab: its scope filters, then the body that
+ * fades in under them, holding the stat panels, such as the breakdown bars.
+ * The page header is styled by the shared page header's own module. Selected,
+ * dimmed, and scrolled-to-an-end looks key off presence-only data-*-active
+ * attributes, such as data-pill-select-active.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
