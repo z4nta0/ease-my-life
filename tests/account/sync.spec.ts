@@ -6,7 +6,7 @@
 import { admPosFun   } from '../support/emulator.ts';        // What: Admin Post Function. Why: The revoked-session test deletes its account through the emulator. How: This posts to the admin API.
 import { bacUplFun   } from '../support/account.ts';         // What: Backup Upload Function. Why: Devices holding data sign in and upload. How: This writes the state, opens the app, signs in, and waits for the sync.
 import { claSetFun   } from '../support/account.ts';         // What: Claim Set Function. Why: The purchase test sets the paid claim as the webhook would. How: This sets it.
-import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: Each flow needs its own emulator account. How: This creates one.
+import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: A flow that signs in needs its own account in the emulator. How: This creates one.
 import { creUplFun   } from '../support/account.ts';         // What: Create Upload Function. Why: Signed-in flows start on a paid account holding the backup. How: This creates the account and uploads the backup from a device.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The emulator's addresses name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: The flows assert what synced. How: This makes the assertions.
@@ -17,7 +17,7 @@ import { insClcFun   } from '../support/clock.ts';           // What: Install Cl
 import { linReqFun   } from '../support/account.ts';         // What: Link Request Function. Why: The announcement test asks for a sign-in link and reads the emulator's copy back. How: This types the address, sends the link, and builds the link's address.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
-import { opeAppFun   } from '../support/account.ts';         // What: Open App Function. Why: Each flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
+import { opeAppFun   } from '../support/account.ts';         // What: Open App Function. Why: A flow that starts on a fresh install opens the app with the welcome tour skipped. How: This opens the app and skips the tour.
 import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first device starts on real data. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';         // What: Read State Function. Why: The new-day flow compares what each device saved. How: This reads a device's state.
@@ -26,7 +26,7 @@ import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait 
 import { test        } from '@playwright/test';              // What: Test. Why: The flow is its own test. How: This declares it.
 import { uniEmaFun   } from '../support/account.ts';         // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { waiStaFun   } from '../support/storage.ts';         // What: Wait State Function. Why: A synced change lands in IndexedDB a moment later. How: This waits for it.
-import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: The flow fails on any page error. How: This collects them.
+import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: A flow fails on an unexpected page error. How: This collects them.
 
 
 import type { Browser        } from '@playwright/test';             // What: Browser. Why: The two-device setup opens its contexts on the test's browser. How: This types its browser parameter.

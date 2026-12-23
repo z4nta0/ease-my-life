@@ -79,7 +79,7 @@ const rcdAniFun = async ( curPagObj : Page ) : Promise< void > => curPagObj.eval
 	winAnyObj.__aniObsObj = new MutationObserver( ( mutRcdArr ) => { // What: Mutation Observer. Why: Every class and attribute change passes through it. How: This records added classes and set attributes.
 
 
-		for ( const mutRcdObj of mutRcdArr ) { // What: Mutation Loop. Why: Each change is recorded. How: This walks the batch.
+		for ( const mutRcdObj of mutRcdArr ) { // What: Mutation Loop. Why: Each change in the batch is checked for something to record. How: This walks the batch.
 
 
 			if ( mutRcdObj.type !== 'attributes' || !( mutRcdObj.target instanceof Element ) ) continue; // What: Attribute Guard. Why: Only attribute changes on elements matter. How: This skips the rest.
