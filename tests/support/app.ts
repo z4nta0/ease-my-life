@@ -303,7 +303,7 @@ const fakInsFun = async ( curPagObj : Page, outStr : string ) : Promise< void > 
 		const insEveObj = Object.assign( new Event( 'beforeinstallprompt' ), { // What: Install Event Object. Why: The app calls the event's prompt and reads its choice. How: This builds the event with both.
 
 
-			prompt     : () => Promise.resolve(), // What: Prompt Function. Why: The app calls it to show the install offer. How: This resolves at once.
+			prompt     : () => Promise.resolve(),                                     // What: Prompt Function. Why: The app calls it to show the install offer. How: This resolves at once.
 			userChoice : Promise.resolve( { outcome : outValStr, platform : 'web' } ) // What: User Choice Promise. Why: The app reads the visitor's answer from it. How: This resolves with the given outcome on the web platform.
 
 
@@ -360,7 +360,7 @@ const fakPerFun = async ( curPagObj : Page, graBoo : boolean ) : Promise< void >
 		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persisted', { // What: Persisted Define Call. Why: The app reads whether persistence is granted through this call. How: This returns the flag.
 
 
-			configurable : true, // What: Configurable Flag. Why: A later call must be able to redefine the property. How: This is true.
+			configurable : true,                              // What: Configurable Flag. Why: A later call must be able to redefine the property. How: This is true.
 			value        : () => Promise.resolve( curGraBoo ) // What: Persisted Value Function. Why: The app reads the grant through it. How: This resolves with the current flag.
 
 
