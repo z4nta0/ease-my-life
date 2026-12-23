@@ -467,7 +467,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-					const shaRadObj = shaRadFun( curTarEle, eleWidNum + rhyPixFun( 'm02' ) * 2, eleHeiNum + rhyPixFun( 'm02' ) * 2, typeof curIteObj.shaStr === 'string' ? curIteObj.shaStr : undefined ); // What: Shape Radius Object. Why: Each mulBoo instance reads its own border-radius independently. How: This calls shaRadFun with curTarEle's own padded box size, passing shaStr only when it's a string, since a shape function is only used for unions. // Vertical Rhythm Base Minus 2 ~= 8.304px
+					const shaRadObj = shaRadFun( curTarEle, eleWidNum + defPadFun() * 2, eleHeiNum + defPadFun() * 2, typeof curIteObj.shaStr === 'string' ? curIteObj.shaStr : undefined ); // What: Shape Radius Object. Why: Each mulBoo instance reads its own border-radius independently. How: This calls shaRadFun with curTarEle's own padded box size, passing shaStr only when it's a string, since a shape function is only used for unions.
 
 					// #endregion Element Measurements
 
@@ -554,7 +554,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			const shaRadObj = typeof curIteObj.shaStr === 'function' // What: Shape Radius Object. Why: A multi-element union like the nav bar has no single source element's own border-radius to read, so its own shape function (passed the box's own padded dimensions) computes a radius directly instead. How: This calls curIteObj.shaStr when it is a function; otherwise a single-element union still reads a real border-radius via shaRadFun, and anything wider falls back to no shape at all.
 				? curIteObj.shaStr( tarRecObj.width + padHorNum * 2, tarRecObj.height + padVerNum * 2 ) // What: Shape Function Call. Why: A multi-element union computes its own radius from the padded box size. How: This calls curIteObj.shaStr with the padded width and height.
 				: tarEleArr.length === 1                                                                // What: Single Element Check. Why: Only a single element has one real border-radius to read. How: This checks tarEleArr's own length.
-				? shaRadFun( tarEleArr[ 0 ], tarRecObj.width + rhyPixFun( 'm02' ) * 2, tarRecObj.height + rhyPixFun( 'm02' ) * 2, curIteObj.shaStr ) // What: Element Radius Read. Why: A single element's own rounding should carry over to its highlight. How: This calls shaRadFun with the padded box size. // Vertical Rhythm Base Minus 2 ~= 8.304px
+				? shaRadFun( tarEleArr[ 0 ], tarRecObj.width + defPadFun() * 2, tarRecObj.height + defPadFun() * 2, curIteObj.shaStr ) // What: Element Radius Read. Why: A single element's own rounding should carry over to its highlight. How: This calls shaRadFun with the padded box size.
 				: null;                                                                                 // What: No Shape Fallback. Why: A wider union has no one radius to reuse. How: This leaves the shape null so the default radius applies.
 
 			const matWidEle = curIteObj.mwsStr ? document.querySelector( curIteObj.mwsStr ) : null; // What: Match Width Element. Why: mwsStr sizes the open tip to a different element's own width than whatever is highlighted, e.g. the nav tip's own .appTabNav container. How: This looks mwsStr up directly, independent of tarEleArr.
@@ -646,14 +646,14 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 				// #region Edge Adjustments
 
-				if ( curIndNum === 0 ) curRecObj.left -= rhyPixFun( 'm02' ); // What: First Column Guard. Why: Only the group's own leftmost outer edge should get normal breathing room, since it has no left neighbor to snap flush against. How: This subtracts the flat pad margin from curRecObj's own left only on the first iteration. // Vertical Rhythm Base Minus 2 ~= 8.304px
+				if ( curIndNum === 0 ) curRecObj.left -= defPadFun(); // What: First Column Guard. Why: Only the group's own leftmost outer edge should get normal breathing room, since it has no left neighbor to snap flush against. How: This subtracts the flat pad margin from curRecObj's own left only on the first iteration.
 
 
 
 				if ( curIndNum === groIdeArr.length - 1 ) { // What: Last Column Guard. Why: The group's own rightmost outer edge also needs normal breathing room, since it has no right neighbor either. How: This adds the flat pad margin to curRecObj's own right only on the last iteration.
 
 
-					curRecObj.right += rhyPixFun( 'm02' ); // What: Last Column Pad Add. Why: The group's own rightmost outer edge needs the same normal breathing room a non-grouped item would get. How: This adds the flat pad margin back onto curRecObj's own right edge. // Vertical Rhythm Base Minus 2 ~= 8.304px
+					curRecObj.right += defPadFun(); // What: Last Column Pad Add. Why: The group's own rightmost outer edge needs the same normal breathing room a non-grouped item would get. How: This adds the flat pad margin back onto curRecObj's own right edge.
 
 
 				}
@@ -1015,12 +1015,12 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 						<rect
 							fill='#000'
-							height={ togRecObj.height + rhyPixFun( 'm02' ) * 2 } // Vertical Rhythm Base Minus 2 ~= 8.304px
-							rx={ ( togRecObj.height + rhyPixFun( 'm02' ) * 2 ) / 2 } // Vertical Rhythm Base Minus 2 ~= 8.304px
-							ry={ ( togRecObj.height + rhyPixFun( 'm02' ) * 2 ) / 2 } // Vertical Rhythm Base Minus 2 ~= 8.304px
-							width={ togRecObj.width + rhyPixFun( 'm02' ) * 2 } // Vertical Rhythm Base Minus 2 ~= 8.304px
-							x={ togRecObj.left - rhyPixFun( 'm02' ) } // Vertical Rhythm Base Minus 2 ~= 8.304px
-							y={ togRecObj.top - rhyPixFun( 'm02' ) } // Vertical Rhythm Base Minus 2 ~= 8.304px
+							height={ togRecObj.height + defPadFun() * 2 }
+							rx={ ( togRecObj.height + defPadFun() * 2 ) / 2 }
+							ry={ ( togRecObj.height + defPadFun() * 2 ) / 2 }
+							width={ togRecObj.width + defPadFun() * 2 }
+							x={ togRecObj.left - defPadFun() }
+							y={ togRecObj.top - defPadFun() }
 						/> // What: Toggle Cutout Rect Element. Why: The toggle button's own cutout needs the same treatment as every other target, just fully rounded and flatly padded. How: This is punched with rx/ry set to half the padded height at togRecObj's own padded position/size.
 
 
