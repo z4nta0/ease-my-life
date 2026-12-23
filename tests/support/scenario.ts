@@ -154,8 +154,9 @@ const SIM_TAS_ARR : Partial< TasRcdTyp >[] = [ // What: Simulation Task Array. W
  * @summary
  * Returns a copy of a saved state with the scenario's pickers, items, and
  * reminders added and the pickers joined to the daily list. Every record is
- * complete, filled from shared defaults, so the app treats it like any
- * saved record. Reminders are anchored on 2026-09-01, before the default run
+ * complete, the pickers and reminders filled from shared defaults and the
+ * items written out in full, so the app treats it like any saved record.
+ * Reminders are anchored on 2026-09-01, before the default run
  * starts.
  *
  * @author z4nta0 <https://github.com/z4nta0>
