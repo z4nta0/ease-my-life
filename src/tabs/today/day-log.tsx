@@ -73,6 +73,8 @@ type IteFlaTyp = { anyBoo : boolean, autBoo : boolean, donBoo : boolean, pusBoo 
 
 // #region Constants
 
+// #region STA_TAB_OBJ
+
 /**
  * STA_TAB_OBJ = Status Table Object
  *
@@ -104,6 +106,8 @@ const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNu
 
 
 };
+
+// #endregion STA_TAB_OBJ
 
 // #endregion Constants
 
