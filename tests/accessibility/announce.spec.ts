@@ -24,6 +24,7 @@ import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function.
 import { picCarFun   } from '../support/app.ts';     // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: The duplicate-name checks type a conditional's name that is already saved. How: This reads the saved state out of IndexedDB.
 import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
+import { remCarFun   } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder results work inside the Reminders card. How: This opens the card and its section and hands the card back.
 import { senFilFun   } from '../support/app.ts';     // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';      // What: Test. Why: Each check is its own test. How: This declares them.
@@ -424,10 +425,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This finds it.
-
-
-	await opeCasFun( remSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const remSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This opens the card and the named section, then hands the card back.
 
 
 
@@ -452,10 +450,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This finds it.
-
-
-	await opeCasFun( remSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const remSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This opens the card and the named section, then hands the card back.
 
 
 
@@ -591,10 +586,7 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This finds it.
-
-
-	await opeCasFun( remSecLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const remSecLoc = await remCarFun( curPagObj, 'Controls' ); // What: Reminder Section Locator. Why: The steps that act on a row work inside the Reminders card. How: This opens the card and the named section, then hands the card back.
 
 
 

@@ -731,6 +731,51 @@ const picCarFun = ( curPagObj : Page ) : Locator => curPagObj.locator( '[data-el
 
 
 
+// #region remCarFun
+
+/**
+ * remCarFun = Reminder Card Function
+ *
+ * @summary
+ * Finds the Data tab's Reminders card and opens it and one named section
+ * inside it, each only when it reads closed, handing back the card so a
+ * check can work inside it. It expects the Data tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param labTexStr - Label Text String: The text of the section's toggle, such
+ *                    as "Items".
+ *
+ * @returns A promise that resolves with the opened card's locator.
+ * @see {@link remSecLoc}
+ *
+ * @example
+ * ```ts
+ * await remCarFun(curPagObj, 'Items') // => the Reminders card's locator
+ * ```
+ *
+*/
+
+const remCarFun = async ( curPagObj : Page, labTexStr : string ) : Promise< Locator > => { // What: Reminder Card Function. Why: Several suites work inside the Reminders card. How: This finds the card and opens it and the named section.
+
+
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The Reminders card is the scope the rest of the work needs. How: This finds it.
+
+
+	await opeCasFun( remSecLoc, labTexStr ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+
+	return remSecLoc; // What: Card Return. Why: The caller works within the card. How: This hands it back.
+
+
+};
+
+// #endregion remCarFun
+
+
+
 // #region opePicFun
 
 /**
@@ -1035,7 +1080,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 
