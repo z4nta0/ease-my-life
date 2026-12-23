@@ -120,7 +120,7 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 
 
-		window.addEventListener( 'animationstart', ( aniEveObj ) => { // What: Animation Start Listener. Why: Every animation start passes through it. How: This records the animation's name when the animated element sits inside the drift toggle.
+		window.addEventListener( 'animationstart', ( aniEveObj ) => { // What: Animation Start Listener. Why: A CSS animation's start reaches the window as an animationstart event. How: This records the animation's name when the animated element sits inside the drift toggle.
 
 
 			const butAncEle = ( aniEveObj.target as Element ).closest( 'button' ); // What: Button Ancestor Element. Why: Only an animated element inside the toggle counts. How: This finds the button the animated element sits in. // What: Type Assertion Note. Why: An animation's event target is an element. How: The target is read as an Element.

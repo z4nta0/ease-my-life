@@ -295,7 +295,7 @@ type StoInfTyp = { // What: Stop Information Type. Why: The keyboard walk judges
 
 	befBoo : boolean, // What: Before Boolean. Why: Focus should move forward through the page. How: This is true when the stop comes earlier in the document than the stop before it.
 	covBoo : boolean, // What: Covered Boolean. Why: A stop hidden behind another element can't be seen while focused. How: This is true when something else sits on top of the stop's center.
-	desStr : string,  // What: Description String. Why: A problem should name the element a person would recognize. How: This joins the stop's tag and its label or text.
+	desStr : string,  // What: Description String. Why: A problem should name the element a person would recognize. How: This joins the stop's tag and its label, ID, or text.
 	firBoo : boolean, // What: First Boolean. Why: Focus coming back to the first stop means the walk went all the way around. How: This is true when the stop is the walk's first stop again.
 	indBoo : boolean, // What: Indicator Boolean. Why: A keyboard user has to see where focus is. How: This is true when focusing the stop changes how it looks.
 	samBoo : boolean, // What: Same Boolean. Why: Focus staying put after a press is how Firefox leaves its last stop. How: This is true when the stop is the one the previous press reached, a date or time field only once it has held focus through more presses than it has parts.
