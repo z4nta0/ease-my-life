@@ -65,7 +65,6 @@ const BIN_EXT_REG = /\.(ico|png|webp|woff2)$/;                                  
 const DIS_DIR_STR = fileURLToPath( new URL( '../../dist/', import.meta.url ) );                    // What: Distribution Directory String. Why: The secret search reads what visitors download. How: This resolves the build folder, dist/.
 const FIR_PAT_STR = fileURLToPath( new URL( '../../src/platform/firebase.ts', import.meta.url ) ); // What: Firebase Path String. Why: The browser keys the secret search allows are read from the one file that holds them. How: This resolves src/platform/firebase.ts.
 const RED_FIL_STR = fileURLToPath( new URL( '../../dist/_redirects', import.meta.url ) );          // What: Redirects File String. Why: The legal pages and the app are reached on the live site only through the host's rules, and the built copy is what Netlify reads. How: This resolves the built dist/_redirects.
-const SWO_FIL_STR = fileURLToPath( new URL( '../../dist/sw.js', import.meta.url ) );               // What: Service Worker File String. Why: The worker's navigation rules decide which addresses an installed visitor sees as the app. How: This resolves the built dist/sw.js.
 
 const SEC_PAT_ARR = [ // What: Secret Pattern Array. Why: A key pasted into the source would ship to every visitor. How: Each entry matches one well-known kind of private key or provider token.
 
@@ -81,6 +80,8 @@ const SEC_PAT_ARR = [ // What: Secret Pattern Array. Why: A key pasted into the 
 
 
 ];
+
+const SWO_FIL_STR = fileURLToPath( new URL( '../../dist/sw.js', import.meta.url ) ); // What: Service Worker File String. Why: The worker's navigation rules decide which addresses an installed visitor sees as the app. How: This resolves the built dist/sw.js.
 
 // #endregion Constants
 
