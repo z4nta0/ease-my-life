@@ -10,7 +10,6 @@ import React     from 'react';                     // What: React. Why: TabSetCo
 import { AccSecCom    } from './account-section.tsx';               // What: Account Section Component. Why: The Account section's sign-in and sync live in their own component. How: This renders them.
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A settled notification permission prompt needs to tell screen reader users its result. How: This is called with a fixed message once the permission changes to granted or blocked.
 import { APP_VER_STR  } from '../../constants.ts';                  // What: App Version String. Why: The About section shows the real build version. How: This is rendered in the About section's version row.
-import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: Actions in this tab, such as enabling notifications, are triggered from this shared button component. How: This is rendered throughout the tab with varying kind/size/icon props.
 import { CarSurCom    } from '../../ui/card-surface.tsx';           // What: Card Surface Component. Why: A section's rows sit inside this shared bordered container. How: This wraps each group of rows in the sections below.
 import { CelPreCom    } from './previews.tsx';                      // What: Celebration Preview Component. Why: The completion-celebration style picker needs a live preview the user can play. How: This is rendered inside the "Completion celebration" card, driven by celStyStr/celTokNum.
@@ -22,6 +21,8 @@ import { HolEdiCom    } from './holiday-editor.tsx';                // What: Hol
 import { LegModCom    } from './legal-docs.tsx';                    // What: Legal Modal Component. Why: The Legal section's "View" buttons need somewhere to actually show the Privacy Policy/Terms of Service text. How: This is rendered once, driven by legDocStr, and closed by clearing that state back to null.
 import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: The Daily Generator's notify-me row needs to read/request the browser's notification permission. How: This is called through its own methods, such as perCheFun().
 import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Replaying the welcome tour needs to tell a real, established account apart from one still holding only seeded sample pickers. How: This is checked against staAppObj.pickers to decide whether to self-heal stale onboarding flags before the tour starts.
+import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
+import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PicAniCom    } from './previews.tsx';                      // What: Picker Animation Component. Why: The picker-animation style picker needs a live preview the user can play. How: This is rendered inside the "Picker animation" card, driven by picPreStr/picTokNum.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: The reduced-motion note needs to know whether the user prefers reduced motion. How: This is checked to start redMotBoo.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
@@ -1126,75 +1127,35 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-			<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: The page header holds a kicker row, a brand lockup, and an intro paragraph. How: This wraps the kicker/help-button row, the brand mark plus title, and the intro paragraph. */ }
-
-
-				<div className={ cssModObj.kicRowDiv }>{ /* What: Kicker Row Div Element. Why: The section kicker and the help toggle share one row. How: This wraps the kicker div and the HelButCom. */ }
-
-
-					<div className={ cssModObj.pagKicDiv }>Settings</div>{ /* What: Page Kicker Div Element. Why: The header names itself with this small kicker label. How: This renders the fixed text "Settings". */ }
-
+			<PagHeaCom
+				cliIdeStr={ bmcIdeStr }
+				helButNod={ ( // What: Help Button Node. Why: The page header draws this tab's own help toggle beside its kicker. How: This passes a toggle that reflects helModBoo and flips it on click.
 
 
 					<HelButCom
 						actModBoo={ helModBoo }
 
 						onTogModFun={ () => setHelModBoo( ( modCurBoo ) => !modCurBoo ) }
-					/>{ /* What: Help Button Component. Why: This tab needs its own toggle for entering/exiting help mode. How: This flips helModBoo when clicked. */ }
+					/> // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This flips helModBoo on click.
 
 
-				</div>
+				) }
+
+				intNodArr={ [ // What: Intro Node Array. Why: The page header needs the content of each intro paragraph. How: This lists the one intro paragraph.
 
 
-
-				<div
-					className={ cssModObj.heaLeaDiv }
-
-					data-element-name-hook='heaLeaDiv'
-				>{ /* What: Header Lead Div Element. Why: The brand mark and the page title sit side by side in this lead row. How: This wraps the braMarBut button and the page title. Its data-element-name-hook is read by help mode. */ }
+					<>All app-wide settings can be found here: the app’s appearance, the Daily Generator, holiday preferences, importing, exporting, and resetting your data, your account, and the About and Legal sections. All conditionals, reminders, pickers, and their items’ settings can be found in the <PagLinCom onLinCliFun={ () => onNavTabFun && onNavTabFun( 'data' ) }>Data page</PagLinCom>.</>, // What: Intro Paragraph Fragment. Why: The intro lists what the tab holds and links to the Data page. How: This renders the paragraph's text with an inline link that switches tabs through onNavTabFun when it is set.
 
 
-					<button
-						className={ cssModObj.braMarBut }
+				] }
 
-						data-element-name-hook='braMarBut'
+				kicTexStr='Settings'
+				titAccStr='eased'
+				titPosStr=' life.'
+				titPreStr='Behind the scenes, of your '
 
-						type='button'
-
-						aria-label='Ease My Life, go to the Today page'
-
-						onClick={ onNavHomFun }
-					>{ /* What: Brand Mark Button Element. Why: The logo doubles as a shortcut back to the Today tab, same as every other header. How: This calls onNavHomFun when clicked. Its data-element-name-hook is read by help mode. */ }
-
-
-						<BraMarCom
-							claNamStr={ cssModObj.braMarSvg }
-							cliIdeStr={ bmcIdeStr }
-							isaHidBoo
-						/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
-
-
-					</button>
-
-
-
-					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page title needs its own small wrapper. How: This wraps the h1 title below. */ }
-
-
-						<h1 className={ cssModObj.pagTitHea }>Behind the scenes, of your <span className={ cssModObj.titAccSpa }>eased</span> life.</h1>{ /* What: Page Title Heading Element. Why: The page names itself with this title style. How: This renders the fixed title text, with "eased" set off in the shared accent span. */ }
-
-
-					</div>
-
-
-				</div>
-
-
-
-				<p className={ cssModObj.pagSubPar }>All app-wide settings can be found here: the app’s appearance, the Daily Generator, holiday preferences, importing, exporting, and resetting your data, your account, and the About and Legal sections. All conditionals, reminders, pickers, and their items’ settings can be found in the <button className={ cssModObj.subLinBut } type='button' onClick={ () => onNavTabFun && onNavTabFun( 'data' ) }>Data page</button>.</p>{ /* What: Page Sub Paragraph Element. Why: The header ends with this short intro paragraph. How: This renders the fixed intro copy, with a link to the Data tab via onNavTabFun. */ }
-
-
-			</header>
+				onNavHomFun={ onNavHomFun }
+			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, and its own logo clip ID. */ }
 
 
 

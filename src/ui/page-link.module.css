@@ -1,0 +1,61 @@
+
+
+
+/**
+ * page-link.module.css = Page Link Module
+ *
+ * @summary
+ * Styles for PagLinCom: the inline link a page header's intro paragraph uses
+ * to jump to another tab, drawn as underlined accent text on a button.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+.pagLinBut { /* What: Page Link Button. Why: The intro links to another tab inline. How: This strips the button chrome down to underlined accent text, and eases its underline, press, and focus ring. */
+
+
+	background                : none;
+	border                    : 0;
+	color                     : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	cursor                    : pointer;
+	font                      : inherit;
+	padding                   : 0;
+	text-decoration           : underline;
+	text-decoration-thickness : 1px;                  /* What: Resting Underline Thickness. Why: A thickness of auto can't ease toward the hover's 2px. How: This sets a length close to the font's own underline, which the hover thickens. */ /* What: Literal Thickness Note. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
+	text-underline-offset     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	transition                : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), text-decoration-thickness var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */ /* What: Underline Thickness Transition. Why: The underline thickness has no transform or opacity equivalent. How: This eases text-decoration-thickness directly. */
+
+
+}
+.pagLinBut:hover { /* What: Hovered Page Link Button. Why: The link should respond to the pointer. How: This thickens its underline. */
+
+
+	text-decoration-thickness : 2px; /* What: Literal Underline Thickness. Why: WebKit doesn't snap a decoration's thickness to whole pixels, so the large border width token draws three rows there against two in the other engines. How: A literal 2px draws the same rows in all three engines. */
+
+
+}
+.pagLinBut:active { /* What: Pressed Page Link Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Page Link Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.pagLinBut { /* What: Still Page Link Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+

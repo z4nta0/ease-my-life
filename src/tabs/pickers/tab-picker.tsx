@@ -8,7 +8,6 @@ import React     from 'react';                   // What: React. Why: TabPicCom 
 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A created picker needs to tell screen reader users the form's result. How: This is called once the create succeeds.
-import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers/conditionals must be torn down the moment help mode turns off or this tab unmounts. How: This is called from TabPicCom's own help-mode effect and its unmount cleanup.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: A staged empty-state prefill must be cleared synchronously once consumed, not through React state. How: This is written via emlTouObj.set() to clear a staged empty-state prefill.
 import { exiGroFun    } from '../../state/filter-values.ts';        // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
@@ -20,6 +19,8 @@ import { HelOveCom    } from '../../help/mode.tsx';                 // What: Hel
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The add tab shows a plus glyph. How: This is rendered inside AddLabCom for the plus icon.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: The "Add New Picker" button is disabled until the tutorials are complete and must say so. How: This wraps that button with the reason as its tip.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The "Add New Picker" button must stay disabled while the guided-tour checklist is still in progress. How: This is checked via ONB_CHE_OBJ.tutProFun against the shared state.
+import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
+import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Picker Help Array. Why: Help mode needs this page's own list of highlighted elements and their explanations. How: This is passed straight through to HelOveCom.
 import { PicForCom    } from './picker-form.tsx';                   // What: Picker Form Component. Why: Creating a picker happens in the same slot a picker's view would occupy. How: This is rendered while the create form is open.
 import { PicVieCom    } from './picker-view.tsx';                   // What: Picker View Component. Why: The selected picker's run stage and pool list render below the picker rails. How: This is rendered while the create form is closed and a picker is selected.
@@ -547,75 +548,35 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-			<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: The kicker/help row, the brand lead, and the intro paragraph form one page header. How: This wraps those three pieces. */ }
-
-
-				<div className={ cssModObj.kicRowDiv }>{ /* What: Kicker Row Div Element. Why: The page kicker and the Help toggle sit side by side. How: This wraps those two pieces. */ }
-
-
-					<div className={ cssModObj.pagKicDiv }>Pickers</div>{ /* What: Page Kicker Div Element. Why: A small eyebrow label orients the reader before the page's own heading below. How: This renders the literal word "Pickers". */ }
-
+			<PagHeaCom
+				cliIdeStr='braMarCli--pic'
+				helButNod={ ( // What: Help Button Node. Why: The page header draws this tab's own help toggle beside its kicker. How: This passes a toggle that reflects helOpeBoo and flips it on click.
 
 
 					<HelButCom
 						actModBoo={ helOpeBoo }
 
 						onTogModFun={ () => setHelOpeBoo( ( preOpeBoo ) => !preOpeBoo ) }
-					/>{ /* What: Help Button Component. Why: The user needs a way to toggle this page's own help mode. How: This flips helOpeBoo on click. */ }
+					/> // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This flips helOpeBoo on click.
 
 
-				</div>
+				) }
+
+				intNodArr={ [ // What: Intro Node Array. Why: The page header needs the content of each intro paragraph. How: This lists the one intro paragraph.
 
 
-
-				<div
-					className={ cssModObj.heaLeaDiv }
-
-					data-element-name-hook='heaLeaDiv'
-				>{ /* What: Header Lead Div Element. Why: The brand mark and the page's own main heading sit side by side. How: This wraps those two pieces. Its data-element-name-hook is read by help mode. */ }
+					<>Each picker has its own rule for how it chooses. Run a picker for a random item or just select an item manually and then push it to the Today tab. You can also create an entirely new picker here, add to its list of items, or edit an existing picker and its items’ settings. Conditionals and reminders can be managed in the <PagLinCom onLinCliFun={ () => onNavTabFun && onNavTabFun( 'data' ) }>Data page</PagLinCom>.</>, // What: Intro Paragraph Fragment. Why: The intro orients a first-time user and links to the Data page. How: This renders the paragraph's text with an inline link that switches tabs through onNavTabFun when it is set.
 
 
-					<button
-						className={ cssModObj.braMarBut }
+				] }
 
-						data-element-name-hook='braMarBut'
+				kicTexStr='Pickers'
+				titAccStr='Easing'
+				titPosStr=' your life, one pick at a time.'
+				titPreStr=''
 
-						type='button'
-
-						aria-label='Ease My Life, go to the Today page'
-
-						onClick={ onNavHomFun }
-					>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the Today tab. How: This wraps the logo SVG and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
-
-
-						<BraMarCom
-							claNamStr={ cssModObj.braMarSvg }
-							cliIdeStr={ 'braMarCli--pic' }
-							isaHidBoo
-						/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
-
-
-					</button>
-
-
-
-					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page's own main heading needs its own wrapper for layout. How: This wraps pagTitHea. */ }
-
-
-						<h1 className={ cssModObj.pagTitHea }><span className={ cssModObj.titAccSpa }>Easing</span> your life, one pick at a time.</h1>{ /* What: Page Title Heading Element. Why: Every tab needs its own main heading. How: This renders a fixed heading with its first word given its own accent-colored span. */ }
-
-
-					</div>
-
-
-				</div>
-
-
-
-				<p className={ cssModObj.pagSubPar }>Each picker has its own rule for how it chooses. Run a picker for a random item or just select an item manually and then push it to the Today tab. You can also create an entirely new picker here, add to its list of items, or edit an existing picker and its items’ settings. Conditionals and reminders can be managed in the <button className={ cssModObj.subLinBut } type='button' onClick={ () => onNavTabFun && onNavTabFun( 'data' ) }>Data page</button>.</p>{ /* What: Page Sub Paragraph Element. Why: A first-time user needs a plain-language orientation to the whole page before touching anything. How: This renders a fixed explanatory paragraph with an inline link that switches to the Data tab. */ }
-
-
-			</header>
+				onNavHomFun={ onNavHomFun }
+			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, and its own logo clip ID. */ }
 
 
 

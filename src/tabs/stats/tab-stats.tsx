@@ -7,7 +7,6 @@ import cssModObj from './tab-stats.module.css'; // What: CSS Module Object. Why:
 import React     from 'react';                  // What: React. Why: This is the UI library the whole file's component and its hooks are built on. How: This is used directly (React.useState, for one) throughout instead of importing individual named hooks.
 
 
-import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';  // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';         // What: Cadence Namespace Object. Why: A cadence-scoped picker's run gaps need relabeling into real period words instead of raw day counts. How: This is called via CAD_NAM_OBJ.uniWorFun to turn a day/period count into "week"/"month"/"year" wording.
 import { CarSurCom    } from '../../ui/card-surface.tsx';     // What: Card Surface Component. Why: Every stat card on this page shares the same rounded container chrome. How: This wraps the contents of each headline, breakdown, ranking, and summary card rendered below.
 import { DAY_MIL_NUM  } from '../../utils/date.ts';           // What: Day Milliseconds Number. Why: The rolling week cutoff is worked out from a millisecond timestamp. How: This is a day's length in milliseconds, which the rolling 7-day cutoff multiplies by.
@@ -25,6 +24,8 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip 
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built the same way on every tab. How: This builds one entry per mode in use for the rail's entry list.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
+import { PagHeaCom    } from '../../ui/page-header.tsx';      // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
+import { PagLinCom    } from '../../ui/page-link.tsx';        // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
 import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every Conditionals, Reminders, and picker box below.
@@ -3020,91 +3021,35 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-			<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: This groups the page's own kicker/help toggle, brand mark, title, and subtitle. How: This renders as a header element above the filters/body wrapper. */ }
-
-
-				<div className={ cssModObj.kicRowDiv }>{ /* What: Kicker Row Div Element. Why: The page's own kicker and help toggle sit side by side. How: This wraps the kicker div and the HelButCom. */ }
-
-
-					<div className={ cssModObj.staKicDiv }>Stats</div>{ /* What: Stats Kicker Div Element. Why: The page opens with a small labelled kicker naming it. How: This renders the literal word "Stats". */ }
-
+			<PagHeaCom
+				cliIdeStr='braMarCli--sta'
+				helButNod={ ( // What: Help Button Node. Why: The page header draws this tab's own help toggle beside its kicker. How: This passes a toggle that reflects helModBoo and flips it on click.
 
 
 					<HelButCom
 						actModBoo={ helModBoo }
 
 						onTogModFun={ () => setHelModBoo( ( preHelBoo ) => !preHelBoo ) }
-					/>{ /* What: Help Button Component. Why: This page needs its own header toggle for entering/leaving help mode. How: This flips helModBoo on click, reflecting its current state via actModBoo. */ }
+					/> // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This flips helModBoo on click.
 
 
-				</div>
+				) }
+
+				intNodArr={ [ // What: Intro Node Array. Why: The page header needs the content of each intro paragraph. How: This lists the one intro paragraph.
 
 
-
-				<div
-					className={ cssModObj.heaLeaDiv }
-
-					data-element-name-hook='heaLeaDiv'
-				>{ /* What: Header Lead Div Element. Why: The brand mark and the page title sit together as the header's own lead row. How: This wraps the brand button and the heaTitDiv title block. Its data-element-name-hook is read by help mode. */ }
+					<>Filter by group, conditionals, reminders, pickers, and time below. This page is best used in conjunction with the <PagLinCom onLinCliFun={ () => onNavTabFun && onNavTabFun( 'data' ) }>Data page</PagLinCom>, so that you can view the statistics here in order to see if your created items’ numbers line up with your expectations and then tweak them in the Data page if they do not.</>, // What: Intro Paragraph Fragment. Why: The intro explains how to use the page and links to the Data page. How: This renders the paragraph's text with an inline link that switches tabs through onNavTabFun when it is set.
 
 
-					<button
-						className={ cssModObj.braMarBut }
+				] }
 
-						data-element-name-hook='braMarBut'
+				kicTexStr='Stats'
+				titAccStr='eased'
+				titPosStr=' life, according to the numbers.'
+				titPreStr='Your '
 
-						type='button'
-
-						aria-label='Ease My Life, go to the Today page'
-
-						onClick={ onNavHomFun }
-					>{ /* What: Brand Mark Button Element. Why: The logo mark also works as a shortcut back to the Today tab. How: This wraps the logo SVG in a real button and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
-
-
-						<BraMarCom
-							claNamStr={ cssModObj.braMarSvg }
-							cliIdeStr={ 'braMarCli--sta' }
-							isaHidBoo
-						/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
-
-
-					</button>
-
-
-
-					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page's own title needs a dedicated wrapper inside the header's lead row. How: This wraps the single h1 title below. */ }
-
-
-						<h1 className={ cssModObj.pagTitHea }>Your <span className={ cssModObj.titAccSpa }>eased</span> life, according to the numbers.</h1>{ /* What: Page Title Heading Element. Why: The page needs its own large title. How: This renders the page's own title text with one accented span. */ }
-
-
-					</div>
-
-
-				</div>
-
-
-
-				<p className={ cssModObj.pagSubPar }>{ /* What: Page Sub Paragraph Element. Why: The page needs a short explanatory subtitle beneath its title, including a link to the Data page. How: This renders that explanatory copy with an inline button jumping to the Data tab. */ }
-
-
-					Filter by group, conditionals, reminders, pickers, and time below. This page is best used in conjunction with the{ ' ' }
-
-					<button
-						className={ cssModObj.subLinBut }
-
-						type='button'
-
-						onClick={ () => onNavTabFun && onNavTabFun( 'data' ) } // What: Data Tab Navigation Click. Why: The subtitle link must not fail when no navigation callback was passed. How: This calls onNavTabFun with 'data' only when onNavTabFun is set.
-					>Data page</button>{ /* What: Sub Link Button Element. Why: The subtitle's own explanation needs a working shortcut to the Data tab. How: This calls onNavTabFun with 'data' when clicked, guarding against a missing onNavTabFun prop. */ }
-
-					, so that you can view the statistics here in order to see if your created items’ numbers line up with your expectations and then tweak them in the Data page if they do not.
-
-
-				</p>
-
-
-			</header>
+				onNavHomFun={ onNavHomFun }
+			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, and its own logo clip ID. */ }
 
 
 

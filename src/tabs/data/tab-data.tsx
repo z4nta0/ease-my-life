@@ -8,7 +8,6 @@ import React     from 'react';                 // What: React. Why: TabDatCom is
 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A created picker needs to tell screen reader users the draft's result. How: This is called once the draft saves.
-import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { buiIteFun    } from '../../state/new-item.ts';             // What: Build Item Function. Why: A new item's local draft starts from the same defaults the store would give it. How: This is called when a row adds a new item.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: A draft picker's cadence defaults come from the shared cadence helpers. How: This is called through norCadFun when a draft picker starts.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
@@ -30,6 +29,8 @@ import { modDefFun    } from '../../state/new-item.ts';             // What: Mod
 import { modEntFun    } from '../../ui/filter-rail.tsx';            // What: Mode Entry Function. Why: The Type rail's mode entries are built the same way on every tab. How: This builds one entry per mode in use for the rail's entry list.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
+import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
+import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A draft picker's threshold comes from the picking engine's own values. How: This is called through thrValFun to resolve a draft's threshold, and its full-charge constant THR_VAL_NUM is read as a new draft's threshold.
 import { PicCarCom    } from './picker-card.tsx';                   // What: Picker Card Component. Why: Each picker, and the in-progress draft, renders as one card in a file of its own. How: This is rendered once for each picker entry in the section list.
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
@@ -1293,77 +1294,38 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-			<header className={ cssModObj.pagHeaHed }>{ /* What: Page Header Header Element. Why: This tab's own kicker, brand link, title, and sub paragraphs all belong in one header element. How: This wraps the kicker row, the header lead div, and the two sub paragraphs below. */ }
-
-
-				<div className={ cssModObj.kicRowDiv }>{ /* What: Kicker Row Div Element. Why: The kicker label and the help toggle belong on the same line. How: This wraps the kicker div and HelButCom below. */ }
-
-
-					<div className={ cssModObj.pagKicDiv }>Data</div>{ /* What: Page Kicker Div Element. Why: Every tab needs its own small kicker label above the title. How: This renders the literal text "Data". */ }
-
+			<PagHeaCom
+				cliIdeStr='braMarCli--dat'
+				helButNod={ ( // What: Help Button Node. Why: The page header draws this tab's own help toggle beside its kicker. How: This passes a toggle that reflects helOpeBoo and flips it on click.
 
 
 					<HelButCom
 						actModBoo={ helOpeBoo }
 
 						onTogModFun={ () => setHelOpeBoo( ( preOpeBoo ) => !preOpeBoo ) }
-					/>{ /* What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This flips helOpeBoo on click. */ }
+					/> // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This flips helOpeBoo on click.
 
 
-				</div>
+				) }
+
+				intNodArr={ [ // What: Intro Node Array. Why: The page header needs the content of each intro paragraph. How: This lists the intro and then the warning.
 
 
+					<>All your created items can be edited here, including conditionals, reminders, pickers, and all of their items. You can use the <PagLinCom onLinCliFun={ () => onNavTabFun && onNavTabFun( 'stats' ) }>Stats page</PagLinCom> to view how they are performing and then adjust their numbers here to get them exactly where you want them.</>, // What: Intro Paragraph Fragment. Why: The intro explains what the tab is for and links to the Stats page, and the warning discloses that manual edits skew Stats. How: This renders the paragraph's text with an inline link that switches tabs through onNavTabFun when it is set.
 
-				<div
-					className={ cssModObj.heaLeaDiv }
-
-					data-element-name-hook='heaLeaDiv'
-				>{ /* What: Header Lead Div Element. Why: The brand link and the page title belong together at the top of the header. How: This wraps the brand button and the heaTitDiv div below. Its data-element-name-hook is read by help mode. */ }
+					<><strong>Warning:</strong> Manually changing any of these values will affect the Stats page’s accuracy. Minor or infrequent changes will have an almost negligible effect, but major or frequent changes will definitely skew the Stats page’s accuracy.</>, // What: Intro Paragraph Fragment. Why: The warning discloses that manual edits skew Stats. How: This renders the paragraph's text.
 
 
-					<button
-						className={ cssModObj.braMarBut }
+				] }
 
-						data-element-name-hook='braMarBut'
+				isaTigBoo
+				kicTexStr='Data'
+				titAccStr='ease'
+				titPosStr=' your life.'
+				titPreStr='The knobs and levers that '
 
-						type='button'
-
-						aria-label='Ease My Life, go to the Today page'
-
-						onClick={ onNavHomFun }
-					>{ /* What: Brand Mark Button Element. Why: The logo/wordmark also works as a shortcut back to the Today tab. How: This wraps the theme-wired logo SVG below and jumps to Today on click. Its data-element-name-hook is read by help mode. */ }
-
-
-						<BraMarCom
-							claNamStr={ cssModObj.braMarSvg }
-							cliIdeStr={ 'braMarCli--dat' }
-							isaHidBoo
-						/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
-
-
-					</button>
-
-
-
-					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page's own title needs its own wrapper. How: This wraps the h1 below. */ }
-
-
-						<h1 className={ cssModObj.pagTitHea }>The knobs and levers that <span className={ cssModObj.titAccSpa }>ease</span> your life.</h1>{ /* What: Page Title Heading Element. Why: Every tab needs its own page title. How: This renders the literal title text, with "ease" set off in its own accent span. */ }
-
-
-					</div>
-
-
-				</div>
-
-
-
-				<p className={ cssModObj.pagSubPar }>All your created items can be edited here, including conditionals, reminders, pickers, and all of their items. You can use the <button className={ cssModObj.subLinBut } type='button' onClick={ () => onNavTabFun && onNavTabFun( 'stats' ) }>Stats page</button> to view how they are performing and then adjust their numbers here to get them exactly where you want them.</p>{ /* What: Page Sub Paragraph Element. Why: This is the first of the header's two sub paragraphs: a short explanation of what this tab is for, plus a shortcut to Stats. How: This renders the lead text with an inline link that switches to the Stats tab when onNavTabFun is available. */ }
-
-				<p className={ cssModObj.pagSubPar }><strong>Warning:</strong> Manually changing any of these values will affect the Stats page’s accuracy. Minor or infrequent changes will have an almost negligible effect, but major or frequent changes will definitely skew the Stats page’s accuracy.</p>{ /* What: Page Sub Paragraph Element. Why: This is the second of the header's two sub paragraphs: manually editing these values has a real, disclosed side effect on Stats. How: This renders the literal warning text. */ }
-
-
-			</header>
+				onNavHomFun={ onNavHomFun }
+			/>{ /* What: Page Header Component. Why: This tab opens with the shared page header, like the other tabs. How: This passes the kicker, title words, intro paragraphs, help toggle, and its own logo clip ID. */ }
 
 
 

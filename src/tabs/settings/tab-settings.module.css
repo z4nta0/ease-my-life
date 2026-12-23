@@ -29,281 +29,6 @@
 }
 
 
-/* #region pagHeaHed */
-
-.pagHeaHed { /* What: Page Header Header. Why: The kicker row, lead, and intro read as one header. How: This stacks them in a spaced column. */
-
-
-	display        : flex;
-	flex-direction : column;
-	gap            : var( --spa-ver-p01 ); /* Spacing Vertical Base Plus 1 ~= 19.304px */
-
-
-}
-
-
-/* #region kicRowDiv */
-
-.kicRowDiv { /* What: Kicker Row Div. Why: The page kicker and the help toggle sit on one line at opposite ends. How: This spreads them across a centered row. */
-
-
-	align-items     : center;
-	display         : flex;
-	gap             : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-	justify-content : space-between;
-	min-width       : 0;
-
-
-}
-
-.pagKicDiv,
-.raiKicDiv,
-.secKicSpa { /* What: Page Kicker Div, Rail Kicker Div, And Section Kicker Span. Why: A small eyebrow label orients the reader as the page's, the rail's, or a section's heading. How: This sets it in small uppercase muted mono type. */
-
-
-	color          : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-family    : var( --fon-fam-sec );                   /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 11px */
-	font-weight    : 500;
-	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
-	line-height    : var( --ver-rhy-p01 );                   /* Vertical Rhythm Base Plus 1 ~= 1.755 */
-	text-transform : uppercase;
-
-
-}
-
-/* #endregion kicRowDiv */
-
-
-
-/* #region heaLeaDiv */
-
-.heaLeaDiv { /* What: Header Lead Div. Why: The brand mark and title sit side by side. How: This lines them up in a centered row. */
-
-
-	align-items : center;
-	display     : flex;
-	gap         : var( --spa-hor-bas ); /* Spacing Horizontal Base ~= 14.572px */
-
-
-}
-@container appRooDiv ( max-width : 640px ) { /* What: Narrow Header Lead Div. Why: On a narrow screen the mark and title sit closer. How: This applies only when the app is 640px wide or less. */
-
-
-	.heaLeaDiv { /* What: Tighter Header Lead Div. Why: The row has less room. How: This tightens its gap. */
-
-
-		gap : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-
-
-	}
-
-
-}
-
-
-/* #region braMarBut */
-
-.braMarBut { /* What: Brand Mark Button. Why: The logo beside the title is also a button back to Today. How: This strips the button chrome and sizes the mark as a square that lifts on hover, and eases its press and focus ring. */
-
-
-	-webkit-appearance : none;
-	align-self         : center;
-	appearance         : none;
-	aspect-ratio       : auto;
-	background         : none;
-	border             : 0;
-	border-radius      : var( --rad-bor-med );                /* Radius Border Medium = 11px */
-	color              : var( --acc-mai-col );                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	cursor             : pointer;
-	display            : block;
-	flex               : 0 0 auto;
-	font               : inherit;
-	height             : calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.751px */
-	padding            : 0;
-	text-decoration    : none;
-	transition         : transform var( --dur-tra-p01 ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
-	width              : calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.751px */
-
-
-}
-.braMarBut:hover { /* What: Hovered Brand Mark Button. Why: The mark should respond to the pointer. How: This lifts it a pixel. */
-
-
-	transform : translateY( -1px );
-
-
-}
-@container appRooDiv ( max-width : 640px ) { /* What: Narrow Brand Mark Button. Why: On a narrow screen the mark shouldn't crowd the title. How: This applies only when the app is 640px wide or less. */
-
-
-	.braMarBut { /* What: Smaller Brand Mark Button. Why: The title needs the room. How: This shrinks the mark one rhythm step, to p05. */
-
-
-		height : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
-		width  : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
-
-
-	}
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Brand Mark Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.braMarBut { /* What: Still Brand Mark Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-.braMarBut:active { /* What: Pressed Brand Mark Button. Why: A press should register before anything else happens. How: This presses it in slightly, which also undoes any hover lift. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
-
-
-}
-
-.braMarSvg { /* What: Brand Mark SVG. Why: The logo fills its button. How: This sizes the SVG to the full box as a block. */
-
-
-	display : block;
-	height  : 100%;
-	width   : 100%;
-
-
-}
-
-/* #endregion braMarBut */
-
-
-
-/* #region heaTitDiv */
-
-.heaTitDiv { /* What: Header Title Div. Why: The title sits beside the brand mark, centered against it. How: This stacks the title in a column that takes the remaining width. */
-
-
-	display         : flex;
-	flex            : 1 1 auto;
-	flex-direction  : column;
-	gap             : var( --spa-ver-p01 ); /* Spacing Vertical Base Plus 1 ~= 19.304px */
-	justify-content : center;
-	min-width       : 0;
-
-
-}
-
-
-/* #region pagTitHea */
-
-.pagTitHea { /* What: Page Title Heading. Why: The page's main heading leads the tab. How: This sets it large and tight. */
-
-
-	font-size      : var( --fon-siz-p04 );                    /* Font Size Base Plus 4 ~= 33.876px */
-	font-weight    : 500;
-	letter-spacing : calc( var( --cdn-pow-013-rec ) * -1em ); /* Core-Design-Number to the Power of 13 Reciprocal ~= -0.026em */
-	line-height    : var( --ver-rhy-m01 );                    /* Vertical Rhythm Base Minus 1 = 1 */
-	margin         : 0;
-
-
-}
-@container appRooDiv ( max-width : 560px ) { /* What: Narrow Page Title Heading. Why: A narrow app needs a smaller heading to keep it from wrapping awkwardly. How: This applies only when the app is 560px wide or less. */
-
-
-	.pagTitHea { /* What: Smaller Page Title Heading. Why: The heading has less room. How: This drops it one step, to font size base plus 3. */
-
-
-		font-size : var( --fon-siz-p03 ); /* Font Size Base Plus 3 ~= 25.572px */
-
-
-	}
-
-
-}
-
-.titAccSpa { /* What: Title Accent Span. Why: The heading's key word reads in the accent color. How: This colors the span. */
-
-
-	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-
-/* #endregion pagTitHea */
-
-/* #endregion heaTitDiv */
-
-/* #endregion heaLeaDiv */
-
-
-
-/* #region pagSubPar */
-
-.pagSubPar { /* What: Page Sub Paragraph. Why: The intro explains the page under its title, linking to other tabs inline. How: This sets it muted, capped in line length. */
-
-
-	color     : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	margin    : 0;
-	max-width : var( --tex-wid-bas ); /* Text Width Base Maximum ~= 29.207em */
-
-
-}
-
-.subLinBut { /* What: Sub Link Button. Why: The intro links to other tabs inline. How: This strips the button chrome down to underlined accent text, and eases its underline, press, and focus ring. */
-
-
-	background                : none;
-	border                    : 0;
-	color                     : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	cursor                    : pointer;
-	font                      : inherit;
-	padding                   : 0;
-	text-decoration           : underline;
-	text-decoration-thickness : 1px;                  /* What: Resting Underline Thickness. Why: A thickness of auto can't ease toward the hover's 2px. How: This sets a length close to the font's own underline, which the hover thickens. */ /* What: Literal Thickness Note. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
-	text-underline-offset     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
-	transition                : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), text-decoration-thickness var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */ /* What: Underline Thickness Transition. Why: The underline thickness has no transform or opacity equivalent. How: This eases text-decoration-thickness directly. */
-
-
-}
-.subLinBut:hover { /* What: Hovered Sub Link Button. Why: The link should respond to the pointer. How: This thickens its underline. */
-
-
-	text-decoration-thickness : 2px; /* What: Literal Underline Thickness. Why: WebKit doesn't snap a decoration's thickness to whole pixels, so the large border width token draws three rows there against two in the other engines. How: A literal 2px draws the same rows in all three engines. */
-
-
-}
-.subLinBut:active { /* What: Pressed Sub Link Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Sub Link Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.subLinBut { /* What: Still Sub Link Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-/* #endregion pagSubPar */
-
-/* #endregion pagHeaHed */
-
-
-
 /* #region setGriDiv */
 
 .setGriDiv { /* What: Settings Grid Div. Why: The section rail and the sections sit side by side. How: This lays them out in a two-column grid. */
@@ -438,7 +163,20 @@
 
 }
 
-/* What: Rail Kicker Div Pointer. Why: The rail's heading reads as the same small kicker label as the page's. How: Its shared rule sits in the kicRowDiv region, and its own rule follows. */
+.raiKicDiv,
+.secKicSpa { /* What: Rail Kicker Div And Section Kicker Span. Why: A small eyebrow label orients the reader as the rail's or a section's heading. How: This sets it in small uppercase muted mono type. */
+
+
+	color          : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family    : var( --fon-fam-sec );                   /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 11px */
+	font-weight    : 500;
+	letter-spacing : calc( var( --cdn-pow-009-rec ) * 1em ); /* Core-Design-Number to the Power of 9 Reciprocal ~= 0.080em */
+	line-height    : var( --ver-rhy-p01 );                   /* Vertical Rhythm Base Plus 1 ~= 1.755 */
+	text-transform : uppercase;
+
+
+}
 
 .raiKicDiv { /* What: Rail Kicker Div. Why: The rail's heading lines up with its buttons. How: This insets it like a button. */
 
@@ -677,7 +415,7 @@
 
 }
 
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
 
 /* #endregion secHeaDiv */
 
@@ -1187,7 +925,7 @@
 
 /* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
 
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
 
 /* #endregion secHeaDiv */
 
@@ -1265,7 +1003,7 @@
 
 /* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
 
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
 
 /* #endregion secHeaDiv */
 
@@ -1286,7 +1024,7 @@
 
 /* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
 
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
 
 /* #endregion secHeaDiv */
 
@@ -1307,7 +1045,7 @@
 
 /* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
 
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
 
 /* #endregion secHeaDiv */
 
@@ -1324,7 +1062,7 @@
 
 /* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
 
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
 
 /* #endregion secHeaDiv */
 
@@ -1486,7 +1224,7 @@
 
 /* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
 
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
 
 /* #endregion secHeaDiv */
 
