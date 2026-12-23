@@ -169,6 +169,7 @@ async function opeChoFun ( curPagObj : Page ) : Promise< void > {
 	const emaAdrStr = uniEmaFun( 'a11y-choice' );   // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
 	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
 
+
 	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
 
 
@@ -324,8 +325,7 @@ test( 'the first-sync choice keeps focus when the window regains focus', async (
 
 	await choButObj.focus(); // What: Choice Focus Call. Why: A keyboard user rests on the choice. How: This focuses the button.
 
-	await curPagObj.evaluate( () => window.dispatchEvent( new Event( 'focus' ) ) ); // What: Window Focus Call. Why: Returning to the window pulls a sync, which reads the account again. How: This fires the window's focus event the sync listens for.
-
+	await curPagObj.evaluate( () => window.dispatchEvent( new Event( 'focus' ) ) );            // What: Window Focus Call. Why: Returning to the window pulls a sync, which reads the account again. How: This fires the window's focus event the sync listens for.
 	await curPagObj.evaluate( () => new Promise( ( finFun ) => setTimeout( finFun, 1500 ) ) ); // What: Run Settle Wait. Why: The run's remount, if any, happens a moment after the event. How: This waits 1,500ms in the page, which gives the run time to finish.
 
 	await expect( choButObj, 'the choice button still holds focus after the window-focus sync' ).toBeFocused(); // What: Focus Kept Assertion. Why: A remounted row would leave focus on the page. How: This expects the same button focused.
