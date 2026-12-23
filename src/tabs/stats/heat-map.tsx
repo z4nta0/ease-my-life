@@ -37,6 +37,7 @@ import { CarSurCom } from '../../ui/card-surface.tsx'; // What: Card Surface Com
 
 // #region Constants
 
+const HEA_LEG_ARR = [ cssModObj.hetCelItaLevel0, cssModObj.hetCelItaLevel1, cssModObj.hetCelItaLevel2, cssModObj.hetCelItaLevel3, cssModObj.hetCelItaLevel4 ]; // What: Heat Legend Array. Why: The legend draws one swatch per heat level, and a hashed module class can't be built from a string. How: This lists each level's swatch module class in order, mapped to the legend's five swatches.
 const HEA_LEV_ARR = [ cssModObj.hetCelButLevel0, cssModObj.hetCelButLevel1, cssModObj.hetCelButLevel2, cssModObj.hetCelButLevel3, cssModObj.hetCelButLevel4 ]; // What: Heat Level Array. Why: A day's cell tints by its completion level, and a hashed module class can't be built from a string. How: This lists each level's module class in order, so HEA_LEV_ARR[ levValNum ] picks the cell's tint.
 
 // #endregion Constants
@@ -119,15 +120,17 @@ function HeaLegCom () : React.JSX.Element {
 
 			<span>less</span>{ /* What: Less Span Element. Why: The scale needs a label at its dim end. How: This renders the literal word "less". */ }
 
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel0 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-0 (empty) reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
+			{ HEA_LEG_ARR.map( ( levClaStr ) => ( // What: Heat Legend Swatch Render. Why: The scale needs one reference swatch per heat level, from empty to darkest. How: This maps each level's module class to a plain, non-interactive swatch, keyed by that class.
 
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel1 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-1 reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
 
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel2 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-2 reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
+				<i
+					key={ levClaStr }
 
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel3 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-3 reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
+					className={` ${ cssModObj.hetCelIta }   ${ levClaStr } `}
+				/> // What: Heat Cell Italic Element. Why: Each swatch is a reference cell for one heat level. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes.
 
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel4 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-4 (darkest) reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
+
+			) ) }
 
 			<span>more</span>{ /* What: More Span Element. Why: The scale needs a label at its dark end. How: This renders the literal word "more". */ }
 
