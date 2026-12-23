@@ -512,7 +512,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 			reqFocFun( firTarFun( // What: Focus Request Call. Why: The closed form's "Cancel" unmounts, so focus goes to the control that opened the form. How: This names the "Add New Picker" button first, then the selected picker's tab, then the picker's heading, which the hook focuses once the view is back.
 
 
-				() => addButRef.current,                                                                                      // What: Add Button Lookup. Why: The "Add New Picker" button opens the form from this tab. How: This returns the button while it is mounted.
+				() => addButRef.current,                                                                                        // What: Add Button Lookup. Why: The "Add New Picker" button opens the form from this tab. How: This returns the button while it is mounted.
 				() => document.querySelector< HTMLElement >( '[data-element-name-hook~="picTabBut"][data-tab-select-active]' ), // What: Selected Tab Lookup. Why: While tutorials are in progress the add tab is a disabled tip with no button to return to, so focus goes to the selected picker's tab when one shows. How: This finds the tab marked selected.
 				() => document.querySelector< HTMLElement >( '[data-element-name-hook~="picTitHea"]' )                          // What: Heading Lookup. Why: A last choice keeps focus on the page's content. How: This finds the picker view's heading.
 
