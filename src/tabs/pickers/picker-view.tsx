@@ -460,10 +460,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * cmtNewFun = Commit New Function
 	 *
 	 * @summary
-	 * Saves the new-item draft as a real item: it creates the item through
-	 * addIteFun, patches in the vacation, weight, and ease fields the draft
-	 * editor changed, moves the new item to the end of the pool, and flags it
-	 * for its insert animation.
+	 * Saves the new-item draft as a real item: it creates the item through the
+	 * store's addIteFun action, patches in the vacation, weight, and ease
+	 * fields the draft editor changed, moves the new item to the end of the
+	 * pool, and flags it for its insert animation.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

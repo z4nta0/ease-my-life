@@ -112,9 +112,8 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
  *
  * @summary
  * Today's own local YYYY-MM-DD string, from the live clock. This is
- * calendar time, not the generator-anchored day parDatFun gives, so
- * callers showing what Today currently displays should format
- * parDatFun's date with isoDayFun instead.
+ * calendar time, not the day Today was last generated for, which comes from
+ * Today's generation timestamp.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

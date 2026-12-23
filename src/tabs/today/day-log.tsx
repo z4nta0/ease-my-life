@@ -37,12 +37,12 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * @summary
  * A per-group, today-only audit of what the generator did, surfaced by a "Log"
  * chip on each group title (and the Reminders title). The panel shows, per
- * picker, a table of every item's value at generation versus after, plus
- * status icons derived from the pick log (auto-picked, pushed, rolled off,
- * skipped, completed). Conditionals attached to the group's pickers get their
- * own section (same row shape, a "Triggered"/"Not triggered" pill, and a strip
- * listing the pickers they affect). Reminders get a schedule-based log
- * instead.
+ * picker, a table of each item's value at generation versus after (N/A where
+ * its mode tracks none), plus status icons derived from the pick log
+ * (auto-picked, pushed, rolled off, skipped, completed). Conditionals attached
+ * to the group's pickers get their own section (same row shape, a
+ * "Triggered"/"Not triggered" pill, and a strip listing the pickers they
+ * affect). Reminders get a schedule-based log instead.
  *
  * The picker events it shows are read from state.pickLog (source:
  * auto/manual/reroll, outcome: rejected/skipped, done), and the values at

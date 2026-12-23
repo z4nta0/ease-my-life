@@ -75,7 +75,7 @@ type PecProTyp = { cliIdeStr : string, helButNod : React.ReactNode, intNodArr : 
  *
  * @example
  * ```tsx
- * PagHeaCom({ cliIdeStr, helButNod, intNodArr, kicTexStr, ... }) // => <PagHeaCom />
+ * PagHeaCom({ cliIdeStr, helButNod, intNodArr, ... }) // => <PagHeaCom />
  * ```
  *
 */

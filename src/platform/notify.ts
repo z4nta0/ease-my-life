@@ -23,8 +23,9 @@ import { waiWorFun   } from './worker-ready.ts';        // What: Wait Worker Fun
  * decides to show one; delivering to a fully closed app would need Web
  * Push plus a push server, which this app deliberately doesn't have.
  *
- * Deliberate constraints: the click handler this module attaches only focuses
- * the existing window, never triggering a second generation. It stays silent
+ * Deliberate constraints: the click handler this module attaches focuses the
+ * existing window and closes the notification, never triggering a second
+ * generation. It stays silent
  * whenever the app is already visible and focused, since a notification for a
  * page the user is already looking at is pure noise. It fires at most once per
  * local day, tracked in localStorage so a reload can't re-notify. Permission

@@ -2823,7 +2823,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the onboarding override below.
 
-			onboarding : { // What: Onboarding Override. Why: Only the checklistDone flag inside onboarding changes, every sibling onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the new flag.
+			onboarding : { // What: Onboarding Override. Why: Only the checklistDone flag inside onboarding changes, so every sibling onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the new flag.
 
 
 				...curStaObj.onboarding, // What: Current Onboarding Spread. Why: Every other onboarding field must carry over unchanged. How: This spreads curStaObj.onboarding.
@@ -2894,7 +2894,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the onboarding override below.
 
-				onboarding : { // What: Onboarding Override. Why: Only the checklist map inside onboarding changes, every sibling onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the patched checklist.
+				onboarding : { // What: Onboarding Override. Why: Only the checklist map inside onboarding changes, so every sibling onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the patched checklist.
 
 
 					...curStaObj.onboarding, // What: Current Onboarding Spread. Why: Every other onboarding field (welcome/tour flags, appFeatures, ...) must carry over unchanged. How: This spreads curStaObj.onboarding.
@@ -2939,7 +2939,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the onboarding override below.
 
-				onboarding : { // What: Onboarding Override. Why: Only the appFeatures map inside onboarding changes, every sibling onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the patched appFeatures.
+				onboarding : { // What: Onboarding Override. Why: Only the appFeatures map inside onboarding changes, so every sibling onboarding field must survive. How: This rebuilds onboarding from its own current fields plus the patched appFeatures.
 
 
 					...curStaObj.onboarding, // What: Current Onboarding Spread. Why: Every other onboarding field (checklist, welcome/tour flags, ...) must carry over unchanged. How: This spreads curStaObj.onboarding.

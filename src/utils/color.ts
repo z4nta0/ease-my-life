@@ -46,7 +46,7 @@
  *
  * @example
  * ```ts
- * invColFun('#1e2230') // => '#e2ddc2'-ish inverted hex string
+ * invColFun('#1e2230') // => '#a6acbe'
  * ```
  *
 */
