@@ -3,14 +3,15 @@
 
 // #region Imports
 
-import { CHE_BUT_STR } from './today.ts';   // What: Check Button String. Why: The neighbor lookup reads each card's check button. How: This selects it.
-import { insClcFun   } from './clock.ts';   // What: Install Clock Function. Why: Opening the backup starts the fake clock on a fixed day. How: This installs it.
-import { locDayFun   } from './clock.ts';   // What: Local Day Function. Why: Generation is confirmed by the Chicago date of its timestamp. How: This reads generatedAt's date.
-import { reaFixFun   } from './fixture.ts'; // What: Read Fixture Function. Why: Opening the backup needs its real data. How: This reads the backup.
-import { REM_CAR_STR } from './today.ts';   // What: Reminder Card String. Why: The neighbor lookup walks the real reminder cards. How: This selects them, leaving out tutorials.
-import { setClcFun   } from './clock.ts';   // What: Set Clock Function. Why: Opening a day moves the fake clock to it first. How: This jumps the clock to the day's hour.
-import { waiStaFun   } from './storage.ts'; // What: Wait State Function. Why: The generated list lands on disk a moment after it shows. How: This polls until the day's list is saved.
-import { wriStaFun   } from './storage.ts'; // What: Write State Function. Why: Opening the backup writes it into the page. How: This loads it.
+import { CHE_BUT_STR } from './today.ts';       // What: Check Button String. Why: The neighbor lookup reads each card's check button. How: This selects it.
+import { expect      } from '@playwright/test'; // What: Expect. Why: Opening a disclosure waits until it reads expanded, retrying a click the page swallowed. How: This asserts on the button's expanded state.
+import { insClcFun   } from './clock.ts';       // What: Install Clock Function. Why: Opening the backup starts the fake clock on a fixed day. How: This installs it.
+import { locDayFun   } from './clock.ts';       // What: Local Day Function. Why: Generation is confirmed by the Chicago date of its timestamp. How: This reads generatedAt's date.
+import { reaFixFun   } from './fixture.ts';     // What: Read Fixture Function. Why: Opening the backup needs its real data. How: This reads the backup.
+import { REM_CAR_STR } from './today.ts';       // What: Reminder Card String. Why: The neighbor lookup walks the real reminder cards. How: This selects them, leaving out tutorials.
+import { setClcFun   } from './clock.ts';       // What: Set Clock Function. Why: Opening a day moves the fake clock to it first. How: This jumps the clock to the day's hour.
+import { waiStaFun   } from './storage.ts';     // What: Wait State Function. Why: The generated list lands on disk a moment after it shows. How: This polls until the day's list is saved.
+import { wriStaFun   } from './storage.ts';     // What: Write State Function. Why: Opening the backup writes it into the page. How: This loads it.
 
 
 import type { Locator   } from '@playwright/test';             // What: Locator. Why: The disclosure helpers take the control or card to open. How: This types their locator parameters.
@@ -467,13 +468,15 @@ const opeDayFun = async ( curPagObj : Page, dayIsoStr : string, houValNum : numb
  * @summary
  * Opens a disclosure button, such as a Data card's header or one of its
  * section toggles, only when it reads closed, so it can be called whatever
- * state the part is in.
+ * state the part is in. It then waits for the button to read expanded and
+ * clicks again when a click did nothing, which a slow load can cause.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param disButLoc - Disclosure Button Locator: The button to open.
  *
- * @returns A promise that settles once the button is open, with no value.
+ * @returns A promise that settles once the button reads expanded, with no
+ *          value.
  *
  * @example
  * ```ts
@@ -485,7 +488,16 @@ const opeDayFun = async ( curPagObj : Page, dayIsoStr : string, houValNum : numb
 const opeDisFun = async ( disButLoc : Locator ) : Promise< void > => { // What: Open Disclosure Function. Why: A closed Data part hides what a test needs. How: This presses the button when it doesn't read expanded.
 
 
-	if ( await disButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await disButLoc.click(); // What: Disclosure Open Call. Why: Only a closed part needs opening. How: This clicks the button when it reads closed.
+	await expect( async () => { // What: Disclosure Open Retry. Why: A click made while the page is still settling, most often in a slow WebKit load, can be swallowed and leave the part closed, which hid the rows the next step waited on until the test timed out. How: This clicks the button only when it reads closed, then waits for it to read expanded, and runs again when it doesn't.
+
+
+		if ( await disButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await disButLoc.click(); // What: Disclosure Open Call. Why: Only a closed part needs opening. How: This clicks the button when it reads closed.
+
+
+		await expect( disButLoc, 'part reads expanded' ).toHaveAttribute( 'aria-expanded', 'true', { timeout : 3000 } ); // What: Expanded Assertion. Why: The part is open once its button says so. How: This waits up to 3 seconds for aria-expanded to read true, so a click that did nothing is retried rather than waited on.
+
+
+	} ).toPass( { timeout : 30000 } ); // What: Retry Limit. Why: A button that never opens should fail the test rather than loop. How: This stops retrying after 30 seconds.
 
 
 };
