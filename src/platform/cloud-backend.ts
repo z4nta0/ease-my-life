@@ -39,11 +39,10 @@ import type { SynBacTyp } from '../state/sync-engine.ts';   // What: Sync Backen
  *
  * Old versions are deleted one revision late: a commit removes the versions
  * the previous manifest's prior listed, unless the replaced or new manifest
- * still lists them. Another
- * device that read the manifest just before the commit can still download
- * what it listed. A lost race deletes the versions it uploaded for nothing.
- * Cleanup is best effort, since a leftover version costs a little storage
- * and nothing else.
+ * still lists them. Another device that read the manifest just before the
+ * commit can still download what it listed. A lost race deletes the versions
+ * it uploaded for nothing. Cleanup is best effort, since a leftover version
+ * costs a little storage and nothing else.
  *
  * Sections:
  *  - Constants
