@@ -148,6 +148,8 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each che
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The tree should be read with the state settled. How: This loads and settles it.
 
+
+
 		expect( await namProFun( curPagObj ) ).toEqual( [] ); // What: No Name Problems Assertion. Why: The state passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
 
 
@@ -159,6 +161,8 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each che
 
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The fields should be read with the state settled. How: This loads and settles it.
+
+
 
 		expect( await fieProFun( curPagObj ) ).toEqual( [] ); // What: No Field Problems Assertion. Why: The state passes only when every shown text field has a label and placeholder text. How: This compares the problems with an empty list, so a failure prints each one.
 
@@ -178,6 +182,8 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each che
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The walk should start from the state settled. How: This loads and settles it.
 
+
+
 		expect( await keyProFun( curPagObj, engNamStr, staRcdObj.popStr || null ) ).toEqual( [] ); // What: No Keyboard Problems Assertion. Why: The state passes only when the keyboard walk finds no problems. How: This compares the problems with an empty list, so a failure prints each one.
 
 
@@ -189,6 +195,8 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each che
 
 
 		await opeStaFun( curPagObj, { ...staRcdObj, widNum : REF_WID_NUM } ); // What: Narrow State Open Call. Why: Reflow is judged at WCAG's narrowest width. How: This opens the state with its width replaced by the reflow width.
+
+
 
 		expect( await sidOveFun( curPagObj ) ).toBeLessThanOrEqual( 0 ); // What: No Sideways Scroll Assertion. Why: The page passes only when nothing reaches past the viewport's width. How: This expects the page's sideways overflow, its scroll width less its visible width, to stay at zero or below.
 
@@ -205,6 +213,8 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each che
 		await curPagObj.addInitScript( motWatFun ); // What: Motion Watcher Install Call. Why: A transition the state's action sets off can finish before the page settles, and a finished one drops out of getAnimations. How: This runs motWatFun in the page before it loads, recording every motion over 1ms that starts.
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: Entrance animations and the state's own action are the motion being checked. How: This loads the state and runs its action.
+
+
 
 		expect( await curPagObj.evaluate( () => Reflect.get( window, '__motLisArr' ) ) ).toEqual( [] ); // What: No Motion Started Assertion. Why: Nothing should have moved while the state opened, including transitions that already finished. How: This checks the recorder caught no motion longer than 1ms.
 		expect( await curPagObj.evaluate( lonAniFun ) ).toEqual( [] );                                  // What: No Motion Assertion. Why: The state passes only when no animation or transition it still holds lasts longer than 1ms. How: This lists every one through lonAniFun, which should find none.

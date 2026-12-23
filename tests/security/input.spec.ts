@@ -328,6 +328,8 @@ test( 'a holiday name typed as markup shows as text', async ( { page : curPagObj
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: Holidays are added on the Settings tab. How: This switches to it.
 
+
+
 	await subHolFun( curPagObj, INJ_PAY_STR, '2026-11-03' ); // What: Holiday Submit Call. Why: The payload is typed where a holiday's name goes. How: This names, dates, and adds the holiday.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === INJ_PAY_STR ), 'holiday added' ); // What: Name Save Wait. Why: The name is checked once saved. How: This waits for it in IndexedDB.
@@ -343,6 +345,7 @@ test( 'a custom theme name typed as markup shows as text', async ( { page : curP
 
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: Themes are chosen on the Settings tab. How: This switches to it.
+
 
 
 	const namInpLoc = curPagObj.getByRole( 'textbox', { name : 'Name for your custom light theme' } ); // What: Name Input Locator. Why: The Light card's custom row holds its own name field. How: This finds it by its accessible name.
@@ -479,6 +482,8 @@ test( 'a picker name and a new group name typed as markup in the picker form sho
 
 	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: The form lives on the Pickers tab. How: This switches to it.
 
+
+
 	await crePicFun( curPagObj, INJ_PAY_STR, [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where the picker's name goes and where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as the picker's name and as a new group, adds two items, and creates the picker.
 
 
@@ -498,6 +503,8 @@ test( 'an item name typed as markup on the Pickers item card shows as text', asy
 
 
 	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: Pool items are on the Pickers tab. How: This switches to it.
+
+
 
 	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]' ).first().click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
 

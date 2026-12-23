@@ -85,6 +85,8 @@ const addHolFun = async ( curPagObj : Page, holNamStr : string ) : Promise< void
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The holiday form is on the Settings tab. How: This switches to it.
 
+
+
 	await subHolFun( curPagObj, holNamStr, '2026-11-03' ); // What: Holiday Submit Call. Why: A custom holiday is the change the relaunch must keep. How: This names, dates, and adds it.
 
 	await curPagObj.waitForFunction( ( [ mirKeyStr, wanNamStr ] ) => ( localStorage.getItem( mirKeyStr ) || '' ).includes( wanNamStr ), [ MIR_KEY_STR, holNamStr ] ); // What: Mirror Save Wait. Why: The relaunch must come after the holiday was saved. How: This waits until the mirror's text holds the name.
