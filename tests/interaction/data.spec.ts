@@ -83,6 +83,8 @@ test( 'closing the controls commits a toggle', async ( { page : curPagObj } ) =>
 
 	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The toggle lives in the controls. How: This opens them.
 
+
+
 	await carSecLoc.locator( '[data-element-name-hook~="togSwiBut"][aria-label="Skip on holidays"]' ).click(); // What: Toggle Click Call. Why: The draft flips the holiday setting. How: This clicks the switch.
 	await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ).click();                       // What: Controls Close Call. Why: Closing commits the draft. How: This collapses the controls.
 
@@ -120,6 +122,8 @@ test( 'an item row renames through its editor', async ( { page : curPagObj } ) =
 	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
 
 	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 1 ) ); // What: Items Open Call. Why: Items live in their own section. How: This opens it.
+
+
 
 	await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: An item opens its editor from its row. How: This clicks the first row.
 
@@ -180,6 +184,8 @@ test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { /
 	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
 
 	await opeDisFun( remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Matrix Open Call. Why: The matrix is the first section. How: This opens it.
+
+
 
 	await remSecLoc.locator( '[data-element-name-hook~="remMatDiv"] [data-element-name-hook~="togSwiBut"]' ).first().click();          // What: Option Flip Call. Why: One option changes. How: This clicks the first switch.
 	await remSecLoc.locator( '[data-element-name-hook~="matFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The matrix saves on "Save". How: This clicks it.

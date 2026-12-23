@@ -252,8 +252,8 @@ test( "a Today group header's merge status and name alert regions are in the pag
 
 	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename, which stages the merge prompt. How: This presses it.
 
-	await expect( staLoc ).toHaveAttribute( 'role', 'status' );  // What: Status Role Assertion. Why: The prompt has to be announced politely. How: This checks the region's role.
-	await expect( staLoc ).toContainText( 'already exists' );    // What: Merge Prompt Assertion. Why: The staged merge must reach the region that was in the page all along. How: This checks the region holds the prompt.
+	await expect( staLoc ).toHaveAttribute( 'role', 'status' ); // What: Status Role Assertion. Why: The prompt has to be announced politely. How: This checks the region's role.
+	await expect( staLoc ).toContainText( 'already exists' );   // What: Merge Prompt Assertion. Why: The staged merge must reach the region that was in the page all along. How: This checks the region holds the prompt.
 
 
 } );
@@ -263,8 +263,8 @@ test( "a Today group header's merge status and name alert regions are in the pag
 test( "a Data tab conditional editor's name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Conditional Editor Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the first conditional's row, checks the region, then types another conditional's name and checks the region holds the message.
 
 
-	const conSecLoc = await odcCarFun( curPagObj );                                  // What: Conditional Section Locator. Why: The steps that act on a row work inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
-	const othNamStr = ( await reaStaFun( curPagObj ) )!.conditionals[ 1 ].name;      // What: Other Name String. Why: The typed name has to collide with a conditional that is already saved. How: This reads the second conditional's name from the saved state. // What: Non-Null Note. Why: The backup is loaded and saved before the card opens. How: The ! tells TypeScript the state exists.
+	const conSecLoc = await odcCarFun( curPagObj );                             // What: Conditional Section Locator. Why: The steps that act on a row work inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+	const othNamStr = ( await reaStaFun( curPagObj ) )!.conditionals[ 1 ].name; // What: Other Name String. Why: The typed name has to collide with a conditional that is already saved. How: This reads the second conditional's name from the saved state. // What: Non-Null Note. Why: The backup is loaded and saved before the card opens. How: The ! tells TypeScript the state exists.
 
 
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the alert region. How: This opens the first conditional's row.
@@ -295,8 +295,8 @@ test( "the picker form's new conditional name alert region is in the page and em
 	const othNamStr = ( await reaStaFun( curPagObj ) )!.conditionals[ 0 ].name; // What: Other Name String. Why: The typed name has to collide with a conditional that is already saved. How: This reads the first conditional's name from the saved state. // What: Non-Null Note. Why: The backup is loaded and saved before the tab opens. How: The ! tells TypeScript the state exists.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click();                                    // What: Form Open Call. Why: The editor lives in the open form. How: This presses the first "Add New Picker" tab.
-	await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click();                                      // What: Attach Switch Click. Why: The conditional rail opens from the attach switch. How: This turns the first conditional switch on.
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click();                                                 // What: Form Open Call. Why: The editor lives in the open form. How: This presses the first "Add New Picker" tab.
+	await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click();                                                   // What: Attach Switch Click. Why: The conditional rail opens from the attach switch. How: This turns the first conditional switch on.
 	await curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).getByRole( 'button', { name : 'Add New Conditional' } ).click(); // What: New Conditional Click. Why: The name field opens from the new-conditional pill. How: This presses it.
 
 
@@ -492,6 +492,7 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: The steps that act on a row work inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
+
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click();                                                // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first conditional's row.
 	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
@@ -587,6 +588,7 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 
 
 	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: The steps that act on a row work inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+
 
 
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
