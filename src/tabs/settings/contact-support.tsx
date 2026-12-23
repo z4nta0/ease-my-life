@@ -661,6 +661,7 @@ function ConSupCom () : React.JSX.Element {
 						</div>
 
 
+
 						<div className={ cssModObj.supDiaDiv }>{ /* What: Support Diagnostics Div Element. Why: The 2 read-only diagnostic fields need their own grouping, separate from the editable fields above. How: This wraps the app-version field and the browser field. */ }
 
 
@@ -670,6 +671,7 @@ function ConSupCom () : React.JSX.Element {
 							/>{ /* What: Diagnostic Field Component. Why: The app version needs its own labeled diagnostic row. How: This renders the fixed label "App version" and appVerStr. */ }
 
 
+
 							<DiaFieCom
 								labTexStr='Browser'
 								valTexStr={ broNamStr }
@@ -677,6 +679,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 						</div>
+
 
 
 						<p

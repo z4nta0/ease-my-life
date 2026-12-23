@@ -300,7 +300,14 @@ const fakInsFun = async ( curPagObj : Page, outStr : string ) : Promise< void > 
 	await curPagObj.evaluate( ( outValStr ) => { // What: Install Prompt Fire Call. Why: The app captures this event to power its own button. How: This builds the event with a prompt and a choice, and fires it on the window.
 
 
-		const insEveObj = Object.assign( new Event( 'beforeinstallprompt' ), { prompt : () => Promise.resolve(), userChoice : Promise.resolve( { outcome : outValStr, platform : 'web' } ) } ); // What: Install Event Object. Why: The app calls the event's prompt and reads its choice. How: This builds the event with both.
+		const insEveObj = Object.assign( new Event( 'beforeinstallprompt' ), { // What: Install Event Object. Why: The app calls the event's prompt and reads its choice. How: This builds the event with both.
+
+
+			prompt     : () => Promise.resolve(), // What: Prompt Function. Why: The app calls it to show the install offer. How: This resolves at once.
+			userChoice : Promise.resolve( { outcome : outValStr, platform : 'web' } ) // What: User Choice Promise. Why: The app reads the visitor's answer from it. How: This resolves with the given outcome on the web platform.
+
+
+		} );
 
 
 		window.dispatchEvent( insEveObj ); // What: Event Dispatch Call. Why: The app listens for the event on the window. How: This fires it.
@@ -350,9 +357,34 @@ const fakPerFun = async ( curPagObj : Page, graBoo : boolean ) : Promise< void >
 		let curGraBoo = false; // What: Current Granted Boolean. Why: The app reads the grant after asking for it. How: This starts false and takes the answer on the request.
 
 
-		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persisted', { configurable : true, value : () => Promise.resolve( curGraBoo ) } ); // What: Persisted Define Call. Why: The app reads whether persistence is granted through this call. How: This returns the flag.
+		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persisted', { // What: Persisted Define Call. Why: The app reads whether persistence is granted through this call. How: This returns the flag.
 
-		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persist', { configurable : true, value : () => { curGraBoo = graValBoo; return Promise.resolve( graValBoo ); } } ); // What: Persist Define Call. Why: The request answers itself. How: This sets the flag to the answer and resolves with it.
+
+			configurable : true, // What: Configurable Flag. Why: A later call must be able to redefine the property. How: This is true.
+			value        : () => Promise.resolve( curGraBoo ) // What: Persisted Value Function. Why: The app reads the grant through it. How: This resolves with the current flag.
+
+
+		} );
+
+		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persist', { // What: Persist Define Call. Why: The request answers itself. How: This sets the flag to the answer and resolves with it.
+
+
+			configurable : true, // What: Configurable Flag. Why: A later call must be able to redefine the property. How: This is true.
+
+			value : () => { // What: Persist Value Function. Why: The request answers itself. How: This sets the flag to the answer and resolves with it.
+
+
+				curGraBoo = graValBoo; // What: Flag Assignment. Why: The app reads the grant afterward. How: This stores the answer.
+
+
+
+				return Promise.resolve( graValBoo ); // What: Answer Return. Why: The app awaits the request. How: This resolves with the answer.
+
+
+			}
+
+
+		} );
 
 
 	}, graBoo );

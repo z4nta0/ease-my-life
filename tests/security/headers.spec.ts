@@ -191,7 +191,7 @@ test( 'the legal pages keep their own addresses, the well-known folder answers 4
 test( 'the service worker passes the well-known folder and text and XML files to the network instead of the app', () => { // What: Navigation Denylist Test. Why: The worker answers every page request with the app, so an installed visitor opening llms.txt, robots.txt, sitemap.xml, or a well-known address would see the app instead of the file. How: This reads the denylist out of the built dist/sw.js and checks it covers those addresses and leaves the app's own pages out.
 
 
-	const swoTexStr = readFileSync( SWO_FIL_STR, 'utf8' ); // What: Service Worker Text String. Why: The denylist is only proven once it's in the built worker. How: This reads the built worker.
+	const swoTexStr = readFileSync( SWO_FIL_STR, 'utf8' );        // What: Service Worker Text String. Why: The denylist is only proven once it's in the built worker. How: This reads the built worker.
 	const denMatArr = swoTexStr.match( /denylist:(\[[^\]]*\])/ ); // What: Denylist Match Array. Why: The built worker writes its navigation rule's denylist as an array of patterns. How: This captures that array's text.
 
 
@@ -199,11 +199,13 @@ test( 'the service worker passes the well-known folder and text and XML files to
 
 
 	const denPatArr = new Function( `return ${ denMatArr![ 1 ] };` )() as RegExp[]; // What: Denylist Pattern Array. Why: The patterns are checked against real addresses rather than compared as text. How: This evaluates the captured array of patterns. // What: Non-Null Note. Why: The assertion above fails the test when the match is missing. How: This reads the captured group it guarantees. // What: Type Assertion Note. Why: Evaluated code comes back untyped. How: The array holds only regular expressions.
+
+
 	const isaDenFun = ( adrStr : string ) => denPatArr.some( ( denPatReg ) => denPatReg.test( adrStr ) ); // What: Is-A Denied Function. Why: The worker's navigation rule tests a path against each pattern. How: This reports whether any pattern matches the address.
 
 
 	expect( [ '/llms.txt', '/robots.txt', '/sitemap.xml', '/.well-known/ard.json' ].map( isaDenFun ) ).toEqual( [ true, true, true, true ] ); // What: Passed Addresses Assertion. Why: These addresses should reach the network. How: This checks each is denied the app's fallback.
-	expect( [ '/', '/privacy', '/terms' ].map( isaDenFun ) ).toEqual( [ false, false, false ] );                                           // What: Kept Addresses Assertion. Why: The app's own pages should keep the offline fallback. How: This checks none is denied it.
+	expect( [ '/', '/privacy', '/terms' ].map( isaDenFun ) ).toEqual( [ false, false, false ] );                                              // What: Kept Addresses Assertion. Why: The app's own pages should keep the offline fallback. How: This checks none is denied it.
 
 
 } );

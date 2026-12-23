@@ -449,18 +449,20 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 	await curPagObj.evaluate( () => localStorage.removeItem( 'easemylife.signinemail' ) ); // What: Address Forget Call. Why: A link opened where it wasn't requested leaves the sign-in to finish in the page, which announces it, while a link finished at launch is part of loading the account. How: This removes the key the request stored.
 
-	await curPagObj.goto( linAdrStr );        // What: Link Open Call. Why: Opening the emailed link is what starts finishing the sign-in. How: This opens the app's address with the link's code.
+	await curPagObj.goto( linAdrStr ); // What: Link Open Call. Why: Opening the emailed link is what starts finishing the sign-in. How: This opens the app's address with the link's code.
+
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The finish form shows in the Account section on the Settings tab. How: This switches to it.
 
 
 	const finForLoc = curPagObj.locator( '[data-element-name-hook~="accFinFor"]' ); // What: Finish Form Locator. Why: The form asks for the address the link was sent to. How: This finds it by its hook.
 
 
-	await finForLoc.locator( 'input' ).fill( emaAdrStr );                                     // What: Address Fill Call. Why: The link finishes for the address it was sent to. How: This types it.
+	await finForLoc.locator( 'input' ).fill( emaAdrStr ); // What: Address Fill Call. Why: The link finishes for the address it was sent to. How: This types it.
+
 	await finForLoc.getByRole( 'button', { exact : true, name : 'Finish sign-in' } ).click(); // What: Finish Click Call. Why: This is the in-page sign-in under test. How: This clicks "Finish sign-in".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toBeVisible( { timeout : 30000 } ); // What: Signed-In Assertion. Why: The link must have signed the device in. How: This waits for the sign-out button.
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Signed in.' );                                      // What: Sign-In Announcement Assertion. Why: The account rows were replaced, and a screen reader user has to hear it. How: This expects the region's message.
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Signed in.' );                                    // What: Sign-In Announcement Assertion. Why: The account rows were replaced, and a screen reader user has to hear it. How: This expects the region's message.
 
 	// #endregion Link Sign-In Announcement
 
@@ -507,8 +509,10 @@ test( "the account section's error alert and status regions are in the page and 
 
 	// #region Sent Announcement
 
-	await creAccFun( emaAdrStr, false );                                                            // What: Account Create Call. Why: The link is sent to an address the emulator knows. How: This creates the account with no paid claim.
-	await curPagObj.locator( '[data-element-name-hook~="accEmaInp"]' ).fill( emaAdrStr );           // What: Address Fill Call. Why: The link is sent to the account's address. How: This types it.
+	await creAccFun( emaAdrStr, false ); // What: Account Create Call. Why: The link is sent to an address the emulator knows. How: This creates the account with no paid claim.
+
+	await curPagObj.locator( '[data-element-name-hook~="accEmaInp"]' ).fill( emaAdrStr ); // What: Address Fill Call. Why: The link is sent to the account's address. How: This types it.
+
 	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button' ).click(); // What: Send Click Call. Why: The link is requested on click. How: This clicks "Email me a link".
 
 	await expect( staLoc ).toHaveText( `Sign-in link sent to ${ emaAdrStr }.` ); // What: Sent Assertion. Why: The sentence must reach the region that was in the page all along. How: This checks the region holds it.
@@ -520,7 +524,8 @@ test( "the account section's error alert and status regions are in the page and 
 	// #region Failure Announcement
 
 	await curPagObj.goto( '/?apiKey=fake-api-key&lang=en&mode=signIn&oobCode=not-a-real-code' ); // What: Bad Link Open Call. Why: A link the server refuses is the failure to stage. How: This opens the app's address with a code the emulator never issued.
-	await selTabFun( curPagObj, 'settings' );                                                    // What: Tab Return Call. Why: The account section is on the Settings tab. How: This switches back to it.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The account section is on the Settings tab. How: This switches back to it.
 
 	await expect( aleLoc ).not.toBeEmpty(); // What: Failure Assertion. Why: The failure's sentence must reach the region that was in the page all along. How: This checks the region now holds text.
 

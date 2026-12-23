@@ -6,9 +6,9 @@
 import { expect } from '@playwright/test'; // What: Expect. Why: The pick helper waits for the send button to enable. How: This makes the assertion.
 
 
-import type { Locator   } from '@playwright/test';                 // What: Locator. Why: The card finder returns the card's locator. How: This types the returned card.
-import type { Page      } from '@playwright/test';                 // What: Page. Why: The card finder reads the page it looks on. How: This types its page parameter.
-import type { StaAppTyp } from '../../src/core/data-model.ts';     // What: State App Type. Why: The done count and the card finder read a saved state. How: This types it.
+import type { Locator   } from '@playwright/test';             // What: Locator. Why: The card finder returns the card's locator. How: This types the returned card.
+import type { Page      } from '@playwright/test';             // What: Page. Why: The card finder reads the page it looks on. How: This types its page parameter.
+import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: The done count and the card finder read a saved state. How: This types it.
 
 // #endregion Imports
 
