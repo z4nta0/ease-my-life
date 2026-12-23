@@ -26,6 +26,7 @@ import { PicAniCom    } from './previews.tsx';                      // What: Pic
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: The reduced-motion note needs to know whether the user prefers reduced motion. How: This is checked to start redMotBoo.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: The Daily Generator's run time falls back to the one default the seed owns. How: This reads DEF_RUN_STR from it.
 import { SegConCom    } from '../../ui/segmented-control.tsx';      // What: Segment Control Component. Why: The tab-bar-placement control is a 3-way exclusive choice, the exact shape this shared control renders. How: This renders the bottom/side/top options, driven by the persisted tabPlacement value.
 import { SET_HEL_ARR  } from '../../help/settings-catalog.tsx';     // What: Settings Help Array. Why: Help mode needs this tab's own catalog of tooltip targets. How: This is passed straight to HelOveCom.
 import { StyRadCom    } from './style-radio.tsx';                   // What: Style Radio Component. Why: Appearance's "Picker animation" and "Completion celebration" pickers share one radio list. How: This is rendered twice in TabSetCom's Appearance section.
@@ -142,7 +143,7 @@ const SET_SEC_ARR = [ // What: Settings Section Array. Why: This drives both the
 function forRunFun ( runTimStr : string ) : string {
 
 
-	const [ houValNum, minValNum ] = ( runTimStr || '04:00' ).split( ':' ).map( Number ); // What: Hour Value Number. Why: The raw "HH:MM" string must be split into numeric parts before it can be reformatted. How: This splits runTimStr (or the '04:00' default) on ':', maps both halves through Number, and keeps the first. // What: Minute Value Number. Why: The minutes are the second half. How: This keeps the second half.
+	const [ houValNum, minValNum ] = ( runTimStr || SED_NAM_OBJ.DEF_RUN_STR ).split( ':' ).map( Number ); // What: Hour Value Number. Why: The raw "HH:MM" string must be split into numeric parts before it can be reformatted. How: This splits runTimStr (or the default run time) on ':', maps both halves through Number, and keeps the first. // What: Minute Value Number. Why: The minutes are the second half. How: This keeps the second half.
 
 	const merSufStr = houValNum < 12 ? 'AM' : 'PM';               // What: Meridiem Suffix String. Why: A 12-hour label needs to say whether the hour is morning or afternoon/evening. How: This reads 'AM' for any hour before noon, 'PM' otherwise.
 	const houDisNum = houValNum % 12 === 0 ? 12 : houValNum % 12; // What: Hour Display Number. Why: A 24-hour hour of 0 or 12 must read as "12" on a 12-hour clock, never "0". How: This takes the 24-hour hour modulo 12, substituting 12 whenever that remainder is 0.
@@ -1097,7 +1098,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	const daiModStr = ( staAppObj.daily && staAppObj.daily.mode ) || 'auto';                     // What: Daily Mode String. Why: The Daily Generator section's own copy and controls all branch on whether the generator runs automatically or manually. How: This reads staAppObj.daily's own mode, defaulting to 'auto'.
 	const picAniStr = ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel';       // What: Pick Animation String. Why: The reveal style is read in several places and needs one fallback. How: This reads the saved pickAnim, defaulting to 'reel' when appearance or the style is missing.
-	const runTimStr = ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00';                 // What: Run Time String. Why: The run time is read in several places and needs one fallback. How: This reads the saved runTime, defaulting to '04:00' when daily or the time is missing.
+	const runTimStr = ( staAppObj.daily && staAppObj.daily.runTime ) || SED_NAM_OBJ.DEF_RUN_STR; // What: Run Time String. Why: The run time is read in several places and needs one fallback. How: This reads the saved runTime, defaulting to the seed's default run time when daily or the time is missing.
 	const tabPlaStr = ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom'; // What: Tab Placement String. Why: The tab-bar placement is read in several places and needs one fallback. How: This reads the saved tabPlacement, defaulting to 'bottom' when appearance or the placement is missing.
 
 

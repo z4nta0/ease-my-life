@@ -56,6 +56,7 @@ import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhy
 import { samIdeFun    } from '../../onboarding/reminder-tours.tsx'; // What: Sample Identifier Function. Why: A resumed reminder mini-tour needs the sample task its variant teaches with. How: This returns the sample task ID paired with a tour variant key.
 import { samVisFun    } from './group-entries.ts';                  // What: Sample Visible Function. Why: Whether a sample picker or task keeps its launcher card is one decision shared with the cards themselves. How: This filters the samples counted toward the ring and rail.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: The boundary math falls back to the one default run time the seed owns. How: This reads DEF_RUN_STR from it.
 import { staFreFun    } from './fresh-cue.ts';                      // What: Stage Fresh Function. Why: A just-checked row stages its brief fresh cue the same way in every list. How: This is called with the state setter, the row's ID, and the duration step the cue lasts.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Reminders due today, their anchor date, and their ring/rail eligibility are all computed through this shared namespace. How: This is called throughout for its reminder helpers, such as visTodFun.
 import { TOD_HEL_ARR  } from '../../help/today-catalog.tsx';        // What: Today Help Array. Why: Help mode needs this tab's own catalog of coach-mark targets. How: This is passed straight to HelOveCom.
@@ -3495,7 +3496,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 			const cheNowObj = new Date(); // What: Check Now Object. Why: The boundary math below needs "now" as a real Date. How: This is a fresh Date, read once.
 
-			const [ runHouNum, runMinNum ] = ( daiRcdObj.runTime || '04:00' ).split( ':' ).map( Number ); // What: Run Hour Number. Why: The boundary below is built from the configured run time's own hour and minute. How: This splits daiRcdObj.runTime (or its '04:00' default) on ':', parses both halves as numbers, and keeps the first. // What: Run Minute Number. Why: The boundary needs the minute too. How: This keeps the second half.
+			const [ runHouNum, runMinNum ] = ( daiRcdObj.runTime || SED_NAM_OBJ.DEF_RUN_STR ).split( ':' ).map( Number ); // What: Run Hour Number. Why: The boundary below is built from the configured run time's own hour and minute. How: This splits daiRcdObj.runTime (or its default run time) on ':', parses both halves as numbers, and keeps the first. // What: Run Minute Number. Why: The boundary needs the minute too. How: This keeps the second half.
 
 			const bouDatObj = new Date( cheNowObj ); // What: Boundary Date Object. Why: The most recent occurrence of the run time needs its own mutable Date to adjust below. How: This starts as a copy of cheNowObj.
 

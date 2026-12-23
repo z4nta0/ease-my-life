@@ -10,6 +10,7 @@ import { newIdeFun   } from './ids.ts';            // What: New Identifier Funct
 import { norGroFun   } from '../core/pickers.ts';  // What: Normalize Group Function. Why: A saved picker's group label is Title Cased on load. How: This is called from migStaFun without an existing-group list.
 import { norPicFun   } from '../core/pickers.ts';  // What: Normalize Picker Function. Why: A saved picker's display name is tidied on load. How: This is called from migStaFun.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The catch-all group name for a picker with no group is read from the pickers module. How: This is read as PIC_NAM_OBJ.OTH_GRO_STR where a missing group falls back.
+import { SED_NAM_OBJ } from './seed.ts';           // What: Seed Namespace Object. Why: The run-time backfill uses the one default run time the seed owns. How: This reads DEF_RUN_STR from it.
 import { TAS_NAM_OBJ } from '../core/tasks.ts';    // What: Tasks Namespace Object. Why: Stale one-time reminders are identified, and reminder options normalized, by the reminders engine rather than this file. How: This is called (isaStaFun/norOptFun) from migStaFun.
 
 
@@ -203,7 +204,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.daily && !curStaObj.daily.runTime ) curStaObj.daily.runTime = '04:00'; // What: Daily Run-Time Backfill. Why: The Daily Generator's own auto-run time was added later, defaulting to 4:00am. How: This backfills curStaObj.daily.runTime when curStaObj.daily exists but lacks one.
+	if ( curStaObj && curStaObj.daily && !curStaObj.daily.runTime ) curStaObj.daily.runTime = SED_NAM_OBJ.DEF_RUN_STR; // What: Daily Run-Time Backfill. Why: The Daily Generator's own auto-run time was added later, defaulting to 4:00am. How: This backfills curStaObj.daily.runTime when curStaObj.daily exists but lacks one.
 
 
 
