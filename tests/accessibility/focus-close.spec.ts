@@ -945,10 +945,8 @@ test( 'a Pickers tab pool row delete confirm hands focus to the next row', async
 
 	const pooDelLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Delete "]' );                                  // What: Pool Delete Locator. Why: Each row's delete button is named for its item. How: This finds every row's "Delete" button.
 	const pooConLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Pool Cancel Locator. Why: The confirm's "Cancel" is the control the round trip passes through. How: This finds it.
-
-	const firLabStr = ( await pooDelLoc.nth( 0 ).getAttribute( 'aria-label' ) )!; // What: First Label String. Why: The first row's own button is the one pressed. How: This reads its accessible name. // What: Non-Null Note. Why: Every row's button carries a label. How: The ! tells TypeScript the attribute exists.
-	const secLabStr = ( await pooDelLoc.nth( 1 ).getAttribute( 'aria-label' ) )!; // What: Second Label String. Why: Focus lands on the row that takes the first's place. How: This reads its accessible name. // What: Non-Null Note. Why: Every row's button carries a label. How: The ! tells TypeScript the attribute exists.
-
+	const firLabStr = ( await pooDelLoc.nth( 0 ).getAttribute( 'aria-label' ) )!;                                                            // What: First Label String. Why: The first row's own button is the one pressed. How: This reads its accessible name. // What: Non-Null Note. Why: Every row's button carries a label. How: The ! tells TypeScript the attribute exists.
+	const secLabStr = ( await pooDelLoc.nth( 1 ).getAttribute( 'aria-label' ) )!;                                                            // What: Second Label String. Why: Focus lands on the row that takes the first's place. How: This reads its accessible name. // What: Non-Null Note. Why: Every row's button carries a label. How: The ! tells TypeScript the attribute exists.
 
 
 	await conRotFun( curPagObj, curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ), pooConLoc ); // What: Confirm Round-Trip Call. Why: Backing out of the confirm must hand focus back to "Delete". How: This presses "Delete", then "Cancel", checking focus each time.
