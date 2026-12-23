@@ -479,7 +479,7 @@ test( "the account section's error alert and status regions are in the page and 
 	// #region Region Setup
 
 	const emaAdrStr = uniEmaFun( 'regions' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error but the expected 400, which its own filter below drops. How: This starts watching.
 
 
 	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
