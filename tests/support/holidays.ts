@@ -32,7 +32,8 @@ import type { HolStaTyp } from '../../src/core/data-model.ts'; // What: Holiday 
  * Columbus Day, and Thanksgiving are nth weekdays; Memorial Day is the last
  * Monday of May. A holiday whose key is in the saved disabled list is off.
  * Custom holidays fall on their exact date, never shifted and never
- * disabled, and a custom February 29 rolls to March 1 in a common year.
+ * disabled, and a custom February 29 falls on February 28, the month's last
+ * day, in a common year.
  *
  * Sections:
  *  - Constants
