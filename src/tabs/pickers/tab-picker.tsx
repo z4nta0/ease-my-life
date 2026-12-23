@@ -402,11 +402,9 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Created Picker Focus
 
-	const creFocRef = React.useRef( false ); // What: Created Focus Reference. Why: Focus should move to the new picker's heading only after a create closes the form, not after a cancel or a tab pick. How: This is set true by the create handler and cleared by the focus effect below.
-
+	const creFocRef = React.useRef( false );                            // What: Created Focus Reference. Why: Focus should move to the new picker's heading only after a create closes the form, not after a cancel or a tab pick. How: This is set true by the create handler and cleared by the focus effect below.
 	const addButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Add Button Reference. Why: Cancelling the create form must hand focus back to the "Add New Picker" button that opened it. How: This is attached to that button and holds it while the tab strip shows it.
-
-	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The create form's "Cancel" unmounts on close, and focus must land on a control that stays. How: This is called by the cancel step, naming the control that takes focus.
+	const reqFocFun = useFocHanFun();                                   // What: Request Focus Function. Why: The create form's "Cancel" unmounts on close, and focus must land on a control that stays. How: This is called by the cancel step, naming the control that takes focus.
 
 
 	React.useEffect( () => { // What: Created Picker Focus Effect. Why: The create form disappears on save, so focus must land on what replaces it instead of falling to the page. How: This focuses the new picker's heading once the form has closed after a create.
