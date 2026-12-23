@@ -816,6 +816,7 @@ function TouOveCom ( { children } : TvcProTyp ) : React.JSX.Element {
 
 			const leaEle = oveEle.cloneNode( true ) as HTMLDivElement; // What: Leaving Overlay Element. Why: The copy keeps the overlay's look for the fade. How: This deep copies the overlay, its spotlight position and card text included. // What: Type Assertion Note. Why: cloneNode returns a plain Node, while the copy of a div is a div. How: The as HTMLDivElement lets it be read as one.
 
+
 			leaEle.removeAttribute( 'aria-live' ); // What: Live Region Removal. Why: The copy must not announce the card's text a second time. How: This drops the live region attribute from the copy.
 
 			leaEle.setAttribute( 'aria-hidden', 'true' ); // What: Hidden Attribute. Why: The copy is only a picture and must stay out of the accessibility tree. How: This hides it from assistive technology.
@@ -833,6 +834,7 @@ function TouOveCom ( { children } : TvcProTyp ) : React.JSX.Element {
 
 
 			const remCopFun = () => leaEle.remove(); // What: Remove Copy Function. Why: The copy must go once its fade is over, however the end is noticed. How: This removes the copy from the page.
+
 
 			leaEle.addEventListener( 'animationend', remCopFun ); // What: Fade End Listener. Why: The copy is removed when its own fade ends, which still fires under reduced motion. How: This calls remCopFun on the animation's end event.
 
