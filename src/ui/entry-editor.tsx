@@ -10,7 +10,7 @@ import React     from 'react';                     // What: React. Why: This is 
 import { BooResCom   } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own Boost row.
 import { ButBasCom   } from './button.tsx';         // What: Button Base Component. Why: The blocked "Delete" control is a shared styled button. How: This is rendered as the disabled "Delete" inside the blocked-delete tip.
 import { CAD_NAM_OBJ } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the "Soonest"/"Latest" range in the picker's own unit (days, weeks, months, or years).
-import { ChrRowCom   } from './ease-rows.tsx';      // What: Charge Row Component. Why: An ease item's full-charge row, "Fill" or "Refill", is shared with the conditional controls. How: This is rendered once per direction, inside EntEdiCom's ease rows.
+import { ChrRowCom   } from './ease-rows.tsx';      // What: Charge Row Component. Why: An ease item's full-charge row, "Fill" or "Refill", is shared with the conditional controls. How: This is rendered once, inside EntEdiCom's ease rows, with its words picked by direction.
 import { EasRowCom   } from './ease-rows.tsx';      // What: Ease Row Component. Why: An ease item's "Soonest"/"Latest" bound rows are shared with the conditional controls. How: This is rendered once per ease bound, inside EntEdiCom's ease rows.
 import { EdiFooCom   } from './editor-footer.tsx';  // What: Editor Footer Component. Why: The item editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered at the bottom of EntEdiCom, with the item editor's own classes and blocked "Delete" tip.
 import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as the label of the InfTipCom built in eurTipEle.
@@ -397,38 +397,21 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-						{ picModStr === 'ease-up' && ( // What: Fill Row Visibility Check. Why: Only ease-up offers an instant-fill shortcut for its own charge. How: This renders the Fill row only while picModStr is 'ease-up'.
+						{ ( picModStr === 'ease-up' || isaDowBoo ) && ( // What: Charge Row Visibility Check. Why: Only the ease modes offer an instant-fill shortcut for their own charge. How: This renders the row only while picModStr is 'ease-up' or 'ease-down', with isaDowBoo choosing "Refill" over "Fill".
 
 
 							<ChrRowCom
+								key={ isaDowBoo ? 'down' : 'up' } // What: Charge Row Key. Why: A mode switch must remount the row, as when each direction had its own row. How: This is 'down' while isaDowBoo is true, and 'up' otherwise.
+
 								claModObj={ cssModObj }
 								isaDisBoo={ chrValNum >= thrValNum }
-								isaDowBoo={ false }
+								isaDowBoo={ isaDowBoo }
 								isaFulBoo={ chrValNum >= thrValNum }
-								labTexStr='Fill'
+								labTexStr={ isaDowBoo ? 'Refill' : 'Fill' } // What: Label Text String. Why: Ease-down reads "Refill" and ease-up reads "Fill". How: This picks the label by isaDowBoo.
 								subTexEle={ chrSubEle }
 
-								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: On Fill Action Function. Why: "Fill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
-							/> // What: Charge Row Component. Why: This is ease-up's Fill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
-
-
-						) }
-
-
-
-						{ picModStr === 'ease-down' && ( // What: Refill Row Visibility Check. Why: Only ease-down offers an instant-refill shortcut for its own charge. How: This renders the Refill row only while picModStr is 'ease-down'.
-
-
-							<ChrRowCom
-								claModObj={ cssModObj }
-								isaDisBoo={ chrValNum >= thrValNum }
-								isaDowBoo={ true }
-								isaFulBoo={ chrValNum >= thrValNum }
-								labTexStr='Refill'
-								subTexEle={ chrSubEle }
-
-								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: On Fill Action Function. Why: "Refill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
-							/> // What: Charge Row Component. Why: This is ease-down's Refill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
+								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: On Fill Action Function. Why: "Fill" or "Refill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
+							/> // What: Charge Row Component. Why: This is the Fill row under ease-up and the Refill row under ease-down. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
 						) }
