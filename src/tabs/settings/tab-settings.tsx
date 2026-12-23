@@ -1053,7 +1053,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 		actStoObj.daiTimFun( newTimStr ); // What: Run Time Save Call. Why: This is the actual persisted setting the Daily Generator reads to know when to run. How: This calls actStoObj.daiTimFun with newTimStr.
 
-
 		NOT_NAM_OBJ.askOncFun().then( () => perSetFun() ); // What: Ask Once Call. Why: This specific gesture is the one moment this app ever asks for notification permission unprompted. How: This calls NOT_NAM_OBJ.askOncFun, then perSetFun refreshes notPerStr and announces a changed answer once it resolves.
 
 
