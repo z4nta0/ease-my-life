@@ -1517,7 +1517,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line summary of the chosen weekdays, cross-faded via its own key. How: This lists every chosen day, or a prompt when none are chosen. */ }
 									{ ( draPicObj.daysOfWeek && draPicObj.daysOfWeek.length ) // What: Chosen Days Check. Why: The summary depends on whether any weekday is chosen. How: This picks one of the 2 phrases below based on daysOfWeek having entries.
 										? <>runs in the Daily Generator every <strong>{ dayLisFun( draPicObj.daysOfWeek ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is chosen, so the summary lists them in week order. How: This lists daysOfWeek through dayLisFun.
-										: 'pick at least one day' // What: No Days Phrase. Why: With no day chosen there is nothing to list, so the row prompts for one. How: This renders a fixed prompt.
+										: 'pick at least one day'                                                                       // What: No Days Phrase. Why: With no day chosen there is nothing to list, so the row prompts for one. How: This renders a fixed prompt.
 									}
 								</span>
 
