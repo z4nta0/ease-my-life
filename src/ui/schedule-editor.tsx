@@ -776,6 +776,8 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 			return { // What: Never Note Return. Why: The warning's children and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
 
 
+				nevBoo : true, // What: Never Boolean. Why: The paragraph turns red only for this warning. How: This is true for the never note.
+
 				chiEle : ( // What: Never Note Children. Why: This is the red dead-configuration warning's wording, shown only in kinValStr 'schedule'. How: This holds the warning label, the reason sentence, and the bolded word "never".
 
 
@@ -785,8 +787,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 					</>
 
 
-				),
-				nevBoo : true // What: Never Boolean. Why: The paragraph turns red only for this warning. How: This is true for the never note.
+				)
 
 
 			};
@@ -836,6 +837,8 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 		return { // What: Advisory Note Return. Why: The advisory's children and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
 
 
+			nevBoo : false, // What: Never Boolean. Why: The paragraph stays its calm color for an advisory. How: This is false for the advisory note.
+
 			chiEle : ( // What: Advisory Note Children. Why: This is the calm advisory shown for every non-dead mismatch, in whichever placement (settings or schedule) actually caused it. How: This renders bodTexEle followed by the next-appearance date when one is known.
 
 
@@ -844,8 +847,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 				</>
 
 
-			),
-			nevBoo : false // What: Never Boolean. Why: The paragraph stays its calm color for an advisory. How: This is false for the advisory note.
+			)
 
 
 		};

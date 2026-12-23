@@ -54,8 +54,8 @@ for ( const staRcdObj of SKI_STA_ARR ) { // What: Skip State Loop. Why: Every ta
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The first Tab press should meet the settled tab. How: This loads and settles it.
 
-
 		await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The walk should begin at the top, not at the control an earlier step clicked. How: This moves the Tab starting point there.
+
 
 
 		await skiLinFun( curPagObj ); // What: Skip Link Call. Why: The first Tab, the link's place on screen, and a plain click on it are checked the same way on every state. How: This walks the link.
