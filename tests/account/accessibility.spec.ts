@@ -10,18 +10,18 @@ import { freSigFun   } from '../support/account.ts';       // What: Fresh Sign-I
 import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The Account screens must be usable without a mouse, as the main suite checks. How: This walks the page with the Tab key and lists each problem.
 import { linNeeFun   } from '../support/account.ts';       // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
 import { linReqFun   } from '../support/account.ts';       // What: Link Request Function. Why: The link-sent state is reached by requesting a link. How: This sends one and leaves the page showing the state.
-import { manUrlFun   } from '../support/emulator.ts';      // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
+import { manUrlFun   } from '../support/emulator.ts';      // What: Manifest URL Function. Why: The choice's setup writes the cloud copy's manifest directly. How: This builds its REST address.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: A flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
-import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
+import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch Function. Why: The cloud copy is written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';       // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
 import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The Account screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
 import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
-import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
+import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: The signed-in screens are reached by signing in. How: This signs a device in with an emailed link.
 import { synWaiFun   } from '../support/account.ts';       // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
 import { tabTopFun   } from '../support/scripted.ts';      // What: Tab Top Function. Why: A click moves the Tab starting point, and the keyboard walk should begin at the top. How: This puts it back there.
-import { test        } from '@playwright/test';            // What: Test. Why: Each screen is its own test. How: This declares them.
+import { test        } from '@playwright/test';            // What: Test. Why: Each flow is its own test. How: This declares them.
 import { uniEmaFun   } from '../support/account.ts';       // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This lists each violation by rule and target.
 import { watErrFun   } from '../support/watch.ts';         // What: Watch Errors Function. Why: A screen fails on any page error. How: This collects them.

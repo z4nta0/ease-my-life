@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { expect      } from '@playwright/test';      // What: Expect. Why: Every tour asserts how it ended. How: This makes the assertions.
+import { expect      } from '@playwright/test';      // What: Expect. Why: The run asserts how the launcher and App Features tours ended and that no page errors were logged. How: This makes the assertions.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: Tours run on the suites' fixed day. How: This is that Chicago date.
 import { insClcFun   } from '../support/clock.ts';   // What: Install Clock Function. Why: Tours run on a fixed day. How: This installs the fake clock.
 import { SCA_WID_ARR } from '../support/app.ts';     // What: Scan Width Array. Why: The whole onboarding runs at a phone and a desktop width. How: This lists the two viewport widths.
