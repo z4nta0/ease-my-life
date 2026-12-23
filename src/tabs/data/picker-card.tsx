@@ -445,7 +445,6 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 				secOpeBoo={ secOpeBoo }
 
 				onCatButFun={ () => togSecFun( picCurObj.id ) }
-
 				onCatHeaFun={ ( cliEveObj ) => { // What: On Category Header Function. Why: Clicking anywhere on the header outside a real button toggles the card. How: This toggles the section unless it's a draft, the tour is guarding the header, or the click landed on a button.
 
 
