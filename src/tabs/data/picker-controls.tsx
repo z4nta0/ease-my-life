@@ -1607,37 +1607,20 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds this section as the ease-down one without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
 						data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds this section as the ease-up one without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
 						data-element-name-hook='easConDiv'
-					>{ /* What: Ease Config Div Element. Why: Help mode gives this section mode-specific copy ("Fill" vs. "Refill"), telling the two apart by its ease-up/ease-down state attributes. How: This wraps whichever of the 2 mode-specific rows below matches draPicObj.mode. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Ease Config Div Element. Why: Help mode gives this section mode-specific copy ("Fill" vs. "Refill"), telling the two apart by its ease-up/ease-down state attributes. How: This wraps the row below, which takes the wording of the picker's current ease mode. Its data-element-name-hook is read by help mode. */ }
 
 
-						{ draPicObj.mode === 'ease-up' && ( // What: Ease Up Check. Why: Only ease-up gets the "Fill" wording and action. How: This renders the Fill row only while draPicObj.mode is 'ease-up'.
-
-
-							<FilRowCom
-								butLabStr='Fill all'
-								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Fill all" has nothing left to do once every item is charged, or once a "Fill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
-								rowNamStr='Fill'
-								rowSumEle={ filSubEle }
-
-								onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Fill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
-							/> // What: Fill Row Component. Why: The "Fill" label, its live summary, and its bulk-charge button need their own row. How: This renders the row with filSubEle as its summary and the button disabled once nothing is left to charge.
-
-
-						) }
-
-
-
-						{ draPicObj.mode === 'ease-down' && ( // What: Ease Down Check. Why: Only ease-down gets the "Refill" wording and action. How: This renders the Refill row only while draPicObj.mode is 'ease-down'.
+						{ isaEasBoo && ( // What: Ease Check. Why: Only the ease modes get the "Fill" or "Refill" wording and action. How: This renders the row only while isaEasBoo is true, with isaDowBoo choosing "Refill" over "Fill".
 
 
 							<FilRowCom
-								butLabStr='Refill all'
-								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Refill all" has nothing left to do once every item is charged, or once a "Refill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
-								rowNamStr='Refill'
+								butLabStr={ isaDowBoo ? 'Refill all' : 'Fill all' } // What: Button Label String. Why: Ease-down reads "Refill all" and ease-up reads "Fill all". How: This picks the label by isaDowBoo.
+								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: The bulk-charge button has nothing left to do once every item is charged, or once one is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+								rowNamStr={ isaDowBoo ? 'Refill' : 'Fill' } // What: Row Name String. Why: Ease-down reads "Refill" and ease-up reads "Fill". How: This picks the name by isaDowBoo.
 								rowSumEle={ filSubEle }
 
-								onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Refill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
-							/> // What: Fill Row Component. Why: The "Refill" label, its live summary, and its bulk-charge button need their own row. How: This renders the row with filSubEle as its summary and the button disabled once nothing is left to charge.
+								onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: The bulk charge is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
+							/> // What: Fill Row Component. Why: The "Fill" or "Refill" label, its live summary, and its bulk-charge button need their own row. How: This renders the row with filSubEle as its summary and the button disabled once nothing is left to charge.
 
 
 						) }
