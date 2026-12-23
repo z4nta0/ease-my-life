@@ -48,6 +48,138 @@ type TodGroTyp = { entArr : TodRowTyp[], namStr : string }; // What: Today Group
 
 // #region Helpers
 
+// #region merOrdFun
+
+/**
+ * merOrdFun = Merge Order Function
+ *
+ * @summary
+ * Merges a reordered subset of present keys back into a fuller ordering
+ * that may also contain absent keys (groups or pickers with no entries
+ * today). The result lists the present keys once each, in their new
+ * order, with each absent key restored right after the nearest present
+ * key that preceded it in the fuller ordering (at the front when none
+ * did), in its original relative order.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param fulOrdArr - Full Order Array: The fuller, previously-saved
+ *                    ordering, which may hold keys that are absent from
+ *                    prsNewArr entirely.
+ * @param prsNewArr - Present New Array: The subset of keys that are present
+ *                    today, already in their new, just-dragged relative order.
+ *
+ * @returns A single merged ordering array combining both inputs, per the
+ *          rule described above.
+ * @see {@link resKeyArr}
+ *
+ * @example
+ * ```ts
+ * merOrdFun(fulOrdArr, prsNewArr) // => merged ordering array
+ * ```
+ *
+*/
+
+function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string[] | null | undefined ) : string[] {
+
+
+	// #region Dedupe Present Keys
+
+	const prsKeyArr = [];        // What: Present Key Array. Why: A synthetic day-off/charging ID could otherwise be reintroduced twice by prsNewArr; this collects each one only once. How: This is pushed to by the loop below, in first-seen order, which becomes the new order.
+	const seeKeySet = new Set(); // What: Seen Key Set. Why: The loop below needs a fast way to tell whether a key was already collected. How: This is checked and added to by that same loop.
+
+
+	for ( const curKeyStr of ( prsNewArr || [] ) ) { // What: Present Key Dedupe Loop. Why: prsNewArr may repeat a key; only its first occurrence should count. How: This walks every candidate key, skipping any already seen.
+
+
+		if ( seeKeySet.has( curKeyStr ) ) continue; // What: Already Seen Guard. Why: A repeated key must not be collected a second time. How: This skips straight to the next candidate once curKeyStr is already in seeKeySet.
+
+
+
+		seeKeySet.add( curKeyStr ); // What: Seen Key Record. Why: Every later occurrence of this same key must now read as a repeat. How: This adds curKeyStr to seeKeySet.
+
+		prsKeyArr.push( curKeyStr ); // What: Present Key Collect. Why: This key's own first-seen position is exactly where it belongs in the new order. How: This appends curKeyStr to prsKeyArr.
+
+
+	}
+
+	// #endregion Dedupe Present Keys
+
+
+
+	// #region Result Seed
+
+	const prsKeySet = new Set( prsKeyArr ); // What: Present Key Set. Why: The splice loop below needs a fast membership check against every present key. How: This wraps prsKeyArr in a Set.
+	const resKeyArr = prsKeyArr.slice();    // What: Result Key Array. Why: The final merged order starts as a copy of the present keys' own new order; absent keys are spliced back into this same array below. How: This copies prsKeyArr so the splices below never mutate prsKeyArr itself.
+
+	// #endregion Result Seed
+
+
+
+	// #region Splice Back Absent Keys
+
+	const fulDefArr = fulOrdArr || []; // What: Full Default Array. Why: The saved order may be null or undefined. How: This falls back to an empty array so the loop below always has something safe to iterate.
+	const offAncMap = new Map();       // What: Offset Anchor Map. Why: Several sibling absent keys can share the same preceding anchor, and each one must land right after the one before it, not all at the same spot. How: This tracks, per anchor, how many absent keys have already been spliced in after it.
+
+
+	for ( let curIndNum = 0; curIndNum < fulDefArr.length; curIndNum++ ) { // What: Full Order Walk Loop. Why: Every key in the previously-saved order needs a chance to be restored if it is not already present. How: This walks fulDefArr by index so bacIndNum below can look backward from the same position.
+
+
+		const basKeyStr = fulDefArr[ curIndNum ]; // What: Base Key String. Why: This is the specific saved-order key this iteration considers restoring. How: This reads fulDefArr at curIndNum.
+
+
+		if ( prsKeySet.has( basKeyStr ) || resKeyArr.includes( basKeyStr ) ) continue; // What: Already Placed Guard. Why: A present key was already collected above, and an absent key already spliced back in by an earlier iteration must not be duplicated. How: This skips basKeyStr once it is already accounted for either way.
+
+
+
+		let ancKeyStr = null; // What: Anchor Key String. Why: An absent key is restored relative to the nearest present key before it in the saved order, not an absolute index. How: This starts null (meaning "insert at the very front") and is set by the backward walk just below.
+
+
+		for ( let bacIndNum = curIndNum - 1; bacIndNum >= 0; bacIndNum-- ) { // What: Anchor Search Loop. Why: The nearest preceding present key is found by walking backward from this position. How: This walks bacIndNum down from curIndNum - 1 until a present key is found or the start is reached.
+
+
+			if ( !prsKeySet.has( fulDefArr[ bacIndNum ] ) ) continue; // What: Non-Present Skip Guard. Why: Only a present key can serve as an anchor. How: This keeps walking backward past any key that isn't in prsKeySet.
+
+
+
+			ancKeyStr = fulDefArr[ bacIndNum ]; // What: Anchor Key Assignment. Why: The nearest present predecessor has just been found. How: This records it into ancKeyStr.
+
+
+
+			break; // What: Anchor Search Break. Why: Only the nearest anchor matters, so the walk stops as soon as one is found. How: This exits the backward loop immediately.
+
+
+		}
+
+
+
+		const curOffNum = offAncMap.get( ancKeyStr ) || 0; // What: Current Offset Number. Why: A second sibling sharing the same anchor must land one slot further along than the first, not on top of it. How: This reads however many keys have already been spliced in after ancKeyStr so far, defaulting to 0.
+
+
+		if ( ancKeyStr === null ) resKeyArr.splice( curOffNum, 0, basKeyStr ); // What: Front Insert Branch. Why: No present key precedes this one at all, so it belongs at the very front (plus whatever offset its own siblings already claimed there). How: This splices basKeyStr into resKeyArr at index curOffNum.
+
+		else resKeyArr.splice( resKeyArr.indexOf( ancKeyStr ) + 1 + curOffNum, 0, basKeyStr ); // What: Anchored Insert Branch. Why: This key belongs right after its nearest present anchor, offset past any sibling already placed there. How: This splices basKeyStr into resKeyArr right after ancKeyStr's own current position plus curOffNum.
+
+
+
+		offAncMap.set( ancKeyStr, curOffNum + 1 ); // What: Offset Advance. Why: The next sibling sharing this same anchor must land one slot further along still. How: This overwrites offAncMap's own entry for ancKeyStr with curOffNum plus 1.
+
+
+	}
+
+	// #endregion Splice Back Absent Keys
+
+
+
+	return resKeyArr; // What: Merged Order Return. Why: The caller needs the final combined ordering. How: This returns the same array built by the dedupe and splice steps above.
+
+
+}
+
+// #endregion merOrdFun
+
+
+
 // #region samVisFun
 
 /**
@@ -373,138 +505,6 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 }
 
 // #endregion groEntFun
-
-
-
-// #region merOrdFun
-
-/**
- * merOrdFun = Merge Order Function
- *
- * @summary
- * Merges a reordered subset of present keys back into a fuller ordering
- * that may also contain absent keys (groups or pickers with no entries
- * today). The result lists the present keys once each, in their new
- * order, with each absent key restored right after the nearest present
- * key that preceded it in the fuller ordering (at the front when none
- * did), in its original relative order.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param fulOrdArr - Full Order Array: The fuller, previously-saved
- *                    ordering, which may hold keys that are absent from
- *                    prsNewArr entirely.
- * @param prsNewArr - Present New Array: The subset of keys that are present
- *                    today, already in their new, just-dragged relative order.
- *
- * @returns A single merged ordering array combining both inputs, per the
- *          rule described above.
- * @see {@link resKeyArr}
- *
- * @example
- * ```ts
- * merOrdFun(fulOrdArr, prsNewArr) // => merged ordering array
- * ```
- *
-*/
-
-function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string[] | null | undefined ) : string[] {
-
-
-	// #region Dedupe Present Keys
-
-	const prsKeyArr = [];        // What: Present Key Array. Why: A synthetic day-off/charging ID could otherwise be reintroduced twice by prsNewArr; this collects each one only once. How: This is pushed to by the loop below, in first-seen order, which becomes the new order.
-	const seeKeySet = new Set(); // What: Seen Key Set. Why: The loop below needs a fast way to tell whether a key was already collected. How: This is checked and added to by that same loop.
-
-
-	for ( const curKeyStr of ( prsNewArr || [] ) ) { // What: Present Key Dedupe Loop. Why: prsNewArr may repeat a key; only its first occurrence should count. How: This walks every candidate key, skipping any already seen.
-
-
-		if ( seeKeySet.has( curKeyStr ) ) continue; // What: Already Seen Guard. Why: A repeated key must not be collected a second time. How: This skips straight to the next candidate once curKeyStr is already in seeKeySet.
-
-
-
-		seeKeySet.add( curKeyStr ); // What: Seen Key Record. Why: Every later occurrence of this same key must now read as a repeat. How: This adds curKeyStr to seeKeySet.
-
-		prsKeyArr.push( curKeyStr ); // What: Present Key Collect. Why: This key's own first-seen position is exactly where it belongs in the new order. How: This appends curKeyStr to prsKeyArr.
-
-
-	}
-
-	// #endregion Dedupe Present Keys
-
-
-
-	// #region Result Seed
-
-	const prsKeySet = new Set( prsKeyArr ); // What: Present Key Set. Why: The splice loop below needs a fast membership check against every present key. How: This wraps prsKeyArr in a Set.
-	const resKeyArr = prsKeyArr.slice();    // What: Result Key Array. Why: The final merged order starts as a copy of the present keys' own new order; absent keys are spliced back into this same array below. How: This copies prsKeyArr so the splices below never mutate prsKeyArr itself.
-
-	// #endregion Result Seed
-
-
-
-	// #region Splice Back Absent Keys
-
-	const fulDefArr = fulOrdArr || []; // What: Full Default Array. Why: The saved order may be null or undefined. How: This falls back to an empty array so the loop below always has something safe to iterate.
-	const offAncMap = new Map();       // What: Offset Anchor Map. Why: Several sibling absent keys can share the same preceding anchor, and each one must land right after the one before it, not all at the same spot. How: This tracks, per anchor, how many absent keys have already been spliced in after it.
-
-
-	for ( let curIndNum = 0; curIndNum < fulDefArr.length; curIndNum++ ) { // What: Full Order Walk Loop. Why: Every key in the previously-saved order needs a chance to be restored if it is not already present. How: This walks fulDefArr by index so bacIndNum below can look backward from the same position.
-
-
-		const basKeyStr = fulDefArr[ curIndNum ]; // What: Base Key String. Why: This is the specific saved-order key this iteration considers restoring. How: This reads fulDefArr at curIndNum.
-
-
-		if ( prsKeySet.has( basKeyStr ) || resKeyArr.includes( basKeyStr ) ) continue; // What: Already Placed Guard. Why: A present key was already collected above, and an absent key already spliced back in by an earlier iteration must not be duplicated. How: This skips basKeyStr once it is already accounted for either way.
-
-
-
-		let ancKeyStr = null; // What: Anchor Key String. Why: An absent key is restored relative to the nearest present key before it in the saved order, not an absolute index. How: This starts null (meaning "insert at the very front") and is set by the backward walk just below.
-
-
-		for ( let bacIndNum = curIndNum - 1; bacIndNum >= 0; bacIndNum-- ) { // What: Anchor Search Loop. Why: The nearest preceding present key is found by walking backward from this position. How: This walks bacIndNum down from curIndNum - 1 until a present key is found or the start is reached.
-
-
-			if ( !prsKeySet.has( fulDefArr[ bacIndNum ] ) ) continue; // What: Non-Present Skip Guard. Why: Only a present key can serve as an anchor. How: This keeps walking backward past any key that isn't in prsKeySet.
-
-
-
-			ancKeyStr = fulDefArr[ bacIndNum ]; // What: Anchor Key Assignment. Why: The nearest present predecessor has just been found. How: This records it into ancKeyStr.
-
-
-
-			break; // What: Anchor Search Break. Why: Only the nearest anchor matters, so the walk stops as soon as one is found. How: This exits the backward loop immediately.
-
-
-		}
-
-
-
-		const curOffNum = offAncMap.get( ancKeyStr ) || 0; // What: Current Offset Number. Why: A second sibling sharing the same anchor must land one slot further along than the first, not on top of it. How: This reads however many keys have already been spliced in after ancKeyStr so far, defaulting to 0.
-
-
-		if ( ancKeyStr === null ) resKeyArr.splice( curOffNum, 0, basKeyStr ); // What: Front Insert Branch. Why: No present key precedes this one at all, so it belongs at the very front (plus whatever offset its own siblings already claimed there). How: This splices basKeyStr into resKeyArr at index curOffNum.
-
-		else resKeyArr.splice( resKeyArr.indexOf( ancKeyStr ) + 1 + curOffNum, 0, basKeyStr ); // What: Anchored Insert Branch. Why: This key belongs right after its nearest present anchor, offset past any sibling already placed there. How: This splices basKeyStr into resKeyArr right after ancKeyStr's own current position plus curOffNum.
-
-
-
-		offAncMap.set( ancKeyStr, curOffNum + 1 ); // What: Offset Advance. Why: The next sibling sharing this same anchor must land one slot further along still. How: This overwrites offAncMap's own entry for ancKeyStr with curOffNum plus 1.
-
-
-	}
-
-	// #endregion Splice Back Absent Keys
-
-
-
-	return resKeyArr; // What: Merged Order Return. Why: The caller needs the final combined ordering. How: This returns the same array built by the dedupe and splice steps above.
-
-
-}
-
-// #endregion merOrdFun
 
 // #endregion Helpers
 
