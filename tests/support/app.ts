@@ -255,8 +255,6 @@ const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : stri
 	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
 
-
-
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', iteNamArr ); // What: Item Add Call. Why: A new picker needs its items. How: This adds each in turn through the form's rows.
 
 	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker and its items. How: This clicks it.

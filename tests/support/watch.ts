@@ -47,8 +47,8 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Every watcher 
  * @summary
  * Starts recording, in the page, each class token added to an element
  * already in the page and each attribute set on one, from now on, into
- * window.__aniRcdArr. A later
- * seeAniFun call reads it. Calling it again clears the record.
+ * window.__aniRcdArr. A later seeAniFun call reads it. Calling it again
+ * clears the record.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
