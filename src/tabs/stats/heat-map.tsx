@@ -271,7 +271,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 				);
 
 
-			})() }
+			})()}
 
 
 
@@ -450,7 +450,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 						);
 
 
-					})() }
+					})()}
 
 
 				</React.Fragment>

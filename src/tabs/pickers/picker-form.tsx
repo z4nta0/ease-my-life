@@ -1764,7 +1764,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								return <React.Fragment>Up next, create items to be included in this picker’s list.</React.Fragment>; // What: Ready Return. Why: Neither field is missing, so the user is ready to advance to Step 2. How: This is the final fallback once every missing-field case above is ruled out.
 
 
-							} )() }
+							})()}
 
 
 						</div>

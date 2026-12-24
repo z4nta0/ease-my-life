@@ -1338,7 +1338,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 											: <>surfaces once a year, <strong>on { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? 1 ) - 1 ] } { ordSufFun( draPicObj.anchorDay ?? 1 ) }</strong>{ taiEndStr }</>;                                                     // What: Date Yearly Phrase. Why: A date anchor names its month and day, e.g. "June 15th". How: This reads anchorMonth and anchorDay.
 
 
-									} )() }
+									})()}
 
 
 								</span>

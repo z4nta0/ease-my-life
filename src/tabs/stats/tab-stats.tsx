@@ -3562,7 +3562,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						);
 
 
-					})() }
+					})()}
 
 
 

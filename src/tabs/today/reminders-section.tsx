@@ -1492,7 +1492,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 								);
 
 
-							} )() }
+							})()}
 
 
 						</ColDisCom>
