@@ -346,6 +346,7 @@ test( 'the link-sent and link-needs-address screens pass the accessibility check
 	const errMesArr = watErrFun( curPagObj );   // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
+
 	// #region Link Sent Screen
 
 	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
