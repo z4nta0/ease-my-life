@@ -627,8 +627,8 @@ function defRadFun () : ShaRadTyp {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param tarDomEle - Target DOM Element: The single
- *                    matched element to read a radius from.
+ * @param tarDomEle - Target DOM Element: The single matched element to read a
+ *                    radius from.
  * @param padWidNum - Padding Width Number: The padded box's own width, used to
  *                    scale a percentage radius.
  * @param padHeiNum - Padding Height Number: The padded box's own height, used
