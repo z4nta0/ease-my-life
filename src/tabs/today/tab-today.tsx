@@ -5024,7 +5024,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 														<ColDisCom
 															open={ actEdiStr === `item:${ entRcdObj.eid }` && !!curIteObj }
-
 															trgEleFun={ trgMapObj.getFun( `edi:${ entRcdObj.eid }` ) } // What: Trigger Element Function. Why: A closing editor holding focus hands it to the button that opened it. How: This looks up this entry's Edit button in the trigger map.
 														>{ /* What: Collapse Disclosure Component. Why: This row's own inline editor should only mount while it is actually open and a real item still exists to edit. How: This wraps the editor wrapper div below. */ }
 

@@ -524,6 +524,7 @@ const opeDisFun = async ( disButLoc : Locator ) : Promise< void > => { // What: 
 		if ( await disButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await disButLoc.click(); // What: Disclosure Open Call. Why: Only a closed part needs opening. How: This clicks the button when it reads closed.
 
 
+
 		await expect( disButLoc, 'part reads expanded' ).toHaveAttribute( 'aria-expanded', 'true', { timeout : 3000 } ); // What: Expanded Assertion. Why: The part is open once its button says so. How: This waits up to 3 seconds for aria-expanded to read true, so a click that did nothing is retried rather than waited on.
 
 
