@@ -401,16 +401,15 @@ const claDriFun = ( dayCouNum : number, maxDayNum : number ) : number => dayDriF
  * Converts an ease drift value into the whole number of days it takes to cross
  * the threshold, at least 1, treating a missing or zero drift as 1. The
  * threshold is the picker's or conditional's own, defaulting to the shared
- * THR_VAL_NUM. Ease
- * cadence is per item, since a fridge clean and a counter wipe want different
- * rhythms, so each item carries its own drift band { easeMin, easeMax }, asked
- * as two human questions: the soonest days (least time before it can come up)
- * and the latest days (most time before it must). The engine rolls each item a
- * target day count between threshold/easeMax days, the soonest, and
- * threshold/easeMin days, the latest, and moves it by a fixed step across the
- * threshold in that many cycles (see rolSteFun); the gap between the two
- * answers is the randomness. The drift values stay the source of truth on each
- * item, and dayDriFun is the inverse.
+ * THR_VAL_NUM. Ease cadence is per item, since a fridge clean and a counter
+ * wipe want different rhythms, so each item carries its own drift band
+ * { easeMin, easeMax }, asked as two human questions: the soonest days (least
+ * time before it can come up) and the latest days (most time before it must).
+ * The engine rolls each item a target day count between threshold/easeMax
+ * days, the soonest, and threshold/easeMin days, the latest, and moves it by a
+ * fixed step across the threshold in that many cycles (see rolSteFun); the gap
+ * between the two answers is the randomness. The drift values stay the source
+ * of truth on each item, and dayDriFun is the inverse.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

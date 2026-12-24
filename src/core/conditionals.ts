@@ -34,18 +34,17 @@ import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Ty
  * percent, weighted draws from oddsPct (ten to ninety percent, by
  * ten); its day-off card is purely informational, completing it
  * changes no conditional state at all. The value family (ease-up,
- * ease-down, dynamic) is completion-driven instead: value only
- * advances on the first completion of an item from a dependent picker
- * each day. Ease-up climbs value to threshold, which triggers on the
- * next generate; completing its card resets it (value 0, triggered
- * false). Ease-down starts triggered (value at threshold), shows its
- * card daily, and each card completion discharges value by the ease
- * amount until it empties (triggered false); this is one-shot, since a
- * dependent then runs until its own first completion refills value
- * back to threshold. Dynamic rolls a coin flip at generate time like
- * weighted, but its own odds climb by ten points on every day's first
- * dependent completion (a miss makes tomorrow likelier); a completed
- * card resets it, same as ease-up.
+ * ease-down, dynamic) is completion-driven instead: value only advances on the
+ * first completion of an item from a dependent picker each day. Ease-up climbs
+ * value to threshold, which triggers on the next generate; completing its card
+ * resets it (value 0, triggered false). Ease-down starts triggered (value at
+ * threshold), shows its card daily, and each card completion discharges value
+ * by the ease amount until it empties (triggered false); this is one-shot,
+ * since a dependent then runs until its own first completion refills value
+ * back to threshold. Dynamic rolls a coin flip at generate time like weighted,
+ * but its own odds climb by ten points on every day's first dependent
+ * completion (a miss makes tomorrow likelier); a completed card resets it,
+ * same as ease-up.
  *
  * The exported CON_NAM_OBJ namespace object's property names match the names
  * of the internal implementations they map to.

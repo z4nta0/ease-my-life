@@ -7,13 +7,13 @@
  * @summary
  * Styles for HelOveCom's modOveDiv overlay. The overlay is a fixed
  * full-screen layer that ignores the pointer except on its badges: one SVG
- * dim layer whose mask punches a hole for every
- * highlighted target, an outlined spot drawn over each hole, and a small "i"
- * badge per target that opens its tip. The spot is only an outline, with no
- * box-shadow spread, since the mask already dims everything outside the holes
- * and a shadow per spot would darken every other hole. Each spot's own
- * border-radius is set inline to match what it outlines, so the rule here is
- * only the fallback. An open badge keys off data-badge-open-active.
+ * dim layer whose mask punches a hole for every highlighted target, an
+ * outlined spot drawn over each hole, and a small "i" badge per target that
+ * opens its tip. The spot is only an outline, with no box-shadow spread, since
+ * the mask already dims everything outside the holes and a shadow per spot
+ * would darken every other hole. Each spot's own border-radius is set inline
+ * to match what it outlines, so the rule here is only the fallback. An open
+ * badge keys off data-badge-open-active.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

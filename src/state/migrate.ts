@@ -361,11 +361,10 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 * The Data tab's main sections (Conditionals, Reminders, each
 	 * picker card) all default collapsed and are read via `=== false`
 	 * for expanded, so no seeding is normally needed (see
-	 * togColFun's own defColBoo argument). But
-	 * values saved by the old, inverted picker-card flag must be
-	 * dropped once, so those cards don't load pre-expanded under the
-	 * new polarity; the __collapseDefaultsV2 flag guards this so it
-	 * only ever strips old values one time.
+	 * togColFun's own defColBoo argument). But values saved by the old,
+	 * inverted picker-card flag must be dropped once, so those cards don't
+	 * load pre-expanded under the new polarity; the __collapseDefaultsV2 flag
+	 * guards this so it only ever strips old values one time.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

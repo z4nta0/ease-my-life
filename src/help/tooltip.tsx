@@ -49,20 +49,19 @@ import type { HelRecTyp } from './geometry.ts';     // What: Help Rect Type. Why
  * Where the open tip should sit relative to the target it describes, using
  * the "prefer below, flip above if it would clip, clamp horizontally"
  * approach. Both axes are target-relative (the badge only marks where to
- * click), except that a column
- * group member's above placement anchors to its badge (badAncNum), since that
- * badge sits well above the member's own rect: vertically it clears the
- * target's own rect so a big target cannot have "below" still land inside its
- * own box; horizontally the arrow centers on the target's own midpoint, and
- * the tip box is what shifts left/right off that centerpoint to stay clear of
- * the viewport edge. alwBelBoo skips the "prefer below, flip above" choice
- * entirely, for a target spanning nearly the whole viewport itself, where
- * "above" has essentially zero room no matter what. Otherwise this prefers
- * below whenever the full content fits there, and only prefers above when
- * above genuinely has more room than below, never unconditionally either way;
- * a hardcoded preference either way was the actual bug this replaced, since it
- * could either overflow the content back through the target or starve the
- * tip's own scrollable window to almost nothing.
+ * click), except that a column group member's above placement anchors to its
+ * badge (badAncNum), since that badge sits well above the member's own rect:
+ * vertically it clears the target's own rect so a big target cannot have
+ * "below" still land inside its own box; horizontally the arrow centers on the
+ * target's own midpoint, and the tip box is what shifts left/right off that
+ * centerpoint to stay clear of the viewport edge. alwBelBoo skips the "prefer
+ * below, flip above" choice entirely, for a target spanning nearly the whole
+ * viewport itself, where "above" has essentially zero room no matter what.
+ * Otherwise this prefers below whenever the full content fits there, and only
+ * prefers above when above genuinely has more room than below, never
+ * unconditionally either way; a hardcoded preference either way was the actual
+ * bug this replaced, since it could either overflow the content back through
+ * the target or starve the tip's own scrollable window to almost nothing.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -179,14 +178,14 @@ type HtcProTyp = { isaCloBoo : boolean, onLeaEndFun : ( aniEveObj : React.Animat
  * One tip, positioned once its own size is known: it renders off-screen,
  * measures itself after mount, then places itself. tipIteObj.mtwBoo (set by
  * a tip with long copy, such as the nav tip) sizes the tip to
- * tarRecObj.tipWidNum instead of the usual fixed
- * width, applied as an inline style so it already wins by the time offsetWidth
- * first measures it. tipIteObj.scrBoo caps the tip to whatever vertical room
- * plaTipFun found and scrolls internally past that instead of overflowing the
- * viewport; it is applied to an inner wrapper rather than the outer .helTipDiv
- * box itself, since overflow:auto on the outer box would clip its own arrow,
- * which is deliberately positioned outside the box's own normal content area
- * to poke out and point at the target.
+ * tarRecObj.tipWidNum instead of the usual fixed width, applied as an inline
+ * style so it already wins by the time offsetWidth first measures it.
+ * tipIteObj.scrBoo caps the tip to whatever vertical room plaTipFun found and
+ * scrolls internally past that instead of overflowing the viewport; it is
+ * applied to an inner wrapper rather than the outer .helTipDiv box itself,
+ * since overflow:auto on the outer box would clip its own arrow, which is
+ * deliberately positioned outside the box's own normal content area to poke
+ * out and point at the target.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

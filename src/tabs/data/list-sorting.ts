@@ -106,15 +106,14 @@ const SOR_SHA_OBJ = { // What: Sort Shared Object. Why: More than one Data tab l
  * freEdiFun = Freeze Edited Function
  *
  * @summary
- * Keeps whichever row is currently open for editing from jumping
- * around a live sort: a brand-new row (still being named for the first
- * time, id === newIdeStr) pins to the very top, matching where its own
- * "Add to X" button sits, rather than wherever its still-default values
- * would otherwise sort it; an existing row being edited freezes at
- * whatever index it already occupied when editing began, instead of
- * chasing its live-typed values through the sort. froRowRef is a ref
- * owned by the caller, persisted across renders for as long as
- * opeIdeStr stays the same.
+ * Keeps whichever row is currently open for editing from jumping around a live
+ * sort: a brand-new row (still being named for the first time, id ===
+ * newIdeStr) pins to the very top, matching where its own "Add to X" button
+ * sits, rather than wherever its still-default values would otherwise sort it;
+ * an existing row being edited freezes at whatever index it already occupied
+ * when editing began, instead of chasing its live-typed values through the
+ * sort. froRowRef is a ref owned by the caller, persisted across renders for
+ * as long as opeIdeStr stays the same.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -212,10 +211,10 @@ function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : s
  * direction and the bottom for the reverse, rather than being forced
  * into a fake value. ranNum/oddNum/booNum are different: null on a row
  * means the field is irrelevant to that row's own mode, so those always
- * sort to the bottom in either direction, rather than flipping to the
- * top on a reverse sort the way a genuinely missing value would. Ties
- * always fall back to name (A-Z); a reverse sort only flips the primary
- * field's comparison, never that tie-break.
+ * sort to the bottom in either direction, rather than flipping to the top on a
+ * reverse sort the way a genuinely missing value would. Ties always fall back
+ * to name (A-Z); a reverse sort only flips the primary field's comparison,
+ * never that tie-break.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

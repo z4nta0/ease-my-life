@@ -23,10 +23,9 @@ import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Li
  * WCAG 2.2 A and AA plus axe's best-practice rules, in whichever engine the
  * project runs, every test in parallel, since each opens its own page. A
  * state passes only with zero violations, and each failure names its rule,
- * its impact, and the elements it found. Anything axe can't
- * decide on its own (its "incomplete" results, such as text over an image)
- * can't fail the run, so it's printed and attached to the test as needing
- * review by hand.
+ * its impact, and the elements it found. Anything axe can't decide on its own
+ * (its "incomplete" results, such as text over an image) can't fail the run,
+ * so it's printed and attached to the test as needing review by hand.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

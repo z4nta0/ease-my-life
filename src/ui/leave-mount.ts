@@ -14,9 +14,9 @@ import React from 'react'; // What: React. Why: useLeaMouFun is built on React's
  *
  * @summary
  * The shared leave for a pop-up that mounts only while it has a value to show
- * (a banner, say). useLeaMouFun keeps the last value mounted
- * after the real one clears, so the pop-up can play its own leave animation,
- * and unmounts it once that animation ends.
+ * (a banner, say). useLeaMouFun keeps the last value mounted after the real
+ * one clears, so the pop-up can play its own leave animation, and unmounts it
+ * once that animation ends.
  *
  * Sections:
  *  - Hooks

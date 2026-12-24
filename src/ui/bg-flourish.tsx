@@ -504,17 +504,17 @@ function plaGriFun ( colCouNum : number, rowCouNum : number ) : { colIndNum : nu
  * genSidFun = Generate Side Function
  *
  * @summary
- * Generates one gutter's worth of placed, styled glyph data. Column
- * index 0 is innermost (against the content edge); the last column is
- * the roughly-half-width one meant to visually bleed off the edge of the
- * viewport. Its band width is whatever's actually left over after
- * fitting its full columns (a column that only just fits is left out), not a
- * fixed half-COL_WID_NUM, which (since gutter width rarely divides evenly
- * by COL_WID_NUM) would usually end up short of the true gutter edge and
- * leave a strip of dead space beyond it, defeating the bleed entirely.
- * Anchoring flush against the real edge instead means a glyph's own rendered
- * width can exceed that leftover band and does the bleeding on its own;
- * .appConMai's own overflow-x: hidden clips whatever crosses its edge.
+ * Generates one gutter's worth of placed, styled glyph data. Column index 0 is
+ * innermost (against the content edge); the last column is the
+ * roughly-half-width one meant to visually bleed off the edge of the viewport.
+ * Its band width is whatever's actually left over after fitting its full
+ * columns (a column that only just fits is left out), not a fixed
+ * half-COL_WID_NUM, which (since gutter width rarely divides evenly by
+ * COL_WID_NUM) would usually end up short of the true gutter edge and leave a
+ * strip of dead space beyond it, defeating the bleed entirely. Anchoring flush
+ * against the real edge instead means a glyph's own rendered width can exceed
+ * that leftover band and does the bleeding on its own; .appConMai's own
+ * overflow-x: hidden clips whatever crosses its edge.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

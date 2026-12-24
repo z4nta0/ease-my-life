@@ -52,16 +52,16 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
  * controls, such as a Today card, are read hovered too. Each kind of element
  * with a state that switches on and off, such as the current tab, is flipped
  * off, on, and off again by its attribute, and has to look different and ease
- * each change both ways. A control that waits above the
- * screen until it's focused, the skip link, is focused before it's hovered,
- * and on the plain tab states and the legal pages the probe fails when it
- * isn't found. A control whose click changes nothing, such as the current
- * tab, may stay still on hover, per the user's decision of 2026-11-18. The
- * legal pages, /privacy and /terms, are probed the same way, at a desktop
- * width. Under reduced motion every change stays but switches at once. Real
- * clicks are blocked during the checks, so a press doesn't run a control's
- * click action. The snapshot and comparison helpers live in
- * tests/support/feedback.ts. Adapted from TechGeek.support's own.
+ * each change both ways. A control that waits above the screen until it's
+ * focused, the skip link, is focused before it's hovered, and on the plain tab
+ * states and the legal pages the probe fails when it isn't found. A control
+ * whose click changes nothing, such as the current tab, may stay still on
+ * hover, per the user's decision of 2026-11-18. The legal pages, /privacy and
+ * /terms, are probed the same way, at a desktop width. Under reduced motion
+ * every change stays but switches at once. Real clicks are blocked during the
+ * checks, so a press doesn't run a control's click action. The snapshot and
+ * comparison helpers live in tests/support/feedback.ts. Adapted from
+ * TechGeek.support's own.
  *
  * Sections:
  *  - Constants
@@ -1501,13 +1501,13 @@ async function resSnaFun ( curPagObj : Page, hanCurObj : ElementHandle< Element 
  * of a filter rail marked still (data-rail-still-active) unless the pill
  * carries data-pill-live-active, whose click still changes something, and
  * so may a card whose tutorial is blocked (a data-*-blocked-active attribute),
- * whose click returns at once. A control
- * that is disabled through aria-disabled or a data-*-disabled-active
- * attribute, such as an info tip trigger standing in
- * for a disabled button, may skip both looks; one that only holds a disabled
- * control doesn't. A hover card that isn't a control and whose cursor isn't
- * the pointer, such as an open row's header, may skip the hover look too.
- * Passed to Playwright's evaluate, so it can't read anything from this file.
+ * whose click returns at once. A control that is disabled through
+ * aria-disabled or a data-*-disabled-active attribute, such as an info tip
+ * trigger standing in for a disabled button, may skip both looks; one that
+ * only holds a disabled control doesn't. A hover card that isn't a control and
+ * whose cursor isn't the pointer, such as an open row's header, may skip the
+ * hover look too. Passed to Playwright's evaluate, so it can't read anything
+ * from this file.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

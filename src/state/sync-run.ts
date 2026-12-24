@@ -1233,9 +1233,8 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	 * and waits up to ten seconds for one in progress to finish, so nothing
 	 * uploads the copy again between the deletion and the sign-out, and
 	 * syncing stays blocked until the caller wipes the device and the app
-	 * reloads. If the deletion
-	 * or the sign-out fails, it reports that, so the caller wipes nothing and
-	 * the person can try again with nothing lost.
+	 * reloads. If the deletion or the sign-out fails, it reports that, so the
+	 * caller wipes nothing and the person can try again with nothing lost.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

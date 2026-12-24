@@ -144,8 +144,8 @@ let datConObj : IDBDatabase | null = null;     // What: Database Connection Obje
  * in for history that was simply never read, not real evidence that
  * history is actually empty. Writing that artefact back as-is would
  * erase the real log still sitting in IDB. This is exactly how an
- * export taken right after a fallback boot once came out with no
- * history in it at all.
+ * export taken right after a fallback boot once came out with no history in it
+ * at all.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1316,10 +1316,9 @@ async function reaPerFun () : Promise< RawSavTyp > {
  * opaque cached responses by roughly 7 MB each, and Firefox returned a
  * usage figure three orders of magnitude above both its own site-data
  * figure and the real bytes (1,838 MB reported against 1.3 MB actual).
- * Presenting that to a user as "used"
- * would read as a bug in the app, so this measures what was actually
- * written instead, keeping estimate() only for headroom, where an
- * enforced approximation is the right input.
+ * Presenting that to a user as "used" would read as a bug in the app, so this
+ * measures what was actually written instead, keeping estimate() only for
+ * headroom, where an enforced approximation is the right input.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

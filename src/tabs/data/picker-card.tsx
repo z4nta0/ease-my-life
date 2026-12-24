@@ -366,9 +366,9 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 	 * keeCloFun = Keep Close Function
 	 *
 	 * @summary
-	 * Commits the open row's draft, then closes the row only
-	 * when the given item is still the open one, so a close
-	 * arriving after another row opened leaves that row alone.
+	 * Commits the open row's draft, then closes the row only when the given
+	 * item is still the open one, so a close arriving after another row opened
+	 * leaves that row alone.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

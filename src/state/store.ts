@@ -441,11 +441,11 @@ const iteKeyFun = ( picIdeStr : string ) : string => picIdeStr + ':items'; // Wh
  *
  * @summary
  * Synchronous by design: STG_NAM_OBJ.iniStoFun() has already resolved before
- * React mounts (see the boot gate in main.tsx), so the loaded
- * state is sitting in memory and no component had to become async. The
- * localStorage read is kept for the case where the cache holds nothing. A
- * brand-new user (nothing stored anywhere) starts from
- * SED_NAM_OBJ.buiCleFun() and is met by onboarding.
+ * React mounts (see the boot gate in main.tsx), so the loaded state is sitting
+ * in memory and no component had to become async. The localStorage read is
+ * kept for the case where the cache holds nothing. A brand-new user (nothing
+ * stored anywhere) starts from SED_NAM_OBJ.buiCleFun() and is met by
+ * onboarding.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -886,10 +886,10 @@ function wriStaFun ( curStaObj : StaAppTyp ) : void {
  * result. Persisting the state is delegated to storage.ts, and the state
  * carries a long pick log, so the write is scheduled during idle time and
  * coalesced across rapid updates, then flushed synchronously on hide/
- * unload/unmount. Returns [state, actions],
- * where actions is a useMemo'd object of state-transition functions;
- * every key of that object, and every top-level field of state itself,
- * is part of the app's state API and must never be renamed.
+ * unload/unmount. Returns [state, actions], where actions is a useMemo'd
+ * object of state-transition functions; every key of that object, and every
+ * top-level field of state itself, is part of the app's state API and must
+ * never be renamed.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -2860,11 +2860,11 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @summary
 		 * Resolves (or un-resolves) one mini-tour checklist item (see
 		 * onboarding-checklist.ts). patValObj is {status:'finished'|
-		 * 'skipped'|'cancelled'} to resolve it, or null to
-		 * uncheck it back to pending (redo). Never touches the underlying
-		 * sample picker/task; resolution is tracked here only, which is
-		 * exactly what makes unchecking free. It also sets
-		 * generateScrollPending the moment reaGenFun flips from false to true.
+		 * 'skipped'|'cancelled'} to resolve it, or null to uncheck it back to
+		 * pending (redo). Never touches the underlying sample picker/task;
+		 * resolution is tracked here only, which is exactly what makes
+		 * unchecking free. It also sets generateScrollPending the moment
+		 * reaGenFun flips from false to true.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *

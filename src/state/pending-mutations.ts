@@ -331,13 +331,13 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
  * @summary
  * Resolves the conditional consequences of toggling one Today entry
  * done/undone. A day-off card entry (kind:'dayoff') drives its own
- * conditional's carFulFun (ease-up/dynamic reset, ease-down
- * discharge) with an undo snapshot in _cardPrev. A dependent picker
- * entry (whose own picker.conditionalId is set) advances its
- * conditional's own value on the first dependent completion of the day
- * (the 0-to-1 count edge), and reverts when the count returns to 0,
- * with an undo snapshot in _chargePrev. _cardPrev/_chargePrev are real
- * persisted fields on the conditional, not local bookkeeping.
+ * conditional's carFulFun (ease-up/dynamic reset, ease-down discharge) with an
+ * undo snapshot in _cardPrev. A dependent picker entry (whose own
+ * picker.conditionalId is set) advances its conditional's own value on the
+ * first dependent completion of the day (the 0-to-1 count edge), and reverts
+ * when the count returns to 0, with an undo snapshot in _chargePrev.
+ * _cardPrev/_chargePrev are real persisted fields on the conditional, not
+ * local bookkeeping.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

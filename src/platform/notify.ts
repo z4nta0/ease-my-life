@@ -25,12 +25,11 @@ import { waiWorFun   } from './worker-ready.ts';        // What: Wait Worker Fun
  *
  * Deliberate constraints: the click handler this module attaches focuses the
  * existing window and closes the notification, never triggering a second
- * generation. It stays silent
- * whenever the app is already visible and focused, since a notification for a
- * page the user is already looking at is pure noise. It fires at most once per
- * local day, tracked in localStorage so a reload can't re-notify. Permission
- * is asked for only by askOncFun and reqPerFun, and nothing here asks for it
- * on load.
+ * generation. It stays silent whenever the app is already visible and focused,
+ * since a notification for a page the user is already looking at is pure
+ * noise. It fires at most once per local day, tracked in localStorage so a
+ * reload can't re-notify. Permission is asked for only by askOncFun and
+ * reqPerFun, and nothing here asks for it on load.
  *
  * Sections:
  *  - Types

@@ -9,10 +9,10 @@
  * wrapper around whichever picker or form is showing, such as the Show filter
  * row with its picker tab strip. The page header is styled by the shared page
  * header's own module, and the Group and Type rows draw their rails from the
- * shared filter rail's own module. Its states key
- * off presence-only data attributes or the aria attributes its elements carry,
- * such as a selected picker tab's data-tab-select-active, and the root reads
- * --tab-tou-pad, which the body sets while a tour runs.
+ * shared filter rail's own module. Its states key off presence-only data
+ * attributes or the aria attributes its elements carry, such as a selected
+ * picker tab's data-tab-select-active, and the root reads --tab-tou-pad, which
+ * the body sets while a tour runs.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

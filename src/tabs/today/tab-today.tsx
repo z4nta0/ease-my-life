@@ -892,10 +892,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * named after anything the user could "already have"), just whether
 	 * it's still unresolved. Kept separate from shoCheBoo since shoCheBoo
 	 * also drives the closing Generate card's entire real side-effect
-	 * chain (see the genResBoo effect further below); reusing
-	 * it here would risk resurrecting that "auto-generate a fresh list"
-	 * flow, which has nothing to run against a second time (the user
-	 * already has a real list).
+	 * chain (see the genResBoo effect further below); reusing it here would
+	 * risk resurrecting that "auto-generate a fresh list" flow, which has
+	 * nothing to run against a second time (the user already has a real list).
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -3950,17 +3949,16 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * block:'center' cutting it off behind them.
 	 *
 	 * Driven off staAppObj.onboarding.generateScrollPending (set in
-	 * store.ts's setCarFun the instant onbReaBoo flips false to
-	 * true), not a local "did I see it flip" ref: the last checklist item
-	 * is very often resolved from a mini-tour or Page Tour running on a
-	 * different tab, which unmounts this whole component for the tour's
-	 * duration. A ref would miss that transition entirely (it only
-	 * compares against whatever onbReaBoo already is on this fresh mount,
-	 * never having seen the false state at all) and the scroll would
-	 * silently never fire, confirmed via the user's own repro: skipping a
-	 * tutorial from its own opening modal (still on Today, this component
-	 * never unmounts) scrolled correctly, but skipping from any later
-	 * step (which had already navigated away) didn't.
+	 * store.ts's setCarFun the instant onbReaBoo flips false to true), not a
+	 * local "did I see it flip" ref: the last checklist item is very often
+	 * resolved from a mini-tour or Page Tour running on a different tab, which
+	 * unmounts this whole component for the tour's duration. A ref would miss
+	 * that transition entirely (it only compares against whatever onbReaBoo
+	 * already is on this fresh mount, never having seen the false state at
+	 * all) and the scroll would silently never fire, confirmed via the user's
+	 * own repro: skipping a tutorial from its own opening modal (still on
+	 * Today, this component never unmounts) scrolled correctly, but skipping
+	 * from any later step (which had already navigated away) didn't.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

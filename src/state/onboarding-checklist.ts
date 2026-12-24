@@ -129,10 +129,9 @@ const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full
  *
  * @summary
  * Looks up one checklist item's own resolution entry, { status }, in
- * state.onboarding.checklist. A truthy result means the
- * item is resolved in any of the 3 ways (finished, skipped, or
- * cancelled); null means it is still open. Tolerates a save with no
- * onboarding state at all.
+ * state.onboarding.checklist. A truthy result means the item is resolved in
+ * any of the 3 ways (finished, skipped, or cancelled); null means it is still
+ * open. Tolerates a save with no onboarding state at all.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -251,8 +250,8 @@ function othRmnFun ( appStaObj : StaAppTyp ) : number { return CHE_IDE_ARR.filte
  *
  * Counts hidden ones too: a picker created while the mini-tour
  * checklist is still up stays hidden only until the closing Generate
- * step (see tab-today.tsx's genResBoo effect), at which
- * point it becomes exactly the real data this is asking about.
+ * step (see tab-today.tsx's genResBoo effect), at which point it becomes
+ * exactly the real data this is asking about.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

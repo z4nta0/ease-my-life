@@ -223,9 +223,9 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
  * which finTarFun's own width/height check filters out) on 'side' tab-bar
  * placement's narrow/drawer breakpoint, so this naturally shows up
  * only there without needing its own placement check the way
- * NAV_HEL_OBJ's absStr does. This gets its own separate item
- * (not folded into NAV_HEL_OBJ) since it is a single real button with
- * a single description, not one of the 5 nav tabs.
+ * NAV_HEL_OBJ's absStr does. This gets its own separate item (not folded into
+ * NAV_HEL_OBJ) since it is a single real button with a single description, not
+ * one of the 5 nav tabs.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
