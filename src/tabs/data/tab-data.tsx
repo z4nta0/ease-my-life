@@ -952,8 +952,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		canFocRef.current = false; // What: Cancel Flag Clear. Why: The focus move happens once per close. How: This resets the flag.
-
-		savFocRef.current = null; // What: Save Flag Clear. Why: The focus move happens once per close. How: This clears the saved picker's ID.
+		savFocRef.current = null;  // What: Save Flag Clear. Why: The focus move happens once per close. How: This clears the saved picker's ID.
 
 
 		firTarFun( // What: Close Focus Lookup. Why: Each control that could replace the draft may be hidden by a filter, so the lookup walks them in order. How: This tries the new card's header button (after a save only), "Create Picker", the chosen Show tab, the chosen Type pill, then the nearest control found earlier, and the first drawn one takes focus below.
