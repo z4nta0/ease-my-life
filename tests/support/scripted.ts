@@ -95,10 +95,10 @@ async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
 
 
 
-			const labIdeStr = fieCurEle.getAttribute( 'aria-labelledby' ) || '';                                                                 // What: Label Identifier String. Why: A field can be named by another element's text. How: This reads the attribute, or an empty string.
-			const labTexStr = ( fieCurEle.getAttribute( 'aria-label' ) || '' ).trim();                                                           // What: Label Text String. Why: A field can carry its own accessible name. How: This reads the aria-label, trimmed.
-			const namEleArr = labIdeStr.split( ' ' ).map( ( curIdeStr ) => document.getElementById( curIdeStr ) );                               // What: Name Element Array. Why: Each ID in aria-labelledby points at one element whose text names the field. How: This looks each one up.
-			const visLabArr = Array.from( fieCurEle.labels || [] ).filter( ( labCurEle ) => ( labCurEle.textContent || '' ).trim() );            // What: Visible Label Array. Why: A label element tied to the field names it. How: This keeps the field's labels that hold text.
+			const labIdeStr = fieCurEle.getAttribute( 'aria-labelledby' ) || '';                                                      // What: Label Identifier String. Why: A field can be named by another element's text. How: This reads the attribute, or an empty string.
+			const labTexStr = ( fieCurEle.getAttribute( 'aria-label' ) || '' ).trim();                                                // What: Label Text String. Why: A field can carry its own accessible name. How: This reads the aria-label, trimmed.
+			const namEleArr = labIdeStr.split( ' ' ).map( ( curIdeStr ) => document.getElementById( curIdeStr ) );                    // What: Name Element Array. Why: Each ID in aria-labelledby points at one element whose text names the field. How: This looks each one up.
+			const visLabArr = Array.from( fieCurEle.labels || [] ).filter( ( labCurEle ) => ( labCurEle.textContent || '' ).trim() ); // What: Visible Label Array. Why: A label element tied to the field names it. How: This keeps the field's labels that hold text.
 
 			const ariLabBoo = !!labTexStr;                                                                // What: Aria Label Boolean. Why: A field can carry its own accessible name. How: This is true when the aria-label holds text.
 			const namLabBoo = namEleArr.some( ( namCurEle ) => ( namCurEle?.textContent || '' ).trim() ); // What: Named Label Boolean. Why: A field can be named by the elements aria-labelledby points at. How: This is true when any of them holds text.
