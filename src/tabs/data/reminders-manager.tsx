@@ -677,7 +677,6 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const trgMapObj = useTrgMapFun();                                                      // What: Trigger Map Object. Why: The Controls disclosure and each row hand focus back to the control that opened them when they close. How: This keeps those controls by key for the disclosures' own lookups.
 
 
-
 	useInsRepFun( opeIdeStr, preOpeRef, setInsIdeStr ); // What: Insert Replay Hook Call. Why: Whichever reminder's own editor just closed should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position. How: This stages the previously-open reminder's own ID as insIdeStr through the shared row effect.
 
 
