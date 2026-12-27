@@ -778,8 +778,6 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 														annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 
-
-
 														finRowFun( () => delActObj.delIteFun( rmvIdeStr ) ); // What: Row Finish Call. Why: The row's own collapse animation must finish before the item is removed. How: This calls finRowFun with a function that calls delIteFun.
 
 
