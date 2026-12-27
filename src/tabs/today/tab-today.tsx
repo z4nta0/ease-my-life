@@ -4187,6 +4187,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
+	const parAnyBoo = parIteArr.length > 0;     // What: Particle Any Boolean. Why: With no particles there is nothing to draw. How: This checks parIteArr.
+	const styConBoo = celStyStr === 'confetti'; // What: Style Confetti Boolean. Why: The confetti style draws particles. How: This checks the celebration style.
+	const stySpaBoo = celStyStr === 'sparkle';  // What: Style Sparkle Boolean. Why: The sparkle style draws particles. How: This checks the celebration style.
+
+	const celShoBoo = celRecObj && parAnyBoo && ( styConBoo || stySpaBoo ); // What: Celebration Show Boolean. Why: The overlay needs a measured rect and particles in a particle style. How: This combines the rect with the three checks.
+
+
+
 	return (
 
 
@@ -4682,7 +4690,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					>{ /* What: Today Groups Div Element. Why: This is the content column holding the groups, reserving extra top space while a tour coach card asks for it. How: This renders the celebration overlay portal, the group blocks, the App Features section, the onboarding cards, and the footer. */ }
 
 
-						{ celRecObj && parIteArr.length > 0 && ( celStyStr === 'confetti' || celStyStr === 'sparkle' ) && createPortal( // What: Celebration Portal Call. Why: The particle overlay must escape the fading tab wrapper (see the comment just below). How: This renders the overlay into document.body, only while a particle style has particles and a measured rect.
+						{ celShoBoo && createPortal( // What: Celebration Portal Call. Why: The particle overlay must escape the fading tab wrapper (see the comment just below). How: This renders the overlay into document.body, only while a particle style has particles and a measured rect.
 
 
 							// #region Celebration Portal Placement
