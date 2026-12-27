@@ -610,10 +610,8 @@ test( 'a deleted account sends the visitor back to sign in', async ( { page : cu
 
 	// #region Signed In Setup
 
-	const emaAdrStr = uniEmaFun( 'revoked' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow tolerates the expected sign-in failure only through its own filter below. How: This starts watching.
-
-
+	const emaAdrStr = uniEmaFun( 'revoked' );                  // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );                  // What: Error Message Array. Why: The flow tolerates the expected sign-in failure only through its own filter below. How: This starts watching.
 	const uidValStr = await creUplFun( curPagObj, emaAdrStr ); // What: Signed-In Upload Call. Why: Only a paid account syncs, and the device needs a live session to lose. How: This creates the paid account, writes the backup, opens the app, signs in, waits for the sync, and keeps the account's ID for the deletion.
 
 	// #endregion Signed In Setup
@@ -647,10 +645,8 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	// #region Cloud Copy Setup
 
-	const emaAdrStr = uniEmaFun( 'wipe' );    // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
-
-
+	const emaAdrStr = uniEmaFun( 'wipe' );                     // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );                  // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 	const uidValStr = await creUplFun( curPagObj, emaAdrStr ); // What: Cloud Copy Upload Call. Why: Only a signed-in paid device has a cloud copy, it must exist before it's deleted, and the copy is checked by the account's ID. How: This creates the paid account, writes the backup, opens the app, signs in, and waits for the upload.
 	const manUrlStr = manUrlFun( uidValStr );                  // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
