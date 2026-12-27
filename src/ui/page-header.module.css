@@ -226,8 +226,6 @@
 
 
 
-/* #region pagSubPar */
-
 .pagSubPar { /* What: Page Sub Paragraph. Why: The intro explains the page under its title, and sits a little below the title row. How: This sets it muted with a capped line length and a top margin of the p01 vertical spacing step. */
 
 
@@ -244,8 +242,6 @@
 
 
 }
-
-/* #endregion pagSubPar */
 
 /* #endregion pagHeaHed */
 
