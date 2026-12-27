@@ -137,10 +137,10 @@ test( 'the content security policy allows only the app and its named sync servic
 
 
 			const aloHosBoo = ALO_HOS_ARR.some( ( aloHosStr ) => souCurStr === `https://${ aloHosStr }` || souCurStr.startsWith( `https://${ aloHosStr }/` ) ); // What: Allowed Host Boolean. Why: The named sync hosts are allowed. How: This matches the source against each host and its paths.
-			const inlSouBoo = souCurStr === "'unsafe-inline'";                                                                                                  // What: Inline Source Boolean. Why: Inline code is allowed for styles alone. How: This checks for the keyword.
-			const nonSouBoo = souCurStr === "'none'";                                                                                                           // What: None Source Boolean. Why: Allowing nothing is always safe. How: This checks for the keyword.
-			const selSouBoo = souCurStr === "'self'";                                                                                                           // What: Self Source Boolean. Why: The app's own origin is allowed. How: This checks for the keyword.
-			const styDirBoo = dirNamStr === 'style-src';                                                                                                        // What: Style Directive Boolean. Why: Only style-src may carry inline code. How: This checks the directive name.
+			const inlSouBoo = souCurStr === "'unsafe-inline'"; // What: Inline Source Boolean. Why: Inline code is allowed for styles alone. How: This checks for the keyword.
+			const nonSouBoo = souCurStr === "'none'";          // What: None Source Boolean. Why: Allowing nothing is always safe. How: This checks for the keyword.
+			const selSouBoo = souCurStr === "'self'";          // What: Self Source Boolean. Why: The app's own origin is allowed. How: This checks for the keyword.
+			const styDirBoo = dirNamStr === 'style-src';       // What: Style Directive Boolean. Why: Only style-src may carry inline code. How: This checks the directive name.
 
 			const aloSouBoo = selSouBoo || nonSouBoo || ( inlSouBoo && styDirBoo ) || aloHosBoo; // What: Allowed Source Boolean. Why: Any one of these makes a source acceptable. How: This combines them.
 
