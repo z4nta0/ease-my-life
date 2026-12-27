@@ -364,6 +364,7 @@ const fakPerFun = async ( curPagObj : Page, graBoo : boolean ) : Promise< void >
 
 		} );
 
+
 		Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persist', { // What: Persist Define Call. Why: The request answers itself. How: This sets the flag to the answer and resolves with it.
 
 
