@@ -384,6 +384,19 @@
 
 
 }
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Date Inline Input. Why: Someone who asked for less motion shouldn't see the focus border fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.datInlInp { /* What: Still Date Inline Input. Why: The focus border color should simply switch. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
 
 .datLinBut,
 .datInlInp { /* What: Date Link Button And Inline Input. Why: The link and the input swap on click, and the swap should ease instead of snapping. How: This plays a short fade-and-settle from their left edge each time either mounts. */
@@ -402,13 +415,6 @@
 
 
 		animation : none;
-
-
-	}
-	.datInlInp { /* What: Still Date Inline Input. Why: The focus border color should simply switch. How: This turns its transition off. */
-
-
-		transition : none;
 
 
 	}
