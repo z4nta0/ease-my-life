@@ -1380,7 +1380,6 @@ async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boo
 		const hitCurEle = document.elementFromPoint( hanRecObj.left + hanRecObj.width / 2, hanRecObj.top + hanRecObj.height / 2 ); // What: Hit Current Element. Why: The pointer lands on whatever is topmost. How: This reads the element at the center.
 
 
-
 		if ( hanRecObj.bottom <= 0 ) return true; // What: Above Screen Guard. Why: The skip link waits above the screen until it's focused. How: This counts it as reachable.
 
 
