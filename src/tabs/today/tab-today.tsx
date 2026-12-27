@@ -5044,7 +5044,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 																		onDelIteFun={ () => { // What: On Delete Item Function. Why: A deleted item's row goes, and its editor's focused "Delete" goes with it, so focus must land on a control that stays. How: This asks for the next row's Edit button, else the previous row's, else the Edit Mode opener, then deletes the item.
 
 
-																			const entIndNum = curGroObj.entArr.findIndex( ( rowObj ) => rowObj.entRcdObj.eid === entRcdObj.eid ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
+																			const entIndNum = curGroObj.entArr.findIndex( ( curRowObj ) => curRowObj.entRcdObj.eid === entRcdObj.eid ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
 
 
 																			reqFocFun( firTarFun( trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum + 1 ]?.entRcdObj.eid }` ), trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum - 1 ]?.entRcdObj.eid }` ), ediOpeFun ) ); // What: Focus Request Call. Why: Focus would fall to the page once the deleted row goes. How: This names the next row's Edit button first, the previous row's second, and the Edit Mode opener last.
