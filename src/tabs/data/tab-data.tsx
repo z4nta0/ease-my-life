@@ -1033,8 +1033,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		].sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ); // What: Entry Sort Call. Why: The boxes list alphabetically by name. How: This sorts the combined entries with localeCompare.
 
-
-
 		const defFilBoo = filGroStr === 'all' && filTypStr === 'all'; // What: Default Filter Boolean. Why: "All" is pinned first whenever the Group and Type filters are both at their defaults, or (see below) when the entries left still number 2 or more. How: This checks both filGroStr and filTypStr are 'all'.
 
 
