@@ -1664,7 +1664,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => { // What: On Click Handler. Why: This is the close confirm click, and backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+								onClick={ () => { // What: On Click. Why: This is the close confirm click, and backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
 
 
 									reqFocFun( delButRef ); // What: Focus Request Call. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef.
@@ -1681,7 +1681,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								kinValStr='danger'
 								sizValStr='sm'
 
-								onClick={ () => { // What: On Click Handler. Why: Deleting the picker ends this Controls, so its unmount must not commit the draft. How: This marks the close handled, then deletes through onReqDelFun.
+								onClick={ () => { // What: On Click. Why: Deleting the picker ends this Controls, so its unmount must not commit the draft. How: This marks the close handled, then deletes through onReqDelFun.
 
 
 									hanCloRef.current = true; // What: Handled Close Mark. Why: A deleted picker's draft must never be committed. How: This flips hanCloRef.
@@ -1717,7 +1717,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => { // What: On Click Handler. Why: Cancelling a brand-new draft discards it, so the unmount that follows must not commit anything. How: This marks the close handled, then calls onCanNewFun.
+								onClick={ () => { // What: On Click. Why: Cancelling a brand-new draft discards it, so the unmount that follows must not commit anything. How: This marks the close handled, then calls onCanNewFun.
 
 
 									hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a discarded draft. How: This flips hanCloRef.
@@ -1739,7 +1739,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									kinValStr='primary'
 									sizValStr='sm'
 
-									onClick={ fooDisBoo ? undefined : fooActFun } // What: On Click Handler. Why: The primary footer button only acts while it's enabled. How: This is undefined while fooDisBoo, otherwise fooActFun.
+									onClick={ fooDisBoo ? undefined : fooActFun } // What: On Click. Why: The primary footer button only acts while it's enabled. How: This is undefined while fooDisBoo, otherwise fooActFun.
 								>{ fooLabStr }</ButBasCom>{ /* What: Button Base Component. Why: This is the new-draft footer's own primary action, reading "Add Items" or "Save" depending on progress. How: This calls fooActFun, disabled until its current step's prerequisites are met. */ }
 
 
@@ -1769,7 +1769,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							kinValStr='danger'
 							sizValStr='sm'
 
-							onClick={ () => { // What: On Click Handler. Why: This is the open confirm click, and the "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
+							onClick={ () => { // What: On Click. Why: This is the open confirm click, and the "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
 
 
 								reqFocFun( conCanRef ); // What: Focus Request Call. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef.

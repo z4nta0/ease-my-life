@@ -1334,7 +1334,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => aftExiFun( () => { // What: On Click Handler. Why: "Done" plays the buttons' exit before clearing the pick. How: This runs aftExiFun with a reset of the phase and the result.
+								onClick={ () => aftExiFun( () => { // What: On Click. Why: "Done" plays the buttons' exit before clearing the pick. How: This runs aftExiFun with a reset of the phase and the result.
 
 
 									setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.

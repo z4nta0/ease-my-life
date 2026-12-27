@@ -1438,7 +1438,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 														kinValStr='primary'
 														sizValStr='sm'
 
-														onClick={ () => { // What: On Click Handler. Why: Confirming the skip needs to close the prompt and stage the same collapse-then-skip sequence "Delete" uses. How: This closes skiIdeStr, then either skips immediately (reduced motion) or defers it behind the collapse-out animation.
+														onClick={ () => { // What: On Click. Why: Confirming the skip needs to close the prompt and stage the same collapse-then-skip sequence "Delete" uses. How: This closes skiIdeStr, then either skips immediately (reduced motion) or defers it behind the collapse-out animation.
 
 
 															setSkiIdeStr( null ); // What: Skip Confirm Close Call. Why: The confirm prompt has now been answered, so it must close. How: This clears skiIdeStr back to null.

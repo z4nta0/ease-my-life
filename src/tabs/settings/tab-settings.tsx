@@ -1658,7 +1658,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='secondary'
 											sizValStr='sm'
 
-											onClick={ () => { // What: On Click Handler. Why: A grant or a block removes this button, so the focus effect above needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
+											onClick={ () => { // What: On Click. Why: A grant or a block removes this button, so the focus effect above needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
 
 
 												cliKeyRef.current = 'ena'; // What: Click Key Mark. Why: A grant or a block removes this button, so the focus effect above needs to know it was the one pressed. How: This marks the press in cliKeyRef.
@@ -1872,7 +1872,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									kinValStr='secondary'
 									sizValStr='sm'
 
-									onClick={ () => { if ( TIP_URL_STR ) window.open( TIP_URL_STR, '_blank', 'noopener,noreferrer' ); } } // What: On Click Handler. Why: The Ko-fi tip page is a separate site, and leaving the app for it would lose the user's place. How: This opens TIP_URL_STR in a new tab, cut off from this page, only while it is set.
+									onClick={ () => { if ( TIP_URL_STR ) window.open( TIP_URL_STR, '_blank', 'noopener,noreferrer' ); } } // What: On Click. Why: The Ko-fi tip page is a separate site, and leaving the app for it would lose the user's place. How: This opens TIP_URL_STR in a new tab, cut off from this page, only while it is set.
 								>{ TIP_URL_STR ? <>Buy Me a Coffee<span data-new-tab-note> (opens Ko-fi in a new tab)</span></> : 'Coming Soon' }</ButBasCom>{ /* What: Button Base Component. Why: This opens the Ko-fi tip page, or stands in disabled while a build has none. How: This reads "Buy Me a Coffee" while TIP_URL_STR is set, and "Coming Soon" otherwise. Its data-element-name-hook is read by the test suites. */ }
 
 
@@ -1905,7 +1905,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									kinValStr='secondary'
 									sizValStr='sm'
 
-									onClick={ () => { // What: On Click Handler. Why: Replaying the tour needs to start from the Today tab with the onboarding flags reset. How: This navigates home, then resets (and, for an established account, self-heals) the onboarding flags.
+									onClick={ () => { // What: On Click. Why: Replaying the tour needs to start from the Today tab with the onboarding flags reset. How: This navigates home, then resets (and, for an established account, self-heals) the onboarding flags.
 
 
 										if ( onNavHomFun ) onNavHomFun(); // What: Navigate Home Call. Why: The Welcome Tour's own anchors only exist on the Today tab. How: This calls onNavHomFun, if provided, before touching any onboarding flags below.

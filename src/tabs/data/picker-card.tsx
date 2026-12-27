@@ -498,7 +498,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						aria-pressed={ !!allVacBoo }
 						title='Active toggle for all items in this picker'
 
-						onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: The vacation button sits inside the clickable header, so it must act alone. How: This stops propagation, then toggles every item's vacation.
+						onClick={ ( cliEveObj ) => { // What: On Click. Why: The vacation button sits inside the clickable header, so it must act alone. How: This stops propagation, then toggles every item's vacation.
 
 
 							cliEveObj.stopPropagation(); // What: Propagation Stop Call. Why: The click must not also toggle the card header underneath. How: This stops cliEveObj from bubbling.

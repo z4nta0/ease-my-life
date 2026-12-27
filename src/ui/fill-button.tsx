@@ -118,7 +118,7 @@ function FilButCom ( { isaDisBoo, labTexStr, onFilActFun } : FbcProTyp ) : React
 			sizValStr='sm'
 
 			onAnimationEnd={ () => setSpiAniBoo( false ) } // What: On Animation End Handler. Why: The spin is a self-ending CSS animation that must be re-armable for the next click. How: This clears the spinning flag once the animation finishes.
-			onClick={ () => { // What: On Click Handler. Why: A disabled FilButCom must be fully inert, and clicking a live one should spin the icon (unless reduced motion) before performing the real action. How: This guards on disabled, conditionally starts the spin, then calls the caller's own onFilActFun.
+			onClick={ () => { // What: On Click. Why: A disabled FilButCom must be fully inert, and clicking a live one should spin the icon (unless reduced motion) before performing the real action. How: This guards on disabled, conditionally starts the spin, then calls the caller's own onFilActFun.
 
 
 				if ( isaDisBoo ) return; // What: Disabled Guard. Why: A disabled button must not spin or fire its own action at all. How: This bails out before touching spiAniBoo or calling onFilActFun.

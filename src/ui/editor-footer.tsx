@@ -137,7 +137,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 						kinValStr='ghost'
 						sizValStr='sm'
 
-						onClick={ () => { // What: On Click Handler. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+						onClick={ () => { // What: On Click. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
 
 
 							reqFocFun( delButRef ); // What: Focus Request Call. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef.
@@ -197,7 +197,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 					kinValStr='danger'
 					sizValStr='sm'
 
-					onClick={ () => { // What: On Click Handler. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
+					onClick={ () => { // What: On Click. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
 
 
 						reqFocFun( conCanRef ); // What: Focus Request Call. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef.

@@ -395,7 +395,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 			tabIndex={ 0 }
 
 			onBlur={ () => setTipOpeBoo( false ) }
-			onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: A mouse click should never toggle the tooltip since hover already owns it, but a touch/pen tap should. How: This stops the click from bubbling to any ancestor's own click handler, then toggles tipOpeBoo only when the last known pointer type wasn't mouse.
+			onClick={ ( cliEveObj ) => { // What: On Click. Why: A mouse click should never toggle the tooltip since hover already owns it, but a touch/pen tap should. How: This stops the click from bubbling to any ancestor's own click handler, then toggles tipOpeBoo only when the last known pointer type wasn't mouse.
 
 
 				cliEveObj.stopPropagation(); // What: Propagation Stop Call. Why: This click must not also be seen as an "outside click" by some ancestor's own dismiss handler. How: This stops the click event from bubbling further.

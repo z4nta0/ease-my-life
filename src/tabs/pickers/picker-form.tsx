@@ -1117,7 +1117,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						disabled={ !detReaBoo }
 						type='button'
 
-						onClick={ () => detReaBoo && setForSteNum( 2 ) } // What: On Click Handler. Why: The button is disabled until Step 1 is complete, but a click must still not advance early. How: This advances to Step 2 only while detReaBoo is true.
+						onClick={ () => detReaBoo && setForSteNum( 2 ) } // What: On Click. Why: The button is disabled until Step 1 is complete, but a click must still not advance early. How: This advances to Step 2 only while detReaBoo is true.
 					>{ /* What: Items Step Button Element. Why: The user needs a way to jump to Step 2 once it's actually reachable. How: This stays disabled until detReaBoo is true, and marks itself current through data-step-current-active while forSteNum is 2. */ }
 
 
@@ -1230,7 +1230,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										type='button'
 
-										onClick={ () => { // What: On Click Handler. Why: Tapping an existing group selects it. How: This closes the new-group sub-form and selects this chip's group.
+										onClick={ () => { // What: On Click. Why: Tapping an existing group selects it. How: This closes the new-group sub-form and selects this chip's group.
 
 
 											setAddGroBoo( false ); // What: Add Group Close Call. Why: Picking an existing group closes the new-group sub-form. How: This resets addGroBoo to false.
@@ -1489,7 +1489,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 											type='button'
 
-											onClick={ () => { // What: On Click Handler. Why: Tapping "Add New Conditional" opens the inline conditional editor with a fresh draft. How: This selects 'new' and seeds conDraObj.
+											onClick={ () => { // What: On Click. Why: Tapping "Add New Conditional" opens the inline conditional editor with a fresh draft. How: This selects 'new' and seeds conDraObj.
 
 
 												setConSelStr( 'new' ); // What: New Conditional Select Call. Why: The new-conditional pill becomes the selected one. How: This writes 'new' into conSelStr.
@@ -1821,7 +1821,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									icoNamStr='chvEle'
 									kinValStr='primary'
 
-									onClick={ () => { // What: On Click Handler. Why: Step 1's footer, "Add Items" included, unmounts on the step change, so focus must move to the Items step button. How: This asks for focus on iteSteRef, then advances.
+									onClick={ () => { // What: On Click. Why: Step 1's footer, "Add Items" included, unmounts on the step change, so focus must move to the Items step button. How: This asks for focus on iteSteRef, then advances.
 
 
 										reqFocFun( iteSteRef ); // What: Focus Request Call. Why: Step 1's footer, "Add Items" included, unmounts on the step change, so focus must move to the Items step button. How: This asks for focus on iteSteRef.
@@ -2136,7 +2136,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							<ButBasCom
 								kinValStr='ghost'
 
-								onClick={ () => { // What: On Click Handler. Why: Step 2's footer, "Back" included, unmounts on the step change, so focus must move to the Details step button. How: This asks for focus on detSteRef, then goes back.
+								onClick={ () => { // What: On Click. Why: Step 2's footer, "Back" included, unmounts on the step change, so focus must move to the Details step button. How: This asks for focus on detSteRef, then goes back.
 
 
 									reqFocFun( detSteRef ); // What: Focus Request Call. Why: Step 2's footer, "Back" included, unmounts on the step change, so focus must move to the Details step button. How: This asks for focus on detSteRef.
