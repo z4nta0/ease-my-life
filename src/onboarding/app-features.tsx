@@ -402,6 +402,7 @@ const picIdeFun = ( curTarEle : HTMLElement | null ) : string | null => { // Wha
 	const catSecEle = curTarEle && curTarEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from curTarEle to its closest datCatSec ancestor, or is null for no element.
 
 
+
 	return ( catSecEle && catSecEle.dataset.pickerRowIdentifier ) || null; // What: Picker Identifier Return. Why: A missing section or an absent attribute both mean no picker was found. How: This returns the section's own data-picker-row-identifier value, or null.
 
 
