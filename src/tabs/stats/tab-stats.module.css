@@ -136,19 +136,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Scope Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
-
-
-	.scoTabDiv { /* What: Motionless Scope Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 @supports ( -moz-appearance : none ) { /* What: Firefox Scope Tab Div. Why: Firefox rounds the sideways-scrolling tab row's height down, clipping a sliver off each tab's bottom border and shadow. How: This applies only in Firefox, the one engine that recognizes -moz-appearance. */
 
 
@@ -156,6 +143,19 @@
 
 
 		padding-bottom : var( --spa-ver-m09 ); /* Spacing Vertical Base Minus 9 ~= 1.160px */
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Scope Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.scoTabDiv { /* What: Motionless Scope Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
 
 
 	}
@@ -228,19 +228,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Range Pills Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
-
-
-	.ranPilDiv { /* What: Motionless Range Pills Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 @container appRooDiv ( max-width : 640px ) { /* What: Narrow Range Pills Div. Why: On a narrow app the pills match the scrolling rows above them. How: This applies only when the app matches ( max-width : 640px ). */
 
 
@@ -248,6 +235,19 @@
 
 
 		flex-wrap : nowrap;
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Range Pills Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.ranPilDiv { /* What: Motionless Range Pills Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
 
 
 	}
@@ -291,6 +291,13 @@
 
 
 }
+.ranPilBut:active { /* What: Pressed Range Pill Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Range Pill Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -301,13 +308,6 @@
 
 
 	}
-
-
-}
-.ranPilBut:active { /* What: Pressed Range Pill Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -1162,7 +1162,7 @@
 
 
 }
-.metValSpa--freq { /* What: Metric Value Span Frequency. Why: Values like "every 12.5 weeks" and "Picked Once" differ in width, which would shift the tag before them. How: This fixes it at a rhythm step, right-aligned. */
+.metValSpa--freq { /* What: Metric Value Span Frequency. Why: Values like "every 12.5 weeks" and "Picked 1 Day" differ in width, which would shift the tag before them. How: This fixes it at a rhythm step, right-aligned. */
 
 
 	text-align : right;

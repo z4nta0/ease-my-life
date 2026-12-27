@@ -4273,7 +4273,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 															className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}
 
 															data-value-dim-active
-														>{ iteCurObj.freNum === 1 ? 'Picked Once' : 'Not Picked' }</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This says whether the item has one pick day or none. Its frequency modifier fixes its width, so the tag before it holds still.
+														>{ iteCurObj.freNum === 1 ? 'Picked 1 Day' : 'Not Picked' }</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This says whether the item has one pick day or none. Its frequency modifier fixes its width, so the tag before it holds still.
 
 
 													))}
