@@ -87,8 +87,14 @@ function FilButCom ( { isaDisBoo, labTexStr, onFilActFun } : FbcProTyp ) : React
 
 		const butCurEle = butEleRef.current; // What: Button Current Element. Why: The checks below read the lever more than once. How: This reads butEleRef once.
 
+		const bodDifBoo = document.activeElement !== document.body; // What: Body Different Boolean. Why: Focus resting on the page wasn't moved by the person. How: This compares the focused element with the body.
+		const butDifBoo = document.activeElement !== butCurEle;     // What: Button Different Boolean. Why: Focus still on the lever has not moved. How: This compares the focused element with the lever.
+		const butMisBoo = !butCurEle;                               // What: Button Missing Boolean. Why: An unmounted lever has no neighbor to hand focus to. How: This is true when the reference is empty.
 
-		if ( !butCurEle || ( document.activeElement !== butCurEle && document.activeElement !== document.body ) ) return; // What: Focus Held Guard. Why: Focus that already moved elsewhere must stay there. How: This skips the move unless focus is still on the lever or has already fallen to the page.
+		const focMovBoo = butMisBoo || ( butDifBoo && bodDifBoo ); // What: Focus Moved Boolean. Why: Focus is left alone when there is no lever or the person has moved on. How: This combines the three checks.
+
+
+		if ( focMovBoo ) return; // What: Focus Held Guard. Why: Focus that already moved elsewhere must stay there. How: This skips the move unless focus is still on the lever or has already fallen to the page.
 
 
 

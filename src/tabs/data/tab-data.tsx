@@ -1016,10 +1016,17 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const shoEntArr = React.useMemo( () => { // What: Show Entry Array. Why: The Show row's own actual rendered order (and "jump to the first card" logic below) both need one shared source of truth. How: This builds Conditionals/Reminders/every visible picker, sorted together, then optionally pins an "All" entry first.
 
 
+		const allTypBoo = filTypStr === 'all';          // What: All Type Boolean. Why: An unfiltered Type row allows every box. How: This checks the filter.
+		const anyConBoo = conIteArr.length > 0;         // What: Any Conditional Boolean. Why: With no conditionals there is nothing to jump to. How: This checks conIteArr.
+		const onlConBoo = filTypStr === 'conditionals'; // What: Only Conditional Boolean. Why: The Conditionals type filter asks for this box. How: This checks the filter.
+
+		const conBoxBoo = ( allTypBoo || onlConBoo ) && anyConBoo; // What: Conditional Box Boolean. Why: The "Conditionals" box shows when the Type filter allows it and one exists. How: This combines the three checks.
+
+
 		const resEntArr = [ // What: Rest Entry Array. Why: Conditionals/Reminders/every visible picker all sort together alphabetically, after any pinned "All" entry. How: This spreads in a Conditionals entry, a Reminders entry, and every visPicArr entry, each only when applicable, then sorts the combined list.
 
 
-			...( ( filTypStr === 'all' || filTypStr === 'conditionals' ) && conIteArr.length > 0 ? [ { namStr : 'Conditionals', scoStr : 'conditionals' } ] : [] ), // What: Conditionals Entry Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
+			...( conBoxBoo ? [ { namStr : 'Conditionals', scoStr : 'conditionals' } ] : [] ), // What: Conditionals Entry Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
 			...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { namStr : 'Reminders', scoStr : 'reminders' } ] : [] ),                                      // What: Reminders Entry Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
 			...visPicArr.map( ( picCurObj ) => ( { namStr : picCurObj.name, scoStr : picCurObj.id } ) )                                                             // What: Picker Entries Spread. Why: Every visible picker gets its own box. How: This maps visPicArr to one name/scope entry each.
 

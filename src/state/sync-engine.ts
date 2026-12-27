@@ -173,7 +173,23 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 		const rmtHasObj = rmtManObj ? rmtManObj.docs : {};                                                // What: Remote Hash Object. Why: Each cloud document's fingerprint is compared. How: This reads the manifest's hashes, or none before the first upload.
 		const locWinBoo = !!synMetObj && ( !rmtManObj || locSavNum >= rmtManObj.savedAt );                // What: Local Winner Boolean. Why: A document both sides changed follows the side that saved last, and a first sync follows the cloud. How: This is true when this device has synced before and the cloud holds nothing or was saved no later than this device's own state.
 		const docIdeArr = [ ...new Set( [ ...Object.keys( locHasObj ), ...Object.keys( rmtHasObj ) ] ) ]; // What: Document Identifier Array. Why: Every document either side holds is compared. How: This lists both sides' IDs once each.
-		const fetIdeArr = docIdeArr.filter( ( docIdeStr ) => rmtHasObj[ docIdeStr ] !== undefined && rmtHasObj[ docIdeStr ] !== locHasObj[ docIdeStr ] && rmtHasObj[ docIdeStr ] !== basHasObj[ docIdeStr ] ); // What: Fetch Identifier Array. Why: Only documents the cloud changed, and that differ here, are downloaded. How: This keeps the IDs whose cloud hash differs from both the local and last synced ones.
+
+
+		const fetIdeArr = docIdeArr.filter( ( docIdeStr ) => { // What: Fetch Identifier Array. Why: Only documents the cloud changed, and that differ here, are downloaded. How: This keeps the IDs whose cloud hash differs from both the local and last synced ones.
+
+
+			const basDifBoo = rmtHasObj[ docIdeStr ] !== basHasObj[ docIdeStr ]; // What: Base Different Boolean. Why: A cloud copy matching the last sync hasn't changed there. How: This compares the remote and base hashes.
+			const locDifBoo = rmtHasObj[ docIdeStr ] !== locHasObj[ docIdeStr ]; // What: Local Different Boolean. Why: A copy this device already holds needs no download. How: This compares the remote and local hashes.
+			const rmtHasBoo = rmtHasObj[ docIdeStr ] !== undefined;              // What: Remote Has Boolean. Why: A document the cloud doesn't hold can't be fetched. How: This checks for a remote hash.
+
+			const fetNeeBoo = rmtHasBoo && locDifBoo && basDifBoo; // What: Fetch Needed Boolean. Why: Only a document changed in the cloud is downloaded. How: This combines the three checks.
+
+
+
+			return fetNeeBoo; // What: Fetch Needed Return. Why: The filter keeps documents to download. How: This returns the combined check.
+
+
+		} );
 
 		// #endregion Document Comparison
 

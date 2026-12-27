@@ -395,7 +395,14 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-		if ( accSynObj.accLoaBoo || preValObj.accLoaBoo || preValObj.hasUsrBoo === hasUsrBoo ) return; // What: No Change Guard. Why: Loading the account at launch, or any run where nobody signed in or out, moves nothing. How: This returns unless the account just changed after loading finished.
+		const curLoaBoo = accSynObj.accLoaBoo;               // What: Current Loading Boolean. Why: A run while the account loads isn't a sign-in or sign-out. How: This reads the account's loading flag.
+		const preLoaBoo = preValObj.accLoaBoo;               // What: Previous Loading Boolean. Why: The first load of the account isn't a sign-in. How: This reads the last run's loading flag.
+		const samUsrBoo = preValObj.hasUsrBoo === hasUsrBoo; // What: Same User Boolean. Why: A run where nobody signed in or out changes nothing. How: This compares the last run's signed-in flag with this one's.
+
+		const noChaBoo = curLoaBoo || preLoaBoo || samUsrBoo; // What: No Change Boolean. Why: Any of the three means the account rows were not swapped. How: This combines them.
+
+
+		if ( noChaBoo ) return; // What: No Change Guard. Why: Loading the account at launch, or any run where nobody signed in or out, moves nothing. How: This returns unless the account just changed after loading finished.
 
 
 
@@ -550,8 +557,14 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 			const actCurEle = document.activeElement; // What: Active Current Element. Why: A person who moved focus elsewhere during the sync must not have it taken. How: This reads the focused element.
 
+			const actBodBoo = actCurEle === document.body;    // What: Active Body Boolean. Why: Focus on the page itself was not moved there by the person. How: This checks for the body.
+			const actFalBoo = actCurEle === focRcdObj.falEle; // What: Active Fallback Boolean. Why: Focus still on the stand-in hasn't been moved. How: This compares it with the recorded stand-in.
+			const actMisBoo = !actCurEle;                     // What: Active Missing Boolean. Why: No focused element leaves focus free to take. How: This is true when there is none.
 
-			if ( !actCurEle || actCurEle === document.body || actCurEle === focRcdObj.falEle ) nowCurEle.focus( { preventScroll : true } ); // What: Now Focus Call. Why: This is the handoff. How: This focuses the button when focus sits on the page or on the stand-in.
+			const focFreBoo = actMisBoo || actBodBoo || actFalBoo; // What: Focus Free Boolean. Why: Focus is only handed on while the person has not moved it. How: This combines the three places.
+
+
+			if ( focFreBoo ) nowCurEle.focus( { preventScroll : true } ); // What: Now Focus Call. Why: This is the handoff. How: This focuses the button when focus sits on the page or on the stand-in.
 
 
 		}

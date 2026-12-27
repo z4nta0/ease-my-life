@@ -3327,8 +3327,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, genNowObj );              // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with genNowObj as the anchor.
 		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id );     // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to IDs absent from oldDueSet.
 
+		const entDepBoo = depIdeArr.length > 0; // What: Entry Departing Boolean. Why: A departing row has an exit animation to play. How: This checks depIdeArr holds any ID.
+		const motAllBoo = !( redMotFun() );     // What: Motion Allowed Boolean. Why: A visitor who prefers reduced motion gets no exit animation. How: This negates redMotFun.
+		const tasDepBoo = depTasArr.length > 0; // What: Task Departing Boolean. Why: A departing reminder has an exit animation to play. How: This checks depTasArr holds any ID.
 
-		if ( ( depIdeArr.length || depTasArr.length ) && !( redMotFun() ) ) { // What: Departure Animation Branch. Why: A departing row/reminder needs time to actually play its own exit animation before the underlying data changes out from under it. How: This stages both leaving sets, then awaits a fixed settle period.
+		const depAniBoo = ( entDepBoo || tasDepBoo ) && motAllBoo; // What: Departure Animation Boolean. Why: Only something leaving, with motion allowed, is animated out. How: This combines the two departure checks with the motion preference.
+
+
+		if ( depAniBoo ) { // What: Departure Animation Branch. Why: A departing row/reminder needs time to actually play its own exit animation before the underlying data changes out from under it. How: This stages both leaving sets, then awaits a fixed settle period.
 
 
 			if ( depIdeArr.length ) setLeaEntSet( new Set( depIdeArr ) ); // What: Leaving Entry Stage. Why: EntCarCom's own isaRmvBoo prop needs this set to know which rows are departing. How: This publishes depIdeArr into leaEntSet.

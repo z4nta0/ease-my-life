@@ -200,8 +200,14 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 	const mesSigStr = reqHeaObj.get( 'webhook-signature' ); // What: Message Signature String. Why: These are the signatures to check. How: This reads their header.
 	const mesTimStr = reqHeaObj.get( 'webhook-timestamp' ); // What: Message Timestamp String. Why: The time is signed and checked for freshness. How: This reads its header.
 
+	const ideMisBoo = !mesIdeStr; // What: Identifier Missing Boolean. Why: The signature covers the ID. How: This is true without one.
+	const sigMisBoo = !mesSigStr; // What: Signature Missing Boolean. Why: A request without a signature proves nothing. How: This is true without one.
+	const timMisBoo = !mesTimStr; // What: Timestamp Missing Boolean. Why: The signature covers the time. How: This is true without one.
 
-	if ( !mesIdeStr || !mesSigStr || !mesTimStr ) return 'missing headers'; // What: Missing Header Guard. Why: An unsigned request isn't from Polar. How: This refuses it.
+	const heaMisBoo = ideMisBoo || sigMisBoo || timMisBoo; // What: Header Missing Boolean. Why: Any missing header refuses the request. How: This combines them.
+
+
+	if ( heaMisBoo ) return 'missing headers'; // What: Missing Header Guard. Why: An unsigned request isn't from Polar. How: This refuses it.
 
 
 
@@ -213,8 +219,15 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 
 	// #region Expected Signatures
 
-	const b64KeyStr = webSecStr.startsWith( 'whsec_' ) ? webSecStr.slice( 6 ) : webSecStr;                                  // What: Base64 Key String. Why: A Standard Webhooks secret may carry a whsec_ prefix before its base64 key. How: This drops it.
-	const b64ValBoo = b64KeyStr.length > 0 && b64KeyStr.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/.test( b64KeyStr );     // What: Base64 Valid Boolean. Why: Only a valid base64 string is also tried as a decoded key. How: This checks its length and characters.
+	const b64KeyStr = webSecStr.startsWith( 'whsec_' ) ? webSecStr.slice( 6 ) : webSecStr; // What: Base64 Key String. Why: A Standard Webhooks secret may carry a whsec_ prefix before its base64 key. How: This drops it.
+
+	const keyAliBoo = b64KeyStr.length % 4 === 0;                 // What: Key Aligned Boolean. Why: Base64 text comes in groups of four. How: This checks the length divides by four.
+	const keyChaBoo = /^[A-Za-z0-9+/]*={0,2}$/.test( b64KeyStr ); // What: Key Character Boolean. Why: Base64 uses a fixed alphabet with optional padding. How: This tests every character.
+	const keyFilBoo = b64KeyStr.length > 0;                       // What: Key Filled Boolean. Why: An empty key has nothing to decode. How: This checks for any characters.
+
+	const b64ValBoo = keyFilBoo && keyAliBoo && keyChaBoo; // What: Base64 Valid Boolean. Why: Only a valid base64 string is also tried as a decoded key. How: This checks its length and characters.
+
+
 	const keyBufArr = [ Buffer.from( webSecStr, 'utf8' ), ...( b64ValBoo ? [ Buffer.from( b64KeyStr, 'base64' ) ] : [] ) ]; // What: Key Buffer Array. Why: A signature may have been made with either key. How: This lists the secret's own bytes and, when valid, its decoded bytes.
 	const sigConStr = `${ mesIdeStr }.${ Math.floor( Number( mesTimStr ) ) }.${ bodTexStr }`;                               // What: Signed Content String. Why: Polar signs the ID, the timestamp, and the body joined by dots. How: This builds the same text.
 	const expSigArr = keyBufArr.map( ( keyBufObj ) => createHmac( 'sha256', keyBufObj ).update( sigConStr ).digest() );     // What: Expected Signature Array. Why: A genuine signature matches one of these. How: This signs the content with each key.

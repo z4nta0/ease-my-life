@@ -173,7 +173,14 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 
 
-	if ( ( !paiNowBoo && !refAllBoo ) || !proMatBoo ) return new Response( null, { status : 202 } ); // What: Ignored Event Guard. Why: Other events and products change nothing. How: This acknowledges them.
+	const notPaiBoo = !paiNowBoo; // What: Not Paid Boolean. Why: An event that isn't a payment grants nothing. How: This negates paiNowBoo.
+	const notRefBoo = !refAllBoo; // What: Not Refunded Boolean. Why: An event that isn't a full refund takes nothing away. How: This negates refAllBoo.
+	const proMisBoo = !proMatBoo; // What: Product Mismatch Boolean. Why: Another product's order doesn't touch sync. How: This negates proMatBoo.
+
+	const ignEveBoo = ( notPaiBoo && notRefBoo ) || proMisBoo; // What: Ignored Event Boolean. Why: Only a payment or full refund of the sync product changes a claim. How: This combines the three checks.
+
+
+	if ( ignEveBoo ) return new Response( null, { status : 202 } ); // What: Ignored Event Guard. Why: Other events and products change nothing. How: This acknowledges them.
 
 	// #endregion Event Classification
 

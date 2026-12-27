@@ -1981,8 +1981,14 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 				const oveYcoStr = getComputedStyle( ancCurEle ).overflowY; // What: Overflow Y-Coordinate String. Why: Only a genuinely vertically-scrollable ancestor counts as a real scroller. How: This reads ancCurEle's own computed overflow-y style.
 
+				const heiOveBoo = ancCurEle.scrollHeight > ancCurEle.clientHeight + 2; // What: Height Overflow Boolean. Why: An ancestor whose content fits has nothing to scroll. How: This is true when ancCurEle's content is taller than its box.
+				const oveAutBoo = oveYcoStr === 'auto';                                // What: Overflow Auto Boolean. Why: An auto overflow lets the ancestor scroll. How: This checks oveYcoStr.
+				const oveScrBoo = oveYcoStr === 'scroll';                              // What: Overflow Scroll Boolean. Why: A scroll overflow lets the ancestor scroll. How: This checks oveYcoStr.
 
-				if ( ( oveYcoStr === 'auto' || oveYcoStr === 'scroll' ) && ancCurEle.scrollHeight > ancCurEle.clientHeight + 2 ) return ancCurEle; // What: Real Scroller Return. Why: An ancestor whose own content does not actually overflow is not a real scroller even if its CSS allows scrolling. How: This returns ancCurEle once both its overflow-y style and its actual scrollHeight/clientHeight gap qualify it.
+				const reaScrBoo = ( oveAutBoo || oveScrBoo ) && heiOveBoo; // What: Real Scroller Boolean. Why: Only an ancestor that can scroll and overflows is a real scroller. How: This combines both overflow styles with the height check.
+
+
+				if ( reaScrBoo ) return ancCurEle; // What: Real Scroller Return. Why: An ancestor whose own content does not actually overflow is not a real scroller even if its CSS allows scrolling. How: This returns ancCurEle once both its overflow-y style and its actual scrollHeight/clientHeight gap qualify it.
 
 
 

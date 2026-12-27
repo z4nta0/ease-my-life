@@ -510,8 +510,14 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 				const oveStyStr = getComputedStyle( curWalEle ).overflowY; // What: Overflow Style String. Why: Only an ancestor whose own CSS actually allows scrolling is a real candidate. How: This reads the computed overflowY value for curWalEle.
 
+				const heiOveBoo = curWalEle.scrollHeight > curWalEle.clientHeight; // What: Height Overflow Boolean. Why: An ancestor whose content fits has nothing to scroll. How: This is true when curWalEle's content is taller than its box.
+				const oveAutBoo = oveStyStr === 'auto';                            // What: Overflow Auto Boolean. Why: An auto overflow lets the ancestor scroll. How: This checks oveStyStr.
+				const oveScrBoo = oveStyStr === 'scroll';                          // What: Overflow Scroll Boolean. Why: A scroll overflow lets the ancestor scroll. How: This checks oveStyStr.
 
-				if ( ( oveStyStr === 'auto' || oveStyStr === 'scroll' ) && curWalEle.scrollHeight > curWalEle.clientHeight ) { // What: Scrollable Ancestor Found Guard. Why: The first genuinely-scrollable ancestor found is the one that actually needs resetting. How: This scrolls it to the top and returns immediately, skipping every further ancestor.
+				const reaScrBoo = ( oveAutBoo || oveScrBoo ) && heiOveBoo; // What: Real Scroller Boolean. Why: Only an ancestor that can scroll and overflows is a real scroller. How: This combines both overflow styles with the height check.
+
+
+				if ( reaScrBoo ) { // What: Scrollable Ancestor Found Guard. Why: The first genuinely-scrollable ancestor found is the one that actually needs resetting. How: This scrolls it to the top and returns immediately, skipping every further ancestor.
 
 
 					curWalEle.scrollTo({ // What: Ancestor Scroll Call. Why: This is the actual reset of the found ancestor. How: This scrolls curWalEle to its top.
@@ -922,7 +928,14 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const subForFun = () => { // What: Submit Form Function. Why: This is the actual create/save commit, gated on both steps' own readiness and a resolved name collision. How: This builds the shared payload shape, attaches a conditional (or detaches one, on edit), attaches the legacy ease summary fields (create only), then routes to onSavEdiFun or onCrePicFun.
 
 
-		if ( !detReaBoo || ( !isaEdiBoo && !enoIteBoo ) ) return; // What: Not Ready Guard. Why: Neither flow can submit until Step 1's own fields are complete, and creating additionally needs at least 2 real items. How: This bails out unless both conditions hold for the active flow.
+		const creModBoo = !isaEdiBoo; // What: Create Mode Boolean. Why: Only creating needs the items step. How: This is true outside edit mode.
+		const detUnrBoo = !detReaBoo; // What: Details Unready Boolean. Why: Neither flow can submit until Step 1's own fields are complete. How: This negates detReaBoo.
+		const iteFewBoo = !enoIteBoo; // What: Items Few Boolean. Why: A new picker needs at least 2 real items. How: This negates enoIteBoo.
+
+		const notReaBoo = detUnrBoo || ( creModBoo && iteFewBoo ); // What: Not Ready Boolean. Why: The form submits only once its flow has what it needs. How: This combines the Step 1 check with the create-only item check.
+
+
+		if ( notReaBoo ) return; // What: Not Ready Guard. Why: Neither flow can submit until Step 1's own fields are complete, and creating additionally needs at least 2 real items. How: This bails out unless both conditions hold for the active flow.
 
 
 

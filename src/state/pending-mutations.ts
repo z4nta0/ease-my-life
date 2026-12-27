@@ -837,7 +837,14 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 	const nexEntArr = todEntArr.map( ( curEntObj ) => { // What: Next Entry Array. Why: The edited item's own Ease Down entry has to decay from the item's new value. How: This maps todEntArr, returning each entry unchanged unless it's that entry.
 
 
-		if ( curEntObj.done || curEntObj.itemId !== iteIdeStr || !curEntObj.pending ) return curEntObj; // What: Other Entry Guard. Why: Only the edited item's own entry with a pending still waiting can need reworking. How: This returns curEntObj unchanged when it's done, is for another item, or has nothing staged.
+		const entDonBoo = curEntObj.done;                 // What: Entry Done Boolean. Why: A done entry has already applied its pending. How: This reads the entry's done flag.
+		const iteDifBoo = curEntObj.itemId !== iteIdeStr; // What: Item Different Boolean. Why: Another item's entry isn't affected by this edit. How: This compares the entry's item ID with iteIdeStr.
+		const penMisBoo = !curEntObj.pending;             // What: Pending Missing Boolean. Why: An entry with nothing staged has nothing to rework. How: This is true when the entry holds no pending.
+
+		const othEntBoo = entDonBoo || iteDifBoo || penMisBoo; // What: Other Entry Boolean. Why: Any of the three leaves the entry as it is. How: This combines them.
+
+
+		if ( othEntBoo ) return curEntObj; // What: Other Entry Guard. Why: Only the edited item's own entry with a pending still waiting can need reworking. How: This returns curEntObj unchanged when it's done, is for another item, or has nothing staged.
 
 
 
@@ -848,7 +855,7 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 
 
 
-		const decUpdObj = curEntObj.pending.updates.find( ( curUpdObj ) => curUpdObj.id === iteIdeStr && ( curUpdObj.chargeStep ?? 0 ) > 0 ); // What: Decay Update Object And Guard. Why: Only the row that decays the item by its step needs reworking. How: This finds the item's own row carrying a chargeStep.
+		const decUpdObj = curEntObj.pending!.updates.find( ( curUpdObj ) => curUpdObj.id === iteIdeStr && ( curUpdObj.chargeStep ?? 0 ) > 0 ); // What: Decay Update Object And Guard. Why: Only the row that decays the item by its step needs reworking. How: This finds the item's own row carrying a chargeStep. // What: Non-Null Note. Why: An entry with nothing pending returned at the guard above. How: The ! tells TypeScript pending is set here.
 
 
 		if ( !decUpdObj ) return curEntObj; // What: No Decay Row Guard. Why: A manual send's pending only recharges or activates, with no decay to rework. How: This returns curEntObj unchanged when no decay row is staged.
@@ -878,12 +885,12 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 
 				depletedEnd : depEndBoo, // What: Depleted End. Why: The log marks the streak ended only when this step really empties the item. How: This is depEndBoo.
 
-				updates : curEntObj.pending.updates.map( ( curUpdObj ) => curUpdObj === decUpdObj ? { ...curUpdObj, value : depEndBoo ? thrValNum : rmnValNum } : curUpdObj ), // What: Updates. Why: The decay row has to land on the reworked value. How: This replaces decUpdObj's value with thrValNum when depEndBoo, else rmnValNum, keeping every other row.
+				updates : curEntObj.pending!.updates.map( ( curUpdObj ) => curUpdObj === decUpdObj ? { ...curUpdObj, value : depEndBoo ? thrValNum : rmnValNum } : curUpdObj ), // What: Updates. Why: The decay row has to land on the reworked value. How: This replaces decUpdObj's value with thrValNum when depEndBoo, else rmnValNum, keeping every other row. // What: Non-Null Note. Why: An entry with nothing pending returned at the guard above. How: The ! tells TypeScript pending is set here.
 
 				pickerPatch : { // What: Picker Patch. Why: The item stays the picker's active one unless this step empties it. How: This keeps any other staged picker change and sets activeItemId from depEndBoo.
 
 
-					...curEntObj.pending.pickerPatch, // What: Current Picker Patch Spread. Why: Any other staged picker change must carry over unchanged. How: This spreads the existing pickerPatch before activeItemId.
+					...curEntObj.pending!.pickerPatch, // What: Current Picker Patch Spread. Why: Any other staged picker change must carry over unchanged. How: This spreads the existing pickerPatch before activeItemId. // What: Non-Null Note. Why: An entry with nothing pending returned at the guard above. How: The ! tells TypeScript pending is set here.
 
 					activeItemId : depEndBoo ? null : iteIdeStr // What: Active Item ID. Why: An emptied item releases the picker for a new streak, and any other keeps it. How: This is null when depEndBoo, else iteIdeStr.
 
