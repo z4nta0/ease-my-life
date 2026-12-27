@@ -1854,7 +1854,7 @@
 
 
 }
-.groDraDiv > .todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section In Group Drag Div. Why: A section being dragged lifts off the page as a card, without its divider. How: This raises it on a shadowed surface card and drops its divider and top padding, easing the surface, corners, and shadow in on the decelerating curve. reorder.ts marks it with data-item-drag-active, matching the following-section rule's specificity and sitting after its narrow-width variant so it wins by order. */
+.groDraDiv > .todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section In Group Drag Div. Why: A section being dragged lifts off the page as a card, without its divider. How: This raises it on a shadowed surface card and drops its divider and top padding, easing the surface, corners, and shadow in on the decelerating curve. reorder.ts marks it with data-item-drag-active, while the narrow-width variant below leaves a dragged section out so its padding stays. */
 
 
 	background    : var( --bac-sur-col ); /* Background Surface Color = oklch( 0.975 0.004 240 ) */
