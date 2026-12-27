@@ -389,10 +389,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 		const isaDonBoo = !!ONB_CHE_OBJ.entLooFun( staAppObj, curPicObj.id ); // What: Is-A Done Boolean. Why: A card's own resolved/unresolved state decides its own display. How: This checks ONB_CHE_OBJ for an existing entry against this picker's own ID.
-
-
-
-		const groNamStr = curPicObj.group || PIC_NAM_OBJ.OTH_GRO_STR; // What: Group Name String. Why: A launcher card still needs a real group to bucket into, same as any other row. How: This reads curPicObj's own group, falling back to 'Other'.
+		const groNamStr = curPicObj.group || PIC_NAM_OBJ.OTH_GRO_STR;         // What: Group Name String. Why: A launcher card still needs a real group to bucket into, same as any other row. How: This reads curPicObj's own group, falling back to 'Other'.
 
 
 		bucArrFun( groNamStr ).push({ // What: Tutorial Row Push. Why: This is the synthetic row EntCarCom's own tutorial branch renders. How: This pairs a synthetic { done, eid, kind } entry with the real curPicObj.
