@@ -416,11 +416,15 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 	const dedPooArr = updPooArr.filter( ( curIteObj ) => !picNamSet.has( curIteObj.name.toLowerCase() ) );             // What: Deduplicated Pool Array. Why: Avoiding duplicates drops names already picked. How: This removes them.
 	const falEasObj = aveEasFun( updPooArr );                                                                          // What: Fallback Ease Object. Why: Items without their own range use the pool's average. How: This averages the pool.
 	const entPenObj = curEntObj && curEntObj.pending;                                                                  // What: Entry Pending Object. Why: The staged effects are what's checked. How: This reads the entry's pending, when there is one.
-	const avoDupBoo = picRcdObj.avoidDuplicates;                                                                       // What: Avoid Duplicates Boolean. Why: Only pickers set to avoid duplicates drop names. How: This reads the picker's flag.
-	const namSizNum = picNamSet.size;                                                                                  // What: Name Size Number. Why: There's nothing to avoid until a name was picked. How: This reads how many names were picked.
-	const dedLenNum = dedPooArr.length;                                                                                // What: Deduplicated Length Number. Why: Duplicates are avoided only when something else remains. How: This reads the deduplicated pool's size.
-	const takDedBoo = Boolean( avoDupBoo && namSizNum && dedLenNum );                                                  // What: Take Deduplicated Boolean. Why: The deduplicated pool is used only when all three hold. How: This combines them as a real boolean.
-	const pooIteArr = takDedBoo ? dedPooArr : updPooArr;                                                               // What: Pool Item Array. Why: Duplicates are avoided only when something else remains. How: This uses the deduplicated pool when takDedBoo is true, otherwise the full pool.
+
+	const avoDupBoo = picRcdObj.avoidDuplicates; // What: Avoid Duplicates Boolean. Why: Only pickers set to avoid duplicates drop names. How: This reads the picker's flag.
+	const dedLenNum = dedPooArr.length;          // What: Deduplicated Length Number. Why: Duplicates are avoided only when something else remains. How: This reads the deduplicated pool's size.
+	const namSizNum = picNamSet.size;            // What: Name Size Number. Why: There's nothing to avoid until a name was picked. How: This reads how many names were picked.
+
+	const takDedBoo = Boolean( avoDupBoo && namSizNum && dedLenNum ); // What: Take Deduplicated Boolean. Why: The deduplicated pool is used only when all three hold. How: This combines them as a real boolean.
+
+
+	const pooIteArr = takDedBoo ? dedPooArr : updPooArr; // What: Pool Item Array. Why: Duplicates are avoided only when something else remains. How: This uses the deduplicated pool when takDedBoo is true, otherwise the full pool.
 
 	const actUpdArr : PicUpdTyp[] = ( entPenObj && entPenObj.updates ) || []; // What: Actual Update Array. Why: The staged updates are compared with the expected ones. How: This reads them, empty when there are none.
 
