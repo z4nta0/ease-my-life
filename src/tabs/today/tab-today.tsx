@@ -3746,8 +3746,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	// #endregion idlTodBoo
 
 
-	const hasTutBoo = shoCheBoo;                                                       // What: Has Tutorial Boolean. Why: idlTodBoo's own visibility is suppressed while the mini-tour checklist is still up (any launcher card, checked or not, until cheDonBoo), since the page isn't actually empty then, it's full of tutorial cards instead of real picks; reappears normally once the checklist concludes and there's still genuinely nothing to run. How: This is just shoCheBoo, given its own name here for readability at the call site below.
-	const zerEntBoo = todEntArr.length === 0;                                          // What: Zero Entry Boolean. Why: The idle empty state only replaces an empty list. How: This checks the entry count.
+	const hasTutBoo = shoCheBoo;              // What: Has Tutorial Boolean. Why: idlTodBoo's own visibility is suppressed while the mini-tour checklist is still up (any launcher card, checked or not, until cheDonBoo), since the page isn't actually empty then, it's full of tutorial cards instead of real picks; reappears normally once the checklist concludes and there's still genuinely nothing to run. How: This is just shoCheBoo, given its own name here for readability at the call site below.
+	const zerEntBoo = todEntArr.length === 0; // What: Zero Entry Boolean. Why: The idle empty state only replaces an empty list. How: This checks the entry count.
+
 	const shoIdlBoo = !onbCreBoo && notTouBoo && idlTodBoo && zerEntBoo && !hasTutBoo; // What: Show Idle Boolean. Why: This is the actual final gate the JSX below renders from. How: This combines every condition above: onbCreBoo is false, not mid-tour, no runnable picker, no entries at all, and no tutorial cards masking the emptiness.
 
 
