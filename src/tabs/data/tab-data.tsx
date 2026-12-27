@@ -1026,9 +1026,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		const resEntArr = [ // What: Rest Entry Array. Why: Conditionals/Reminders/every visible picker all sort together alphabetically, after any pinned "All" entry. How: This spreads in a Conditionals entry, a Reminders entry, and every visPicArr entry, each only when applicable, then sorts the combined list.
 
 
-			...( conBoxBoo ? [ { namStr : 'Conditionals', scoStr : 'conditionals' } ] : [] ), // What: Conditionals Entry Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
-			...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { namStr : 'Reminders', scoStr : 'reminders' } ] : [] ),                                      // What: Reminders Entry Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
-			...visPicArr.map( ( picCurObj ) => ( { namStr : picCurObj.name, scoStr : picCurObj.id } ) )                                                             // What: Picker Entries Spread. Why: Every visible picker gets its own box. How: This maps visPicArr to one name/scope entry each.
+			...( conBoxBoo ? [ { namStr : 'Conditionals', scoStr : 'conditionals' } ] : [] ),                                  // What: Conditionals Entry Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
+			...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { namStr : 'Reminders', scoStr : 'reminders' } ] : [] ), // What: Reminders Entry Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
+			...visPicArr.map( ( picCurObj ) => ( { namStr : picCurObj.name, scoStr : picCurObj.id } ) )                        // What: Picker Entries Spread. Why: Every visible picker gets its own box. How: This maps visPicArr to one name/scope entry each.
 
 
 		].sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ); // What: Entry Sort Call. Why: The boxes list alphabetically by name. How: This sorts the combined entries with localeCompare.
