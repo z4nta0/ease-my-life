@@ -1135,7 +1135,14 @@
 
 /* What: Toggle Text Div Pointer. Why: The Daily Generator's label and help stack in the same spaced column as the conditional's. How: Its rule sits in the conTogDiv region, in the multi-selector rule shared with conTogDiv. */
 
+
+/* #region togSwiBut */
+
 /* What: Toggle Switch Button Pointer. Why: The Daily Generator's switch looks and moves like the conditional's. How: Its rules sit in the togSwiBut region under conTogDiv. */
+
+/* What: Switch Knob Italic Pointer. Why: The Daily Generator's switch knob slides like the conditional's. How: Its rules sit in the togSwiBut region under conTogDiv. */
+
+/* #endregion togSwiBut */
 
 /* #endregion daiTogDiv */
 
