@@ -228,6 +228,7 @@ function opeDatFun () : Promise< IDBDatabase > {
 		};
 
 
+
 		opeReqObj.onsuccess = () => resValFun( opeReqObj.result );           // What: Open Success Handler Assignment. Why: A successful open must resolve the wrapping Promise with the now-ready database connection. How: This calls resValFun with opeReqObj's own result.
 		opeReqObj.onerror   = () => rejErrFun( opeReqObj.error );            // What: Open Error Handler Assignment. Why: A failed open must reject the wrapping Promise with that failure's own error. How: This calls rejErrFun with opeReqObj's own error.
 		opeReqObj.onblocked = () => rejErrFun( new Error( 'idb blocked' ) ); // What: Open Blocked Handler Assignment. Why: A pending version change blocked by another open tab must not hang the caller forever. How: This rejects with a dedicated error the moment onblocked fires.
