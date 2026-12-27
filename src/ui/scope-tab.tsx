@@ -28,7 +28,7 @@ import cssModObj from './scope-tab.module.css'; // What: CSS Module Object. Why:
 
 // #region Components
 
-type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean, onSelScoFun : () => void, rowIdeStr? : string, scoKinStr : string, scoNamStr : string }; // What: Scope-Tab-Button-Component Props Type. Why: A Show box names its entrance delay, whether it is disabled and selected, what it does on click, its optional picker ID, and its two lines of text. How: This types ScoTabCom's props.
+type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean, onSelScoFun : () => void, rowIdeStr? : string, scoKinStr : string, scoNamStr : string }; // What: Scope-Tab-Component Props Type. Why: A Show box names its entrance delay, whether it is disabled and selected, what it does on click, its optional picker ID, and its two lines of text. How: This types ScoTabCom's props.
 
 // #region ScoTabCom
 
@@ -85,7 +85,7 @@ function ScoTabCom ( { delMilNum, isaDisBoo, isaSelBoo, onSelScoFun, rowIdeStr, 
 			type='button'
 
 			onClick={ onSelScoFun }
-		>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "All", "Conditionals", "Reminders", or one picker. How: This marks itself selected when isaSelBoo and runs onSelScoFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+		>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "All", "Conditionals", "Reminders", or one picker. How: This marks itself selected when isaSelBoo and runs onSelScoFun. Its data-element-name-hook is how other code finds it, such as a tour step. */ }
 
 
 			<span className={ cssModObj.scoNamSpa }>{ scoNamStr }</span>{ /* What: Scope Name Span Element. Why: Every box needs its own visible name. How: This renders scoNamStr. */ }

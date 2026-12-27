@@ -379,8 +379,8 @@ function relWheFun ( wheIsoStr : string ) : string {
  * remSorFun = Reminder Sort Function
  *
  * @summary
- * Turns the totals remTalFun built into the sorted list the Completions and
- * Skipped pivots show: ordered by count in the chosen direction, with ties
+ * Turns the totals remTalFun built into the sorted list the "Completions" and
+ * "Skipped" pivots show: ordered by count in the chosen direction, with ties
  * broken by name.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -3089,7 +3089,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							} }
-						/> // What: Filter Rail Component. Why: The Group label and its own pill rail narrow the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
+						/> // What: Filter Rail Component. Why: The "Group" label and its own pill rail narrow the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
 
 
 					) }
@@ -3130,14 +3130,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							} }
-						/> // What: Filter Rail Component. Why: The Type label and its own pill rail narrow both the Type filter and, for Conditionals and Reminders, the scope itself. How: This renders the shared rail with an "All" pill, then every mode, Conditionals, and Reminders entry sorted together by name. Its data-element-name-hook is read by the tours, help mode, and the test suites.
+						/> // What: Filter Rail Component. Why: The "Type" label and its own pill rail narrow both the Type filter and, for Conditionals and Reminders, the scope itself. How: This renders the shared rail with an "All" pill, then every mode, Conditionals, and Reminders entry sorted together by name. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
 					) }
 
 
 
-					<div className={ cssModObj.filRowDiv }>{ /* What: Filter Row Div Element. Why: The Show label and its own scope-tab list are grouped as one row. How: This wraps the "Show" label span and the scoTabDiv scope list. */ }
+					<div className={ cssModObj.filRowDiv }>{ /* What: Filter Row Div Element. Why: The "Show" label and its own scope-tab list are grouped as one row. How: This wraps the "Show" label span and the scoTabDiv scope list. */ }
 
 
 						<span className={ cssModObj.filLabSpa }>Show</span>{ /* What: Filter Label Span Element. Why: The row needs its own visible label naming what it selects. How: This renders the literal word "Show". */ }
@@ -3227,7 +3227,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-					<div className={ cssModObj.filRowDiv }>{ /* What: Filter Row Div Element. Why: The Range label and its own pill list are grouped as one row. How: This wraps the "Range" label span and the ranPilDiv list. */ }
+					<div className={ cssModObj.filRowDiv }>{ /* What: Filter Row Div Element. Why: The "Range" label and its own pill list are grouped as one row. How: This wraps the "Range" label span and the ranPilDiv list. */ }
 
 
 						<span className={ cssModObj.filLabSpa }>Range</span>{ /* What: Filter Label Span Element. Why: The row needs its own visible label naming what it filters. How: This renders the literal word "Range". */ }
@@ -4082,7 +4082,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									uniModStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Unit Mode String. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
 
 									onModUniFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: On Mode Unit Function. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
-								/> // What: Unit Note Component. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This renders the shared note with its lead and trail text and the Count metric's own denominator mode and setter.
+								/> // What: Unit Note Component. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This renders the shared note with its lead and trail text and the "Count" metric's own denominator mode and setter.
 
 
 							) }
