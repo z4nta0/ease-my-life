@@ -134,8 +134,6 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 		reqFocFun( nexRowObj ? trgMapObj.getFun( nexRowObj.id ) : namInpRef ); // What: Focus Request Call. Why: The focused "Remove" button unmounts with its row, so focus must not fall to the page. How: This asks for focus on the next row's "Remove", or the add form's name input when none follows.
 
-
-
 		setExiIdeStr( cusIdeStr ); // What: Exiting Identifier Set. Why: This is what actually triggers the row's own exit class below. How: This writes the removed row's own ID into exiIdeStr.
 
 
