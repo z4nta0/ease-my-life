@@ -4294,8 +4294,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 								<BraMarCom
-									claNamStr={ cssModObj.braMarSvg }
 									cliIdeStr={ 'braMarCli--tod' }
+
+									claNamStr={ cssModObj.braMarSvg }
 									isaHidBoo
 								/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
 

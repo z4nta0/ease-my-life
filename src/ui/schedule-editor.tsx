@@ -1011,8 +1011,9 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 		<VisNotCom
-			kinValStr='schedule'
 			notIdeStr={ tasRcdObj.repeat === 'once' ? undefined : schNotStr } // What: Extra Note ID. Why: While repeat is 'once' this copy is the one collapsing away, and the once subsection's copy holds the ID. How: This passes schNotStr only while repeat isn't 'once'.
+
+			kinValStr='schedule'
 			staAppObj={ staAppObj }
 			tasRcdObj={ tasRcdObj }
 		/> // What: Visibility Note Component. Why: This is the schedule-placement advisory, which shows for a schedule-based cause or a never-showing configuration. How: This passes kinValStr 'schedule' and the conditional note ID.
@@ -1024,8 +1025,9 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 		<VisNotCom
-			kinValStr='schedule'
 			notIdeStr={ tasRcdObj.repeat === 'once' ? schNotStr : undefined } // What: Once Note ID. Why: While repeat isn't 'once' this copy is the one collapsing away, and the extra subsection's copy holds the ID. How: This passes schNotStr only while repeat is 'once'.
+
+			kinValStr='schedule'
 			staAppObj={ staAppObj }
 			tasRcdObj={ tasRcdObj }
 		/> // What: Visibility Note Component. Why: This is the schedule-placement advisory, which shows for a schedule-based cause or a never-showing configuration. How: This passes kinValStr 'schedule' and the conditional note ID.
@@ -1546,8 +1548,9 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 					<VisNotCom
-						kinValStr='settings'
 						notIdeStr={ repNotStr }
+
+						kinValStr='settings'
 						staAppObj={ staAppObj }
 						tasRcdObj={ tasRcdObj }
 					/> // What: Visibility Note Component. Why: This is the settings-placement advisory, which only ever shows when a settings-based cause applies. How: This passes kinValStr 'settings' and repNotStr as its own note ID.

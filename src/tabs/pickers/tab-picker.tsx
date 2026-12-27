@@ -548,6 +548,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 			<PagHeaCom
 				cliIdeStr='braMarCli--pic'
+
 				helButNod={ ( // What: Help Button Node. Why: The page header draws this tab's own help toggle beside its kicker. How: This passes a toggle that reflects helOpeBoo and flips it on click.
 
 

@@ -3023,6 +3023,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 			<PagHeaCom
 				cliIdeStr='braMarCli--sta'
+
 				helButNod={ ( // What: Help Button Node. Why: The page header draws this tab's own help toggle beside its kicker. How: This passes a toggle that reflects helModBoo and flips it on click.
 
 

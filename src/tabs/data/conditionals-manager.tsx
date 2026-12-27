@@ -895,9 +895,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 						<SorSelCom
+							selIdeStr='conSorSel'
+
 							labTexStr='Sort'
 							optLisArr={ CIS_OPT_ARR }
-							selIdeStr='conSorSel'
 							value={ iteSorStr }
 
 							onChange={ ( keyValStr ) => actStoObj.setSorFun( 'conditionals', keyValStr ) }

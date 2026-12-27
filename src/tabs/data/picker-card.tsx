@@ -647,9 +647,10 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 								<SorSelCom
+									selIdeStr={ `iteSorSel--${ picCurObj.id }` }
+
 									labTexStr='Sort'
 									optLisArr={ pisOptFun( picCurObj.mode ) }
-									selIdeStr={ `iteSorSel--${ picCurObj.id }` }
 									value={ iteSorStr }
 
 									onChange={ ( keyValStr ) => actStoObj.setSorFun( picCurObj.id, keyValStr ) }

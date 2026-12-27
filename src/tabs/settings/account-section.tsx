@@ -611,19 +611,20 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 					<AccForCom
+						fieIdeStr='accFinInp'
+						spaIdeStr='accFinSpa'
+
 						data-element-name-hook='accFinFor'
 
 						butKinStr='primary'
 						butLabStr='Finish sign-in'
 						fieAutStr='email'
-						fieIdeStr='accFinInp'
 						fieTypStr='email'
 						fieValStr={ emaAdrStr }
 						forClaStr={ cssModObj.accFinFor }
 						inpClaStr={ cssModObj.accEmaInp }
 						inpPlaStr='you@example.com'
 						labTexStr='Finish signing in'
-						spaIdeStr='accFinSpa'
 						spaTexStr='Enter the email address the sign-in link was sent to.'
 
 						onChaFieFun={ setEmaAdrStr }
@@ -674,13 +675,15 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 							<AccForCom
+								fieIdeStr='accEmaInp'
+								spaIdeStr='accEmaSpa'
+
 								data-element-name-hook='accLinFor'
 
 								butKinStr='secondary'
 								butLabStr={ linSenStr ? 'Send another link' : 'Email me a link' } // What: Button Label String. Why: The button says whether a link already went. How: This reads "Send another link" once linSenStr holds an address, otherwise "Email me a link".
 								fieAutStr='email'
 								fieHooStr='accEmaInp'
-								fieIdeStr='accEmaInp'
 								fieKeyStr={ linSenStr }
 								fieTypStr='email'
 								fieValStr={ emaAdrStr }
@@ -689,7 +692,6 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								inpPlaStr='you@example.com'
 								labTexStr='Email address'
 								spaFadBoo
-								spaIdeStr='accEmaSpa'
 								spaTexStr={ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : 'We’ll email you a link that signs you in, with no password to remember.' } // What: Span Text String. Why: The sentence beside the field says whether a link was sent. How: This names the address the link went to once linSenStr is set, otherwise says what the emailed link does.
 
 								onChaFieFun={ setEmaAdrStr }
@@ -705,19 +707,20 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 							<AccForCom
+								fieIdeStr='accPasInp'
+								spaIdeStr='accPasSpa'
+
 								data-element-name-hook='accPasFor'
 
 								butKinStr='secondary'
 								butLabStr='Finish sign-in'
 								fieHooStr='accPasInp'
-								fieIdeStr='accPasInp'
 								fieTypStr='url'
 								fieValStr={ pasUrlStr }
 								forClaStr={ cssModObj.accPasFor }
 								inpClaStr={ cssModObj.accPasInp }
 								inpPlaStr='Paste the link here'
 								labTexStr='Paste the link'
-								spaIdeStr='accPasSpa'
 								spaTexStr='Using the installed app? If the link opened in your browser instead, copy that page’s address and paste it here.'
 
 								onChaFieFun={ setPasUrlStr }

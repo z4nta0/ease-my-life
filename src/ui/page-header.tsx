@@ -124,8 +124,9 @@ function PagHeaCom ( { cliIdeStr, helButNod, intNodArr, isaTigBoo, kicTexStr, on
 
 
 					<BraMarCom
-						claNamStr={ cssModObj.braMarSvg }
 						cliIdeStr={ cliIdeStr }
+
+						claNamStr={ cssModObj.braMarSvg }
 						isaHidBoo
 					/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and the caller's clip ID, hidden from screen readers. */ }
 

@@ -1296,6 +1296,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 			<PagHeaCom
 				cliIdeStr='braMarCli--dat'
+
 				helButNod={ ( // What: Help Button Node. Why: The page header draws this tab's own help toggle beside its kicker. How: This passes a toggle that reflects helOpeBoo and flips it on click.
 
 
@@ -1525,9 +1526,10 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 				<SorSelCom
+					selIdeStr='secSorSel'
+
 					labTexStr='Sort'
 					optLisArr={ SEC_SOR_ARR }
-					selIdeStr='secSorSel'
 					value={ secSorStr }
 
 					onChange={ ( keyValStr ) => actStoObj.setSorFun( 'sections', keyValStr ) }
