@@ -372,8 +372,8 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param iteIdeStr - Item Identifier String: The ID of the
-	 *                    item whose row is closing.
+	 * @param iteIdeStr - Item Identifier String: The ID of the item whose row
+	 *                    is closing.
 	 *
 	 * @returns This function does not return anything.
 	 *
