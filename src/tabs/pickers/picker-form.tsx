@@ -159,10 +159,10 @@ function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEl
 
 				butTypStr='button'
 				claModObj={ cssModObj }
-				swiRolStr='switch'
 
 				ariCheBoo={ value }
 				ariLabStr={ labTexStr }
+				swiRolStr='switch'
 
 				onTogSwiFun={ onTogRowFun }
 			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This calls onTogRowFun when pressed. Its data-element-name-hook is read by help mode and the test suites. */ }
@@ -1408,10 +1408,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								<TogSwiCom
 									butTypStr='button'
 									claModObj={ cssModObj }
-									swiRolStr='switch'
 
 									ariCheBoo={ conAttBoo }
 									ariLabStr='Attach a conditional'
+									swiRolStr='switch'
 
 									onTogSwiFun={ () => setConAttBoo( ( preValBoo ) => !preValBoo ) }
 								/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the conditional attachment. How: This flips conAttBoo on click. Its data-element-name-hook is read by help mode and the test suites. */ }

@@ -226,11 +226,11 @@ function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, expPhrEle, fadExpBoo, on
 
 			<TogSwiCom
 				claModObj={ cssModObj }
-				swiRolStr={ swiRolStr }
 
 				ariActBoo={ ariActBoo }
 				ariCheBoo={ ariCheBoo }
 				ariLabStr={ ariLabStr }
+				swiRolStr={ swiRolStr }
 
 				onTogSwiFun={ onTogSetFun }
 			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This passes the switch its state, label, role, and action. Its data-element-name-hook is read by help mode and the test suites. */ }
@@ -1147,10 +1147,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						: <>picker <strong>will always run</strong>. Attach a conditional to add a trigger that can prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
 					}
 					setNamStr='Attach a conditional'
-					swiRolStr='switch'
 
 					ariCheBoo={ conAttBoo }
 					ariLabStr='Attach a conditional'
+					swiRolStr='switch'
 
 					onTogSetFun={ () => { // What: On Toggle Setting Function. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
 
