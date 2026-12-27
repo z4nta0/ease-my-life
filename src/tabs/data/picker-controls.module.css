@@ -585,14 +585,6 @@
 
 
 }
-.groOkaBut:disabled { /* What: Disabled Group Okay Button. Why: A blank name can't be confirmed and should look it. How: This dims it and drops the pointer cursor. */
-
-
-	cursor  : default;
-	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-
-
-}
 .groCanBut:hover { /* What: Hovered Group Cancel Button. Why: Cancel should read as backing out. How: This tints it in the danger color. */
 
 
@@ -606,6 +598,14 @@
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+.groOkaBut:disabled { /* What: Disabled Group Okay Button. Why: A blank name can't be confirmed and should look it. How: This dims it and drops the pointer cursor. */
+
+
+	cursor  : default;
+	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
 
 
 }

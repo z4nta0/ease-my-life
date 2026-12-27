@@ -407,18 +407,18 @@
 
 
 }
+.styPreBut:not( :disabled ):active { /* What: Pressed Style Preview Button. Why: A live button should register a press before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 .styPreBut:disabled { /* What: Disabled Style Preview Button. Why: A preview that can't play right now should look unavailable. How: This dims it and drops the pointer cursor. */
 
 
 	cursor  : default;
 	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-
-
-}
-.styPreBut:not( :disabled ):active { /* What: Pressed Style Preview Button. Why: A live button should register a press before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

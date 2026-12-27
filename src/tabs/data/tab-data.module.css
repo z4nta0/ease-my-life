@@ -256,19 +256,19 @@
 
 
 }
+.datCreBut:where( :not( :disabled ) ):active { /* What: Pressed Data Create Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 .datCreBut:disabled { /* What: Disabled Data Create Button. Why: While the Explore Data tour points at the "Create Picker" button, a click would open a draft the tour can't follow, so the button should look unavailable. How: This dims it and stops it taking the pointer. */
 
 
 	cursor         : default;
 	opacity        : 0.5;
 	pointer-events : none;
-
-
-}
-.datCreBut:where( :not( :disabled ) ):active { /* What: Pressed Data Create Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

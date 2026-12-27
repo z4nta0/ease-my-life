@@ -46,18 +46,18 @@
 
 
 }
+.booResBut:where( :not( :disabled ) ):active { /* What: Pressed Boost Reset Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 .booResBut:disabled { /* What: Disabled Boost Reset Button. Why: With no boost to reset the button should look unavailable. How: This dims it and drops the pointer cursor. */
 
 
 	cursor  : default;
 	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-
-
-}
-.booResBut:where( :not( :disabled ) ):active { /* What: Pressed Boost Reset Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

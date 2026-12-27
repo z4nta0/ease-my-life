@@ -817,18 +817,18 @@
 
 
 }
+.weiSteBut:where( :not( :disabled ) ):active { /* What: Pressed Weight Step Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 .weiSteBut:disabled { /* What: Disabled Weight Step Button. Why: A step past the odds' limit is unavailable and should look it. How: This dims the button and drops the pointer cursor. */
 
 
 	cursor  : default;
 	opacity : var( --cdn-pow-004-rec ); /* Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
-
-
-}
-.weiSteBut:where( :not( :disabled ) ):active { /* What: Pressed Weight Step Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
