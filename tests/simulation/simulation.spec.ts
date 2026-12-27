@@ -102,8 +102,6 @@ const OUT_DIR_OBJ = new URL( '../output/simulation/', import.meta.url ); // What
 
 const SED_VAL_NUM = Number( process.env.EML_SIM_SEED || 20261004 ); // What: Seed Value Number. Why: The same seed repeats the same picks. How: This reads EML_SIM_SEED, defaulting to a fixed seed.
 
-
-
 type SegDefTyp = { dayNum : number, staIsoStr : string }; // What: Segment Definition Type. Why: The run covers stretches of days. How: This holds a stretch's start and length.
 
 const SEG_DEF_ARR : SegDefTyp[] = process.env.EML_SIM_SEGMENTS ? JSON.parse( process.env.EML_SIM_SEGMENTS ) : [ // What: Segment Definition Array. Why: The default stretches cover weekly, monthly, and year-end schedules. How: This reads EML_SIM_SEGMENTS or uses the defaults.
