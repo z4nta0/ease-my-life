@@ -238,8 +238,6 @@ test( "a Today group header's merge status and name alert regions are in the pag
 	await expect( aleLoc ).toBeEmpty(); // What: Empty Alert Assertion. Why: No rename has collided yet, and a real group header's rename merges instead of blocking, so this alert only has its empty state to check here. How: This checks the region holds no text.
 	await expect( staLoc ).toBeEmpty(); // What: Empty Status Assertion. Why: No rename is pending yet. How: This checks the region holds no text.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
 
 
@@ -752,8 +750,6 @@ test( "a reminder editor's visibility region is in the page and empty, and holds
 
 	await expect( visRegLoc.first() ).toBeAttached();                        // What: Regions Present Assertion. Why: The regions must be in the page before anything is said. How: This checks at least one is attached.
 	await expect( visRegLoc.filter( { hasText : /\S/ } ) ).toHaveCount( 0 ); // What: Regions Empty Assertion. Why: A reminder showing today needs no note. How: This checks no region holds any text.
-
-
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Weekly' } ).click();  // What: Weekly Choice Call. Why: A weekly schedule can skip today. How: This switches the repeat to weekly.
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Tuesday' } ).click(); // What: Tuesday On Call. Why: The reminder must show on another day. How: This adds Tuesday to its days.
