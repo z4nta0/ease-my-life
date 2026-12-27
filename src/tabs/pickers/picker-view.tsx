@@ -133,7 +133,7 @@ function DriBarCom ( { curValNum, shoDriBoo, tipTexStr, tonValStr, valRouNum } :
 			data-drift-leave-active={ barLeaObj.cloBoo || undefined } // What: Drift Leave Active Attribute. Why: The bar eases away once the toggle turns off. How: This sets the presence-only attribute while the leave plays.
 			data-element-name-hook='driBarSpa'
 
-			onAnimationEnd={ barLeaObj.onLeaEndFun } // What: Animation End Handler. Why: The bar unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the span's own.
+			onAnimationEnd={ barLeaObj.onLeaEndFun } // What: On Animation End. Why: The bar unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the span's own.
 		>{ /* What: Drift Bar Span Element. Why: The bar and its value need one box to fade in and out together. How: This plays the arrival after a toggle back on and the leave once the toggle turns off, and its data-element-name-hook is read by the test suites. */ }
 
 
@@ -1473,7 +1473,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									data-row-ineligible-active={ !eliHerBoo || undefined } // What: Row Ineligible Active Attribute. Why: An item that can't be picked right now reads a little quieter. How: This sets the presence-only attribute while eliHerBoo is false.
 									data-row-vacation-active={ curIteObj.vacation || undefined } // What: Row Vacation Active Attribute. Why: An inactive item reads as set aside. How: This sets the presence-only attribute while the item is inactive.
 
-									onAnimationEnd={ ( aniEveObj ) => aniEndFun( aniEveObj, actStoObj.delIteFun, insSavStr, setInsSavStr, rmvIdeStr, setRmvIdeStr, curIteObj.id ) } // What: On Animation End Handler. Why: A new row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This hands the event and the insert and removal state to aniEndFun.
+									onAnimationEnd={ ( aniEveObj ) => aniEndFun( aniEveObj, actStoObj.delIteFun, insSavStr, setInsSavStr, rmvIdeStr, setRmvIdeStr, curIteObj.id ) } // What: On Animation End. Why: A new row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This hands the event and the insert and removal state to aniEndFun.
 								>{ /* What: Pool Row Div Element. Why: Every pool item needs one row, whichever of its own name/meta/actions or delete-confirm content currently applies. How: This carries the row's insert, confirm, and removing modifier classes, and commits the real delete/removal once its own removal keyframe finishes. */ }
 
 

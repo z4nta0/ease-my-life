@@ -560,7 +560,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 						onBlur={ onNamBluFun }
 						onChange={ ( chaEveObj ) => onNamChaFun( chaEveObj.target.value ) }
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name for the caller's own blur handling.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name for the caller's own blur handling.
 					/>{ /* What: Row Name Input Element. Why: This is the row's own live-editable name field. How: This reports every keystroke through onNamChaFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 

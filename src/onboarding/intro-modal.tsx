@@ -127,7 +127,7 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 			aria-modal='true'
 			role='dialog'
 
-			onAnimationEnd={ ( aniEveObj ) => { if ( leaFunObj && aniEveObj.target === aniEveObj.currentTarget ) leaFunObj.runFun(); } } // What: Leave End Handler. Why: The chosen button's handler must wait for the scrim's own leave to finish, not a child's animation ending. How: This runs the stored handler once, only when the animation that ended is the scrim's own and a leave is playing.
+			onAnimationEnd={ ( aniEveObj ) => { if ( leaFunObj && aniEveObj.target === aniEveObj.currentTarget ) leaFunObj.runFun(); } } // What: On Animation End. Why: The chosen button's handler must wait for the scrim's own leave to finish, not a child's animation ending. How: This runs the stored handler once, only when the animation that ended is the scrim's own and a leave is playing.
 		>{ /* What: Intro Scrim Div Element. Why: This is the modal's own full-viewport, scrollable backdrop. How: This wraps the intro card below and marks itself as an accessible dialog named by titHeaStr. Its data-element-name-hook is read by the Escape-key handler and the test suites. */ }
 
 

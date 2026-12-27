@@ -758,7 +758,7 @@ function AppRooCom () : React.JSX.Element {
 				href='#main'
 				inert={ modLayBoo || undefined } // What: Skip Link Inert Attribute. Why: An open drawer layer inerts the main area the link targets, so the link goes inert with the rest of the page. How: This sets the boolean attribute while modLayBoo is true and removes it otherwise.
 
-				onClick={ ( cliEveObj ) => { // What: Skip Link Click Handler. Why: The skip link should move focus past the tab bar to the open tab without leaving a hash in the address. How: This leaves a modified click to the browser, then cancels the jump and focuses the main area.
+				onClick={ ( cliEveObj ) => { // What: On Click. Why: The skip link should move focus past the tab bar to the open tab without leaving a hash in the address. How: This leaves a modified click to the browser, then cancels the jump and focuses the main area.
 
 
 					if ( modCliFun( cliEveObj ) ) return; // What: Modified Click Guard. Why: A click with another button or a modifier key held should open the link the browser's usual way. How: This leaves any such click alone.
@@ -821,7 +821,7 @@ function AppRooCom () : React.JSX.Element {
 
 					aria-hidden='true'
 
-					onAnimationEnd={ () => { if ( !raiOpeBoo ) setScrMouBoo( false ); } } // What: Scrim Animation End Handler. Why: The scrim can only leave the page once its fade-out has played. How: This unmounts it when an animation ends while the rail is closed.
+					onAnimationEnd={ () => { if ( !raiOpeBoo ) setScrMouBoo( false ); } } // What: On Animation End. Why: The scrim can only leave the page once its fade-out has played. How: This unmounts it when an animation ends while the rail is closed.
 					onClick={ cloRaiFun }
 				/> // What: Rail Scrim Div Element. Why: A tap on the dimmed area outside an open rail drawer should close it. How: This renders a full-screen overlay that closes the rail when clicked, drawn only in the side placement when the app is 720px wide or less, and hidden from screen readers since it's purely a visual/interaction affordance. Its data-element-name-hook is read by help mode, which leaves a tap on it through so the drawer can close, and by the test suites.
 

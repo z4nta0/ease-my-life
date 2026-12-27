@@ -258,7 +258,7 @@ type NrcProTyp = { claModObj : Record< string, string >, subTexStr : string, wei
  * NonRowCom = None Row Component
  *
  * @summary
- * Renders the "Weight" row of a random-mode item or conditional: its label,
+ * Renders the Weight row of a random-mode item or conditional: its label,
  * a subtitle saying why there is nothing to set, and a "No weight" note in
  * place of a control. The note carries its own hook only when the caller
  * names one.
@@ -272,7 +272,7 @@ type NrcProTyp = { claModObj : Record< string, string >, subTexStr : string, wei
  * @param props.weiHooStr - Weight Hook String: The hook the "No weight" note
  *                          carries, left off when not given.
  *
- * @returns The "Weight" row with its "No weight" note.
+ * @returns The Weight row with its "No weight" note.
  *
  * @example
  * ```tsx

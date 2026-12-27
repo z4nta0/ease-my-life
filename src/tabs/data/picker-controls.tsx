@@ -860,7 +860,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						aria-label='Picker name'
 
 						onChange={ ( chaEveObj ) => patPicFun( { name : chaEveObj.target.value } ) }
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down Handler. Why: Enter should end editing the name, as it ends editing the group input. How: This blurs the input when keyEveObj.key is 'Enter'.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Enter should end editing the name, as it ends editing the group input. How: This blurs the input when keyEveObj.key is 'Enter'.
 					/>{ /* What: Basics Name Input Element. Why: A picker's own name is edited right in Controls rather than through a separate form. How: This writes every keystroke into the draft, tidied when the draft is committed, and blurs on Enter. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -934,7 +934,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									aria-label='Group name'
 
 									onChange={ ( chaEveObj ) => setNewGroStr( chaEveObj.target.value ) }
-									onKeyDown={ ( keyEveObj ) => { // What: On Key Down Handler. Why: Enter and Escape are the keyboard shortcuts for committing or discarding the typed group name. How: This calls cmtGroFun on Enter and canGroFun on Escape.
+									onKeyDown={ ( keyEveObj ) => { // What: On Key Down. Why: Enter and Escape are the keyboard shortcuts for committing or discarding the typed group name. How: This calls cmtGroFun on Enter and canGroFun on Escape.
 
 
 										if ( keyEveObj.key === 'Enter' ) cmtGroFun(); // What: Enter Commit Guard. Why: Enter should commit the typed group name immediately. How: This calls cmtGroFun when keyEveObj.key is 'Enter'.
@@ -1081,7 +1081,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									checked={ modSelBoo }
 									type='radio'
 
-									onChange={ () => patPicFun( { mode : modKeyStr as ModNamTyp } ) } // What: On Change Handler. Why: Choosing a mode radio selects that mode on the draft. How: This patches mode with modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
+									onChange={ () => patPicFun( { mode : modKeyStr as ModNamTyp } ) } // What: On Change. Why: Choosing a mode radio selects that mode on the draft. How: This patches mode with modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
 								/>{ /* What: Mode Option Input Element. Why: This is the actual selectable control for this mode. How: This is checked when modSelBoo is true and commits modKeyStr as the picker's own mode on change. */ }
 
 								<span
@@ -1357,7 +1357,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 									aria-label='Cadence'
 
-									onChange={ ( chaEveObj ) => patPicFun( { cadence : chaEveObj.target.value as CadNamTyp } ) } // What: On Change Handler. Why: Choosing a cadence option sets the draft's cadence. How: This patches cadence with the select's value. // What: Type Assertion Note. Why: A select's value is typed as a plain string. How: It's read as a cadence name, since every option the select offers is one.
+									onChange={ ( chaEveObj ) => patPicFun( { cadence : chaEveObj.target.value as CadNamTyp } ) } // What: On Change. Why: Choosing a cadence option sets the draft's cadence. How: This patches cadence with the select's value. // What: Type Assertion Note. Why: A select's value is typed as a plain string. How: It's read as a cadence name, since every option the select offers is one.
 								>{ /* What: Cadence Option Select Element. Why: This is the top-level "How often?" choice. How: This commits its own value directly as the picker's own cadence field. */ }
 
 
@@ -1402,7 +1402,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 										aria-label='Day selection'
 
-										onChange={ ( chaEveObj ) => patPicFun( { dateMode : chaEveObj.target.value as DatModTyp } ) } // What: On Change Handler. Why: Choosing a date mode sets how the draft's day is counted. How: This patches dateMode with the select's value. // What: Type Assertion Note. Why: A select's value is typed as a plain string. How: It's read as a date mode, since every option the select offers is one.
+										onChange={ ( chaEveObj ) => patPicFun( { dateMode : chaEveObj.target.value as DatModTyp } ) } // What: On Change. Why: Choosing a date mode sets how the draft's day is counted. How: This patches dateMode with the select's value. // What: Type Assertion Note. Why: A select's value is typed as a plain string. How: It's read as a date mode, since every option the select offers is one.
 									>{ /* What: Cadence Option Select Element. Why: This is the switch between anchoring to a fixed date vs. an nth weekday. How: This commits its own value directly as the picker's own dateMode field. */ }
 
 

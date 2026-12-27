@@ -215,7 +215,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 
 					aria-label={ `Delete ${ curIteObj.name }` }
 
-					onClick={ () => { // What: Open Confirm Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
+					onClick={ () => { // What: On Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
 
 
 						reqFocFun( trgMapObj.getFun( `can:${ curIteObj.id }` ) ); // What: Cancel Focus Request Call. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel".

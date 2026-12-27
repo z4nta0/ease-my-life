@@ -154,8 +154,8 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  * @param props.entStrArr              - Entry String Array: The values the
  *                                       rail has a pill for.
  * @param props.fieKeyStr              - Field Key String: The picker field
- *                                       the pills filter on, "group" or
- *                                       "mode".
+ *                                       the pills filter on, `group` or
+ *                                       `mode`.
  * @param props.labTexStr              - Label Text String: The rail's visible
  *                                       label.
  * @param props.onAllFilFun            - On All Filter Function: Called when
@@ -164,7 +164,7 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  *                                       an entry when its pill is pressed.
  * @param props.ref                    - Reference: Attached to the rail.
  * @param props.selFilStr              - Selected Filter String: The chosen
- *                                       value, or "all".
+ *                                       value, or `all`.
  *
  * @returns The filter rail.
  *
@@ -722,7 +722,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 									data-element-name-hook='picTabBut'
 									data-tab-select-active={ ( !creOpeBoo && curPicObj.id === actPicStr ) || undefined } // What: Tab Select Active Attribute. Why: The picker showing below reads as selected in the strip, unless the create form has taken over. How: This sets the presence-only attribute while this tab's picker is the active one and the form is closed.
 
-									onClick={ () => { // What: On Click Function. Why: Tapping a picker's tab shows that picker. How: This closes the create form and selects the picker.
+									onClick={ () => { // What: On Click. Why: Tapping a picker's tab shows that picker. How: This closes the create form and selects the picker.
 
 
 										setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.

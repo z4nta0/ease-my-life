@@ -644,7 +644,7 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 	const easCarLoc = curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ easIteObj.name } complete"]` ) } ); // What: Ease Card Locator. Why: The refill and check-off happen on this item's card. How: This finds the card by its check button's name.
 
 
-	await easCarLoc.locator( '[aria-label="Edit"]' ).click();                           // What: Editor Open Call. Why: Refill lives in the item editor. How: This opens it.
+	await easCarLoc.locator( '[aria-label="Edit"]' ).click();                           // What: Editor Open Call. Why: The "Refill" button lives in the item editor. How: This opens it.
 	await curPagObj.getByRole( 'button', { name : 'Refill' } ).click();                 // What: Refill Click Call. Why: The refill fills the item before it runs out. How: This clicks the editor's "Refill" button by its name.
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: The refill is a draft until saved. How: This clicks "Save".
 

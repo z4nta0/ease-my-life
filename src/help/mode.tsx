@@ -1119,7 +1119,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 							aria-label={ badLabStr }
 
-							onClick={ ( cliEveObj ) => { // What: Badge Click Handler. Why: A badge click should not bubble on to any ancestor's own click handler. How: This stops propagation, then toggles this badge's own tip open or closed.
+							onClick={ ( cliEveObj ) => { // What: On Click. Why: A badge click should not bubble on to any ancestor's own click handler. How: This stops propagation, then toggles this badge's own tip open or closed.
 
 
 								cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The capture-phase guard already let this click through, and nothing above the badge needs it. How: This stops the click from bubbling further.
@@ -1128,7 +1128,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 							} }
-							onFocus={ () => { // What: Badge Focus Handler. Why: Badges float beside their targets even when those targets have scrolled out of view, so tabbing could land on a badge off screen. How: When the focused badge sits outside the viewport, this scrolls the main area by its offset, which brings its target into view and lets the overlay re-place the badge beside it.
+							onFocus={ () => { // What: On Focus. Why: Badges float beside their targets even when those targets have scrolled out of view, so tabbing could land on a badge off screen. How: When the focused badge sits outside the viewport, this scrolls the main area by its offset, which brings its target into view and lets the overlay re-place the badge beside it.
 
 
 								const offTopBoo = badRecObj.top < 0;                                     // What: Off Top Boolean. Why: A badge above the viewport can't be seen. How: This checks its top edge.

@@ -1060,7 +1060,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 			steObjArr={ steObjArr }
 			touIdeStr={ `picker-${ picIdeStr }` }
 
-			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: Back from some steps needs a one-way change reversed or a closed editor reopened. How: This branches on tarSteNum, clicking the real DOM control that reverses the one-way transition the tour is backing out of (the form's Details tab or the item editor's Cancel button), or bumping the bus's reopen nonce where no real control can undo the step.
+			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: Back from some steps needs a one-way change reversed or a closed editor reopened. How: This branches on tarSteNum, clicking the real DOM control that reverses the one-way transition the tour is backing out of (the form's "Details" tab or the item editor's "Cancel" button), or bumping the bus's reopen nonce where no real control can undo the step.
 
 
 				if ( tarSteNum === 5 ) { // What: Details Step Back Check. Why: Reversing buiAddFun's own step needs the form pushed back to Details. How: This clicks the form's own "Details" step-indicator tab, the only way to reverse this from outside the form, which owns that step state locally.

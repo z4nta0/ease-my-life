@@ -39,7 +39,7 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 // #region Constants
 
-const CAN_DON_ELE = ( // What: Cancel Done Element. Why: The Cancel and Done buttons are explained the same way in Edit Mode's banner and its footer. How: This is the body both items render.
+const CAN_DON_ELE = ( // What: Cancel Done Element. Why: The "Cancel" and "Done" buttons are explained the same way in Edit Mode's banner and its footer. How: This is the body both items render.
 
 
 	<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
@@ -57,7 +57,7 @@ const CAN_DON_ELE = ( // What: Cancel Done Element. Why: The Cancel and Done but
 
 
 
-const EDI_BLO_ELE = ( // What: Edit Block Element. Why: The Skip and Edit buttons are explained the same way on a picker's card and on a reminder's card. How: This is the icon block both items render.
+const EDI_BLO_ELE = ( // What: Edit Block Element. Why: The "Skip" and "Edit" buttons are explained the same way on a picker's card and on a reminder's card. How: This is the icon block both items render.
 
 
 	<IcoBloCom
@@ -75,7 +75,7 @@ const SEC_LOG_ELE = <>This opens a log of everything that has happened for this 
 
 
 
-const SKI_BLO_ELE = ( // What: Skip Block Element. Why: The Skip and Edit buttons are explained the same way on a picker's card and on a reminder's card. How: This is the icon block both items render.
+const SKI_BLO_ELE = ( // What: Skip Block Element. Why: The "Skip" and "Edit" buttons are explained the same way on a picker's card and on a reminder's card. How: This is the icon block both items render.
 
 
 	<IcoBloCom

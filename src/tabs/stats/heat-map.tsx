@@ -357,7 +357,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 									aria-label={ ariLabStr }
 									title={ titTexStr }
 
-									onClick={ () => onSelDayFun( selDayBoo ? null : dayCurObj.datStr ) } // What: Cell Select Click. Why: Tapping the selected cell again should clear the selection. How: This reports the cell's date through onSelDayFun, or null when that date is already selected.
+									onClick={ () => onSelDayFun( selDayBoo ? null : dayCurObj.datStr ) } // What: On Click. Why: Tapping the selected cell again should clear the selection. How: This reports the cell's date through onSelDayFun, or null when that date is already selected.
 								/> // What: Heat Cell Button Element. Why: Each day needs its own tappable, color-coded cell. How: This asks the parent, on click, to select this cell's own date (or clear the selection, if it is already selected).
 
 

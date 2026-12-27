@@ -355,9 +355,9 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 
 						aria-label='Reminder name'
 
-						onChange={ ( chaEveObj ) => onRenTasFun!( chaEveObj.target.value ) } // What: Non-Null Note. Why: A due-reminder card is rendered with onRenTasFun set. How: The ! tells TypeScript the callback is set here.
-						onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Row Click Isolation. Why: Clicking into the name input must not also toggle the row done. How: This stops the click from bubbling to the card.
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name in the draft until "Save".
+						onChange={ ( chaEveObj ) => onRenTasFun!( chaEveObj.target.value ) } // What: On Change. Why: Typing in the name field renames the reminder as it goes. How: This hands the new value to onRenTasFun. // What: Non-Null Note. Why: A due-reminder card is rendered with onRenTasFun set. How: The ! tells TypeScript the callback is set here.
+						onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: On Click. Why: Clicking into the name input must not also toggle the row done. How: This stops the click from bubbling to the card.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name in the draft until "Save".
 					/> // What: Reminder Name Input Element. Why: While isaOpeBoo, the plain name div below is replaced with a live-editable input. How: This writes every change into the editor's draft through onRenTasFun, trimmed on "Save", and blurs itself on Enter. Its data-element-name-hook is read by help mode, the card click handlers, and the test suites.
 
 
@@ -378,7 +378,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 				className={ cssModObj.carActDiv }
 
 				data-element-name-hook='carActDiv'
-			>{ /* What: Card Actions Div Element. Why: Skip and Edit are the row's own click-isolated actions. How: This wraps both buttons below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+			>{ /* What: Card Actions Div Element. Why: "Skip" and "Edit" are the row's own click-isolated actions. How: This wraps both buttons below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 				<button
@@ -389,7 +389,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 					aria-label='Skip reminder'
 					title='Skip'
 
-					onClick={ ( cliEveObj ) => { // What: Skip Click Handler. Why: Skip must not also toggle the row done. How: This isolates the click, then toggles the skip confirm.
+					onClick={ ( cliEveObj ) => { // What: On Click. Why: Skip must not also toggle the row done. How: This isolates the click, then toggles the skip confirm.
 
 
 						cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
@@ -422,7 +422,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 					aria-label='Edit reminder'
 					title='Edit'
 
-					onClick={ ( cliEveObj ) => { // What: Edit Click Handler. Why: Edit must not also toggle the row done. How: This isolates the click, then toggles the editor.
+					onClick={ ( cliEveObj ) => { // What: On Click. Why: Edit must not also toggle the row done. How: This isolates the click, then toggles the editor.
 
 
 						cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
@@ -1064,7 +1064,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							aria-label='Add a Reminder'
 							title='Add a Reminder'
 
-							onClick={ () => { // What: Add Toggle Click. Why: The same button opens the quick-add form or cancels it when already open. How: This calls canAddFun while addOpeBoo, staAddFun otherwise.
+							onClick={ () => { // What: On Click. Why: The same button opens the quick-add form or cancels it when already open. How: This calls canAddFun while addOpeBoo, staAddFun otherwise.
 
 
 								if ( addOpeBoo ) canAddFun(); // What: Cancel Add Branch. Why: An open form's button cancels it. How: This calls canAddFun while addOpeBoo is true.
@@ -1181,8 +1181,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 								aria-label='Reminder name'
 
-								onChange={ ( chaEveObj ) => setDraTasObj( ( curDraObj ) => ( { ...curDraObj!, name : chaEveObj.target.value } ) ) } // What: Non-Null Note. Why: The quick-add form only renders, and so only edits, while a draft is open. How: The ! tells TypeScript the previous draft is set.
-								onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) cmtAddFun(); } } // What: Enter Commit Shortcut. Why: Pressing Enter in the name field should add the reminder. How: This calls cmtAddFun on Enter.
+								onChange={ ( chaEveObj ) => setDraTasObj( ( curDraObj ) => ( { ...curDraObj!, name : chaEveObj.target.value } ) ) } // What: On Change. Why: Typing in the quick-add field fills the draft's name. How: This copies the new value into the draft. // What: Non-Null Note. Why: The quick-add form only renders, and so only edits, while a draft is open. How: The ! tells TypeScript the previous draft is set.
+								onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) cmtAddFun(); } } // What: On Key Down. Why: Pressing Enter in the name field should add the reminder. How: This calls cmtAddFun on Enter.
 							/>{ /* What: Add Name Input Element. Why: This is the quick-add form's own primary, first-focused field. How: This commits every keystroke straight into draTasObj, and Enter commits the whole form via cmtAddFun. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 

@@ -378,8 +378,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 							role='button'
 							tabIndex={ 0 }
 
-							onDragStart={ ( draEveObj ) => draEveObj.preventDefault() } // What: Native Drag Block. Why: Reordering runs on pointer events, so the browser's own drag gesture is not wanted. How: This calls preventDefault on dragstart.
-							onPointerDown={ ( poiEveObj ) => onGriDowFun!( poiEveObj ) } // What: Non-Null Note. Why: GroHeaCom expects onGriDowFun whenever ediModBoo is true, which is when the grip is drawn. How: The ! tells TypeScript the handler is set.
+							onDragStart={ ( draEveObj ) => draEveObj.preventDefault() } // What: On Drag Start. Why: Reordering runs on pointer events, so the browser's own drag gesture is not wanted. How: This calls preventDefault on dragstart.
+							onPointerDown={ ( poiEveObj ) => onGriDowFun!( poiEveObj ) } // What: On Pointer Down. Why: Pressing the grip starts the group's drag. How: This hands the pointer event to onGriDowFun. // What: Non-Null Note. Why: GroHeaCom expects onGriDowFun whenever ediModBoo is true, which is when the grip is drawn. How: The ! tells TypeScript the handler is set.
 						>{ /* What: Group Grip Span Element. Why: This is the actual pointer-drag handle for reordering this group. How: This forwards its own pointerdown to onGriDowFun and blocks the native HTML5 drag gesture entirely. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
@@ -418,7 +418,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 							aria-label='Group name'
 
 							onBlur={ cmtEdiFun }
-							onChange={ ( chaEveObj ) => { // What: Change Handler. Why: Typing both updates the draft and clears any staged collision error, since the user is now fixing it. How: This copies the input's value into draNamStr, then clears namErrStr if one is set.
+							onChange={ ( chaEveObj ) => { // What: On Change. Why: Typing both updates the draft and clears any staged collision error, since the user is now fixing it. How: This copies the input's value into draNamStr, then clears namErrStr if one is set.
 
 
 								setDraNamStr( chaEveObj.target.value ); // What: Draft Name Update. Why: The field is controlled, so every keystroke must land in draNamStr. How: This copies the input's own current value.
@@ -428,7 +428,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 							} }
-							onKeyDown={ ( keyEveObj ) => { // What: Key Down Handler. Why: Enter should commit (via a blur) and Escape should cancel. How: This blurs the input on Enter and calls canEdiFun on Escape.
+							onKeyDown={ ( keyEveObj ) => { // What: On Key Down. Why: Enter should commit (via a blur) and Escape should cancel. How: This blurs the input on Enter and calls canEdiFun on Escape.
 
 
 								if ( keyEveObj.key === 'Enter' ) { // What: Enter Branch. Why: Enter commits the rename, which happens through the input's own onBlur, and the keyboard owes focus a landing place. How: This marks the close as a key close, then blurs the input, firing cmtEdiFun.

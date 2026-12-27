@@ -104,7 +104,7 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 
 			data-element-name-hook='lisIteDiv'
 
-			onAnimationEnd={ ( aniEveObj ) => { // What: On Animation End Handler. Why: The card's own close animation must finish before its parent clears or keeps the item. How: This hands the end to onCloEndFun once the closing animation is over.
+			onAnimationEnd={ ( aniEveObj ) => { // What: On Animation End. Why: The card's own close animation must finish before its parent clears or keeps the item. How: This hands the end to onCloEndFun once the closing animation is over.
 
 
 				if ( !iteCloBoo || aniEveObj.target !== aniEveObj.currentTarget ) return; // What: Not Closing Guard. Why: Only the card's own closing animation should finish the close. How: This bails out unless iteCloBoo is set and the event came from this element.
@@ -121,7 +121,7 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 			<div
 				className={ cssModObj.lisRowDiv }
 
-				onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Stop Propagation Click Handler. Why: A click in the name row must not reach the pool wrap around it. How: This calls stopPropagation on the click event.
+				onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: On Click. Why: A click in the name row must not reach the pool wrap around it. How: This calls stopPropagation on the click event.
 			>{ /* What: List Row Div Element. Why: A click inside the name row must not bubble up to whatever the pool wrap itself listens for. How: This stops propagation on every click. */ }
 
 
@@ -143,7 +143,7 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 
 						aria-label='Item name'
 
-						onBlur={ onNamCmtFun && ( ( bluEveObj ) => { // What: On Blur Handler. Why: Leaving the name field commits a tidied name, where the parent asks for it. How: This trims the value and hands it to onNamCmtFun when it's non-empty, and is left off when onNamCmtFun isn't given.
+						onBlur={ onNamCmtFun && ( ( bluEveObj ) => { // What: On Blur. Why: Leaving the name field commits a tidied name, where the parent asks for it. How: This trims the value and hands it to onNamCmtFun when it's non-empty, and is left off when onNamCmtFun isn't given.
 
 
 							const newNamStr = bluEveObj.target.value.trim(); // What: New Name String. Why: A blur commit should tidy the name, not keep stray whitespace. How: This trims the input's current value.
@@ -154,7 +154,7 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 
 						} ) }
 						onChange={ ( chaEveObj ) => onNamChaFun( chaEveObj.target.value ) }
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Handler. Why: Pressing Enter should finish editing the name. How: This blurs the input when the key is Enter, which runs the blur commit where one is set.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish editing the name. How: This blurs the input when the key is Enter, which runs the blur commit where one is set.
 					/>{ /* What: Row Name Input Element. Why: This is the actual live-typed name field for the item being added or edited. How: This reports every change through onNamChaFun and blurs itself on Enter. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 

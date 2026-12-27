@@ -150,7 +150,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, th
 					title={ swaRowObj.titStr }
 
 					onChange={ ( chaEveObj ) => setColFun( swaRowObj.keyStr, chaEveObj.target.value ) }
-					onClick={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates the custom theme named by cusKeyStr.
+					onClick={ () => actStoObj.setTheFun( cusKeyStr ) } // What: On Click. Why: Clicking a swatch should make this custom theme the live one. How: This activates the custom theme named by cusKeyStr.
 				/> // What: Custom Swatch Input Element. Why: This is the live control for one of the custom theme's own colors, its width set by its row. How: This activates this custom theme on click and saves a new color via setColFun on change.
 
 
@@ -167,8 +167,8 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, th
 				aria-label={ `Name for your custom ${ theModStr === 'dark' ? 'dark' : 'light' } theme` } // What: Name Label Text. Why: The input's accessible name should say which custom theme it names. How: This reads "dark" on the Dark card and "light" otherwise.
 
 				onChange={ ( chaEveObj ) => actStoObj.renCusFun( theModStr, chaEveObj.target.value ) }
-				onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Click Propagation Stop. Why: A click in the name field should stay inside the field. How: This stops the click from reaching the row.
-				onFocus={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Focus Handler. Why: Focusing the name field should make this custom theme the live one. How: This activates the custom theme named by cusKeyStr.
+				onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: On Click. Why: A click in the name field should stay inside the field. How: This stops the click from reaching the row.
+				onFocus={ () => actStoObj.setTheFun( cusKeyStr ) } // What: On Focus. Why: Focusing the name field should make this custom theme the live one. How: This activates the custom theme named by cusKeyStr.
 			/>{ /* What: Custom Name Input Element. Why: A custom theme can carry its own user-chosen display name instead of a fixed preset name. How: This activates this custom theme on focus, saves the typed name via actStoObj.renCusFun on change, and stops click propagation. */ }
 
 			{ actTheBoo && ( // What: Active Checkmark Check. Why: A checkmark should only exist while this specific custom theme is the active one. How: This renders the checkmark span only while actTheBoo is true.
@@ -246,7 +246,7 @@ function TheRowCom ( { actTheBoo, darModBoo, onActTheFun, thePalObj } : TrcProTy
 			tabIndex={ 0 }
 
 			onClick={ onActTheFun }
-			onKeyDown={ ( keyEveObj ) => { // What: Row Key Down Handler. Why: A div acting as a radio option must also activate from the keyboard, the way a native radio would. How: This activates the theme on Enter or Space, preventing Space's own default page scroll.
+			onKeyDown={ ( keyEveObj ) => { // What: On Key Down. Why: A div acting as a radio option must also activate from the keyboard, the way a native radio would. How: This activates the theme on Enter or Space, preventing Space's own default page scroll.
 
 
 				if ( keyEveObj.key === 'Enter' || keyEveObj.key === ' ' ) { // What: Activation Key Check. Why: Only Enter and Space should activate the row. How: This runs the activation only for those 2 keys.

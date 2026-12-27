@@ -196,7 +196,7 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 					role='button'
 					tabIndex={ 0 }
 
-					onDragStart={ ( draEveObj ) => draEveObj.preventDefault() } // What: Native Drag Block. Why: Reordering runs on pointer events, so the browser's own drag gesture is not wanted. How: This calls preventDefault on dragstart.
+					onDragStart={ ( draEveObj ) => draEveObj.preventDefault() } // What: On Drag Start. Why: Reordering runs on pointer events, so the browser's own drag gesture is not wanted. How: This calls preventDefault on dragstart.
 					onPointerDown={ ( poiEveObj ) => onGriDowFun( poiEveObj ) }
 				>{ /* What: Card Grip Span Element. Why: This is the actual pointer-drag handle for reordering this row within its group. How: This forwards its own pointerdown to onGriDowFun and blocks the native HTML5 drag gesture entirely. Its data-element-name-hook is read by help mode and the test suites. */ }
 
@@ -840,8 +840,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 						aria-label='Item name'
 
 						onChange={ ( chaEveObj ) => onRenIteFun( chaEveObj.target.value ) }
-						onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Row Click Stop. Why: A click into the name field must not also reach the card's own row click. How: This stops the click's propagation.
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Handler. Why: Enter should finish typing the name. How: This blurs the input when the key is Enter.
+						onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: On Click. Why: A click into the name field must not also reach the card's own row click. How: This stops the click's propagation.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Enter should finish typing the name. How: This blurs the input when the key is Enter.
 					/> // What: Entry Name Input Element. Why: This is the actual editable field for renaming the item in place. How: This writes every change into the editor's draft through onRenIteFun, and blurs on Enter. Its data-element-name-hook is read by help mode and the test suites.
 
 

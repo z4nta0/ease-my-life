@@ -11,7 +11,7 @@ import { BooResCom    } from './boost-reset.tsx';       // What: Boost Reset Com
 import { ChrRowCom    } from './ease-rows.tsx';         // What: Charge Row Component. Why: The ease modes' full-charge row, "Fill" or "Refill", is shared with the item editor. How: This is rendered once in the ease-mode settings below, with its words picked by direction.
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
 import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
-import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' "Soonest"/"Latest" bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
+import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' Soonest/Latest bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
 import { NonRowCom    } from './ease-rows.tsx';         // What: None Row Component. Why: Random mode's "No weight" row is shared with the item editor. How: This is rendered inside the random mode's row wrapper.
 import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
@@ -344,7 +344,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						aria-describedby={ `conNamErr--${ insIdeStr }` }
 						aria-invalid={ !!namErrStr }
 
-						onBlur={ ( bluEveObj ) => { // What: Name Blur Handler. Why: A typed name should be tidied once the user leaves the field, not on every keystroke. How: This normalizes the value via norConFun and patches it back when non-empty.
+						onBlur={ ( bluEveObj ) => { // What: On Blur. Why: A typed name should be tidied once the user leaves the field, not on every keystroke. How: This normalizes the value via norConFun and patches it back when non-empty.
 
 
 							const norNamStr = norConFun( bluEveObj.target.value ); // What: Normalize Name String. Why: A typed name should be tidied to the same casing rule pickers use, once the field loses focus. How: This calls norConFun against the input's own current value.
@@ -355,7 +355,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 						} }
 						onChange={ ( chaEveObj ) => patSetFun( { name : chaEveObj.target.value } ) }
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish the name the same way leaving the field does. How: This blurs the input on Enter, which runs onBlur's own tidy step.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish the name the same way leaving the field does. How: This blurs the input on Enter, which runs onBlur's own tidy step.
 					/>{ /* What: Form Text Input Element. Why: This is the actual editable conditional-name field. How: This commits every keystroke to conDraObj.name directly, tidies the value on blur, and treats Enter as a blur shortcut. */ }
 
 					<p
@@ -471,7 +471,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 											checked={ modSelBoo }
 											type='radio'
 
-											onChange={ () => patSetFun({ // What: Mode Change Handler. Why: Switching mode must also reset the fields whose meaning depends on the mode. How: This patches the new mode plus a matching triggered/value starting point.
+											onChange={ () => patSetFun({ // What: On Change. Why: Switching mode must also reset the fields whose meaning depends on the mode. How: This patches the new mode plus a matching triggered/value starting point.
 
 
 												mode      : modKeyStr as ModNamTyp,                   // What: Mode. Why: This is the newly selected mode. How: This is modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
@@ -552,7 +552,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							claModObj={ cssModObj }
 							subTexStr={ RAN_NOT_STR }
 							weiHooStr='weiNonSpa'
-						/>{ /* What: None Row Component. Why: Random mode has no odds to set, so the shared "Weight" row stands in for a control. How: This shows the RAN_NOT_STR explanation and a "No weight" note. Its data-element-name-hook values are read by help mode and the tours. */ }
+						/>{ /* What: None Row Component. Why: Random mode has no odds to set, so the shared Weight row stands in for a control. How: This shows the RAN_NOT_STR explanation and a "No weight" note. Its data-element-name-hook values are read by help mode and the tours. */ }
 
 
 					</div>

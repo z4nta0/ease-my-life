@@ -921,7 +921,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Edit Mode Rail Button Row. Why: The Edit Mode button fills and recolors its dashed border while Edit Mode is on. How: This flips its data-edit-mode-active.
+	{ // What: Edit Mode Rail Button Row. Why: The "Edit Mode" button fills and recolors its dashed border while Edit Mode is on. How: This flips its data-edit-mode-active.
 
 
 		actStr : '',
@@ -957,7 +957,7 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Disabled Create Picker Button Row. Why: The Data tab's Create Picker button dims while the Explore Data tour holds it. How: This flips its disabled attribute.
+	{ // What: Disabled Create Picker Button Row. Why: The Data tab's "Create Picker" button dims while the Explore Data tour holds it. How: This flips its disabled attribute.
 
 
 		actStr : '',

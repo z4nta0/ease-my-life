@@ -992,7 +992,7 @@
 
 /* #region carActDiv */
 
-.carActDiv { /* What: Card Actions Div. Why: Skip and Edit sit together at the card's end. How: This lays them out in a row. */
+.carActDiv { /* What: Card Actions Div. Why: "Skip" and "Edit" sit together at the card's end. How: This lays them out in a row. */
 
 
 	display : flex;

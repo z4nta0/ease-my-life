@@ -38,7 +38,7 @@ portfolio links to it.
   shows a day-off card instead.
 - **Nothing changes until you do it.** A picked item only updates its picker
   once it's marked done, and unchecking it undoes that exactly.
-- **The list builds itself.** The daily generator can run automatically at a
+- **The list builds itself.** The Daily Generator can run automatically at a
   time you choose, with an optional notification while the app is open.
 
 ## The tabs
@@ -52,7 +52,7 @@ portfolio links to it.
 - **Data:** every picker, item, reminder, and conditional in one place to edit
   in bulk.
 - **Settings:** themes (light, dark, custom, or following the system),
-  celebration and picker animations, tab bar placement, the daily generator,
+  celebration and picker animations, tab bar placement, the Daily Generator,
   holidays (US holidays computed offline, plus your own), backups, and the
   legal documents.
 
@@ -108,7 +108,7 @@ Emulator.
   that each change is saved and its animation plays.
 - `npm run test:onboarding` runs the whole onboarding from an empty install,
   then the replay, on a phone width and a desktop width.
-- `npm run test:responsive` measures every tab from 375 to 1280px wide for
+- `npm run test:responsive` measures every tab from 375 to 1,280px wide for
   sideways scrolling, spilling text, and overlapping controls.
 - `npm run test:accessibility` scans every tab and the screens that open over
   or beside them, help mode among them, with axe-core in Chromium, Firefox,

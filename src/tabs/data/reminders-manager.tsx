@@ -1080,7 +1080,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 												data-element-name-hook='lisIteDiv'
 												data-row-edit-active={ carOpeBoo || undefined } // What: Row Edit Active Attribute. Why: An open row's header stops reacting like a button and its chevron turns the accent color. How: This sets the presence-only attribute while carOpeBoo is true.
 
-												onAnimationEnd={ () => { if ( insIdeStr === curTasObj.id ) setInsIdeStr( null ); } } // What: Insert Flag Clear. Why: The entrance animation must play only once. How: This clears insIdeStr when this row's own animation ends while it still matches.
+												onAnimationEnd={ () => { if ( insIdeStr === curTasObj.id ) setInsIdeStr( null ); } } // What: On Animation End. Why: The entrance animation must play only once. How: This clears insIdeStr when this row's own animation ends while it still matches.
 											>{ /* What: List Item Div Element. Why: This is one reminder's own full-bleed row, holding either its plain summary or its live name input, plus its own expanding editor below. How: This renders RowHeaCom, which shows the summary button or the name input, then the shared editor ColDisCom. It also carries the lisIteDivInsert modifier class while its row is newly added or its editor has just closed. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 

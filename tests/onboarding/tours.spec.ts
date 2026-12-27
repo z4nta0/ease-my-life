@@ -533,7 +533,7 @@ for ( const vieWidNum of SCA_WID_ARR ) test( `the whole onboarding at ${ vieWidN
 
 	// #region App Features Tours
 
-	await runTouFun( curPagObj, 'app features intro' ); // What: Features Intro Run Call. Why: A one-time tip introduces App Features after the checklist closes. How: This waits for it and dismisses it.
+	await runTouFun( curPagObj, 'App Features intro' ); // What: Features Intro Run Call. Why: A one-time tip introduces App Features after the checklist closes. How: This waits for it and dismisses it.
 
 	await curPagObj.locator( FEA_BUT_STR ).first().waitFor( { state : 'attached', timeout : 15000 } ); // What: Features Wait. Why: The App Features cards follow the tip. How: This waits for the first to be rendered, since a card can still be collapsed or entering while it lands.
 

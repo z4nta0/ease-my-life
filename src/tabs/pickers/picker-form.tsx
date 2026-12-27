@@ -588,7 +588,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing a committed draft item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation.
 
 	const penEdiRef = React.useRef< string | null >( null );                           // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target ID to reopen once whatever's currently closing finishes.
-	const cmtIteArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Item Array. Why: The count, the Create Picker button, and the pool list must not react early to a row still being edited, so its own "Save" hasn't landed yet. How: This lists every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
+	const cmtIteArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Item Array. Why: The count, the "Create Picker" button, and the pool list must not react early to a row still being edited, so its own "Save" hasn't landed yet. How: This lists every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
 	const cmtCouNum = cmtIteArr.length;                                                // What: Committed Count Number. Why: The count and the "Create Picker" button must not react early to a row still being edited. How: This counts cmtIteArr.
 	const enoIteBoo = cmtCouNum >= 2;                                                  // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
 
@@ -715,7 +715,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 		// #region Seed Item Build
 
-		const fulChrBoo = Boolean( selModStr === 'ease-down' || ( curTouBoo && selModStr === 'ease-up' ) ); // What: Full Charge Boolean. Why: Ease Down items start fully charged (mirrors addPicFun's own iniValNum), otherwise the editor would show a spent item needing a Refill it never needed; the tour's own Ease Up item is also given a full charge (like the rest of the sample pool) so the later generation demo step has something eligible to pick, but this doesn't apply to Weighted/Dynamic/Random tour samples, since those modes have no eligibility gate at all (value there is a weight boost, not a charge), so forcing 100 would just unfairly skew the new item's odds against its siblings for no reason. How: This is true for Ease Down items, and for Ease Up items added during a tour.
+		const fulChrBoo = Boolean( selModStr === 'ease-down' || ( curTouBoo && selModStr === 'ease-up' ) ); // What: Full Charge Boolean. Why: Ease Down items start fully charged (mirrors addPicFun's own iniValNum), otherwise the editor would show a spent item needing a "Refill" it never needed; the tour's own Ease Up item is also given a full charge (like the rest of the sample pool) so the later generation demo step has something eligible to pick, but this doesn't apply to Weighted/Dynamic/Random tour samples, since those modes have no eligibility gate at all (value there is a weight boost, not a charge), so forcing 100 would just unfairly skew the new item's odds against its siblings for no reason. How: This is true for Ease Down items, and for Ease Up items added during a tour.
 
 		const easBanObj = curTouBoo && curBusObj.iteMinNum != null && curBusObj.iteMaxNum != null // What: Ease Band Object. Why: A tour can override the generic 7/14-day DEF_EAS_OBJ for its own added item (e.g. a monthly-cadence sample's own item shouldn't look like a daily one). How: This uses the bus's own staged easeMin/easeMax when a tour supplied both, otherwise DEF_EAS_OBJ.
 			? { easeMax : curBusObj.iteMaxNum, easeMin : curBusObj.iteMinNum } // What: Tour Band Branch. Why: A tour can stage its own ease band for the added item. How: This uses the bus's iteMinNum/iteMaxNum.
@@ -1342,7 +1342,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											checked={ selModStr === modKeyStr }
 											type='radio'
 
-											onChange={ () => setSelModStr( modKeyStr as ModNamTyp ) } // What: On Change Handler. Why: Choosing a mode radio selects that mode. How: This sets selModStr to modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
+											onChange={ () => setSelModStr( modKeyStr as ModNamTyp ) } // What: On Change. Why: Choosing a mode radio selects that mode. How: This sets selModStr to modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
 										/>{ /* What: Mode Option Input Element. Why: This is the actual selectable control. How: This is checked when selModStr matches modKeyStr, and selects it on change. */ }
 
 
@@ -1933,7 +1933,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 											className={` ${ cssModObj.pooRowDiv }   ${ insDraStr === curIteObj.id ? cssModObj.pooRowDivInsert : '' }   ${ conDelStr === curIteObj.id ? cssModObj.pooRowDivConfirm : '' }   ${ rmvIdeStr === curIteObj.id ? cssModObj.pooRowDivRemoving : '' } `}
 
-											onAnimationEnd={ ( aniEveObj ) => aniEndFun( aniEveObj, draActObj.delIteFun, insDraStr, setInsDraStr, rmvIdeStr, setRmvIdeStr, curIteObj.id ) } // What: On Animation End Handler. Why: A new row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This hands the event and the insert and removal state to aniEndFun.
+											onAnimationEnd={ ( aniEveObj ) => aniEndFun( aniEveObj, draActObj.delIteFun, insDraStr, setInsDraStr, rmvIdeStr, setRmvIdeStr, curIteObj.id ) } // What: On Animation End. Why: A new row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This hands the event and the insert and removal state to aniEndFun.
 										>{ /* What: Pool Row Div Element. Why: Every committed draft item needs one row, whichever of its own name/meta/actions or delete-confirm content currently applies. How: This carries this row's own transient animation classes, and commits the real removal once its own leaving keyframe finishes. */ }
 
 

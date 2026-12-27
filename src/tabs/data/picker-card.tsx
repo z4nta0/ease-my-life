@@ -419,7 +419,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 			data-element-name-hook='datCatSec'
 			data-picker-row-identifier={ picCurObj.id }
 
-			onAnimationEnd={ ( aniEveObj ) => { // What: On Animation End Handler. Why: A removed picker must leave the store only after its exit animation has played. How: This deletes the picker and clears rmvPicStr once the card itself (not a child) finishes animating while marked for removal.
+			onAnimationEnd={ ( aniEveObj ) => { // What: On Animation End. Why: A removed picker must leave the store only after its exit animation has played. How: This deletes the picker and clears rmvPicStr once the card itself (not a child) finishes animating while marked for removal.
 
 
 				if ( aniEveObj.target === aniEveObj.currentTarget && rmvPicStr === picCurObj.id ) { // What: Removal Finished Guard. Why: The card must actually be removed from the store only once its own removal animation (not a child's) has genuinely finished. How: This checks the event's own target/currentTarget match and that this card is still the one marked removing.
@@ -526,7 +526,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 							icoNamStr={ allVacBoo ? 'mooEle' : 'spaEle' } // What: Icon Name String. Why: The glyph reflects the bulk toggle's state. How: This picks the moon while allVacBoo is true and the sparkle otherwise.
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: The bulk active/inactive toggle needs a recognizable glyph reflecting its own current state. How: This renders 'moon' while allVacBoo, 'sparkle' otherwise. */ }
+						/>{ /* What: Icon SVG Component. Why: The bulk active/inactive toggle needs a recognizable glyph reflecting its own current state. How: This renders the moon while allVacBoo is true and the sparkle otherwise. */ }
 
 
 
@@ -694,7 +694,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 										data-row-edit-active={ iteOpeBoo || undefined } // What: Row Edit Active Attribute. Why: An open row's header stops reacting like a button and its chevron turns the accent color. How: This sets the presence-only attribute while iteOpeBoo is true.
 										data-row-vacation-active={ iteCurObj.vacation || undefined } // What: Row Vacation Active Attribute. Why: An item on vacation reads quieter than the rest. How: This sets the presence-only attribute while the item is on vacation.
 
-										onAnimationEnd={ () => { if ( insIteStr === iteCurObj.id ) setInsIteStr( null ); } } // What: Insert Animation End Guard. Why: Only the row flagged as just inserted should clear the flag. How: This resets insIteStr once this row's animation ends while it is the flagged row.
+										onAnimationEnd={ () => { if ( insIteStr === iteCurObj.id ) setInsIteStr( null ); } } // What: On Animation End. Why: Only the row flagged as just inserted should clear the flag. How: This resets insIteStr once this row's animation ends while it is the flagged row.
 									>{ /* What: List Item Div Element. Why: Every item needs its own collapsible row wrapper, capturing the entrance/insert animation and the tour highlight. How: This clears insIteStr once this row's own insert animation finishes. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 

@@ -387,9 +387,9 @@ function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, mi
 
 					aria-label={ ariLabStr }
 
-					onBlur={ () => onEdiSetFun( false ) } // What: On Blur Function. Why: Leaving the input ends editing. How: This passes false, so the plain date link shows again.
-					onChange={ ( chaEveObj ) => { if ( chaEveObj.target.value ) onChange( chaEveObj.target.value ); } } // What: Date Change Guard. Why: Clearing the native date input must not commit an empty date. How: This hands on only a non-empty value.
-					onKeyDown={ ( keyEveObj ) => { // What: Date Key Down Handler. Why: Enter/Escape both need to close the inline input, matching onBlur's own behavior. How: This checks for either key and, when matched, prevents the default action and closes the input.
+					onBlur={ () => onEdiSetFun( false ) } // What: On Blur. Why: Leaving the input ends editing. How: This passes false, so the plain date link shows again.
+					onChange={ ( chaEveObj ) => { if ( chaEveObj.target.value ) onChange( chaEveObj.target.value ); } } // What: On Change. Why: Clearing the native date input must not commit an empty date. How: This hands on only a non-empty value.
+					onKeyDown={ ( keyEveObj ) => { // What: On Key Down. Why: Enter/Escape both need to close the inline input, matching onBlur's own behavior. How: This checks for either key and, when matched, prevents the default action and closes the input.
 
 
 						if ( keyEveObj.key === 'Enter' || keyEveObj.key === 'Escape' ) { // What: Commit Key Guard. Why: Enter and Escape should both close the inline input; the value already committed via onChange. How: This prevents the default action and closes the input.
@@ -424,7 +424,7 @@ function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, mi
 
 						aria-describedby={ desIdeStr }
 
-						onClick={ () => onEdiSetFun( true ) } // What: On Click Function. Why: Clicking the link starts editing. How: This passes true, so the inline date input shows in its place.
+						onClick={ () => onEdiSetFun( true ) } // What: On Click. Why: Clicking the link starts editing. How: This passes true, so the inline date input shows in its place.
 					>{ labTexStr }</button>{ /* What: Date Link Button Element. Why: This is the plain-text entry point into editing the date. How: This shows labTexStr and opens the inline input when clicked. */ }.
 
 
@@ -563,7 +563,7 @@ function IntRowCom ( { ariLabStr, desIdeStr, maxValStr, onChange, uniLabStr, val
 				aria-describedby={ desIdeStr }
 				aria-label={ ariLabStr }
 
-				onChange={ ( chaEveObj ) => onChange( Math.max( 1, parseInt( chaEveObj.target.value ) || 1 ) ) } // What: Interval Clamp Commit. Why: An empty or invalid number must never commit an interval below 1. How: This parses the typed value, falling back to 1 and clamping at 1.
+				onChange={ ( chaEveObj ) => onChange( Math.max( 1, parseInt( chaEveObj.target.value ) || 1 ) ) } // What: On Change. Why: An empty or invalid number must never commit an interval below 1. How: This parses the typed value, falling back to 1 and clamping at 1.
 			/>{ /* What: Every Number Input Element. Why: This is the actual every-N control. How: This clamps its own committed value to a minimum of 1. */ }
 
 			<span>{ uniLabStr }</span>{ /* What: Unit Label Span Element. Why: This is the inline control's own trailing word. How: This renders uniLabStr. */ }
@@ -881,7 +881,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 					data-note-leave-active={ notLeaObj.cloBoo || undefined } // What: Note Leave Active Attribute. Why: The note eases away once nothing applies. How: This sets the presence-only attribute while the leave plays.
 
-					onAnimationEnd={ notLeaObj.onLeaEndFun } // What: Animation End Handler. Why: The note unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the paragraph's own.
+					onAnimationEnd={ notLeaObj.onLeaEndFun } // What: On Animation End. Why: The note unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the paragraph's own.
 				>{ /* What: Visibility Note Paragraph Element. Why: A schedule that won't show today should say so under the control that caused it, in the red never style when no day is ever eligible. How: This renders the note's children, fading in on mount and out through the leave. */ }
 					{ notLeaObj.valAny.chiEle }
 				</p>
@@ -1118,7 +1118,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 					ariLabStr='Start date'
 					desIdeStr={ schNotStr }
 
-					onChange={ ( datIsoStr ) => onPatTasFun( { onceDate : datIsoStr < TAS_NAM_OBJ.curIsoFun() ? TAS_NAM_OBJ.curIsoFun() : datIsoStr } ) } // What: On Change Handler. Why: A date earlier than today must never be committed as the start date. How: This commits the date, clamped up to today when it's earlier.
+					onChange={ ( datIsoStr ) => onPatTasFun( { onceDate : datIsoStr < TAS_NAM_OBJ.curIsoFun() ? TAS_NAM_OBJ.curIsoFun() : datIsoStr } ) } // What: On Change. Why: A date earlier than today must never be committed as the start date. How: This commits the date, clamped up to today when it's earlier.
 					onEdiSetFun={ setOncEdiBoo }
 				/>{ /* What: Date Link Component. Why: A one-time reminder's start date can be amended in place, never earlier than today. How: This shows oncLabStr as a link, or an inline date input while oncEdiBoo is true. */ }
 			</p>
@@ -1522,7 +1522,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 					ariLabStr='Repeat'
 					desIdeStr={ repNotStr }
 
-					onChange={ ( modKeyStr ) => { // What: On Change Handler. Why: interval is shared across interval/weekly/monthly/annual (each its own "every N ___"), so switching kind resets it to that kind's own sensible default instead of carrying over a number that meant something else a moment ago. How: This commits the new repeat kind plus a matching default interval.
+					onChange={ ( modKeyStr ) => { // What: On Change. Why: interval is shared across interval/weekly/monthly/annual (each its own "every N ___"), so switching kind resets it to that kind's own sensible default instead of carrying over a number that meant something else a moment ago. How: This commits the new repeat kind plus a matching default interval.
 
 
 						if ( modKeyStr === tasRcdObj.repeat ) return; // What: Same Kind Guard. Why: A click on the kind already chosen should change nothing, so it must not reset the interval. How: This returns before the patch when modKeyStr is the current repeat kind.

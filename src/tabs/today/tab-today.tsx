@@ -4483,7 +4483,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => cloEdiFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun restores the order snapshot.
+								onClick={ () => cloEdiFun( false ) } // What: On Click. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun restores the order snapshot.
 							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloEdiFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
@@ -4493,7 +4493,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								kinValStr='primary'
 								sizValStr='sm'
 
-								onClick={ () => cloEdiFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun skips the revert and keeps the new order.
+								onClick={ () => cloEdiFun( true ) } // What: On Click. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun skips the revert and keeps the new order.
 							>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloEdiFun(true). */ }
 
 
@@ -5283,13 +5283,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 										type='button'
 
-										onClick={ () => onNavTabFun && onNavTabFun( 'data' ) } // What: Data Tab Link Handler. Why: The link only navigates when a tab change handler was passed. How: This calls onNavTabFun with 'data' when it exists, and does nothing otherwise.
+										onClick={ () => onNavTabFun && onNavTabFun( 'data' ) } // What: On Click. Why: The link only navigates when a tab change handler was passed. How: This calls onNavTabFun with 'data' when it exists, and does nothing otherwise.
 									>Data tab</button> to change this behavior or you can run them manually via the <button
 										className={ cssModObj.subLinBut }
 
 										type='button'
 
-										onClick={ () => onNavTabFun && onNavTabFun( 'picker' ) } // What: Pickers Tab Link Handler. Why: The link only navigates when a tab change handler was passed. How: This calls onNavTabFun with 'picker' when it exists, and does nothing otherwise.
+										onClick={ () => onNavTabFun && onNavTabFun( 'picker' ) } // What: On Click. Why: The link only navigates when a tab change handler was passed. How: This calls onNavTabFun with 'picker' when it exists, and does nothing otherwise.
 									>Pickers tab</button> and then push them here to the Today tab.
 								</p>
 
@@ -5362,7 +5362,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 										kinValStr='ghost'
 
-										onClick={ () => cloEdiFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun restores the order snapshot.
+										onClick={ () => cloEdiFun( false ) } // What: On Click. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun restores the order snapshot.
 									>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloEdiFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
@@ -5371,7 +5371,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										icoNamStr='cheEle'
 										kinValStr='primary'
 
-										onClick={ () => cloEdiFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun skips the revert and keeps the new order.
+										onClick={ () => cloEdiFun( true ) } // What: On Click. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloEdiFun hands focus on and cloModFun skips the revert and keeps the new order.
 									>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloEdiFun(true). */ }
 
 

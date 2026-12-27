@@ -1386,7 +1386,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							] }
 							value={ picAniStr } // What: Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved pickAnim, or 'reel' when appearance or the style is missing.
 
-							onChange={ ( newValStr ) => { // What: On Change Handler. Why: Choosing a new style must also drop any stale preview, so the stage shows the newly selected style. How: This clears picPreStr, then saves the new style.
+							onChange={ ( newValStr ) => { // What: On Change. Why: Choosing a new style must also drop any stale preview, so the stage shows the newly selected style. How: This clears picPreStr, then saves the new style.
 
 
 								setPicPreStr( null ); // What: Picker Preview Clear. Why: A leftover preview would otherwise keep overriding the newly selected style. How: This resets picPreStr back to null.
@@ -1595,7 +1595,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									aria-label='Daily Generator run time'
 
 									onChange={ ( chaEveObj ) => onRunChaFun( chaEveObj.target.value ) }
-									onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Escape' ) keyEveObj.currentTarget.blur(); } } // What: Run Time Key Down Handler. Why: Escape should leave the time field so keyboard focus is not held in it. How: This blurs the input only when the pressed key is Escape and ignores every other key.
+									onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Escape' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Escape should leave the time field so keyboard focus is not held in it. How: This blurs the input only when the pressed key is Escape and ignores every other key.
 								/>{ /* What: Run Time Input Element. Why: This is the actual control for the generator's own scheduled run time. How: This is bound to the persisted runTime, saving (and asking notification permission) via onRunChaFun. */ }
 
 

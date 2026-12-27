@@ -30,7 +30,7 @@ import type { BoxRecTyp } from '../ui/target-rects.ts'; // What: Box Rect Type. 
  *
  * @summary
  * A generic guided-tour engine: sequential single-spotlight steps with a coach
- * card (Step N of N, "Skip"/"Back"/"Next"). Shared by the Welcome Tour
+ * card ("Step N of N", "Skip"/"Back"/"Next"). Shared by the Welcome Tour
  * (onboarding/welcome-tour.tsx) and the per-feature mini-tours built on it.
  * This file owns none of any specific tour's content or business logic, only
  * the mechanics, such as spotlight positioning. This is not used by the

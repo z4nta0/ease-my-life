@@ -363,7 +363,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 					aria-label='Name of the day off to add'
 
 					onChange={ ( chaEveObj ) => setDraNamStr( chaEveObj.target.value ) }
-					onKeyDown={ ( keyEveObj ) => { // What: Name Key Down Handler. Why: The name field needs keyboard shortcuts for submitting and backing out. How: This submits on Enter and blurs on Escape.
+					onKeyDown={ ( keyEveObj ) => { // What: On Key Down. Why: The name field needs keyboard shortcuts for submitting and backing out. How: This submits on Enter and blurs on Escape.
 
 
 						if ( keyEveObj.key === 'Enter' ) addCusFun(); // What: Enter Submit Branch. Why: Enter should submit the typed name the same way clicking "Add" would. How: This calls addCusFun.
@@ -383,7 +383,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 					aria-label='Date'
 
 					onChange={ ( chaEveObj ) => setDraDatStr( chaEveObj.target.value ) }
-					onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Escape' ) keyEveObj.currentTarget.blur(); } } // What: Date Key Down Handler. Why: The date field needs a way to back out from the keyboard. How: This blurs the input on Escape.
+					onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Escape' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: The date field needs a way to back out from the keyboard. How: This blurs the input on Escape.
 				/>{ /* What: Holiday Date Input Element. Why: The user needs a native date picker to choose the new holiday's own recurring month/day. How: This is bound to draDatStr and blurs on Escape. */ }
 
 

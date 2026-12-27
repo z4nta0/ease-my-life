@@ -2065,7 +2065,7 @@ function LogChiCom ( { onTogLogFun, open } : LccProTyp ) : React.JSX.Element {
 			aria-label={ open ? 'Hide day log' : 'Show day log' } // What: Chip Label Pick. Why: The screen reader label names the action the chip will take. How: This says "Hide" while open and "Show" otherwise.
 			aria-pressed={ open }
 
-			onClick={ ( cliEveObj ) => { // What: Chip Click Handler. Why: A click on the chip must not reach any click handler on an ancestor element. How: This stops the click from bubbling, then toggles the panel.
+			onClick={ ( cliEveObj ) => { // What: On Click. Why: A click on the chip must not reach any click handler on an ancestor element. How: This stops the click from bubbling, then toggles the panel.
 
 
 				cliEveObj.stopPropagation(); // What: Header Click Isolation. Why: The chip's click is handled here alone. How: This stops the click from bubbling to its ancestors.
