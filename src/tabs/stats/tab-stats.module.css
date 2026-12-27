@@ -1233,6 +1233,9 @@
 /* #endregion ranValSpa */
 
 
+
+/* #region metValSpa */
+
 /* What: Metric Value Span Pointer. Why: A frequency or last-picked value reads as mono at the row's end in the breakdown rows too. How: Its rules are written once, in the conValSpa region above. */
 
 .valHelSpa { /* What: Value Help Span. Why: A small circled "?" beside an "N/A" value explains it without competing with it. How: This draws a small muted round badge that tints on hover, easing its hover colors, press dim, and focus ring. */
@@ -1284,6 +1287,9 @@
 
 
 }
+
+/* #endregion metValSpa */
+
 
 /* What: Metric Number Span Pointer. Why: A count metric shows one number per row in the breakdown rows too. How: Its base rule is written once, in the conValSpa region above. */
 
