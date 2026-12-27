@@ -60,8 +60,6 @@ const FIX_HOL_ARR = [ // What: Fixed Holiday Array. Why: These holidays fall on 
 
 ];
 
-
-
 const NTH_HOL_ARR = [ // What: Nth Holiday Array. Why: These holidays are an nth weekday of a month. How: Each row names the holiday's key, month, occurrence, and weekday.
 
 

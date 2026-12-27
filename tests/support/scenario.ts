@@ -37,8 +37,6 @@ import type { TasRcdTyp } from '../../src/core/data-model.ts'; // What: Task Rec
 
 const PIC_BAS_OBJ = { activeItemId : null, anchorDay : 1, anchorDom : 1, anchorDow : 1, anchorMonth : 1, avoidDuplicates : false, conditionalId : null, dateMode : 'date', daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ], easeMax : 14, easeMin : 7, group : 'Sim', hidden : false, skipHolidays : false, threshold : 100 } as const; // What: Picker Base Object. Why: Every added picker shares the same defaults. How: This holds the fields each one doesn't set itself. // What: Type Assertion Note. Why: The fields keep their literal types, such as dateMode being 'date', instead of widening to string. How: as const marks every value as a readonly literal.
 
-
-
 const SIM_ITE_ARR : [ string, string ][] = [ // What: Simulation Item Array. Why: Each added picker needs items, some sharing names across pickers. How: Each row is a picker ID and an item name.
 
 
@@ -56,8 +54,6 @@ const SIM_ITE_ARR : [ string, string ][] = [ // What: Simulation Item Array. Why
 
 
 ];
-
-
 
 const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array. Why: These pickers cover the schedules the real data may lack. How: Each row is one picker's own fields.
 
@@ -127,8 +123,6 @@ const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array.
 
 
 ];
-
-
 
 const SIM_TAS_ARR : Partial< TasRcdTyp >[] = [ // What: Simulation Task Array. Why: These reminders cover schedules the real data may lack. How: Each row is one reminder's own fields.
 
