@@ -987,9 +987,10 @@ function AppRooCom () : React.JSX.Element {
 
 
 				<PicTouCom
+					picIdeStr={ actPicStr }
+
 					actIdeStr={ actIdeStr }
 					actStoObj={ actStoObj }
-					picIdeStr={ actPicStr }
 					selTabFun={ selTabFun }
 					staAppObj={ staAppObj }
 
@@ -1005,9 +1006,10 @@ function AppRooCom () : React.JSX.Element {
 
 
 				<PagTouCom
+					pagIdeStr={ actPagStr }
+
 					actIdeStr={ actIdeStr }
 					actStoObj={ actStoObj }
-					pagIdeStr={ actPagStr }
 					selTabFun={ selTabFun }
 					staAppObj={ staAppObj }
 
@@ -1023,9 +1025,10 @@ function AppRooCom () : React.JSX.Element {
 
 
 				<FeaTouCom
+					feaIdeStr={ actFeaStr }
+
 					actIdeStr={ actIdeStr }
 					actStoObj={ actStoObj }
-					feaIdeStr={ actFeaStr }
 					selTabFun={ selTabFun }
 					staAppObj={ staAppObj }
 
