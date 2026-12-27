@@ -124,7 +124,7 @@ type AocProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'dat
  * which wraps under the field at about 550px wide and below, and briefly at
  * about 770px, for the longest button label.
  * The three forms (finishing a link that waits for its address, emailing a
- * link, and pasting a link) take their ids, class names, text, button, field
+ * link, and pasting a link) take their IDs, class names, text, button, field
  * attributes, value, and handlers as props.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -535,7 +535,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-	React.useEffect( () => { // What: Choice Focus Effect. Why: The choice row unmounts once sync leaves "choose", and focus would fall to the page. How: This focuses "Sync now" once it is usable, else the nearest control outside the row, and moves from that control to "Sync now" when the sync ends.
+	React.useEffect( () => { // What: Choice Focus Effect. Why: The choice row unmounts once sync leaves `choose`, and focus would fall to the page. How: This focuses "Sync now" once it is usable, else the nearest control outside the row, and moves from that control to "Sync now" when the sync ends.
 
 
 		const focRcdObj = choFocRef.current; // What: Focus Record Object. Why: The effect only acts after a press that held focus. How: This reads the record.

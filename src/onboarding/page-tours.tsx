@@ -305,7 +305,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			<IntModCom
 				icoTopEle={ intIcoEle }
 				parEleArr={ [ ( pagCopObj && pagCopObj.bodEle ) || navTarObj.bodEle ] } // What: Paragraph Element Array. Why: A page without its own dedicated copy still needs a body. How: This prefers pagCopObj's own bodEle, falling back to navTarObj's.
-				pilLabArr={ ( pagCopObj && pagCopObj.pilArr ) || [ 'page tour', touRcdObj.labStr.toLowerCase() ] } // What: Pills Label Array. Why: A page without its own dedicated copy still needs pills. How: This prefers pagCopObj's own pilArr, falling back to a generic page tour pill plus the page's own label.
+				pilLabArr={ ( pagCopObj && pagCopObj.pilArr ) || [ 'page tour', touRcdObj.labStr.toLowerCase() ] } // What: Pills Label Array. Why: A page without its own dedicated copy still needs pills. How: This prefers pagCopObj's own pilArr, falling back to a generic "page tour" pill plus the page's own label.
 				titHeaStr={ ( pagCopObj && pagCopObj.titStr ) || navTarObj.titStr } // What: Title Heading String. Why: A page without its own dedicated copy still needs a heading. How: This prefers pagCopObj's own titStr, falling back to navTarObj's.
 
 				onBegTouFun={ () => setTouPhaStr( 'tour' ) } // What: On Begin Tour Function. Why: Accepting the intro modal must start the spotlight tour. How: This sets touPhaStr to 'tour'.
@@ -398,7 +398,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 				if ( pagIdeStr === 'explore_pickers' ) { // What: Pickers Back Branch Check. Why: Only the Pickers tour's own steps have this one-way pick-animation state to reverse. How: This branches on pagIdeStr matching 'explore_pickers'.
 
 
-					if ( tarSteNum === 3 ) { // What: Add Tab Scroll Check. Why: Back from Picker Selection to Create New Pickers must undo Picker Selection's own scroll-into-view, which can scroll picTabDiv rightward past the Add tab (the first tab in the row) if there are enough pickers to overflow it. How: This scrolls picTabDiv back to its own left edge.
+					if ( tarSteNum === 3 ) { // What: Add Tab Scroll Check. Why: Back from Picker Selection to Create New Pickers must undo Picker Selection's own scroll-into-view, which can scroll picTabDiv rightward past the "Add New Picker" tab (the first tab in the row) if there are enough pickers to overflow it. How: This scrolls picTabDiv back to its own left edge.
 
 
 						const tabRowEle = document.querySelector( '[data-element-name-hook~="picTabDiv"]' ); // What: Tab Row Element. Why: This is the real, horizontally-scrollable strip that needs resetting. How: This looks it up fresh, since it only exists on the Pickers tab.
@@ -477,7 +477,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 
 
-				ediCanFun(); // What: Edit Cancel Call. Why: This reverts any group reordering, a harmless no-op if Edit Mode was never entered, since the banner and button won't exist. How: This clicks Edit Mode's own Cancel control through ediCanFun, which does nothing when it is absent.
+				ediCanFun(); // What: Edit Cancel Call. Why: This reverts any group reordering, a harmless no-op if Edit Mode was never entered, since the banner and button won't exist. How: This clicks Edit Mode's own "Cancel" control through ediCanFun, which does nothing when it is absent.
 
 				cloTouFun( 'skipped' ); // What: Close Tour Call. Why: This funnels "Skip" through the same cleanup any other exit path off this tour uses. How: This clears the disposable copies/borrowed history, updates the checklist to 'skipped', and calls onCloTouFun.
 

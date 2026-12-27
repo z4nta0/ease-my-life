@@ -475,7 +475,7 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 
 
-test( "the account section's error alert and status regions are in the page and empty, and hold their sentences once staged", async ( { page : curPagObj } ) => { // What: Account Regions Test. Why: A live region added at the moment it speaks is often missed, and a failed sign-in or a sent link is told to a screen reader user only through these two. How: This checks both regions empty on load, sends a link and checks the status, then opens a link with a bad code and checks the alert.
+test( "the Account section's error alert and status regions are in the page and empty, and hold their sentences once staged", async ( { page : curPagObj } ) => { // What: Account Regions Test. Why: A live region added at the moment it speaks is often missed, and a failed sign-in or a sent link is told to a screen reader user only through these two. How: This checks both regions empty on load, sends a link and checks the status, then opens a link with a bad code and checks the alert.
 
 
 	// #region Region Setup
@@ -486,7 +486,7 @@ test( "the account section's error alert and status regions are in the page and 
 
 	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
 
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account section is on the Settings tab. How: This switches to it.
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The Account section is on the Settings tab. How: This switches to it.
 
 
 	const aleLoc = curPagObj.locator( '[data-element-name-hook~="accErrPar"]' ); // What: Alert Locator. Why: The section's failure sentences go to this paragraph. How: This finds it by its hook.
@@ -525,7 +525,7 @@ test( "the account section's error alert and status regions are in the page and 
 
 	await curPagObj.goto( '/?apiKey=fake-api-key&lang=en&mode=signIn&oobCode=not-a-real-code' ); // What: Bad Link Open Call. Why: A link the server refuses is the failure to stage. How: This opens the app's address with a code the emulator never issued.
 
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The account section is on the Settings tab. How: This switches back to it.
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The Account section is on the Settings tab. How: This switches back to it.
 
 	await expect( aleLoc ).not.toBeEmpty(); // What: Failure Assertion. Why: The failure's sentence must reach the region that was in the page all along. How: This checks the region now holds text.
 

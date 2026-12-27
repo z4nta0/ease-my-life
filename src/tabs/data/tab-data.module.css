@@ -10,7 +10,7 @@
  * header's own module, the rail filter rows, such as the Group row, draw
  * their rails from the shared filter rail's own module, and each picker's
  * card is styled by picker-card.module.css. Its states key off presence-only
- * data attributes or the aria attributes its elements carry.
+ * data attributes or the ARIA attributes its elements carry.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

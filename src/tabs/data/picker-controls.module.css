@@ -20,7 +20,7 @@
 
 /* #region ediBodDiv */
 
-.ediBodDiv { /* What: Editor Body Div. Why: The controls read as a recessed panel under the card's Controls toggle. How: This shades it, pads it, and stacks its groups flush in a column. */
+.ediBodDiv { /* What: Editor Body Div. Why: The controls read as a recessed panel under the card's "Controls" toggle. How: This shades it, pads it, and stacks its groups flush in a column. */
 
 
 	background     : var( --bac-wel-col );                            /* Background Well Color = oklch( 0.96 0.004 240 ) */

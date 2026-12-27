@@ -190,8 +190,8 @@ type HmcProTyp = { actDayNum : number, actYeaNum : number | null, datYeaArr : nu
  *                            message appends, empty for all time.
  * @param props.ranKicStr   - Range Kicker String: The range phrased as the
  *                            card's kicker.
- * @param props.scoValStr   - Scope Value String: The active scope, "all"
- *                            or a picker's ID or "reminders".
+ * @param props.scoValStr   - Scope Value String: The active scope, `all`
+ *                            or a picker's ID or `reminders`.
  * @param props.yeaPagBoo   - Year Paging Boolean: Whether the year pager
  *                            shows.
  *
@@ -337,7 +337,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 							const titTexStr = namTexArr.length ? `${ heaTexStr }\n${ namTexArr.join( '\n' ) }` : heaTexStr;                                                                   // What: Title Text String. Why: The cell's own native tooltip needs the head line plus every bullet line joined together, or just the head line when nothing was logged. How: This joins heaTexStr and namTexArr with newlines, or falls back to heaTexStr alone.
 							const selDayBoo = heaSelStr === dayCurObj.datStr; // What: Selected Day Boolean. Why: A tapped cell needs its own distinct styling. How: This compares heaSelStr against this cell's own date.
 							const ariHeaStr = isaRemBoo ? `${ dayCurObj.datStr }, ${ dayCurObj.donNum } done` : `${ dayCurObj.datStr }, ${ dayCurObj.donNum } of ${ dayCurObj.totNum } done`; // What: ARIA Head String. Why: A screen reader should hear the day and its count in words rather than the tooltip's dot and slash. How: This phrases a done count for a Reminders day and done of total for a pick day.
-							const ariNamArr = ( dayCurObj.iteArr || [] ).map( ( iteCurObj ) => !isaRemBoo && iteCurObj.donBoo ? `${ iteCurObj.namStr }, done` : iteCurObj.namStr );           // What: ARIA Name Array. Why: Each logged item should be named, with a done item said as done rather than shown with a check mark. How: This maps each item to its name, adding done for a completed pick.
+							const ariNamArr = ( dayCurObj.iteArr || [] ).map( ( iteCurObj ) => !isaRemBoo && iteCurObj.donBoo ? `${ iteCurObj.namStr }, done` : iteCurObj.namStr );           // What: ARIA Name Array. Why: Each logged item should be named, with a done item said as "done" rather than shown with a check mark. How: This maps each item to its name, adding "done" for a completed pick.
 							const ariLabStr = ariNamArr.length ? `${ ariHeaStr }: ${ ariNamArr.join( '; ' ) }` : ariHeaStr;                                                                   // What: ARIA Label String. Why: The cell's screen-reader name carries the same facts as its tooltip, in words. How: This joins the head and the item names, or uses the head alone on an empty day.
 
 

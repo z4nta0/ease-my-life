@@ -356,7 +356,7 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
  *
 */
 
-const cliHelFun = () : void => { // What: Click Help Function. Why: Back and Skip must leave help mode off. How: This looks up the pressed help toggle and clicks it when it exists.
+const cliHelFun = () : void => { // What: Click Help Function. Why: "Back" and "Skip" must leave help mode off. How: This looks up the pressed help toggle and clicks it when it exists.
 
 
 	const helButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Help Button Element. Why: This is the real control that must be clicked back off. How: This looks it up fresh, since it only exists while help mode is on.
@@ -917,7 +917,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 			} ] ),
 
-			{ // What: Install The App Step. Why: This is the protect-data tour's own final step. How: This spotlights whichever real install control applies without needing to know the browser. // This is a comma-separated fallback (see finTarFun's own comma-splitting in ui/target-rects.ts): the insAppBut hook (only rendered when canInsBoo) is tried first; if this browser can't offer a real install prompt, falls back to the insRowDiv hook (shared by data-control.tsx's own install note rows (the already-installed, unsupported, iOS, and Mac notes), so this targets whichever one renders. No cirBoo, the "Done" button is enabled outright, last step of this tutorial.
+			{ // What: Install The App Step. Why: This is the protect-data tour's own final step. How: This spotlights whichever real install control applies without needing to know the browser. // This is a comma-separated fallback (see finTarFun's own comma-splitting in ui/target-rects.ts): the insAppBut hook (only rendered when canInsBoo) is tried first; if this browser can't offer a real install prompt, falls back to the insRowDiv hook, which is shared by data-control.tsx's own install note rows (the already-installed, unsupported, iOS, and Mac notes), so this targets whichever one renders. No cirBoo, the "Done" button is enabled outright, last step of this tutorial.
 
 
 				bacBoo : true,                                                                           // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.

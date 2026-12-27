@@ -12,7 +12,7 @@
  * its own copy of the rule under the same class name. Some elements, such as
  * a conditional's row, render as two different tags, so each tag has its own
  * class, sharing one rule. Its states key off presence-only data attributes or
- * the aria attributes its elements already carry, such as data-row-edit-active
+ * the ARIA attributes its elements already carry, such as data-row-edit-active
  * on an open row.
  *
  * @author z4nta0 <https://github.com/z4nta0>

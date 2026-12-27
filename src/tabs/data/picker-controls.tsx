@@ -62,7 +62,7 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
  * @summary
  * A Data tab picker card's own Controls body, its groups of settings, such as
  * how the picker picks (its mode). Every field edits a local draft, committed
- * on "Save" or when "Controls" closes and dropped on "Cancel", and a
+ * on "Save" or when Controls closes and dropped on "Cancel", and a
  * brand-new draft picker gets a no-"Delete" footer.
  *
  * Sections:
@@ -259,8 +259,8 @@ type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : Con
  * A picker's own Controls body, made of groups of settings such as "How it
  * picks", rendered only while the Controls disclosure is open. Every field
  * edits a local draft of the picker, plus any pending "Fill all", so nothing
- * reaches the picker until "Controls" is saved or closed: "Cancel" and
- * "Delete" drop the draft, while "Save", or "Controls" closing any other way
+ * reaches the picker until Controls is saved or closed: "Cancel" and
+ * "Delete" drop the draft, while "Save", or Controls closing any other way
  * (collapsing, a tab switch), commits it through savEdiFun, the Pickers tab's
  * own edit save, which also resets the items when the type changes. A
  * brand-new draft picker (started by TabDatCom's own "Create Picker" button)

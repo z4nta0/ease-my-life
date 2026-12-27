@@ -158,7 +158,7 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 	return (
 
 
-		<React.Fragment>{ /* What: Boost Reset Fragment. Why: The booValNum span and reset button are true siblings with no shared wrapper element of their own. How: This groups the two below without adding an extra DOM node. */ }
+		<React.Fragment>{ /* What: Boost Reset Fragment. Why: The booValNum span and "Reset" button are true siblings with no shared wrapper element of their own. How: This groups the two below without adding an extra DOM node. */ }
 
 
 			<span

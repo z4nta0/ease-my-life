@@ -1183,7 +1183,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																onDonTasFun={ () => { // What: On Done Task Function. Why: "Save" keeps the row's edits, closes it, and has to tell screen reader users the save worked. How: This keeps and closes the row, then announces a fixed confirmation.
 
 
-																	keeCloFun( curTasObj.id ); // What: Keep Close Call. Why: Save commits the open draft and closes the row. How: This calls keeCloFun with this reminder's ID.
+																	keeCloFun( curTasObj.id ); // What: Keep Close Call. Why: "Save" commits the open draft and closes the row. How: This calls keeCloFun with this reminder's ID.
 
 																	annStaFun( 'Reminder saved.' ); // What: Reminder Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the row closes. How: This announces a fixed confirmation.
 

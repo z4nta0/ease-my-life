@@ -152,7 +152,7 @@ async function neiPaiFun ( curPagObj : Page, firNamStr : string, secNamStr : str
  *
  * @summary
  * Loads the backup, opens the Data tab, and opens the first picker card's
- * "Items" section, handing back the card so a check can work inside it.
+ * Items section, handing back the card so a check can work inside it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -797,7 +797,7 @@ test( 'leaving help mode with Escape hands focus from a badge to the help toggle
 
 
 
-test( 'cancelling a tutorial card hands focus to its undo check', async ( { page : curPagObj } ) => { // What: Tutorial Cancel Test. Why: The "Cancel tutorial" button leaves with its actions area once the card turns cancelled, and focus must not fall to the page. How: This opens the checklist, presses Cancel from the keyboard, and checks the same card's undo check holds focus.
+test( 'cancelling a tutorial card hands focus to its undo check', async ( { page : curPagObj } ) => { // What: Tutorial Cancel Test. Why: The "Cancel tutorial" button leaves with its actions area once the card turns cancelled, and focus must not fall to the page. How: This opens the checklist, presses "Cancel tutorial" from the keyboard, and checks the same card's undo check holds focus.
 
 
 	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
@@ -807,13 +807,13 @@ test( 'cancelling a tutorial card hands focus to its undo check', async ( { page
 
 
 
-	const canButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Cancel tutorial' } ).first(); // What: Cancel Button Locator. Why: The first card's Cancel is where focus starts. How: This finds the button.
+	const canButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Cancel tutorial' } ).first(); // What: Cancel Button Locator. Why: The first card's "Cancel tutorial" button is where focus starts. How: This finds the button.
 
 
 	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: The press cancels the card. How: This presses Enter on the button.
 
-	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The Cancel button left the page, so focus lands on the card's undo check, whose label starts with "Undo ". How: This checks the focused element's name starts with "Undo".
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The "Cancel tutorial" button left the page, so focus lands on the card's undo check, whose label starts with "Undo ". How: This checks the focused element's name starts with "Undo".
 
 
 } );
