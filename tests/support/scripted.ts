@@ -379,10 +379,17 @@ function stoInfFun () : StoInfTyp | null {
 
 	// #region Shown Element
 
-	const actRecObj = actCurEle.getBoundingClientRect();                                  // What: Active Rect Object. Why: A native control can be hidden at no size while its label stands in for it. How: This measures the focused element itself.
-	const labCurEle = ( actCurEle as HTMLInputElement ).labels?.[ 0 ] || null;            // What: Label Current Element. Why: A hidden radio or checkbox is drawn and shows its focus through its label. How: This reads the control's first label, or null. // What: Type Assertion Note. Why: Only form controls have labels. How: Any other element reads as having none.
-	const hidConBoo = !!labCurEle && ( actRecObj.width === 0 || actRecObj.height === 0 ); // What: Hidden Control Boolean. Why: Only a control with no size of its own is judged by its label. How: This is true for a sizeless control that has a label.
-	const shoCurEle = hidConBoo ? labCurEle! : actCurEle;                                 // What: Shown Current Element. Why: Visibility, coverage, and the focus indicator are judged on what a person actually sees. How: This is the label for a hidden control and the stop itself otherwise. // What: Non-Null Note. Why: hidConBoo is only true when a label was found. How: The ! tells TypeScript it's set here.
+	const actRecObj = actCurEle.getBoundingClientRect();                       // What: Active Rect Object. Why: A native control can be hidden at no size while its label stands in for it. How: This measures the focused element itself.
+	const labCurEle = ( actCurEle as HTMLInputElement ).labels?.[ 0 ] || null; // What: Label Current Element. Why: A hidden radio or checkbox is drawn and shows its focus through its label. How: This reads the control's first label, or null. // What: Type Assertion Note. Why: Only form controls have labels. How: Any other element reads as having none.
+
+	const heiZerBoo = actRecObj.height === 0; // What: Height Zero Boolean. Why: A control with no height draws nothing to see. How: This reads the measured height.
+	const labHasBoo = !!labCurEle;            // What: Label Has Boolean. Why: Only a labelled control can be stood in for. How: This is true when a label was found.
+	const widZerBoo = actRecObj.width === 0;  // What: Width Zero Boolean. Why: A control with no width draws nothing to see. How: This reads the measured width.
+
+	const hidConBoo = labHasBoo && ( widZerBoo || heiZerBoo ); // What: Hidden Control Boolean. Why: Only a control with no size of its own is judged by its label. How: This is true for a sizeless control that has a label.
+
+
+	const shoCurEle = hidConBoo ? labCurEle! : actCurEle; // What: Shown Current Element. Why: Visibility, coverage, and the focus indicator are judged on what a person actually sees. How: This is the label for a hidden control and the stop itself otherwise. // What: Non-Null Note. Why: hidConBoo is only true when a label was found. How: The ! tells TypeScript it's set here.
 
 	// #endregion Shown Element
 

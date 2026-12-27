@@ -500,7 +500,21 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 
-		const expIteObj = eliIteArr.reduce( ( besIteObj, curIteObj ) => ( curIteObj.value > besIteObj.value || ( curIteObj.value === besIteObj.value && ( Date.parse( curIteObj.lastPicked || '' ) || 0 ) < ( Date.parse( besIteObj.lastPicked || '' ) || 0 ) ) ? curIteObj : besIteObj ) ); // What: Expected Item Object. Why: The fullest eligible item wins, the longest-unpicked on a tie. How: This reduces over the eligible items.
+		const expIteObj = eliIteArr.reduce( ( besIteObj, curIteObj ) => { // What: Expected Item Object. Why: The fullest eligible item wins, the longest-unpicked on a tie. How: This reduces over the eligible items.
+
+
+			const higValBoo = curIteObj.value > besIteObj.value;                                                                     // What: Higher Value Boolean. Why: A fuller item beats the best so far. How: This compares the values.
+			const oldPicBoo = ( Date.parse( curIteObj.lastPicked || '' ) || 0 ) < ( Date.parse( besIteObj.lastPicked || '' ) || 0 ); // What: Older Pick Boolean. Why: A tie goes to the longest-unpicked item. How: This compares the last pick times, reading a missing one as 0.
+			const samValBoo = curIteObj.value === besIteObj.value;                                                                   // What: Same Value Boolean. Why: The pick times only settle a tie. How: This compares the values.
+
+			const betIteBoo = higValBoo || ( samValBoo && oldPicBoo ); // What: Better Item Boolean. Why: The current item takes over when it is fuller or wins the tie. How: This combines the three checks.
+
+
+
+			return betIteBoo ? curIteObj : besIteObj; // What: Best Item Return. Why: The reduce carries the winner on. How: This returns the better of the two.
+
+
+		} );
 
 
 		if ( !curEntObj || curEntObj.itemId !== expIteObj.id ) { issAddFun( `${ labTexStr }: expected ${ expIteObj.name }, got ${ curEntObj ? curEntObj.itemId : 'nothing' }` ); return; } // What: Pick Guard. Why: Ease Up's pick is fully determined. How: This reports and stops when it differs.

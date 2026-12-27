@@ -276,7 +276,20 @@ function chaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr
 
 
 
-		for ( const [ proIndNum, proNamStr ] of proNamArr.entries() ) if ( chaValFun( proNamStr, froCurObj.valArr[ proIndNum ], tarCurObj.valArr[ proIndNum ] ) && durChkFun( tarCurObj.durArr[ proIndNum ] ) && !chaNamMap.has( proNamStr ) ) chaNamMap.set( proNamStr, tarCurObj.labStr ); // What: Property Compare Loop. Why: A property whose value changed and whose later duration the test flags as a problem is a problem. How: This records each one with the label of the first part it changed on.
+		for ( const [ proIndNum, proNamStr ] of proNamArr.entries() ) { // What: Property Compare Loop. Why: A property whose value changed and whose later duration the test flags as a problem is a problem. How: This records each one with the label of the first part it changed on.
+
+
+			const chaValBoo = chaValFun( proNamStr, froCurObj.valArr[ proIndNum ], tarCurObj.valArr[ proIndNum ] ); // What: Change Value Boolean. Why: Only a property whose value changed can be a problem. How: This compares the two records with chaValFun.
+			const durProBoo = durChkFun( tarCurObj.durArr[ proIndNum ] );                                           // What: Duration Problem Boolean. Why: The caller decides which durations are a fault. How: This runs its test on the later record's duration.
+			const newNamBoo = !chaNamMap.has( proNamStr );                                                          // What: New Name Boolean. Why: A property is reported once, for the first part it changed on. How: This is true while the map doesn't hold it.
+
+			const proFouBoo = chaValBoo && durProBoo && newNamBoo; // What: Problem Found Boolean. Why: All three make a new problem. How: This combines them.
+
+
+			if ( proFouBoo ) chaNamMap.set( proNamStr, tarCurObj.labStr ); // What: Problem Record Call. Why: Each problem is kept with its label. How: This records it.
+
+
+		}
 
 
 	}

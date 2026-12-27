@@ -370,7 +370,21 @@ const runTouFun = async ( curPagObj : Page, touNamStr : string ) : Promise< void
 	for ( let steIndNum = 0; steIndNum < 40; steIndNum++ ) { // What: Step Loop. Why: Each step is advanced in turn. How: This runs until the tour ends.
 
 
-		await curPagObj.waitForFunction( ( [ coaSelStr, intSelStr ] ) => !!document.querySelector( coaSelStr ) || ( !document.body.hasAttribute( 'data-tour-active' ) && !document.querySelector( intSelStr ) ), [ COA_CAR_STR, INT_MOD_STR ], { timeout : 15000 } ).catch( () => { throw new Error( `${ touNamStr } tour is running with no coach card` ); } ); // What: Settle Wait. Why: The card hides for a moment between steps. How: This waits until a card shows or the tour has stopped running, and fails when neither happens.
+		await curPagObj.waitForFunction( ( [ coaSelStr, intSelStr ] ) => { // What: Settle Wait. Why: The card hides for a moment between steps. How: This waits until a card shows or the tour has stopped running, and fails when neither happens.
+
+
+			const coaShoBoo = !!document.querySelector( coaSelStr );             // What: Coach Shown Boolean. Why: A showing card means the step has settled. How: This looks for the card.
+			const intGonBoo = !document.querySelector( intSelStr );              // What: Intro Gone Boolean. Why: An intro modal still up means the tour is between parts. How: This is true without one.
+			const touEndBoo = !document.body.hasAttribute( 'data-tour-active' ); // What: Tour Ended Boolean. Why: A stopped tour shows no more cards. How: This checks the body mark.
+
+			const setDonBoo = coaShoBoo || ( touEndBoo && intGonBoo ); // What: Settle Done Boolean. Why: The wait ends on a card or a finished tour. How: This combines the three checks.
+
+
+
+			return setDonBoo; // What: Settle Done Return. Why: The wait polls for this. How: This returns the combined check.
+
+
+		}, [ COA_CAR_STR, INT_MOD_STR ], { timeout : 15000 } ).catch( () => { throw new Error( `${ touNamStr } tour is running with no coach card` ); } );
 
 
 

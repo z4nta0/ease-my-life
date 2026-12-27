@@ -133,7 +133,23 @@ test( 'the content security policy allows only the app and its named sync servic
 		const [ dirNamStr, ...souLisArr ] = dirTexStr.split( /\s+/ ); // What: Directive Name String. Why: Inline styles are allowed in style-src alone. How: This reads the directive's name. // What: Source List Array. Why: The sources follow the directive's name. How: This keeps the rest of the directive's words.
 
 
-		expect( souLisArr.filter( ( souCurStr ) => !( souCurStr === "'self'" || souCurStr === "'none'" || ( souCurStr === "'unsafe-inline'" && dirNamStr === 'style-src' ) || ALO_HOS_ARR.some( ( aloHosStr ) => souCurStr === `https://${ aloHosStr }` || souCurStr.startsWith( `https://${ aloHosStr }/` ) ) ) ), dirTexStr ).toEqual( [] ); // What: Allowed Sources Assertion. Why: Inline styles are allowed only for the boot splash's critical CSS and React's style attributes, which CLAUDE.md records, and nothing else may widen the policy. How: This checks the directive lists no other source, naming the directive when it fails.
+		expect( souLisArr.filter( ( souCurStr ) => { // What: Allowed Sources Assertion. Why: Inline styles are allowed only for the boot splash's critical CSS and React's style attributes, which CLAUDE.md records, and nothing else may widen the policy. How: This checks the directive lists no other source, naming the directive when it fails.
+
+
+			const aloHosBoo = ALO_HOS_ARR.some( ( aloHosStr ) => souCurStr === `https://${ aloHosStr }` || souCurStr.startsWith( `https://${ aloHosStr }/` ) ); // What: Allowed Host Boolean. Why: The named sync hosts are allowed. How: This matches the source against each host and its paths.
+			const inlSouBoo = souCurStr === "'unsafe-inline'";                                                                                                  // What: Inline Source Boolean. Why: Inline code is allowed for styles alone. How: This checks for the keyword.
+			const nonSouBoo = souCurStr === "'none'";                                                                                                           // What: None Source Boolean. Why: Allowing nothing is always safe. How: This checks for the keyword.
+			const selSouBoo = souCurStr === "'self'";                                                                                                           // What: Self Source Boolean. Why: The app's own origin is allowed. How: This checks for the keyword.
+			const styDirBoo = dirNamStr === 'style-src';                                                                                                        // What: Style Directive Boolean. Why: Only style-src may carry inline code. How: This checks the directive name.
+
+			const aloSouBoo = selSouBoo || nonSouBoo || ( inlSouBoo && styDirBoo ) || aloHosBoo; // What: Allowed Source Boolean. Why: Any one of these makes a source acceptable. How: This combines them.
+
+
+
+			return !aloSouBoo; // What: Disallowed Source Return. Why: The assertion lists only the sources that are not allowed. How: This keeps those.
+
+
+		} ), dirTexStr ).toEqual( [] );
 
 
 	}

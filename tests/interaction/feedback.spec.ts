@@ -1529,12 +1529,23 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 
 	const bloMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-blocked-active$/.test( attCurObj.name ) );                                                   // What: Blocked Marked Boolean. Why: A tutorial card whose tutorial is blocked ignores a click, so it stays still on hover, while a needed but runnable one keeps its hover look. How: This is true for an element carrying a data-*-blocked-active attribute.
 	const cheRadBoo = conCurEle.matches( '[role="radio"][aria-checked="true"], input[type="radio"]:checked' );                                                                       // What: Checked Radio Boolean. Why: The user decided on 2026-11-18 that a chosen theme row or mode card stays still, since clicking it re-chooses the same one. How: This is true for a radio role marked checked or a native radio that is.
-	const curMarBoo = ( conCurEle.hasAttribute( 'aria-current' ) && conCurEle.getAttribute( 'aria-current' ) !== 'false' ) || [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-current-active$/.test( attCurObj.name ) ); // What: Current Marked Boolean. Why: The user decided on 2026-11-18 that a control marked current, such as the current tab, stays still, since clicking it opens what's already open. How: This is true for an element carrying aria-current, or a data-*-current-active attribute such as the picker form's current step.
 	const disWraBoo = conCurEle.matches( '[aria-disabled="true"]' ) || [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-disabled-active$/.test( attCurObj.name ) ); // What: Disabled Wrap Boolean. Why: The user decided on 2026-11-18 that an info tip trigger around a disabled control stays still on hover and on press, since its action can't run. How: This is true for an element marked aria-disabled or by a data-*-disabled-active attribute, such as the tip on the already-included "Send to Today" button, and never for a control that merely holds a disabled one.
 	const poiOffBoo = !conCurEle.matches( conSelStr ) && getComputedStyle( conCurEle ).cursor !== 'pointer';                                                                         // What: Pointer Off Boolean. Why: A card that isn't a control and shows no pointer cursor, such as an open row's header, does nothing on a click, so it stays still per the user's decision of 2026-11-18. How: This is true for a non-control whose computed cursor isn't the pointer.
 	const segChoBoo = conCurEle.matches( '[data-element-name-hook~="segConBut"][aria-pressed="true"]' );                                                                             // What: Segment Chosen Boolean. Why: The user decided on 2026-12-07 that the chosen segment of a segmented control stays still on hover, since a click on it does nothing, while other pressed controls, a help or filter toggle, still toggle off. How: This is true for a segmented control button marked pressed, matched by its hook so no other aria-pressed control is freed.
 	const selMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-select-active$/.test( attCurObj.name ) );                                                    // What: Selected Marked Boolean. Why: The user decided on 2026-11-19 that a selected tab, range pill, or chip whose click re-selects what is already selected stays still. How: This is true for an element carrying a data-*-select-active attribute, such as the Stats tab's selected range pill.
-	const stiPilBoo = conCurEle.matches( '[aria-selected="true"]' ) && !!conCurEle.closest( '[data-rail-still-active]' ) && !conCurEle.hasAttribute( 'data-pill-live-active' );      // What: Still Pill Boolean. Why: The user decided on 2026-12-07 that the chosen pill of a filter rail marked still stays still on hover, while a Pickers rail's chosen pill keeps its hover, since a click there can still close the create form, and so do the Type rail's "Conditionals" and "Reminders" pills, whose click also jumps the Show row. How: This is true for a selected element inside a rail carrying data-rail-still-active, unless it carries data-pill-live-active.
+
+	const ariCurBoo = conCurEle.hasAttribute( 'aria-current' );                                                                    // What: ARIA Current Boolean. Why: The attribute marks a current link or control. How: This checks for aria-current.
+	const ariTruBoo = conCurEle.getAttribute( 'aria-current' ) !== 'false';                                                        // What: ARIA True Boolean. Why: A value of false marks nothing. How: This reads the value of aria-current.
+	const datCurBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-current-active$/.test( attCurObj.name ) ); // What: Data Current Boolean. Why: Some controls mark their current state with a data attribute. How: This looks for a current-active attribute.
+
+	const curMarBoo = ( ariCurBoo && ariTruBoo ) || datCurBoo; // What: Current Marked Boolean. Why: The user decided on 2026-11-18 that a control marked current, such as the current tab, stays still, since clicking it opens what's already open. How: This is true for an element carrying aria-current, or a data-*-current-active attribute such as the picker form's current step.
+
+
+	const ariSelBoo = conCurEle.matches( '[aria-selected="true"]' );      // What: ARIA Selected Boolean. Why: Only a selected pill can be the chosen one. How: This checks aria-selected.
+	const livOffBoo = !conCurEle.hasAttribute( 'data-pill-live-active' ); // What: Live Off Boolean. Why: A live pill still changes on a click. How: This is true without the live mark.
+	const raiStiBoo = !!conCurEle.closest( '[data-rail-still-active]' );  // What: Rail Still Boolean. Why: Only pills in a still rail ignore a second click. How: This looks for a still rail around it.
+
+	const stiPilBoo = ariSelBoo && raiStiBoo && livOffBoo; // What: Still Pill Boolean. Why: The user decided on 2026-12-07 that the chosen pill of a filter rail marked still stays still on hover, while a Pickers rail's chosen pill keeps its hover, since a click there can still close the create form, and so do the Type rail's "Conditionals" and "Reminders" pills, whose click also jumps the Show row. How: This is true for a selected element inside a rail carrying data-rail-still-active, unless it carries data-pill-live-active.
 
 
 
@@ -1698,11 +1709,25 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 
-		if ( !conFieBoo && !conStiObj.hovBoo && valSigFun( resSnaArr ) === valSigFun( hovSnaArr ) ) proLisArr.push( `${ conDesStr } looks the same hovered` ); // What: Hover Check. Why: A hovered link or button has to respond. How: This records one that doesn't change, leaving out a text field, which has no hover look.
+		const hovNeeBoo = !conStiObj.hovBoo;                                 // What: Hover Needed Boolean. Why: A still control may skip the hover look. How: This is true for every other control.
+		const hovSamBoo = valSigFun( resSnaArr ) === valSigFun( hovSnaArr ); // What: Hover Same Boolean. Why: A hover that changes nothing is the fault. How: This compares the resting and hovered looks.
+		const notFieBoo = !conFieBoo;                                        // What: Not Field Boolean. Why: A text field has no hover or press look. How: This negates conFieBoo.
+
+		const hovFaiBoo = notFieBoo && hovNeeBoo && hovSamBoo; // What: Hover Failed Boolean. Why: A control that owes a hover look and shows none fails. How: This combines the three checks.
+
+
+		if ( hovFaiBoo ) proLisArr.push( `${ conDesStr } looks the same hovered` ); // What: Hover Check. Why: A hovered link or button has to respond. How: This records one that doesn't change, leaving out a text field, which has no hover look.
 
 
 
-		if ( !conFieBoo && !conStiObj.dowBoo && !labWebBoo && valSigFun( hovSnaArr ) === valSigFun( dowSnaArr ) ) proLisArr.push( `${ conDesStr } looks the same pressed` ); // What: Press Check. Why: A press has to register before anything happens. How: This records a link or button that doesn't change, leaving out a text field, which isn't pressed.
+		const dowNeeBoo = !conStiObj.dowBoo;                                 // What: Down Needed Boolean. Why: A still wrapper may skip the press look. How: This is true for every other control.
+		const dowSamBoo = valSigFun( hovSnaArr ) === valSigFun( dowSnaArr ); // What: Down Same Boolean. Why: A press that changes nothing is the fault. How: This compares the hovered and pressed looks.
+		const labShoBoo = !labWebBoo;                                        // What: Label Shows Boolean. Why: A WebKit label can't show a press. How: This negates labWebBoo.
+
+		const dowFaiBoo = notFieBoo && dowNeeBoo && labShoBoo && dowSamBoo; // What: Down Failed Boolean. Why: A control that owes a press look and shows none fails. How: This combines the four checks.
+
+
+		if ( dowFaiBoo ) proLisArr.push( `${ conDesStr } looks the same pressed` ); // What: Press Check. Why: A press has to register before anything happens. How: This records a link or button that doesn't change, leaving out a text field, which isn't pressed.
 
 
 

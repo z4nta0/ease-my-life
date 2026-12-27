@@ -82,7 +82,21 @@ import type { TasRcdTyp } from '../../src/core/data-model.ts'; // What: Task Rec
  *
 */
 
-const eveNthFun = ( intValNum : number, uniCouNum : number ) : boolean => intValNum <= 1 || ( uniCouNum >= 0 && uniCouNum % intValNum === 0 ); // What: Every Nth Function. Why: Every-N schedules land on every Nth week, month, or year from the anchor. How: This passes every unit when N is 1, else only non-negative multiples of N.
+const eveNthFun = ( intValNum : number, uniCouNum : number ) : boolean => { // What: Every Nth Function. Why: Every-N schedules land on every Nth week, month, or year from the anchor. How: This passes every unit when N is 1, else only non-negative multiples of N.
+
+
+	const intSmaBoo = intValNum <= 1;              // What: Interval Small Boolean. Why: An interval of 1 or less lands on every unit. How: This checks the interval.
+	const uniAftBoo = uniCouNum >= 0;              // What: Unit After Boolean. Why: A date before the anchor isn't on a longer schedule. How: This checks the count is not negative.
+	const uniDivBoo = uniCouNum % intValNum === 0; // What: Unit Divisible Boolean. Why: Only every Nth unit since the anchor lands. How: This checks the count divides by the interval.
+
+	const uniDueBoo = intSmaBoo || ( uniAftBoo && uniDivBoo ); // What: Unit Due Boolean. Why: A short interval always qualifies, and a longer one only on its own units. How: This combines the three checks.
+
+
+
+	return uniDueBoo; // What: Unit Due Return. Why: The caller needs the verdict. How: This returns the combined check.
+
+
+};
 
 // #endregion eveNthFun
 
@@ -167,7 +181,21 @@ const remDueFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => { /
 
 
 
-	if ( tasRcdObj.repeat === 'once' ) return !( tasRcdObj.onceDate && dayIsoStr < tasRcdObj.onceDate ) && ( !tasRcdObj.lastDone || tasRcdObj.lastDone === dayIsoStr ); // What: Once Return. Why: A one-time reminder is due from its date until it's done. How: This checks the date and lastDone.
+	if ( tasRcdObj.repeat === 'once' ) { // What: Once Return. Why: A one-time reminder is due from its date until it's done. How: This checks the date and lastDone.
+
+
+		const datPasBoo = !( tasRcdObj.onceDate && dayIsoStr < tasRcdObj.onceDate ); // What: Date Passed Boolean. Why: A one-time reminder isn't due before its date. How: This is true without a date or from that date on.
+		const nevDonBoo = !tasRcdObj.lastDone;                                       // What: Never Done Boolean. Why: An open reminder stays due. How: This is true before its first completion.
+		const todDonBoo = tasRcdObj.lastDone === dayIsoStr;                          // What: Today Done Boolean. Why: A reminder finished today still shows today. How: This compares its completion day with the day.
+
+		const dueOncBoo = datPasBoo && ( nevDonBoo || todDonBoo ); // What: Due Once Boolean. Why: A one-time reminder is due from its date until the day after it is done. How: This combines the date and completion checks.
+
+
+
+		return dueOncBoo; // What: Once Due Return. Why: The one-time rule needs no schedule math. How: This returns the combined verdict.
+
+
+	}
 
 
 
@@ -258,7 +286,12 @@ const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : st
 	const isaDueBoo = remDueFun( tasRcdObj, dayIsoStr );                                         // What: Is-A Due Boolean. Why: A reminder shows only on a due day. How: This applies the due rule.
 	const notHidBoo = !tasRcdObj.hidden;                                                         // What: Not Hidden Boolean. Why: A hidden reminder never shows. How: This checks its hidden flag.
 	const skiActBoo = !!tasRcdObj.skipUntil && dayIsoStr < tasRcdObj.skipUntil;                  // What: Skip Active Boolean. Why: A skipped reminder hides until its skip date. How: This is true before it.
-	const wkdExcBoo = !!claOptObj.excludeWeekends && ( dowValNum === 0 || dowValNum === 6 );     // What: Weekend Excluded Boolean. Why: A class can sit out weekends. How: This is true on a weekend when the option is on.
+
+	const satDayBoo = dowValNum === 6;             // What: Saturday Day Boolean. Why: Saturday is a weekend day. How: This checks the weekday number.
+	const sunDayBoo = dowValNum === 0;             // What: Sunday Day Boolean. Why: Sunday is a weekend day. How: This checks the weekday number.
+	const wkdOffBoo = !!claOptObj.excludeWeekends; // What: Weekend Off Boolean. Why: A class can sit out weekends. How: This reads the class option.
+
+	const wkdExcBoo = wkdOffBoo && ( sunDayBoo || satDayBoo ); // What: Weekend Excluded Boolean. Why: A class can sit out weekends. How: This is true on a weekend when the option is on.
 
 	const notExcBoo = !( wkdExcBoo || holExcBoo || skiActBoo ); // What: Not Excluded Boolean. Why: Any exclusion hides the reminder. How: This is true when none applies.
 
