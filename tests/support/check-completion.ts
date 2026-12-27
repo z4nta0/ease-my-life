@@ -483,7 +483,17 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 
 
-	if ( !preEntObj || !aftEntObj || !aftEntObj.done ) { issAddFun( 'entry missing or not done after the click' ); return issMesArr; } // What: Done Guard. Why: Nothing else can be checked without a done entry. How: This reports and stops.
+	if ( !preEntObj || !aftEntObj || !aftEntObj.done ) { // What: Done Guard. Why: Nothing else can be checked without a done entry. How: This reports and stops.
+
+
+		issAddFun( 'entry missing or not done after the click' ); // What: Missing Entry Report. Why: The failure has to say what went wrong. How: This records that the entry was missing or not marked done.
+
+
+
+		return issMesArr; // What: Early Issue Return. Why: The item checks below all need a done entry. How: This returns the one issue recorded so far.
+
+
+	}
 
 
 
