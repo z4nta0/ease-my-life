@@ -160,9 +160,9 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 	// #region Event Classification
 
-	const webEveObj : { data : PolOrdTyp, type : string } = JSON.parse( bodTexStr ); // What: Webhook Event Object. Why: The event's type and order decide what happens. How: This parses the body.
-
 	const proIdeStr = proIdeFun( netCotObj.deploy.context ); // What: Product Identifier String. Why: Only the sync product unlocks sync. How: This picks this deploy's product.
+
+	const webEveObj : { data : PolOrdTyp, type : string } = JSON.parse( bodTexStr ); // What: Webhook Event Object. Why: The event's type and order decide what happens. How: This parses the body.
 
 	const paiNowBoo = webEveObj.type === 'order.paid';                                             // What: Paid Now Boolean. Why: A payment sets the claim. How: This is true for order.paid.
 	const proMatBoo = ( webEveObj.data.product_id || webEveObj.data.product?.id ) === proIdeStr;   // What: Product Match Boolean. Why: Only the sync product unlocks sync. How: This compares the order's product, read from product_id or, when that's missing, product.id, with this deploy's product ID.
