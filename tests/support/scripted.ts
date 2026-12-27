@@ -99,8 +99,20 @@ async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
 			const labTexStr = ( fieCurEle.getAttribute( 'aria-label' ) || '' ).trim();                                                           // What: Label Text String. Why: A field can carry its own accessible name. How: This reads the aria-label, trimmed.
 			const namEleArr = labIdeStr.split( ' ' ).map( ( curIdeStr ) => document.getElementById( curIdeStr ) );                               // What: Name Element Array. Why: Each ID in aria-labelledby points at one element whose text names the field. How: This looks each one up.
 			const visLabArr = Array.from( fieCurEle.labels || [] ).filter( ( labCurEle ) => ( labCurEle.textContent || '' ).trim() );            // What: Visible Label Array. Why: A label element tied to the field names it. How: This keeps the field's labels that hold text.
-			const hasLabBoo = !!labTexStr || visLabArr.length > 0 || namEleArr.some( ( namCurEle ) => ( namCurEle?.textContent || '' ).trim() ); // What: Has Label Boolean. Why: A field needs a name from at least one of the three sources. How: This is true when any of them holds text.
-			const fieNamStr = fieCurEle.getAttribute( 'data-element-name-hook' ) || fieCurEle.id || fieCurEle.className || `in ${ fieCurEle.closest( '[data-element-name-hook]' )?.getAttribute( 'data-element-name-hook' ) }`; // What: Field Name String. Why: A problem should name the field a person would recognize. How: This reads its hook, its ID, its class, or the hook of the element it sits in, whichever comes first.
+
+			const ariLabBoo = !!labTexStr;                                                                // What: Aria Label Boolean. Why: A field can carry its own accessible name. How: This is true when the aria-label holds text.
+			const namLabBoo = namEleArr.some( ( namCurEle ) => ( namCurEle?.textContent || '' ).trim() ); // What: Named Label Boolean. Why: A field can be named by the elements aria-labelledby points at. How: This is true when any of them holds text.
+			const visLabBoo = visLabArr.length > 0;                                                       // What: Visible Label Boolean. Why: A label element tied to the field names it. How: This is true when the field has a label that holds text.
+
+			const hasLabBoo = ariLabBoo || visLabBoo || namLabBoo; // What: Has Label Boolean. Why: A field needs a name from at least one of the three sources. How: This is true when any of them holds text.
+
+
+			const fieClaStr = fieCurEle.className;                                                                                 // What: Field Class String. Why: A field with no hook or ID can still be told apart by its class. How: This reads the class, or an empty string.
+			const fieHooStr = fieCurEle.getAttribute( 'data-element-name-hook' );                                                  // What: Field Hook String. Why: A field's hook is the name the code knows it by. How: This reads the hook, or null when it has none.
+			const fieIdeStr = fieCurEle.id;                                                                                        // What: Field Identifier String. Why: A field's ID names it when it has no hook. How: This reads the ID, or an empty string.
+			const parHooStr = `in ${ fieCurEle.closest( '[data-element-name-hook]' )?.getAttribute( 'data-element-name-hook' ) }`; // What: Parent Hook String. Why: A field with no name of its own is found by the element it sits in. How: This names the hook of the nearest hooked element around it.
+
+			const fieNamStr = fieHooStr || fieIdeStr || fieClaStr || parHooStr; // What: Field Name String. Why: A problem should name the field a person would recognize. How: This takes its hook, its ID, its class, or the hook of the element it sits in, whichever comes first.
 
 
 			if ( !hasLabBoo ) proLisArr.push( `${ fieCurEle.tagName.toLowerCase() } "${ fieNamStr }" has no label` ); // What: Missing Label Check. Why: A text field with no name is announced as just its role. How: This records the field when no source names it.
@@ -537,7 +549,21 @@ function stoInfFun () : StoInfTyp | null {
 function tabStoFun ( colSkiBoo : boolean ) : string[] {
 
 
-	const desEleFun = ( eleCurEle : Element ) => `${ eleCurEle.tagName.toLowerCase() } "${ ( eleCurEle.getAttribute( 'aria-label' ) || eleCurEle.id || eleCurEle.textContent || '' ).trim().slice( 0, 40 ) }"`; // What: Describe Element Function. Why: A problem should name the element the way the walk names a stop. How: This joins the tag with the first 40 characters of its label, ID, or text.
+	const desEleFun = ( eleCurEle : Element ) => { // What: Describe Element Function. Why: A problem should name the element the way the walk names a stop. How: This joins the tag with the first 40 characters of its label, ID, or text.
+
+
+		const eleAriStr = eleCurEle.getAttribute( 'aria-label' ); // What: Element Aria String. Why: An element's aria-label is the name it's announced by. How: This reads it, or null when it has none.
+		const eleIdeStr = eleCurEle.id;                           // What: Element Identifier String. Why: An element's ID names it when it has no label. How: This reads the ID, or an empty string.
+		const eleTexStr = eleCurEle.textContent;                  // What: Element Text String. Why: An element's own text names it when it has no label or ID. How: This reads its text.
+
+		const eleNamStr = eleAriStr || eleIdeStr || eleTexStr || ''; // What: Element Name String. Why: The description uses the first name the element has. How: This takes its label, ID, or text, whichever comes first, or an empty string.
+
+
+
+		return `${ eleCurEle.tagName.toLowerCase() } "${ eleNamStr.trim().slice( 0, 40 ) }"`; // What: Element Description. Why: A problem lists the element in a short readable form. How: This returns its tag and the first 40 characters of its name.
+
+
+	};
 
 
 
