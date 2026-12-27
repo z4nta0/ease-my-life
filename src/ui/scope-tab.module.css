@@ -37,7 +37,7 @@
 
 
 }
-.scoTabBut:hover:not( [data-tab-select-active] ) { /* What: Hovered Scope Tab Button. Why: The tab should respond to the pointer, except the selected one, which a click leaves as it is. How: This darkens the border of every tab but the selected one. */
+.scoTabBut:hover:not( [data-tab-select-active], :disabled ) { /* What: Hovered Scope Tab Button. Why: The tab should respond to the pointer, except the selected one and a disabled one, which a click leaves as they are. How: This darkens the border of every tab but the selected one. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -52,7 +52,7 @@
 
 
 }
-.scoTabBut:active { /* What: Pressed Scope Tab Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.scoTabBut:where( :not( :disabled ) ):active { /* What: Pressed Scope Tab Button. Why: A press should register before anything else happens, and a disabled tab, which a press can't change, stays still. How: This presses it in slightly unless the tab is disabled. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */

@@ -80,6 +80,52 @@ test( 'every scope and range shows its cards', async ( { page : curPagObj } ) =>
 
 
 
+test( 'a disabled scope tab stays still', async ( { page : curPagObj } ) => { // What: Disabled Scope Tab Test. Why: A tour step disables the scope tabs, and a tab a click can't change must not answer a hover or a press. How: This disables an unselected tab, then hovers and presses it, checking its border and scale never change.
+
+
+	const tabButLoc = curPagObj.locator( '[data-element-name-hook~="scoTabBut"]:not( [data-tab-select-active] )' ).first(); // What: Tab Button Locator. Why: The selected tab takes no hover look anyway, so an unselected one is the test. How: This finds the first unselected tab.
+
+	const lokSetFun = () => tabButLoc.evaluate( ( tabDomEle ) => { // What: Look Set Function. Why: The border and scale are what a hover and a press change. How: This waits two frames, then reads both from the computed style.
+
+
+		return new Promise< string >( ( resFunObj ) => requestAnimationFrame( () => requestAnimationFrame( () => { // What: Two Frame Wait. Why: A changed look is styled a frame after the pointer moves. How: This resolves with the look two frames later.
+
+
+			const comStyObj = getComputedStyle( tabDomEle ); // What: Computed Style Object. Why: The look is read as drawn. How: This reads the tab's computed style.
+
+
+			resFunObj( `${ comStyObj.borderTopColor } ${ comStyObj.transform }` ); // What: Look Resolve Call. Why: One string compares both parts at once. How: This joins the border color and the transform.
+
+
+		} ) ) );
+
+
+	} );
+
+
+	await tabButLoc.evaluate( ( tabDomEle ) => { ( tabDomEle as HTMLButtonElement ).disabled = true; } ); // What: Tab Disable Call. Why: The tour disables the tabs through their disabled prop. How: This sets the same property. // What: Type Assertion Note. Why: The hook marks a scope tab, which is a button. How: This reads it as one.
+
+	await tabButLoc.scrollIntoViewIfNeeded(); // What: Tab Reveal Call. Why: The pointer must reach the tab. How: This brings it on screen.
+
+
+	const resLokStr = await lokSetFun(); // What: Rest Look String. Why: Every later look is compared with the tab at rest. How: This reads it before any pointer.
+
+
+	await tabButLoc.hover( { force : true } ); // What: Hover Call. Why: A hover must leave the disabled tab as it was. How: This moves the pointer over it, forced since a disabled button isn't actionable.
+
+	expect( await lokSetFun(), 'hovered look' ).toBe( resLokStr ); // What: Hover Look Assertion. Why: A disabled tab takes no hover look. How: This compares its look with the rest look.
+
+	await curPagObj.mouse.down(); // What: Press Call. Why: A press must leave the disabled tab as it was. How: This holds the main button down over it.
+
+	expect( await lokSetFun(), 'pressed look' ).toBe( resLokStr ); // What: Press Look Assertion. Why: A disabled tab doesn't press in. How: This compares its look with the rest look.
+
+	await curPagObj.mouse.up(); // What: Release Call. Why: The pointer is let go before the test ends. How: This releases the main button.
+
+
+} );
+
+
+
 test( 'a heatmap day opens its detail', async ( { page : curPagObj } ) => { // What: Heatmap Test. Why: Tapping a day shows what happened on it. How: This clicks a day cell and checks the detail.
 
 
