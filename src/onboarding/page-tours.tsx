@@ -479,8 +479,6 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 				ediCanFun(); // What: Edit Cancel Call. Why: This reverts any group reordering, a harmless no-op if Edit Mode was never entered, since the banner and button won't exist. How: This clicks Edit Mode's own Cancel control through ediCanFun, which does nothing when it is absent.
 
-
-
 				cloTouFun( 'skipped' ); // What: Close Tour Call. Why: This funnels "Skip" through the same cleanup any other exit path off this tour uses. How: This clears the disposable copies/borrowed history, updates the checklist to 'skipped', and calls onCloTouFun.
 
 
