@@ -257,7 +257,6 @@ function HelTipCom ( { isaCloBoo, onLeaEndFun, tarRecObj, tipIteObj } : HtcProTy
 	}, [ tarRecObj, tipIteObj.mtwBoo, tipIteObj.scrBoo ] ); // What: Effect Dependency Array. Why: This effect must re-run whenever the target it is anchored to moves or resizes, or whenever the item's own width/scroll behavior could change. How: tarRecObj changing means a new position is needed, and tipIteObj.mtwBoo/tipIteObj.scrBoo changing means the sizing rules themselves changed.
 
 
-
 	const innStyObj : React.CSSProperties | undefined = scrMaxNum != null ? { maxHeight : scrMaxNum, overflowY : 'auto' } : undefined; // What: Inner Style Object. Why: Only a scrollable item's own inner wrapper needs a capped height and its own scrollbar. How: This builds the style object only while scrMaxNum holds a real cap.
 
 
