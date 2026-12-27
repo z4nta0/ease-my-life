@@ -118,6 +118,13 @@
 
 
 }
+.braMarBut:active { /* What: Pressed Brand Mark Button. Why: A press should register before anything else happens. How: This presses it in slightly, which also undoes any hover lift. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @container appRooDiv ( max-width : 640px ) { /* What: Narrow Brand Mark Button. Why: On a narrow screen the mark shouldn't crowd the title. How: This applies only when the app is 640px wide or less. */
 
 
@@ -142,13 +149,6 @@
 
 
 	}
-
-
-}
-.braMarBut:active { /* What: Pressed Brand Mark Button. Why: A press should register before anything else happens. How: This presses it in slightly, which also undoes any hover lift. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

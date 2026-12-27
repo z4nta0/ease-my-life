@@ -38,19 +38,6 @@
 
 
 }
-@container appRooDiv ( max-width : 760px ) { /* What: Narrow Today Group Section Following. Why: On a narrow screen the sections sit closer. How: This applies only when the app is 760px wide or less. */
-
-
-	.todGroSec:not( :first-child ) { /* What: Narrow Today Group Section Following. Why: The divider needs less room. How: This shrinks the padding above the section. */
-
-
-		padding-top : var( --spa-ver-p01 ); /* Spacing Vertical Base Plus 1 ~= 19.304px */
-
-
-	}
-
-
-}
 .todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section. Why: A section being dragged lifts above the rest, without its divider. How: This floats it on a shadowed surface and drops its top divider and padding at once (layout properties, so they snap), easing the surface, corners, and shadow in on the decelerating curve, and sits after the narrow-width rule so it wins by order. */
 
 
@@ -60,6 +47,19 @@
 	box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */ /* What: Directly Eased Shadow. Why: A shadow spread is a heavy paint property, but it changes once per drag, so it repaints once rather than per frame. How: This eases the shadow itself instead of cross-fading layers. */
 	padding-top   : 0;                    /* What: Instant Padding Drop. Why: A padding is a layout property, so it can't ease without moving the section's content, while the lift itself eases. How: This drops the top padding at once. */
 	transition    : background var( --dur-tra-bas ) var( --mot-dec-eas ), border-radius var( --dur-tra-bas ) var( --mot-dec-eas ), box-shadow var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+@container appRooDiv ( max-width : 760px ) { /* What: Narrow Today Group Section Following. Why: On a narrow screen the sections sit closer. How: This applies only when the app is 760px wide or less. */
+
+
+	.todGroSec:not( :first-child ):not( [data-item-drag-active] ) { /* What: Narrow Today Group Section Following. Why: The divider needs less room. How: This shrinks the padding above the section. A section being dragged is left out, keeping the drag state's own padding. */
+
+
+		padding-top : var( --spa-ver-p01 ); /* Spacing Vertical Base Plus 1 ~= 19.304px */
+
+
+	}
 
 
 }
@@ -118,6 +118,13 @@
 
 
 }
+.remAddBut:active { /* What: Pressed Reminder Add Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Reminder Add Button And Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -129,13 +136,6 @@
 
 
 	}
-
-
-}
-.remAddBut:active { /* What: Pressed Reminder Add Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -757,6 +757,13 @@
 
 
 }
+.carCheBut:active { /* What: Pressed Card Check Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Check Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -767,13 +774,6 @@
 
 
 	}
-
-
-}
-.carCheBut:active { /* What: Pressed Card Check Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -1026,6 +1026,13 @@
 
 
 }
+.actIcoBut:active { /* What: Pressed Action Icon Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Action Icon Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -1036,13 +1043,6 @@
 
 
 	}
-
-
-}
-.actIcoBut:active { /* What: Pressed Action Icon Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

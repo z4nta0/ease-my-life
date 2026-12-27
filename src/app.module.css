@@ -223,6 +223,33 @@
 
 
 }
+.appTabNav--side { /* What: App Tab Nav Side. Why: At the side, the tabs stack in a full-height rail beside the content. How: This makes a sticky full-height column with a right border. */
+
+
+	align-items        : stretch;
+	border-right-width : var( --bor-wid-sma );                      /* Border Width Small ~= 0.499px */
+	flex-direction     : column;
+	gap                : var( --spa-ver-m07 );                      /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	height             : 100dvh;
+	padding            : var( --spa-ver-p02 ) var( --spa-hor-bas ); /* Spacing Vertical Base Plus 2 ~= 25.572px, Spacing Horizontal Base ~= 14.572px */
+	position           : sticky;
+	top                : 0;
+	width              : calc( var( --ver-rhy-p10 ) * 1rem );       /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+
+
+}
+.appTabNav--top { /* What: App Tab Nav Top. Why: At the top, the brand and tabs sit in one sticky bar whose content lines up with the page column. How: This makes a sticky bar with a bottom border and padding that centers its content in the Today column's width. */
+
+
+	border-bottom-width : var( --bor-wid-sma );                                                                                 /* Border Width Small ~= 0.499px */
+	justify-content     : space-between;
+	padding             : var( --spa-ver-m01 ) max( var( --spa-hor-p01 ), calc( ( 100% - var( --ver-rhy-p15 ) * 1rem ) / 2 ) ); /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Plus 1 ~= 19.304px, Vertical Rhythm Base Plus 15 ~= 989.390px */ /* What: Centered Column Padding. Why: The bar's content should line up with the Today tab's column, capped at the p15 rhythm step. How: The side padding grows to center that width, never below the p01 horizontal spacing step; the other tabs' column would use the same formula with the p14 step. */
+	position            : sticky;
+	top                 : 0;
+	z-index             : 15;                                                                                                   /* What: Top Bar Stack Level. Why: The sticky bar must stay over the tab content's own layers, including the Edit Mode banner at 14. How: 15 keeps it above them. */
+
+
+}
 @container appRooDiv ( min-width : 720px ) { /* What: Wide App Tab Nav Bottom. Why: On a wide screen the pill floats well clear of the bottom edge. How: This applies only when the app is at least 720px wide. */
 
 
@@ -247,21 +274,6 @@
 
 
 	}
-
-
-}
-.appTabNav--side { /* What: App Tab Nav Side. Why: At the side, the tabs stack in a full-height rail beside the content. How: This makes a sticky full-height column with a right border. */
-
-
-	align-items        : stretch;
-	border-right-width : var( --bor-wid-sma );                      /* Border Width Small ~= 0.499px */
-	flex-direction     : column;
-	gap                : var( --spa-ver-m07 );                      /* Spacing Vertical Base Minus 7 ~= 2.035px */
-	height             : 100dvh;
-	padding            : var( --spa-ver-p02 ) var( --spa-hor-bas ); /* Spacing Vertical Base Plus 2 ~= 25.572px, Spacing Horizontal Base ~= 14.572px */
-	position           : sticky;
-	top                : 0;
-	width              : calc( var( --ver-rhy-p10 ) * 1rem );       /* Vertical Rhythm Base Plus 10 ~= 242.522px */
 
 
 }
@@ -295,18 +307,6 @@
 
 
 	}
-
-
-}
-.appTabNav--top { /* What: App Tab Nav Top. Why: At the top, the brand and tabs sit in one sticky bar whose content lines up with the page column. How: This makes a sticky bar with a bottom border and padding that centers its content in the Today column's width. */
-
-
-	border-bottom-width : var( --bor-wid-sma );                                                                                 /* Border Width Small ~= 0.499px */
-	justify-content     : space-between;
-	padding             : var( --spa-ver-m01 ) max( var( --spa-hor-p01 ), calc( ( 100% - var( --ver-rhy-p15 ) * 1rem ) / 2 ) ); /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Plus 1 ~= 19.304px, Vertical Rhythm Base Plus 15 ~= 989.390px */ /* What: Centered Column Padding. Why: The bar's content should line up with the Today tab's column, capped at the p15 rhythm step. How: The side padding grows to center that width, never below the p01 horizontal spacing step; the other tabs' column would use the same formula with the p14 step. */
-	position            : sticky;
-	top                 : 0;
-	z-index             : 15;                                                                                                   /* What: Top Bar Stack Level. Why: The sticky bar must stay over the tab content's own layers, including the Edit Mode banner at 14. How: 15 keeps it above them. */
 
 
 }
@@ -526,19 +526,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tab Brand Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.tabBraBut { /* What: Still Tab Brand Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .appTabNav--bottom .tabBraBut { /* What: Tab Brand Button In App Tab Nav Bottom. Why: The bottom bar has no room for a brand, and each tab's header already shows the logo. How: This hides it. */
 
 
@@ -577,6 +564,19 @@
 
 		margin-right  : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
 		padding-right : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tab Brand Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.tabBraBut { /* What: Still Tab Brand Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
 
 
 	}
@@ -740,51 +740,6 @@
 
 
 }
-@container appRooDiv ( min-width : 720px ) { /* What: Wide Nav Tab Button In App Tab Nav Bottom. Why: In the floating wide pill, tabs sit as compact rounded pills with the icon beside the label. How: This applies only when the app is at least 720px wide. */
-
-
-	.appTabNav--bottom .navTabBut { /* What: Pill Nav Tab Button In App Tab Nav Bottom. Why: Each tab sizes to its icon and label. How: This sets the body text size, the label gap, its side padding, and the p03 rhythm height. */
-
-
-		font-size : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
-		gap       : var( --spa-hor-m03 );                /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-		height    : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-		padding   : 0 var( --spa-hor-bas );              /* Spacing Horizontal Base ~= 14.572px */
-
-
-	}
-
-
-}
-@container appRooDiv ( max-width : 719.98px ) { /* What: Narrow Nav Tab Button In App Tab Nav Bottom. Why: In the floating narrow pill, tabs are icon-only pills. How: This applies only when the app is narrower than 720px. */
-
-
-	.appTabNav--bottom .navTabBut { /* What: Icon Nav Tab Button In App Tab Nav Bottom. Why: Each tab is a roomy icon-only pill. How: This drops the label gap and sets roomy side padding and the p04 touch-target height. */
-
-
-		gap     : 0;
-		height  : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
-		padding : 0 var( --spa-hor-p02 );              /* Spacing Horizontal Base Plus 2 ~= 25.572px */
-
-
-	}
-
-
-}
-@container appRooDiv ( max-width : 440px ) { /* What: Narrowest Nav Tab Button In App Tab Nav Bottom. Why: At 440px wide and below, five buttons at their full side padding overflow the pill's rounded edges. How: This applies only when the app is 440px wide or less. */
-
-
-	.appTabNav--bottom .navTabBut { /* What: Tight Nav Tab Button In App Tab Nav Bottom. Why: The buttons should stay inside the pill down to the narrowest phones. How: This trims the side padding to the p01 step. */
-
-
-		padding-left  : var( --spa-hor-p01 ); /* Spacing Horizontal Base Plus 1 ~= 19.304px */
-		padding-right : var( --spa-hor-p01 ); /* Spacing Horizontal Base Plus 1 ~= 19.304px */
-
-
-	}
-
-
-}
 .appTabNav--side .navTabBut { /* What: Nav Tab Button In App Tab Nav Side. Why: In the rail each tab is a full-width row. How: This lays icon and label in a left-aligned padded row in muted text. */
 
 
@@ -830,6 +785,58 @@
 
 
 }
+.navTabBut:active { /* What: Pressed Nav Tab Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+@container appRooDiv ( min-width : 720px ) { /* What: Wide Nav Tab Button In App Tab Nav Bottom. Why: In the floating wide pill, tabs sit as compact rounded pills with the icon beside the label. How: This applies only when the app is at least 720px wide. */
+
+
+	.appTabNav--bottom .navTabBut { /* What: Pill Nav Tab Button In App Tab Nav Bottom. Why: Each tab sizes to its icon and label. How: This sets the body text size, the label gap, its side padding, and the p03 rhythm height. */
+
+
+		font-size : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
+		gap       : var( --spa-hor-m03 );                /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+		height    : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
+		padding   : 0 var( --spa-hor-bas );              /* Spacing Horizontal Base ~= 14.572px */
+
+
+	}
+
+
+}
+@container appRooDiv ( max-width : 719.98px ) { /* What: Narrow Nav Tab Button In App Tab Nav Bottom. Why: In the floating narrow pill, tabs are icon-only pills. How: This applies only when the app is narrower than 720px. */
+
+
+	.appTabNav--bottom .navTabBut { /* What: Icon Nav Tab Button In App Tab Nav Bottom. Why: Each tab is a roomy icon-only pill. How: This drops the label gap and sets roomy side padding and the p04 touch-target height. */
+
+
+		gap     : 0;
+		height  : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+		padding : 0 var( --spa-hor-p02 );              /* Spacing Horizontal Base Plus 2 ~= 25.572px */
+
+
+	}
+
+
+}
+@container appRooDiv ( max-width : 440px ) { /* What: Narrowest Nav Tab Button In App Tab Nav Bottom. Why: At 440px wide and below, five buttons at their full side padding overflow the pill's rounded edges. How: This applies only when the app is 440px wide or less. */
+
+
+	.appTabNav--bottom .navTabBut { /* What: Tight Nav Tab Button In App Tab Nav Bottom. Why: The buttons should stay inside the pill down to the narrowest phones. How: This trims the side padding to the p01 step. */
+
+
+		padding-left  : var( --spa-hor-p01 ); /* Spacing Horizontal Base Plus 1 ~= 19.304px */
+		padding-right : var( --spa-hor-p01 ); /* Spacing Horizontal Base Plus 1 ~= 19.304px */
+
+
+	}
+
+
+}
 @container appRooDiv ( max-width : 720px ) { /* What: Narrow Nav Tab Button In App Tab Nav Top. Why: On a small screen the top bar keeps everything on one line with icon-only tabs. How: This applies only when the app is 720px wide or less. */
 
 
@@ -854,13 +861,6 @@
 
 
 	}
-
-
-}
-.navTabBut:active { /* What: Pressed Nav Tab Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -939,19 +939,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Rail Handle Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.raiHanBut { /* What: Still Rail Handle Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .raiHanBut:active { /* What: Pressed Rail Handle Button. Why: A press should register before anything else happens. How: This presses it in slightly, keeping it centered on the rail's edge. */
 
 
@@ -966,6 +953,19 @@
 
 
 		display : flex;
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Rail Handle Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.raiHanBut { /* What: Still Rail Handle Button. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
 
 
 	}
@@ -1009,6 +1009,19 @@
 
 
 }
+@container appRooDiv ( max-width : 720px ) { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: The scrim only belongs to the drawer rail. How: This applies only when the app is 720px wide or less. */
+
+
+	.appRooDiv[data-placement='side'] .raiScrDiv { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: With the side placement as a drawer, an open rail dims the content. How: This shows the scrim. */
+
+
+		display : block;
+
+
+	}
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Rail Scrim Div. Why: Someone who asked for less motion shouldn't see the scrim fade, though the page waits on its end event to drop it. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -1017,19 +1030,6 @@
 
 
 		animation-duration : .01ms;
-
-
-	}
-
-
-}
-@container appRooDiv ( max-width : 720px ) { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: The scrim only belongs to the drawer rail. How: This applies only when the app is 720px wide or less. */
-
-
-	.appRooDiv[data-placement='side'] .raiScrDiv { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: With the side placement as a drawer, an open rail dims the content. How: This shows the scrim. */
-
-
-		display : block;
 
 
 	}

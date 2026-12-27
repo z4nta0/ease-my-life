@@ -141,19 +141,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Picker Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
-
-
-	.picTabDiv { /* What: Motionless Picker Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 @supports ( -moz-appearance : none ) { /* What: Firefox Picker Tab Div. Why: Firefox rounds the sideways-scrolling tab row's height down, clipping a sliver off each tab's bottom border. How: This applies only in Firefox, the one engine that recognizes -moz-appearance. */
 
 
@@ -161,6 +148,19 @@
 
 
 		padding-bottom : var( --spa-ver-m09 ); /* Spacing Vertical Base Minus 9 ~= 1.160px */
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Picker Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.picTabDiv { /* What: Motionless Picker Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
 
 
 	}
@@ -204,22 +204,6 @@
 
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Picker Tab Button, Picker Add Button, And Picker Add Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.picTabBut,
-	.picAddBut,
-	.picAddSpa { /* What: Still Picker Tab Button, Picker Add Button, And Picker Add Span. Why: The change should happen at once. How: This turns its animation and transition off. */
-
-
-		animation  : none;
-		transition : none;
-
-
-	}
 
 
 }
@@ -279,6 +263,22 @@
 
 
 }
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Picker Tab Button, Picker Add Button, And Picker Add Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.picTabBut,
+	.picAddBut,
+	.picAddSpa { /* What: Still Picker Tab Button, Picker Add Button, And Picker Add Span. Why: The change should happen at once. How: This turns its animation and transition off. */
+
+
+		animation  : none;
+		transition : none;
+
+
+	}
+
+
+}
 
 .addIcoSpa { /* What: Add Icon Span. Why: The plus icon sits inline beside the label. How: This makes it an inline flex box. */
 
@@ -305,6 +305,15 @@
 
 
 }
+.picAddBut .tabNamSpa,
+.picAddSpa .tabNamSpa { /* What: Tab Name Span In Picker Add Button And Span. Why: The add label follows its tab's own color. How: This inherits the color and restates the tab name's font size. */
+
+
+	color     : inherit;
+	font-size : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tab Name Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -315,15 +324,6 @@
 
 
 	}
-
-
-}
-.picAddBut .tabNamSpa,
-.picAddSpa .tabNamSpa { /* What: Tab Name Span In Picker Add Button And Span. Why: The add label follows its tab's own color. How: This inherits the color and restates the tab name's font size. */
-
-
-	color     : inherit;
-	font-size : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
 
 
 }

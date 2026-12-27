@@ -330,6 +330,13 @@
 
 
 }
+.togSwiBut:active { /* What: Pressed Toggle Switch Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Toggle Switch Button. Why: Someone who asked for less motion shouldn't see the track fade. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -340,13 +347,6 @@
 
 
 	}
-
-
-}
-.togSwiBut:active { /* What: Pressed Toggle Switch Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -504,6 +504,13 @@
 
 
 }
+.holDatInp { /* What: Holiday Date Input. Why: The native date picker needs enough room to show a full date. How: This gives it a minimum width. */
+
+
+	min-width : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Holiday Name Input And Holiday Date Input. Why: Someone who asked for less motion shouldn't see the border fade. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -515,13 +522,6 @@
 
 
 	}
-
-
-}
-.holDatInp { /* What: Holiday Date Input. Why: The native date picker needs enough room to show a full date. How: This gives it a minimum width. */
-
-
-	min-width : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
 
 
 }

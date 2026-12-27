@@ -359,6 +359,13 @@
 
 
 }
+.carCheBut:active { /* What: Pressed Card Check Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Check Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -369,13 +376,6 @@
 
 
 	}
-
-
-}
-.carCheBut:active { /* What: Pressed Card Check Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -666,6 +666,14 @@
 
 
 }
+.todCarArt--charging .carNamDiv { /* What: Card Name Div In Today Card Article Charging. Why: A charging card's name is a status line, not a task. How: This mutes and italicizes it. */
+
+
+	color      : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-style : italic;
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Name Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -676,14 +684,6 @@
 
 
 	}
-
-
-}
-.todCarArt--charging .carNamDiv { /* What: Card Name Div In Today Card Article Charging. Why: A charging card's name is a status line, not a task. How: This mutes and italicizes it. */
-
-
-	color      : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-style : italic;
 
 
 }
@@ -746,6 +746,13 @@
 
 
 }
+.actIcoBut:active { /* What: Pressed Action Icon Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Action Icon Button And Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -757,13 +764,6 @@
 
 
 	}
-
-
-}
-.actIcoBut:active { /* What: Pressed Action Icon Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

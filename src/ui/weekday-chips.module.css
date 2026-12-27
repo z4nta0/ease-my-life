@@ -92,6 +92,13 @@
 
 
 }
+.dowChiBut:active { /* What: Pressed Day-Of-Week Chip Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Day-Of-Week Chip Button And Span. Why: Someone who asked for less motion shouldn't see a chip's colors fade. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -103,13 +110,6 @@
 
 
 	}
-
-
-}
-.dowChiBut:active { /* What: Pressed Day-Of-Week Chip Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

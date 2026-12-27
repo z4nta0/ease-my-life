@@ -33,20 +33,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Data Category Section. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.datCatSec { /* What: Still Data Category Section. Why: The change should happen at once. How: This turns its animation and its dim's transition off. */
-
-
-		animation  : none;
-		transition : none;
-
-
-	}
-
-
-}
 .datCatSec[data-card-vacation-active] { /* What: Vacationing Data Category Section. Why: A picker with every item on vacation fades back. How: This dims the card, keying off data-card-vacation-active. */
 
 
@@ -62,6 +48,29 @@
 
 
 }
+.datCatSec--tour { /* What: Data Category Section Tour. Why: The Edit Item tour points at the specific card it wants clicked inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
+
+
+	animation      : global( targetTourPulse ) var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */ /* What: Global targetTourPulse Keyframes. Why: The targetTourPulse keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	outline        : var( --bor-wid-lar ) solid var( --acc-mai-col );                              /* Border Width Large ~= 2.035px, Accent Main Color = oklch( 0.5 0.14 250 ) */
+	outline-offset : calc( var( --bor-wid-lar ) * -1 );                                            /* Border Width Large ~= -2.035px */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Data Category Section. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.datCatSec:not( .datCatSec--removing ) { /* What: Still Data Category Section. Why: The change should happen at once. How: This turns its animation and its dim's transition off, leaving a removing card's fold, whose end its handler waits on, to that variant's own shortened duration. */
+
+
+		animation  : none;
+		transition : none;
+
+
+	}
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Data Category Section Removing. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -72,15 +81,6 @@
 
 
 	}
-
-
-}
-.datCatSec--tour { /* What: Data Category Section Tour. Why: The Edit Item tour points at the specific card it wants clicked inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
-
-
-	animation      : global( targetTourPulse ) var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */ /* What: Global targetTourPulse Keyframes. Why: The targetTourPulse keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-	outline        : var( --bor-wid-lar ) solid var( --acc-mai-col );                              /* Border Width Large ~= 2.035px, Accent Main Color = oklch( 0.5 0.14 250 ) */
-	outline-offset : calc( var( --bor-wid-lar ) * -1 );                                            /* Border Width Large ~= -2.035px */
 
 
 }
@@ -285,6 +285,13 @@
 
 
 }
+.vacTogBut:active { /* What: Pressed Vacation Toggle Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Vacation Toggle Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -295,13 +302,6 @@
 
 
 	}
-
-
-}
-.vacTogBut:active { /* What: Pressed Vacation Toggle Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -381,19 +381,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion List Item Div Insert. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.lisIteDiv--insert { /* What: Still List Item Div Insert. Why: The row should appear at once, while still ending the animation its handler waits on. How: This shortens its animation-duration to .01ms. */
-
-
-		animation-duration : .01ms;
-
-
-	}
-
-
-}
 .lisIteDiv--tour { /* What: List Item Div Tour. Why: The Edit Item tour points at specific rows, and touching rows can't each draw an outline without doubling it where they meet. How: This swaps the outline for side and bottom borders that fade like the outline would, so adjacent targets share one line. */
 
 
@@ -419,6 +406,19 @@
 
 	border-bottom-left-radius  : var( --rad-bor-med ); /* Radius Border Medium = 11px */
 	border-bottom-right-radius : var( --rad-bor-med ); /* Radius Border Medium = 11px */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion List Item Div Insert. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.lisIteDiv--insert { /* What: Still List Item Div Insert. Why: The row should appear at once, while still ending the animation its handler waits on. How: This shortens its animation-duration to .01ms. */
+
+
+		animation-duration : .01ms;
+
+
+	}
 
 
 }
@@ -509,6 +509,13 @@
 
 
 }
+.lisRowBut:active { /* What: Pressed List Row Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion List Row Div And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -520,13 +527,6 @@
 
 
 	}
-
-
-}
-.lisRowBut:active { /* What: Pressed List Row Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }

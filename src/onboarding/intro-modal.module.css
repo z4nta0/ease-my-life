@@ -335,20 +335,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Intro Action Button And Intro Return Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.intActBut,
-	.intRetBut { /* What: Still Intro Action Button And Intro Return Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .intRetBut { /* What: Intro Return Button. Why: The returning-user option is secondary, so it reads quieter than the two main buttons. How: This makes its border transparent, sets it muted and smaller, and fades its color, press, and focus ring. */
 
 
@@ -373,6 +359,20 @@
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Intro Action Button And Intro Return Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.intActBut,
+	.intRetBut { /* What: Still Intro Action Button And Intro Return Button. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

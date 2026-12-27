@@ -232,6 +232,15 @@
 
 
 }
+.catTogBut--tour { /* What: Category Toggle Button Tour. Why: The Edit Item tour points at the specific toggle it wants clicked inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
+
+
+	animation      : global( targetTourPulse ) var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */ /* What: Global targetTourPulse Keyframes. Why: The targetTourPulse keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	outline        : var( --bor-wid-lar ) solid var( --acc-mai-col );                              /* Border Width Large ~= 2.035px, Accent Main Color = oklch( 0.5 0.14 250 ) */
+	outline-offset : calc( var( --bor-wid-lar ) * -1 );                                            /* Border Width Large ~= -2.035px */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Category Toggle Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -242,15 +251,6 @@
 
 
 	}
-
-
-}
-.catTogBut--tour { /* What: Category Toggle Button Tour. Why: The Edit Item tour points at the specific toggle it wants clicked inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
-
-
-	animation      : global( targetTourPulse ) var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */ /* What: Global targetTourPulse Keyframes. Why: The targetTourPulse keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-	outline        : var( --bor-wid-lar ) solid var( --acc-mai-col );                              /* Border Width Large ~= 2.035px, Accent Main Color = oklch( 0.5 0.14 250 ) */
-	outline-offset : calc( var( --bor-wid-lar ) * -1 );                                            /* Border Width Large ~= -2.035px */
 
 
 }
@@ -354,20 +354,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Add Span And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.rowAddSpa,
-	.rowAddBut { /* What: Still Row Add Span And Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .rowAddSpa[aria-disabled='true'],
 .rowAddSpa[data-tour-disabled-active] { /* What: Disabled Row Add Span. Why: While the tutorials run, adding a row is unavailable and should look it. How: This dims the control and sets the default cursor, keying off the aria-disabled its info tip sets or the data-tour-disabled-active it forwards. */
 
@@ -381,6 +367,20 @@
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Add Span And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.rowAddSpa,
+	.rowAddBut { /* What: Still Row Add Span And Button. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

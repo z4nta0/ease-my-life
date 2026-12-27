@@ -72,20 +72,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Heat Cell Italic And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.hetCelIta,
-	.hetCelBut { /* What: Still Heat Cell Italic And Button. Why: The change should happen at once, the press still applying. How: This turns their transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .hetLegDiv .hetCelIta { /* What: Heat Cell Italic In Heat Legend Div. Why: The sample cells are fixed-size swatches. How: This sizes them at the base rhythm step without stretching. */
 
 
@@ -133,6 +119,20 @@
 
 
 	background : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Heat Cell Italic And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.hetCelIta,
+	.hetCelBut { /* What: Still Heat Cell Italic And Button. Why: The change should happen at once, the press still applying. How: This turns their transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

@@ -144,6 +144,13 @@
 
 
 }
+.lisRowBut:active { /* What: Pressed List Row Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion List Row Div And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -155,13 +162,6 @@
 
 
 	}
-
-
-}
-.lisRowBut:active { /* What: Pressed List Row Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }

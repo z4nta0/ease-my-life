@@ -154,6 +154,17 @@
 
 
 }
+.braHomAnc { /* What: Brand Home Anchor. Why: The app's name should read as its wordmark and take the reader back to the app. How: This sets it in the brand face, larger and bold, in the main text color without an underline. */
+
+
+	color           : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-family     : var( --fon-fam-br1 ); /* Font Family Brand 1 = 'Shantell Sans', then the main font */
+	font-size       : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	font-weight     : 700;
+	text-decoration : none;
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Page Text Links. Why: Someone who asked for less motion shouldn't see the links' changes ease. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -166,17 +177,6 @@
 
 
 	}
-
-
-}
-.braHomAnc { /* What: Brand Home Anchor. Why: The app's name should read as its wordmark and take the reader back to the app. How: This sets it in the brand face, larger and bold, in the main text color without an underline. */
-
-
-	color           : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-family     : var( --fon-fam-br1 ); /* Font Family Brand 1 = 'Shantell Sans', then the main font */
-	font-size       : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-	font-weight     : 700;
-	text-decoration : none;
 
 
 }

@@ -301,6 +301,13 @@
 
 
 }
+.raiSecBut:active { /* What: Pressed Rail Section Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @container appRooDiv ( max-width : 760px ) { /* What: Narrow Rail Section Button. Why: On a narrow app the rail is a row of pills. How: This applies only when the app matches ( max-width : 760px ). */
 
 
@@ -338,13 +345,6 @@
 
 
 	}
-
-
-}
-.raiSecBut:active { /* What: Pressed Rail Section Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -544,19 +544,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Run Time Div Sub. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.runTimDiv--sub { /* What: Still Run Time Div Sub. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 @container appRooDiv ( max-width : 500px ) { /* What: Narrow Settings Row Div Stack. Why: A row with a wide control squeezes its text into a narrow column on a phone. How: This applies only when the app is 500px wide or less. */
 
 
@@ -565,6 +552,19 @@
 
 		align-items    : flex-start;
 		flex-direction : column;
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Run Time Div Sub. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.runTimDiv--sub { /* What: Still Run Time Div Sub. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
 
 
 	}
@@ -620,19 +620,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Sub Span Fade. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.setSubSpa--fade { /* What: Still Settings Sub Span Fade. Why: The change should happen at once. How: This turns its animation off. */
-
-
-		animation : none;
-
-
-	}
-
-
-}
 .setSubSpa--layout { /* What: Settings Sub Span Layout. Why: The placement description must leave the segmented control room on one line. How: This caps it at a rhythm step. */
 
 
@@ -647,6 +634,19 @@
 
 
 		max-width : none;
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Sub Span Fade. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.setSubSpa--fade { /* What: Still Settings Sub Span Fade. Why: The change should happen at once. How: This turns its animation off. */
+
+
+		animation : none;
 
 
 	}
@@ -694,6 +694,13 @@
 
 
 }
+.togSwiBut:active { /* What: Pressed Toggle Switch Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Toggle Switch Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -704,13 +711,6 @@
 
 
 	}
-
-
-}
-.togSwiBut:active { /* What: Pressed Toggle Switch Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -1145,6 +1145,13 @@
 
 
 }
+.aboLinAnc:active { /* What: Pressed About Link Anchor. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion About Link Anchor. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -1155,13 +1162,6 @@
 
 
 	}
-
-
-}
-.aboLinAnc:active { /* What: Pressed About Link Anchor. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }

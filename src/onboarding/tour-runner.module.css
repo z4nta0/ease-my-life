@@ -417,19 +417,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tour Next Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.touNexBut { /* What: Still Tour Next Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .touNexBut:disabled { /* What: Disabled Tour Next Button. Why: A step waiting on a real click keeps "Next" unavailable. How: This dims the button and drops the pointer cursor. */
 
 
@@ -443,6 +430,19 @@
 
 	text-align : center;
 	width      : 100%;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tour Next Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.touNexBut { /* What: Still Tour Next Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

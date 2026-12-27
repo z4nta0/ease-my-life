@@ -415,6 +415,13 @@
 
 
 }
+.styPreBut:not( :disabled ):active { /* What: Pressed Style Preview Button. Why: A live button should register a press before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Style Preview Button. Why: Someone who asked for less motion shouldn't see the button fade. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -425,13 +432,6 @@
 
 
 	}
-
-
-}
-.styPreBut:not( :disabled ):active { /* What: Pressed Style Preview Button. Why: A live button should register a press before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

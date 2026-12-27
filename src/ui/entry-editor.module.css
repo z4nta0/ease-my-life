@@ -271,6 +271,13 @@
 
 
 }
+.weiSteBut:where( :not( :disabled ) ):active { /* What: Pressed Weight Step Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where adding no specificity of its own, so the rule weighs the same as .weiSteBut:active. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Weight Step Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -281,13 +288,6 @@
 
 
 	}
-
-
-}
-.weiSteBut:where( :not( :disabled ) ):active { /* What: Pressed Weight Step Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where adding no specificity of its own, so the rule weighs the same as .weiSteBut:active. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -352,6 +352,13 @@
 
 
 }
+.togSwiBut:active { /* What: Pressed Toggle Switch Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Toggle Switch Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -362,13 +369,6 @@
 
 
 	}
-
-
-}
-.togSwiBut:active { /* What: Pressed Toggle Switch Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

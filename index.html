@@ -198,19 +198,6 @@
 
 
 			}
-			@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Boot Splash Div. Why: Someone who asked for less motion shouldn't see the splash fade. How: This applies only when the reduced-motion preference is set. */
-
-
-				.booSplDiv { /* What: Still Boot Splash Div. Why: The splash should simply disappear. How: This turns the fade off, which boot-splash.js doesn't wait on. */
-
-
-					transition : none;
-
-
-				}
-
-
-			}
 			@media ( scripting : none ) { /* What: No Script Boot Splash Div. Why: Without JavaScript the splash's dismiss script never runs, so it would cover the page and its no-JavaScript explanation forever. How: This applies only when scripting is unavailable. */
 
 
@@ -218,6 +205,19 @@
 
 
 					display : none;
+
+
+				}
+
+
+			}
+			@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Boot Splash Div. Why: Someone who asked for less motion shouldn't see the splash fade. How: This applies only when the reduced-motion preference is set. */
+
+
+				.booSplDiv { /* What: Still Boot Splash Div. Why: The splash should simply disappear. How: This turns the fade off, which boot-splash.js doesn't wait on. */
+
+
+					transition : none;
 
 
 				}

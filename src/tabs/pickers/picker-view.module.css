@@ -642,6 +642,13 @@
 
 
 }
+.driTogBut:active { /* What: Pressed Drift Toggle Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Drift Toggle Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -652,13 +659,6 @@
 
 
 	}
-
-
-}
-.driTogBut:active { /* What: Pressed Drift Toggle Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }
@@ -743,19 +743,6 @@
 
 
 }
-@container appRooDiv ( max-width : 440px ) { /* What: Narrow Pool Row Div. Why: A very narrow app needs tighter columns. How: This applies only when the app matches ( max-width : 440px ). */
-
-
-	.pooRowDiv { /* What: Tight Pool Row Div. Why: The columns need the room. How: This tightens the gap. */
-
-
-		gap : var( --spa-ver-m01 ) var( --spa-hor-m01 ); /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Minus 1 = 11px */
-
-
-	}
-
-
-}
 .pooRowDiv:last-child { /* What: Pool Row Div Last. Why: The list's own border already closes it. How: This drops the last row's hairline. */
 
 
@@ -796,6 +783,19 @@
 
 	animation : global( pooRowDivRemoveFold ) var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow  : hidden;
+
+
+}
+@container appRooDiv ( max-width : 440px ) { /* What: Narrow Pool Row Div. Why: A very narrow app needs tighter columns. How: This applies only when the app matches ( max-width : 440px ). */
+
+
+	.pooRowDiv { /* What: Tight Pool Row Div. Why: The columns need the room. How: This tightens the gap. */
+
+
+		gap : var( --spa-ver-m01 ) var( --spa-hor-m01 ); /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base Minus 1 = 11px */
+
+
+	}
 
 
 }
@@ -1050,6 +1050,13 @@
 
 
 }
+.pooProSpa:active { /* What: Pressed Pool Progress Span. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
 @container appRooDiv ( max-width : 640px ) { /* What: Narrow Pool Progress Span. Why: In a narrow app the full width leaves too little room for the name. How: This applies only when the app is 640px wide or less. */
 
 
@@ -1060,13 +1067,6 @@
 
 
 	}
-
-
-}
-.pooProSpa:active { /* What: Pressed Pool Progress Span. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }
@@ -1170,6 +1170,20 @@
 
 
 }
+.pooSenBut:where( :not( :disabled ) ):active { /* What: Pressed Pool Send Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+.pooSenBut:disabled { /* What: Disabled Pool Send Button. Why: An unavailable action should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Send Button And Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -1189,20 +1203,6 @@
 
 
 	}
-
-
-}
-.pooSenBut:where( :not( :disabled ) ):active { /* What: Pressed Pool Send Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
-
-
-}
-.pooSenBut:disabled { /* What: Disabled Pool Send Button. Why: An unavailable action should not invite a click. How: This drops the pointer cursor. */
-
-
-	cursor : default;
 
 
 }
@@ -1303,19 +1303,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Edit Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.pooEdiBut { /* What: Still Pool Edit Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .pooEdiBut:where( :not( :disabled ) ):active { /* What: Pressed Pool Edit Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
@@ -1327,6 +1314,19 @@
 
 
 	cursor : default;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Edit Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.pooEdiBut { /* What: Still Pool Edit Button. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
@@ -1382,20 +1382,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Delete Button And Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.pooDelBut,
-	.pooDelSpa { /* What: Still Pool Delete Button And Span. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .pooDelBut:where( :not( :disabled ) ):active { /* What: Pressed Pool Delete Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
@@ -1407,6 +1393,20 @@
 
 
 	cursor : default;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Delete Button And Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.pooDelBut,
+	.pooDelSpa { /* What: Still Pool Delete Button And Span. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
@@ -1475,19 +1475,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Item Add Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.iteAddBut { /* What: Still Item Add Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .iteAddBut:where( :not( :disabled ) ):active { /* What: Pressed Item Add Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
@@ -1499,6 +1486,19 @@
 
 
 	cursor : default;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Item Add Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.iteAddBut { /* What: Still Item Add Button. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

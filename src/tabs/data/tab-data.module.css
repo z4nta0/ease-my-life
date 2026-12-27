@@ -123,19 +123,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Scope Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
-
-
-	.scoTabDiv { /* What: Motionless Scope Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 @supports ( -moz-appearance : none ) { /* What: Firefox Scope Tab Div. Why: Firefox rounds the sideways-scrolling tab row's height down, clipping a sliver off each tab's bottom border and shadow. How: This applies only in Firefox, the one engine that recognizes -moz-appearance. */
 
 
@@ -143,6 +130,19 @@
 
 
 		padding-bottom : var( --spa-ver-m09 ); /* Spacing Vertical Base Minus 9 ~= 1.160px */
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Scope Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.scoTabDiv { /* What: Motionless Scope Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
 
 
 	}
@@ -265,6 +265,13 @@
 
 
 }
+.datCreBut:where( :not( :disabled ) ):active { /* What: Pressed Data Create Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Data Create Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -275,13 +282,6 @@
 
 
 	}
-
-
-}
-.datCreBut:where( :not( :disabled ) ):active { /* What: Pressed Data Create Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

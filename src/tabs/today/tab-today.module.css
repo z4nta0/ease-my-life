@@ -461,6 +461,13 @@
 
 
 }
+.braMarBut:active { /* What: Pressed Brand Mark Button. Why: A press should register before anything else happens. How: This presses it in slightly, which also undoes any hover lift. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Brand Mark Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -471,13 +478,6 @@
 
 
 	}
-
-
-}
-.braMarBut:active { /* What: Pressed Brand Mark Button. Why: A press should register before anything else happens. How: This presses it in slightly, which also undoes any hover lift. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -1544,6 +1544,13 @@
 
 
 }
+.raiGroBut:active { /* What: Pressed Rail Group Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @container appRooDiv ( max-width : 760px ) { /* What: Narrow Rail Group Button. Why: On a narrow app the rail becomes a pill row under the header and the layout collapses to one column. How: This applies only when the app is 760px wide or less. */
 
 
@@ -1580,13 +1587,6 @@
 
 
 	}
-
-
-}
-.raiGroBut:active { /* What: Pressed Rail Group Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -1694,6 +1694,13 @@
 
 
 }
+.ediRaiBut:active { /* What: Pressed Edit Rail Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Edit Rail Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -1704,13 +1711,6 @@
 
 
 	}
-
-
-}
-.ediRaiBut:active { /* What: Pressed Edit Rail Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -1854,19 +1854,6 @@
 
 
 }
-@container appRooDiv ( max-width : 760px ) { /* What: Narrow Today Group Section Following In Group Drag Div. Why: On a narrow app the rail becomes a pill row under the header and the layout collapses to one column. How: This applies only when the app is 760px wide or less. */
-
-
-	.groDraDiv > .todGroSec:not( :first-child ) { /* What: Tighter Following Today Group Section In Group Drag Div. Why: The narrow list needs less room above each divider. How: This trims the space to Spacing Vertical Base Plus 1. */
-
-
-		padding-top : var( --spa-ver-p01 ); /* Spacing Vertical Base Plus 1 ~= 19.304px */
-
-
-	}
-
-
-}
 .groDraDiv > .todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section In Group Drag Div. Why: A section being dragged lifts off the page as a card, without its divider. How: This raises it on a shadowed surface card and drops its divider and top padding, easing the surface, corners, and shadow in on the decelerating curve. reorder.ts marks it with data-item-drag-active, matching the following-section rule's specificity and sitting after its narrow-width variant so it wins by order. */
 
 
@@ -1876,6 +1863,19 @@
 	box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */ /* What: Directly Eased Shadow. Why: A shadow spread is a heavy paint property, but it changes once per drag, so it repaints once rather than per frame. How: This eases the shadow itself instead of cross-fading layers. */
 	padding-top   : 0;                    /* What: Instant Padding Drop. Why: A padding is a layout property, so it can't ease without moving the section's content, while the lift itself eases. How: This drops the top padding at once. */
 	transition    : background var( --dur-tra-bas ) var( --mot-dec-eas ), border-radius var( --dur-tra-bas ) var( --mot-dec-eas ), box-shadow var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+@container appRooDiv ( max-width : 760px ) { /* What: Narrow Today Group Section Following In Group Drag Div. Why: On a narrow app the rail becomes a pill row under the header and the layout collapses to one column. How: This applies only when the app is 760px wide or less. */
+
+
+	.groDraDiv > .todGroSec:not( :first-child ):not( [data-item-drag-active] ) { /* What: Tighter Following Today Group Section In Group Drag Div. Why: The narrow list needs less room above each divider. How: This trims the space to Spacing Vertical Base Plus 1. A section being dragged is left out, keeping the drag state's own padding. */
+
+
+		padding-top : var( --spa-ver-p01 ); /* Spacing Vertical Base Plus 1 ~= 19.304px */
+
+
+	}
 
 
 }
@@ -1960,37 +1960,10 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Onboarding Card Div. Why: Someone who asked for less motion shouldn't see the card's colors fade. How: This applies only when the reduced-motion preference is set. */
-
-
-	.onbCarDiv { /* What: Still Onboarding Card Div. Why: The needed-state colors should simply switch. How: This turns the color fade off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .onbCarDiv.onbCarDiv--removing { /* What: Onboarding Card Div Removing. Why: The Generate card slides away as the checklist concludes after "Generate your list" is chosen. How: This plays the shared card slide-out. */
 
 
 	animation : global( cardRemoveSlideOut ) var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */ /* What: Global cardRemoveSlideOut Keyframes. Why: The cardRemoveSlideOut keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Onboarding Card Div Removing. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.onbCarDiv.onbCarDiv--removing { /* What: Still Onboarding Card Div Removing. Why: The card should go at once. How: This turns its animation and opacity off. */
-
-
-		animation : none;
-		opacity   : 0;
-
-
-	}
 
 
 }
@@ -2010,6 +1983,33 @@
 	inset          : 0;
 	pointer-events : none;
 	position       : absolute;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Onboarding Card Div. Why: Someone who asked for less motion shouldn't see the card's colors fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.onbCarDiv { /* What: Still Onboarding Card Div. Why: The needed-state colors should simply switch. How: This turns the color fade off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Onboarding Card Div Removing. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.onbCarDiv.onbCarDiv--removing { /* What: Still Onboarding Card Div Removing. Why: The card should go at once. How: This turns its animation and opacity off. */
+
+
+		animation : none;
+		opacity   : 0;
+
+
+	}
 
 
 }

@@ -70,6 +70,13 @@
 
 
 }
+.logChiBut:active { /* What: Pressed Log Chip Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Log Chip Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -80,13 +87,6 @@
 
 
 	}
-
-
-}
-.logChiBut:active { /* What: Pressed Log Chip Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -194,6 +194,13 @@
 
 
 }
+.panCloBut:active { /* What: Pressed Panel Close Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Panel Close Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -204,13 +211,6 @@
 
 
 	}
-
-
-}
-.panCloBut:active { /* What: Pressed Panel Close Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -544,6 +544,19 @@
 
 
 }
+.tabHeaDiv { /* What: Table Header Div. Why: The column labels read as a quiet header above a hairline. How: This sets small uppercase muted mono type in a padded row. */
+
+
+	border-bottom  : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	letter-spacing : calc( var( --cdn-pow-010-rec ) * 1em );          /* Core-Design-Number to the Power of 10 Reciprocal ~= 0.060em */
+	padding        : var( --spa-ver-m03 ) var( --spa-hor-m01 );       /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 1 = 11px */
+	text-transform : uppercase;
+
+
+}
 @container appRooDiv ( max-width : 560px ) { /* What: Narrow Table Header Div, Table Row Div, And Conditional Row Div. Why: At 560px and below the value columns tighten. How: This applies only when the app is 560px wide or less. */
 
 
@@ -572,19 +585,6 @@
 
 
 	}
-
-
-}
-.tabHeaDiv { /* What: Table Header Div. Why: The column labels read as a quiet header above a hairline. How: This sets small uppercase muted mono type in a padded row. */
-
-
-	border-bottom  : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	letter-spacing : calc( var( --cdn-pow-010-rec ) * 1em );          /* Core-Design-Number to the Power of 10 Reciprocal ~= 0.060em */
-	padding        : var( --spa-ver-m03 ) var( --spa-hor-m01 );       /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 1 = 11px */
-	text-transform : uppercase;
 
 
 }
@@ -717,20 +717,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Table Row Div And Conditional Row Div. Why: Someone who asked for less motion shouldn't see the row's fill fade. How: This applies only when the reduced-motion preference is set. */
-
-
-	.tabRowDiv,
-	.conRowDiv { /* What: Still Table Row Div And Conditional Row Div. Why: The row's fill should simply switch. How: This turns the fill fade off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 .conRowDiv { /* What: Conditional Row Div. Why: A conditional's row tints in the accent and joins the rested line under it. How: This sets an accent tint and drops its divider, after the shared row rule so it wins. */
 
 
@@ -747,6 +733,20 @@
 
 
 		grid-template-columns : 1fr calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px, Vertical Rhythm Base Plus 6 ~= 78.751px */
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Table Row Div And Conditional Row Div. Why: Someone who asked for less motion shouldn't see the row's fill fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.tabRowDiv,
+	.conRowDiv { /* What: Still Table Row Div And Conditional Row Div. Why: The row's fill should simply switch. How: This turns the fill fade off. */
+
+
+		transition : none;
 
 
 	}
@@ -851,19 +851,6 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Name Span. Why: Someone who asked for less motion shouldn't see the name's color fade. How: This applies only when the reduced-motion preference is set. */
-
-
-	.rowNamSpa { /* What: Still Row Name Span. Why: The color should simply switch. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
 @container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Row Name Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
 
 
@@ -886,6 +873,19 @@
 
 		flex  : 0 0 100%;
 		width : 100%;
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Name Span. Why: Someone who asked for less motion shouldn't see the name's color fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.rowNamSpa { /* What: Still Row Name Span. Why: The color should simply switch. How: This turns its transition off. */
+
+
+		transition : none;
 
 
 	}
@@ -1131,24 +1131,6 @@
 
 
 }
-@container appRooDiv ( max-width : 500px ) { /* What: Very Narrow Status Pill Span Untriggered. Why: At 500px and below "Not triggered" on one line is wider than the status column and spills over the After value. How: This applies only when the app is 500px wide or less. */
-
-
-	.staPilSpa--untriggered { /* What: Wrapped Status Pill Span Untriggered. Why: The whole status should stay readable inside its column. How: This wraps the text onto two centered lines and lets the pill grow to fit, never shorter than its one-line height. */
-
-
-		height          : auto;
-		justify-content : center;
-		line-height     : var( --ver-rhy-bas );                /* Vertical Rhythm Base ~= 1.325 */
-		min-height      : calc( var( --ver-rhy-p01 ) * 1rem ); /* Vertical Rhythm Base Plus 1 ~= 19.304px */
-		text-align      : center;
-		white-space     : normal;
-
-
-	}
-
-
-}
 .staPilSpa--done { /* What: Status Pill Span Done. Why: A done reminder reads green. How: This tints the pill green. */
 
 
@@ -1170,6 +1152,24 @@
 
 	background : var( --err-tin-col ); /* Error Tint Color = oklch( 0.955 0.02 25 ) */
 	color      : var( --err-mai-col ); /* Error Main Color = oklch( 0.55 0.17 25 ) */
+
+
+}
+@container appRooDiv ( max-width : 500px ) { /* What: Very Narrow Status Pill Span Untriggered. Why: At 500px and below "Not triggered" on one line is wider than the status column and spills over the After value. How: This applies only when the app is 500px wide or less. */
+
+
+	.staPilSpa--untriggered { /* What: Wrapped Status Pill Span Untriggered. Why: The whole status should stay readable inside its column. How: This wraps the text onto two centered lines and lets the pill grow to fit, never shorter than its one-line height. */
+
+
+		height          : auto;
+		justify-content : center;
+		line-height     : var( --ver-rhy-bas );                /* Vertical Rhythm Base ~= 1.325 */
+		min-height      : calc( var( --ver-rhy-p01 ) * 1rem ); /* Vertical Rhythm Base Plus 1 ~= 19.304px */
+		text-align      : center;
+		white-space     : normal;
+
+
+	}
 
 
 }
@@ -1548,6 +1548,19 @@
 
 
 }
+.remHeaDiv { /* What: Reminders Header Div. Why: The column labels read as a quiet header above a hairline. How: This sets small uppercase muted mono type in a padded row. */
+
+
+	border-bottom  : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	letter-spacing : calc( var( --cdn-pow-010-rec ) * 1em );          /* Core-Design-Number to the Power of 10 Reciprocal ~= 0.060em */
+	padding        : var( --spa-ver-m03 ) var( --spa-hor-m01 );       /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 1 = 11px */
+	text-transform : uppercase;
+
+
+}
 @container appRooDiv ( max-width : 560px ) { /* What: Narrow Reminders Header Div And Reminders Row Div. Why: At 560px and below the value columns tighten. How: This applies only when the app is 560px wide or less. */
 
 
@@ -1560,19 +1573,6 @@
 
 
 	}
-
-
-}
-.remHeaDiv { /* What: Reminders Header Div. Why: The column labels read as a quiet header above a hairline. How: This sets small uppercase muted mono type in a padded row. */
-
-
-	border-bottom  : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	letter-spacing : calc( var( --cdn-pow-010-rec ) * 1em );          /* Core-Design-Number to the Power of 10 Reciprocal ~= 0.060em */
-	padding        : var( --spa-ver-m03 ) var( --spa-hor-m01 );       /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 1 = 11px */
-	text-transform : uppercase;
 
 
 }
