@@ -811,6 +811,7 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 
 			} );
 
+
 			Object.defineProperty( window.Notification, 'requestPermission', { // What: Request Define Call. Why: The prompt can't be answered by hand in a test. How: This settles the fake with the answer.
 
 
