@@ -2876,7 +2876,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			ref={ meaCoaRef }
 
 			carClaStr={ cssModObj.coaCarDiv }
-
 			carStyObj={{ // What: Card Style Object. Why: The measurer has to lay out at the coach's real size without being seen. How: This parks the card off screen, hidden and unclickable.
 				left          : -9999,
 				pointerEvents : 'none',
@@ -2885,7 +2884,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				visibility    : 'hidden',
 				width         : coaWidNum
 			}}
-
 			curSteNum={ curSteNum }
 			curSteObj={ curSteObj }
 			isaMeaBoo
@@ -2971,14 +2969,12 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 					ref={ reaCoaRef }
 
 					carClaStr={` ${ cssModObj.coaCarDiv }   ${ coaLayObj.arrStr === 'coaCarDiv--up' ? cssModObj.coaCarDivUp : '' }   ${ coaLayObj.arrStr === 'coaCarDiv--down' ? cssModObj.coaCarDivDown : '' } `}
-
 					carStyObj={{ // What: Card Style Object. Why: The coach has to sit beside its target with its arrow pointing at it. How: This places the card from the measured layout and hands the arrow its offset through a custom property.
 						'--coa-arr-off' : arrHorNum + 'px',
 						left            : coaLayObj.left,
 						top             : coaLayObj.top,
 						width           : coaWidNum
 					}}
-
 					curSteNum={ curSteNum }
 					curSteObj={ curSteObj }
 					priLabStr={ priLabStr }
