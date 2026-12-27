@@ -111,7 +111,26 @@ const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The mai
 
 		html : htmTexStr, // What: HTML. Why: The page itself stays as it is. How: This hands it back unchanged.
 
-		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => PRE_FON_ARR.some( ( fonNamStr ) => bunFilStr.startsWith( `assets/${ fonNamStr }-` ) ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Each listed font should start loading with the page. How: This adds a preload link for each built file PRE_FON_ARR names, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
+		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => PRE_FON_ARR.some( ( fonNamStr ) => bunFilStr.startsWith( `assets/${ fonNamStr }-` ) ) ).map( ( bunFilStr ) => ({ // What: Tags. Why: Each listed font should start loading with the page. How: This adds a preload link for each built file PRE_FON_ARR names, in the anonymous CORS mode a font face uses.
+
+
+			injectTo : 'head' as const, // What: Inject To. Why: A preload belongs in the head. How: This places the link there. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
+			tag      : 'link',          // What: Tag. Why: A preload is a link element. How: This names the tag.
+
+			attrs : { // What: Attributes. Why: The preload link needs its fetch details. How: This lists them.
+
+
+				as          : 'font',            // What: As. Why: The browser has to know the preload is a font. How: This marks its kind.
+				crossorigin : '',                // What: Cross Origin. Why: A font face loads in anonymous CORS mode, and the preload must match it to be reused. How: This sets the anonymous mode.
+				href        : `/${ bunFilStr }`, // What: Hypertext-Reference. Why: The preload names the built file. How: This points at its root path.
+				rel         : 'preload',         // What: Relationship. Why: The link fetches the file early. How: This makes it a preload.
+				type        : 'font/woff2'       // What: Type. Why: A browser skips a preload whose format it can't use. How: This names the WOFF2 format.
+
+
+			}
+
+
+		}) )
 
 
 	})
