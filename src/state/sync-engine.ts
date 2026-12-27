@@ -218,7 +218,6 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 		const basRevNum = rmtManObj ? rmtManObj.rev : 0; // What: Base Revision Number. Why: The upload only commits on the revision it was built from. How: This reads the cloud's revision, 0 before the first upload.
 
 
-
 		if ( canJsoFun( merHasObj ) === canJsoFun( rmtHasObj ) ) return { merStaObj, pusNeeBoo : false, synMetObj : { docs : merHasObj, rev : basRevNum }, synStaStr : 'synced' }; // What: Nothing To Upload Guard. Why: The cloud already holds the merged content. How: This returns the new meta without an upload.
 
 
