@@ -144,7 +144,6 @@ function forWheFun ( isoTimStr : string | null ) : string { // What: Format When
 		const timLabStr = mirDatObj.toLocaleTimeString( [], { hour : 'numeric', minute : '2-digit' } ); // What: Time Label String. Why: Both the "today" and absolute-date branches need the same formatted time-of-day suffix. How: This formats mirDatObj as a locale time with no seconds.
 
 
-
 		if ( isNaN( mirDatObj.getTime() ) ) return 'unknown'; // What: Invalid Date Guard. Why: A malformed timestamp parses to an Invalid Date without throwing, which would otherwise read "Invalid Date at Invalid Date". How: This returns the same 'unknown' label as the catch below whenever mirDatObj's own time is not a number.
 
 
