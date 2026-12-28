@@ -567,11 +567,11 @@ test( 'accepting "Install app" hands focus to "Protect Data"', async ( { page : 
 
 
 
-test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { page : curPagObj } ) => { // What: New Item Cancel Test. Why: A new item's "Cancel" goes with its dropped row, and focus must not fall to the page. How: This opens a picker card's Items, adds an item, presses its "Cancel" from the keyboard, and checks the "Add to" button holds focus.
+test( 'cancelling a new Data tab item hands focus back to "Add to X"', async ( { page : curPagObj } ) => { // What: New Item Cancel Test. Why: A new item's "Cancel" goes with its dropped row, and focus must not fall to the page. How: This opens a picker card's Items, adds an item, presses its "Cancel" from the keyboard, and checks the "Add to X" button holds focus.
 
 
 	const picCarLoc = await opeFirFun( curPagObj );                                 // What: Picker Card Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
-	const addButLoc = picCarLoc.locator( '[data-element-name-hook~="rowAddBut"]' ); // What: Add Button Locator. Why: Focus must return to the button that opened the new row. How: This finds the "Add to" button.
+	const addButLoc = picCarLoc.locator( '[data-element-name-hook~="rowAddBut"]' ); // What: Add Button Locator. Why: Focus must return to the button that opened the new row. How: This finds the "Add to X" button.
 
 
 	await addButLoc.click(); // What: Add Open Call. Why: A new item starts from the button. How: This opens a new row.
@@ -579,7 +579,7 @@ test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { p
 	await picCarLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                        // What: Cancel Press Call. Why: "Cancel" discards the new item. How: This presses Enter on it.
 
-	await expect( addButLoc ).toBeFocused(); // What: Add Focus Assertion. Why: The new row left the page, so focus returns to the button that opened it. How: This checks "Add to" holds it.
+	await expect( addButLoc ).toBeFocused(); // What: Add Focus Assertion. Why: The new row left the page, so focus returns to the button that opened it. How: This checks "Add to X" holds it.
 
 
 } );

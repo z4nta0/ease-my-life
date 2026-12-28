@@ -37,7 +37,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * @summary
  * A per-group, today-only audit of what the generator did, surfaced by a "Log"
  * chip on each group title (and the Reminders title). The panel shows, per
- * picker, a table of each item's value at generation versus after (N/A where
+ * picker, a table of each item's value at generation versus after ("N/A" where
  * its mode tracks none), plus status icons derived from the pick log
  * (auto-picked, pushed, rolled off, skipped, completed). Conditionals attached
  * to the group's pickers get their own section (same row shape, a
@@ -1229,13 +1229,13 @@ type VccProTyp = { aftValNum : number, genValNum : number | null | undefined, ha
 function ValCelCom ( { aftValNum, genValNum, hasValBoo, offValNum = 0 } : VccProTyp ) : React.JSX.Element {
 
 
-	if ( !hasValBoo || genValNum == null ) { // What: No Value Guard. Why: A row whose mode tracks no value or one with no generation snapshot at all has nothing real to show in any of the 3 cells. How: This renders all 3 as N/A/flat placeholders before computing anything below.
+	if ( !hasValBoo || genValNum == null ) { // What: No Value Guard. Why: A row whose mode tracks no value or one with no generation snapshot at all has nothing real to show in any of the 3 cells. How: This renders all 3 as "N/A" or flat placeholders before computing anything below.
 
 
 		return (
 
 
-			<React.Fragment>{ /* What: No Value Cells Fragment. Why: This row still needs all 3 value cell slots rendered, even with nothing real to show. How: This renders 2 N/A cells and a flat placeholder delta between them. */ }
+			<React.Fragment>{ /* What: No Value Cells Fragment. Why: This row still needs all 3 value cell slots rendered, even with nothing real to show. How: This renders 2 "N/A" cells and a flat placeholder delta between them. */ }
 
 
 				<span

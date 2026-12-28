@@ -897,7 +897,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 	// #region Open Tip Leave
 
-	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                            // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-ID, so the catalog lookup below needs the ID with any "::N" suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
+	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                            // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-ID, so the catalog lookup below needs the ID with any `::N` suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
 	const opeIteObj = basIdeStr ? allIteArr.find( ( curIteObj ) => curIteObj.ideStr === basIdeStr ) : null;       // What: Open Item Object. Why: The open tip needs the catalog item whose titStr/bodEle every mulBoo instance shares. How: This finds the one entry in allIteArr whose own ideStr matches basIdeStr.
 	const opeRecObj = opeIdeStr ? recMapObj[ opeIdeStr ] : null;                                                  // What: Open Rect Object. Why: The open tip needs the full ID's own rect, not the base ID's. How: This looks opeIdeStr straight up in recMapObj.
 	const tipLeaObj = useLeaMouFun( opeIteObj && opeRecObj ? { iteObj : opeIteObj, recObj : opeRecObj } : null ); // What: Tip Leave Object. Why: The open tip must stay mounted through its leave after it closes. How: This keeps the last open item and rect mounted until the leave animation ends, or null when none was ever open.

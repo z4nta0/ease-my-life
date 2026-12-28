@@ -83,7 +83,7 @@ import type { TrgMapTyp } from '../../ui/focus-handoff.ts'; // What: Trigger Map
  * Builds the sort options for one picker's own item list, which vary by
  * mode: a picker's items have no per-item Type (every item in one
  * picker's pool is the same kind), so ease/weighted/dynamic modes get a
- * mode-specific numeric field (reusing the generic "count" comparator
+ * mode-specific numeric field (reusing the generic `count` comparator
  * field) in its place instead: charge for ease-up/ease-down, weight for
  * weighted/dynamic. Ease modes also get Range, the item's own
  * soonest-to-latest day band collapsed to its near end, labeled
@@ -756,7 +756,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 													onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: Cancelling drops the row's draft, and a brand-new item goes away entirely. How: This marks the draft handled and closes the row, then drops a new item once the row's collapse animation finishes.
 
 
-														canRowFun( draIteObj, hanDraRef, newIteRef, () => setNewIteObj( null ), () => reqFocFun( trgMapObj.getFun( picCurObj.id + ':add' ) ), iteCurObj.id, setOpeIteStr ); // What: Cancel Row Call. Why: Cancelling drops the row's draft, closes it, and drops a brand-new item once the row's collapse has played. How: This hands canRowFun the draft, the handled and new-item refs, a drop that clears newIteObj, a focus request for the "Add to" button that opened the row, the item's ID, and the open item setter.
+														canRowFun( draIteObj, hanDraRef, newIteRef, () => setNewIteObj( null ), () => reqFocFun( trgMapObj.getFun( picCurObj.id + ':add' ) ), iteCurObj.id, setOpeIteStr ); // What: Cancel Row Call. Why: Cancelling drops the row's draft, closes it, and drops a brand-new item once the row's collapse has played. How: This hands canRowFun the draft, the handled and new-item refs, a drop that clears newIteObj, a focus request for the "Add to X" button that opened the row, the item's ID, and the open item setter.
 
 
 													} }
@@ -775,7 +775,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 														const nexIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
 
 
-														reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( picCurObj.id + ':add' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, so focus would fall to the page. How: This asks for the next row's button, else the "Add to" button.
+														reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( picCurObj.id + ':add' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, so focus would fall to the page. How: This asks for the next row's button, else the "Add to X" button.
 
 														annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 

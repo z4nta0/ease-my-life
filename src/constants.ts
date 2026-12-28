@@ -24,7 +24,7 @@
  * APP_VER_STR = App Version String
  *
  * @summary
- * Injected from package.json's own "version" field at build time by
+ * Injected from package.json's own `version` field at build time by
  * vite.config.ts (see __APP_VERSION__), so package.json stays the one source
  * of the version. The typeof guard makes this null, rather than a
  * ReferenceError, if the define is ever missing, such as running a file

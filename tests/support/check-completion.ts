@@ -598,7 +598,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	const addRowBoo = !!conRcdObj && conRcdObj.active !== false && notHadBoo && cofEntBoo; // What: Add Row Boolean. Why: A row is added for a card or the first dependent, once a day. How: This combines the conditions.
 
 
-	if ( aftStaObj.conditionalLog.length !== preStaObj.conditionalLog.length + ( addRowBoo ? 1 : 0 ) ) issAddFun( `conditional log has ${ aftStaObj.conditionalLog.length } rows, expected ${ preStaObj.conditionalLog.length + ( addRowBoo ? 1 : 0 ) }` ); // What: Log Count Check. Why: Exactly the expected rows are added. How: This compares counts.
+	if ( aftStaObj.conditionalLog.length !== preStaObj.conditionalLog.length + ( addRowBoo ? 1 : 0 ) ) issAddFun( `conditional log has ${ aftStaObj.conditionalLog.length.toLocaleString( 'en-US' ) } rows, expected ${ ( preStaObj.conditionalLog.length + ( addRowBoo ? 1 : 0 ) ).toLocaleString( 'en-US' ) }` ); // What: Log Count Check. Why: Exactly the expected rows are added. How: This compares counts.
 
 	else if ( addRowBoo ) { // What: New Row Branch. Why: The added row must describe the day. How: This checks the last row.
 

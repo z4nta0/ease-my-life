@@ -575,10 +575,10 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads each of these entries into the Today tour's own real step objects. How: This is looked up by a fixed key per step inside buiTesFun's own explore_today branch.
 
 
-	emfObj : { // What: Edit-Mode-Feature Object. Why: This is the target/content descriptor for the real Edit Mode control. How: This is spread into buiTesFun's own Edit Mode step object.
+	emfObj : { // What: Edit-Mode-Feature Object. Why: This is the target/content descriptor for the real "Edit Mode" control. How: This is spread into buiTesFun's own Edit Mode step object.
 
 
-		selStr : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]', // What: Selector String. Why: This step highlights whichever Edit Mode control is actually visible at the current width. How: GuiTouCom spotlights the first alternative that matches.
+		selStr : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]', // What: Selector String. Why: This step highlights whichever "Edit Mode" control is actually visible at the current width. How: GuiTouCom spotlights the first alternative that matches.
 		titStr : 'Edit Mode',
 
 		bodEle : <>The “Edit Mode” button will allow you to <b>rearrange the positions of the groups and items, as well as rename the groups</b>. Go ahead and click the “Edit Mode” button now.</>
@@ -600,7 +600,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 	gnlObj : { // What: Group-Navigation-List Object. Why: This is the target/content descriptor for the real group navigation list. How: This is spread into buiTesFun's own List Navigation step object.
 
 
-		selStr : '[data-element-name-hook~="groRaiAsi"] ul', // What: Selector String. Why: This step highlights the group navigation list, excluding Edit Mode. How: GuiTouCom spotlights whatever this selector matches.
+		selStr : '[data-element-name-hook~="groRaiAsi"] ul', // What: Selector String. Why: This step highlights the group navigation list, excluding the "Edit Mode" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'List Navigation',
 
 		bodEle : <>This is the todo list’s navigation, <b>allowing you to jump directly to a group’s section</b>. Over time your list can grow quite long, and this helps to quickly move between the different sections of your todo list.</>
@@ -1316,7 +1316,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 		},
 
-		{ // What: Edit Mode Step. Why: This is the Today tour's own 4th step, the real Edit Mode toggle. How: This spreads TOD_TAR_OBJ.emfObj with this flow's own navigation flags plus cirBoo.
+		{ // What: Edit Mode Step. Why: This is the Today tour's own 4th step, the real "Edit Mode" toggle. How: This spreads TOD_TAR_OBJ.emfObj with this flow's own navigation flags plus cirBoo.
 
 
 			...TOD_TAR_OBJ.emfObj, // What: Edit Mode Target Spread. Why: This step reuses the Today catalog's own emfObj entry as its base selector/copy. How: This spreads TOD_TAR_OBJ.emfObj before this step's own navigation flags.

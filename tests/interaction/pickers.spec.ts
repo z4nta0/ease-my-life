@@ -101,7 +101,7 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 	const barSpaLoc = curPagObj.locator( '[data-element-name-hook~="driBarSpa"]' ); // What: Bar Span Locator. Why: Each pool row's drift bar sits in one. How: This finds them all.
 
 
-	await expect( togButLoc, 'toggle reads hide' ).toHaveText( 'Hide drift' ); // What: Hide Label Assertion. Why: The bars start showing, so the toggle offers to hide them. How: This checks its text.
+	await expect( togButLoc, 'toggle reads "Hide drift"' ).toHaveText( 'Hide drift' ); // What: Hide Label Assertion. Why: The bars start showing, so the toggle offers to hide them. How: This checks its text.
 
 
 	const barCouNum = await barSpaLoc.count(); // What: Bar Count Number. Why: The same bars have to return when the toggle turns back on. How: This counts them while shown.
@@ -142,8 +142,8 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 	expect( await seeAniFun( curPagObj, '[data-drift-leave-active]' ), 'bars leave' ).toBe( true ); // What: Bar Leave Assertion. Why: The bars fade out rather than vanish. How: This checks the leave attribute appeared.
 
-	await expect( barSpaLoc, 'bars gone' ).toHaveCount( 0 );                   // What: Bars Gone Assertion. Why: A hidden bar unmounts once its leave ends. How: This waits for none to remain.
-	await expect( togButLoc, 'toggle reads show' ).toHaveText( 'Show drift' ); // What: Show Label Assertion. Why: The toggle now offers to show them. How: This checks its text.
+	await expect( barSpaLoc, 'bars gone' ).toHaveCount( 0 );                           // What: Bars Gone Assertion. Why: A hidden bar unmounts once its leave ends. How: This waits for none to remain.
+	await expect( togButLoc, 'toggle reads "Show drift"' ).toHaveText( 'Show drift' ); // What: Show Label Assertion. Why: The toggle now offers to show them. How: This checks its text.
 
 	// #endregion Toggle Off
 
@@ -153,8 +153,8 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 	await togButLoc.click(); // What: Toggle On Click Call. Why: Turning it on brings the bars back. How: This clicks the toggle.
 
-	await expect( barSpaLoc, 'bars return' ).toHaveCount( barCouNum );               // What: Bars Return Assertion. Why: Every row shows its bar again. How: This waits for the same count.
-	await expect( togButLoc, 'toggle reads hide again' ).toHaveText( 'Hide drift' ); // What: Hide Again Assertion. Why: The toggle offers to hide them again. How: This checks its text.
+	await expect( barSpaLoc, 'bars return' ).toHaveCount( barCouNum );                       // What: Bars Return Assertion. Why: Every row shows its bar again. How: This waits for the same count.
+	await expect( togButLoc, 'toggle reads "Hide drift" again' ).toHaveText( 'Hide drift' ); // What: Hide Again Assertion. Why: The toggle offers to hide them again. How: This checks its text.
 
 	// #endregion Toggle On
 

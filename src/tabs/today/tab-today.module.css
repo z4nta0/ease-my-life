@@ -1621,7 +1621,7 @@
 
 /* #region raiEdiDiv */
 
-.raiEdiDiv { /* What: Rail Edit Div. Why: Edit Mode is a list action under the groups, divided from them. How: This spaces it below a dashed divider. */
+.raiEdiDiv { /* What: Rail Edit Div. Why: "Edit Mode" is a list action under the groups, divided from them. How: This spaces it below a dashed divider. */
 
 
 	border-top  : var( --bor-wid-bas ) dashed var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = oklch( 0.91 0.005 240 ) */
@@ -2281,7 +2281,7 @@
 
 }
 
-.fooEdiBut { /* What: Footer Edit Button. Why: On a wide app Edit Mode lives in the rail, so the footer copy stays hidden. How: This sets --but-bas-dis, which ButBasCom reads, to none. */
+.fooEdiBut { /* What: Footer Edit Button. Why: On a wide app "Edit Mode" lives in the rail, so the footer copy stays hidden. How: This sets --but-bas-dis, which ButBasCom reads, to none. */
 
 
 	--but-bas-dis : none;
@@ -2291,7 +2291,7 @@
 @container appRooDiv ( max-width : 760px ) { /* What: Narrow Footer Edit Button. Why: On a narrow app the rail becomes a pill row under the header and the layout collapses to one column. How: This applies only when the app is 760px wide or less. */
 
 
-	.fooEdiBut { /* What: Shown Footer Edit Button. Why: The narrow pill row has no room for Edit Mode, so the footer takes over. How: This sets --but-bas-dis back to inline-flex. */
+	.fooEdiBut { /* What: Shown Footer Edit Button. Why: The narrow pill row has no room for "Edit Mode", so the footer takes over. How: This sets --but-bas-dis back to inline-flex. */
 
 
 		--but-bas-dis : inline-flex;

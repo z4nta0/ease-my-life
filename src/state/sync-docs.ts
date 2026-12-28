@@ -22,7 +22,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * of unchanging history, so the state is split by how often its parts change:
  * one core document holds everything except the five history logs, the
  * per-device settings, and storage's own __ markers, and each log is stored
- * one month per document, named like pickLog-2026-10. A month in the past
+ * one month per document, named like `pickLog-2026-10`. A month in the past
  * rarely changes, so its document's hash rarely changes either.
  *
  * Each document is fingerprinted with a hash of its canonical JSON (keys

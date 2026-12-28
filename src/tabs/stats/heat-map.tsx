@@ -190,8 +190,8 @@ type HmcProTyp = { actDayNum : number, actYeaNum : number | null, datYeaArr : nu
  *                            message appends, empty for all time.
  * @param props.ranKicStr   - Range Kicker String: The range phrased as the
  *                            card's kicker.
- * @param props.scoValStr   - Scope Value String: The active scope, `all`
- *                            or a picker's ID or `reminders`.
+ * @param props.scoValStr   - Scope Value String: The active scope, `all`,
+ *                            a picker's ID, or `reminders`.
  * @param props.yeaPagBoo   - Year Paging Boolean: Whether the year pager
  *                            shows.
  *

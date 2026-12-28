@@ -446,7 +446,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 
 
-				if ( tarSteNum === 3 ) { // What: Edit Mode Toggle Check. Why: Back from Group Grip to Edit Mode must toggle Edit Mode back off via its own real control, since the fooEdiBut target only exists while it's off. How: This clicks whichever real Edit Mode toggle/"Cancel" control is currently visible.
+				if ( tarSteNum === 3 ) { // What: Edit Mode Toggle Check. Why: Back from Group Grip to Edit Mode must toggle Edit Mode back off via its own real control, since the fooEdiBut target only exists while it's off. How: This clicks whichever real "Edit Mode" toggle or "Cancel" control is currently visible.
 
 
 					const butEdmEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediRaiBut"][data-edit-mode-active]' ) || document.querySelector< HTMLElement >( '[data-element-name-hook~="fooActDiv"] [data-element-name-hook~="ediCanBut"]' ); // What: Button Edit-Mode Element. Why: The desktop rail's toggle is the control to click only while Edit Mode is on (it carries data-edit-mode-active), and the phone footer swaps fooEdiBut for "Cancel" and "Done" buttons. How: This looks up whichever control is currently present.

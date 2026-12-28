@@ -38,7 +38,7 @@ type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean,
  * @summary
  * One box in a tab's Show row: its name and kind on two lines, marked
  * selected while its scope is showing, entering after its own delay. The "All"
- * box and every Conditionals, Reminders, and picker box are drawn by it.
+ * box and every "Conditionals", "Reminders", and picker box are drawn by it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

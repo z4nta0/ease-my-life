@@ -20,7 +20,7 @@ import { HelButCom    } from '../../help/button.tsx';         // What: Help Butt
 import { HelOveCom    } from '../../help/mode.tsx';           // What: Help Overlay Component. Why: Help mode needs a dimmed overlay with per-element tooltips layered above the real page. How: This is rendered while helModBoo is true, fed STA_HEL_ARR as its copy source.
 import { hidHisFun    } from '../../state/sample-history.ts'; // What: Hide History Function. Why: The real hidden sample pickers borrowed for help mode must be re-hidden once help mode ends. How: This is called whenever helModBoo turns false, and again on unmount.
 import { IcoSvgCom    } from '../../ui/icon.tsx';             // What: Icon SVG Component. Why: Several small glyphs, such as the streak flame, are needed throughout this page. How: This is rendered with a specific name and size wherever one of those glyphs is shown.
-import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that N/A value.
+import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that "N/A" value.
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built by one shared helper rather than by this tab. How: This builds one entry per mode in use for the rail's entry list.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
@@ -3847,7 +3847,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									{ remMetStr === 'recent' // What: Reminder Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of three explanations by remMetStr, testing for "Recent" first.
 										? 'Every reminder that has been completed. Once you check one off on the Today page, it will show up here.'         // What: Recent Note Branch. Why: "Recent" lists every completion. How: This explains where rows come from.
 										: remMetStr === 'completions'                                                                                       // What: Completions Note Check. Why: "Completions" has its own explanation. How: This tests for it next.
-										? 'Total count for the number of times that a reminder item was completed on the Today page.'                       // What: Completions Note Branch. Why: Completions are per-reminder totals. How: This explains the count.
+										? 'Total count for the number of times that a reminder item was completed on the Today page.'                       // What: Completions Note Branch. Why: "Completions" are per-reminder totals. How: This explains the count.
 										: 'Total count for the number of times that a reminder item was skipped using the “Skip” button on the Today page.' // What: Skipped Note Branch. Why: "Skipped" is the only pill left. How: This explains the skip count.
 									}
 								</p>
@@ -4294,7 +4294,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 															className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}
 
 															data-value-dim-active
-														>{ /* What: Metric Value Span Element. Why: The row still needs a dimmed N/A placeholder with an explanation. How: This wraps the N/A text and its info tip. Its frequency modifier fixes its width, so the tag before it holds still. */ }
+														>{ /* What: Metric Value Span Element. Why: The row still needs a dimmed "N/A" placeholder with an explanation. How: This wraps the "N/A" text and its info tip. Its frequency modifier fixes its width, so the tag before it holds still. */ }
 
 
 															N/A{ ' ' }
@@ -4305,7 +4305,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 																className={ cssModObj.valHelSpa }
 
 																labTexStr='No full cycle has been completed yet.'
-															>?</InfTipCom>{ /* What: Info Tip Component. Why: An N/A "Spent" value needs a small inline explanation of why there's no cycle to measure yet. How: This renders the shared "?" bubble with its own label text. */ }
+															>?</InfTipCom>{ /* What: Info Tip Component. Why: A "Spent" value reading "N/A" needs a small inline explanation of why there's no cycle to measure yet. How: This renders the shared "?" bubble with its own label text. */ }
 
 
 														</span>

@@ -725,7 +725,8 @@ const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === 5 &
  *
  * @summary
  * Whether a weekly reminder's day set is exactly Saturday and Sunday, the
- * shape its summary names "weekends" instead of listing the two days.
+ * shape its summary names "Weekends" or "weekends" instead of listing the
+ * two days.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -742,7 +743,7 @@ const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === 5 &
  *
 */
 
-const isaWkdFun = ( dowSetArr : number[] ) : boolean => { // What: Is-A Weekend Function. Why: Both weekly summary branches name an exactly Saturday and Sunday set "weekends". How: This checks the set's length and both weekend days.
+const isaWkdFun = ( dowSetArr : number[] ) : boolean => { // What: Is-A Weekend Function. Why: Both weekly summary branches name an exactly Saturday and Sunday set, as "Weekends" or "weekends". How: This checks the set's length and both weekend days.
 
 
 	const hasSatBoo = dowSetArr.includes( 6 ); // What: Has Saturday Boolean. Why: The weekend-shape check below combines 3 real checks, so each is named individually per this repo's long-boolean-expression rule. How: This is true only when dowSetArr includes Saturday (6).
