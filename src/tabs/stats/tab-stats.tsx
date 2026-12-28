@@ -28,7 +28,7 @@ import { PagHeaCom    } from '../../ui/page-header.tsx';      // What: Page Head
 import { PagLinCom    } from '../../ui/page-link.tsx';        // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
-import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every Conditionals, Reminders, and picker box below.
+import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every "Conditionals", "Reminders", and picker box below.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
 import { STA_HEL_ARR  } from '../../help/stats-catalog.tsx';  // What: Stats Help Array. Why: Help mode needs this page's own tooltip copy, keyed to its elements. How: This is passed straight through to HelOveCom.
 import { STA_NAM_OBJ  } from './stats-data.ts';               // What: Stats Namespace Object. Why: The conditional summary, the vacation replay, and the pick gap averages are derived in their own file. How: This is called inside the memos that build them.
@@ -949,7 +949,7 @@ type MtcProTyp = { conModStr : string }; // What: Mode-Tag-Component Props Type.
  * @summary
  * Renders the small tag that names a conditional's mode, with a
  * non-breaking hyphen swapped in for a literal one so a mode like
- * "ease-up" never breaks across lines.
+ * `ease-up` never breaks across lines.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

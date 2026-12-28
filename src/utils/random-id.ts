@@ -29,7 +29,7 @@
  * @summary
  * Mints an ID from a prefix and a run of random base-36 characters, taken
  * from one Math.random call, so a seeded Math.random gives the same ID for
- * the same call. The run is the characters after the "0." of the random
+ * the same call. The run is the characters after the `0.` of the random
  * number's base-36 form, so it can come out shorter than asked for on the
  * rare draw whose form is shorter.
  *

@@ -843,7 +843,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const genTimStr = staAppObj.today && staAppObj.today.generatedAt;                                                       // What: Generated Time String. Why: The anchor below needs to know the last real generation timestamp, not the live clock. How: This reads staAppObj.today.generatedAt.
 	const remAncObj = React.useMemo( () => parDatFun( genTimStr ), [ genTimStr ] );                                         // What: Reminders Anchor Object. Why: See the doc comment just above. How: This calls parDatFun with genTimStr.
 	const dueTasArr = React.useMemo( () => TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj ), [ staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj ] ); // What: Due Task Array. Why: This is the real, currently-visible reminder list. How: This calls TAS_NAM_OBJ.visTodFun against remAncObj.
-	const visDonNum = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaDonFun( curTasObj, remAncObj ) ).length;            // What: Visible Done Number. Why: The rail's own Reminders pill needs a done count covering every visible due reminder, ring-eligible or not. How: This counts dueTasArr entries that TAS_NAM_OBJ.isaDonFun already reports done.
+	const visDonNum = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaDonFun( curTasObj, remAncObj ) ).length;            // What: Visible Done Number. Why: The rail's own "Reminders" pill needs a done count covering every visible due reminder, ring-eligible or not. How: This counts dueTasArr entries that TAS_NAM_OBJ.isaDonFun already reports done.
 	const rinTasArr = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.optForFun( curTasObj, staAppObj.reminderOpts ).ring ); // What: Ring Task Array. Why: Only a reminder type with "Include in completion ring" on should ever affect the ring itself. How: This filters dueTasArr down to just those.
 	const remDonNum = rinTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaDonFun( curTasObj, remAncObj ) ).length;            // What: Reminders Done Number. Why: The completion ring itself only ever counts ring-eligible reminders. How: This counts rinTasArr entries that TAS_NAM_OBJ.isaDonFun already reports done.
 
@@ -993,8 +993,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * GroHeaCom's rename validator for the Page Tours section. Page Tours has
 	 * no pickers to merge on a name collision, so a collision blocks the
 	 * rename outright: the trimmed, normalized name is checked
-	 * case-insensitively against every real group name and the fixed Reminders
-	 * label.
+	 * case-insensitively against every real group name and the fixed
+	 * "Reminders" label.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1052,7 +1052,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * offering themselves (per groEntFun's and reminders-section.tsx's own
 	 * collision-filtered checks) even though shoCheBoo itself has gone
 	 * false, so these ring/rail counts need to keep counting them too, or
-	 * the ring and the Reminders rail pill (which reuses these) would
+	 * the ring and the "Reminders" rail pill (which reuses these) would
 	 * silently stop matching what's actually rendered on screen. During
 	 * that replay continuation, though, a resolved card is no longer
 	 * rendered at all (see groEntFun's own comment), so unlike the first-
@@ -4533,7 +4533,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						<ul className={ cssModObj.raiLisUno }>{ /* What: Rail List Unordered Element. Why: Every rail button is one list item in this shared list. How: This maps bloOrdArr to an <li> for each entry that has a rail button, dispatching by sentinel/real-group ID. */ }
 
 
-							{ bloOrdArr.map( ( curIdeStr ) => { // What: Rail Button Map. Why: One rail button is needed per block, dispatched by whichever sentinel or real group ID curIdeStr holds. How: This returns the Reminders button, the Page Tours button (when relevant), or a real group's own button.
+							{ bloOrdArr.map( ( curIdeStr ) => { // What: Rail Button Map. Why: One rail button is needed per block, dispatched by whichever sentinel or real group ID curIdeStr holds. How: This returns the "Reminders" button, the Page Tours button (when relevant), or a real group's own button.
 
 
 								if ( curIdeStr === '__reminders' ) { // What: Reminders Rail Branch. Why: The Reminders block always gets its own rail entry. How: This returns its rail item, counting done reminders plus tutorial task cards.

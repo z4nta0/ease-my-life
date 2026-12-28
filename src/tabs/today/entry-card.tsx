@@ -360,7 +360,7 @@ function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hoo
 
 
 
-type SbcProTyp = { entIdeStr : string, onSkiEntFun : ( entIdeStr : string ) => void }; // What: Skip-Button-Component Props Type. Why: The skip button skips its own row. How: This types SkiButCom's props.
+type SbcProTyp = { entIdeStr : string, onSkiEntFun : ( entIdeStr : string ) => void }; // What: Skip-Button-Component Props Type. Why: The "Skip" button skips its own row. How: This types SkiButCom's props.
 
 // #region SkiButCom
 
@@ -376,7 +376,7 @@ type SbcProTyp = { entIdeStr : string, onSkiEntFun : ( entIdeStr : string ) => v
  * @param props.entIdeStr   - Entry Identifier String: The row's own eid.
  * @param props.onSkiEntFun - On Skip Entry Function: {@link hanSkiFun}
  *
- * @returns The skip button.
+ * @returns The "Skip" button.
  *
  * @example
  * ```tsx
