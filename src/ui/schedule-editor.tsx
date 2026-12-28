@@ -1220,7 +1220,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						<FieLabCom
 							fadSumBoo={ false }
 							fieLabStr='Frequency'
-						>{ /* What: Field Label Component. Why: This is the plain cadence summary; interval has no alternate phrasing to fade between. How: This names tasRcdObj's own interval directly, or says every day for 1. */ }
+						>{ /* What: Field Label Component. Why: This is the plain cadence summary; interval has no alternate phrasing to fade between. How: This names tasRcdObj's own interval directly, or says "every day" for 1. */ }
 
 
 							shows on the Today page <strong>{ ( tasRcdObj.interval || 1 ) === 1 ? 'every day' : `every ${ tasRcdObj.interval } days` }</strong>

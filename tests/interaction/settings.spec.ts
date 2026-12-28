@@ -266,7 +266,7 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The import is compared with the export. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export downloads a file. How: This clicks "Export" and catches the download.
+	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: "Export" downloads a file. How: This clicks "Export" and catches the download.
 
 	const filPatStr = tesInfObj.outputPath( 'backup.json' ); // What: File Path String. Why: The file is imported next. How: This picks a path in the test's output.
 
@@ -283,7 +283,7 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 
 	// #region Backup Import
 
-	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( filPatStr ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets it on the input.
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( filPatStr ); // What: File Choice Call. Why: "Import" starts from a chosen file. How: This sets it on the input.
 
 	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Import' } ).last().click(); // What: Import Confirm Call. Why: The import replaces the data once confirmed. How: This clicks "Import".
 
@@ -354,7 +354,7 @@ test( 'the legal panels open and close', async ( { page : curPagObj } ) => { // 
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The closing animation is confirmed. How: This starts recording.
 
-	await panDiaLoc.locator( '[aria-label="Close"]' ).click(); // What: Panel Close Call. Why: Close dismisses the panel. How: This clicks it.
+	await panDiaLoc.locator( '[aria-label="Close"]' ).click(); // What: Panel Close Call. Why: "Close" dismisses the panel. How: This clicks it.
 
 	expect( await seeAniFun( curPagObj, 'legPanDiv--closing' ), 'panel close' ).toBe( true ); // What: Close Animation Assertion. Why: The panel animates out. How: This checks its class appeared.
 

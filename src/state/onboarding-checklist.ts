@@ -69,7 +69,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
  * - `ideStr` (String): Identifier String, the tour's own stable ID,
  *   matched against a resolved checklist item ID in
- *   state.onboarding.checklist and against activeTour's own "page-"
+ *   state.onboarding.checklist and against activeTour's own `page-`
  *   prefixed suffix.
  *
  * - `labStr` (String): Label String, the page name shown on the tour's

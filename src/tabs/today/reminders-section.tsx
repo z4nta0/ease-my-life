@@ -38,7 +38,7 @@ import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A card that leaves with its focused button must hand focus to a control that stays. How: This is called once in the section to get the function that requests the new focus.
 import { useLeaMouFun } from '../../ui/leave-mount.ts';             // What: Use Leave Mount Function. Why: The added-message note plays a leave before it unmounts. How: This is called once to keep the last message mounted through the leave.
 import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: An open reminder's name input and schedule editor share one local draft, committed only on "Save". How: This is called once inside RemSecCom with the open reminder.
-import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each card's Edit and Skip buttons must be found again when their disclosures close. How: This is called once inside RemSecCom.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each card's "Edit" and "Skip" buttons must be found again when their disclosures close. How: This is called once inside RemSecCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The section and its cards change reminders through the store's actions. How: This types their actStoObj.
@@ -389,7 +389,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 					aria-label='Skip reminder'
 					title='Skip'
 
-					onClick={ ( cliEveObj ) => { // What: On Click. Why: Skip must not also toggle the row done. How: This isolates the click, then toggles the skip confirm.
+					onClick={ ( cliEveObj ) => { // What: On Click. Why: "Skip" must not also toggle the row done. How: This isolates the click, then toggles the skip confirm.
 
 
 						cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
@@ -422,7 +422,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 					aria-label='Edit reminder'
 					title='Edit'
 
-					onClick={ ( cliEveObj ) => { // What: On Click. Why: Edit must not also toggle the row done. How: This isolates the click, then toggles the editor.
+					onClick={ ( cliEveObj ) => { // What: On Click. Why: "Edit" must not also toggle the row done. How: This isolates the click, then toggles the editor.
 
 
 						cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
@@ -439,7 +439,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 
 						icoNamStr='ediEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-					/>{ /* What: Icon SVG Component. Why: This is the Edit action's own glyph. How: This renders the 'ediEle' icon. */ }
+					/>{ /* What: Icon SVG Component. Why: This is the "Edit" action's own glyph. How: This renders the 'ediEle' icon. */ }
 
 
 				</button>
@@ -1279,7 +1279,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							cheCalRef={ trgMapObj.setFun( 'che:' + curTasObj.id ) } // What: Check Callback Reference. Why: A leaving card hands focus to the next or previous card's check button. How: This files the card's check button under its check key in the trigger map.
 							cheDatObj={ ancDatObj }
 							draNamStr={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
-							ediCalRef={ trgMapObj.setFun( 'edi:' + curTasObj.id ) } // What: Edit Callback Reference. Why: The card's inline editor hands focus back to this button when it closes. How: This files the card's Edit button under its edit key in the trigger map.
+							ediCalRef={ trgMapObj.setFun( 'edi:' + curTasObj.id ) } // What: Edit Callback Reference. Why: The card's inline editor hands focus back to this button when it closes. How: This files the card's "Edit" button under its edit key in the trigger map.
 							extClaStr={ insIdeStr === curTasObj.id // What: Extra Class String. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
 								? cssModObj.todCarArtInserting                   // What: Just Added Class. Why: A newly added card plays its entrance animation. How: This applies while insIdeStr matches this card.
 								: rmvIdeStr === curTasObj.id                     // What: Removing Check. Why: A card being deleted plays its exit animation next in priority. How: This compares rmvIdeStr against this card.
@@ -1292,7 +1292,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							}
 							isaOpeBoo={ opeTasStr === curTasObj.id }
 							jusCheStr={ jusCheStr }
-							skiCalRef={ trgMapObj.setFun( 'ski:' + curTasObj.id ) } // What: Skip Callback Reference. Why: The skip confirm hands focus back to this button when it closes. How: This files the card's Skip button under its skip key in the trigger map.
+							skiCalRef={ trgMapObj.setFun( 'ski:' + curTasObj.id ) } // What: Skip Callback Reference. Why: The skip confirm hands focus back to this button when it closes. How: This files the card's "Skip" button under its skip key in the trigger map.
 							tasRcdObj={ curTasObj }
 
 							onAniEndFun={ ( aniEveObj ) => { // What: On Animation End Function. Why: This card's own collapse-in/out animations must clear their own staged flags, and only for the card's own outer element, not a bubbled child animation. How: This guards on the real target first, then clears insIdeStr and/or runs the deferred remove/skip action.
@@ -1322,7 +1322,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 							} }
-							onEdiTasFun={ () => { // What: On Edit Task Function. Why: Tapping Edit toggles this card's own inline editor and closes its skip confirm. How: This flips the shared editor slot for this card, then clears skiIdeStr.
+							onEdiTasFun={ () => { // What: On Edit Task Function. Why: Tapping "Edit" toggles this card's own inline editor and closes its skip confirm. How: This flips the shared editor slot for this card, then clears skiIdeStr.
 
 
 								setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : `reminder:${ curTasObj.id }` ); // What: Editor Slot Toggle Call. Why: The same tap opens or closes this card's editor. How: This clears the slot when it already holds this card, otherwise claims it.
@@ -1348,7 +1348,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 						<ColDisCom
 							open={ opeTasStr === curTasObj.id }
-							trgEleFun={ trgMapObj.getFun( 'edi:' + curTasObj.id ) } // What: Trigger Element Function. Why: A closing editor holding focus hands it to the button that opened it. How: This looks up this reminder's Edit button in the trigger map.
+							trgEleFun={ trgMapObj.getFun( 'edi:' + curTasObj.id ) } // What: Trigger Element Function. Why: A closing editor holding focus hands it to the button that opened it. How: This looks up this reminder's "Edit" button in the trigger map.
 						>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own ID, and hands focus to the card's "Edit" button when it closes with focus inside. */ }
 
 
@@ -1387,7 +1387,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 						<ColDisCom
 							open={ skiIdeStr === curTasObj.id }
-							trgEleFun={ trgMapObj.getFun( 'ski:' + curTasObj.id ) } // What: Trigger Element Function. Why: A closing skip confirm holding focus hands it to the button that opened it. How: This looks up this reminder's Skip button in the trigger map.
+							trgEleFun={ trgMapObj.getFun( 'ski:' + curTasObj.id ) } // What: Trigger Element Function. Why: A closing skip confirm holding focus hands it to the button that opened it. How: This looks up this reminder's "Skip" button in the trigger map.
 						>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own ID, and hands focus to the card's "Skip" button when it closes with focus inside. */ }
 
 
@@ -1443,7 +1443,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 															setSkiIdeStr( null ); // What: Skip Confirm Close Call. Why: The confirm prompt has now been answered, so it must close. How: This clears skiIdeStr back to null.
 
-															leaRmvFun( curTasObj, 'Reminder skipped.', () => actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ) ); // What: Leave And Remove Call. Why: Confirming the skip hands focus on, announces it, and plays the card's collapse-then-skip sequence, or skips at once under reduced motion. How: This calls leaRmvFun with the skip announcement and a thunk that calls actStoObj.skiTasFun. // What: Non-Null Note. Why: The Skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript nexIsoStr is defined here.
+															leaRmvFun( curTasObj, 'Reminder skipped.', () => actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ) ); // What: Leave And Remove Call. Why: Confirming the skip hands focus on, announces it, and plays the card's collapse-then-skip sequence, or skips at once under reduced motion. How: This calls leaRmvFun with the skip announcement and a thunk that calls actStoObj.skiTasFun. // What: Non-Null Note. Why: The skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript nexIsoStr is defined here.
 
 
 														} }

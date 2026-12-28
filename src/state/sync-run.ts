@@ -1263,7 +1263,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			wipActRef.current = true; // What: Sync Block. Why: No sync may start during the reset. How: This marks the reset running.
 
 
-			await waiConFun( () => !runActRef.current, Date.now() + 10000 ); // What: Running Sync Wait. Why: A sync in progress could upload the copy again after it's deleted. How: This waits up to ten seconds for it to finish. // The 10000 is its own limit, the longest the reset waits for a running sync, and is not the new-day list's wait.
+			await waiConFun( () => !runActRef.current, Date.now() + 10000 ); // What: Running Sync Wait. Why: A sync in progress could upload the copy again after it's deleted. How: This waits up to ten seconds for it to finish. // The 10,000 is its own limit, the longest the reset waits for a running sync, and is not the new-day list's wait.
 
 
 

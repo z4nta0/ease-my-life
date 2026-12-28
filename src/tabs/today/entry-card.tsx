@@ -31,8 +31,8 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * One row in the Today list: a real picked item, a mini-tour launcher card, a
  * day-off card, or a charging card, chosen by the entry's kind. A real picked
  * item's row carries the done toggle, "Re-Roll" and "Skip" actions, Edit Mode
- * grip, and an Edit toggle with its inline name field, while the other kinds
- * carry only the parts that apply to them.
+ * grip, and an "Edit" toggle with its inline name field, while the other
+ * kinds carry only the parts that apply to them.
  *
  * Sections:
  *  - Helpers
@@ -414,7 +414,7 @@ function SkiButCom ( { entIdeStr, onSkiEntFun } : SbcProTyp ) : React.JSX.Elemen
 
 				icoNamStr='skiEle'
 				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-			/>{ /* What: Icon SVG Component. Why: The Skip action needs a recognizable glyph. How: This renders the 'skiEle' icon at a fixed size. */ }
+			/>{ /* What: Icon SVG Component. Why: The "Skip" action needs a recognizable glyph. How: This renders the 'skiEle' icon at a fixed size. */ }
 
 
 		</button>
@@ -865,7 +865,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 					className={ cssModObj.carActDiv }
 
 					data-element-name-hook='carActDiv'
-				>{ /* What: Card Actions Div Element. Why: An ordinary pick row's own re-roll/skip/edit controls sit together. How: This wraps a working-or-disabled "Re-Roll", a working-or-disabled "Skip", and an always-working Edit toggle. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+				>{ /* What: Card Actions Div Element. Why: An ordinary pick row's own re-roll/skip/edit controls sit together. How: This wraps a working-or-disabled "Re-Roll", a working-or-disabled "Skip", and an always-working "Edit" toggle. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 					{ canRerBoo ? ( // What: Reroll Availability Check. Why: Re-Roll's own working control only makes sense while canRerBoo actually allows it. How: This renders the working button while canRerBoo is true, an explained disabled one otherwise.
@@ -956,7 +956,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 
 						} }
-					>{ /* What: Action Icon Button Element. Why: Edit always works, regardless of completion, unlike re-roll/skip. How: This calls onTogEdiFun, toggling isaEdiBoo. */ }
+					>{ /* What: Action Icon Button Element. Why: "Edit" always works, regardless of completion, unlike re-roll/skip. How: This calls onTogEdiFun, toggling isaEdiBoo. */ }
 
 
 						<IcoSvgCom
@@ -964,7 +964,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 							icoNamStr='ediEle'
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: The Edit action needs a recognizable glyph. How: This renders the 'ediEle' icon at a fixed size. */ }
+						/>{ /* What: Icon SVG Component. Why: The "Edit" action needs a recognizable glyph. How: This renders the 'ediEle' icon at a fixed size. */ }
 
 
 					</button>

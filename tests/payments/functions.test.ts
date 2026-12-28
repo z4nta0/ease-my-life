@@ -203,9 +203,9 @@ const claReaFun = async ( uidValStr : string ) => JSON.parse( ( await admPosFun(
  * @param proIdeStr - Product Identifier String: The product bought,
  *                    defaulting to the live sync product.
  * @param staValStr - Status Value String: The order's status, defaulting to
- *                    "paid".
+ *                    `paid`.
  * @param typValStr - Type Value String: The event's type, defaulting to
- *                    "order.paid".
+ *                    `order.paid`.
  *
  * @returns The event.
  *
