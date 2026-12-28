@@ -99,7 +99,7 @@ const isaIosBoo = iosPlaBoo || ipaMacBoo || iosUsrBoo; // What: Is-An iOS Boolea
 
 
 const isaMacBoo = /Mac/.test( navigator.userAgent ) && !( navigator.maxTouchPoints > 1 );   // What: Is-A Mac Boolean. Why: Genuine desktop macOS, excluding any touch-capable device isaIosBoo claims, is where Safari never fires beforeinstallprompt; installation there is File menu, then "Add to Dock". How: This combines a Mac user-agent match with the negation of the same multi-touch check isaIosBoo uses.
-const isaSafBoo = /^((?!chrome|android|crios|fxios).)*safari/i.test( navigator.userAgent ); // What: Is-A Safari Boolean. Why: Safari is the specific browser whose own install path differs by platform (Share sheet on iOS, File menu on macOS), so it has to be told apart from the Chromium-based browsers and Firefox on iOS that also mention "Safari" in their own user agents. How: This matches 'safari' while excluding every user agent that also contains a known non-Safari browser token.
+const isaSafBoo = /^((?!chrome|android|crios|fxios).)*safari/i.test( navigator.userAgent ); // What: Is-A Safari Boolean. Why: Safari is the specific browser whose own install path differs by platform (Share sheet on iOS, File menu on macOS), so it has to be told apart from the Chromium-based browsers and Firefox on iOS that also mention `Safari` in their own user agents. How: This matches 'safari' while excluding every user agent that also contains a known non-Safari browser token.
 
 // #endregion Platform Detection
 

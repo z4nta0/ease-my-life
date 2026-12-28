@@ -274,7 +274,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 	const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: Clicking anywhere on the row (other than its own actions area or the open name input) should toggle done. How: This checks both exclusion zones first, then calls onTogTasFun.
 
 
-		if ( froActFun( cliEveObj ) ) return; // What: Actions Area Guard. Why: The skip/edit buttons have their own click handling and must not also toggle done. How: This bails out when froActFun reports the click landed inside the actions area.
+		if ( froActFun( cliEveObj ) ) return; // What: Actions Area Guard. Why: The "Skip" and "Edit" buttons have their own click handling and must not also toggle done. How: This bails out when froActFun reports the click landed inside the actions area.
 
 
 

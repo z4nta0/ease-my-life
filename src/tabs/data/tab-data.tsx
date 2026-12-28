@@ -36,7 +36,7 @@ import { PicCarCom    } from './picker-card.tsx';                   // What: Pic
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see a picker's removal happen instantly. How: This is checked before the removal animation starts.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
-import { ScoTabCom    } from '../../ui/scope-tab.tsx';              // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All", Conditionals, Reminders, and picker boxes below.
+import { ScoTabCom    } from '../../ui/scope-tab.tsx';              // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All", "Conditionals", "Reminders", and picker boxes below.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs a real picker of every mode to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
@@ -94,11 +94,11 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 
 // #region Constants
 
-const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's Conditionals and Reminders boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope missing here is a picker.
+const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's "Conditionals" and "Reminders" boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope missing here is a picker.
 
 
-	conditionals : 'Gates', // What: Conditionals Label. Why: The Conditionals box's second line names its kind. How: This is the literal "Gates".
-	reminders    : 'Tasks'  // What: Reminders Label. Why: The Reminders box's second line names its kind. How: This is the literal "Tasks".
+	conditionals : 'Gates', // What: Conditionals Label. Why: The "Conditionals" box's second line names its kind. How: This is the literal "Gates".
+	reminders    : 'Tasks'  // What: Reminders Label. Why: The "Reminders" box's second line names its kind. How: This is the literal "Tasks".
 
 
 };
@@ -1483,7 +1483,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 								cliFun : () => selScoFun( scoEntObj.scoStr ),                            // What: Click Function. Why: Clicking the box selects its scope. How: This calls selScoFun with the entry's scoStr.
-								ideStr : SCO_LAB_OBJ[ scoEntObj.scoStr ] ? undefined : scoEntObj.scoStr, // What: Identifier String. Why: The tour finds a picker's box by its data-picker-row-identifier, and the Conditionals and Reminders boxes carry none. How: This is the entry's scoStr for a picker and undefined for the other two.
+								ideStr : SCO_LAB_OBJ[ scoEntObj.scoStr ] ? undefined : scoEntObj.scoStr, // What: Identifier String. Why: The tour finds a picker's box by its data-picker-row-identifier, and the "Conditionals" and "Reminders" boxes carry none. How: This is the entry's scoStr for a picker and undefined for the other two.
 								keyStr : scoEntObj.scoStr,                                               // What: Key String. Why: React needs a stable key per box. How: This is the entry's scoStr.
 								namStr : scoEntObj.namStr,                                               // What: Name String. Why: The box needs its own name. How: This is the entry's namStr.
 								selBoo : curScoStr === scoEntObj.scoStr,                                 // What: Selected Boolean. Why: The active box is highlighted. How: This checks curScoStr against the entry's scoStr.

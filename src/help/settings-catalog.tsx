@@ -21,7 +21,7 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  *
  * Copy is largely forked from onboarding/page-steps.tsx's own SET_TAR_OBJ
  * catalog, same targets, same underlying explanation, with directive tour
- * language (telling the reader to click Next or Done when ready, or that a
+ * language (telling the reader to click "Next" or "Done" when ready, or that a
  * button is disabled for the tutorial) stripped out, since a help-mode tip
  * has no steps to advance through and no tutorial disables anything it points
  * at.

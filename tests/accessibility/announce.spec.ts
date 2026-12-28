@@ -604,7 +604,7 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 
 
 
-test( 'a saved Data tab reminders Controls matrix is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminders Settings Saved Test. Why: "Save" closes the Controls body with the focused button, so the result has to be announced. How: This opens the Reminders card's Controls and presses its "Save", then checks the shared region.
+test( 'a saved Data tab Reminders Controls matrix is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminders Settings Saved Test. Why: "Save" closes the Controls body with the focused button, so the result has to be announced. How: This opens the Reminders card's Controls and presses its "Save", then checks the shared region.
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.

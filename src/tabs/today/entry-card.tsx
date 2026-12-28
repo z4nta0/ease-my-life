@@ -622,7 +622,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 					entIdeStr={ entRcdObj.eid }
 
 					onSkiEntFun={ onSkiEntFun }
-				/>{ /* What: Skip Button Component. Why: Skip is the one action that does still apply to a day-off row. How: This calls onSkiEntFun with entRcdObj's own eid. */ }
+				/>{ /* What: Skip Button Component. Why: "Skip" is the one action that does still apply to a day-off row. How: This calls onSkiEntFun with entRcdObj's own eid. */ }
 
 
 

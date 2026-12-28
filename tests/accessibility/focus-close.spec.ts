@@ -230,7 +230,7 @@ test( 'cancelling a Data tab picker draft with the Type filter on "Reminders" ha
 
 
 	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click();                                             // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
-	await curPagObj.locator( '[data-element-name-hook~="typFilDiv"]' ).getByRole( 'tab', { name : /^Reminders/ } ).click(); // What: Type Filter Call. Why: The filter hides "Create Picker" and chooses the Reminders tab. How: This presses the "Reminders" pill.
+	await curPagObj.locator( '[data-element-name-hook~="typFilDiv"]' ).getByRole( 'tab', { name : /^Reminders/ } ).click(); // What: Type Filter Call. Why: The filter hides "Create Picker" and chooses the "Reminders" tab. How: This presses the "Reminders" pill.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ) ).toHaveCount( 0 ); // What: Create Hidden Assertion. Why: The check only means something while "Create Picker" is not drawn. How: This checks the button is absent.
 
