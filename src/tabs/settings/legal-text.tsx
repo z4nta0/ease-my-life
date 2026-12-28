@@ -536,7 +536,7 @@ function TerSerCom () : React.JSX.Element {
 
 			<p>Your access to and use of the Service is conditioned on Your acceptance of and compliance with these Terms of Service. These Terms of Service apply to all visitors, users, and others who access or use the Service.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
-			<p>By accessing or using the Service You agree to be bound by these Terms of Service. If You disagree with any part of these Terms of Service, then You may not access the Service.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
+			<p>By accessing or using the Service, You agree to be bound by these Terms of Service. If You disagree with any part of these Terms of Service, then You may not access the Service.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
 			<p>You represent that You are over the age of 18. The Company does not permit those under 18 to use the Service.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 

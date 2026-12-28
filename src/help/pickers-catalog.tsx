@@ -101,7 +101,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		selStr    : '[data-element-name-hook~="picTabDiv"] [data-element-name-hook~="picTabBut"]',
 		titStr    : 'Picker Selection',
 
-		bodEle : <>This selects a specific picker, in order to initiate a manual picker generation down below as well as edit or delete its items.</>
+		bodEle : <>This selects a specific picker, in order to initiate a manual pick generation down below as well as edit or delete its items.</>
 
 
 	},

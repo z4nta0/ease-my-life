@@ -625,7 +625,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]', // What: Selector String. Why: This step highlights the Page Tours group's own rename input. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Rename Group',
 
-		bodEle : <>This will <b>allow you to change a group’s name</b>. You can go ahead and try it yourself, but once you exit this tutorial the changes will be reverted. This concludes the Today page tutorial. Click “Done” when you are ready.</>
+		bodEle : <>This will <b>allow you to change a group’s name</b>. You can go ahead and try it yourself, but once you exit this tutorial, the changes will be reverted. This concludes the Today page tutorial. Click “Done” when you are ready.</>
 
 
 	}
