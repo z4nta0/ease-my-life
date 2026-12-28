@@ -1103,7 +1103,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 	return (
 
 
-		<div className={ cssModObj.pagNavDiv }>{ /* What: Pager Navigation Div Element. Why: This is PagNavCom's own root element, grouping the range text and the arrow buttons. How: This renders the "start-end of total" text followed by the two arrow buttons. */ }
+		<div className={ cssModObj.pagNavDiv }>{ /* What: Pager Navigation Div Element. Why: This is PagNavCom's own root element, grouping the range text and the arrow buttons. How: This renders the "start–end of total" text followed by the two arrow buttons. */ }
 
 
 			<span className={ cssModObj.pagRanSpa }>{ /* What: Pager Range Span Element. Why: The pager needs one combined "1–10 of N items" readout. How: This renders staIteNum, an en dash, endIteNum, "of", totIteNum, and the optional unit word. */ }
