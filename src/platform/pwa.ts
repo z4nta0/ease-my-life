@@ -348,7 +348,7 @@ function proRelFun () : void {
  * The clock does not start until serviceWorker.ready resolves (capped
  * by its own timeout, in case a worker never activates), so the clock
  * is not running while the worker is still installing, which would
- * risk a false "unsupported" verdict.
+ * risk a false 'unsupported' verdict.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

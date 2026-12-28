@@ -37,7 +37,7 @@
 
 
 }
-.scoTabBut:hover:not( [data-tab-select-active], :disabled ) { /* What: Hovered Scope Tab Button. Why: The tab should respond to the pointer, except the selected one and a disabled one, which a click leaves as they are. How: This darkens the border of every tab but the selected one. */
+.scoTabBut:hover:not( [data-tab-select-active], :disabled ) { /* What: Hovered Scope Tab Button. Why: The tab should respond to the pointer, except the selected one and a disabled one, which a click leaves as they are. How: This darkens the border of every tab but the selected one and a disabled one. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */

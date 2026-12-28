@@ -161,7 +161,7 @@ const entLooFun = ( appStaObj : StaAppTyp, iteIdeStr : string ) : { status : Che
  *
  * @summary
  * Computes { totNum, donNum, rmnNum, fulBoo } across every known
- * checklist item. "donNum" means resolved (any status), regardless of
+ * checklist item. `donNum` means resolved (any status), regardless of
  * which of the 3 resolution paths (finished/skipped/cancelled) actually
  * produced it.
  *

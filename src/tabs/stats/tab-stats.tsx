@@ -386,7 +386,7 @@ function relWheFun ( wheIsoStr : string ) : string {
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param remTotMap - Reminder Total Map: The totals keyed by task ID.
- * @param remSorStr - Reminder Sort String: The chosen direction, "desc" for
+ * @param remSorStr - Reminder Sort String: The chosen direction, `desc` for
  *                    most first and anything else for fewest first.
  *
  * @returns The totals sorted by count and then name.
@@ -1615,7 +1615,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const [ scoValStr, setScoValStr ] = React.useState( 'all' );                 // What: Scope Value String And Setter. Why: This is the single source of truth for which card set the whole page shows: everything, one picker, Conditionals, or Reminders. How: This is read by many of the memos below and written by the Show/Type filter rows. // scoValStr: 'all' | <pickerId> | 'reminders' | 'conditionals'.
 	const [ ranValStr, setRanValStr ] = React.useState( 'all' );                 // What: Range Value String And Setter. Why: Every card on the page needs the same active lookback window. How: This is resolved into ranDefObj/cutIsoStr below and written by the Range filter row.
 	const [ sorDirStr, setSorDirStr ] = React.useState( 'desc' );                // What: Sort Direction String And Setter. Why: The Pick breakdown list needs one shared "High → Low"/"Low → High" toggle regardless of which metric is active. How: This is applied inside the breLisArr sort below and flipped by the card's own sort button. // Shared sort direction for the single-picker "Pick breakdown" list, used by every metric pill it can show.
-	const [ metKeyStr, setMetKeyStr ] = React.useState( 'count' );               // What: Metric Key String And Setter. Why: The Pick breakdown card pivots its whole displayed value and sort on this one selection. How: This is read by effMetStr below and written by the breMetDiv pill row. // Which per-item metric the Pick breakdown shows: count | freq | last | auto | manual | rejected | skipped (and 'spent' substitutes for 'freq' on an ease-down picker).
+	const [ metKeyStr, setMetKeyStr ] = React.useState( 'count' );               // What: Metric Key String And Setter. Why: The Pick breakdown card pivots its whole displayed value and sort on this one selection. How: This is read by effMetStr below and written by the breMetDiv pill row. // Which per-item metric the Pick breakdown shows: `count` | `freq` | `last` | `auto` | `manual` | `rejected` | `skipped` (and `spent` substitutes for `freq` on an ease-down picker).
 	const [ lasModStr, setLasModStr ] = React.useState( 'calendar' );            // What: Last Mode String And Setter. Why: "Last Picked" can be read either in literal calendar days or in the picker's own eligible run-days. How: This is read wherever lasForFun formats a lasNum value. // Unit for the "Last Picked" metric: calendar days vs. the picker's own eligible (run) days, toggled inline in that metric's own explanation.
 	const [ freModStr, setFreModStr ] = React.useState( 'eligible' );            // What: Frequency Mode String And Setter. Why: "Frequency" can be read either in literal calendar days or in the picker's own eligible run-days. How: This selects which of freGapMap's two gap values (calNum/eliNum) is shown. // Same calendar/eligible toggle for the "Frequency" metric's own average gap.
 	const [ speModStr, setSpeModStr ] = React.useState( 'eligible' );            // What: Spent Mode String And Setter. Why: "Spent" can likewise be read in calendar days or the picker's own eligible run-days. How: This selects which of speGapMap's two values (calNum/eliNum) is shown. // And for the ease-down "Spent" metric.
@@ -1754,11 +1754,11 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		const conValFun = ( conRowObj : { firNum : number, intNum : number | null, lasStr : string | null, ratNum : number | null, totNum : number } ) => conMetStr === 'triggers' // What: Conditional Value Function. Why: Each metric pill compares a different field, so the sort below needs one function resolving "the active metric's own value" per row. How: This branches on conMetStr, defaulting to the fire-rate field.
 			? conRowObj.firNum                                                     // What: Triggers Branch. Why: The triggers metric compares fired counts. How: This returns firNum.
-			: conMetStr === 'cycles'                                               // What: Cycles Check. Why: The cycles metric compares evaluated-cycle counts. How: This tests for the cycles pill next.
+			: conMetStr === 'cycles'                                               // What: Cycles Check. Why: The cycles metric compares evaluated-cycle counts. How: This tests for the "Cycles" pill next.
 			? conRowObj.totNum                                                     // What: Cycles Branch. Why: The cycles metric compares totals. How: This returns totNum.
-			: conMetStr === 'interval'                                             // What: Interval Check. Why: The interval metric compares average gaps. How: This tests for the interval pill next.
+			: conMetStr === 'interval'                                             // What: Interval Check. Why: The interval metric compares average gaps. How: This tests for the "Interval" pill next.
 			? conRowObj.intNum                                                     // What: Interval Branch. Why: The interval metric compares average gaps. How: This returns intNum, possibly null.
-			: conMetStr === 'last'                                                 // What: Last Check. Why: The last-fired metric compares dates. How: This tests for the last pill next.
+			: conMetStr === 'last'                                                 // What: Last Check. Why: The last-fired metric compares dates. How: This tests for the "Last Fired" pill next.
 			? ( conRowObj.lasStr ? new Date( conRowObj.lasStr ).getTime() : null ) // What: Last Branch. Why: Dates need a numeric form to compare. How: This converts lasStr to a timestamp, or null when it never fired.
 			: conRowObj.ratNum;                                                    // What: Rate Branch. Why: Fire rate is the default metric. How: This returns ratNum, possibly null.
 
@@ -2301,7 +2301,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
 	 * @param yeaCurNum - Year Current Number: The calendar year to show.
-	 * @param sliDirStr - Slide Direction String: "prev" or "next", the edge
+	 * @param sliDirStr - Slide Direction String: `prev` or `next`, the edge
 	 *                    the grid slides in from.
 	 *
 	 * @returns This function does not return anything.
@@ -3402,15 +3402,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The active metric needs a short explanation of what it actually measures. How: This renders one of five explanatory sentences, chosen by conMetStr. */ }
-										{ conMetStr === 'rate' // What: Conditional Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of five explanations by conMetStr, testing for the rate pill first.
+										{ conMetStr === 'rate' // What: Conditional Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of five explanations by conMetStr, testing for the "Fire Rate" pill first.
 											? `How often each conditional fired versus the cycles it was actually evaluated over ${ ranNouStr }. A cycle only counts once a dependent item or the replacement card is completed.` // What: Rate Note Branch. Why: Fire rate needs its denominator explained. How: This explains cycles and when one counts.
-											: conMetStr === 'triggers'                                                               // What: Triggers Note Check. Why: The triggers pill has its own explanation. How: This tests for it next.
+											: conMetStr === 'triggers'                                                               // What: Triggers Note Check. Why: The "Triggers" pill has its own explanation. How: This tests for it next.
 											? `Number of cycles each conditional fired (suppressed its picker) over ${ ranNouStr }.` // What: Triggers Note Branch. Why: A trigger needs defining. How: This explains that firing suppresses the picker.
-											: conMetStr === 'cycles'                                                                 // What: Cycles Note Check. Why: The cycles pill has its own explanation. How: This tests for it next.
+											: conMetStr === 'cycles'                                                                 // What: Cycles Note Check. Why: The "Cycles" pill has its own explanation. How: This tests for it next.
 											? `Number of completed cycles each conditional was evaluated over ${ ranNouStr }.`       // What: Cycles Note Branch. Why: A cycle needs defining. How: This explains evaluated cycles.
-											: conMetStr === 'interval'                                                               // What: Interval Note Check. Why: The interval pill has its own explanation. How: This tests for it next.
+											: conMetStr === 'interval'                                                               // What: Interval Note Check. Why: The "Interval" pill has its own explanation. How: This tests for it next.
 											? 'Average number of days between subsequent triggers.'                                  // What: Interval Note Branch. Why: The interval needs its unit explained. How: This explains the average day gap.
-											: 'When each conditional last fired.'                                                    // What: Last Note Branch. Why: The last-fired pill is the only one left. How: This explains the date column.
+											: 'When each conditional last fired.'                                                    // What: Last Note Branch. Why: The "Last Fired" pill is the only one left. How: This explains the date column.
 										}
 									</p>
 

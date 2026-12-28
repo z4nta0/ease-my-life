@@ -65,8 +65,8 @@ type HecProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Holi
  * @param props.actStoObj - Action Store Object: {@link useAppStaFun}
  * @param props.staAppObj - State App Object: {@link useAppStaFun}
  *
- * @returns The holiday list (computed rows plus custom rows) and the "add a
- *          holiday" form beneath it, as a fragment.
+ * @returns The holiday list (computed rows plus custom rows) and the
+ *          add-holiday form beneath it, as a fragment.
  *
  * @example
  * ```tsx
@@ -92,8 +92,8 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 	// #region Custom Holiday State
 
-	const [ draNamStr, setDraNamStr ] = React.useState( '' );                    // What: Draft Name String And Setter. Why: The "add a holiday" form needs somewhere to hold the name being typed before it is actually added. How: This is bound to the name input below and read by addCusFun.
-	const [ draDatStr, setDraDatStr ] = React.useState( '' );                    // What: Draft Date String And Setter. Why: The "add a holiday" form needs somewhere to hold the date being picked before it is actually added. How: This is bound to the date input below and read by addCusFun.
+	const [ draNamStr, setDraNamStr ] = React.useState( '' );                    // What: Draft Name String And Setter. Why: The add-holiday form needs somewhere to hold the name being typed before it is actually added. How: This is bound to the name input below and read by addCusFun.
+	const [ draDatStr, setDraDatStr ] = React.useState( '' );                    // What: Draft Date String And Setter. Why: The add-holiday form needs somewhere to hold the date being picked before it is actually added. How: This is bound to the date input below and read by addCusFun.
 	const [ exiIdeStr, setExiIdeStr ] = React.useState< string | null >( null ); // What: Exiting Identifier String And Setter. Why: A removed custom holiday should play its fade-up-and-out exit before the row actually disappears. How: This holds the ID currently mid-exit, checked per-row below to apply the module's holRowIteExiting class.
 
 	const namInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Name Input Reference. Why: Adding a holiday disables the focused "Add" button, so addCusFun needs a handle on the name field to hand focus to. How: This is attached to the name input and holds it while the form shows.
@@ -166,14 +166,14 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 
-	const addCusFun = () => { // What: Add Custom Function. Why: The "add a holiday" form's own "Add" button needs to turn its 2 draft fields into a real custom holiday. How: This validates both drafts are filled, parses the date input's own month/day, adds the holiday, then clears both drafts.
+	const addCusFun = () => { // What: Add Custom Function. Why: The add-holiday form's own "Add" button needs to turn its 2 draft fields into a real custom holiday. How: This validates both drafts are filled, parses the date input's own month/day, adds the holiday, then clears both drafts.
 
 
 		if ( !draNamStr.trim() || !draDatStr ) return; // What: Draft Validity Guard. Why: Both a name and a date are required before anything can be added. How: This bails out early whenever either draft is still empty/blank.
 
 
 
-		const [ , monValNum, dayValNum ] = draDatStr.split( '-' ).map( Number ); // What: Month Value Number. Why: A custom holiday recurs by month/day only, not by the specific year the date input happened to show. How: This splits the "YYYY-MM-DD" draft, maps each part through Number, and discards the year. // What: Day Value Number. Why: The day is the date's last part. How: This keeps the third piece as a number.
+		const [ , monValNum, dayValNum ] = draDatStr.split( '-' ).map( Number ); // What: Month Value Number. Why: A custom holiday recurs by month/day only, not by the specific year the date input happened to show. How: This splits the `YYYY-MM-DD` draft, maps each part through Number, and discards the year. // What: Day Value Number. Why: The day is the date's last part. How: This keeps the third piece as a number.
 
 
 		actStoObj.addHolFun({ // What: Add Custom Holiday Call. Why: This is the actual store mutation that creates the new recurring day off. How: This calls actStoObj.addHolFun with the trimmed name and the parsed month/day.

@@ -695,7 +695,8 @@ const tasKinFun = ( tasRcdObj : TasRcdTyp ) : 'once' | 'recurring' => isaReuFun(
  *
  * @summary
  * Whether a weekly reminder's day set is exactly Monday through Friday, the
- * shape its summary names "weekdays" instead of listing the five days.
+ * shape its summary names "Every weekday" or "weekdays" instead of listing
+ * the five days.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -711,7 +712,7 @@ const tasKinFun = ( tasRcdObj : TasRcdTyp ) : 'once' | 'recurring' => isaReuFun(
  *
 */
 
-const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === 5 && [ 1, 2, 3, 4, 5 ].every( ( dowValNum ) => dowSetArr.includes( dowValNum ) ); // What: Is-A Weekday Function. Why: Both weekly summary branches name an exactly Monday through Friday set "weekdays". How: This checks the set's length and each of the 5 weekday numbers.
+const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === 5 && [ 1, 2, 3, 4, 5 ].every( ( dowValNum ) => dowSetArr.includes( dowValNum ) ); // What: Is-A Weekday Function. Why: Both weekly summary branches name an exactly Monday through Friday set, as "Every weekday" or "weekdays". How: This checks the set's length and each of the 5 weekday numbers.
 
 // #endregion isaWdyFun
 

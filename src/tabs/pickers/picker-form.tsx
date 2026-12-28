@@ -928,7 +928,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const subForFun = () => { // What: Submit Form Function. Why: This is the actual create/save commit, gated on both steps' own readiness and a resolved name collision. How: This builds the shared payload shape, attaches a conditional (or detaches one, on edit), attaches the legacy ease summary fields (create only), then routes to onSavEdiFun or onCrePicFun.
 
 
-		const creModBoo = !isaEdiBoo; // What: Create Mode Boolean. Why: Only creating needs the items step. How: This is true outside edit mode.
+		const creModBoo = !isaEdiBoo; // What: Create Mode Boolean. Why: Only creating needs the Items step. How: This is true outside edit mode.
 		const detUnrBoo = !detReaBoo; // What: Details Unready Boolean. Why: Neither flow can submit until Step 1's own fields are complete. How: This negates detReaBoo.
 		const iteFewBoo = !enoIteBoo; // What: Items Few Boolean. Why: A new picker needs at least 2 real items. How: This negates enoIteBoo.
 

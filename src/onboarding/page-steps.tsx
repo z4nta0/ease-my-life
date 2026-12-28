@@ -761,7 +761,7 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
  *
 */
 
-const ediCanFun = () : void => { // What: Edit Cancel Function. Why: The Page Tours' "Done" and "Skip" paths both need Edit Mode's own Cancel clicked when it is there. How: This looks the control up fresh and clicks it only when it exists.
+const ediCanFun = () : void => { // What: Edit Cancel Function. Why: The Page Tours' "Done" and "Skip" paths both need Edit Mode's own "Cancel" clicked when it is there. How: This looks the control up fresh and clicks it only when it exists.
 
 
 	const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on.

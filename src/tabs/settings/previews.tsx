@@ -33,9 +33,9 @@ import { PicStrCom } from '../../ui/picker-strip.tsx'; // What: Picker Strip Com
  * own module leaves the previewed animations running, and PicStrCom's
  * forMotBoo does the same for the pick animation.
  *
- * An earlier version of these two stages instead honored prefers-
- * reduced-motion directly, rendering a static end-state with their own
- * trigger buttons disabled upstream; that behavior was replaced by this
+ * An earlier version of these two stages instead honored
+ * prefers-reduced-motion directly, rendering a static end-state with their
+ * own trigger buttons disabled upstream; that behavior was replaced by this
  * explicit-consent design.
  *
  * Sections:

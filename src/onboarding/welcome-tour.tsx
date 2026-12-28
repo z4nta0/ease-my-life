@@ -186,7 +186,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 		if ( !onbStaObj.welcomed && onbPhaStr === 'off' ) setOnbPhaStr( 'welcome' ); // What: Reopen Guard. Why: Only a genuinely idle onboarding should be reopened by this effect. How: This sets onbPhaStr only when welcomed is false and onbPhaStr is currently 'off'.
 
 
-	}, [ onbPhaStr, onbStaObj.welcomed ] ); // What: Effect Dependency Array. Why: This must re-run whenever the persisted welcomed flag flips, and reads onbPhaStr in its guard. How: A re-run caused by onbPhaStr alone returns at the guard, since every path that sets the phase to off has already set welcomed to true.
+	}, [ onbPhaStr, onbStaObj.welcomed ] ); // What: Effect Dependency Array. Why: This must re-run whenever the persisted welcomed flag flips, and reads onbPhaStr in its guard. How: A re-run caused by onbPhaStr alone returns at the guard, since every path that sets the phase to `off` has already set welcomed to true.
 
 
 
@@ -323,7 +323,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	 *
 	*/
 
-	const skiEndFun = () => { // What: Skip End Function. Why: The intro modal's own "I’ll explore myself" button and the running tour's own "Skip" must both land on the tutorial checklist phase. How: This seeds the sample tasks hidden when missing, hides every sample picker and task, then finishes the tour.
+	const skiEndFun = () => { // What: Skip End Function. Why: The intro modal's own "I'll explore myself" button and the running tour's own "Skip" must both land on the tutorial checklist phase. How: This seeds the sample tasks hidden when missing, hides every sample picker and task, then finishes the tour.
 
 
 		sedTasFun( staAppObj, actStoObj, true ); // What: Sample Tasks Seed Call. Why: A Skip before the Generate step has no sample reminders yet, and no review step remains for them to be visible during. How: This seeds the sample tasks whenever none of them already exist, always hidden.

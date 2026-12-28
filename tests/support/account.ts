@@ -520,7 +520,7 @@ async function creUplFun ( curPagObj : Page, emaAdrStr : string ) : Promise< str
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param emaPrfStr - Email Prefix String: The flow's name, such as "signout".
+ * @param emaPrfStr - Email Prefix String: The flow's name, such as `signout`.
  *
  * @returns The address.
  *

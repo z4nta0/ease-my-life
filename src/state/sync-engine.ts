@@ -112,7 +112,7 @@ const hasMapFun = ( docMapObj : SynDocTyp ) : Record< string, string > => Object
 
 
 
-type SynResTyp = { merStaObj : StaAppTyp | null, pusNeeBoo : boolean, synMetObj : SynMetTyp | null, synStaStr : 'busy' | 'newer' | 'synced' }; // What: Sync Result Type. Why: The caller needs the merged state, the new meta to save, and how the sync went. How: merStaObj is null when local state didn't change, and synStaStr is busy when every try lost the race, newer when the cloud's schema is too new.
+type SynResTyp = { merStaObj : StaAppTyp | null, pusNeeBoo : boolean, synMetObj : SynMetTyp | null, synStaStr : 'busy' | 'newer' | 'synced' }; // What: Sync Result Type. Why: The caller needs the merged state, the new meta to save, and how the sync went. How: merStaObj is null when local state didn't change, and synStaStr is `busy` when every try lost the race, `newer` when the cloud's schema is too new.
 
 // #region synRunFun
 

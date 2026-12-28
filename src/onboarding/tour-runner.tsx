@@ -413,8 +413,8 @@ const safTopFun = ( { forCoaBoo } : { forCoaBoo? : boolean } = {} ) : number => 
  *                    px.
  *
  * @returns A { arrStr, left, top } layout: the arrow direction class
- *          (coaCarDiv--up when below the target, coaCarDiv--down when above
- *          it) and the coach's own screen position in px.
+ *          (`coaCarDiv--up` when below the target, `coaCarDiv--down` when
+ *          above it) and the coach's own screen position in px.
  *
  * @example
  * ```ts
@@ -2016,8 +2016,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 * @summary
 		 * Scrolls a scroller, smoothly unless the user prefers reduced motion,
 		 * so a step that jumps to a different part of the page reads as the
-		 * tour visibly navigating there. The mode picks the move: "by" scrolls
-		 * by a vertical amount, "top" scrolls to the very top, and "bottom"
+		 * tour visibly navigating there. The mode picks the move: `by` scrolls
+		 * by a vertical amount, `top` scrolls to the very top, and `bottom`
 		 * scrolls to the very bottom. The document's own scroller is scrolled
 		 * through window, and any other scroller directly.
 		 *
@@ -2025,10 +2025,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		 * @param curScrEle - Current Scroll Element: The scroller getScrFun
 		 *                    resolved for the target.
-		 * @param movModStr - Move Mode String: Which move to make, "by",
-		 *                    "top", or "bottom".
+		 * @param movModStr - Move Mode String: Which move to make, `by`,
+		 *                    `top`, or `bottom`.
 		 * @param delYcoNum - Delta Y-Coordinate Number: How far to scroll, in
-		 *                    px; positive scrolls down. Only "by" reads it.
+		 *                    px; positive scrolls down. Only `by` reads it.
 		 *                    Defaults to 0.
 		 *
 		 * @returns This function does not return anything.
@@ -2046,7 +2046,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			const curBehStr = scrBehFun();            // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
 			const isaDocBoo = isaDocFun( curScrEle ); // What: Is-A Document Boolean. Why: The document's own scroller is addressed through window and measured through documentElement, not the element itself. How: This asks isaDocFun whether curScrEle is the document's own scroller.
 
-			const topCurNum = { // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for "bottom", delYcoNum for "by", and 0 for "top".
+			const topCurNum = { // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for `bottom`, delYcoNum for `by`, and 0 for `top`.
 
 
 				bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, // What: Bottom Height Number. Why: A move to the bottom scrolls to the full height. How: This reads the scroll height of the document or the scroller.
@@ -2059,9 +2059,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			const scrOwnObj : Element | Window = isaDocBoo ? window : curScrEle; // What: Scroll Owner Object. Why: The document's own scroller is scrolled through window, and any other scroller directly. How: This picks window for the document's own scroller, otherwise curScrEle.
 
 
-			if ( movModStr === 'by' ) scrOwnObj.scrollBy( { behavior : curBehStr, top : topCurNum } ); // What: Scroll By. Why: A "by" move shifts the scroller from where it is. How: This calls scrollBy on the owner with the behavior and the amount.
+			if ( movModStr === 'by' ) scrOwnObj.scrollBy( { behavior : curBehStr, top : topCurNum } ); // What: Scroll By. Why: A `by` move shifts the scroller from where it is. How: This calls scrollBy on the owner with the behavior and the amount.
 
-			else scrOwnObj.scrollTo( { behavior : curBehStr, top : topCurNum } ); // What: Scroll To. Why: A "top" or "bottom" move goes to an absolute position. How: This calls scrollTo on the owner with the behavior and the position.
+			else scrOwnObj.scrollTo( { behavior : curBehStr, top : topCurNum } ); // What: Scroll To. Why: A `top` or `bottom` move goes to an absolute position. How: This calls scrollTo on the owner with the behavior and the position.
 
 
 		};

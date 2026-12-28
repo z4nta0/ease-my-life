@@ -676,7 +676,7 @@
 /* #endregion heaAftSpa */
 
 
-.heaStaSpa { /* What: Header Status Span. Why: The status label, in the log and reminders tables alike, aligns to its column's right edge. How: This right-aligns it in its grid cell. */
+.heaStaSpa { /* What: Header Status Span. Why: The "Status" label, in the log and reminders tables alike, aligns to its column's right edge. How: This right-aligns it in its grid cell. */
 
 
 	justify-self : end;
@@ -1577,7 +1577,7 @@
 
 }
 
-.heaWheSpa { /* What: Header When Span. Why: The when label centers over its column. How: This centers it. */
+.heaWheSpa { /* What: Header When Span. Why: The "When" label centers over its column. How: This centers it. */
 
 
 	text-align : center;

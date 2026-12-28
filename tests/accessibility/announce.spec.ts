@@ -690,7 +690,7 @@ test( 'a saved new Pickers tab pool item is announced through the shared live re
 
 
 
-test( "a saved new item in the picker form's pool is announced through the shared live region", async ( { page : curPagObj } ) => { // What: Form Item Saved Test. Why: "Save" closes a new item's editor in the create form with the focused button, so the result has to be announced. How: This opens the create form's items step, adds an item, and checks the shared region.
+test( "a saved new item in the picker form's pool is announced through the shared live region", async ( { page : curPagObj } ) => { // What: Form Item Saved Test. Why: "Save" closes a new item's editor in the create form with the focused button, so the result has to be announced. How: This opens the create form's Items step, adds an item, and checks the shared region.
 
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
@@ -699,10 +699,10 @@ test( "a saved new item in the picker form's pool is announced through the share
 
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
 
-	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' ); // What: Name Fill Call. Why: The form needs a name before the items step. How: This types it.
+	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' ); // What: Name Fill Call. Why: The form needs a name before the Items step. How: This types it.
 
-	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: The form needs a group before the items step. How: This picks the first group.
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: The form needs a mode before the items step. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: The form needs a group before the Items step. How: This picks the first group.
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: The form needs a mode before the Items step. How: This picks "Truly Random".
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Announced Form Item' ] ); // What: Item Add Call. Why: The saved item is what gets announced. How: This adds it through the form's row and presses its "Save".

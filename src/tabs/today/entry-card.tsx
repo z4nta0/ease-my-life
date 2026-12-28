@@ -868,7 +868,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 				>{ /* What: Card Actions Div Element. Why: An ordinary pick row's own re-roll/skip/edit controls sit together. How: This wraps a working-or-disabled "Re-Roll", a working-or-disabled "Skip", and an always-working "Edit" toggle. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
-					{ canRerBoo ? ( // What: Reroll Availability Check. Why: Re-Roll's own working control only makes sense while canRerBoo actually allows it. How: This renders the working button while canRerBoo is true, an explained disabled one otherwise.
+					{ canRerBoo ? ( // What: Reroll Availability Check. Why: "Re-Roll"'s own working control only makes sense while canRerBoo actually allows it. How: This renders the working button while canRerBoo is true, an explained disabled one otherwise.
 
 
 						<button
@@ -894,7 +894,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 								icoNamStr='refEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: The Re-Roll action needs a recognizable glyph. How: This renders the 'refEle' icon at a fixed size. */ }
+							/>{ /* What: Icon SVG Component. Why: The "Re-Roll" action needs a recognizable glyph. How: This renders the 'refEle' icon at a fixed size. */ }
 
 
 						</button>

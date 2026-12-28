@@ -468,7 +468,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					<NonRowCom
 						claModObj={ cssModObj }
 						subTexStr='truly random items have equal chance'
-					/> // What: None Row Component. Why: Random mode ignores weight entirely, so the shared "Weight" row is purely informational. How: This shows a fixed subtitle and a "No weight" note in place of a stepper.
+					/> // What: None Row Component. Why: Random mode ignores weight entirely, so the shared Weight row is purely informational. How: This shows a fixed subtitle and a "No weight" note in place of a stepper.
 
 
 				) }

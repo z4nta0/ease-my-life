@@ -32,7 +32,7 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
  * paragraph (FIR_PAR_ELE below); only the icon, title, and second paragraph
  * differ by varKeyStr (VAR_COP_OBJ below), matching the two sample reminders
  * seeded by the Welcome Tour (onboarding-seed-data.ts's ONB_TAS_ARR:
- * tk_ob_meds is the one-time sample, tk_ob_trash the recurring one).
+ * `tk_ob_meds` is the one-time sample, `tk_ob_trash` the recurring one).
  *
  * Sections:
  *  - Constants

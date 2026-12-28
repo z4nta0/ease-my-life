@@ -30,7 +30,7 @@
  * @summary
  * Splits a selector list at its top-level commas only, tracking
  * parenthesis and bracket depth plus quoted strings, so a nested list such
- * as ":is(a, b)" stays one alternative. Each returned alternative is
+ * as `:is(a, b)` stays one alternative. Each returned alternative is
  * trimmed.
  *
  * @author z4nta0 <https://github.com/z4nta0>

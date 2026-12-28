@@ -28,13 +28,13 @@
  * @summary
  * Inverts a hex color's own lightness (keeping its hue/chroma) using
  * plain OKLab math, then reads back a plain hex string so the result
- * stays usable directly as an <input type="color"> value (which only
- * accepts hex; a raw "oklch(from ...)" string would be rejected).
+ * stays usable directly as an `<input type="color">` value (which only
+ * accepts hex; a raw `oklch(from ...)` string would be rejected).
  *
  * Hex/OKLab conversion follows Bjorn Ottosson's own reference formulas,
  * used here instead of round-tripping through the browser's own CSS
  * color parser: both getComputedStyle and canvas fillStyle produced
- * garbage in testing against "oklch(from ...)" relative-color strings.
+ * garbage in testing against `oklch(from ...)` relative-color strings.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

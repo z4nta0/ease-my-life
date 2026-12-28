@@ -66,7 +66,7 @@ const TIP_URL_STR = '/robots.txt?tip-page';                      // What: Tip UR
  * Adds items to a picker being built, the way a person does: for each name it
  * presses the add button, types the name into the new row, and saves the row,
  * then waits for the saved row to commit after its close animation. It expects
- * the form's or draft's items step open.
+ * the form's or draft's Items step open.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -203,7 +203,7 @@ const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< voi
  * @summary
  * Creates a picker through the Pickers tab's form the way a person does: it
  * opens the form, types the name, picks the group, chooses "Truly Random",
- * moves to the items step, adds the items, and presses "Create Picker". The
+ * moves to the Items step, adds the items, and presses "Create Picker". The
  * group is the first existing one, or a new group typed into its own field
  * when a name is given. It expects the Pickers tab open, and returns once
  * the click lands, without waiting for the picker to be saved.

@@ -172,7 +172,7 @@ test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { /
 
 	// #region Matrix Lookup
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' );     // What: Reminder Section Locator. Why: The matrix lives in the reminders card. How: This finds it.
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' );     // What: Reminder Section Locator. Why: The matrix lives in the Reminders card. How: This finds it.
 	const preOptStr = JSON.stringify( ( await reaStaFun( curPagObj ) )!.reminderOpts ); // What: Previous Options String. Why: The save changes the options. How: This records them first. // What: Non-Null Note. Why: The state was already saved when the tab opened. How: The ! tells TypeScript a state exists.
 
 	// #endregion Matrix Lookup

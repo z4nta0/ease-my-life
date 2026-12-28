@@ -100,7 +100,7 @@ async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
 			const namEleArr = labIdeStr.split( ' ' ).map( ( curIdeStr ) => document.getElementById( curIdeStr ) );                    // What: Name Element Array. Why: Each ID in aria-labelledby points at one element whose text names the field. How: This looks each one up.
 			const visLabArr = Array.from( fieCurEle.labels || [] ).filter( ( labCurEle ) => ( labCurEle.textContent || '' ).trim() ); // What: Visible Label Array. Why: A label element tied to the field names it. How: This keeps the field's labels that hold text.
 
-			const ariLabBoo = !!labTexStr;                                                                // What: Aria Label Boolean. Why: A field can carry its own accessible name. How: This is true when the aria-label holds text.
+			const ariLabBoo = !!labTexStr;                                                                // What: ARIA Label Boolean. Why: A field can carry its own accessible name. How: This is true when the aria-label holds text.
 			const namLabBoo = namEleArr.some( ( namCurEle ) => ( namCurEle?.textContent || '' ).trim() ); // What: Named Label Boolean. Why: A field can be named by the elements aria-labelledby points at. How: This is true when any of them holds text.
 			const visLabBoo = visLabArr.length > 0;                                                       // What: Visible Label Boolean. Why: A label element tied to the field names it. How: This is true when the field has a label that holds text.
 
@@ -559,7 +559,7 @@ function tabStoFun ( colSkiBoo : boolean ) : string[] {
 	const desEleFun = ( eleCurEle : Element ) => { // What: Describe Element Function. Why: A problem should name the element the way the walk names a stop. How: This joins the tag with the first 40 characters of its label, ID, or text.
 
 
-		const eleAriStr = eleCurEle.getAttribute( 'aria-label' ); // What: Element Aria String. Why: An element's aria-label is the name it's announced by. How: This reads it, or null when it has none.
+		const eleAriStr = eleCurEle.getAttribute( 'aria-label' ); // What: Element ARIA String. Why: An element's aria-label is the name it's announced by. How: This reads it, or null when it has none.
 		const eleIdeStr = eleCurEle.id;                           // What: Element Identifier String. Why: An element's ID names it when it has no label. How: This reads the ID, or an empty string.
 		const eleTexStr = eleCurEle.textContent;                  // What: Element Text String. Why: An element's own text names it when it has no label or ID. How: This reads its text.
 
