@@ -96,7 +96,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 		if ( conOpeBoo ) { // What: Close Confirm Branch. Why: While the delete confirm prompt is up, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conOpeBoo false.
 
 
-			reqFocFun( delButRef ); // What: Delete Button Focus Request. Why: The confirm pair is about to unmount, taking the focused control with it. How: This names the delete button as where focus goes once the pair closes.
+			reqFocFun( delButRef ); // What: Delete Button Focus Request. Why: The confirm pair is about to unmount, taking the focused control with it. How: This names the "Delete" button as where focus goes once the pair closes.
 
 			setConOpeBoo( false ); // What: Confirm Close Call. Why: Escape should back out of the prompt and show the plain footer again. How: This sets conOpeBoo false.
 

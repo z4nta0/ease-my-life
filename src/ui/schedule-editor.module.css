@@ -7,7 +7,7 @@
  * @summary
  * Styles for SchEdiCom, the reminder schedule editor, and its VisNotCom
  * advisory: the Repeat field, the once and repeating detail fields with their
- * parts, such as the "counted from" date that swaps between a link and a date
+ * parts, such as the "Counted from" date that swaps between a link and a date
  * input, and the notes beneath them.
  *
  * The editor has two layouts, chosen by its own layVarStr prop. Today's
@@ -571,7 +571,7 @@
 
 /* #region ancFadDiv */
 
-.ancFadDiv { /* What: Anchor Fade Div. Why: The "counted from" hint appears when an interval goes above 1, and should ease in rather than snap. How: This fades the block in each time it mounts. */
+.ancFadDiv { /* What: Anchor Fade Div. Why: The "Counted from" hint appears when an interval goes above 1, and should ease in rather than snap. How: This fades the block in each time it mounts. */
 
 
 	animation : global( subtitleChangeFadeIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
@@ -592,7 +592,7 @@
 
 }
 
-/* What: Field Hint Paragraph Pointer. Why: The faded "counted from" hint is a field hint paragraph like the others. How: Its rule sits in the fieHinPar region. */
+/* What: Field Hint Paragraph Pointer. Why: The faded "Counted from" hint is a field hint paragraph like the others. How: Its rule sits in the fieHinPar region. */
 
 /* #endregion ancFadDiv */
 

@@ -128,7 +128,7 @@ function forBytFun ( bytCouNum : number | null ) : string { // What: Format Byte
  *
 */
 
-function forWheFun ( isoTimStr : string | null ) : string { // What: Format When Function. Why: The storage row's "fallback copy" fact needs a friendly relative-or-absolute label, not a raw ISO timestamp. How: This returns 'not yet this install' for a missing timestamp and "today at TIME" for a same-day one, otherwise a short absolute date, falling back to 'unknown' if the timestamp is invalid or formatting throws.
+function forWheFun ( isoTimStr : string | null ) : string { // What: Format When Function. Why: The storage row's "Fallback copy" fact needs a friendly relative-or-absolute label, not a raw ISO timestamp. How: This returns 'not yet this install' for a missing timestamp and "today at TIME" for a same-day one, otherwise a short absolute date, falling back to 'unknown' if the timestamp is invalid or formatting throws.
 
 
 	if ( !isoTimStr ) return 'not yet this install'; // What: Missing Timestamp Guard. Why: A fallback copy that has never actually been written needs its own distinct label. How: This returns a fixed "not yet this install" string whenever isoTimStr is falsy.
@@ -619,7 +619,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 		const expBloObj = new Blob( [ JSON.stringify( expPayObj, null, 2 ) ], { type : 'application/json' } ); // What: Export Blob Object. Why: A downloadable file needs to exist as a real Blob, not just a JS object. How: This serializes expPayObj as pretty-printed JSON inside a JSON-typed Blob.
 		const expUrlStr = URL.createObjectURL( expBloObj );                                                    // What: Export URL String. Why: A Blob needs an object URL before a real download link can reference it. How: This creates a temporary object URL for expBloObj, revoked further below once the download has started.
 		const dowLinEle = document.createElement( 'a' );                                                       // What: Download Link Element. Why: Triggering a file download from script requires a real, if never-inserted, anchor element. How: This is configured below with its own href/download attributes, then clicked without ever being appended to the document.
-		const datStaStr = new Date().toISOString().slice( 0, 10 );                                             // What: Date Stamp String. Why: The downloaded filename should carry today's own date for easy identification. How: This takes the first 10 characters of an ISO timestamp, i.e. its own "YYYY-MM-DD" date portion.
+		const datStaStr = new Date().toISOString().slice( 0, 10 );                                             // What: Date Stamp String. Why: The downloaded filename should carry today's own date for easy identification. How: This takes the first 10 characters of an ISO timestamp, i.e. its own `YYYY-MM-DD` date portion.
 
 
 		dowLinEle.href     = expUrlStr;                          // What: Download Href Assignment. Why: This is what actually points the anchor at the freshly-built backup blob. How: This sets dowLinEle's own href to expUrlStr.

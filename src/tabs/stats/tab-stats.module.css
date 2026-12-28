@@ -1215,7 +1215,7 @@
 
 }
 
-/* What: Stats Tag Span Pointer. Why: The inactive and was-inactive tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the namRowSpa region above. */
+/* What: Stats Tag Span Pointer. Why: The "inactive" and "was inactive" tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the namRowSpa region above. */
 
 
 /* #region ranValSpa */
@@ -1431,7 +1431,7 @@
 
 }
 
-/* What: Stats Tag Span Pointer. Why: The deleted and inactive tags beside a name draw the same outlined chip as the ranked rows. How: Its rules are written once, in the namRowSpa region above. */
+/* What: Stats Tag Span Pointer. Why: The "deleted" and "inactive" tags beside a name draw the same outlined chip as the ranked rows. How: Its rules are written once, in the namRowSpa region above. */
 
 /* #endregion sumNamSpa */
 

@@ -2148,7 +2148,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( curSteObj.stbBoo ) { // What: Scroll-To-Bottom Guard. Why: The symmetric case: a step whose target always sits at the very bottom of its page/form (e.g. a footer "next" button), where scrolling by pad math alone can undershoot after the surrounding content just changed shape (e.g. a form switching back from a longer sub-step to a shorter one), landing short of the target instead of reaching it. How: This scrolls the target's scroller, or the window, to the very bottom, then returns.
+			if ( curSteObj.stbBoo ) { // What: Scroll-To-Bottom Guard. Why: The symmetric case: a step whose target always sits at the very bottom of its page/form (e.g. a footer "Add Items" button), where scrolling by pad math alone can undershoot after the surrounding content just changed shape (e.g. a form switching back from a longer sub-step to a shorter one), landing short of the target instead of reaching it. How: This scrolls the target's scroller, or the window, to the very bottom, then returns.
 
 
 				scrMovFun( curScrEle, 'bottom' ); // What: Scroll To Bottom. Why: A step whose target sits at the very bottom of its scroller needs the scroller moved there, not nudged. How: This calls scrMovFun in bottom mode on the target's own scroller.

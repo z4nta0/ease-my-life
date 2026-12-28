@@ -26,9 +26,10 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  *
  * Copy is largely forked from onboarding/page-steps.tsx's own PIC_TAR_OBJ
  * catalog, same targets, same underlying explanation, with directive tour
- * language ("click Next", "click Done when ready", "these buttons are disabled
- * for this tutorial") stripped out, since a help-mode tip has no steps to
- * advance through and no tutorial disables anything it points at.
+ * language (telling the reader to click Next or Done when ready, or that a
+ * button is disabled for the tutorial) stripped out, since a help-mode tip
+ * has no steps to advance through and no tutorial disables anything it points
+ * at.
  *
  * One item per distinct piece of functionality, not one per DOM element, so
  * a row of related controls gets one tip explaining what the whole row does
@@ -201,7 +202,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 
 		ideStr    : 'pickerItems',
-		padYcoNum : 4, // padYcoNum: 4, picPooDiv (the shared flex-column parent) only has an 11px gap to the Add Picker Item button below; the default pad of about 8px on each side would overlap by about 6px otherwise.
+		padYcoNum : 4, // padYcoNum: 4, picPooDiv (the shared flex-column parent) only has an 11px gap to the "Add Item" button below; the default pad of about 8px on each side would overlap by about 6px otherwise.
 		selStr    : '[data-element-name-hook~="pooIteDiv"]',
 		titStr    : 'Picker Items',
 

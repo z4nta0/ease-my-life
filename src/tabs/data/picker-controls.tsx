@@ -956,7 +956,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									aria-label='Create group'
 
 									onClick={ cmtGroFun }
-								>{ /* What: Group Okay Button Element. Why: This is the explicit "create this group" affordance beside the input. How: This is disabled while newGroStr is empty and calls cmtGroFun on click. */ }
+								>{ /* What: Group Okay Button Element. Why: This is the explicit create-group affordance beside the input. How: This is disabled while newGroStr is empty and calls cmtGroFun on click. */ }
 
 
 									<IcoSvgCom
@@ -979,7 +979,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									aria-label='Cancel'
 
 									onClick={ canGroFun }
-								>{ /* What: Group Cancel Button Element. Why: This is the explicit "discard this group" affordance beside the input. How: This calls canGroFun on click. */ }
+								>{ /* What: Group Cancel Button Element. Why: This is the explicit discard-group affordance beside the input. How: This calls canGroFun on click. */ }
 
 
 									<IcoSvgCom
