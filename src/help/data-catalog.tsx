@@ -621,7 +621,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Attach a conditional"])',
 		titStr    : 'Picker Conditional',
 
-		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional’s own rules. For example, it can give you an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one you will need to use the Conditionals section above.</>
+		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional’s own rules. For example, it can give you an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one, you will need to use the Conditionals section above.</>
 
 
 	},

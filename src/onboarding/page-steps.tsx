@@ -119,7 +119,7 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 		selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]', // What: Selector String. Why: This step highlights every picker/Conditionals/Reminders card as one combined region. How: GuiTouCom spotlights every element this selector matches.
 		titStr : 'View and Edit Pickers',
 
-		bodEle : <>This is where you can <b>view and edit all of your pickers, as well as their containing items</b>. You can also create new picker items. Feel free to explore this section yourself. Click “Next” when you are ready to move on.</>
+		bodEle : <>This is where you can <b>view and edit all of your pickers, as well as the items they contain</b>. You can also create new picker items. Feel free to explore this section yourself. Click “Next” when you are ready to move on.</>
 
 
 	},
@@ -223,7 +223,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Create New Pickers',
 
-		bodEle : <>The “Add New Picker” button will <b>open up a form that allows you to create new pickers</b>. This will not be included as part of the tutorial, but if you want to learn more then please do any one of the picker tutorials after this is finished.</>
+		bodEle : <>The “Add New Picker” button will <b>open up a form that allows you to create new pickers</b>. This will not be included as part of the tutorial, but if you want to learn more, then please do any one of the picker tutorials after this is finished.</>
 
 
 	},
@@ -302,7 +302,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="picTabDiv"] [data-element-name-hook~="picTabBut"]', // What: Selector String. Why: This step highlights every existing picker's own tab, excluding the "Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Selection',
 
-		bodEle : <>This will <b>allow you to select a specific picker</b>, in order to initiate a manual picker generation as well as edit or delete its items.</>
+		bodEle : <>This will <b>allow you to select a specific picker</b>, in order to initiate a manual pick generation as well as edit or delete its items.</>
 
 
 	}
@@ -581,7 +581,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]', // What: Selector String. Why: This step highlights whichever Edit Mode control is actually visible at the current width. How: GuiTouCom spotlights the first alternative that matches.
 		titStr : 'Edit Mode',
 
-		bodEle : <>The “Edit Mode” button will allow you to both <b>rearrange the positions of the groups and items, as well as rename the groups</b>. Go ahead and click the “Edit Mode” button now.</>
+		bodEle : <>The “Edit Mode” button will allow you to <b>rearrange the positions of the groups and items, as well as rename the groups</b>. Go ahead and click the “Edit Mode” button now.</>
 
 
 	},

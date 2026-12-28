@@ -136,7 +136,7 @@ const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.
 
 		preStr : 'Peppermint Mocha',
 
-		bodEle : <>This tutorial will guide you through creating a Coffee Creamer picker. This type of picker is a Dynamic Weighted and is <b>perfect for randomly choosing something, while also making sure that every item is eventually picked and for prioritizing certain items over others</b>. For example, “Caramel” starts out more likely to be picked than “Cinnamon”, but the longer “Cinnamon” goes unpicked the more its odds increase, until it’s eventually chosen and its odds reset. Let’s create one of these now.</>
+		bodEle : <>This tutorial will guide you through creating a Coffee Creamer picker. This type of picker is a Dynamic Weighted and is <b>perfect for randomly choosing something, while also making sure that every item is eventually picked and for prioritizing certain items over others</b>. For example, “Caramel” starts out more likely to be picked than “Cinnamon”, but the longer “Cinnamon” goes unpicked, the more its odds increase, until it’s eventually chosen and its odds reset. Let’s create one of these now.</>
 
 
 	},
@@ -275,7 +275,7 @@ const BOO_STE_OBJ = { // What: Boost Step Object. Why: This step highlights the 
 	tabStr : 'picker',                                                                                   // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Boost value',                                                                              // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>This is the <b>crucial piece of a Dynamic Weighted picker</b>. Every time an item does not get picked this value will increase, making it more and more likely to be picked. Then when it does get picked this value will reset, making it much less likely to be picked.</> // What: Body Element. Why: This step's own coach card needs a plain description of what the Boost row is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+	bodEle : <>This is the <b>crucial piece of a Dynamic Weighted picker</b>. Every time an item does not get picked, this value will increase, making it more and more likely to be picked. Then when it does get picked, this value will reset, making it much less likely to be picked.</> // What: Body Element. Why: This step's own coach card needs a plain description of what the Boost row is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 
 
 };
@@ -315,7 +315,7 @@ const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the
 	tabStr : 'picker',                                // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Create this picker',                    // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>You’re all set! You’ve created this picker and its list of items. All that’s left is to finish creating this picker. Go ahead and <b>click the “Create Picker” button now</b> to create this picker.</> // What: Body Element. Why: This step's own coach card needs a plain description of what the button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+	bodEle : <>You’re all set! You’ve filled in this picker and its list of items. All that’s left is to finish creating this picker. Go ahead and <b>click the “Create Picker” button now</b> to create this picker.</> // What: Body Element. Why: This step's own coach card needs a plain description of what the button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 
 
 };

@@ -1309,7 +1309,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 							<legend className={ cssModObj.forLabLeg }>Picker type</legend>{ /* What: Form Label Legend Element. Why: A fieldset needs its own accessible legend. How: This renders the literal text "Picker type". */ }
 
-							<p className={ cssModObj.forHelPar }>This is the ruleset that the picker follows each time it runs. “Truly Random” is the simplest where every item has an equal chance. The others nudge the odds in different ways. Not sure? We recommend the Dynamic Weighted type, but you can change a picker’s type at any time.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a "mode" even means before picking one. How: This renders a fixed explanatory sentence with a recommendation. */ }
+							<p className={ cssModObj.forHelPar }>This is the ruleset that the picker follows each time it runs. “Truly Random” is the simplest, where every item has an equal chance. The others nudge the odds in different ways. Not sure? We recommend the Dynamic Weighted type, but you can change a picker’s type at any time.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a "mode" even means before picking one. How: This renders a fixed explanatory sentence with a recommendation. */ }
 
 
 
@@ -1858,7 +1858,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs to be reminded which picker/mode they're building items for. How: This renders the live-typed name in curly quotes when there is one, and the chosen mode's own label. */ }
 						This is the list of items that your
 						{ newNamStr.trim() ? ` “${ newNamStr.trim() }”` : '' }{ /* What: Picker Name Phrase. Why: The hint should name the picker being built, with nothing added while the name is empty. How: This renders a space and the trimmed name in curly quotes, or nothing when it is blank. */ } picker chooses from.
-						Each time it runs it picks one of these items, following the
+						Each time it runs, it picks one of these items, following the
 						{ ' ' }“{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }” rule that you chose. You will need
 						to add at least 2 items before you can finish creating this picker. You
 						can always add, edit, or remove items later.

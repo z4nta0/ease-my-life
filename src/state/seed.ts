@@ -185,7 +185,7 @@ const MOD_DEF_OBJ : Record< string, { hinArr : string[], labStr : string } > = {
 		hinArr : [
 
 
-			'Ruleset: This picker’s ruleset is the opposite of the Ease Up picker. It makes it so that all items are eligible to be picked, and once an item is picked it will stay picked until its value reaches 0, at which point a new item is picked. Said value will start at 100 and is decremented every cycle by a random amount within a user-defined range.',
+			'Ruleset: This picker’s ruleset is the opposite of the Ease Up picker. It makes it so that all items are eligible to be picked, and once an item is picked, it will stay picked until its value reaches 0, at which point a new item is picked. Said value will start at 100 and is decremented every cycle by a random amount within a user-defined range.',
 
 			'Explanation: This is a good choice for ensuring that an item stays picked for at least N days and then is not picked again for at least one cycle afterwards. For example, it must remain picked for at least a week and must not remain picked for more than two weeks.'
 
