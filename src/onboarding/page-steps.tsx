@@ -280,7 +280,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="pooIteDiv"]', // What: Selector String. Why: This step highlights the whole item pool, excluding the "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Items',
 
-		bodEle : <>Here you can <b>view all items in this picker’s pool</b>. You can see a given item’s values, if applicable, as well as the <b>Send to Today, Edit, and Delete buttons</b>. These buttons are disabled for this tutorial.</>
+		bodEle : <>Here you can <b>view all items in this picker’s pool</b>. You can see a given item’s values, if applicable, as well as the <b>“Send to Today”, “Edit”, and “Delete” buttons</b>. These buttons are disabled for this tutorial.</>
 
 
 	},
@@ -299,7 +299,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	spsObj : { // What: Specific-Picker-Selection Object. Why: This is the target/content descriptor for selecting one specific picker's own tab. How: This is spread into buiTesFun's own Picker Selection step object.
 
 
-		selStr : '[data-element-name-hook~="picTabDiv"] [data-element-name-hook~="picTabBut"]', // What: Selector String. Why: This step highlights every existing picker's own tab, excluding the Add tab. How: GuiTouCom spotlights whatever this selector matches.
+		selStr : '[data-element-name-hook~="picTabDiv"] [data-element-name-hook~="picTabBut"]', // What: Selector String. Why: This step highlights every existing picker's own tab, excluding the "Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Selection',
 
 		bodEle : <>This will <b>allow you to select a specific picker</b>, in order to initiate a manual picker generation as well as edit or delete its items.</>

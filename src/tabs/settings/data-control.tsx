@@ -1026,7 +1026,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 				<InsRowCom
 					labTexStr='Installing from this page isn’t available here'
-					steTexEle={ <>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others can’t install web apps at all. There you’d need a Chromium-based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here. Just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</> }
+					steTexEle={ <>Some browsers offer <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong> in their own menu, so it’s worth a look. Others can’t install web apps at all. There you’d need a Chromium-based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here. Just use the <strong>“Protect Data”</strong> control above to make this browser far less likely to clear it.</> }
 				/> // What: Install Row Component. Why: This note needs the same info-row shape as every other row here, minus any action. How: This renders the note's name and its text, with no warning.
 
 
@@ -1039,7 +1039,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 				<InsRowCom
 					labTexStr='Add to your Home Screen'
-					steTexEle={ <>On iPhone and iPad, tap <strong>Share</strong> then <strong>Add to Home Screen</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
+					steTexEle={ <>On iPhone and iPad, tap <strong>“Share”</strong> then <strong>“Add to Home Screen”</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
 					warTexEle={ <><strong>Warning:</strong> iOS and iPadOS do not copy over your existing data when installing the app. Please use the Export feature below to export your data and then import your data back in using the Import feature.</> }
 				/> // What: Install Row Component. Why: iOS needs its own install instructions and data-migration warning, in the same info-row shape as every other row here, minus any action. How: This renders the note's name, its steps, and its warning.
 
@@ -1053,7 +1053,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 				<InsRowCom
 					labTexStr='Add to your Dock'
-					steTexEle={ <>On Mac, open Safari’s <strong>File</strong> menu and choose <strong>Add to Dock</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
+					steTexEle={ <>On Mac, open Safari’s <strong>“File”</strong> menu and choose <strong>“Add to Dock”</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
 					warTexEle={ <><strong>Warning:</strong> macOS does not copy over your existing data when installing the app. Please use the Export feature below to export your data and then import your data back in using the Import feature.</> }
 				/> // What: Install Row Component. Why: macOS needs its own install instructions and data-migration warning, in the same info-row shape as every other row here, minus any action. How: This renders the note's name, its steps, and its warning.
 
@@ -1074,7 +1074,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 					<span className={ cssModObj.setNamSpa }>Export a backup</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Export a backup". */ }
 
-					<span className={ cssModObj.setSubSpa }>Downloads a JSON file of everything. This includes <strong>{ picCouNum.toLocaleString( 'en-US' ) }</strong> pickers, <strong>{ iteCouNum.toLocaleString( 'en-US' ) }</strong> items, <strong>{ remCouNum.toLocaleString( 'en-US' ) }</strong> reminders, and <strong>all app settings</strong>.</span>{ /* What: Settings Sub Span Element. Why: The row's own description should say what a backup would include right now. How: This renders the fixed description, inlining the live picCouNum/iteCouNum/remCouNum counts. */ }
+					<span className={ cssModObj.setSubSpa }>Downloads a JSON file of everything. This includes <strong>{ picCouNum.toLocaleString( 'en-US' ) }</strong> { picCouNum === 1 ? 'picker' : 'pickers' }, <strong>{ iteCouNum.toLocaleString( 'en-US' ) }</strong> { iteCouNum === 1 ? 'item' : 'items' }, <strong>{ remCouNum.toLocaleString( 'en-US' ) }</strong> { remCouNum === 1 ? 'reminder' : 'reminders' }, and <strong>all app settings</strong>.</span>{ /* What: Settings Sub Span Element. Why: The row's own description should say what a backup would include right now. How: This renders the fixed description, inlining the live picCouNum/iteCouNum/remCouNum counts, each with its noun singular at a count of 1. */ }
 
 					{ expMesObj && ( // What: Export Message Check. Why: A message should only exist right after an actual export just happened. How: This renders the message span only while expMesObj holds a value.
 
