@@ -1056,7 +1056,7 @@ type PncProTyp = { alwShoBoo? : boolean, curPagNum : number, onChange : ( nexPag
  * PagNavCom = Pager Navigation Component
  *
  * @summary
- * A reusable Gmail-style range pager: "1-10 of N" with previous/next
+ * A reusable Gmail-style range pager: "1–10 of N" with previous/next
  * arrows. Hides itself entirely once the whole list already fits on one
  * page, unless the caller forces it to stay visible via alwShoBoo. Page
  * numbers are 0-indexed; the caller owns clamping/resetting curPagNum
@@ -1091,7 +1091,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 
 
-	if ( totIteNum <= pagSizNum && !alwShoBoo ) return null; // What: Fits On One Page Guard. Why: A pager showing "1-N of N" with both arrows disabled adds nothing once everything already fits. How: This renders nothing at all unless the caller forced alwShoBoo.
+	if ( totIteNum <= pagSizNum && !alwShoBoo ) return null; // What: Fits On One Page Guard. Why: A pager showing "1–N of N" with both arrows disabled adds nothing once everything already fits. How: This renders nothing at all unless the caller forced alwShoBoo.
 
 
 
@@ -1106,7 +1106,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 		<div className={ cssModObj.pagNavDiv }>{ /* What: Pager Navigation Div Element. Why: This is PagNavCom's own root element, grouping the range text and the arrow buttons. How: This renders the "start-end of total" text followed by the two arrow buttons. */ }
 
 
-			<span className={ cssModObj.pagRanSpa }>{ /* What: Pager Range Span Element. Why: The pager needs one combined "1-10 of N items" readout. How: This renders staIteNum, an en dash, endIteNum, "of", totIteNum, and the optional unit word. */ }
+			<span className={ cssModObj.pagRanSpa }>{ /* What: Pager Range Span Element. Why: The pager needs one combined "1–10 of N items" readout. How: This renders staIteNum, an en dash, endIteNum, "of", totIteNum, and the optional unit word. */ }
 				{ staIteNum.toLocaleString( 'en-US' ) }–{ endIteNum.toLocaleString( 'en-US' ) } <span className={ cssModObj.pagJoiSpa }>of</span> { totIteNum.toLocaleString( 'en-US' ) }{ uniWorStr ? ` ${ uniWorStr }` : '' }{ /* What: Range Readout Expression. Why: The pager reads as one line of text. How: This joins the start, end, total, and optional unit word. */ }
 			</span>
 
@@ -2808,7 +2808,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return `range ${ sooDayNum }–${ latDayNum } ${ uniWorStr }`; // What: Range Suffix Return. Why: This is the finished "range X-Y unit" string rendered under the item's own name. How: This joins the two computed bounds with an en dash and the resolved unit word.
+		return `range ${ sooDayNum }–${ latDayNum } ${ uniWorStr }`; // What: Range Suffix Return. Why: This is the finished "range X–Y unit" string rendered under the item's own name. How: This joins the two computed bounds with an en dash and the resolved unit word.
 
 
 	}, [ easUpwBoo, easDowBoo, scoPicObj ] ); // What: Callback Dependency Array. Why: This callback's own identity only needs to change when either ease-mode flag or the scoped picker itself changes. How: Each is read directly inside the function body above.

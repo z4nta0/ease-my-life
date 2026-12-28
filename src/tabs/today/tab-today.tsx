@@ -4649,7 +4649,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-						<div className={ cssModObj.raiEdiDiv }>{ /* What: Rail Edit Div Element. Why: The Edit Mode toggle sits pinned at the rail's own bottom. How: This wraps the toggle button below. */ }
+						<div className={ cssModObj.raiEdiDiv }>{ /* What: Rail Edit Div Element. Why: The "Edit Mode" toggle sits pinned at the rail's own bottom. How: This wraps the toggle button below. */ }
 
 
 							<button
