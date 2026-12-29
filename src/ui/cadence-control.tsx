@@ -13,6 +13,7 @@ import { DatModCom   } from './date-mode.tsx';         // What: Date Mode Compon
 import { DAY_FUL_ARR } from '../utils/date.ts';        // What: Day Full Array. Why: The live summaries name each weekday in full. How: This is indexed by anchorDow or nthWeekday.
 import { DomSelCom   } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and yearly anchor days offer the shared day-of-month select. How: This is rendered once in each of those subsections, with this editor's select class and ordinal labels.
 import { DowSelCom   } from './date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
+import { HinFadCom   } from './fade-hint.tsx';         // What: Hint Fade Component. Why: The monthly and yearly clamp hints fade in and out. How: This is rendered once in each of those subsections.
 import { InfTipCom   } from './info-tip.tsx';          // What: Info Tip Component. Why: The anchor labels and the daily explanation each carry a "?" control that needs an explanatory tooltip beside its label. How: This is rendered inside AncLabCom and beside the daily "How often?" label, fed by CAD_NAM_OBJ's own tipMesFun copy.
 import { MON_FUL_ARR } from '../utils/date.ts';        // What: Month Full Array. Why: The yearly month selects and live summary name each month in full. How: This is passed to MonSelCom as its labels and indexed by anchorMonth minus 1.
 import { MonSelCom   } from './date-selects.tsx';      // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and full month names.
@@ -307,6 +308,19 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
+	// #region Clamp Hint Texts
+
+	const monHinStr : string | null = norCadObj.dateMode === 'nthWeekday' // What: Month Hint String. Why: Each monthly date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint or the plain-date one, null when neither edge case applies.
+		? ( norCadObj.nthOrdinal === 5 ? 'In months without a 5th, this falls on the 4th instead.' : null ) // What: Nth-Weekday Hint Branch. Why: A requested 5th occurrence silently falls back to the 4th. How: This gives the hint only for an ordinal of 5.
+		: ( norCadObj.anchorDom > 28 ? 'In shorter months, this falls on the last day.' : null );           // What: Plain Date Hint Branch. Why: A day past 28 can silently clamp in a shorter month. How: This gives the hint only for a day past 28.
+	const yeaHinStr : string | null = norCadObj.dateMode === 'nthWeekday' // What: Year Hint String. Why: Each yearly date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint or the leap-day one, null when neither edge case applies.
+		? ( norCadObj.nthOrdinal === 5 ? 'In years where that month has no 5th, this falls on the 4th instead.' : null )             // What: Nth-Weekday Hint Branch. Why: A requested 5th occurrence silently falls back to the 4th. How: This gives the hint only for an ordinal of 5.
+		: ( norCadObj.anchorMonth === 2 && norCadObj.anchorDay === 29 ? 'In common (non-leap) years, this falls on Feb 28.' : null ); // What: Plain Date Hint Branch. Why: Feb 29 silently clamps to Feb 28 in a common year. How: This gives the hint only for Feb 29.
+
+	// #endregion Clamp Hint Texts
+
+
+
 	// #region Anchor Field Elements
 
 	const cadLabEle = ( // What: Cadence Label Element. Why: The top field's label asks how often and, on the daily cadence, explains it with an inline "?" help bubble, so it's built once here. How: This renders the plain label span holding the literal text "How often?" and, while norCadObj.cadence is 'daily', the help bubble.
@@ -580,10 +594,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-							{ norCadObj.dateMode === 'nthWeekday' // What: Clamp Hint Mode Check. Why: Each date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint while norCadObj.dateMode is 'nthWeekday', the plain-date hint otherwise.
-								? norCadObj.nthOrdinal === 5 && <p className={ cssModObj.fieHinPar }>In months without a 5th, this falls on the 4th instead.</p> // What: Field Hint Paragraph Element. Why: A requested 5th occurrence silently falls back to the 4th, which the user needs to know about. How: This renders only while norCadObj.nthOrdinal is exactly 5.
-								: norCadObj.anchorDom > 28 && <p className={ cssModObj.fieHinPar }>In shorter months, this falls on the last day.</p>            // What: Field Hint Paragraph Element. Why: A day past 28 can silently clamp in a shorter month, which the user needs to know about. How: This renders only while norCadObj.anchorDom is past 28.
-							}
+							<HinFadCom
+								className={ cssModObj.fieHinPar }
+
+								hinTexStr={ monHinStr }
+							/>{ /* What: Hint Fade Component. Why: A monthly date some months don't have needs its fallback named. How: This fades the monthly clamp hint in while one applies and out once it stops. */ }
 
 
 						</div>
@@ -665,10 +680,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-							{ norCadObj.dateMode === 'nthWeekday' // What: Clamp Hint Mode Check. Why: Each date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint while norCadObj.dateMode is 'nthWeekday', the leap-day hint otherwise.
-								? norCadObj.nthOrdinal === 5 && <p className={ cssModObj.fieHinPar }>In years where that month has no 5th, this falls on the 4th instead.</p>             // What: Field Hint Paragraph Element. Why: A requested 5th occurrence silently falls back to the 4th, which the user needs to know about. How: This renders only while norCadObj.nthOrdinal is exactly 5.
-								: norCadObj.anchorMonth === 2 && norCadObj.anchorDay === 29 && <p className={ cssModObj.fieHinPar }>In common (non-leap) years, this falls on Feb 28.</p> // What: Field Hint Paragraph Element. Why: Feb 29 silently clamps to Feb 28 in a common year, which the user needs to know about. How: This renders only while the anchor month and day are exactly Feb 29.
-							}
+							<HinFadCom
+								className={ cssModObj.fieHinPar }
+
+								hinTexStr={ yeaHinStr }
+							/>{ /* What: Hint Fade Component. Why: A yearly date some years don't have needs its fallback named. How: This fades the yearly clamp hint in while one applies and out once it stops. */ }
 
 
 						</div>

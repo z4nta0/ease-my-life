@@ -1,0 +1,75 @@
+
+
+
+/**
+ * fade-hint.module.css = Fade Hint Styles
+ *
+ * @summary
+ * The hint paragraph's fade in and fade out. Its look comes from the class
+ * its caller passes.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+.hinFadPar { /* What: Hint Fade Paragraph. Why: A hint that appears as a setting changes should ease in rather than snap. How: This fades the paragraph in each time it mounts. */
+
+
+	animation : global( subtitleChangeFadeIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
+.hinFadPar[data-hint-leave-active] { /* What: Leaving Hint Fade Paragraph. Why: A hint that no longer applies should ease away rather than vanish. How: This fades the paragraph out and holds it clear until it unmounts. */
+
+
+	animation : hinFadParCloseFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) forwards; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Hint Fade Paragraph. Why: Someone who asked for less motion shouldn't see the hint fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.hinFadPar { /* What: Still Hint Fade Paragraph. Why: The hint should simply appear. How: This turns the fade off. */
+
+
+		animation : none;
+
+
+	}
+
+	.hinFadPar[data-hint-leave-active] { /* What: Still Leaving Hint Fade Paragraph. Why: The hint should go at once, yet its end event must still fire. How: This shortens the fade to next to nothing. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+
+@keyframes hinFadParCloseFadeOut { /* What: Hint Fade Paragraph Close Fade Out Keyframes. Why: The hint should leave the way it came. How: This fades the hint out. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
+
+
+	}
+
+
+}
+
+

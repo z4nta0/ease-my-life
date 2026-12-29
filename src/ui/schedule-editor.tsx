@@ -12,6 +12,7 @@ import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Compo
 import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The nth-weekday summaries name a weekday in full. How: This is indexed by tasRcdObj.nthWeekday.
 import { dayLisFun    } from '../utils/date.ts';        // What: Day List Function. Why: The weekly summary names a multi-day list in short form. How: This joins the chosen weekday numbers into one ordered list of short names.
 import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and annual default date modes offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
+import { HinFadCom    } from './fade-hint.tsx';         // What: Hint Fade Component. Why: The monthly and annual clamp hints fade in and out. How: This is rendered once in each of those subsections.
 import { isoMidFun    } from '../utils/date.ts';        // What: ISO Midnight Function. Why: The label for a chosen date needs its string turned into a Date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is passed to MonSelCom as the month names its options show.
 import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
@@ -984,6 +985,18 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
+	// #region Clamp Hint Texts
+
+	const monHinStr : string | null = tasRcdObj.dateMode === 'nthWeekday' // What: Month Hint String. Why: Each monthly date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint or the plain-date one, null when neither edge case applies.
+		? ( ( tasRcdObj.nthOrdinal || 1 ) === 5 ? 'In months without a 5th, this falls on the 4th instead.' : null ) // What: Nth-Weekday Hint Branch. Why: A requested 5th occurrence doesn't exist in every month. How: This gives the hint only for an ordinal of 5.
+		: ( ( tasRcdObj.dayOfMonth || 1 ) > 28 ? 'In shorter months, this falls on the last day.' : null );           // What: Plain Date Hint Branch. Why: A day past 28 doesn't exist in every month. How: This gives the hint only for a day past 28.
+	const yeaFifBoo = tasRcdObj.dateMode === 'nthWeekday' && ( tasRcdObj.nthOrdinal || 1 ) === 5;                        // What: Year Fifth Boolean. Why: Only a yearly 5th-occurrence rule has a fallback to name. How: This is true in nth-weekday mode with an ordinal of 5.
+	const yeaHinStr : string | null = yeaFifBoo ? 'In years where that month has no 5th, this falls on the 4th instead.' : null; // What: Year Hint String. Why: A requested 5th occurrence doesn't exist in every year for a given month. How: This gives the hint only while yeaFifBoo holds.
+
+	// #endregion Clamp Hint Texts
+
+
+
 	// #region Schedule Field Elements
 
 	const ancHinEle = ( // What: Anchor Hint Element. Why: Every interval-based subsection shares this same "Counted from" hint. How: This renders either a live date link or an inline date input, based on ancEdiBoo.
@@ -1341,10 +1354,11 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
-						{ tasRcdObj.dateMode === 'nthWeekday' // What: Clamp Hint Mode Check. Why: Each date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint while dateMode is 'nthWeekday', the plain-date hint otherwise.
-							? ( tasRcdObj.nthOrdinal || 1 ) === 5 && <p className={ cssModObj.fieHinPar }>In months without a 5th, this falls on the 4th instead.</p> // What: Field Hint Paragraph Element. Why: A requested 5th occurrence doesn't exist in every month, so the user needs to know the real fallback rule. How: This renders only when nthOrdinal is exactly 5.
-							: ( tasRcdObj.dayOfMonth || 1 ) > 28 && <p className={ cssModObj.fieHinPar }>In shorter months, this falls on the last day.</p>           // What: Field Hint Paragraph Element. Why: A day past 28 doesn't exist in every month, so the user needs to know the real fallback rule. How: This renders only when dayOfMonth is past 28.
-						}
+						<HinFadCom
+							className={ cssModObj.fieHinPar }
+
+							hinTexStr={ monHinStr }
+						/>{ /* What: Hint Fade Component. Why: A monthly date some months don't have needs its fallback named. How: This fades the monthly clamp hint in while one applies and out once it stops. */ }
 
 
 
@@ -1456,13 +1470,11 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
-						{ tasRcdObj.dateMode === 'nthWeekday' && ( tasRcdObj.nthOrdinal || 1 ) === 5 && ( // What: Nth-Weekday Clamp Hint Check. Why: A requested 5th occurrence doesn't exist in every year for a given month, so the user needs to know the real fallback rule. How: This renders the hint only when both conditions hold.
+						<HinFadCom
+							className={ cssModObj.fieHinPar }
 
-
-							<p className={ cssModObj.fieHinPar }>In years where that month has no 5th, this falls on the 4th instead.</p> // What: Field Hint Paragraph Element. Why: A requested 5th occurrence doesn't exist in every year for a given month, so the user needs to know the real fallback rule. How: This renders only when the Clamp Hint Check above holds.
-
-
-						) }
+							hinTexStr={ yeaHinStr }
+						/>{ /* What: Hint Fade Component. Why: A requested 5th occurrence doesn't exist in every year for a given month, so its fallback is named. How: This fades the yearly clamp hint in while it applies and out once it stops. */ }
 
 
 
