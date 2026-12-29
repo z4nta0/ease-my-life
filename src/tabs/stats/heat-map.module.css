@@ -330,7 +330,7 @@
 
 /* What: Heat Cell Italic And Button Pointer. Why: The legend's sample cells and the grid's day cells share their base rule and its reduced-motion variant, which sit in the hetLegDiv region where the legend renders first. How: This comment marks where the grid's cells would read them. */
 
-.hetCelBut { /* What: Heat Cell Button. Why: Each day in the grid is tappable, so its button chrome goes. How: This strips the native look, fills its column, and readies an outline and a hover grow, easing its focus ring color and its hover grow and press. */
+.hetCelBut { /* What: Heat Cell Button. Why: Each day in the grid is tappable, so its button chrome goes. How: This strips the native look, fills its column, and readies a zero-width outline and a hover grow, easing its ring's color, width, and offset and its hover grow and press. */
 
 
 	-webkit-appearance : none;
@@ -338,10 +338,10 @@
 	border             : none;
 	cursor             : pointer;
 	margin             : 0;
-	outline            : var( --bor-wid-lar ) solid transparent; /* Border Width Large ~= 2.035px */
-	outline-offset     : var( --bor-wid-lar );                   /* Border Width Large ~= 2.035px */
+	outline            : 0 solid transparent;              /* What: Zero Width Outline. Why: A transparent ring still paints in forced colors mode. How: A zero width stays invisible until the selected and focused rules grow it. */
+	outline-offset     : var( --bor-wid-xla );             /* Border Width Extra Large ~= 3.572px */
 	padding            : 0;
-	transition         : outline-color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-m02 ) var( --mot-dec-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	transition         : outline-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), transform var( --dur-tra-m02 ) var( --mot-dec-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 2 ~= 89.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	width              : 100%;
 
 
@@ -353,17 +353,21 @@
 
 
 }
-.hetCelBut[data-cell-select-active] { /* What: Selected Heat Cell Button. Why: The tapped day should stand out. How: This outlines it in body color, keying off data-cell-select-active. */
+.hetCelBut[data-cell-select-active] { /* What: Selected Heat Cell Button. Why: The tapped day should stand out. How: This grows the outline in close in body color, keying off data-cell-select-active. */
 
 
-	outline-color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	outline-color  : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	outline-offset : var( --bor-wid-lar ); /* Border Width Large ~= 2.035px */
+	outline-width  : var( --bor-wid-lar ); /* Border Width Large ~= 2.035px */
 
 
 }
-.hetCelBut:focus-visible { /* What: Focused Heat Cell Button. Why: A keyboard user needs to see which day has focus, including the selected day. How: This colors the cell's waiting outline in the accent, and must stay after the selected rule so focus wins on the selected day. */
+.hetCelBut:focus-visible { /* What: Focused Heat Cell Button. Why: A keyboard user needs to see which day has focus, including the selected day. How: This grows the cell's outline in close in the accent, and must stay after the selected rule so focus wins on the selected day. */
 
 
-	outline-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	outline-color  : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	outline-offset : var( --bor-wid-lar ); /* Border Width Large ~= 2.035px */
+	outline-width  : var( --bor-wid-lar ); /* Border Width Large ~= 2.035px */
 
 
 }
