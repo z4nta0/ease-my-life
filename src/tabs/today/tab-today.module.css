@@ -604,10 +604,19 @@
 
 
 }
-.todTitHea .titStaSpa--done[aria-hidden='true'] .titWorSpa { /* What: Title Word Span In Hidden Title State Span Done In Today Title Heading. Why: While the celebration title is hidden, its words wait at their start state so the reveal replays cleanly next time. How: This turns their animation off. */
+.todTitHea .titStaSpa--done[aria-hidden='true'] .titWorSpa { /* What: Title Word Span In Hidden Title State Span Done In Today Title Heading. Why: The words stay drawn while the hidden title fades away, and the reveal has to replay cleanly next time. How: This turns their animation off and keeps them shown and unmoved. */
 
 
 	animation : none;
+	opacity   : 1;
+	transform : none;
+
+
+}
+.todTitHea .titStaSpa--done[aria-hidden='true'] .titWorSpa--3 { /* What: Title Word Span 3 In Hidden Title State Span Done In Today Title Heading. Why: "eased!" keeps its color while the hidden title fades away. How: This keeps it in the accent color. */
+
+
+	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 
 
 }

@@ -4364,7 +4364,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								</span>
 
 								<span
-									key={ isaFulBoo ? celNonNum : 'idle' } // What: Title Key. Why: The title replays its reveal each time the day becomes complete. How: This keys the span on celNonNum while isaFulBoo is true and 'idle' otherwise, so each completion remounts it.
+									key={ celNonNum } // What: Title Key. Why: The title replays its reveal each time the day becomes complete, and must stay the same element as the day stops being complete so it can fade away. How: This keys the span on celNonNum, which each completion raises.
 
 									className={` ${ cssModObj.titStaSpa }   ${ cssModObj.titStaSpaDone } `}
 
