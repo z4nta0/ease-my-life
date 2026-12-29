@@ -240,7 +240,7 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 
 
 
-type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.ReactNode, ediModBoo : boolean, entRcdObj : TodRowTyp[ 'entRcdObj' ], hooNamStr : string, metClaStr : string, metRowEle : React.ReactNode, namTexStr : string, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaCliFun : ( cliEveObj : React.MouseEvent ) => void, onTogDonFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => void }; // What: Empty-Article-Component Props Type. Why: A day-off and a charging card share one frame and differ in their class, meta, text, and actions. How: This types EmpArtCom's props.
+type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.ReactNode, ediModBoo : boolean, edmRetBoo : boolean, entRcdObj : TodRowTyp[ 'entRcdObj' ], hooNamStr : string, metClaStr : string, metRowEle : React.ReactNode, namTexStr : string, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaCliFun : ( cliEveObj : React.MouseEvent ) => void, onTogDonFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => void }; // What: Empty-Article-Component Props Type. Why: A day-off and a charging card share one frame and differ in their class, meta, text, and actions. How: This types EmpArtCom's props.
 
 // #region EmpArtCom
 
@@ -261,6 +261,7 @@ type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.Reac
  *                            variant, fresh, and removing ones included.
  * @param props.children    - Children: The actions strip's buttons.
  * @param props.ediModBoo   - Edit Mode Boolean: {@link ediModBoo}
+ * @param props.edmRetBoo   - Edit-Mode Returned Boolean: {@link edmRetBoo}
  * @param props.entRcdObj   - Entry Record Object: The row's own entry.
  * @param props.hooNamStr   - Hook Name String: The article's identity hook
  *                            names.
@@ -282,7 +283,7 @@ type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.Reac
  *
 */
 
-function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hooNamStr, metClaStr, metRowEle, namTexStr, onGriDowFun, onPlaCliFun, onTogDonFun } : EacProTyp ) : React.JSX.Element {
+function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, edmRetBoo, entRcdObj, hooNamStr, metClaStr, metRowEle, namTexStr, onGriDowFun, onPlaCliFun, onTogDonFun } : EacProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -293,6 +294,7 @@ function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hoo
 
 			data-card-done-active={ entRcdObj.done || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while the entry is done.
 			data-card-reorder-active={ ediModBoo || undefined } // What: Card Reorder Active Attribute. Why: In Edit Mode the card turns into a dashed, draggable outline. How: This sets the presence-only attribute while ediModBoo is true.
+			data-card-return-active={ edmRetBoo || undefined } // What: Card Return Active Attribute. Why: The check button and actions that come back as Edit Mode ends ease in. How: This sets the presence-only attribute while edmRetBoo is true.
 			data-element-name-hook={ hooNamStr }
 
 			onClick={ onPlaCliFun }
@@ -497,10 +499,19 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 
 	const [ hasEdiBoo, setHasEdiBoo ] = React.useState( false ); // What: Had Editing Boolean And Setter. Why: The name fades back in after an edit, but not each time a card mounts. How: This turns true once the row has been edited.
+	const [ hasEdmBoo, setHasEdmBoo ] = React.useState( false ); // What: Had Edit-Mode Boolean And Setter. Why: The card's controls fade back in after Edit Mode, but not each time a card mounts. How: This turns true once the card has been in Edit Mode.
 
 
 
 	if ( isaEdiBoo && !hasEdiBoo ) setHasEdiBoo( true ); // What: Edit Seen Guard. Why: The fade back needs to know an edit happened. How: This records it while rendering, which React applies before painting.
+
+
+
+	if ( ediModBoo && !hasEdmBoo ) setHasEdmBoo( true ); // What: Edit Mode Seen Guard. Why: The controls' fade back needs to know Edit Mode happened. How: This records it while rendering, which React applies before painting.
+
+
+
+	const edmRetBoo = hasEdmBoo && !ediModBoo; // What: Edit-Mode Returned Boolean. Why: Only controls coming back after Edit Mode should ease in. How: This is true once the card has left Edit Mode.
 
 
 
@@ -588,6 +599,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 				ariSubStr='day off'
 				artClaStr={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtDayoff }   ${ daoFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
 				ediModBoo={ ediModBoo }
+				edmRetBoo={ edmRetBoo }
 				entRcdObj={ entRcdObj }
 				hooNamStr='todCarArt daoCarArt'
 				metClaStr={` ${ cssModObj.carMetDiv }   ${ cssModObj.carMetDivDayoff } `}
@@ -666,6 +678,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 				ariSubStr={ `${ picRcdObj.name } charging card` }
 				artClaStr={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtCharging }   ${ chrFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
 				ediModBoo={ ediModBoo }
+				edmRetBoo={ edmRetBoo }
 				entRcdObj={ entRcdObj }
 				hooNamStr='todCarArt chrCarArt'
 				metClaStr={ cssModObj.carMetDiv }
@@ -803,6 +816,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 			data-card-done-active={ entRcdObj.done || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while entRcdObj.done is true.
 			data-card-edit-active={ isaEdiBoo || undefined } // What: Card Edit Active Attribute. Why: While its editor is open, the card stops looking clickable. How: This sets the presence-only attribute while isaEdiBoo is true.
 			data-card-reorder-active={ ediModBoo || undefined } // What: Card Reorder Active Attribute. Why: In Edit Mode the card turns into a dashed, draggable outline. How: This sets the presence-only attribute while ediModBoo is true.
+			data-card-return-active={ edmRetBoo || undefined } // What: Card Return Active Attribute. Why: The check button and actions that come back as Edit Mode ends ease in. How: This sets the presence-only attribute while edmRetBoo is true.
 			data-element-name-hook='todCarArt'
 
 			onClick={ onRowCliFun }
