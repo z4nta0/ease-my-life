@@ -289,6 +289,44 @@ test( 'a confirmed Today group merge is announced and focus lands on the other g
 
 
 
+test( 'a skipped Today item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Item Skipped Test. Why: A skipped card goes away, so the result has to be announced. How: This presses the first card's "Skip" from the keyboard and checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	await curPagObj.locator( `${ ENT_CAR_STR } [aria-label="Skip"]:not( :disabled )` ).first().press( 'Enter' ); // What: Skip Press Call. Why: A keyboard user skips the card. How: This presses Enter on "Skip".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item skipped.' ); // What: Skipped Announcement Assertion. Why: A screen-reader user must hear the skip worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a deleted Today item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Today Item Deleted Test. Why: A confirmed delete removes the card with the focused "Delete", so the result has to be announced. How: This opens a card's item editor, confirms its delete from the keyboard, and checks the shared region and where focus lands.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	await curPagObj.locator( `${ ENT_CAR_STR } [aria-label="Edit"]:not( :disabled )` ).first().press( 'Enter' ); // What: Editor Open Call. Why: The delete lives in the card's editor. How: This presses Enter on "Edit".
+
+
+	const delButLoc = curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The editor's footer holds the delete and its confirm. How: This finds the button.
+
+
+	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: This is the confirmed delete under test. How: This presses the footer's button and the confirm's own.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
+
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', 'Edit' ); // What: Focus Assertion. Why: Focus must not fall to the page. How: This checks a neighboring card's "Edit" button holds it.
+
+
+} );
+
+
+
 test( "a Data tab conditional editor's name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Conditional Editor Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the first conditional's row, checks the region, then types another conditional's name and checks the region holds the message.
 
 

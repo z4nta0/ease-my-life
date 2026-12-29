@@ -1779,9 +1779,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * hanSkiFun = Handle Skip Function
 	 *
 	 * @summary
-	 * EntCarCom's skip action. It flags the entry as removing so the card
-	 * plays its collapse animation, then skips the entry in the store once
-	 * that animation has finished.
+	 * EntCarCom's skip action. It announces the skip, flags the entry as
+	 * removing so the card plays its collapse animation, then skips the entry
+	 * in the store once that animation has finished.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1797,8 +1797,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const hanSkiFun = ( entIdeStr : string ) => { // What: Handle Skip Function. Why: This is the actual skip trigger, shared by every EntCarCom's own onSkiEntFun prop. How: This stages entIdeStr as removing, then calls actStoObj.skiEntFun after skiAniNum.
+	const hanSkiFun = ( entIdeStr : string ) => { // What: Handle Skip Function. Why: This is the actual skip trigger, shared by every EntCarCom's own onSkiEntFun prop. How: This announces the skip, stages entIdeStr as removing, then calls actStoObj.skiEntFun after skiAniNum.
 
+
+		annStaFun( 'Item skipped.' ); // What: Item Skipped Announce Call. Why: A screen-reader user needs to hear that the skip worked, since the card goes away. How: This announces a fixed confirmation.
 
 		rmvEntFun( entIdeStr, () => actStoObj.skiEntFun( entIdeStr ) ); // What: Skip Removal Call. Why: A skipped entry plays the shared collapse before it is dropped. How: This hands rmvEntFun a callback that calls actStoObj.skiEntFun with entIdeStr.
 
@@ -1816,8 +1818,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * EntEdiCom's delete action on the Today tab. It closes the item's editor,
-	 * then deletes the item, which drops its Today entry too, either at once
-	 * under reduced motion or after the same collapse animation skip uses.
+	 * announces the delete, then deletes the item, which drops its Today
+	 * entry too, either at once under reduced motion or after the same
+	 * collapse animation skip uses.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1839,6 +1842,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 		setActEdiStr( relEdiFun( `item:${ entIdeStr }` ) ); // What: Editor Close. Why: A deleted item's own editor must not stay open. How: This clears actEdiStr only if it currently points at this exact item's own editor slot.
+
+		annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the card goes away. How: This announces a fixed confirmation.
 
 
 
