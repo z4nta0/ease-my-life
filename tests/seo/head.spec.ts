@@ -467,7 +467,7 @@ for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Preview Loop.
 
 
 
-test( 'every icon the head links to is served at its size', async ( { page : curPagObj, request : reqCotObj } ) => { // What: Icons Test. Why: Browsers and apps fetch the icons the head names, and some show them beside a link's card, so a missing or wrong-sized one shows a blank or blurry mark. How: This reads every icon link and checks each file is served, the SVG as an SVG, the ICO as an icon file, and each PNG at the size its link promises.
+test( 'every icon the head links to is served at its size', async ( { page : curPagObj, request : reqCotObj } ) => { // What: Icons Test. Why: Browsers and apps fetch the icons the head names, and some show them beside a link's card, so a missing or wrong-sized one shows a blank or blurry mark. How: This reads every icon link and checks each file is served, the SVG as an SVG, and the ICO and each PNG at the sizes their links promise.
 
 
 	// #region Icon Link Reading
@@ -515,10 +515,16 @@ test( 'every icon the head links to is served at its size', async ( { page : cur
 
 
 
-		if ( icoHreStr.endsWith( '.ico' ) ) { // What: ICO Header Guard. Why: favicon.ico isn't a PNG and holds several sizes. How: This checks its header marks it an icon file and moves on.
+		if ( icoHreStr.endsWith( '.ico' ) ) { // What: ICO Directory Guard. Why: favicon.ico isn't a PNG and holds several sizes, listed in its own directory. How: This checks its type field and each listed size, then moves on.
 
 
 			expect( icoBufObj.readUInt16LE( 2 ) ).toBe( 1 ); // What: ICO Type Assertion. Why: The file has to be a real icon file. How: This checks its header's type field reads 1.
+
+
+			const icoSizArr = Array.from( Array( icoBufObj.readUInt16LE( 4 ) ).keys(), ( entIndNum ) => `${ icoBufObj[ 6 + 16 * entIndNum ] || 256 }x${ icoBufObj[ 7 + 16 * entIndNum ] || 256 }` ); // What: ICO Size Array. Why: Each directory entry holds one image's width and height, where 0 stands for 256. How: This reads the entry count at byte 4 and each 16-byte entry from byte 6.
+
+
+			expect( [ icoHreStr, icoSizArr.sort() ] ).toEqual( [ icoHreStr, icoSizStr.split( ' ' ).sort() ] ); // What: ICO Size Assertion. Why: The file should hold the sizes its link promises. How: This compares the directory's sizes with the link's, in any order, naming the file on failure.
 
 
 
