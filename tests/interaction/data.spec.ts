@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { expect    } from '@playwright/test';      // What: Expect. Why: The chevron check asserts on the turns counted. How: This makes the assertions.
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
 import { opeConFun } from '../support/app.ts';     // What: Open Conditional Function. Why: The Conditionals card must be open for its add button. How: This finds the card and opens it when it reads closed.
 import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the editor a flow needs. How: This presses the button when it reads closed.
@@ -220,6 +221,62 @@ test( 'the section sort is remembered', async ( { page : curPagObj } ) => { // W
 	await waiStaFun( curPagObj, ( staAppObj ) => JSON.stringify( staAppObj.ui ).includes( newValStr ), 'sort saved' ); // What: Sort Save Wait. Why: The sort must reach storage. How: This waits for the value in the saved UI settings.
 
 	// #endregion Sort Change
+
+
+} );
+
+
+
+test( 'a list row chevron turns as the row opens and closes', async ( { page : curPagObj } ) => { // What: Row Chevron Turn Test. Why: The chevron is a new element in each state, which would otherwise appear already turned. How: This records the turns that start while the first item row opens and closes, and checks one starts each time.
+
+
+	// #region Turn Watch Setup
+
+	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's first item row is toggled. How: This finds its card.
+
+
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 1 ) ); // What: Items Open Call. Why: Items live in their own section. How: This opens it.
+
+	await curPagObj.evaluate( () => { // What: Turn Listener Add. Why: A turn is over too quickly to catch by reading the style. How: This counts each transform transition that starts on a toggled chevron.
+
+
+		const winTurObj = window as unknown as { __chvTurNum : number }; // What: Window Turn Object. Why: The count is kept where the test can read it. How: This views the window with its counter. // What: Type Assertion Note. Why: The window has no such field in its type. How: The as names the one set here.
+
+
+		winTurObj.__chvTurNum = 0; // What: Turn Count Reset. Why: Each run starts at none. How: This sets it to zero.
+
+
+		document.addEventListener( 'transitionrun', ( traEveObj ) => { // What: Transition Listener. Why: The browser reports each transition that starts. How: This counts the ones turning a toggled chevron.
+
+
+			if ( traEveObj.propertyName === 'transform' && ( traEveObj.target as Element ).matches( '[data-chevron-turn-active]' ) ) winTurObj.__chvTurNum++; // What: Chevron Turn Count. Why: Only a chevron's turn counts. How: This adds one. // What: Type Assertion Note. Why: An event's target is typed as a plain event target. How: A transition's target is always an element.
+
+
+		} );
+
+
+	} );
+
+
+	const turCouFun = () => curPagObj.evaluate( () => ( window as unknown as { __chvTurNum : number } ).__chvTurNum ); // What: Turn Count Function. Why: Each half of the check reads the count. How: This reads it off the window. // What: Type Assertion Note. Why: The window has no such field in its type. How: The as names the one set above.
+
+	// #endregion Turn Watch Setup
+
+
+
+	// #region Open And Close
+
+	await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: Opening should turn the chevron down. How: This clicks the first row.
+
+	await expect.poll( turCouFun, { message : 'the chevron turns as the row opens' } ).toBe( 1 ); // What: Open Turn Assertion. Why: The open row's chevron must turn. How: This waits for one turn.
+
+	await carSecLoc.locator( '[data-element-name-hook~="lisRowDiv"]' ).getByRole( 'button', { name : 'Collapse' } ).click(); // What: Row Close Call. Why: Closing should turn the chevron back. How: This clicks the open row's chevron.
+
+	await expect.poll( turCouFun, { message : 'the chevron turns as the row closes' } ).toBe( 2 ); // What: Close Turn Assertion. Why: The closed row's chevron must turn back. How: This waits for a second turn.
+
+	// #endregion Open And Close
 
 
 } );

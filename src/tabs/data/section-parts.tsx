@@ -36,7 +36,7 @@ import { InfTipCom } from '../../ui/info-tip.tsx'; // What: Info Tip Component. 
 
 // #region Components
 
-type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, isaOpeBoo : boolean, sizSteStr? : string }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
+type CicProTyp = { chvSvgBoo? : boolean, chvTurBoo? : boolean, claModObj : Record< string, string >, isaOpeBoo : boolean, sizSteStr? : string }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
 
 // #region ChvDisCom
 
@@ -68,7 +68,7 @@ type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, i
  *
 */
 
-function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas' } : CicProTyp ) : React.JSX.Element { // Vertical Rhythm Base ~= 14.572px
+function ChvDisCom ( { chvSvgBoo = false, chvTurBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas' } : CicProTyp ) : React.JSX.Element { // Vertical Rhythm Base ~= 14.572px
 
 
 	return (
@@ -78,6 +78,7 @@ function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas
 			className={ claModObj.chvDisSpa }
 
 			data-chevron-open-active={ isaOpeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while isaOpeBoo is true.
+			data-chevron-turn-active={ chvTurBoo || undefined } // What: Chevron Turn Active Attribute. Why: A chevron that mounts because its row was toggled should turn into place. How: This sets the presence-only attribute while chvTurBoo is true.
 		>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open or closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
 
 
@@ -503,6 +504,13 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
 function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, chvSvgBoo, claModObj, focInpRef, inpMaxNum, inpPlaStr, inpValStr, isaEdiBoo, onChvCliFun, onNamBluFun, onNamChaFun, onRowCliFun, rowButRef, rowNamStr, rowSumEle, selNewFun, typIcoEle } : RecProTyp ) : React.JSX.Element {
 
 
+	const [ hasOpeBoo, setHasOpeBoo ] = React.useState( false ); // What: Has Opened Boolean And Setter. Why: A closed row's chevron turns back only after the row has been open, not as the list first draws. How: This turns true once the row has been edited.
+
+
+	React.useEffect( () => { if ( isaEdiBoo ) setHasOpeBoo( true ); }, [ isaEdiBoo ] ); // What: Opened Seen Effect. Why: The closed chevron needs to know the row was open before it. How: This records that the row was edited. // What: Effect Dependency Array. Why: This effect only needs to re-run when the row opens or closes. How: isaEdiBoo is read directly inside the effect.
+
+
+
 	if ( isaEdiBoo ) { // What: Editing Branch. Why: The open row swaps its toggle button for a live name input, since a real button can't legally contain that input. How: This returns the editing div instead of falling through to the toggle button below.
 
 
@@ -572,6 +580,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 					className={ chvNesBoo ? claModObj.rowChvBut : ` ${ claModObj.rowChvBut }   ${ claModObj.chvDisBut } ` } // What: Row Chevron Class. Why: Only the single-icon chevron takes the shared disclosure chevron look on its button, since the nested one turns its own span. How: This adds chvDisBut unless chvNesBoo is true.
 
 					data-chevron-open-active={ chvNesBoo ? undefined : true } // What: Chevron Open Active Attribute. Why: This chevron only renders on an open row, so a single-icon one always points down. How: This sets the presence-only attribute unless the nested span carries it instead.
+					data-chevron-turn-active={ chvNesBoo ? undefined : true } // What: Chevron Turn Active Attribute. Why: This chevron mounts as its row opens, so it should turn down into place. How: This sets the presence-only attribute unless the nested span carries it instead.
 
 					type='button'
 
@@ -585,6 +594,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 
 						<ChvDisCom
+							chvTurBoo={ true } // What: Chevron Turn Boolean. Why: This chevron mounts as its row opens, so it should turn down into place. How: This passes true unconditionally.
 							claModObj={ claModObj }
 							isaOpeBoo={ true } // What: Is-An Open Boolean. Why: This chevron only renders on an open row, so it always points down. How: This passes true unconditionally.
 						/> // What: Chevron Disclosure Component. Why: The disclosure's own open state needs a visible directional indicator. How: This renders the rotating chevron span, always open.
@@ -662,6 +672,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 
 					<ChvDisCom
+						chvTurBoo={ hasOpeBoo } // What: Chevron Turn Boolean. Why: A closing row's chevron should turn back into place. How: This passes true once the row has been open.
 						claModObj={ claModObj }
 						isaOpeBoo={ ariExpBoo }
 					/>{ /* What: Chevron Disclosure Component. Why: The closed row's own open or closed state needs a visible directional indicator. How: This renders the rotating chevron span, open while ariExpBoo is true. */ }
@@ -675,6 +686,8 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 				<span
 					className={` ${ claModObj.rowChvSpa }   ${ claModObj.chvDisSpa } `}
+
+					data-chevron-turn-active={ hasOpeBoo || undefined } // What: Chevron Turn Active Attribute. Why: A closing row's chevron should turn back into place. How: This sets the presence-only attribute once the row has been open.
 
 					aria-hidden='true'
 				>{ /* What: Row Chevron Span Element. Why: A closed row shows a decorative chevron at its end, since the whole row is already the real toggle. How: This is hidden from screen readers and wraps the chevron icon. It also carries chvDisSpa, the shared disclosure chevron look. */ }

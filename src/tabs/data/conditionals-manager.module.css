@@ -262,12 +262,12 @@
 /* #region rowChvBut */
 
 .rowChvSpa,
-.rowChvBut { /* What: Row Chevron Span And Button. Why: The chevron keeps a fixed slot at the row's end. How: This stops it from growing or shrinking and mutes its color, and eases its hover, press, and focus ring. */
+.rowChvBut { /* What: Row Chevron Span And Button. Why: The chevron keeps a fixed slot at the row's end. How: This stops it from growing or shrinking and mutes its color, and eases its turn, hover, press, and focus ring. */
 
 
 	color      : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 	flex       : 0 0 auto;
-	transition : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */
+	transition : transform var( --dur-tra-bas ) var( --mot-dec-eas ), opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base Minus 1 ~= 119.2ms */
 
 
 }
@@ -346,6 +346,27 @@
 
 
 	transform : rotate( 90deg );
+
+
+}
+@starting-style { /* What: Entering Toggled Chevron Disclosure Span. Why: An open or closed row mounts a new chevron, which would otherwise appear already turned. How: This gives each its earlier angle for its first frame, so its transition turns it. */
+
+
+	.chvDisSpa[data-chevron-turn-active][data-chevron-open-active] { /* What: Entering Open Chevron Disclosure Span. Why: A row's chevron opens from pointing right. How: This starts it unturned. */
+
+
+		transform : none;
+
+
+	}
+
+	.chvDisSpa[data-chevron-turn-active]:not( [data-chevron-open-active] ) { /* What: Entering Closed Chevron Disclosure Span. Why: A row's chevron closes from pointing down. How: This starts it a quarter turn round. */
+
+
+		transform : rotate( 90deg );
+
+
+	}
 
 
 }
