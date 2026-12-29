@@ -82,7 +82,11 @@ function synTexFun ( accSynObj : AccSynTyp ) : string {
 
 
 
-	if ( accSynObj.synStaStr === 'synced' ) return `Synced at ${ lasTimStr }.`; // What: Synced Return. Why: The last sync finished. How: This says when.
+	if ( accSynObj.synStaStr === 'synced' && lasTimStr ) return `Synced at ${ lasTimStr }.`; // What: Synced Return. Why: The last sync finished. How: This says when.
+
+
+
+	if ( accSynObj.synStaStr === 'synced' ) return 'Syncing…'; // What: Untimed Synced Return. Why: A first sync that found the cloud busy has no time to show while its retry waits. How: This says the sync is still under way.
 
 
 
@@ -786,7 +790,19 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								kinValStr='secondary'
 								sizValStr='sm'
 
-								onClick={ accSynObj.sigOutFun }
+								onClick={ () => { // What: On Click. Why: A sent link belongs to the session being left, so its sentence mustn't show again once signed out. How: This forgets the sent and pasted links, then signs out.
+
+
+									linSenRef.current = ''; // What: Sent Reference Clear. Why: The next send compares against no address. How: This empties it.
+
+
+									setLinSenStr( '' ); // What: Link Sent Clear Call. Why: The signed-out screen starts fresh. How: This forgets the address.
+									setPasUrlStr( '' ); // What: Pasted Link Clear Call. Why: A used link can't sign in again. How: This empties the field.
+
+									accSynObj.sigOutFun(); // What: Sign Out Call. Why: This is the button's job. How: This signs out.
+
+
+								} }
 							>Sign out</ButBasCom>{ /* What: Button Base Component. Why: A device can leave its account. How: This signs out. Its data-element-name-hook is read by the test suites and this file's own focus handoff. */ }
 
 

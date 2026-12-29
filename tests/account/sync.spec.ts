@@ -540,6 +540,37 @@ test( "the Account section's error alert and status regions are in the page and 
 
 
 
+test( 'signing out after a pasted link clears the link-sent sentence', async ( { page : curPagObj } ) => { // What: Sent Sentence Clear Test. Why: A link sent before signing in belongs to the session that was left, so signing out mustn't say it was sent again. How: This sends a link, signs in by pasting it without a reload, signs out, and checks the status paragraph no longer names a sent link.
+
+
+	const emaAdrStr = uniEmaFun( 'pastesignout' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );      // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+
+
+	await creAccFun( emaAdrStr, false ); // What: Account Create Call. Why: The link is sent to an address the emulator knows. How: This creates the account with no paid claim.
+
+	await opeAppFun( curPagObj ); // What: App Open Call. Why: The flow starts on a fresh install past the welcome modal. How: This opens the app and skips the tour.
+
+
+	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The paste field takes the emailed link. How: This requests a link and reads it back.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).fill( new URL( linAdrStr, curPagObj.url() ).href ); // What: Link Paste Call. Why: Pasting signs in without a reload. How: This types the full link.
+
+	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).press( 'Enter' ); // What: Paste Submit Call. Why: The form finishes the sign-in. How: This presses Enter.
+
+	await curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ).click(); // What: Sign Out Click. Why: This is the action under test. How: This clicks "Sign out".
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible();                       // What: Signed Out Assertion. Why: The check reads the signed-out screen. How: This expects the sign-in button back.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accStaPar"]' ) ).not.toContainText( 'Sign-in link' ); // What: Sentence Gone Assertion. Why: The sent link was used up by the session that ended. How: This checks the status says nothing of it.
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
+
+
+} );
+
+
+
 test( 'signing out ends the session and leaves nothing of it in storage', async ( { page : curPagObj } ) => { // What: Sign Out Test. Why: Signing out has to end the session for real, and a signed-in device should keep nothing secret in local storage, the sign-in library's own session aside. How: This signs in and syncs, checks local storage holds only the app's keys and the sign-in library's, signs out, and checks the sign-in button is back, the app's account flags are gone, and a reload stays signed out.
 
 
