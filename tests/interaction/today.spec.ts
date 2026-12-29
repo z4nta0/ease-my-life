@@ -510,6 +510,9 @@ test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Gro
 	const renStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => curPicObj.group === 'Renamed Group' ), 'group renamed' ); // What: Renamed State Object. Why: The rename must reach storage. How: This waits for it.
 
 
+	await expect( curPagObj.locator( '[data-element-name-hook~="groNamBut"][aria-label="Rename group Renamed Group"]' ), 'rename button after Enter' ).toBeFocused(); // What: Rename Focus Assertion. Why: The keyboard rename remounts the section, and focus must not fall to the page. How: This checks the new rename button holds it.
+
+
 	expect( renStaObj.pickers.some( ( curPicObj ) => curPicObj.group === oldNamStr && !curPicObj.hidden ), 'no picker left in the old group' ).toBe( false ); // What: Old Group Assertion. Why: Every visible picker moved with the rename. How: This checks no visible picker keeps the old name.
 
 	// #endregion Rename Checks

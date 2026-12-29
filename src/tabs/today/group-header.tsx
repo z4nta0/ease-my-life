@@ -38,7 +38,7 @@ import { useLeaMouFun } from '../../ui/leave-mount.ts';   // What: Use Leave Mou
 
 // #region Components
 
-type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean, groNamStr : string, logOpeBoo? : boolean, merPenObj? : { newStr : string, oldStr : string } | null, onCanMerFun? : () => void, onConMerFun? : () => void, onGriDowFun? : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onRenGroFun? : ( newValStr : string ) => void, onTogLogFun? : () => void, rigSloEle? : React.ReactNode, totCouNum : number, valNamFun? : ( rawValStr : string ) => string | null }; // What: Group-Header-Component Props Type. Why: A group header shows its progress and, in Edit Mode, renames and reorders its group, while the Reminders header gives it a fixed name and an add button of its own. How: This types GroHeaCom's props, with every rename, merge, reorder, and log prop optional, and the fixed-name flag and right slot optional too.
+type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean, groNamStr : string, logOpeBoo? : boolean, merPenObj? : { newStr : string, oldStr : string } | null, onCanMerFun? : () => void, onConMerFun? : () => void, onGriDowFun? : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onRenGroFun? : ( newValStr : string, keyCloBoo : boolean ) => void, onTogLogFun? : () => void, rigSloEle? : React.ReactNode, totCouNum : number, valNamFun? : ( rawValStr : string ) => string | null }; // What: Group-Header-Component Props Type. Why: A group header shows its progress and, in Edit Mode, renames and reorders its group, while the Reminders header gives it a fixed name and an add button of its own. How: This types GroHeaCom's props, with every rename, merge, reorder, and log prop optional, and the fixed-name flag and right slot optional too.
 
 // #region GroHeaCom
 
@@ -228,6 +228,9 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 
+			const keyCloBoo = keyCloRef.current; // What: Key Close Boolean. Why: The rename below has to know whether a key ended the field after the reference is cleared. How: This reads keyCloRef before its reset.
+
+
 			if ( keyCloRef.current ) reqFocFun( namButRef ); // What: Rename Button Focus Request. Why: The focused field unmounts with this close, so focus must move to the rename button that replaces it when Enter or Escape ended it. How: This asks for focus on that button once it mounts, and skips a close that a pointer blur started.
 
 
@@ -236,7 +239,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 
-			if ( chaValBoo ) onRenGroFun!( newValStr! ); // What: Commit Branch. Why: A real, confirmed change needs to actually rename the group. How: This calls onRenGroFun with newValStr. // What: Non-Null Note. Why: GroHeaCom expects onRenGroFun whenever ediModBoo is true, which is when the rename field can open, and a real change comes with its new name. How: The ! tells TypeScript both are set here.
+			if ( chaValBoo ) onRenGroFun!( newValStr!, keyCloBoo ); // What: Commit Branch. Why: A real, confirmed change needs to actually rename the group. How: This calls onRenGroFun with newValStr and keyCloBoo. // What: Non-Null Note. Why: GroHeaCom expects onRenGroFun whenever ediModBoo is true, which is when the rename field can open, and a real change comes with its new name. How: The ! tells TypeScript both are set here.
 
 			else setDraNamStr( groNamStr ); // What: Revert Branch. Why: A cancel, or a no-op commit, should leave the draft matching the real name again for next time. How: This resets draNamStr back to groNamStr.
 

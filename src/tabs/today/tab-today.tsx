@@ -2386,11 +2386,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * @param oldNamStr - Old Name String: The group's current name.
 	 * @param rawNewStr - Raw New String: The typed new name.
 	 *
-	 * @returns This function does not return anything.
+	 * @returns The group's new name when it was renamed straight away, else
+	 *          null when nothing changed or a merge confirm was staged.
 	 *
 	 * @example
 	 * ```ts
-	 * reqRenFun(oldNamStr, rawNewStr) // => void
+	 * reqRenFun(oldNamStr, rawNewStr) // => string | null
 	 * ```
 	 *
 	*/
@@ -2402,13 +2403,29 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const tarNamStr = norGroFun( rawNewStr, othGroArr ); // What: Target Name String. Why: This is the actual normalized candidate name. How: This calls norGroFun with rawNewStr and othGroArr.
 
 
-		if ( !tarNamStr || tarNamStr === oldNamStr ) return; // What: No-Op Guard. Why: An empty or unchanged normalized name has nothing to rename. How: This bails out early when either condition holds.
+		if ( !tarNamStr || tarNamStr === oldNamStr ) return null; // What: No-Op Guard. Why: An empty or unchanged normalized name has nothing to rename. How: This bails out early with null when either condition holds.
 
 
 
-		if ( othGroArr.includes( tarNamStr ) ) setMerProObj( { newStr : tarNamStr, oldStr : oldNamStr } ); // What: Merge Stage Branch. Why: A collision with another real group means this needs confirmation before merging. How: This stages merProObj instead of renaming immediately.
+		if ( othGroArr.includes( tarNamStr ) ) { // What: Merge Stage Branch. Why: A collision with another real group means this needs confirmation before merging. How: This stages merProObj instead of renaming immediately.
 
-		else actStoObj.renGroFun( oldNamStr, tarNamStr ); // What: Direct Rename Branch. Why: No collision means the rename can commit immediately. How: This calls actStoObj.renGroFun with oldNamStr/tarNamStr.
+
+			setMerProObj( { newStr : tarNamStr, oldStr : oldNamStr } ); // What: Merge Stage Call. Why: The prompt shows while a merge is pending. How: This stages both names.
+
+
+
+			return null; // What: Staged Return. Why: Nothing is renamed yet. How: This returns null.
+
+
+		}
+
+
+
+		actStoObj.renGroFun( oldNamStr, tarNamStr ); // What: Direct Rename Call. Why: No collision means the rename can commit immediately. How: This calls actStoObj.renGroFun with oldNamStr/tarNamStr.
+
+
+
+		return tarNamStr; // What: Renamed Name Return. Why: The caller finds the renamed group's section by its new name. How: This returns tarNamStr.
 
 
 	};
@@ -4950,7 +4967,16 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 											} }
 											onGriDowFun={ groDraFun }
-											onRenGroFun={ ( newNamStr ) => reqRenFun( curGroObj.namStr, newNamStr ) }
+											onRenGroFun={ ( newNamStr, keyCloBoo ) => { // What: On Rename Group Function. Why: A direct rename remounts this section under its new name, which drops the header's own focus request. How: This renames the group, then asks for the new section's rename button after a keyboard close.
+
+
+												const dirNamStr = reqRenFun( curGroObj.namStr, newNamStr ); // What: Direct Name String. Why: Only a direct rename remounts the section. How: This reads the new name, or null.
+
+
+												if ( keyCloBoo && dirNamStr ) reqFocFun( () => secEleRef.current[ dirNamStr ]?.querySelector< HTMLElement >( '[data-element-name-hook~="groNamBut"]' ) ?? null ); // What: Renamed Button Focus Request. Why: A keyboard rename must not leave focus on the page, while a pointer blur keeps its own focus. How: This asks for the renamed group's rename button once it mounts.
+
+
+											} }
 											onTogLogFun={ () => togLogFun( curGroObj.namStr ) }
 										/>{ /* What: Group Header Component. Why: Every group needs its own name/rename, count, and progress dashes. How: This is passed curGroObj's own name/counts plus every rename/merge/log handler. */ }
 
