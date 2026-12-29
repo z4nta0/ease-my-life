@@ -4,6 +4,7 @@
 // #region Imports
 
 import cssModObj from './entry-card.module.css'; // What: CSS Module Object. Why: Every Today entry card variant is styled from its own module. How: This maps each class name in entry-card.module.css to its hashed module class.
+import React     from 'react';                   // What: React. Why: The pick card remembers whether its name has been edited. How: This is used for its useState call.
 
 
 import { CheButCom   } from './check-button.tsx';                  // What: Check Button Component. Why: The card's done-toggle checkbox is drawn by the shared check button. How: This is rendered with this module's classes.
@@ -495,6 +496,14 @@ type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : stri
 function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, entRcdObj, isaEdiBoo, isaRmvBoo, isaRolBoo, jusCheStr, onGriDowFun, onPlaTutFun, onRenIteFun, onRerEntFun, onSkiEntFun, onTogDonFun, onTogEdiFun, onUncTutFun, picRcdObj, staAppObj } : EccProTyp ) : React.JSX.Element | null {
 
 
+	const [ hasEdiBoo, setHasEdiBoo ] = React.useState( false ); // What: Had Editing Boolean And Setter. Why: The name fades back in after an edit, but not each time a card mounts. How: This turns true once the row has been edited.
+
+
+
+	if ( isaEdiBoo && !hasEdiBoo ) setHasEdiBoo( true ); // What: Edit Seen Guard. Why: The fade back needs to know an edit happened. How: This records it while rendering, which React applies before painting.
+
+
+
 	const disTipStr = 'This action is disabled for this type of item.'; // What: Disabled Tip String. Why: Every disabled action icon on a day-off or charging row shares the exact same explanation. How: This is passed as the labTexStr of each of those rows' DisActCom actions below.
 
 
@@ -848,7 +857,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 				) : ( // What: Plain Name Branch. Why: Outside editing, the plain non-editable name div belongs here instead. How: This renders the else branch, taken while isaEdiBoo is false.
 
 
-					<div className={ cssModObj.carNamDiv }>{ curIteObj.name }</div> // What: Card Name Div Element. Why: Outside the inline rename field, the item's own name just displays plainly. How: This renders curIteObj's own name.
+					<div className={ hasEdiBoo ? ` ${ cssModObj.carNamDiv }   ${ cssModObj.carNamDivReturning } ` : cssModObj.carNamDiv }>{ curIteObj.name }</div> // What: Card Name Div Element. Why: Outside the inline rename field, the item's own name just displays plainly, fading back in after an edit. How: This renders curIteObj's own name, with the returning modifier once the row has been edited.
 
 
 				) }
