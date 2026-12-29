@@ -909,6 +909,10 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 
 
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Import' } ).evaluate( ( impCurEle : HTMLElement ) => impCurEle.blur() ); // What: Focus Drop Call. Why: "Import" already holds focus from the cancel above, so the check below would pass without any handoff. How: This takes focus off it.
+
+
+
 	await impRowLoc.locator( 'input[type="file"]' ).setInputFiles({ // What: Bad File Choice Call. Why: This is the unreadable file. How: This sets a file of plain words on the row's input.
 
 
@@ -918,6 +922,8 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 
 	});
+
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'That file couldn’t be read as a backup.' ); // What: Failure Announcement Assertion. Why: The file is read in the background, so focus is only checked once the failure is known. How: This waits for the live region's message.
 
 	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Failure Focus Assertion. Why: A failed read has no pair, so focus must stay on a real control. How: This checks the row's own "Import" button holds focus.
 
@@ -1205,8 +1211,6 @@ test( 'the Reminders breakdown pager arrows hand focus to each other at a limit'
 
 } );
 
-// #endregion Module Init
-
 
 
 test( 'skipping the welcome card hands focus to the open tab', async ( { page : curPagObj } ) => { // What: Welcome Skip Focus Test. Why: The skip button unmounts the welcome card, and focus must not fall to the page. How: This presses the skip button from the keyboard on an empty install and checks the main area holds focus.
@@ -1276,5 +1280,7 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 
 
 } );
+
+// #endregion Module Init
 
 
