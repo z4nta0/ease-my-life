@@ -50,7 +50,7 @@
 
 
 }
-.dowChiBut:hover { /* What: Hovered Day-Of-Week Chip Button. Why: A toggle chip should respond to the pointer. How: This darkens its border. */
+.dowChiBut:where( :not( [data-chip-select-active] ) ):hover { /* What: Hovered Day-Of-Week Chip Button. Why: A toggle chip a click can change should respond to the pointer, while the only selected one, which can't be cleared, stays still. How: This darkens its border, :where keeping the lone-chip exclusion from raising the rule's specificity. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -67,7 +67,7 @@
 
 
 }
-.dowChiBut[aria-pressed='true']:hover { /* What: Hovered Pressed Day-Of-Week Chip Button. Why: A chosen control a person can still click should still answer the pointer. How: This darkens its accent a step. */
+.dowChiBut[aria-pressed='true']:where( :not( [data-chip-select-active] ) ):hover { /* What: Hovered Pressed Day-Of-Week Chip Button. Why: A chosen control a person can still click should still answer the pointer. How: This darkens its accent a step, leaving out the only selected chip, which a click can't change. */
 
 
 	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */

@@ -155,6 +155,8 @@ const WdyChiCom = ( { desIdeStr, locDayNum = null, locTipStr = '', onChange, siz
 
 						className={ cssModObj.dowChiBut }
 
+						data-chip-select-active={ ( daySelBoo && value.length === 1 ) || undefined } // What: Chip Select Active Attribute. Why: The only selected day can't be cleared, so it takes no hover look. How: This sets the presence-only attribute on a selected chip that is the sole selection.
+
 						type='button'
 
 						aria-describedby={ desIdeStr }
