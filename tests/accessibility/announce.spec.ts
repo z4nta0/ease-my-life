@@ -258,6 +258,37 @@ test( "a Today group header's merge status and name alert regions are in the pag
 
 
 
+test( 'a confirmed Today group merge is announced and focus lands on the other group\u2019s rename button', async ( { page : curPagObj } ) => { // What: Groups Merged Test. Why: The merged group and its "Merge" button go away, so the result has to be announced and focus must not fall to the page. How: This renames the first group to the second's name in Edit Mode, presses "Merge" from the keyboard, and checks the shared region and the rename button.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The group headers live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
+
+
+	const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ); // What: Name Button Locator. Why: Each group's rename button holds its name. How: This finds them.
+	const othNamStr = ( await namButLoc.nth( 1 ).textContent() )!.trim();           // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name from its rename button. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
+
+
+	await namButLoc.first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename, which stages the merge prompt. How: This presses it.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Merge' } ).press( 'Enter' ); // What: Merge Press Call. Why: This is the confirmed merge under test. How: This presses Enter on "Merge".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Groups merged.' ); // What: Merged Announcement Assertion. Why: A screen-reader user must hear the merge worked. How: This checks the shared region holds the note.
+
+	await expect( namButLoc.filter( { hasText : othNamStr } ) ).toBeFocused(); // What: Rename Focus Assertion. Why: Focus moves to the group the other merged into. How: This checks its rename button holds it.
+
+
+} );
+
+
+
 test( "a Data tab conditional editor's name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Conditional Editor Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the first conditional's row, checks the region, then types another conditional's name and checks the region holds the message.
 
 
