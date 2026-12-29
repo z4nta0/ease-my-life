@@ -134,8 +134,9 @@ test( 'a heatmap day opens its detail', async ( { page : curPagObj } ) => { // W
 
 	await celButLoc.click(); // What: Cell Click Call. Why: A tap selects the day. How: This clicks it.
 
-	await expect( celButLoc, 'cell selected' ).toHaveAttribute( 'data-cell-select-active', 'true' ); // What: Selected Assertion. Why: The tapped day is marked. How: This checks its attribute.
-	await expect( curPagObj.locator( '[class*="detDatSpa"]' ), 'detail date' ).toBeVisible();        // What: Detail Assertion. Why: The panel shows the day's date. How: This checks it's visible.
+	await expect( celButLoc, 'cell selected' ).toHaveAttribute( 'data-cell-select-active', 'true' );                                     // What: Selected Assertion. Why: The tapped day is marked. How: This checks its attribute.
+	await expect( curPagObj.locator( '[class*="detDatSpa"]' ), 'detail date' ).toBeVisible();                                            // What: Detail Assertion. Why: The panel shows the day's date. How: This checks it's visible.
+	await expect( curPagObj.locator( '[class*="hetDetDiv"]' ), 'detail arrives' ).toHaveCSS( 'animation-name', /hetDetDivEnterFadeIn/ ); // What: Detail Motion Assertion. Why: The panel fades in as it arrives. How: This checks its arrival animation.
 
 
 } );

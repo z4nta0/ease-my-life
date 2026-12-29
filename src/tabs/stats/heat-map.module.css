@@ -408,17 +408,75 @@
 
 
 }
+.tapHinPar[data-hint-return-active] { /* What: Returned Tap Hint Paragraph. Why: The hint that comes back as a day is let go should arrive like the detail it replaces. How: This fades it in on the decelerating curve, keying off data-hint-return-active. */
+
+
+	animation : hetDetDivEnterFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Returned Tap Hint Paragraph. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.tapHinPar[data-hint-return-active] { /* What: Still Returned Tap Hint Paragraph. Why: The hint should simply appear. How: This turns its animation off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
 
 
 
 /* #region hetDetDiv */
 
-.hetDetDiv { /* What: Heat Detail Div. Why: A tapped day lists what was picked under the grid. How: This sets it off with a hairline above. */
+.hetDetDiv { /* What: Heat Detail Div. Why: A tapped day lists what was picked under the grid. How: This sets it off with a hairline above and fades it in from slightly below as it arrives. */
 
 
-	border-top  : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	margin-top  : var( --spa-ver-bas );                            /* Spacing Vertical Base ~= 14.572px */
-	padding-top : var( --spa-ver-bas );                            /* Spacing Vertical Base ~= 14.572px */
+	animation   : hetDetDivEnterFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	border-top  : var( --bor-wid-sma ) solid var( --bor-mai-col );                     /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	margin-top  : var( --spa-ver-bas );                                                /* Spacing Vertical Base ~= 14.572px */
+	padding-top : var( --spa-ver-bas );                                                /* Spacing Vertical Base ~= 14.572px */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Heat Detail Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.hetDetDiv { /* What: Still Heat Detail Div. Why: The detail should simply appear. How: This turns its animation off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+@keyframes hetDetDivEnterFadeIn { /* What: Heat Detail Div Enter Fade In Keyframes. Why: A short rise reads as the day's detail arriving. How: This fades it in from slightly below. */
+
+
+	from {
+
+
+		opacity   : 0;
+		transform : translateY( var( --spa-ver-m05 ) ); /* Spacing Vertical Base Minus 5 ~= 3.572px */
+
+
+	}
+
+	to {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
 
 
 }

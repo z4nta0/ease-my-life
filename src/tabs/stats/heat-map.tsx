@@ -207,6 +207,13 @@ type HmcProTyp = { actDayNum : number, actYeaNum : number | null, datYeaArr : nu
 function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, heaSelStr, isaRemBoo, onSelDayFun, onYeaJumFun, ranInsStr, ranKicStr, scoValStr, yeaPagBoo } : HmcProTyp ) : React.JSX.Element {
 
 
+	const [ hasSelBoo, setHasSelBoo ] = React.useState( false ); // What: Has Selected Boolean And Setter. Why: The hint arrives with motion only once it comes back after a day was shown, not as the card first draws. How: This turns true the first time a selected day renders.
+
+
+	React.useEffect( () => { if ( heaSelStr ) setHasSelBoo( true ); }, [ heaSelStr ] ); // What: Selection Seen Effect. Why: The returning hint needs to know a detail panel was shown before it. How: This records that a day was selected. // What: Effect Dependency Array. Why: This effect only needs to re-run when the selection changes. How: heaSelStr is read directly inside the effect.
+
+
+
 	return (
 
 
@@ -377,7 +384,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 						const selDayObj = heaSelStr && heaDayArr.find( ( dayCurObj ) => dayCurObj.datStr === heaSelStr ); // What: Selected Day Object. Why: The detail panel below needs the actual aggregate entry for whichever day is selected, not just its date string. How: This finds the matching entry in heaDayArr, or stays falsy when nothing is selected.
 
 
-						if ( !selDayObj ) return <p className={ cssModObj.tapHinPar }>Tap a day to see what was { isaRemBoo ? 'completed' : 'picked' }.</p>; // What: No Selection Guard. Why: With nothing tapped yet, a plain hint replaces the detail panel entirely. How: This returns the hint paragraph, which says "completed" or "picked" by scope, and skips the rest of this IIFE.
+						if ( !selDayObj ) return <p className={ cssModObj.tapHinPar } data-hint-return-active={ hasSelBoo || undefined }>Tap a day to see what was { isaRemBoo ? 'completed' : 'picked' }.</p>; // What: No Selection Guard. Why: With nothing tapped yet, a plain hint replaces the detail panel entirely. How: This returns the hint paragraph, which says "completed" or "picked" by scope, marked to arrive once a day has been shown before, and skips the rest of this IIFE.
 
 
 
@@ -389,7 +396,11 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 						return (
 
 
-							<div className={ cssModObj.hetDetDiv }>{ /* What: Heat Detail Div Element. Why: The tapped day's own header and item list are grouped together. How: This wraps the detail header and either the item list or an empty message. */ }
+							<div
+								key={ selDayObj.datStr } // What: Detail Key. Why: Each day's detail should arrive on its own, replaying the fade in. How: A new date remounts the panel.
+
+								className={ cssModObj.hetDetDiv }
+							>{ /* What: Heat Detail Div Element. Why: The tapped day's own header and item list are grouped together. How: This wraps the detail header and either the item list or an empty message. */ }
 
 
 								<div className={ cssModObj.detHeaDiv }>{ /* What: Detail Header Div Element. Why: The selected day's own label and done-count sit together in one row. How: This wraps the date span and the count span. */ }
