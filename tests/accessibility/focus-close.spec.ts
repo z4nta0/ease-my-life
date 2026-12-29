@@ -3,28 +3,31 @@
 
 // #region Imports
 
-import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
-import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
-import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
-import { ENT_CAR_STR } from '../support/today.ts';  // What: Entry Card String. Why: The Today item checks open an editor from an entry card. How: This is the selector for an ordinary item's card.
-import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on where focus lands and on what the page shows. How: This asserts on what each check reads.
-import { fakInsFun   } from '../support/app.ts';    // What: Fake Install Function. Why: The install check needs the browser's install offer faked. How: This fires the install event with an outcome.
-import { fakPerFun   } from '../support/app.ts';    // What: Fake Persistence Function. Why: The protect check needs the browser's persistence request faked. How: This registers a fake that answers the request.
-import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
-import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
-import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: The conditional checks work inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
-import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
-import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
-import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Today and help checks need the app loaded with data. How: This loads the backup and opens the app.
-import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
-import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
-import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
-import { opeTabFun   } from '../support/app.ts';    // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
-import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
-import { SCA_WID_ARR } from '../support/app.ts';    // What: Scan Width Array. Why: Edit Mode's buttons are checked at a phone and a desktop width, where a different opener shows. How: This lists the two widths.
-import { sizPagFun   } from '../support/app.ts';    // What: Size Page Function. Why: Each width is set before the app loads. How: This sizes the viewport.
-import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
-import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
+import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { ALL_STA_ARR } from '../support/states.ts';  // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
+import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: The Today item checks open an editor from an entry card. How: This is the selector for an ordinary item's card.
+import { expect      } from '@playwright/test';      // What: Expect. Why: Each check asserts on where focus lands and on what the page shows. How: This asserts on what each check reads.
+import { fakInsFun   } from '../support/app.ts';     // What: Fake Install Function. Why: The install check needs the browser's install offer faked. How: This fires the install event with an outcome.
+import { fakPerFun   } from '../support/app.ts';     // What: Fake Persistence Function. Why: The protect check needs the browser's persistence request faked. How: This registers a fake that answers the request.
+import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
+import { neiRemFun   } from '../support/app.ts';     // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
+import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: The conditional checks work inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
+import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
+import { opeCasFun   } from '../support/app.ts';     // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
+import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: The Today and help checks need the app loaded with data. How: This loads the backup and opens the app.
+import { opeImpFun   } from '../support/states.ts';  // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
+import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
+import { opeStaFun   } from '../support/states.ts';  // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
+import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
+import { picCarFun   } from '../support/app.ts';     // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
+import { reaFixFun   } from '../support/fixture.ts'; // What: Read Fixture Function. Why: The year arrow check writes an earlier year into the backup. How: This reads the backup.
+import { SCA_WID_ARR } from '../support/app.ts';     // What: Scan Width Array. Why: Edit Mode's buttons are checked at a phone and a desktop width, where a different opener shows. How: This lists the two widths.
+import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: The year arrow check switches tabs on its own state. How: This switches to it.
+import { sizPagFun   } from '../support/app.ts';     // What: Size Page Function. Why: Each width is set before the app loads. How: This sizes the viewport.
+import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
+import { test        } from '@playwright/test';      // What: Test. Why: Each check is its own test. How: This declares them.
+import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: The year arrow check starts from its own state. How: This writes it.
 
 
 import type { Locator } from '@playwright/test'; // What: Locator. Why: The round trip reads the footer's two buttons. How: This types its locator parameters.
@@ -1030,6 +1033,45 @@ test( 'the days stepper hands focus to its other button at a limit', async ( { p
 
 	await expect( fewButLoc ).toBeDisabled();                                                     // What: Floor Assertion. Why: The button disables itself at the floor. How: This checks it is disabled.
 	await expect( conSecLoc.getByRole( 'button', { name : 'More days' } ).first() ).toBeFocused(); // What: More Focus Assertion. Why: The disabled button left the Tab order, so focus lands on the other stepper button. How: This checks "More days" holds it.
+
+
+} );
+
+
+
+test( 'the heat map year arrows hand focus to each other at a limit', async ( { page : curPagObj } ) => { // What: Year Arrow Limit Test. Why: A press that reaches the first or last year disables the focused arrow, and focus must not fall to the page. How: This adds an earlier year's row to the backup, opens the Stats tab, whose default range is all time, pages back and forward from the keyboard, and checks focus lands on the other arrow each time.
+
+
+	const staAppObj = reaFixFun(); // What: State App Object. Why: The pager shows only when the history spans more than one year. How: This reads the backup.
+
+
+	staAppObj.pickLog.unshift( { ...staAppObj.pickLog[ staAppObj.pickLog.length - 1 ], date : '2024-03-01' } ); // What: Old Row Add. Why: An earlier year's row makes the pager show whatever the backup holds. How: This copies the newest row onto an early date.
+
+	await wriStaFun( curPagObj, staAppObj ); // What: State Load Call. Why: The app boots on the written state. How: This writes it into storage.
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The app reads the state at launch. How: This opens it.
+
+	await selTabFun( curPagObj, 'stats' ); // What: Stats Tab Switch Call. Why: The year arrows live there. How: This switches to the Stats tab.
+
+	const preButLoc = curPagObj.getByRole( 'button', { name : 'Previous year' } ); // What: Previous Button Locator. Why: This arrow is pressed first. How: This finds it by name.
+	const nexButLoc = curPagObj.getByRole( 'button', { name : 'Next year' } );     // What: Next Button Locator. Why: This arrow takes focus, then is pressed. How: This finds it by name.
+
+
+	await preButLoc.focus(); // What: Previous Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+
+
+	for ( let yeaIndNum = 0; yeaIndNum < 9 && await preButLoc.isEnabled(); yeaIndNum++ ) await curPagObj.keyboard.press( 'Enter' ); // What: Back Press Loop. Why: The press that reaches the first year is the one under test. How: This presses Enter until the arrow disables itself.
+
+
+	await expect( preButLoc ).toBeDisabled(); // What: First Year Assertion. Why: The arrow disables itself on the first year. How: This checks it is disabled.
+	await expect( nexButLoc ).toBeFocused();  // What: Next Focus Assertion. Why: The other arrow takes over. How: This checks "Next year" holds focus.
+
+
+	for ( let yeaIndNum = 0; yeaIndNum < 9 && await nexButLoc.isEnabled(); yeaIndNum++ ) await curPagObj.keyboard.press( 'Enter' ); // What: Forward Press Loop. Why: The press back to the latest year is checked too. How: This presses Enter until "Next year" disables itself.
+
+
+	await expect( nexButLoc ).toBeDisabled(); // What: Latest Year Assertion. Why: The arrow disables itself on the latest year. How: This checks it is disabled.
+	await expect( preButLoc ).toBeFocused();  // What: Previous Focus Assertion. Why: The other arrow takes over. How: This checks "Previous year" holds focus.
 
 
 } );

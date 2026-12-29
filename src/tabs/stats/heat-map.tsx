@@ -7,7 +7,8 @@ import cssModObj from './heat-map.module.css'; // What: CSS Module Object. Why: 
 import React     from 'react';                 // What: React. Why: The heatmap's grid and detail branch are grouped under React's own fragment. How: This is used directly (React.Fragment) instead of importing individual named exports.
 
 
-import { CarSurCom } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The heatmap card shares the same card chrome as every other stat card. How: This wraps the whole heatmap card.
+import { CarSurCom    } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The heatmap card shares the same card chrome as every other stat card. How: This wraps the whole heatmap card.
+import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A year arrow that disables itself must hand focus on. How: This is called once in HeaMapCom.
 
 // #endregion Imports
 
@@ -213,6 +214,12 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 	React.useEffect( () => { if ( heaSelStr ) setHasSelBoo( true ); }, [ heaSelStr ] ); // What: Selection Seen Effect. Why: The returning hint needs to know a detail panel was shown before it. How: This records that a day was selected. // What: Effect Dependency Array. Why: This effect only needs to re-run when the selection changes. How: heaSelStr is read directly inside the effect.
 
 
+	const preButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Previous Button Reference. Why: "Next year" disables itself on the latest year, so focus needs this other arrow to move to. How: This is attached to the "Previous year" button below.
+	const nexButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Next Button Reference. Why: "Previous year" disables itself on the earliest year, so focus needs this other arrow to move to. How: This is attached to the "Next year" button below.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The other arrow only becomes usable after the render the press causes. How: This focuses the requested arrow once it is ready.
+
+
 
 	return (
 
@@ -248,6 +255,8 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 
 						<button
+							ref={ preButRef }
+
 							className={ cssModObj.yeaArrBut }
 
 							disabled={ yeaIndNum <= 0 }
@@ -255,12 +264,24 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 							aria-label='Previous year'
 
-							onClick={ () => onYeaJumFun( datYeaArr[ yeaIndNum - 1 ], 'prev' ) }
+							onClick={ () => { // What: On Click. Why: The press that reaches the earliest year disables this arrow. How: This hands focus to "Next year" then, and pages back one year.
+
+
+								if ( yeaIndNum - 1 <= 0 ) reqFocFun( nexButRef ); // What: First Year Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This asks for focus on the "Next year" arrow.
+
+
+
+								onYeaJumFun( datYeaArr[ yeaIndNum - 1 ], 'prev' ); // What: Year Jump Call. Why: The parent owns the shown year. How: This reports the previous year and the slide direction.
+
+
+							} }
 						>‹</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page back one calendar year. How: This is disabled on the earliest year and otherwise pages to the previous entry in datYeaArr. */ }
 
 						<span className={ cssModObj.hetYeaSpa }>{ actYeaNum }</span>{ /* What: Heat Year Span Element. Why: The pager needs its own visible label naming the active year. How: This renders actYeaNum. */ }
 
 						<button
+							ref={ nexButRef }
+
 							className={ cssModObj.yeaArrBut }
 
 							disabled={ yeaIndNum >= datYeaArr.length - 1 }
@@ -268,7 +289,17 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 							aria-label='Next year'
 
-							onClick={ () => onYeaJumFun( datYeaArr[ yeaIndNum + 1 ], 'next' ) }
+							onClick={ () => { // What: On Click. Why: The press that reaches the latest year disables this arrow. How: This hands focus to "Previous year" then, and pages forward one year.
+
+
+								if ( yeaIndNum + 1 >= datYeaArr.length - 1 ) reqFocFun( preButRef ); // What: Latest Year Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This asks for focus on the "Previous year" arrow.
+
+
+
+								onYeaJumFun( datYeaArr[ yeaIndNum + 1 ], 'next' ); // What: Year Jump Call. Why: The parent owns the shown year. How: This reports the next year and the slide direction.
+
+
+							} }
 						>›</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page forward one calendar year. How: This is disabled on the latest year and otherwise pages to the next entry in datYeaArr. */ }
 
 
