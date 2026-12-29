@@ -854,14 +854,14 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-		const focMovFun = ( focEveObj : FocusEvent ) => { // What: Focus Move Function. Why: An open tip doesn't hold focus, so Tab could move on to a control the tip covers. How: This closes the tip when focus lands anywhere but its own open badge.
+		const focMovFun = ( focEveObj : FocusEvent ) => { // What: Focus Move Function. Why: An open tip doesn't hold focus, so Tab could move on to a control the tip covers. How: This closes the tip when focus lands anywhere but its own open badge or the tip itself.
 
 
 			if ( opeIdeStr == null || !( focEveObj.target instanceof Element ) ) return; // What: Nothing Open Guard. Why: With no tip open, or focus landing on no element, there's nothing to close. How: This returns early.
 
 
 
-			if ( !focEveObj.target.closest( '[data-badge-open-active]' ) ) setOpeIdeStr( null ); // What: Tip Close Call. Why: Focus has moved past the open tip's badge. How: This clears opeIdeStr unless focus landed on that badge.
+			if ( !focEveObj.target.closest( '[data-badge-open-active], [data-element-name-hook~="helTipDiv"]' ) ) setOpeIdeStr( null ); // What: Tip Close Call. Why: Focus has moved past the open tip and its badge. How: This clears opeIdeStr unless focus landed on that badge or in the tip, which a scrolling tip can take.
 
 
 		};

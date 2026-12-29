@@ -461,3 +461,24 @@ test( 'a closed rail drawer holds no Tab stops, and choosing a tab in it moves f
 } );
 
 
+
+test( 'focus moving into an open help tip keeps it open', async ( { page : curPagObj } ) => { // What: Help Tip Focus Test. Why: A scrolling tip can take focus, which must not count as moving past it. How: This opens a tip, focuses the tip itself, and checks it stays.
+
+
+	const tipLoc = curPagObj.locator( '[data-element-name-hook~="helTipDiv"]' ); // What: Tip Locator. Why: The open tip is the control under test. How: This finds it.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click Call. Why: Tips only open in help mode. How: This turns help mode on.
+	await curPagObj.locator( '[data-element-name-hook~="helBadBut"]' ).first().click(); // What: Badge Click Call. Why: A badge opens its tip. How: This presses the first one.
+
+	await expect( tipLoc, 'open tip' ).toBeVisible(); // What: Tip Open Assertion. Why: The focus move needs a tip to land in. How: This checks the tip shows.
+
+	await tipLoc.evaluate( ( tipCurEle : HTMLElement ) => { tipCurEle.tabIndex = 0; tipCurEle.focus(); } ); // What: Tip Focus Call. Why: A tip that scrolls is focusable in some browsers, so the test makes this one focusable the same way. How: This gives the tip a Tab stop and focuses it.
+
+	await expect( tipLoc, 'tip after it takes focus' ).toBeFocused();                                            // What: Tip Focused Assertion. Why: The focus move must have happened. How: This checks the tip holds focus.
+	await expect( curPagObj.locator( '[data-badge-open-active]' ), 'badge still marked open' ).toHaveCount( 1 ); // What: Tip Kept Assertion. Why: Focus inside the tip is not focus past it. How: This checks the badge still reads open.
+
+
+} );
+
+
