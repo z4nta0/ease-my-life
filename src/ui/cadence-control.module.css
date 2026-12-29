@@ -175,6 +175,13 @@
 
 
 }
+.fieRowDiv--swap { /* What: Field Row Div Swap. Why: Picking "Date" or "Weekday" swaps the selects, which should ease in rather than snap. How: This fades the row in each time it mounts. */
+
+
+	animation : global( subtitleChangeFadeIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
 @container appRooDiv ( max-width : 440px ) { /* What: Narrow Field Row Div. Why: On an iPhone SE-width screen the yearly nth-weekday row's three selects clip at the normal gap. How: This applies only when the app container is 440px wide or less. */
 
 
@@ -182,6 +189,19 @@
 
 
 		gap : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
+
+
+	}
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Field Row Div. Why: Someone who asked for less motion shouldn't see the row fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.fieRowDiv--swap { /* What: Still Field Row Div Swap. Why: The new selects should simply appear. How: This turns the fade off. */
+
+
+		animation : none;
 
 
 	}

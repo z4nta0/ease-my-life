@@ -562,7 +562,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 							{ norCadObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The monthly detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday selects while norCadObj.dateMode is 'nthWeekday', the plain day-of-month select otherwise.
 
 
-								<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: The ordinal and weekday selects read best inline with their own leading word. How: This wraps the "On the" span and the 2 selects below. */ }
+								<div
+									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+								>{ /* What: Field Row Div Element. Why: The ordinal and weekday selects read best inline with their own leading word. How: This wraps the "On the" span and the 2 selects below. */ }
 
 
 									<span>On the</span>{ /* What: On The Span Element. Why: This is the inline control's own leading words. How: This renders the literal text "On the". */ }
@@ -578,7 +582,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 							) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain day-of-month select instead. How: This renders the else branch, taken while norCadObj.dateMode isn't 'nthWeekday'.
 
 
-								<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: The anchor-day-of-month select reads best inline with its own leading word. How: This wraps the "On the" span and the day-of-month select below. */ }
+								<div
+									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+								>{ /* What: Field Row Div Element. Why: The anchor-day-of-month select reads best inline with its own leading word. How: This wraps the "On the" span and the day-of-month select below. */ }
 
 
 									<span>On the</span>{ /* What: On The Span Element. Why: This is the inline control's own leading words. How: This renders the literal text "On the". */ }
@@ -640,7 +648,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 							{ norCadObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The yearly detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while norCadObj.dateMode is 'nthWeekday', the plain month-plus-day selects otherwise.
 
 
-								<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: The ordinal, weekday, and month selects read best inline together. How: This wraps all 3 selects below. */ }
+								<div
+									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+								>{ /* What: Field Row Div Element. Why: The ordinal, weekday, and month selects read best inline together. How: This wraps all 3 selects below. */ }
 
 
 									{ nthSelEle }
@@ -660,7 +672,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 							) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while norCadObj.dateMode isn't 'nthWeekday'.
 
 
-								<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: The anchor-month and anchor-day selects read best inline with their own leading word. How: This wraps the "Every" span and the 2 selects below. */ }
+								<div
+									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+								>{ /* What: Field Row Div Element. Why: The anchor-month and anchor-day selects read best inline with their own leading word. How: This wraps the "Every" span and the 2 selects below. */ }
 
 
 									<span>Every</span>{ /* What: Every Span Element. Why: This is the inline control's own leading word. How: This renders the literal text "Every". */ }

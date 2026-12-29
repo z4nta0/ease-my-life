@@ -1317,7 +1317,11 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
-						<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: Both date modes read their select together with the "On the" label as one sentence. How: This wraps the "On the" label and whichever select the date mode picks below. */ }
+						<div
+							key={ tasRcdObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+							className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+						>{ /* What: Field Row Div Element. Why: Both date modes read their select together with the "On the" label as one sentence. How: This wraps the "On the" label and whichever select the date mode picks below. */ }
 
 
 							<span>On the</span>{ /* What: On-The Span Element. Why: This is the inline row's own leading words. How: This renders the literal text "On the". */ }
@@ -1422,7 +1426,11 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						{ tasRcdObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The annual detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while tasRcdObj.dateMode is 'nthWeekday', the plain month-plus-day selects otherwise.
 
 
-							<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: This mode needs 3 selects (ordinal, weekday, month) read together as one sentence. How: This wraps the ordinal and weekday selects, the "of" word, and the month select below. */ }
+							<div
+								key={ tasRcdObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+								className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+							>{ /* What: Field Row Div Element. Why: This mode needs 3 selects (ordinal, weekday, month) read together as one sentence. How: This wraps the ordinal and weekday selects, the "of" word, and the month select below. */ }
 
 
 								{ nthSelEle }
@@ -1442,7 +1450,11 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while tasRcdObj.dateMode isn't 'nthWeekday'.
 
 
-							<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: The default mode needs a month select and a day select read together. How: This wraps both selects below. */ }
+							<div
+								key={ tasRcdObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+								className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+							>{ /* What: Field Row Div Element. Why: The default mode needs a month select and a day select read together. How: This wraps both selects below. */ }
 
 
 								{ monSelEle }
