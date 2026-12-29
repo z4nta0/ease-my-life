@@ -1006,6 +1006,34 @@ test( 'closing Edit Mode from its banner or footer buttons hands focus to the Ed
 
 } );
 
+
+
+test( 'the days stepper hands focus to its other button at a limit', async ( { page : curPagObj } ) => { // What: Days Stepper Limit Test. Why: A press that reaches a limit disables the focused "Fewer days" or "More days", and focus must not fall to the page. How: This lowers a new conditional's soonest day count to its floor from the keyboard and checks "More days" holds focus.
+
+
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click();                         // What: Add Click Call. Why: A new conditional starts from the add button. How: This opens a new row.
+	await conSecLoc.locator( '[class*="modNamSpa"]' ).getByText( 'Ease Up', { exact : true } ).click(); // What: Mode Choice Call. Why: Only the ease modes have the day steppers. How: This picks "Ease Up".
+
+
+	const fewButLoc = conSecLoc.getByRole( 'button', { name : 'Fewer days' } ).first(); // What: Fewer Button Locator. Why: The presses go through this button. How: This finds the first stepper's "Fewer days".
+
+
+	await fewButLoc.focus(); // What: Fewer Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+
+
+	for ( let preIndNum = 0; preIndNum < 99 && await fewButLoc.isEnabled(); preIndNum++ ) await curPagObj.keyboard.press( 'Enter' ); // What: Lower Press Loop. Why: The press that reaches the floor is the one under test. How: This presses Enter until the button disables itself.
+
+
+
+	await expect( fewButLoc ).toBeDisabled();                                                     // What: Floor Assertion. Why: The button disables itself at the floor. How: This checks it is disabled.
+	await expect( conSecLoc.getByRole( 'button', { name : 'More days' } ).first() ).toBeFocused(); // What: More Focus Assertion. Why: The disabled button left the Tab order, so focus lands on the other stepper button. How: This checks "More days" holds it.
+
+
+} );
+
 // #endregion Module Init
 
 

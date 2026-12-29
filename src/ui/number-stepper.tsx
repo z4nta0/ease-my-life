@@ -6,6 +6,9 @@
 import cssModObj from './number-stepper.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in number-stepper.module.css to its hashed module class.
 import React     from 'react';                       // What: React. Why: NumSteCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
+
+import { useFocHanFun } from './focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A button that disables itself at a limit must hand focus on. How: This is called once in NumSteCom.
+
 // #endregion Imports
 
 
@@ -66,6 +69,11 @@ type NscProTyp = { ariLabStr : string, maxValNum? : number, minValNum? : number,
 function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, value } : NscProTyp ) : React.JSX.Element {
 
 
+	const fewButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Fewer Button Reference. Why: The "More days" button disables itself at the ceiling, so focus needs this other button to move to. How: This is attached to the "Fewer days" button below.
+	const morButRef = React.useRef< HTMLButtonElement | null >( null ); // What: More Button Reference. Why: The "Fewer days" button disables itself at the floor, so focus needs this other button to move to. How: This is attached to the "More days" button below.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The other button only becomes usable after the render the press causes. How: This focuses the requested button once it is ready.
+
 	const [ texValStr, setTexValStr ] = React.useState( String( value ) ); // What: Text Value String And Setter. Why: The value must be typeable as free text, not just steppable, so a separate string buffer is needed alongside the real numeric value. How: This starts mirroring the initial value and is kept in sync by the effect below and overwritten locally while the user types.
 
 
@@ -106,13 +114,28 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 
 
 			<button
+				ref={ fewButRef }
+
 				className={ cssModObj.numSteBut }
 
 				disabled={ value <= minValNum }
 
 				aria-label='Fewer days'
 
-				onClick={ () => onSetValFun( Math.max( minValNum, value - 1 ) ) } // What: On Click. Why: The stepper must never go below its minimum. How: This sets the value one lower, clamped at minValNum.
+				onClick={ () => { // What: On Click. Why: The stepper must never go below its minimum, and the press that reaches it disables this button. How: This hands focus to "More days" when the new value is the floor, then sets the value one lower, clamped at minValNum.
+
+
+					const nexValNum = Math.max( minValNum, value - 1 ); // What: Next Value Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers value by 1, clamped at minValNum.
+
+
+					if ( nexValNum <= minValNum ) reqFocFun( morButRef ); // What: Floor Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This asks for focus on the "More days" button, the nearest one still usable.
+
+
+
+					onSetValFun( nexValNum ); // What: On Set Value Call. Why: The parent owns the real persisted value. How: This hands the lowered value up.
+
+
+				} }
 			>−</button>{ /* What: Number Stepper Button Element. Why: This is the "−" side of the stepper. How: This is disabled once value reaches minValNum, otherwise steps it down by 1 on click. */ }
 
 			<input
@@ -132,13 +155,28 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 			/>{ /* What: Number Stepper Input Element. Why: This lets the value be typed directly, handy for big jumps the +/- buttons make tedious. How: This mirrors texValStr, strips non-digit characters as the user types, selects-all on focus, commits on blur, and commits early on Enter. */ }
 
 			<button
+				ref={ morButRef }
+
 				className={ cssModObj.numSteBut }
 
 				disabled={ value >= maxValNum }
 
 				aria-label='More days'
 
-				onClick={ () => onSetValFun( Math.min( maxValNum, value + 1 ) ) } // What: On Click. Why: The stepper must never go above its maximum. How: This sets the value one higher, clamped at maxValNum.
+				onClick={ () => { // What: On Click. Why: The stepper must never go above its maximum, and the press that reaches it disables this button. How: This hands focus to "Fewer days" when the new value is the ceiling, then sets the value one higher, clamped at maxValNum.
+
+
+					const nexValNum = Math.min( maxValNum, value + 1 ); // What: Next Value Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises value by 1, clamped at maxValNum.
+
+
+					if ( nexValNum >= maxValNum ) reqFocFun( fewButRef ); // What: Ceiling Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This asks for focus on the "Fewer days" button, the nearest one still usable.
+
+
+
+					onSetValFun( nexValNum ); // What: On Set Value Call. Why: The parent owns the real persisted value. How: This hands the raised value up.
+
+
+				} }
 			>+</button>{ /* What: Number Stepper Button Element. Why: This is the "+" side of the stepper. How: This is disabled once value reaches maxValNum, otherwise steps it up by 1 on click. */ }
 
 
