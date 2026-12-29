@@ -767,6 +767,53 @@ test( "a deleted item in the picker form's pool is announced through the shared 
 
 
 
+test( 'a settled pick\u2019s "Send to Today" is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Pick Sent Test. Why: The sent confirmation is only drawn on the stage, so the result has to be announced. How: This runs a pick, sends it from the keyboard, and checks the shared region and the focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	const oneButLoc = curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ); // What: One Button Locator. Why: A run starts from it and focus returns to it. How: This finds "Pick One".
+	const senButLoc = curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ); // What: Send Button Locator. Why: A settled pick is sent with it. How: This finds "Send to Today".
+
+
+	await oneButLoc.press( 'Enter' ); // What: Pick Press Call. Why: A keyboard user runs the picker. How: This presses Enter on it.
+
+	await expect( senButLoc ).toBeFocused( { timeout : 15000 } ); // What: Settled Focus Assertion. Why: The send is offered once the run settles. How: This waits for "Send to Today" to hold focus.
+
+	await senButLoc.press( 'Enter' ); // What: Send Press Call. Why: This is the send under test. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Added to Today.' ); // What: Added Announcement Assertion. Why: A screen-reader user must hear the send worked. How: This checks the shared region holds the note.
+	await expect( oneButLoc ).toBeFocused( { timeout : 15000 } );                     // What: Sent Focus Assertion. Why: "Pick One" returns after the sent phase. How: This waits for it to hold focus.
+
+
+} );
+
+
+
+test( 'a pool row\u2019s "Send to Today" is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Row Sent Test. Why: A sent row only swaps its button for a checkmark, so the result has to be announced. How: This sends a pool item from the keyboard and checks the shared region and the focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pool lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	const senRowLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] button[aria-label^="Send "]' ).first(); // What: Send Row Locator. Why: The send works on a pool item not yet on Today. How: This finds the first one.
+	const senLabStr = ( await senRowLoc.getAttribute( 'aria-label' ) )!;                                                // What: Send Label String. Why: The row's "Edit" is named after the same item. How: This reads the button's name. // What: Non-Null Note. Why: The locator only matches buttons that carry it. How: The ! tells TypeScript it is set.
+	const iteNamStr = senLabStr.slice( 'Send '.length, -' to Today'.length );                                           // What: Item Name String. Why: The "Edit" button is found by the name. How: This cuts the item's name out.
+
+
+	await senRowLoc.press( 'Enter' ); // What: Row Send Press Call. Why: This is the send under test. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Added to Today.' );                              // What: Added Announcement Assertion. Why: A screen-reader user must hear the send worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : `Edit ${ iteNamStr }` } ) ).toBeFocused(); // What: Edit Focus Assertion. Why: The sent button left. How: This checks the row's "Edit" holds focus.
+
+
+} );
+
+
+
 test( 'a saved Today item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Today Item Saved Test. Why: "Save" closes the card's item editor with the focused button, so the result has to be announced. How: This opens the first editable card's item editor and presses its "Save", then checks the shared region.
 
 

@@ -8,7 +8,7 @@ import React     from 'react';                    // What: React. Why: PicVieCom
 
 
 import { aniEndFun    } from './pool-row-parts.tsx';         // What: Animation End Function. Why: A pool row's slide-in and removal both finish on its own animation end. How: This is called from the row's animation end handler with the insert and removal state.
-import { annStaFun    } from '../../ui/announce.ts';         // What: Announce Status Function. Why: A saved edit needs to tell screen reader users the form's result. How: This is called once the edit saves.
+import { annStaFun    } from '../../ui/announce.ts';         // What: Announce Status Function. Why: A saved edit or a sent item needs to tell screen reader users the result. How: This is called once the edit saves or the item is sent.
 import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { EdiDelCom    } from './pool-row-parts.tsx';         // What: Edit Delete Component. Why: A pool row's edit and delete buttons are the same markup in the picker view and in the create form. How: This renders the row's edit button and its delete control, passed this module's classes.
@@ -415,9 +415,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * Sends one pool item straight to Today with the same consequence as a
 	 * natural pick: it runs the pick engine forced onto this exact item,
 	 * stages the identical pending drift, weight, and pick-count change on a
-	 * new Today entry through addEntFun, and flags the row for its Sent
-	 * confirmation. Ease-down replaces the picker's single Today entry, while
-	 * every other mode adds one.
+	 * new Today entry through addEntFun, announces the send, and flags the row
+	 * for its Sent confirmation. Ease-down replaces the picker's single Today
+	 * entry, while every other mode adds one.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -444,6 +444,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 		addPieFun( senResObj, senResObj.picObj.id ); // What: Add Today Entry Call. Why: This is the actual commit that lands the forced pick as a real Today entry, staged exactly like a natural pick. How: This passes the forced pick's result and its own ID to addPieFun.
+
+		annStaFun( 'Added to Today.' ); // What: Row Added Announce Call. Why: A screen-reader user needs to hear that the send worked, since focus moves off the sent button. How: This announces a fixed confirmation.
 
 		setSenIdeStr( iteIdeStr ); // What: Sent Row Flag Call. Why: The exact row just sent needs its own brief confirmation state. How: This writes iteIdeStr into senIdeStr.
 
@@ -992,8 +994,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * @summary
 	 * Confirms the settled pick. Unless the Pickers page tour is intercepting
 	 * this exact step, it adds the Today entry with the pick's staged pending
-	 * change through addEntFun; either way it shows the "Sent!" confirmation,
-	 * then resets the view to idle 1,500ms later.
+	 * change through addEntFun; either way it announces "Added to Today." and
+	 * shows the "Sent!" confirmation, then resets the view to idle 1,500ms
+	 * later.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1021,6 +1024,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		if ( !intSenBoo ) addPieFun( picResObj, picResObj.picObj.id ); // What: Real Commit Guard. Why: The Pickers page tour's own "Add to Todo List" step wants the "Sent!" animation to play without a real entry landing on Today, see intSenBoo's own comment above. How: This skips the real store commit only during that exact tour step, otherwise landing the settled pick as a real Today entry.
 
 
+
+		annStaFun( 'Added to Today.' ); // What: Pick Added Announce Call. Why: A screen-reader user needs to hear the confirmation, which the stage only shows. How: This announces a fixed confirmation.
 
 		setRunPhaStr( 'sent' ); // What: Sent Phase Call. Why: The stage and button both need to show their own "sent" confirmation state. How: This writes 'sent' into runPhaStr. // What: Confirmation Beat Note. Why: The stage swaps to an "Added to Today" checkmark and the button morphs to "Sent!", then the picker resets to idle so it's ready for the next pick. How: The setRunPhaStr( 'sent' ) call on this line drives that swap; the timeout below resets everything 1,500ms later.
 
