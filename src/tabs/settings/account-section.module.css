@@ -35,13 +35,14 @@
 .setRowDiv,
 .accFinFor,
 .accLinFor,
-.accPasFor { /* What: Settings Rows. Why: Each account row puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, and keeps the buttons from shrinking or wrapping. */
+.accPasFor { /* What: Settings Rows. Why: Each account row puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, keeps the buttons from shrinking or wrapping, and fades in a row that arrives. */
 
 
 	--but-bas-fle : 0 0 auto; /* What: Button Base Flex. Why: A row's button should keep its size. How: ButBasCom reads this for its own flex. */
 	--but-bas-whi : nowrap;   /* What: Button Base White Space. Why: A row's button label should stay on one line. How: ButBasCom reads this for its own white-space. */
 
 	align-items     : center;
+	animation       : global( subtitleChangeFadeIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	border-bottom   : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	display         : flex;
 	gap             : var( --spa-hor-bas );                            /* Spacing Horizontal Base ~= 14.572px */
@@ -97,6 +98,23 @@
 
 
 }
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Rows. Why: Someone who asked for less motion shouldn't see the rows fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.setRowDiv,
+	.accFinFor,
+	.accLinFor,
+	.accPasFor { /* What: Still Settings Rows. Why: An arriving row should simply appear. How: This turns the fade off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
 
 
 /* #region setInfDiv */
