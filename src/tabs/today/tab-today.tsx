@@ -21,6 +21,7 @@ import { durMilFun    } from '../../utils/rhythm.ts';               // What: Dur
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: Several onboarding-adjacent features (such as hiding the tour coach during a drag) need to publish onto the shared tour event bus. How: This is written to directly (never read here) via its own .set method.
 import { EntCarCom    } from './entry-card.tsx';                    // What: Entry Card Component. Why: Every Today entry renders as one card row. How: This is rendered once per entry inside its group.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A Today card's own item editor is the same shared editor the Pickers and Data tabs use. How: This is rendered inline under the card being edited.
+import { FadLabCom    } from '../../ui/fade-label.tsx';             // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { FeaTipCom    } from '../../onboarding/app-features.tsx';   // What: Feature Tip Component. Why: The App Features section needs a one-time "One Last Thing…" intro the first time it is shown. How: This is rendered once shoIntBoo is true, passed actStoObj so it can mark itself seen.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item's focus names its neighbors' "Edit" buttons, then the Edit Mode opener. How: This builds a lookup that walks those candidates in order.
 import { forDatFun    } from '../../utils/date.ts';                 // What: Format Date Function. Why: The header's own kicker line needs today's date in the app's shared display format. How: This formats the live now clock value shown next to the streak.
@@ -5480,7 +5481,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 												kinValStr='secondary'
 
 												onClick={ () => setConGenBoo( true ) }
-											>{ genActBoo ? 'Generating…' : 'Regenerate' }</ButBasCom> // What: Button Base Component. Why: This is the actual working "Regenerate" trigger, opening the confirm prompt above. How: This sets conGenBoo, disabled and relabeled while a cascade is already in flight. Its data-element-name-hook is read by the tours, help mode, and the test suites.
+											>
+
+
+												<FadLabCom labTexStr={ genActBoo ? 'Generating…' : 'Regenerate' } />{ /* What: Fade Label Component. Why: The label cross-fades as a generation starts and ends. How: This shows the busy or idle words, fading in whichever is new. */ }
+
+
+											</ButBasCom> // What: Button Base Component. Why: This is the actual working "Regenerate" trigger, opening the confirm prompt above. How: This sets conGenBoo, disabled and relabeled while a cascade is already in flight. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
 										) }

@@ -1,0 +1,38 @@
+
+
+
+/**
+ * fade-label.module.css = Fade Label Styles
+ *
+ * @summary
+ * The fade a button's label plays each time its words change.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+.fadLabSpa { /* What: Fade Label Span. Why: A label that swaps its words should cross-fade, which needs a box to animate. How: This makes it an inline block that fades in each time it mounts. */
+
+
+	animation : global( subtitleChangeFadeIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	display   : inline-block;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Fade Label Span. Why: Someone who asked for less motion shouldn't see the label fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.fadLabSpa { /* What: Still Fade Label Span. Why: The new words should simply appear. How: This turns the fade off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+

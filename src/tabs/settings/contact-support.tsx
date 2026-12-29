@@ -13,6 +13,7 @@ import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Co
 import { CarSurCom   } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The support form sits inside the shared bordered container. How: This wraps the form's own fields inside ConSupCom.
 import { ColDisCom   } from '../../ui/collapse.tsx';     // What: Collapse Disclosure Component. Why: The contact-support form needs to expand/collapse in place. How: This wraps the contact-support form's own CarSurCom, gated on forOpeBoo.
 import { durMilFun   } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: The scroll timer must wait out the form's expand. How: This returns a duration step's length in milliseconds.
+import { FadLabCom   } from '../../ui/fade-label.tsx';   // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { rhyPixFun   } from '../../utils/rhythm.ts';     // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun   } from '../../utils/motion.ts';     // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
 
@@ -788,7 +789,13 @@ function ConSupCom () : React.JSX.Element {
 								sizValStr='sm'
 
 								onClick={ senForFun }
-							>{ isaSenBoo ? 'Sending…' : 'Send' }</ButBasCom>{ /* What: Button Base Component. Why: This is the form's own actual submit action. How: This calls senForFun when clicked, disabling itself and relabeling while isaSenBoo is true. */ }
+							>
+
+
+								<FadLabCom labTexStr={ isaSenBoo ? 'Sending…' : 'Send' } />{ /* What: Fade Label Component. Why: The label cross-fades as a send starts and ends. How: This shows the busy or idle words, fading in whichever is new. */ }
+
+
+							</ButBasCom>{ /* What: Button Base Component. Why: This is the form's own actual submit action. How: This calls senForFun when clicked, disabling itself and relabeling while isaSenBoo is true. */ }
 
 
 						</div>

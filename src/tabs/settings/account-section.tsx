@@ -10,6 +10,7 @@ import React     from 'react';                        // What: React. Why: The s
 import { annStaFun   } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A sign-in or sign-out needs to tell screen reader users the account changed. How: This is called once the signed-in state flips.
 import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Component. Why: Every action here is a shared button. How: This renders them.
 import { CarSurCom   } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The section's rows sit on a card like every other section's. How: This wraps them.
+import { FadLabCom   } from '../../ui/fade-label.tsx';   // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { neaUsaFun   } from '../../ui/focus-handoff.ts'; // What: Nearest Usable Function. Why: A choice button that unmounts must hand focus to a control that still works. How: This finds the control nearest the choice row.
 import { SYN_PRI_STR } from '../../constants.ts';        // What: Sync Price String. Why: The upgrade row names its price. How: This is the one-time price.
 
@@ -244,7 +245,13 @@ function AccForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamSt
 						kinValStr={ butKinStr }
 						sizValStr='sm'
 						type='submit'
-					>{ butLabStr }</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
+					>
+
+
+						<FadLabCom labTexStr={ butLabStr } />{ /* What: Fade Label Component. Why: The label cross-fades when a form's button takes new words. How: This shows butLabStr, fading in whenever it changes. */ }
+
+
+					</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
 
 
 				</div>
@@ -842,7 +849,13 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 									sizValStr='sm'
 
 									onClick={ buySynFun }
-								>{ buyActBoo ? 'Opening checkout…' : 'Unlock sync' }</ButBasCom>{ /* What: Button Base Component. Why: This starts the purchase. How: This opens Polar's checkout, disabled while it opens or while a purchase finishes, and relabeled while it opens. Its data-element-name-hook is read by the test suites. */ }
+								>
+
+
+									<FadLabCom labTexStr={ buyActBoo ? 'Opening checkout…' : 'Unlock sync' } />{ /* What: Fade Label Component. Why: The label cross-fades as the checkout starts opening. How: This shows the busy or idle words, fading in whichever is new. */ }
+
+
+								</ButBasCom>{ /* What: Button Base Component. Why: This starts the purchase. How: This opens Polar's checkout, disabled while it opens or while a purchase finishes, and relabeled while it opens. Its data-element-name-hook is read by the test suites. */ }
 
 
 							</div>

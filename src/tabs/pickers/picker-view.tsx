@@ -13,6 +13,7 @@ import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Bas
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { EdiDelCom    } from './pool-row-parts.tsx';         // What: Edit Delete Component. Why: A pool row's edit and delete buttons are the same markup in the picker view and in the create form. How: This renders the row's edit button and its delete control, passed this module's classes.
 import { exiGroFun    } from '../../state/filter-values.ts'; // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
+import { FadLabCom    } from '../../ui/fade-label.tsx';      // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { firTarFun    } from '../../ui/focus-handoff.ts';    // What: First Target Function. Why: The edit form's cancel names the "Edit" button and, behind it, the picker's heading as the places focus may land. How: This is called once in the cancel handler to combine both lookups.
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
@@ -1362,7 +1363,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							kinValStr='primary'
 
 							onClick={ runPicFun }
-						>{ busPicBoo ? 'Picking…' : 'Pick One' }</ButBasCom> // What: Button Base Component. Why: This is the way into a first cycle from the idle stage. How: This calls runPicFun, disabling and relabeling itself while busPicBoo is true. Its data-element-name-hook is read by the tours and the test suites.
+						>
+
+
+							<FadLabCom labTexStr={ busPicBoo ? 'Picking…' : 'Pick One' } />{ /* What: Fade Label Component. Why: The label cross-fades as a run starts and ends. How: This shows the busy or idle words, fading in whichever is new. */ }
+
+
+						</ButBasCom> // What: Button Base Component. Why: This is the way into a first cycle from the idle stage. How: This calls runPicFun, disabling and relabeling itself while busPicBoo is true. Its data-element-name-hook is read by the tours and the test suites.
 
 
 					) }
