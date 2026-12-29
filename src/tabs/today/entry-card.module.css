@@ -35,7 +35,7 @@
 	margin-bottom         : var( --spa-ver-m01 );                            /* Spacing Vertical Base Minus 1 = 11px */
 	padding               : var( --spa-ver-bas ) var( --spa-hor-p01 );       /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 	perspective           : calc( var( --ver-rhy-p14 ) * 1rem );             /* Vertical Rhythm Base Plus 14 ~= 746.868px */
-	transition            : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-bas ) var( --mot-acc-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Duration Transition Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	transition            : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-bas ) var( --mot-acc-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Duration Transition Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ), Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	user-select           : none;
 
 
@@ -65,6 +65,20 @@
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
+
+
+}
+.todCarArt:hover:where( :not( [data-card-edit-active], [data-card-reorder-active], [data-item-drag-active], [data-card-blocked-active] ) ) { /* What: Lifted Hovered Today Card Article. Why: A card a click acts on should invite it. How: This raises it about 2px while a click would act on it, so not with its editor open, in Edit Mode, or while its tutorial can't run yet. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.todCarArt:active:where( :not( [data-card-edit-active], [data-card-reorder-active], [data-item-drag-active], [data-card-blocked-active], .todCarArt--rolling ) ):where( :not( :has( :is( .carActDiv, .daoTitSpa ):active ) ) ) { /* What: Pressed-In Today Card Article. Why: A press should register before the toggle lands. How: This shrinks it slightly where the lift applies, though not mid re-roll, and not for a press on its own action buttons or day-off title. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the card by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
@@ -120,6 +134,7 @@
 	border-style : dashed;
 	cursor       : grab;
 	perspective  : none;                                                                  /* What: Flat Perspective. Why: The card is drawn flat while it can be dragged. How: This drops the perspective while the card can be dragged. */
+	transition   : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-bas ) var( --mot-acc-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Duration Transition Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */ /* What: No Transform Transition. Why: The drag code clears its shifts at a drop, which must land at once. How: This leaves transform out of the list while the card can be dragged. */
 
 
 }
@@ -174,7 +189,8 @@
 
 
 	.todCarArt,
-	.todCarArt[data-item-drag-active] { /* What: Still Today Card Article And Dragged Today Card Article. Why: The card should switch states at once, and the drag lift should land at once. How: This turns their transitions off. */
+	.todCarArt[data-card-reorder-active],
+	.todCarArt[data-item-drag-active] { /* What: Still Today Card Article, Reorderable Today Card Article, And Dragged Today Card Article. Why: The card should switch states at once, and the drag lift should land at once. How: This turns their transitions off. */
 
 
 		transition : none;

@@ -479,7 +479,7 @@
 	margin-bottom         : var( --spa-ver-m01 );                            /* Spacing Vertical Base Minus 1 = 11px */
 	padding               : var( --spa-ver-bas ) var( --spa-hor-p01 );       /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 	perspective           : calc( var( --ver-rhy-p14 ) * 1rem );             /* Vertical Rhythm Base Plus 14 ~= 746.868px */
-	transition            : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Duration Transition Base Minus 1 ~= 119.2ms */
+	transition            : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Duration Transition Base Minus 1 ~= 119.2ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	user-select           : none;
 
 
@@ -509,6 +509,20 @@
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
+
+
+}
+.todCarArt:hover:where( :not( [data-card-edit-active], [data-card-blocked-active] ) ) { /* What: Lifted Hovered Today Card Article. Why: A card a click acts on should invite it. How: This raises it about 2px while a click would act on it, so not with its editor open or while its tutorial can't run yet. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.todCarArt:active:where( :not( [data-card-edit-active], [data-card-blocked-active] ) ):where( :not( :has( .carActDiv:active ) ) ) { /* What: Pressed-In Today Card Article. Why: A press should register before the toggle lands. How: This shrinks it slightly where the lift applies, though not for a press on its own action buttons. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the card by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }

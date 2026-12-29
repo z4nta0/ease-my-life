@@ -259,6 +259,44 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 
 
+test( 'a Today card lifts on hover and presses in, but not in Edit Mode', async ( { page : curPagObj } ) => { // What: Card Lift Test. Why: A card a click acts on should answer the pointer, and one that drags instead should not. How: This reads the first card's transform hovered and pressed, then hovered again in Edit Mode, and checks the lift, the press, and the stillness.
+
+
+	await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The transform is read as soon as the pointer lands. How: This turns the easing off, while the lift and press still apply.
+
+
+	const carArtLoc = curPagObj.locator( ENT_CAR_STR ).first();                                                  // What: Card Article Locator. Why: One ordinary card stands for the list. How: This finds the first.
+	const traReaFun = () => carArtLoc.evaluate( ( carCurEle ) => new DOMMatrix( getComputedStyle( carCurEle ).transform ) ); // What: Transform Read Function. Why: The lift and press are both transforms. How: This reads the card's computed one.
+
+
+	await carArtLoc.scrollIntoViewIfNeeded(); // What: Card Scroll Call. Why: The pointer needs the card on screen. How: This scrolls to it.
+
+	await carArtLoc.hover( { position : { x : 40, y : 8 } } ); // What: Card Hover Call. Why: The lift shows under the pointer. How: This hovers the card near its top, clear of its controls.
+
+	expect( ( await traReaFun() ).m42 ).toBeLessThan( 0 ); // What: Lift Assertion. Why: A hovered card rises. How: This checks its vertical shift is upward.
+
+
+	await curPagObj.mouse.down(); // What: Press Start Call. Why: The press-in shows while the button is held. How: This holds it down.
+
+	expect( ( await traReaFun() ).a ).toBeCloseTo( 0.97, 3 ); // What: Press Assertion. Why: A pressed card shrinks. How: This checks its scale.
+
+
+	await curPagObj.mouse.move( 0, 0 ); // What: Pointer Park Call. Why: Releasing off the card checks nothing off. How: This moves the pointer away.
+
+	await curPagObj.mouse.up(); // What: Press End Call. Why: The button is let go. How: This releases it.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: In Edit Mode a card drags rather than toggles. How: This opens Edit Mode.
+
+	await carArtLoc.hover( { position : { x : 40, y : 8 } } ); // What: Edit Hover Call. Why: The same spot is read again. How: This hovers the card.
+
+	expect( ( await traReaFun() ).m42 ).toBe( 0 ); // What: No Lift Assertion. Why: A draggable card stays put. How: This checks it has no vertical shift.
+
+
+} );
+
+
+
 test( 're-rolling and skipping animate and save', async ( { page : curPagObj } ) => { // What: Re-Roll And Skip Test. Why: Both card actions must work and animate. How: This re-rolls one card and skips another, waiting for each save and checking each animation.
 
 
