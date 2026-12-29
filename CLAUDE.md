@@ -340,7 +340,7 @@ outside the normal React import graph. Their types live in `src/globals.d.ts`
   `tabs/settings/contact-support.tsx`, or submissions will be rejected.
 - `VITE_TIP_URL` (set in Netlify's environment variables) is the Ko-fi
   page the About section's Buy Me a Coffee button opens in a new tab. Tips go
-  through Ko-fi because Polar, which will sell the paid sync upgrade, doesn't
+  through Ko-fi because Polar, which sells the paid sync upgrade, doesn't
   allow tips with nothing attached. A build without it shows that button
   disabled as Coming Soon, and the test server sets a same-origin
   placeholder (`TIP_URL_STR` in `tests/support/app.ts`).
