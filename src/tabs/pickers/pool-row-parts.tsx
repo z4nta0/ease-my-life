@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { annStaFun } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes with the focused button, so the result must be announced to screen reader users. How: This is called once the item saves.
+import { annStaFun } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes, and a deleted item's row goes away, so each result must be announced to screen reader users. How: This is called once the item saves or its delete is confirmed.
 import { ButBasCom } from '../../ui/button.tsx';       // What: Button Base Component. Why: The delete confirm's "Cancel" and "Delete" actions are buttons. How: This renders each with its own kind and size.
 import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the candidates in order and takes the first mounted, enabled one.
 import { IcoSvgCom } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The edit and delete actions each carry a glyph. How: This renders the pencil and the trash.
@@ -437,8 +437,8 @@ type PdcProTyp = { canConFun : () => void, claModObj : Record< string, string >,
  * @summary
  * Renders a pool row's inline delete confirmation: the question naming the
  * item, a "Cancel" button that backs out, and a "Delete" button that hands
- * focus to the next row's control, clears the confirm, and starts the row's
- * removal animation.
+ * focus to the next row's control, announces the delete, clears the confirm,
+ * and starts the row's removal animation.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -509,7 +509,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 					kinValStr='danger'
 					sizValStr='sm'
 
-					onClick={ () => { // What: On Click. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, clears the confirm state, and marks the row as removing.
+					onClick={ () => { // What: On Click. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, announces the delete, clears the confirm state, and marks the row as removing.
 
 
 						const nexIdeStr = pooIteArr[ pooIteArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
@@ -517,6 +517,8 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 
 
 						reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.
+
+						annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 
 						setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
 

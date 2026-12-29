@@ -715,6 +715,58 @@ test( "a saved new item in the picker form's pool is announced through the share
 
 
 
+test( 'a deleted Pickers tab pool item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Pool Item Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This confirms the first pool item's delete from the keyboard and checks the shared region and the focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pool lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	const pooDelLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Delete "]' ); // What: Pool Delete Locator. Why: Each row's delete button is named for its item. How: This finds every row's "Delete" button.
+
+
+	const secLabStr = ( await pooDelLoc.nth( 1 ).getAttribute( 'aria-label' ) )!; // What: Second Label String. Why: The next row takes the deleted row's place. How: This reads the second row's delete name. // What: Non-Null Note. Why: The locator only matches buttons that carry it. How: The ! tells TypeScript it is set.
+
+
+	await pooDelLoc.first().press( 'Enter' );                                                                                                     // What: Delete Press Call. Why: A keyboard user opens the confirm. How: This presses Enter on the first row's "Delete".
+	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on the confirm's "Delete".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' );                                           // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ secLabStr }"]` ) ).toBeFocused(); // What: Next Focus Assertion. Why: The removed row took its confirm with it, so focus lands on the next row's "Delete". How: This checks that button holds it.
+
+
+} );
+
+
+
+test( "a deleted item in the picker form's pool is announced through the shared live region", async ( { page : curPagObj } ) => { // What: Form Item Deleted Test. Why: A confirmed delete removes the create form's row with the focused "Delete", so the result has to be announced. How: This adds three items in the create form's Items step, confirms the first one's delete from the keyboard, and checks the shared region and the focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
+
+	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' ); // What: Name Fill Call. Why: The form needs a name before the Items step. How: This types it.
+
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: The form needs a group before the Items step. How: This picks the first group.
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: The form needs a mode before the Items step. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
+
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Gone Item', 'Next Item', 'Last Item' ] ); // What: Items Add Call. Why: A delete is offered only above the two item floor. How: This adds each through the form's row and presses its "Save".
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Delete Gone Item' } ).press( 'Enter' ); // What: Delete Press Call. Why: A keyboard user opens the confirm. How: This presses Enter on the row's "Delete".
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Delete' } ).press( 'Enter' );           // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on the confirm's "Delete".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' );                           // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Edit Next Item' } ) ).toBeFocused(); // What: Edit Focus Assertion. Why: Two items remain, so the next row's "Delete" gives way to a tip and focus lands on its "Edit". How: This checks that button holds it.
+
+
+} );
+
+
+
 test( 'a saved Today item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Today Item Saved Test. Why: "Save" closes the card's item editor with the focused button, so the result has to be announced. How: This opens the first editable card's item editor and presses its "Save", then checks the shared region.
 
 
