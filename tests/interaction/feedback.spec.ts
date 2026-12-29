@@ -741,18 +741,6 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
-	{ // What: Finished Items Step Row. Why: The picker form's Items step button reads as finished once its step is done. How: This flips its data-step-done-active.
-
-
-		actStr : '',
-		attStr : 'data-step-done-active',
-		inaStr : null,
-		selStr : '[class*="iteSteBut"]',
-		staArr : [ 'picker-form-items-desktop' ]
-
-
-	},
-
 	{ // What: Chosen New Group Chip Row. Why: The picker form's dashed new-group chip fills while its name field is open, and its border only changes color. How: This flips its data-chip-select-active.
 
 

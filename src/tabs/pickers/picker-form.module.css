@@ -123,16 +123,14 @@
 
 
 }
-.detSteBut[data-step-done-active],
-.iteSteBut[data-step-done-active] { /* What: Finished Details Step Button And Items Step Button. Why: A finished step reads in body color too. How: This darkens it, keying off data-step-done-active. */
+.detSteBut[data-step-done-active] { /* What: Finished Details Step Button. Why: A finished step reads in body color too. How: This darkens it, keying off data-step-done-active. */
 
 
 	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
 
 
 }
-.detSteBut[data-step-done-active]:hover,
-.iteSteBut[data-step-done-active]:hover { /* What: Hovered Finished Details Step Button And Items Step Button. Why: A finished step jumps back to it on a click, so its hover has to differ from its body color. How: This shifts it to the accent. */
+.detSteBut[data-step-done-active]:hover { /* What: Hovered Finished Details Step Button. Why: A finished step jumps back to it on a click, so its hover has to differ from its body color. How: This shifts it to the accent. */
 
 
 	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -201,8 +199,7 @@
 
 
 }
-.detSteBut[data-step-done-active] .steNumSpa,
-.iteSteBut[data-step-done-active] .steNumSpa { /* What: Step Number Span In Finished Details Step Button And Items Step Button. Why: A finished step's circle rings in the accent around its check. How: This borders and colors it in the accent. */
+.detSteBut[data-step-done-active] .steNumSpa { /* What: Step Number Span In Finished Details Step Button. Why: A finished step's circle rings in the accent around its check. How: This borders and colors it in the accent. */
 
 
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
