@@ -465,6 +465,38 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 
 
 
+test( 'deleting the Data tab picker above an open draft keeps focus on a control', async ( { page : curPagObj } ) => { // What: Draft Neighbor Delete Test. Why: The draft's header button is disabled and "Create Picker" is gone, so the usual landing places can't take focus. How: This opens a draft, deletes the picker just above it, and checks the chosen Show tab holds focus.
+
+
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ) ).toHaveCount( 0 ); // What: Create Hidden Assertion. Why: The draft card must be in the page. How: This checks "Create Picker" left.
+
+
+
+	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ); // What: All Card Locator. Why: The draft is the last card, and the one above it is deleted. How: This finds every card in page order.
+	const prvCarLoc = allCarLoc.nth( ( await allCarLoc.count() ) - 2 );             // What: Previous Card Locator. Why: Its next card is the draft, whose header button is disabled. How: This takes the card just above the last one.
+
+
+	await expect( prvCarLoc, 'picker above the draft' ).toHaveAttribute( 'data-picker-row-identifier', /./ ); // What: Picker Card Assertion. Why: Only a picker card can be deleted this way. How: This checks the card carries a picker ID.
+
+	await opeCasFun( prvCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+
+	await conDelFun( curPagObj, prvCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This focuses and presses each of the two buttons from the keyboard.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ) ).toBeFocused(); // What: Show Tab Focus Assertion. Why: Focus must not fall to the page. How: This checks the chosen Show tab holds it.
+
+
+} );
+
+
+
 test( 'the odds stepper hands focus to its other button at a limit', async ( { page : curPagObj } ) => { // What: Odds Stepper Limit Test. Why: A press that reaches 90% disables the focused "Raise odds", and focus must not fall to the page. How: This raises a new conditional's odds to the ceiling from the keyboard and checks "Lower odds" holds focus.
 
 

@@ -540,14 +540,22 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 *
 	*/
 
-	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus to the next card, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd in picker-card.tsx).
+	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus off the card, to the next card where it can take focus, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd in picker-card.tsx).
 
 
 		const secEleArr = [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ) ];                   // What: Section Element Array. Why: The next card is the one after the deleted picker's own card in the list. How: This lists the tab's cards in page order, the Conditionals and Reminders cards included.
 		const nexSecEle = secEleArr[ secEleArr.findIndex( ( secCurEle ) => secCurEle.dataset.pickerRowIdentifier === picIdeStr ) + 1 ]; // What: Next Section Element. Why: Focus should land on the card that takes the deleted one's place. How: This reads the card after the deleted picker's own, undefined for the last card.
 
 
-		( nexSecEle?.querySelector< HTMLElement >( '[data-element-name-hook~="catHeaBut"]' ) ?? document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' ) )?.focus( { preventScroll : true } ); // What: Next Card Focus Call. Why: The "Delete" that holds focus goes with its card, so focus would fall to the page. How: This focuses the next card's header button, else "Create Picker" when it shows.
+		firTarFun( // What: Delete Focus Lookup. Why: The "Delete" that holds focus goes with its card, and each control that could take focus may be absent or disabled. How: This tries the next card's header button, "Create Picker", then the chosen Show tab, and the first usable one takes focus below.
+
+
+			() => nexSecEle?.querySelector< HTMLElement >( '[data-element-name-hook~="catHeaBut"]' ) ?? null,               // What: Next Card Lookup. Why: Focus should stay at the deleted card's place, though a draft's own header button is disabled. How: This reads the next card's header button.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' ),                         // What: Create Button Lookup. Why: The last card has no next one. How: This finds "Create Picker", absent while a draft is open or a filter hides it.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ) // What: Chosen Show Tab Lookup. Why: Focus must never fall to the page, and the Show row is always there. How: This finds its chosen tab.
+
+
+		)()?.focus( { preventScroll : true } ); // What: Delete Focus Call. Why: This is the handoff itself. How: This focuses the first usable control the lookup found.
 
 		annStaFun( 'Picker deleted.' ); // What: Picker Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the card goes away. How: This announces a fixed confirmation.
 
