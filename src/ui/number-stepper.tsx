@@ -151,8 +151,8 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 				onBlur={ cmtTexFun }
 				onChange={ ( chaEveObj ) => setTexValStr( chaEveObj.target.value.replace( /[^0-9]/g, '' ) ) } // What: On Change. Why: The field only accepts whole numbers. How: This strips every non-digit before storing the typed text.
 				onFocus={ ( focEveObj ) => focEveObj.target.select() } // What: On Focus. Why: A user typing a new number shouldn't have to delete the old one first. How: This selects the field's whole text on focus.
-				onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Enter should commit the typed value like leaving the field does. How: This blurs the field on Enter, which runs the onBlur commit.
-			/>{ /* What: Number Stepper Input Element. Why: This lets the value be typed directly, handy for big jumps the +/- buttons make tedious. How: This mirrors texValStr, strips non-digit characters as the user types, selects-all on focus, commits on blur, and commits early on Enter. */ }
+				onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) cmtTexFun(); } } // What: On Key Down. Why: Enter should commit the typed value while the field keeps focus. How: This calls cmtTexFun on Enter, the same commit leaving the field runs.
+			/>{ /* What: Number Stepper Input Element. Why: This lets the value be typed directly, handy for big jumps the +/- buttons make tedious. How: This mirrors texValStr, strips non-digit characters as the user types, selects-all on focus, commits on blur, and commits on Enter while staying focused. */ }
 
 			<button
 				ref={ morButRef }

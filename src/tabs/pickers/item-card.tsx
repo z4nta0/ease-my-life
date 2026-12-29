@@ -48,9 +48,9 @@ type IccProTyp = { ediKeyStr? : string, iteCloBoo : boolean, iteDatObj : IteRcdT
  *
  * @summary
  * Draws one item card: a name row whose field shows namValStr and reports
- * each keystroke through onNamChaFun, blurring itself on Enter, above the
- * shared item editor for iteDatObj. When onNamCmtFun is given, leaving the
- * field commits its trimmed name through it, unless the name is blank.
+ * each keystroke through onNamChaFun, above the shared item editor for
+ * iteDatObj. When onNamCmtFun is given, leaving the field or pressing Enter
+ * in it commits its trimmed name through it, unless the name is blank.
  * While iteCloBoo is true the card plays its closing animation, and once that
  * animation (not one of its children's) ends, it calls onCloEndFun. The
  * editor's own footer "Delete" stays hidden, since deleting an item is the
@@ -94,6 +94,19 @@ type IccProTyp = { ediKeyStr? : string, iteCloBoo : boolean, iteDatObj : IteRcdT
 */
 
 function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, onCanEdiFun, onCloEndFun, onNamChaFun, onNamCmtFun, onPatIteFun, onSavEdiFun, picDatObj, picIteArr } : IccProTyp ) : React.JSX.Element {
+
+
+	const cmtNamFun = ( rawNamStr : string ) => { // What: Commit Name Function. Why: Leaving the name field and pressing Enter in it commit a tidied name the same way. How: This trims the value and hands it to onNamCmtFun, where one is given, when it's non-empty.
+
+
+		const newNamStr = rawNamStr.trim(); // What: New Name String. Why: A commit should tidy the name, not keep stray whitespace. How: This trims the raw value.
+
+
+		if ( newNamStr ) onNamCmtFun?.( newNamStr ); // What: Rename Item Guard. Why: A blank name must never be committed. How: This hands the tidied name to onNamCmtFun only when newNamStr is non-empty.
+
+
+	};
+
 
 
 	return (
@@ -143,19 +156,10 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 
 						aria-label='Item name'
 
-						onBlur={ onNamCmtFun && ( ( bluEveObj ) => { // What: On Blur. Why: Leaving the name field commits a tidied name, where the parent asks for it. How: This trims the value and hands it to onNamCmtFun when it's non-empty, and is left off when onNamCmtFun isn't given.
-
-
-							const newNamStr = bluEveObj.target.value.trim(); // What: New Name String. Why: A blur commit should tidy the name, not keep stray whitespace. How: This trims the input's current value.
-
-
-							if ( newNamStr ) onNamCmtFun( newNamStr ); // What: Rename Item Guard. Why: A blank name must never be committed. How: This hands the tidied name to onNamCmtFun only when newNamStr is non-empty.
-
-
-						} ) }
+						onBlur={ ( bluEveObj ) => cmtNamFun( bluEveObj.target.value ) } // What: On Blur. Why: Leaving the name field commits a tidied name, where the parent asks for it. How: This hands the field's value to cmtNamFun.
 						onChange={ ( chaEveObj ) => onNamChaFun( chaEveObj.target.value ) }
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish editing the name. How: This blurs the input when the key is Enter, which runs the blur commit where one is set.
-					/>{ /* What: Row Name Input Element. Why: This is the actual live-typed name field for the item being added or edited. How: This reports every change through onNamChaFun and blurs itself on Enter. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) cmtNamFun( keyEveObj.currentTarget.value ); } } // What: On Key Down. Why: Enter should commit the name while the field keeps focus. How: This hands the field's value to cmtNamFun on Enter.
+					/>{ /* What: Row Name Input Element. Why: This is the actual live-typed name field for the item being added or edited. How: This reports every change through onNamChaFun and commits on blur or Enter. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 				</span>

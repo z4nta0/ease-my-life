@@ -253,7 +253,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 
-	const cmtEdiFun = () => { // What: Commit Edit Function. Why: Blur, which Enter triggers, needs this validation-then-close sequence. How: This trims the draft, checks whether it actually changed, validates it, and either stages an error or finishes closing.
+	const cmtEdiFun = () => { // What: Commit Edit Function. Why: A blur and the Enter key both need this validation-then-close sequence. How: This trims the draft, checks whether it actually changed, validates it, and either stages an error or finishes closing.
 
 
 		if ( cloOutBoo ) return; // What: Already Closing Guard. Why: A commit already in flight must not be re-triggered by a second event, such as another blur while the field plays its out animation. How: This bails out while cloOutBoo is already true.
@@ -279,7 +279,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 				keyCloRef.current = false; // What: Key Close Clear. Why: A collision keeps the field open, so no focus handoff is owed. How: This resets keyCloRef.
 
 
-				namInpRef.current?.focus(); // What: Focus Reclaim. Why: cmtEdiFun runs from onBlur (Enter blurs the input), so focus may already be gone; reclaiming it lets the user just keep typing to fix the collision. How: This focuses namInpRef's own current node, if it still exists.
+				namInpRef.current?.focus(); // What: Focus Reclaim. Why: cmtEdiFun also runs from onBlur, where focus has already left; reclaiming it lets the user just keep typing to fix the collision. How: This focuses namInpRef's own current node, if it still exists.
 
 
 
@@ -431,16 +431,16 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 							} }
-							onKeyDown={ ( keyEveObj ) => { // What: On Key Down. Why: Enter should commit (via a blur) and Escape should cancel. How: This blurs the input on Enter and calls canEdiFun on Escape.
+							onKeyDown={ ( keyEveObj ) => { // What: On Key Down. Why: Enter should commit and Escape should cancel. How: This calls cmtEdiFun on Enter and canEdiFun on Escape.
 
 
-								if ( keyEveObj.key === 'Enter' ) { // What: Enter Branch. Why: Enter commits the rename, which happens through the input's own onBlur, and the keyboard owes focus a landing place. How: This marks the close as a key close, then blurs the input, firing cmtEdiFun.
+								if ( keyEveObj.key === 'Enter' ) { // What: Enter Branch. Why: Enter commits the rename, and the keyboard owes focus a landing place once the field closes. How: This marks the close as a key close, then calls cmtEdiFun with the field still focused.
 
 
 									keyCloRef.current = true; // What: Key Close Set. Why: The close that follows must hand focus to the rename button. How: This flips keyCloRef true.
 
 
-									keyEveObj.currentTarget.blur(); // What: Input Blur Call. Why: The blur is what commits the rename. How: This blurs the input, firing cmtEdiFun.
+									cmtEdiFun(); // What: Commit Edit Call. Why: This is the actual commit, run without leaving the field so focus is never dropped to the page. How: This calls cmtEdiFun.
 
 
 								}

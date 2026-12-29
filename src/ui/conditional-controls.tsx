@@ -13,7 +13,7 @@ import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclo
 import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' Soonest/Latest bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
 import { NonRowCom    } from './ease-rows.tsx';         // What: None Row Component. Why: Random mode's "No weight" row is shared with the item editor. How: This is rendered inside the random mode's row wrapper.
-import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
+import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called by the name field's own tidy step and inside conDraFun below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
 import { SED_NAM_OBJ  } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
 import { TogSwiCom    } from './toggle-switch.tsx';     // What: Toggle Switch Component. Why: The Active row's switch is shared with the item editor. How: This is rendered in the Active row below.
@@ -215,6 +215,19 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
+	const tidNamFun = ( rawNamStr : string ) => { // What: Tidy Name Function. Why: Leaving the name field and pressing Enter in it tidy the typed name the same way. How: This normalizes the value via norConFun and patches it back when non-empty.
+
+
+		const norNamStr = norConFun( rawNamStr ); // What: Normalize Name String. Why: A typed name should be tidied to the same casing rule pickers use. How: This calls norConFun against the raw value.
+
+
+		if ( norNamStr ) patSetFun( { name : norNamStr } ); // What: Tidy Name Patch Guard. Why: An empty or whitespace-only typed name has nothing worth tidying into place. How: This only patches conDraObj.name when norConFun actually returned something.
+
+
+	};
+
+
+
 	// #region Mode Flags
 
 	const curModStr = conDraObj.mode || 'random';                           // What: Current Mode String. Why: The mode flags and the per-mode settings blocks below read the conditional's own currently-selected mode. How: This falls back to 'random' for a brand-new conDraObj with no mode set yet.
@@ -344,19 +357,10 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						aria-describedby={ `conNamErr--${ insIdeStr }` }
 						aria-invalid={ !!namErrStr }
 
-						onBlur={ ( bluEveObj ) => { // What: On Blur. Why: A typed name should be tidied once the user leaves the field, not on every keystroke. How: This normalizes the value via norConFun and patches it back when non-empty.
-
-
-							const norNamStr = norConFun( bluEveObj.target.value ); // What: Normalize Name String. Why: A typed name should be tidied to the same casing rule pickers use, once the field loses focus. How: This calls norConFun against the input's own current value.
-
-
-							if ( norNamStr ) patSetFun( { name : norNamStr } ); // What: Tidy Name Patch Guard. Why: An empty or whitespace-only typed name has nothing worth tidying into place. How: This only patches conDraObj.name when norConFun actually returned something.
-
-
-						} }
+						onBlur={ ( bluEveObj ) => tidNamFun( bluEveObj.target.value ) } // What: On Blur. Why: A typed name should be tidied once the user leaves the field, not on every keystroke. How: This hands the field's value to tidNamFun.
 						onChange={ ( chaEveObj ) => patSetFun( { name : chaEveObj.target.value } ) }
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish the name the same way leaving the field does. How: This blurs the input on Enter, which runs onBlur's own tidy step.
-					/>{ /* What: Form Text Input Element. Why: This is the actual editable conditional-name field. How: This commits every keystroke to conDraObj.name directly, tidies the value on blur, and treats Enter as a blur shortcut. */ }
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) tidNamFun( keyEveObj.currentTarget.value ); } } // What: On Key Down. Why: Enter should tidy the name while the field keeps focus. How: This hands the field's value to tidNamFun on Enter.
+					/>{ /* What: Form Text Input Element. Why: This is the actual editable conditional-name field. How: This commits every keystroke to conDraObj.name directly, and tidies the value on blur or Enter. */ }
 
 					<p
 						id={ `conNamErr--${ insIdeStr }` }

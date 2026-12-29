@@ -357,8 +357,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 
 						onChange={ ( chaEveObj ) => onRenTasFun!( chaEveObj.target.value ) } // What: On Change. Why: Typing in the name field renames the reminder as it goes. How: This hands the new value to onRenTasFun. // What: Non-Null Note. Why: A due-reminder card is rendered with onRenTasFun set. How: The ! tells TypeScript the callback is set here.
 						onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: On Click. Why: Clicking into the name input must not also toggle the row done. How: This stops the click from bubbling to the card.
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name in the draft until "Save".
-					/> // What: Reminder Name Input Element. Why: While isaOpeBoo, the plain name div below is replaced with a live-editable input. How: This writes every change into the editor's draft through onRenTasFun, trimmed on "Save", and blurs itself on Enter. Its data-element-name-hook is read by help mode, the card click handlers, and the test suites.
+					/> // What: Reminder Name Input Element. Why: While isaOpeBoo, the plain name div below is replaced with a live-editable input. How: This writes every change into the editor's draft through onRenTasFun, trimmed on "Save", and keeps focus on Enter. Its data-element-name-hook is read by help mode, the card click handlers, and the test suites.
 
 
 				) : ( // What: Plain Name Branch. Why: Outside editing, the plain non-editable name div belongs here instead. How: This renders the else branch, taken while isaOpeBoo is false.

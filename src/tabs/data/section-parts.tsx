@@ -492,8 +492,8 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  * @param props.onChvCliFun - On Chevron Click Function: Called when the
  *                            "Collapse" chevron button is pressed.
  * @param props.onNamBluFun - On Name Blur Function: Called when the name
- *                            input loses focus, omitted when nothing settles
- *                            there.
+ *                            input loses focus or Enter is pressed in it,
+ *                            omitted when nothing settles there.
  * @param props.onNamChaFun - On Name Change Function: Called with the typed
  *                            name on every keystroke.
  * @param props.onRowCliFun - On Row Click Function: Called when the toggle
@@ -585,7 +585,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 						onBlur={ onNamBluFun }
 						onChange={ ( chaEveObj ) => onNamChaFun( chaEveObj.target.value ) }
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name for the caller's own blur handling.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) onNamBluFun?.(); } } // What: On Key Down. Why: Enter should settle the name while the field keeps focus. How: This calls the caller's own blur handling on Enter, where one is given.
 					/>{ /* What: Row Name Input Element. Why: This is the row's own live-editable name field. How: This reports every keystroke through onNamChaFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 

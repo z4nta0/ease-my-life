@@ -1415,6 +1415,79 @@ test( 'the days stepper hands focus to its other button at a limit', async ( { p
 
 
 
+test( 'Enter in a days stepper commits the typed value and keeps focus in the field', async ( { page : curPagObj } ) => { // What: Stepper Enter Test. Why: Enter used to leave the field, dropping focus to the page. How: This types a count below the floor, presses Enter, and checks the clamped value shows with focus still in the field.
+
+
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click();                         // What: Add Click Call. Why: A new conditional starts from the add button. How: This opens a new row.
+	await conSecLoc.locator( '[class*="modNamSpa"]' ).getByText( 'Ease Up', { exact : true } ).click(); // What: Mode Choice Call. Why: Only the ease modes have the day steppers. How: This picks "Ease Up".
+
+
+	const numInpLoc = conSecLoc.locator( 'input[class*="numSteInp"]' ).first(); // What: Number Input Locator. Why: This is the typed field under test. How: This finds the first stepper's input.
+
+
+	await numInpLoc.fill( '0' );      // What: Value Fill Call. Why: A count below the floor shows the commit ran once it is clamped. How: This types 0.
+	await numInpLoc.press( 'Enter' ); // What: Enter Press Call. Why: This is the key under test. How: This presses Enter in the field.
+
+	await expect( numInpLoc ).toHaveValue( '1' ); // What: Commit Assertion. Why: Enter must commit the value. How: This checks the count was clamped to the floor.
+	await expect( numInpLoc ).toBeFocused();      // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks the field still holds it.
+
+
+} );
+
+
+
+test( 'Enter in a conditional name tidies it and keeps focus in the field', async ( { page : curPagObj } ) => { // What: Name Enter Test. Why: Enter used to leave the field, dropping focus to the page. How: This types a lowercase name, presses Enter, and checks the tidied name shows with focus still in the field.
+
+
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: A new conditional has the name field. How: This opens a new row.
+
+
+	const namInpLoc = conSecLoc.getByLabel( 'Conditional name' ).first(); // What: Name Input Locator. Why: This is the typed field under test. How: This finds the name field by its label.
+
+
+	await namInpLoc.fill( 'skip rainy days' ); // What: Name Fill Call. Why: A lowercase name shows the tidy step ran once it is capitalized. How: This types it.
+	await namInpLoc.press( 'Enter' );          // What: Enter Press Call. Why: This is the key under test. How: This presses Enter in the field.
+
+	await expect( namInpLoc ).toHaveValue( 'Skip Rainy Days' ); // What: Tidy Assertion. Why: Enter must commit the name. How: This checks it was title-cased.
+	await expect( namInpLoc ).toBeFocused();                    // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks the field still holds it.
+
+
+} );
+
+
+
+test( 'Enter in a Today group name closes the field and focuses the rename button', async ( { page : curPagObj } ) => { // What: Group Enter Test. Why: The group field closes on Enter, and focus must move to the control that opened it. How: This renames a group from the keyboard and checks the rename button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The group headers live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Mode Call. Why: Group names are only editable there. How: This turns it on.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Open Call. Why: The name field opens from the rename button. How: This presses the first one.
+
+
+	const namInpLoc = curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ); // What: Name Input Locator. Why: This is the typed field under test. How: This finds it.
+
+
+	await namInpLoc.fill( 'Kept Focus Group' ); // What: Name Fill Call. Why: A new name makes a real commit. How: This types one no group holds.
+	await namInpLoc.press( 'Enter' );           // What: Enter Press Call. Why: This is the key under test. How: This presses Enter in the field.
+
+	await expect( namInpLoc ).toHaveCount( 0 );                                                                                              // What: Field Gone Assertion. Why: The field must close. How: This checks it left the page.
+	await expect( curPagObj.locator( '[data-element-name-hook~="groNamBut"][aria-label="Rename group Kept Focus Group"]' ) ).toBeFocused(); // What: Rename Focus Assertion. Why: Focus must not fall to the page. How: This checks the rename button holds it.
+
+
+} );
+
+
+
 test( 'the heat map year arrows hand focus to each other at a limit', async ( { page : curPagObj } ) => { // What: Year Arrow Limit Test. Why: A press that reaches the first or last year disables the focused arrow, and focus must not fall to the page. How: This adds an earlier year's row to the backup, opens the Stats tab, whose default range is all time, pages back and forward from the keyboard, and checks focus lands on the other arrow each time.
 
 
