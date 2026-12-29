@@ -295,8 +295,10 @@
 
 }
 
-.cusNamInp { /* What: Custom Name Input. Why: The custom theme's name should sit where a preset's label does, but be editable. How: This pins a small translucent field in the bottom-left corner, styled like the preset labels, and eases its focus fill and focus ring. */
+.cusNamInp { /* What: Custom Name Input. Why: The custom theme's name should sit where a preset's label does, but be editable. How: This pins a small translucent field in the bottom-left corner, styled like the preset labels, and eases its focus fill, focus ring, and placeholder color. */
 
+
+	--nam-pla-col : rgba( 0, 0, 0, .4 ); /* What: Name Placeholder Color. Why: The placeholder reads this, so a change of it can ease in every engine. How: This is the lighter translucent dark of the light theme row. */
 
 	background     : rgba( 255, 255, 255, .55 );
 	border         : 0;
@@ -311,30 +313,25 @@
 	padding        : var( --spa-ver-m09 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 9 ~= 1.160px, Spacing Horizontal Base Minus 5 ~= 3.572px */
 	position       : absolute;
 	text-transform : uppercase;
-	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
+	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), --nam-pla-col var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
 	width          : calc( var( --ver-rhy-p07 ) * 1rem );       /* Vertical Rhythm Base Plus 7 ~= 104.323px */
 
 
 }
-.cusNamInp::placeholder { /* What: Custom Name Input Placeholder. Why: The placeholder should read as a hint. How: This sets it in a lighter translucent dark. */
+.cusNamInp::placeholder { /* What: Custom Name Input Placeholder. Why: The placeholder should read as a hint. How: This draws it in the field's own placeholder color property. */
 
 
-	color : rgba( 0, 0, 0, .4 );
+	color : var( --nam-pla-col ); /* Name Placeholder Color = rgba( 0, 0, 0, .4 ) */
 
 
 }
-.theRowDiv--custom[data-theme-dark-active] .cusNamInp { /* What: Custom Name Input In Dark Theme Row Div Custom. Why: On a dark custom theme the field should read light on dark. How: This switches it to translucent white text on a translucent dark fill. */
+.theRowDiv--custom[data-theme-dark-active] .cusNamInp { /* What: Custom Name Input In Dark Theme Row Div Custom. Why: On a dark custom theme the field should read light on dark. How: This switches it to translucent white text on a translucent dark fill, with a lighter placeholder. */
 
+
+	--nam-pla-col : rgba( 255, 255, 255, .5 );
 
 	background : rgba( 0, 0, 0, .35 );
 	color      : rgba( 255, 255, 255, .7 );
-
-
-}
-.theRowDiv--custom[data-theme-dark-active] .cusNamInp::placeholder { /* What: Custom Name Input Placeholder In Dark Theme Row Div Custom. Why: The placeholder should stay readable on the dark field. How: This lightens it. */
-
-
-	color : rgba( 255, 255, 255, .5 );
 
 
 }
@@ -364,6 +361,16 @@
 
 
 	}
+
+
+}
+
+@property --nam-pla-col { /* What: Name Placeholder Color Property. Why: A placeholder's own color can't ease in Firefox, while a registered color property on the field can. How: This registers the color the placeholder reads, so the field's transition eases it. */
+
+
+	inherits      : true;
+	initial-value : rgba( 0, 0, 0, .4 );
+	syntax        : '<color>';
 
 
 }

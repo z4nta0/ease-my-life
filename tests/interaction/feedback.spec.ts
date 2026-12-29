@@ -15,6 +15,7 @@ import { MIN_DUR_NUM } from '../support/feedback.ts'; // What: Minimum Duration 
 import { movProFun   } from '../support/feedback.ts'; // What: Moving Problems Function. Why: Under reduced motion a change has to switch rather than ease. How: This turns two snapshots into a problem for each eased change.
 import { opeLegFun   } from '../support/states.ts';   // What: Open Legal Function. Why: Each legal page is probed once opened and settled. How: This sizes the viewport, opens the page, and waits for it to be still.
 import { opeStaFun   } from '../support/states.ts';   // What: Open State Function. Why: A check opens and settles its state first. How: This loads it and waits for it.
+import { PLA_PRO_ARR } from '../support/feedback.ts'; // What: Placeholder Property Array. Why: The dark theme toggle is read over the placeholder color too. How: This adds it to the probed properties.
 import { REA_STA_ARR } from '../support/states.ts';   // What: Reachable State Array. Why: Controls that show only in states a visitor opens by hand, such as the picker form's step buttons, need those states listed. How: This lists those states, of which the feedback probe takes the ones its toggle rows name.
 import { REG_STA_ARR } from '../support/states.ts';   // What: Regeneration State Array. Why: The loader cards' pending look shows only while a list regenerates. How: This lists the regenerating state, which stops partway through.
 import { snaEleFun   } from '../support/feedback.ts'; // What: Snapshot Element Function. Why: Each look is recorded with whether each part of it would ease. How: This runs inside the page to read it.
@@ -879,6 +880,18 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 		actStr : '',
 		attStr : 'data-option-select-active',
+		inaStr : null,
+		selStr : '[class*="theRowDiv--custom"]',
+		staArr : SET_IDE_ARR
+
+
+	},
+
+	{ // What: Dark Custom Theme Row. Why: A dark custom theme's row recolors its name field and placeholder. How: This flips the custom row's data-theme-dark-active.
+
+
+		actStr : '',
+		attStr : 'data-theme-dark-active',
 		inaStr : null,
 		selStr : '[class*="theRowDiv--custom"]',
 		staArr : SET_IDE_ARR
@@ -2024,7 +2037,9 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
  * that changes either way, on the element or anything inside it, has to be
  * eased ({@link snaProFun}); under reduced motion none of them may ease
  * ({@link movProFun}). A row that flips a rail's scroll attribute also reads
- * its two edge fade offsets, which only a transition naming them can ease. A
+ * its two edge fade offsets, which only a transition naming them can ease,
+ * and a row that flips the custom theme's dark state also reads the
+ * placeholder color property its name field eases. A
  * kind with no reachable element in a state its row names is a problem too,
  * so the check can't pass by quietly losing one.
  *
@@ -2067,7 +2082,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 		const oriValStr = await togCurObj.getAttribute( togTarObj.attStr ); // What: Original Value String. Why: The element is left as the page had it. How: This reads the attribute's value, or null when it's absent.
-		const proNamArr = /^data-scroll-(start|end)-active$/.test( togTarObj.attStr ) ? EDG_PRO_ARR : FOC_PRO_ARR;                                                                                                    // What: Property Name Array. Why: A rail's edge fades are custom properties that only its scroll attributes change, so only those rows read them. How: This picks the list with the fade offsets for a scroll attribute row, or the focus list for any other.
+		const proNamArr = /^data-scroll-(start|end)-active$/.test( togTarObj.attStr ) ? EDG_PRO_ARR : togTarObj.attStr === 'data-theme-dark-active' ? PLA_PRO_ARR : FOC_PRO_ARR;                                                                                                    // What: Property Name Array. Why: A rail's edge fades are custom properties that only its scroll attributes change, so only those rows read them. How: This picks the list with the fade offsets for a scroll attribute row, or the focus list for any other.
 		const togDesStr = await togCurObj.evaluate( ( togCurEle ) => `${ togCurEle.tagName.toLowerCase() } "${ ( togCurEle.getAttribute( 'aria-label' ) || togCurEle.textContent || '' ).trim().slice( 0, 30 ) }"` ); // What: Toggle Description String. Why: A problem should name the element a person would recognize. How: This joins its tag with its label or the start of its text.
 
 
