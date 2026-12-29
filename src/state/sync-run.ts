@@ -495,6 +495,10 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
+		setAccErrStr( null ); // What: Error Clear. Why: A repeat of the same failure has to be shown and announced anew. How: This clears any old failure before the attempt.
+
+
+
 		try { // What: Link Finish Try. Why: An expired or wrong link must explain itself. How: This signs in and forgets the remembered address.
 
 
@@ -508,8 +512,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			await firModObj.finLinFun( emaAdrStr.trim(), linCurStr ); // What: Link Sign-In Call. Why: The link's code signs the address in. How: This finishes it.
 
 			localStorage.removeItem( STG_NAM_OBJ.SIG_EMA_STR ); // What: Address Forget. Why: The address was only needed until the link was used. How: This removes it.
-
-			setAccErrStr( null ); // What: Error Clear. Why: The sign-in worked. How: This clears any old failure.
 
 			setLinUrlStr( null ); // What: Link Clear. Why: Nothing waits anymore. How: This clears the link.
 
@@ -1174,6 +1176,10 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const buySynFun = async () : Promise< void > => { // What: Buy Sync Function. Why: An unpaid account buys sync through Polar. How: This asks the checkout function for a checkout and sends the person to it, explaining a failure.
 
 
+		setAccErrStr( null ); // What: Error Clear. Why: A repeat of the same failure has to be shown and announced anew. How: This clears any old failure before the attempt.
+
+
+
 		try { // What: Checkout Try. Why: A network or setup failure must explain itself. How: This proves who is buying and opens the checkout.
 
 
@@ -1337,12 +1343,14 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const sigGooFun = async () => { // What: Sign Google Function. Why: Google is one way in. How: This opens its window and explains a failure.
 
 
-		try { // What: Google Sign-In Try. Why: The window can be closed or blocked. How: This signs in and clears any old failure.
+		setAccErrStr( null ); // What: Error Clear. Why: A repeat of the same failure has to be shown and announced anew. How: This clears any old failure before the attempt.
+
+
+
+		try { // What: Google Sign-In Try. Why: The window can be closed or blocked. How: This signs in.
 
 
 			await ( await staWatFun() ).sigGooFun(); // What: Google Sign-In Call. Why: Google's window does the sign-in. How: This opens it and waits.
-
-			setAccErrStr( null ); // What: Error Clear. Why: The sign-in worked. How: This clears any old failure.
 
 
 		}
@@ -1392,14 +1400,16 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const senLinFun = async ( emaAdrStr : string ) : Promise< boolean > => { // What: Send Link Function. Why: Email sign-in sends a link. How: This remembers the address, sends the link, and explains a failure, resolving whether it went out.
 
 
+		setAccErrStr( null ); // What: Error Clear. Why: A repeat of the same failure has to be shown and announced anew. How: This clears any old failure before the attempt.
+
+
+
 		try { // What: Link Send Try. Why: A bad address or a network failure must explain itself. How: This remembers the address and sends the link.
 
 
 			localStorage.setItem( STG_NAM_OBJ.SIG_EMA_STR, emaAdrStr.trim() ); // What: Address Remember. Why: Opening the link in this browser finishes without typing it again. How: This stores the address.
 
 			await ( await staWatFun() ).senLinFun( emaAdrStr.trim(), `${ window.location.origin }/` ); // What: Link Send Call. Why: The link leads back to this app. How: This sends it with the app's address.
-
-			setAccErrStr( null ); // What: Error Clear. Why: The link went out. How: This clears any old failure.
 
 
 
@@ -1453,6 +1463,10 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	*/
 
 	const sigOutFun = async () => { // What: Sign Out Function. Why: A device can leave its account and keep its data. How: This signs out and forgets the sync record, so signing in again is a first sync.
+
+
+		setAccErrStr( null ); // What: Error Clear. Why: A repeat of the same failure has to be shown and announced anew. How: This clears any old failure before the attempt.
+
 
 
 		try { // What: Sign-Out Try. Why: The record belongs to the account being left. How: This signs out, forgets the record, and clears the status.

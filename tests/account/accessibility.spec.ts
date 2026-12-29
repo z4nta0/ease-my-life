@@ -286,7 +286,7 @@ test( 'the first-sync choice passes the accessibility checks', async ( { browser
 
 
 
-test( 'the first-sync choice hands focus on', async ( { page : curPagObj } ) => { // What: Choice Focus Test. Why: Pressing the choice removes the row holding focus, which must not fall to the page. How: This reaches the choice, presses it from the keyboard, and checks where focus lands.
+test( 'the first-sync choice hands focus on and announces the result', async ( { page : curPagObj } ) => { // What: Choice Focus Test. Why: Pressing the choice removes the row holding focus, which must not fall to the page. How: This reaches the choice, presses it from the keyboard, and checks the announced result and where focus lands.
 
 
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
@@ -299,6 +299,7 @@ test( 'the first-sync choice hands focus on', async ( { page : curPagObj } ) => 
 	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).focus(); // What: Choice Focus Call. Why: A keyboard user presses the choice with focus on it. How: This focuses the choice button.
 	await curPagObj.keyboard.press( 'Enter' );                                  // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
 
+	await expect( curPagObj.locator( '.livRegDiv' ), 'the first sync’s result is announced' ).toHaveText( /^Synced at / ); // What: Result Announcement Assertion. Why: The choice starts a sync whose result a screen reader user has to hear. How: This checks the live region holds the synced sentence.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.
 
 

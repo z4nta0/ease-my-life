@@ -572,6 +572,43 @@ test( "the Account section's error alert and status regions are in the page and 
 
 
 
+test( 'a failure that repeats is shown anew', async ( { page : curPagObj } ) => { // What: Repeat Failure Test. Why: The same message staying on screen would say nothing to a screen reader user on a second failure. How: This fails the same way twice and checks the second message is a new element.
+
+
+	const emaAdrStr = uniEmaFun( 'repeat-fail' ); // What: Email Address String. Why: The link needs an address the emulator can record it for. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );     // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+
+
+	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
+
+	await linReqFun( curPagObj, emaAdrStr ); // What: Link Request Call. Why: Sending a link shows the paste form. How: This sends one and leaves the page on that state.
+
+
+
+	const pasInpLoc = curPagObj.locator( '[data-element-name-hook~="accPasInp"]' );     // What: Paste Input Locator. Why: Both failures are typed here. How: This finds the field.
+	const errSpaLoc = curPagObj.locator( '[data-element-name-hook~="accErrPar"] span' ); // What: Error Span Locator. Why: Each failure is its own span. How: This finds the alert region's span.
+
+
+	await pasInpLoc.fill( 'https://example.com/' ); // What: Wrong Link Fill Call. Why: An address that isn't a sign-in link fails without a request. How: This types it.
+	await pasInpLoc.press( 'Enter' );               // What: First Submit Call. Why: This is the first failure. How: This presses Enter.
+
+	await expect( errSpaLoc ).toHaveText( 'That isn’t a sign-in link from Ease My Life.' ); // What: First Error Assertion. Why: The first failure must show. How: This checks the sentence.
+
+	await errSpaLoc.evaluate( ( spaCurEle ) => spaCurEle.setAttribute( 'data-test-seen', '' ) ); // What: First Span Mark Call. Why: A new element is told apart from the old by this mark. How: This marks the first span.
+
+	await pasInpLoc.press( 'Enter' ); // What: Second Submit Call. Why: The same failure happens again. How: This presses Enter.
+
+	await expect( errSpaLoc.and( curPagObj.locator( ':not([data-test-seen])' ) ) ).toHaveText( 'That isn’t a sign-in link from Ease My Life.' ); // What: New Error Assertion. Why: A screen reader only announces content added anew. How: This checks an unmarked span holds the sentence.
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
+
+
+} );
+
+
+
 test( 'signing out after a pasted link clears the link-sent sentence', async ( { page : curPagObj } ) => { // What: Sent Sentence Clear Test. Why: A link sent before signing in belongs to the session that was left, so signing out mustn't say it was sent again. How: This sends a link, signs in by pasting it without a reload, signs out, and checks the status paragraph no longer names a sent link.
 
 
