@@ -212,8 +212,8 @@
 
 
 }
-.catGroSpa:hover,
-.catModSpa:hover { /* What: Hovered Category Group And Mode Spans. Why: A tag that explains itself should respond to the pointer. How: This darkens its outline and text a step. */
+.catGroSpa[role='button']:hover,
+.catModSpa[role='button']:hover { /* What: Hovered Category Group And Mode Spans. Why: A tag cut short opens its tip, so it should answer the pointer, while a tag that fits is inert and stays still. How: This darkens its outline and text a step, only while it stands as the tip's button. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -221,8 +221,8 @@
 
 
 }
-.catGroSpa:active,
-.catModSpa:active { /* What: Pressed Category Group And Mode Spans. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+.catGroSpa[role='button']:active,
+.catModSpa[role='button']:active { /* What: Pressed Category Group And Mode Spans. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
