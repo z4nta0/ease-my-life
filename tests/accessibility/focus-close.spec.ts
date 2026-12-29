@@ -1208,3 +1208,73 @@ test( 'the Reminders breakdown pager arrows hand focus to each other at a limit'
 // #endregion Module Init
 
 
+
+test( 'skipping the welcome card hands focus to the open tab', async ( { page : curPagObj } ) => { // What: Welcome Skip Focus Test. Why: The skip button unmounts the welcome card, and focus must not fall to the page. How: This presses the skip button from the keyboard on an empty install and checks the main area holds focus.
+
+
+	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'welcome-phone' )!; // What: State Record Object. Why: An empty install opens on the welcome card. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
+
+
+	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The card shows on an empty install. How: This opens the state.
+
+
+
+	await curPagObj.getByRole( 'button', { name : 'I’ll explore myself' } ).press( 'Enter' ); // What: Skip Press Call. Why: A keyboard user skips the tour. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="appConMai"]' ) ).toBeFocused(); // What: Main Focus Assertion. Why: No control opened this card, so focus lands on the open tab. How: This checks the main area holds it.
+
+
+} );
+
+
+
+test( 'starting the tour from the welcome card hands focus to the coach card', async ( { page : curPagObj } ) => { // What: Welcome Start Focus Test. Why: The start button unmounts the welcome card, and focus must not fall to the page. How: This presses the start button from the keyboard on an empty install and checks a coach card control holds focus.
+
+
+	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'welcome-phone' )!; // What: State Record Object. Why: An empty install opens on the welcome card. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
+
+
+	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The card shows on an empty install. How: This opens the state.
+
+
+
+	await curPagObj.getByRole( 'button', { name : 'Take the quick tour' } ).press( 'Enter' ); // What: Start Press Call. Why: A keyboard user takes the tour. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"]) :focus' ) ).toHaveCount( 1 ); // What: Coach Focus Assertion. Why: Focus moves into the tour's card. How: This checks one of its controls holds focus.
+
+
+} );
+
+
+
+test( 'a tutorial card intro hands focus back to the card on a skip and to the tour on a start', async ( { page : curPagObj } ) => { // What: Tutorial Intro Focus Test. Why: A mini tour's intro card unmounts on either button, and focus must not fall to the page. How: This opens a tutorial from the keyboard, skips it and checks the card's undo check holds focus, then starts another and checks focus is on the coach card.
+
+
+	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
+
+
+	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
+
+
+
+	const staButLoc = curPagObj.getByRole( 'button', { name : /^Start the / } );    // What: Start Button Locator. Why: A card's start control opens its intro card. How: This finds them.
+	const diaLoc    = curPagObj.locator( '[data-element-name-hook~="intScrDiv"]' ); // What: Dialog Locator. Why: The intro card is read by its hook. How: This finds it.
+
+
+	await staButLoc.first().press( 'Enter' ); // What: First Start Call. Why: A keyboard user opens a tutorial. How: This presses Enter on the first card.
+
+	await diaLoc.getByRole( 'button', { exact : true, name : 'Skip' } ).press( 'Enter' ); // What: Intro Skip Call. Why: A keyboard user declines it. How: This presses Enter on "Skip".
+
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The cancelled card swaps its start control for an undo check. How: This checks focus is on an "Undo" control.
+
+
+	await staButLoc.first().press( 'Enter' ); // What: Second Start Call. Why: The start button is checked on another card. How: This presses Enter on the next one.
+
+	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: Intro Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"]) :focus' ) ).toHaveCount( 1 ); // What: Coach Focus Assertion. Why: Focus moves into the tour's card. How: This checks one of its controls holds focus.
+
+
+} );
+
+

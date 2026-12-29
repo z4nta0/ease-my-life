@@ -7,9 +7,11 @@ import cssModObj from './intro-modal.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: This is the UI library IntModCom is built on. How: This is used directly (React.useRef, for one) inside the component below.
 
 
-import { createPortal } from 'react-dom';            // What: Create Portal. Why: The modal must render into <body> so it lays over the whole app instead of being clipped by an ancestor's own overflow/stacking context. How: This is called with the modal's own JSX and document.body inside IntModCom's return.
-import { redMotFun    } from '../utils/motion.ts';   // What: Reduced Motion Function. Why: A user who prefers reduced motion should not see the card's own slide-in entrance animation. How: This is called below to decide whether the rise entrance modifier class is applied.
-import { useModIneFun } from '../ui/modal-inert.ts'; // What: Use Modal Inert Function. Why: Tab must not leave the open modal for the page behind it. How: This is called with the primary button's ref, making everything outside the modal inert while it's open.
+import { createPortal } from 'react-dom';              // What: Create Portal. Why: The modal must render into <body> so it lays over the whole app instead of being clipped by an ancestor's own overflow/stacking context. How: This is called with the modal's own JSX and document.body inside IntModCom's return.
+import { firTarFun    } from '../ui/focus-handoff.ts'; // What: First Target Function. Why: A skipped card's focus has a first choice and fallbacks. How: This builds the opener lookup.
+import { latFocFun    } from '../ui/focus-handoff.ts'; // What: Later Focus Function. Why: The modal unmounts on a choice, so no hook of its own is left to move focus. How: This is called after each button's handler.
+import { redMotFun    } from '../utils/motion.ts';     // What: Reduced Motion Function. Why: A user who prefers reduced motion should not see the card's own slide-in entrance animation. How: This is called below to decide whether the rise entrance modifier class is applied.
+import { useModIneFun } from '../ui/modal-inert.ts';   // What: Use Modal Inert Function. Why: Tab must not leave the open modal for the page behind it. How: This is called with the primary button's ref, making everything outside the modal inert while it's open.
 
 // #endregion Imports
 
@@ -35,7 +37,7 @@ import { useModIneFun } from '../ui/modal-inert.ts'; // What: Use Modal Inert Fu
 
 // #region Components
 
-type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun : () => void, onRetUsrFun? : () => void, onSkiTouFun : () => void, parEleArr : React.ReactNode[], pilLabArr? : string[], retLabStr? : string, skiLabStr? : string, titHeaStr : string }; // What: Intro-Modal-Component Props Type. Why: Every tour opens with the same intro modal, filled with its own icon, heading, paragraphs, pills, and button labels. How: This types IntModCom's props.
+type ImcProTyp = { begLabStr? : string, focMaiBoo? : boolean, icoTopEle : React.ReactNode, onBegTouFun : () => void, onRetUsrFun? : () => void, onSkiTouFun : () => void, parEleArr : React.ReactNode[], pilLabArr? : string[], retLabStr? : string, skiLabStr? : string, titHeaStr : string }; // What: Intro-Modal-Component Props Type. Why: Every tour opens with the same intro modal, filled with its own icon, heading, paragraphs, pills, and button labels. How: This types IntModCom's props.
 
 // #region IntModCom
 
@@ -57,6 +59,10 @@ type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun
  *
  * @param props.begLabStr   - Begin Label String: The primary button's own
  *                            visible text; defaults to "Get started".
+ * @param props.focMaiBoo   - Focus Main Boolean: True sends focus to the main
+ *                            area after a skip, for a card no control
+ *                            opened; defaults to false, which returns it
+ *                            to the opener.
  * @param props.icoTopEle   - Icon Top Element: The icon or glyph node rendered
  *                            above the title, typically an <IcoSvgCom /> or an
  *                            inline <svg>.
@@ -92,7 +98,7 @@ type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun
  *
 */
 
-function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetUsrFun, onSkiTouFun, parEleArr, pilLabArr, retLabStr = 'I’ve used Ease My Life before', skiLabStr = 'Skip', titHeaStr } : ImcProTyp ) : React.ReactPortal {
+function IntModCom ( { begLabStr = 'Get started', focMaiBoo = false, icoTopEle, onBegTouFun, onRetUsrFun, onSkiTouFun, parEleArr, pilLabArr, retLabStr = 'I’ve used Ease My Life before', skiLabStr = 'Skip', titHeaStr } : ImcProTyp ) : React.ReactPortal {
 
 
 	const redMotBoo = redMotFun(); // What: Reduced Motion Boolean. Why: The card's own slide-in entrance animation should be skipped when the user prefers reduced motion. How: This calls the shared redMotFun() check once per render.
@@ -101,12 +107,45 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 	const [ leaFunObj, setLeaFunObj ] = React.useState< { runFun : () => void } | null >( null ); // What: Leave Function Object And Setter. Why: A chosen button must let the modal play its leave before the caller's own handler unmounts it. How: This holds the chosen button's handler while the leave plays, null otherwise, and is run by the scrim's animation end below.
 
+	const [ opeCurEle ] = React.useState( () => document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null ); // What: Opener Current Element. Why: A skipped tour hands focus back to the control that opened its card. How: This reads the focused control on the first render, before the primary button takes focus.
+	const [ artCurEle ] = React.useState( () => opeCurEle?.closest( 'article' ) ?? null );                                                                                  // What: Article Current Element. Why: A cancelled card swaps its start control for an undo check in the same card. How: This reads the card holding the opener.
+
 	const priButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Primary Button Reference. Why: The primary action button needs a stable handle so it can be focused on mount. How: This starts null and is attached to the primary button's own ref prop below.
 
 
 	React.useEffect( () => { if ( priButRef.current ) priButRef.current.focus( { preventScroll : true } ); }, [] ); // What: Primary Focus Effect. Why: The primary button should be focused on mount so pressing Enter starts the tour right away, without scrolling the modal down to it. How: This focuses priButRef's current button with preventScroll, once, on mount only, guarded so it no-ops if the ref isn't attached yet.
 
 	useModIneFun( priButRef, true ); // What: Modal Inert Call. Why: Tab must stay inside the modal instead of reaching the app behind it. How: This makes everything outside the modal inert for as long as it's mounted, which is only while it's open.
+
+
+
+	// #region Focus Handoff
+
+	const maiTarFun = () => document.querySelector< HTMLElement >( '[data-element-name-hook~="appConMai"]' ); // What: Main Target Function. Why: A closed card with no opener to return to lands on the open tab. How: This finds the main area.
+
+	const opeTarFun = firTarFun( // What: Opener Target Function. Why: The opener may be gone or swapped once the card closes. How: This tries the opener, the card's undo check, then the main area.
+
+
+		() => opeCurEle?.isConnected ? opeCurEle : null,                                          // What: Opener Lookup. Why: The control that opened the card is the first choice. How: This returns it while it's still in the page.
+		() => artCurEle?.querySelector< HTMLElement >( 'button[aria-label^="Undo "]' ) ?? null,   // What: Undo Check Lookup. Why: A cancelled card may mount an undo check in place of its start control. How: This finds a button named "Undo ..." in the card.
+		maiTarFun
+
+
+	);
+
+	const coaTarFun = () => { // What: Coach Target Function. Why: A started tour's next control sits on its coach card. How: This returns the last enabled button on the visible card, its primary button when that's enabled.
+
+
+		const butEleArr = document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"]) button:not(:disabled)' ); // What: Button Element Array. Why: The hidden measurer's copy must be left out. How: This lists the real card's enabled buttons.
+
+
+
+		return butEleArr[ butEleArr.length - 1 ] ?? null; // What: Last Button Return. Why: The primary button comes last on the card. How: This returns it, or null before the card mounts.
+
+
+	};
+
+	// #endregion Focus Handoff
 
 
 
@@ -186,13 +225,13 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 						className={` ${ cssModObj.intActBut }   ${ cssModObj.intActButPrimary } `}
 
-						onClick={ staLeaFun( onBegTouFun ) }
-					>{ begLabStr }</button>{ /* What: Intro Action Button Element. Why: This is the tour's own main call to action, styled as the primary button. How: This is focused on mount via priButRef and calls onBegTouFun once the leave ends after a click. */ }
+						onClick={ staLeaFun( () => { onBegTouFun(); latFocFun( coaTarFun, 3000 ); } ) } // What: On Click. Why: Every intro card button unmounts the card, so focus moves into the tour it starts. How: This starts the leave, then runs onBegTouFun and waits for the coach card.
+					>{ begLabStr }</button>{ /* What: Intro Action Button Element. Why: This is the tour's own main call to action, styled as the primary button. How: This is focused on mount via priButRef and calls onBegTouFun once the leave ends after a click, then moves focus into the tour. */ }
 
 					<button
 						className={` ${ cssModObj.intActBut }   ${ cssModObj.intActButGhost } `}
 
-						onClick={ staLeaFun( onSkiTouFun ) }
+						onClick={ staLeaFun( () => { onSkiTouFun(); latFocFun( focMaiBoo ? maiTarFun : opeTarFun, 600 ); } ) } // What: On Click. Why: A skipped card must hand focus on rather than drop it to the page. How: This starts the leave, then runs onSkiTouFun and focuses the opener, or the main area when focMaiBoo asks.
 					>{ skiLabStr }</button>{ /* What: Intro Action Button Element. Why: A user must always be able to decline a tour instead of taking it, so this is styled as the quieter ghost button. How: This calls onSkiTouFun once the leave ends after a click. */ }
 
 					{ onRetUsrFun && ( // What: Returning User Check. Why: Not every intro modal offers a way past onboarding for someone who has used the app before. How: This shows the text button when the caller passes its handler.
@@ -203,7 +242,7 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 							data-element-name-hook='intRetBut'
 
-							onClick={ staLeaFun( onRetUsrFun ) }
+							onClick={ staLeaFun( () => { onRetUsrFun(); latFocFun( maiTarFun, 600 ); } ) } // What: On Click. Why: The returning-user path leaves for Settings, so focus moves to the open tab. How: This starts the leave, then runs onRetUsrFun and focuses the main area.
 						>{ retLabStr }</button> // What: Intro Return Button Element. Why: Someone restoring a backup or signing in to sync doesn't need onboarding. How: This calls onRetUsrFun once the leave ends after a click. Its data-element-name-hook is read by the test suites.
 
 
