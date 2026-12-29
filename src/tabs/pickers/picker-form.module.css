@@ -816,7 +816,7 @@
 
 /* #region togSwiBut */
 
-.togSwiBut { /* What: Toggle Switch Button. Why: Each on or off setting uses a switch that keeps its size beside its text. How: This draws a pill track whose knob slides across, fading its color, and eases its hover, press, and focus ring. */
+.togSwiBut { /* What: Toggle Switch Button. Why: Each on or off setting uses a switch that keeps its size beside its text. How: This draws a pill track whose knob slides across, fading its color, and eases its hover, hover lift, press, and focus ring. */
 
 
 	background    : var( --bor-mai-col );                /* Border Main Color = oklch( 0.91 0.005 240 ) */
@@ -849,6 +849,13 @@
 
 
 	background : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
+.togSwiBut:where( :not( :disabled ) ):hover { /* What: Hovered Toggle Switch Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -1598,7 +1605,7 @@
 
 /* #region pooEdiBut */
 
-.pooEdiBut { /* What: Pool Edit Button. Why: Each item opens its editor from a small button. How: This draws a small outlined square that tints on hover, and eases its press and focus ring. */
+.pooEdiBut { /* What: Pool Edit Button. Why: Each item opens its editor from a small button. How: This draws a small outlined square that tints on hover, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -1623,6 +1630,13 @@
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.pooEdiBut:where( :not( :disabled ) ):hover { /* What: Hovered Pool Edit Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -1662,7 +1676,7 @@
 /* #region pooDelBut */
 
 .pooDelBut,
-.pooDelSpa { /* What: Pool Delete Button And Span. Why: Each item can be deleted from a small button. How: This draws a small outlined square that tints in the danger color on hover, and eases its press and focus ring. */
+.pooDelSpa { /* What: Pool Delete Button And Span. Why: Each item can be deleted from a small button. How: This draws a small outlined square that tints in the danger color on hover, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -1695,6 +1709,13 @@
 
 	cursor  : default;
 	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+
+
+}
+.pooDelBut:where( :not( :disabled ) ):hover { /* What: Hovered Pool Delete Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -1751,7 +1772,7 @@
 
 /* #region iteAddBut */
 
-.iteAddBut { /* What: Item Add Button. Why: Adding an item is a full-width dashed button below the pool. How: This draws a dashed outline that tints in the accent on hover, and eases its press and focus ring. */
+.iteAddBut { /* What: Item Add Button. Why: Adding an item is a full-width dashed button below the pool. How: This draws a dashed outline that tints in the accent on hover, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -1779,6 +1800,13 @@
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.iteAddBut:where( :not( :disabled ) ):hover { /* What: Hovered Item Add Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
