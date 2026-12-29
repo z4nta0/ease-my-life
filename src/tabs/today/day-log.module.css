@@ -364,6 +364,53 @@
 
 }
 
+.donChiSpa--arrive,
+.staIcoSpa--arrive,
+.staPilSpa--arrive { /* What: Arriving Done Chip, Status Icon, And Status Pill Spans. Why: A status earned after the log opened should ease in rather than appear at once. How: This fades it in as it mounts. */
+
+
+	animation : chipArriveFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Arriving Spans. Why: Someone who asked for less motion shouldn't see this fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.donChiSpa--arrive,
+	.staIcoSpa--arrive,
+	.staPilSpa--arrive { /* What: Still Arriving Done Chip, Status Icon, And Status Pill Spans. Why: The status should simply show. How: This turns the fade off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+@keyframes chipArriveFadeIn { /* What: Chip Arrive Fade In Keyframes. Why: A status that turns up should settle into view. How: This fades it in. */
+
+
+	from {
+
+
+		opacity : 0;
+
+
+	}
+
+	to {
+
+
+		opacity : 1;
+
+
+	}
+
+
+}
+
 /* #endregion staIcoSpa */
 
 

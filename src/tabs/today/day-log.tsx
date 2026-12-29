@@ -52,6 +52,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  *  - Types
  *  - Constants
  *  - Helpers
+ *  - Hooks
  *  - Components
  *  - Exports
  *
@@ -538,7 +539,109 @@ const neuModFun = ( modKeyStr : string ) : boolean => modKeyStr === 'weighted' |
 
 
 
+// #region Hooks
+
+// #region useHasMouFun
+
+/**
+ * useHasMouFun = Use Has Mounted Function
+ *
+ * @summary
+ * Reads false on a component's first render and true from the render after its
+ * mount, so a child that appears later can tell it arrived after the rest.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns Whether the component has mounted.
+ * @see {@link hasMouBoo}
+ *
+ * @example
+ * ```ts
+ * useHasMouFun() // => hasMouBoo
+ * ```
+ *
+*/
+
+function useHasMouFun () : boolean {
+
+
+	const [ hasMouBoo, setHasMouBoo ] = React.useState( false ); // What: Has Mounted Boolean And Setter. Why: The first render has to read as not yet mounted. How: This starts false and is flipped by the effect below.
+
+
+	React.useEffect( () => { setHasMouBoo( true ); }, [] ); // What: Mounted Effect. Why: The flag flips once the component is on the page. How: This sets hasMouBoo true after the first render.
+
+
+
+	return hasMouBoo; // What: Has Mounted Return. Why: The caller hands it to the children that may arrive later. How: This returns the flag.
+
+
+}
+
+// #endregion useHasMouFun
+
+// #endregion Hooks
+
+
+
 // #region Components
+
+type ApcProTyp = { arrClaStr : string, children : React.ReactNode, claNamStr : string, hasMouBoo : boolean, titStr? : string }; // What: Arrival-Span-Component Props Type. Why: A tile or chip that appears after its log has opened eases in, while the ones there from the start stay still. How: This types ArrSpaCom's props, named Apc since Asc already belongs to another component.
+
+// #region ArrSpaCom
+
+/**
+ * ArrSpaCom = Arrival Span Component
+ *
+ * @summary
+ * A span that takes its arrival class only when it mounted after the log
+ * around it had, so a status that turns up later fades in.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.arrClaStr - Arrival Class String: The module class that plays
+ *                          the arrival.
+ * @param props.children  - Children: What the span holds.
+ * @param props.claNamStr - Class Name String: The span's own classes.
+ * @param props.hasMouBoo - Has Mounted Boolean: {@link useHasMouFun}
+ * @param props.titStr    - Title String: The span's title text, omitted when
+ *                          it has none.
+ *
+ * @returns The span.
+ *
+ * @example
+ * ```tsx
+ * ArrSpaCom({ arrClaStr, children, claNamStr, ... }) // => <ArrSpaCom />
+ * ```
+ *
+*/
+
+function ArrSpaCom ( { arrClaStr, children, claNamStr, hasMouBoo, titStr } : ApcProTyp ) : React.JSX.Element {
+
+
+	const [ arrBoo ] = React.useState( hasMouBoo ); // What: Arrived Boolean. Why: Only the first look at the flag says whether this span arrived later. How: This keeps the value hasMouBoo had when the span mounted.
+
+
+
+	return (
+
+
+		<span
+			className={ arrBoo ? ` ${ claNamStr }   ${ arrClaStr } ` : claNamStr }
+
+			title={ titStr }
+		>{ children }</span> // What: Arrival Span Element. Why: The chip or tile is the thing that fades in. How: This adds the arrival class when the span arrived after its log.
+
+
+	);
+
+
+}
+
+// #endregion ArrSpaCom
+
+
 
 type IecProTyp = { className? : string, icoKeyStr : string, stoWidNum? : number }; // What: Icon-Set-Component Props Type. Why: A status icon draws one named shape, optionally styled and stroked by its parent. How: This types IcoSetCom's props, named Iec since Isc already belongs to another component.
 
@@ -921,6 +1024,10 @@ type ShcProTyp = { iteFlaObj : IteFlaTyp | undefined }; // What: Status-Chip-Com
 function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 
 
+	const hasMouBoo = useHasMouFun(); // What: Has Mounted Boolean. Why: A status that turns up after the row first draws eases in. How: This reads whether the chips have mounted.
+
+
+
 	if ( !iteFlaObj || !iteFlaObj.anyBoo ) { // What: No Rows Guard. Why: An item with no pick-log rows today has nothing to show but a placeholder. How: This returns the em-dash placeholder span below (a display glyph, not prose) before building any chips.
 
 
@@ -977,13 +1084,14 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 			{ chiKeyArr.map( ( chiKeyStr ) => ( // What: Chip Map Callback. Why: One small span is needed per earned chip. How: This renders each chiKeyArr key as a titled icon span, reading its glyph, title, and stroke width from STA_TAB_OBJ.
 
 
-				<span
+				<ArrSpaCom
 					key={ chiKeyStr }
 
-					className={` ${ cssModObj.staIcoSpa }   ${ chiKeyStr === 'auto' ? cssModObj.staIcoSpaAuto : '' }   ${ chiKeyStr === 'push' ? cssModObj.staIcoSpaPush : '' }   ${ chiKeyStr === 'roll' ? cssModObj.staIcoSpaRoll : '' }   ${ chiKeyStr === 'skip' ? cssModObj.staIcoSpaSkip : '' }   ${ chiKeyStr === 'done' ? cssModObj.staIcoSpaDone : '' } `}
-
-					title={ STA_TAB_OBJ[ chiKeyStr ].labStr }
-				>{ /* What: Status Icon Span Element. Why: Each earned status gets its own small colored icon. How: This wraps IcoSetCom for the key's glyph and stroke width, tinted by the staIcoSpa modifier class matching chiKeyStr. */ }
+					arrClaStr={ cssModObj.staIcoSpaArrive }
+					claNamStr={` ${ cssModObj.staIcoSpa }   ${ chiKeyStr === 'auto' ? cssModObj.staIcoSpaAuto : '' }   ${ chiKeyStr === 'push' ? cssModObj.staIcoSpaPush : '' }   ${ chiKeyStr === 'roll' ? cssModObj.staIcoSpaRoll : '' }   ${ chiKeyStr === 'skip' ? cssModObj.staIcoSpaSkip : '' }   ${ chiKeyStr === 'done' ? cssModObj.staIcoSpaDone : '' } `}
+					hasMouBoo={ hasMouBoo }
+					titStr={ STA_TAB_OBJ[ chiKeyStr ].labStr }
+				>{ /* What: Arrival Span Component. Why: Each earned status gets its own small colored icon, which fades in when earned after the row drew. How: This wraps IcoSetCom for the key's glyph and stroke width, tinted by the staIcoSpa modifier class matching chiKeyStr. */ }
 
 
 					<IcoSetCom
@@ -994,7 +1102,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 					/>{ /* What: Icon Set Component. Why: This is the chip's own glyph. How: This draws the key's glyph at its own stroke width. */ }
 
 
-				</span>
+				</ArrSpaCom>
 
 
 			))}
@@ -1012,7 +1120,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 
 
 
-type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, pilTexStr : string, stoWidNum : number }; // What: Status-Pill-Component Props Type. Why: A reminder row's done and skipped statuses each pair a glyph with a pill, differing in glyph, weight, tint, and label. How: This types StaPilCom's props, named from the initials of its own name.
+type SpcProTyp = { hasMouBoo : boolean, icoClaStr : string, icoKeyStr : string, pilClaStr : string, pilTexStr : string, stoWidNum : number }; // What: Status-Pill-Component Props Type. Why: A reminder row's done and skipped statuses each pair a glyph with a pill, differing in glyph, weight, tint, and label. How: This types StaPilCom's props, named from the initials of its own name.
 
 // #region StaPilCom
 
@@ -1022,10 +1130,12 @@ type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, p
  * @summary
  * Renders a reminder row's status as a glyph tile followed by a pill, the
  * pair a done or skipped reminder shows, with the glyph, its stroke weight,
- * both tints, and the label all passed in.
+ * both tints, and the label all passed in. The pair fades in when it appears
+ * after its log has mounted.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.hasMouBoo - Has Mounted Boolean: {@link useHasMouFun}
  * @param props.icoClaStr - Icon Class String: The status tint class the
  *                          glyph tile carries beside its base class.
  * @param props.icoKeyStr - Icon Key String: Which shape the glyph draws.
@@ -1043,7 +1153,7 @@ type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, p
  *
 */
 
-function StaPilCom ( { icoClaStr, icoKeyStr, pilClaStr, pilTexStr, stoWidNum } : SpcProTyp ) : React.JSX.Element {
+function StaPilCom ( { hasMouBoo, icoClaStr, icoKeyStr, pilClaStr, pilTexStr, stoWidNum } : SpcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1052,7 +1162,11 @@ function StaPilCom ( { icoClaStr, icoKeyStr, pilClaStr, pilTexStr, stoWidNum } :
 		<React.Fragment>{ /* What: Status Pill Fragment. Why: The glyph tile and its own pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
 
 
-			<span className={` ${ cssModObj.staIcoSpa }   ${ icoClaStr } `}>{ /* What: Status Icon Span Element. Why: A status needs a recognizable glyph before its pill. How: This renders IcoSetCom's shape tinted by icoClaStr. */ }
+			<ArrSpaCom
+				arrClaStr={ cssModObj.staIcoSpaArrive }
+				claNamStr={` ${ cssModObj.staIcoSpa }   ${ icoClaStr } `}
+				hasMouBoo={ hasMouBoo }
+			>{ /* What: Arrival Span Component. Why: A status needs a recognizable glyph before its pill. How: This renders IcoSetCom's shape tinted by icoClaStr. */ }
 
 
 				<IcoSetCom
@@ -1063,11 +1177,15 @@ function StaPilCom ( { icoClaStr, icoKeyStr, pilClaStr, pilTexStr, stoWidNum } :
 				/>{ /* What: Icon Set Component. Why: The status glyph matches the Day Log legend. How: This draws the shape icoKeyStr names. */ }
 
 
-			</span>
+			</ArrSpaCom>
 
 
 
-			<span className={` ${ cssModObj.staPilSpa }   ${ pilClaStr } `}>{ pilTexStr }</span>{ /* What: Status Pill Span Element. Why: The status needs a plain, fixed label alongside its glyph. How: This renders pilTexStr, tinted by pilClaStr. */ }
+			<ArrSpaCom
+				arrClaStr={ cssModObj.staPilSpaArrive }
+				claNamStr={` ${ cssModObj.staPilSpa }   ${ pilClaStr } `}
+				hasMouBoo={ hasMouBoo }
+			>{ pilTexStr }</ArrSpaCom>{ /* What: Arrival Span Component. Why: The status needs a plain, fixed label alongside its glyph. How: This renders pilTexStr, tinted by pilClaStr. */ }
 
 
 		</React.Fragment>
@@ -1551,6 +1669,10 @@ type PlcProTyp = { dayKeyStr : string, isaSupBoo : boolean, picRcdObj : PicRcdTy
 function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp ) : React.JSX.Element {
 
 
+	const hasMouBoo = useHasMouFun(); // What: Has Mounted Boolean. Why: A done count that turns up after the block drew eases in. How: This reads whether the block has mounted.
+
+
+
 	const [ bloOpeBoo, setBloOpeBoo ] = React.useState( true ); // What: Block Open Boolean And Setter. Why: This picker's own item table starts expanded, but can be collapsed independently of every other picker's own block. How: This is flipped by the header button's own onClick below.
 
 	const picIteArr = staAppObj.items.filter( ( iteRcdObj ) => iteRcdObj.pickerId === picRcdObj.id ); // What: Picker Item Array. Why: Every row below is one of this picker's own items, not the whole app's. How: This filters staAppObj's own items down to picRcdObj's own ID.
@@ -1686,7 +1808,11 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 					{ donCouNum > 0 && ( // What: Done Chip Visibility Check. Why: The done chip only makes sense once at least 1 item is actually completed. How: This renders the chip only while donCouNum is positive.
 
 
-						<span className={ cssModObj.donChiSpa }>{ /* What: Done Chip Span Element. Why: The done count reads with its own check glyph. How: This wraps the glyph and the count. */ }
+						<ArrSpaCom
+							arrClaStr={ cssModObj.donChiSpaArrive }
+							claNamStr={ cssModObj.donChiSpa }
+							hasMouBoo={ hasMouBoo }
+						>{ /* What: Arrival Span Component. Why: The done count reads with its own check glyph. How: This wraps the glyph and the count. */ }
 
 
 							<IcoSetCom
@@ -1701,7 +1827,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 							<span>{ donCouNum } done</span>{ /* What: Done Count Span Element. Why: This says how many items are done today. How: This renders donCouNum followed by the word "done". */ }
 
 
-						</span>
+						</ArrSpaCom>
 
 
 					) }
@@ -2132,6 +2258,10 @@ type RlcProTyp = { onCloLogFun : () => void, staAppObj : StaAppTyp }; // What: R
 function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Element {
 
 
+	const hasMouBoo = useHasMouFun(); // What: Has Mounted Boolean. Why: A done or skipped status that turns up after the log opened eases in. How: This reads whether the log has mounted.
+
+
+
 	// #region Reminder Task Sets
 
 	const ancDatObj = parDatFun( staAppObj.today && staAppObj.today.generatedAt );                                     // What: Anchor Date Object. Why: Every lookup below must use the anchor date frozen at the last generation, not live "now". How: This calls parDatFun with staAppObj's own today.generatedAt, if any.
@@ -2299,6 +2429,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 								<StaPilCom
+									hasMouBoo={ hasMouBoo }
 									icoClaStr={ cssModObj.staIcoSpaDone }
 									icoKeyStr={ STA_TAB_OBJ.done.icoStr }
 									pilClaStr={ cssModObj.staPilSpaDone }
@@ -2319,6 +2450,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 								<StaPilCom
+									hasMouBoo={ hasMouBoo }
 									icoClaStr={ cssModObj.staIcoSpaSkip }
 									icoKeyStr={ STA_TAB_OBJ.skip.icoStr }
 									pilClaStr={ cssModObj.staPilSpaSkipped }
