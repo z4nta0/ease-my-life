@@ -77,19 +77,20 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
 // #region Constants
 
 const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]'; // What: Control Selector String. Why: The elements a person can press or focus are interactions, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
-const FEE_REA_ARR = [ 'checklist-desktop', 'data-card-conditional-desktop', 'data-card-group-desktop', 'data-card-group-phone', 'picker-form-conditional-desktop', 'picker-form-group-desktop', 'picker-form-group-phone', 'picker-form-items-desktop', 'reminders-log-desktop', 'stats-picker-phone', 'tour-desktop' ]; // What: Feedback Reachable Array. Why: The toggled states of controls that show only once a visitor opens something, such as the picker form's step buttons, exist only in the states that open them. How: This names the reachable states the feedback probe adds.
-const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];          // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration state.
-const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                         // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
-const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                              // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
-const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                            // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
-const DAT_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'data-' ) );                                                                          // What: Data Identifier Array. Why: The Data tab's chevrons show on its states. How: This lists the Data states' names.
-const PIC_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'picker' ) );                                                                         // What: Pickers Identifier Array. Why: The Pickers tab's add button shows on its states. How: This lists the Pickers states' names.
-const PIL_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => /^(data|picker|stats)-?/.test( ideCurStr ) );                                                               // What: Pill Identifier Array. Why: The filter rails' pills show on the Data, Pickers, and Stats states. How: This lists those states' names.
-const SET_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'settings-' ) );                                                                      // What: Settings Identifier Array. Why: The Settings tab's theme rows show on its states. How: This lists the Settings states' names.
-const SKI_STA_ARR = [ 'today-desktop', 'today-phone', 'pickers-desktop', 'pickers-phone', 'stats-desktop', 'stats-phone', 'data-desktop', 'data-phone', 'settings-desktop', 'settings-phone', ...LEG_PAT_ARR ]; // What: Skip State Array. Why: The skip link waits above the screen on every plain tab and every legal page, while an open modal or help mode makes it unreachable. How: This names the states where the probe has to find it, the legal pages by their paths.
-const STA_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'stats-' ) );                                                                         // What: Stats Identifier Array. Why: The Stats tab's scope tabs show on its states. How: This lists the Stats states' names.
-const TAB_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !staRcdObj.ideStr.startsWith( 'privacy' ) ).map( ( staRcdObj ) => staRcdObj.ideStr );   // What: Tab Identifier Array. Why: The tab bar and its help button show on every state with the backup loaded, except under the Privacy panel, which covers them. How: This lists those states' names.
-const TOD_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && staRcdObj.tabStr === 'today' ).map( ( staRcdObj ) => staRcdObj.ideStr );                // What: Today Identifier Array. Why: The Today tab's cards show on its states. How: This lists those states' names.
+const FEE_REA_ARR = [ 'checklist-desktop', 'conditional-name-row-desktop', 'data-card-conditional-desktop', 'data-card-group-desktop', 'data-card-group-phone', 'duplicate-form-conditional-phone', 'group-name-editor-desktop', 'picker-form-conditional-desktop', 'picker-form-group-desktop', 'picker-form-group-phone', 'picker-form-items-desktop', 'rail-drawer-phone', 'reminder-name-row-desktop', 'reminders-log-desktop', 'stats-picker-phone', 'tour-desktop' ]; // What: Feedback Reachable Array. Why: The toggled states of controls that show only once a visitor opens something, such as the picker form's step buttons, exist only in the states that open them. How: This names the reachable states the feedback probe adds.
+const FEE_TOG_ARR = [ 'group-name-editor-desktop' ];                                                                                                                                                                                                                                                                                                                                                                                    // What: Feedback Toggle Array. Why: Probing another control blurs an open group name field, which closes it and replaces what was found. How: This names the states probed for their toggles alone.
+const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];                                                                                                                                                                                                                                                                             // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration state.
+const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                                                                                                                                                                                                                                                                                            // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
+const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                                                                                                                                                                                                                                                                                                 // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
+const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                                                                                                                                                                                                                                                                                               // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
+const DAT_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'data-' ) );                                                                                                                                                                                                                                                                                                                                             // What: Data Identifier Array. Why: The Data tab's chevrons show on its states. How: This lists the Data states' names.
+const PIC_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'picker' ) );                                                                                                                                                                                                                                                                                                                                            // What: Pickers Identifier Array. Why: The Pickers tab's add button shows on its states. How: This lists the Pickers states' names.
+const PIL_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => /^(data|picker|stats)-?/.test( ideCurStr ) );                                                                                                                                                                                                                                                                                                                                  // What: Pill Identifier Array. Why: The filter rails' pills show on the Data, Pickers, and Stats states. How: This lists those states' names.
+const SET_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'settings-' ) );                                                                                                                                                                                                                                                                                                                                         // What: Settings Identifier Array. Why: The Settings tab's theme rows show on its states. How: This lists the Settings states' names.
+const SKI_STA_ARR = [ 'today-desktop', 'today-phone', 'pickers-desktop', 'pickers-phone', 'stats-desktop', 'stats-phone', 'data-desktop', 'data-phone', 'settings-desktop', 'settings-phone', ...LEG_PAT_ARR ];                                                                                                                                                                                                                         // What: Skip State Array. Why: The skip link waits above the screen on every plain tab and every legal page, while an open modal or help mode makes it unreachable. How: This names the states where the probe has to find it, the legal pages by their paths.
+const STA_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'stats-' ) );                                                                                                                                                                                                                                                                                                                                            // What: Stats Identifier Array. Why: The Stats tab's scope tabs show on its states. How: This lists the Stats states' names.
+const TAB_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !staRcdObj.ideStr.startsWith( 'privacy' ) && staRcdObj.ideStr !== 'rail-drawer-phone' ).map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                                                                                                                                                          // What: Tab Identifier Array. Why: The tab bar and its help button show on every state with the backup loaded, except under the Privacy panel and the open drawer's scrim, which cover them. How: This lists those states' names.
+const TOD_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && staRcdObj.tabStr === 'today' ).map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                                                                                                                                                                                                                   // What: Today Identifier Array. Why: The Today tab's cards show on its states. How: This lists those states' names.
 
 
 
@@ -1013,6 +1014,102 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		inaStr : null,
 		selStr : '[class*="picRerBut"]',
 		staArr : [ 'pick-result-desktop' ]
+
+
+	},
+
+	{ // What: Open Day Log Block Row. Why: A Day Log block's chevron turns as the block opens and closes. How: This flips the first reachable block header's aria-expanded.
+
+
+		actStr : 'true',
+		attStr : 'aria-expanded',
+		inaStr : 'false',
+		selStr : '[class*="bloHeaBut"]',
+		staArr : [ 'day-log-desktop' ]
+
+
+	},
+
+	{ // What: Open Rail Drawer Row. Why: The phone's side drawer slides in and casts its shadow while open. How: This flips its data-rail-open-active.
+
+
+		actStr : '',
+		attStr : 'data-rail-open-active',
+		inaStr : null,
+		selStr : '[class*="appTabNav--side"]',
+		staArr : [ 'rail-drawer-phone' ]
+
+
+	},
+
+	{ // What: Reorderable Today Card Row. Why: A Today card dashes its border while Edit Mode makes it draggable. How: This flips the first reachable item card's data-card-reorder-active, found by its whole hook, since a reminder card carries a second one.
+
+
+		actStr : '',
+		attStr : 'data-card-reorder-active',
+		inaStr : null,
+		selStr : '[data-element-name-hook="todCarArt"]',
+		staArr : [ 'edit-mode-desktop' ]
+
+
+	},
+
+	{ // What: Done Progress Dash Row. Why: A group's progress dash fills once its row is done. How: This flips the first reachable dash's data-dash-done-active.
+
+
+		actStr : '',
+		attStr : 'data-dash-done-active',
+		inaStr : null,
+		selStr : '[class*="proDasIta"]',
+		staArr : [ 'today-desktop', 'today-phone' ]
+
+
+	},
+
+	{ // What: Invalid Conditional Form Field Row. Why: The new conditional form's name field turns red while its name is refused. How: This flips its aria-invalid.
+
+
+		actStr : 'true',
+		attStr : 'aria-invalid',
+		inaStr : 'false',
+		selStr : '[class*="forTexInp"][aria-invalid]',
+		staArr : [ 'duplicate-form-conditional-phone' ]
+
+
+	},
+
+	{ // What: Invalid Conditional Name Row Row. Why: A conditional row's name field reddens its underline while its name is refused. How: This flips its aria-invalid.
+
+
+		actStr : 'true',
+		attStr : 'aria-invalid',
+		inaStr : 'false',
+		selStr : '[class*="rowNamInp"]',
+		staArr : [ 'conditional-name-row-desktop' ]
+
+
+	},
+
+	{ // What: Invalid Group Name Row. Why: A group's name field takes a warm frame once its name is refused. How: This flips its data-name-invalid-active.
+
+
+		actStr : '',
+		attStr : 'data-name-invalid-active',
+		inaStr : null,
+		selStr : '[class*="groNamInp"]',
+		staArr : [ 'group-name-editor-desktop' ]
+
+
+	},
+
+	{ // What: One-Time Reminder Icon Row. Why: A reminder row's icon tile reads warm for a one-time reminder. How: This flips the first reachable tile's data-reminder-once-active.
+
+
+		actStr : '',
+		attStr : 'data-reminder-once-active',
+		inaStr : null,
+		selStr : '[class*="rowIcoSpa"]',
+		staArr : [ 'reminder-name-row-desktop' ]
 
 
 	}
@@ -2024,9 +2121,10 @@ for ( const redMotBoo of [ false, true ] ) for ( const staRcdObj of FEE_STA_ARR 
 
 		// #region Probe Runs
 
-		const togProArr = await togProFun( curPagObj, staRcdObj.ideStr, redMotBoo ); // What: Toggle Problem Array. Why: Every switched state has to show and ease. How: This flips the toggles first, since probing the controls moves focus and the pointer, which can close what a toggle shows.
-		const feeResObj = await feeProFun( curPagObj, staRcdObj.ideStr, redMotBoo ); // What: Feedback Result Object. Why: Every kind of control has to respond. How: This probes them, collecting problems and notes.
-		const hovProArr = await hovProFun( curPagObj, redMotBoo );                   // What: Hover Problem Array. Why: The cards and rows that respond to hover are checked too. How: This probes them.
+		const togProArr = await togProFun( curPagObj, staRcdObj.ideStr, redMotBoo );                                            // What: Toggle Problem Array. Why: Every switched state has to show and ease. How: This flips the toggles first, since probing the controls moves focus and the pointer, which can close what a toggle shows.
+		const togOnlBoo = FEE_TOG_ARR.includes( staRcdObj.ideStr );                                                             // What: Toggle Only Boolean. Why: Some states can't take a control probe. How: This is true for a state FEE_TOG_ARR names.
+		const feeResObj = togOnlBoo ? { notArr : [], proArr : [] } : await feeProFun( curPagObj, staRcdObj.ideStr, redMotBoo ); // What: Feedback Result Object. Why: Every kind of control has to respond. How: This probes them, collecting problems and notes, unless the state is probed for toggles alone.
+		const hovProArr = togOnlBoo ? [] : await hovProFun( curPagObj, redMotBoo );                                             // What: Hover Problem Array. Why: The cards and rows that respond to hover are checked too. How: This probes them, unless the state is probed for toggles alone.
 
 		// #endregion Probe Runs
 
