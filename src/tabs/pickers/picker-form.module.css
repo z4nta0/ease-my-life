@@ -221,10 +221,24 @@
 
 }
 
-.steCheSvg { /* What: Step Check SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+.steCheSvg { /* What: Step Check SVG. Why: A finished step's check should land rather than snap in, and a press on the icon should land on its button. How: This bounces the icon in as it appears, and lets pointer events pass through it to the button. */
 
 
+	animation      : global( checkDoneBounce ) var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */ /* What: Global checkDoneBounce Keyframes. Why: The checkDoneBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	pointer-events : none;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Step Check SVG. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.steCheSvg { /* What: Still Step Check SVG. Why: The check should simply appear. How: This turns its bounce off. */
+
+
+		animation : none;
+
+
+	}
 
 
 }
