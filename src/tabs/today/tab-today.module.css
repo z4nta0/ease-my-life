@@ -2239,15 +2239,29 @@
 
 /* #region genConDiv */
 
-.genConDiv { /* What: Generate Confirm Div. Why: Confirming a regenerate replaces the footer button with an inline question. How: This stacks the message and actions centered at a readable width. */
+.genConDiv { /* What: Generate Confirm Div. Why: Confirming a regenerate replaces the footer button with an inline question. How: This stacks the message and actions centered at a readable width, rising in as it swaps into the footer. */
 
 
 	align-items    : center;
+	animation      : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	display        : flex;
 	flex-direction : column;
 	gap            : var( --spa-ver-m01 );                /* Spacing Vertical Base Minus 1 = 11px */
 	max-width      : calc( var( --ver-rhy-p12 ) * 1rem ); /* Vertical Rhythm Base Plus 12 ~= 425.596px */
 	text-align     : center;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Generate Confirm Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.genConDiv { /* What: Still Generate Confirm Div. Why: The row should simply swap in. How: This turns its rise off. */
+
+
+		animation : none;
+
+
+	}
 
 
 }
@@ -2279,13 +2293,27 @@
 
 /* #region fooActDiv */
 
-.fooActDiv { /* What: Footer Actions Div. Why: The footer's buttons sit centered in a row. How: This centers them in a spaced row. */
+.fooActDiv { /* What: Footer Actions Div. Why: The footer's buttons sit centered in a row. How: This centers them in a spaced row, rising in as it swaps into the footer. */
 
 
 	align-items     : center;
+	animation       : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	display         : flex;
 	gap             : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
 	justify-content : center;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Footer Actions Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.fooActDiv { /* What: Still Footer Actions Div. Why: The row should simply swap in. How: This turns its rise off. */
+
+
+		animation : none;
+
+
+	}
 
 
 }

@@ -43,27 +43,29 @@ import { leaCloFun } from '../../ui/leave-close.ts'; // What: Leave Close Functi
  * row playing its leaving animation after "Cancel". canConFun backs out of the
  * pending delete: under reduced motion it clears the confirm state at once,
  * and otherwise it marks the row as leaving, then clears both once the
- * leaving animation's base duration step has passed.
+ * leaving animation's base duration step has passed. conRetStr is the ID of
+ * the row that last came back that way, so its content can ease back in.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param void - This function takes no parameters.
  *
- * @returns The confirming and leaving IDs, the confirming ID's setter, and the
- *          "Cancel" handler.
+ * @returns The confirming, leaving, and returned IDs, the confirming ID's
+ *          setter, and the "Cancel" handler.
  *
  * @example
  * ```ts
- * useDelConFun() // => { canConFun, conDelStr, conLeaStr, setConDelStr }
+ * useDelConFun() // => { canConFun, conDelStr, conLeaStr, conRetStr, ... }
  * ```
  *
 */
 
-function useDelConFun () : { canConFun : () => void, conDelStr : string | null, conLeaStr : string | null, setConDelStr : ( nexIdeStr : string | null ) => void } {
+function useDelConFun () : { canConFun : () => void, conDelStr : string | null, conLeaStr : string | null, conRetStr : string | null, setConDelStr : ( nexIdeStr : string | null ) => void } {
 
 
 	const [ conDelStr, setConDelStr ] = React.useState< string | null >( null ); // What: Confirm Delete String And Setter. Why: Deleting a pool item asks for confirmation inline, in place of that row's own normal content. How: This holds the ID currently showing its own delete-confirm row.
 	const [ conLeaStr, setConLeaStr ] = React.useState< string | null >( null ); // What: Confirm Leaving String And Setter. Why: Cancelling a delete confirmation needs its own out-animation before the row reverts to normal. How: This holds the ID currently playing that leaving animation, cleared once it finishes.
+	const [ conRetStr, setConRetStr ] = React.useState< string | null >( null ); // What: Confirm Returned String And Setter. Why: A row's content that comes back after "Cancel" should ease in, which a row drawn for the first time shouldn't. How: This holds the ID of the row last cancelled.
 
 
 
@@ -101,6 +103,8 @@ function useDelConFun () : { canConFun : () => void, conDelStr : string | null, 
 
 			setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
 
+			setConRetStr( conDelStr ); // What: Returned Record Call. Why: This row's content is about to come back. How: This records the cancelled ID.
+
 
 		}, () => setConLeaStr( conDelStr ) ); // What: Leaving Stage Call. Why: The confirm row needs to actually play its own out-animation now. How: This copies the current conDelStr into conLeaStr.
 
@@ -111,7 +115,7 @@ function useDelConFun () : { canConFun : () => void, conDelStr : string | null, 
 
 
 
-	return { canConFun, conDelStr, conLeaStr, setConDelStr }; // What: Delete Confirm Return. Why: The caller needs the confirm state, its setter, and the "Cancel" handler. How: This returns canConFun, both IDs, and setConDelStr.
+	return { canConFun, conDelStr, conLeaStr, conRetStr, setConDelStr }; // What: Delete Confirm Return. Why: The caller needs the confirm state, its setter, and the "Cancel" handler. How: This returns canConFun, the three IDs, and setConDelStr.
 
 
 }
