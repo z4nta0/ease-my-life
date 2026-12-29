@@ -1520,6 +1520,33 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 
 } );
 
+
+
+test( "a header's page link and logo hand focus to the new tab", async ( { page : curPagObj } ) => { // What: Header Switch Focus Test. Why: The pressed button unmounts with its tab, and focus must not fall to the page. How: This presses the Settings header's "Data page" link and then the logo from the keyboard, and checks the main area holds focus after each.
+
+
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: Its header holds a link to another tab. How: This loads the backup, opens the app, and switches to the Settings tab.
+
+
+	const maiLoc = curPagObj.locator( '#main' ); // What: Main Locator. Why: Focus should land on the open tab's area. How: This finds the main area.
+
+
+	await maiLoc.getByRole( 'button', { exact : true, name : 'Data page' } ).press( 'Enter' ); // What: Page Link Press Call. Why: A keyboard user follows the header's link. How: This presses Enter on "Data page".
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ) ).toBeVisible(); // What: Data Tab Shown Assertion. Why: The focus check only means something once the tab has switched. How: This checks "Create Picker" shows.
+
+	await expect( maiLoc ).toBeFocused(); // What: Link Focus Assertion. Why: The link left the page with its tab. How: This checks the main area holds focus.
+
+
+	await maiLoc.locator( '[data-element-name-hook~="braMarBut"]' ).press( 'Enter' ); // What: Logo Press Call. Why: A keyboard user goes home by the logo. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( '[data-tab-today-active]' ) ).toHaveCount( 1 ); // What: Today Tab Shown Assertion. Why: The focus check only means something once the tab has switched. How: This checks the main area marks Today as open.
+
+	await expect( maiLoc ).toBeFocused(); // What: Logo Focus Assertion. Why: The logo left the page with its tab. How: This checks the main area holds focus.
+
+
+} );
+
 // #endregion Module Init
 
 

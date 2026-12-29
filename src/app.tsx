@@ -595,7 +595,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-	const maiEleRef = React.useRef< HTMLElement | null >( null ); // What: Main Element Reference. Why: selTabFun resets the shared main scroller's position on tab switch, and the skip link moves focus to it. How: This is attached to main's own ref prop below.
+	const maiEleRef = React.useRef< HTMLElement | null >( null ); // What: Main Element Reference. Why: selTabFun resets the shared main scroller's position on tab switch, and it and the skip link move focus to it. How: This is attached to main's own ref prop below.
 
 
 
@@ -610,7 +610,10 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-	const selTabFun = React.useCallback( ( tabIdeStr : string ) => { // What: Select Tab Function. Why: Switching tabs should always land at the top of the new tab, not keep the previous tab's scroll position. How: This sets the active tab, closes the rail, moves focus to the rail's handle from a tab bar where it's drawn, and resets the shared main scroller's scrollTop to 0.
+	const actIdeRef = React.useRef( actIdeStr ); // What: Active Identifier Reference. Why: selTabFun is created once, so it needs the shown tab's current ID to tell a real switch from a press on the same tab. How: This starts at the first tab and is written by selTabFun.
+
+
+	const selTabFun = React.useCallback( ( tabIdeStr : string ) => { // What: Select Tab Function. Why: Switching tabs should always land at the top of the new tab, not keep the previous tab's scroll position. How: This sets the active tab, closes the rail, moves focus to the rail's handle from a tab bar where it's drawn or to the main area from inside the leaving tab, and resets the shared main scroller's scrollTop to 0.
 
 
 		setActIdeStr( tabIdeStr ); // What: Active Tab Update Call. Why: This is the actual tab switch. How: This writes the requested tab ID into actIdeStr.
@@ -621,10 +624,15 @@ function AppRooCom () : React.JSX.Element {
 		if ( document.activeElement?.closest( '[data-element-name-hook~="appTabNav"]' ) ) document.querySelector< HTMLElement >( '[data-element-name-hook~="raiHanBut"]' )?.focus(); // What: Drawer Focus Handoff. Why: A closing drawer hides the tab that holds focus, which would drop focus to the page. How: This focuses the rail's handle when focus sits in a tab bar, which does nothing where the handle isn't drawn.
 
 
+		if ( tabIdeStr !== actIdeRef.current && maiEleRef.current?.contains( document.activeElement ) ) maiEleRef.current.focus( { preventScroll : true } ); // What: Main Focus Handoff. Why: A header's page link or logo unmounts with its tab, which would drop focus to the page. How: This focuses the main area, which stays mounted, when a real switch is pressed from inside it.
+
+		actIdeRef.current = tabIdeStr; // What: Active Identifier Update. Why: The next press compares against this tab. How: This stores the requested ID.
+
+
 		if ( maiEleRef.current ) maiEleRef.current.scrollTop = 0; // What: Scroll Reset Guard. Why: The shared main scroller would otherwise keep the previous tab's scroll position. How: This zeroes the scroll position of the main element, if it's currently mounted.
 
 
-	}, [] ); // What: Callback Dependency Array. Why: selTabFun only closes over stable setters and a ref, none of which ever change identity. How: An empty array means this callback is created once and never recreated.
+	}, [] ); // What: Callback Dependency Array. Why: selTabFun only closes over stable setters and refs, none of which ever change identity. How: An empty array means this callback is created once and never recreated.
 
 
 
