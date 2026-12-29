@@ -378,6 +378,37 @@ test( 'the link-sent and link-needs-address screens pass the accessibility check
 
 } );
 
+
+
+test( "the Account section's error state passes the accessibility checks", async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Error Screen Test. Why: A failed sign-in adds a message no other screen shows. How: This pastes a link that isn't a sign-in link and checks the screen with its error.
+
+
+	const emaAdrStr = uniEmaFun( 'a11y-error' ); // What: Email Address String. Why: The link needs an address the emulator can record it for. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );    // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+
+
+	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
+
+	await linReqFun( curPagObj, emaAdrStr ); // What: Link Request Call. Why: Sending a link shows the paste form. How: This sends one and leaves the page on that state.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).fill( 'https://example.com/' ); // What: Wrong Link Fill Call. Why: An address that isn't a sign-in link fails without a request. How: This types it into the paste field.
+	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).press( 'Enter' );               // What: Wrong Link Submit Call. Why: The submit is what fails. How: This presses Enter in the field.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accErrPar"]' ) ).toHaveText( 'That isn’t a sign-in link from Ease My Life.' ); // What: Error Wait. Why: The screen is ready once the message shows. How: This waits for the alert region's sentence.
+
+
+
+	await chePagFun( curPagObj, engNamStr ); // What: Error Check Call. Why: The error state must pass. How: This checks it.
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
+
+
+} );
+
 // #endregion Module Init
 
 

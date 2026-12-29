@@ -379,6 +379,38 @@ test( 'an unpaid account buys sync, and the app picks up the paid claim on its o
 
 
 
+test( 'a checkout that fails to start explains itself and hands focus back to "Unlock sync"', async ( { page : curPagObj } ) => { // What: Failed Checkout Test. Why: "Unlock sync" disables while the checkout opens, so a failure must be told and focus must not fall to the page. How: This stubs a checkout reply with no address, presses the button from the keyboard, and checks the message and focus.
+
+
+	const emaAdrStr = uniEmaFun( 'buy-fail' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );  // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+
+
+	await creAccFun( emaAdrStr, false ); // What: Account Create Call. Why: Only an unpaid account is offered the purchase. How: This creates it with no paid claim.
+
+	await curPagObj.route( '**/.netlify/functions/checkout', ( rouCurObj ) => rouCurObj.fulfill( { json : {} } ) ); // What: Checkout Stub. Why: The failure is staged, and an error status would itself log a page error. How: This answers with no checkout address.
+
+	await freSigFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: Only a signed-in account can buy. How: This opens the app, skips the welcome tour, and signs in.
+
+
+
+	const buyButLoc = curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ); // What: Buy Button Locator. Why: The press and the focus check use the same button. How: This finds "Unlock sync".
+
+
+	await buyButLoc.press( 'Enter' ); // What: Unlock Press Call. Why: A keyboard user starts the purchase. How: This presses Enter on the button.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accErrPar"]' ) ).toHaveText( 'The checkout couldn’t be started. Try again in a moment.' ); // What: Failure Message Assertion. Why: The person has to be told. How: This checks the alert region's sentence.
+	await expect( buyButLoc ).toBeFocused();                                                                                                                // What: Focus Return Assertion. Why: The button re-enabled and the person was on it. How: This checks it holds focus again.
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
+
+
+} );
+
+
+
 test( "a returning user skips onboarding and lands on Settings' Account section", async ( { page : curPagObj } ) => { // What: Returning User Test. Why: Someone restoring a backup or signing in to sync shouldn't sit through onboarding. How: This picks the returning-user option on a fresh install and checks where it lands.
 
 
