@@ -497,6 +497,29 @@ test( 'deleting the Data tab picker above an open draft keeps focus on a control
 
 
 
+test( 'collapsing a new Data tab conditional with no name hands focus to "Add a conditional"', async ( { page : curPagObj } ) => { // What: Invalid Conditional Collapse Test. Why: A new conditional with an invalid name is discarded with its row, so its row button never mounts. How: This adds a conditional, clears its name, presses its "Collapse" from the keyboard, and checks where focus lands.
+
+
+	await odcCarFun( curPagObj ); // What: Conditionals Open Call. Why: The add button lives in the Conditionals card. How: This opens the Data tab and then the card.
+
+
+	const addButLoc = curPagObj.getByRole( 'button', { name : 'Add a conditional' } );                          // What: Add Button Locator. Why: It starts the new row and should take focus back. How: This finds it by its name.
+	const newRowLoc = curPagObj.locator( '[data-element-name-hook~="lisIteDiv"][data-row-edit-active]' ).last(); // What: New Row Locator. Why: The draft row is the open one. How: This finds it.
+
+
+	await addButLoc.click(); // What: Add Press Call. Why: The new row opens from the button. How: This presses it.
+
+	await newRowLoc.getByRole( 'textbox', { name : 'Conditional name' } ).fill( '' ); // What: Name Clear Call. Why: An empty name can't be saved. How: This empties the field.
+
+	await newRowLoc.getByRole( 'button', { name : /^Collapse/ } ).first().press( 'Enter' ); // What: Collapse Press Call. Why: The chevron discards the invalid row. How: This presses Enter on it.
+
+	await expect( addButLoc ).toBeFocused(); // What: Add Focus Assertion. Why: Focus must not fall to the page. How: This checks "Add a conditional" holds it.
+
+
+} );
+
+
+
 test( 'the odds stepper hands focus to its other button at a limit', async ( { page : curPagObj } ) => { // What: Odds Stepper Limit Test. Why: A press that reaches 90% disables the focused "Raise odds", and focus must not fall to the page. How: This raises a new conditional's odds to the ceiling from the keyboard and checks "Lower odds" holds focus.
 
 

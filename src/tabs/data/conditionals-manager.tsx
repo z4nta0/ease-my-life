@@ -954,10 +954,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									ariInvBoo={ !!namErrStr }
 									ariLabStr='Conditional name'
 
-									onChvCliFun={ () => { // What: On Chevron Click Function. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+									onChvCliFun={ () => { // What: On Chevron Click Function. Why: The chevron button goes with the closing row, so focus must move on instead of falling to the page. How: This asks for focus on the control left behind, then keeps and closes the row.
 
 
-										reqFocFun( trgMapObj.getFun( conCurObj.id ) ); // What: Focus Request Call. Why: The chevron button is replaced by the closed row's button, so focus must move there. How: This asks for focus on that row button.
+										reqFocFun( trgMapObj.getFun( penConObj && namErrStr ? 'add' : conCurObj.id ) ); // What: Focus Request Call. Why: The closed row's button replaces the chevron, except that a new conditional with an invalid name is discarded with its row. How: This asks for focus on the row button, or on "Add a conditional" for that discarded row.
 
 										keeCloFun(); // What: Keep Close Call. Why: The row must close after the chevron press. How: This keeps and closes the row.
 
