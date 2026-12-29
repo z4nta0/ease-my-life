@@ -3,6 +3,9 @@
 
 // #region Imports
 
+import React from 'react'; // What: React. Why: The slot remembers that an editor has held it. How: This is called for useState.
+
+
 import { annStaFun } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes, and a deleted item's row goes away, so each result must be announced to screen reader users. How: This is called once the item saves or its delete is confirmed.
 import { ButBasCom } from '../../ui/button.tsx';       // What: Button Base Component. Why: The delete confirm's "Cancel" and "Delete" actions are buttons. How: This renders each with its own kind and size.
 import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the candidates in order and takes the first mounted, enabled one.
@@ -265,7 +268,8 @@ type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void,
  * there. An open existing-item editor takes priority, rendered here through
  * the item card with its focus handoff and closing animation. Otherwise a
  * new-item draft editor the caller renders through shoNewFun takes the slot,
- * and with neither open the plain "Add Item" button does. The caller holds
+ * and with neither open the plain "Add Item" button does, fading in when it
+ * takes the slot back from an editor. The caller holds
  * the editor state, the draft, and the new-item branch itself, since the two
  * pools commit a new item differently, and hands in its own module's classes.
  *
@@ -318,6 +322,14 @@ type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void,
 */
 
 function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, newIteObj, onAddIteFun, opePenFun, patDraFun, picDatObj, picIteArr, pooIteArr, reqFocFun, setEdiCloBoo, setEdiIteStr, shoNewFun, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
+
+
+	const [ hasEdiBoo, setHasEdiBoo ] = React.useState( false ); // What: Has Editor Boolean And Setter. Why: "Add Item" fades in when it takes the slot back, never as the slot first shows. How: This starts false and turns true once an editor has held the slot.
+
+
+
+	if ( !hasEdiBoo && ( ediIteStr || newIteObj ) ) setHasEdiBoo( true ); // What: Editor Held Check. Why: The first editor to hold the slot means the button's next showing is a return. How: This sets the flag while rendering, which React applies before the screen updates.
+
 
 
 	if ( ediIteStr ) { // What: Existing Item Editor Branch. Why: An existing item's own editor takes priority whenever one is open. How: This looks up the live item (needed while the editor closes and to notice a deletion) and renders its editor, or nothing if it vanished.
@@ -394,6 +406,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 
 			className={ claModObj.iteAddBut }
 
+			data-add-return-active={ hasEdiBoo || undefined } // What: Add Return Active Attribute. Why: The button eases back in after an editor leaves the slot. How: This sets the presence-only attribute once an editor has held the slot.
 			data-element-name-hook='iteAddBut'
 
 			disabled={ disAddBoo }

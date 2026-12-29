@@ -193,7 +193,7 @@ test( "the daily cadence's help bubble fades out and back with the cadence", asy
 
 
 
-test( 'the empty pool note fades back in once the new item card closes', async ( { page : curPagObj } ) => { // What: Empty Note Arrival Test. Why: The note returns after "Cancel" and should ease in rather than reappear at once. How: This opens the new picker form's items step, opens and cancels a new item, and checks the note plays a fade.
+test( 'the empty pool note and "Add Item" fade back in once the new item card closes', async ( { page : curPagObj } ) => { // What: Empty Note Arrival Test. Why: The note returns after "Cancel" and should ease in rather than reappear at once. How: This opens the new picker form's items step, opens and cancels a new item, and checks that the note and "Add Item" play a fade, which the button doesn't on first showing.
 
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
@@ -207,6 +207,12 @@ test( 'the empty pool note fades back in once the new item card closes', async (
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                                 // What: Next Click Call. Why: The pool is on the second step. How: This moves on.
 
 
+	const addButLoc = curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ); // What: Add Button Locator. Why: The button returns too. How: This finds it by its hook.
+
+
+	await expect( addButLoc ).not.toHaveAttribute( 'data-add-return-active' ); // What: No First Fade Assertion. Why: The button doesn't fade in as the step first shows. How: This checks the return attribute is absent.
+
+
 	await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: The note leaves while a new item is edited. How: This opens the new item card.
 
 	await curPagObj.locator( '[data-element-name-hook~="iteAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Cancel Call. Why: Cancelling brings the note back. How: This presses the card's "Cancel".
@@ -217,6 +223,7 @@ test( 'the empty pool note fades back in once the new item card closes', async (
 
 	await expect( empDivLoc ).toBeVisible();                                                                     // What: Note Back Assertion. Why: The note returns once the card closes. How: This waits for it to show.
 	expect( await empDivLoc.evaluate( ( divCurEle ) => getComputedStyle( divCurEle ).animationName ) ).not.toBe( 'none' ); // What: Note Animation Assertion. Why: The note should fade in. How: This reads its animation name.
+	expect( await addButLoc.evaluate( ( butCurEle ) => getComputedStyle( butCurEle ).animationName ) ).not.toBe( 'none' );  // What: Button Animation Assertion. Why: The returning button should fade in. How: This reads its animation name.
 
 
 } );

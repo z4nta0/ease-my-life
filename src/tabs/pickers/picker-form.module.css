@@ -1789,6 +1789,13 @@
 
 
 }
+.iteAddBut[data-add-return-active] { /* What: Returned Item Add Button. Why: A button that takes its slot back from an editor should ease in rather than reappear at once. How: This fades it in while rising. */
+
+
+	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Item Add Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -1796,6 +1803,13 @@
 
 
 		transition : none;
+
+
+	}
+	.iteAddBut[data-add-return-active] { /* What: Still Returned Item Add Button. Why: The button should simply reappear. How: This turns the fade off. */
+
+
+		animation : none;
 
 
 	}
