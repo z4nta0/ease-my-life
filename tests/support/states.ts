@@ -1660,6 +1660,104 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 	},
 
+	{ // What: Install Dismissed Desktop State. Why: A dismissed install offer leaves its own note in the storage row. How: This opens Settings at 1,280px, fakes the browser's install offer, and dismisses it from "Install app".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'install-dismissed-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Install Dismissed Desktop Action Function. Why: The state shows the dismissed note. How: This fires the faked offer, presses "Install app", and waits for the note.
+
+
+			await fakInsFun( curPagObj, 'dismissed' ); // What: Install Offer Call. Why: The browser offers an install only on its own cue. How: This fires a faked offer that resolves dismissed.
+
+			await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click. Why: The press runs the offer. How: This presses "Install app".
+
+			await curPagObj.getByText( 'Install dismissed.' ).first().waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
+
+			await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The click leaves the browser's Tab starting point mid page. How: This puts it back at the top, so a keyboard walk covers every stop.
+
+		}
+
+
+	},
+
+	{ // What: Protect Declined Desktop State. Why: A declined "Protect Data" request leaves its own note in the storage row. How: This opens Settings at 1,280px, fakes the browser declining persistence, and presses "Protect Data".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'protect-declined-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Protect Declined Desktop Action Function. Why: The state shows the declined note. How: This fakes the answer, presses "Protect Data", and waits for the note.
+
+
+			await curPagObj.evaluate( () => { Object.defineProperty( Object.getPrototypeOf( navigator.storage ), 'persist', { configurable : true, value : () => Promise.resolve( false ) } ); } ); // What: Persist Fake Call. Why: The browser's answer can't be chosen by hand. How: This makes the persistence request resolve declined.
+
+			await curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ).click(); // What: Protect Click. Why: The press asks for persistence. How: This presses "Protect Data".
+
+			await curPagObj.getByText( 'The browser declined for now.' ).first().waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
+
+			await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The click leaves the browser's Tab starting point mid page. How: This puts it back at the top, so a keyboard walk covers every stop.
+
+		}
+
+
+	},
+
+	{ // What: Import Error Desktop State. Why: A file that isn't a backup leaves a failure note in the import row. How: This opens Settings at 1,280px and chooses a file of plain words on the import row's input.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'import-error-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Import Error Desktop Action Function. Why: The state shows the failure note. How: This sets the file and waits for the note.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( { buffer : Buffer.from( 'plain words' ), mimeType : 'application/json', name : 'notes.json' } ); // What: Bad File Choice Call. Why: The failure starts from an unreadable file. How: This sets a file of plain words on the input.
+
+			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByText( 'That file couldn’t be read as a backup.' ).waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
+
+			await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The click leaves the browser's Tab starting point mid page. How: This puts it back at the top, so a keyboard walk covers every stop.
+
+		}
+
+
+	},
+
+	{ // What: Import Result Desktop State. Why: A finished import leaves a success note in the import row. How: This opens Settings at 1,280px, chooses the page's own backup, and confirms the import.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'import-result-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Import Result Desktop Action Function. Why: The state shows the success note. How: This stages the backup, presses "Import", and waits for the note.
+
+
+			await opeImpFun( curPagObj ); // What: Confirm Open Call. Why: The import is confirmed from the pair. How: This stages the page's own backup.
+
+			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Import' } ).click(); // What: Import Confirm Click. Why: The press runs the import. How: This presses the pair's "Import".
+
+			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByText( 'Backup imported.' ).waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
+
+			await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The click leaves the browser's Tab starting point mid page. How: This puts it back at the top, so a keyboard walk covers every stop.
+
+		}
+
+
+	},
+
 	{ // What: Checklist Desktop State. Why: Skipping the Welcome Tour on an empty install leaves the tutorial checklist and its Generate card on Today, which the backup's list never shows. How: This opens an empty install at 1,280px, presses the welcome modal's "I'll explore myself" button, and waits for the Generate card.
 
 
