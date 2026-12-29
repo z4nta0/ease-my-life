@@ -408,6 +408,10 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 			onKeyDown={ ( keyDowObj ) => { // What: On Key Down. Why: A keyboard user has no hover/tap, so Enter/Space must be able to toggle the tooltip directly. How: This toggles tipOpeBoo and prevents the key's own default action (e.g. Space scrolling the page) for either key.
 
 
+				if ( keyDowObj.target !== keyDowObj.currentTarget ) return; // What: Child Key Guard. Why: A wrapped button's own Enter and Space must still press it, not be canceled here. How: This leaves alone a key that bubbled up from a child.
+
+
+
 				if ( keyDowObj.key === 'Enter' || keyDowObj.key === ' ' ) { // What: Toggle Key Check. Why: Only Enter and Space are meaningful "activate" keys for a `role='button'` trigger. How: This prevents the key's default action and flips tipOpeBoo only for those 2 keys.
 
 
