@@ -1124,7 +1124,7 @@
 
 /* #region togSwiBut */
 
-.togSwiBut { /* What: Toggle Switch Button. Why: The schedule and item settings that turn on or off use a switch. How: This draws a pill track whose knob slides across, fading its color, and eases its hover, press, and focus ring. */
+.togSwiBut { /* What: Toggle Switch Button. Why: The schedule and item settings that turn on or off use a switch. How: This draws a pill track whose knob slides across, fading its color, and eases its hover, hover lift, press, and focus ring. */
 
 
 	background    : var( --bor-mai-col );                /* Border Main Color = oklch( 0.91 0.005 240 ) */
@@ -1157,6 +1157,13 @@
 
 
 	background : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
+.togSwiBut:where( :not( :disabled ) ):hover { /* What: Hovered Toggle Switch Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

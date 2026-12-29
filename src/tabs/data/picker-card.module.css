@@ -250,7 +250,7 @@
 
 /* #region vacTogBut */
 
-.vacTogBut { /* What: Vacation Toggle Button. Why: The whole picker goes on or off vacation from its header. How: This draws an outlined mono capsule as wide as the tags, fading between colors, and eases its press and focus ring. */
+.vacTogBut { /* What: Vacation Toggle Button. Why: The whole picker goes on or off vacation from its header. How: This draws an outlined mono capsule as wide as the tags, fading between colors, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -282,6 +282,13 @@
 
 
 	color : var( --acc-sec-col ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ) */
+
+
+}
+.vacTogBut:where( :not( :disabled ) ):hover { /* What: Hovered Vacation Toggle Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
