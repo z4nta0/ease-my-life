@@ -578,6 +578,69 @@ test( 'pressing "Add Items" on a draft with another new row open keeps that row 
 
 
 
+test( 'closing a Today Day Log panel with "Close log" hands focus to its log chip', async ( { page : curPagObj } ) => { // What: Log Close Focus Test. Why: "Close log" goes with its panel, and focus must not fall to the page. How: This opens the Reminders panel and a group's panel from the keyboard, closes each with "Close log", and checks its chip holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The panels live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+
+	const remChiLoc = curPagObj.locator( '[data-element-name-hook~="remGroSec"] [data-element-name-hook~="logChiBut"]' );                     // What: Reminders Chip Locator. Why: The Reminders panel opens from it. How: This finds it.
+	const groChiLoc = curPagObj.locator( '[data-element-name-hook~="todGroSec"]:not([data-element-name-hook~="remGroSec"]) [data-element-name-hook~="logChiBut"]' ).first(); // What: Group Chip Locator. Why: A group's panel opens from it. How: This finds the first group's chip.
+
+
+	for ( const chiCurLoc of [ remChiLoc, groChiLoc ] ) { // What: Chip Loop. Why: Both panels are built apart and each needs the handoff. How: This opens and closes each in turn.
+
+
+		await chiCurLoc.press( 'Enter' ); // What: Chip Press Call. Why: A keyboard user opens the panel. How: This presses Enter on the chip.
+
+		await curPagObj.getByRole( 'button', { exact : true, name : 'Close log' } ).press( 'Enter' ); // What: Close Press Call. Why: This is the close under test. How: This presses "Close log".
+
+		await expect( chiCurLoc ).toBeFocused(); // What: Chip Focus Assertion. Why: The panel left the page. How: This checks its chip holds focus.
+
+		await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Close log' } ) ).toHaveCount( 0 ); // What: Panel Gone Wait. Why: The next panel must be the only one with a "Close log". How: This waits for this one to unmount.
+
+
+	}
+
+
+} );
+
+
+
+test( 'a Today reminder "Save" that takes it off today hands focus on', async ( { page : curPagObj } ) => { // What: Reminder Leave Save Test. Why: A later start date unmounts the card along with the focused "Save". How: This saves a future start date from the keyboard and checks focus is on a reminder control.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+	await addRemFun( curPagObj, 'Focus Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
+
+
+
+	const remCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Focus Reminder' } ); // What: Reminder Card Locator. Why: The editor opens from this one card's own button. How: This finds the new card.
+
+
+	await remCarLoc.getByRole( 'button', { name : 'Edit reminder' } ).press( 'Enter' ); // What: Edit Press Call. Why: The editor opens from the button. How: This presses Enter on it.
+
+	await curPagObj.locator( 'p', { hasText : 'Starting on' } ).getByRole( 'button' ).press( 'Enter' ); // What: Date Link Press Call. Why: The start date is edited in place. How: This opens its input.
+
+
+	const futIsoStr = await curPagObj.evaluate( () => new Date( Date.now() + 10 * 86400000 ).toLocaleDateString( 'en-CA' ) ); // What: Future ISO String. Why: A later start takes the reminder off today. How: This reads ten days from now, as YYYY-MM-DD.
+
+
+	await curPagObj.locator( 'input[aria-label="Start date"]' ).fill( futIsoStr ); // What: Date Fill Call. Why: The draft takes the later date. How: This types it.
+
+	await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).press( 'Enter' ); // What: Save Press Call. Why: This is the save under test. How: This presses "Save" from the keyboard.
+
+	await expect( remCarLoc ).toHaveCount( 0 ); // What: Card Gone Wait. Why: The card must have left the list. How: This waits for it to go.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="remCarArt"] button:focus, [data-element-name-hook~="remAddBut"]:focus' ) ).toHaveCount( 1 ); // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks a neighboring card's button or the add button holds it.
+
+
+} );
+
+
+
 test( 'deleting the Data tab picker above an open draft keeps focus on a control', async ( { page : curPagObj } ) => { // What: Draft Neighbor Delete Test. Why: The draft's header button is disabled and "Create Picker" is gone, so the usual landing places can't take focus. How: This opens a draft, deletes the picker just above it, and checks the chosen Show tab holds focus.
 
 

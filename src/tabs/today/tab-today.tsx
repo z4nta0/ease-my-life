@@ -4999,7 +4999,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-										<ColDisCom open={ opeLogStr === curGroObj.namStr && !ediModBoo }>{ /* What: Collapse Disclosure Component. Why: This group's own Day Log panel should only mount while it is actually open, outside Edit Mode. How: This wraps GroLogCom below. */ }
+										<ColDisCom
+											open={ opeLogStr === curGroObj.namStr && !ediModBoo }
+											trgEleFun={ () => secEleRef.current[ curGroObj.namStr ]?.querySelector< HTMLElement >( '[data-element-name-hook~="logChiBut"]' ) ?? null } // What: Trigger Element Function. Why: "Close log" goes with the panel, so focus must land on the chip that opened it. How: This looks up the group's own log chip.
+										>{ /* What: Collapse Disclosure Component. Why: This group's own Day Log panel should only mount while it is actually open, outside Edit Mode. How: This wraps GroLogCom below, and hands focus to the group's log chip when it closes with focus inside. */ }
 
 
 											<GroLogCom

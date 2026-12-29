@@ -1103,7 +1103,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 			{ !ediModBoo && ( // What: Log Panel Visibility Check. Why: The day-log panel only makes sense outside Edit Mode. How: This renders the ColDisCom-wrapped RemLogCom only while ediModBoo is false.
 
 
-				<ColDisCom open={ !!logOpeBoo }>{ /* What: Collapse Disclosure Component. Why: The day-log panel needs to animate open/closed rather than snapping. How: This wraps RemLogCom, open only while logOpeBoo is true. */ }
+				<ColDisCom
+					open={ !!logOpeBoo }
+					trgEleFun={ () => document.querySelector< HTMLElement >( '[data-element-name-hook~="remGroSec"] [data-element-name-hook~="logChiBut"]' ) } // What: Trigger Element Function. Why: "Close log" goes with the panel, so focus must land on the chip that opened it. How: This looks up the section's own log chip.
+				>{ /* What: Collapse Disclosure Component. Why: The day-log panel needs to animate open/closed rather than snapping. How: This wraps RemLogCom, open only while logOpeBoo is true, and hands focus to the log chip when it closes with focus inside. */ }
 
 
 					<RemLogCom
@@ -1368,6 +1371,13 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 								} }
 								onPatTasFun={ patDraFun }
 								onSavTasFun={ () => { // What: On Save Task Function. Why: "Save" applies the draft, name included, to the real reminder before the editor closes. How: This commits the draft, then releases the editor slot when it still belongs to this card.
+
+
+									const draTasObj = opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj : null;                                                             // What: Draft Task Object. Why: Only this card's own draft says where its reminder will sit. How: This picks it, or null.
+									const leaDayBoo = !!draTasObj && !TAS_NAM_OBJ.visTodFun( [ draTasObj ], staAppObj.reminderOpts, staAppObj.holidays, ancDatObj ).length; // What: Leaves Day Boolean. Why: A save that takes the reminder off today unmounts its card with the focused "Save". How: This asks the due list about the draft alone.
+
+
+									if ( leaDayBoo ) leaCarFun( curTasObj ); // What: Leaving Focus Call. Why: Focus must be handed on before the card goes. How: This asks for a neighboring card's control.
 
 
 									cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the reminder on "Save". How: This calls cmtDraFun.
