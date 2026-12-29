@@ -65,6 +65,38 @@ test( 'picker controls save a rename on "Save"', async ( { page : curPagObj } ) 
 
 
 
+test( "a closed section's summary fades out as it opens and back in as it closes", async ( { page : curPagObj } ) => { // What: Summary Fade Test. Why: The count beside a closed "Items" toggle should ease away and back rather than blink. How: This opens the first picker card, opens and closes its Items section, and checks the summary leaves and returns.
+
+
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The toggles live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The toggles sit in a picker's card. How: This finds the first one.
+
+
+	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: A closed card hides its toggles. How: This opens it.
+
+
+	const togButLoc = picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Toggle Button Locator. Why: The summary sits in this button. How: This finds the "Items" toggle.
+	const sumSpaLoc = togButLoc.locator( '[class*="togSumSpa"]' );                                                  // What: Summary Span Locator. Why: The summary carries the fade. How: This finds it by its class.
+
+
+	await expect( sumSpaLoc ).toHaveCount( 1 ); // What: Summary Shown Assertion. Why: The section starts closed. How: This checks the summary is there.
+
+	await togButLoc.click(); // What: Section Open Call. Why: Opening hides the summary. How: This presses the toggle.
+
+	await expect( sumSpaLoc ).toHaveCount( 0 ); // What: Summary Gone Assertion. Why: The span unmounts once its leave ends. How: This waits for none to remain.
+
+
+	await togButLoc.click(); // What: Section Close Call. Why: Closing brings the summary back. How: This presses the toggle again.
+
+	expect( await sumSpaLoc.evaluate( ( spaCurEle ) => getComputedStyle( spaCurEle ).animationName ) ).not.toBe( 'none' ); // What: Summary Animation Assertion. Why: The returning summary fades in. How: This reads its animation name.
+
+
+} );
+
+
+
 test( 'closing the controls commits a toggle', async ( { page : curPagObj } ) => { // What: Controls Commit Test. Why: Closing the controls saves the draft too. How: This flips a toggle, collapses the controls, and waits for IndexedDB to hold the change.
 
 

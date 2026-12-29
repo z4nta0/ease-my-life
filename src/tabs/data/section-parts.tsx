@@ -7,8 +7,9 @@ import cssModObj from './section-parts.module.css'; // What: CSS Module Object. 
 import React     from 'react';                      // What: React. Why: The components here use React.Fragment and React's own ref and node types. How: This is used for React.Fragment and for types.
 
 
-import { IcoSvgCom } from '../../ui/icon.tsx';     // What: Icon SVG Component. Why: The chevrons and the add glyph need a recognizable icon. How: This is rendered inside each part.
-import { InfTipCom } from '../../ui/info-tip.tsx'; // What: Info Tip Component. Why: A disabled add row still needs to explain why it can't be used yet. How: This wraps the disabled add row's label.
+import { IcoSvgCom    } from '../../ui/icon.tsx';       // What: Icon SVG Component. Why: The chevrons and the add glyph need a recognizable icon. How: This is rendered inside each part.
+import { InfTipCom    } from '../../ui/info-tip.tsx';   // What: Info Tip Component. Why: A disabled add row still needs to explain why it can't be used yet. How: This wraps the disabled add row's label.
+import { useLeaMouFun } from '../../ui/leave-mount.ts'; // What: Use Leave Mount Function. Why: A disclosure's summary stays mounted through its fade out. How: This holds it until its leave ends.
 
 // #endregion Imports
 
@@ -258,6 +259,10 @@ type CtcProTyp = { colValBoo : boolean, disValBoo? : boolean, kicTexStr : string
 function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onTogCatFun, ref, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
 
 
+	const sumLeaObj = useLeaMouFun( colValBoo ? sumTexStr : null ); // What: Summary Leave Object. Why: The summary stays mounted through its fade out as the disclosure opens. How: This holds the last summary until its leave animation's end event, then gives null.
+
+
+
 	return (
 
 
@@ -296,7 +301,19 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onTogCatFun, ref, sumTex
 
 
 
-			{ colValBoo && <span className={ cssModObj.togSumSpa }>{ sumTexStr }</span> }{ /* What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders sumTexStr only while colValBoo is true. */ }
+			{ sumLeaObj.valAny !== null && ( // What: Summary Presence Check. Why: A summary exists only while the disclosure is collapsed or the summary is fading out. How: This draws the span while the leave hook holds a summary.
+
+
+				<span
+					className={ cssModObj.togSumSpa }
+
+					data-summary-leave-active={ sumLeaObj.cloBoo || undefined } // What: Summary Leave Active Attribute. Why: The summary eases away once the disclosure opens. How: This sets the presence-only attribute while the leave plays.
+
+					onAnimationEnd={ sumLeaObj.onLeaEndFun } // What: On Animation End. Why: The summary unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the span's own.
+				>{ sumLeaObj.valAny }</span> // What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders the summary, fading in on mount and out through the leave.
+
+
+			) }
 
 
 		</button>

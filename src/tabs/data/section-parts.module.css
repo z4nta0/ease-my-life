@@ -310,13 +310,63 @@
 
 
 
-.togSumSpa { /* What: Toggle Summary Span. Why: A closed toggle says how much it hides. How: This sets the count in small muted mono type. */
+.togSumSpa { /* What: Toggle Summary Span. Why: A closed toggle says how much it hides. How: This sets the count in small muted mono type that fades in as it mounts. */
 
 
+	animation      : global( subtitleChangeFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	color          : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 	font-family    : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
 	font-size      : var( --fon-siz-bas ); /* Font Size Base = 11px */
 	letter-spacing : 0.03em;
+
+
+}
+.togSumSpa[data-summary-leave-active] { /* What: Leaving Toggle Summary Span. Why: The summary should ease away as the disclosure opens rather than vanish. How: This plays the togSumSpaCloseFadeOut leave on the accelerating curve. */
+
+
+	animation : togSumSpaCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Toggle Summary Span. Why: Someone who asked for less motion shouldn't see the summary fade in or out. How: This applies only when the reduced-motion preference is set. */
+
+
+	.togSumSpa { /* What: Still Toggle Summary Span. Why: The summary should simply appear. How: This turns the fade in off. */
+
+
+		animation : none;
+
+
+	}
+	.togSumSpa[data-summary-leave-active] { /* What: Still Leaving Toggle Summary Span. Why: The summary should simply go, yet its leave still has to end for it to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+
+@keyframes togSumSpaCloseFadeOut { /* What: Toggle Summary Span Close Fade Out Keyframes. Why: The summary should leave the way it came. How: This fades it out. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
+
+
+	}
 
 
 }
