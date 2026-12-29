@@ -180,6 +180,29 @@ async function synSetFun ( curPagObj : Page, synBusBoo : boolean ) : Promise< vo
 
 // #region Module Init
 
+test( "the update note's status region is in the page and empty on load and holds the message once a new version is ready", async ( { page : curPagObj } ) => { // What: Note Region Test. Why: A live region added at the moment it speaks is often missed. How: This checks the hooked region's role and emptiness on load, fires a control change, and checks the message lands in it.
+
+
+	const regLoc = curPagObj.locator( '[data-element-name-hook~="updNotDiv"]' ); // What: Region Locator. Why: The note's region is the thing under test. How: This finds it by its hook.
+
+
+	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page. How: This fakes the worker, loads the backup, and opens the app.
+
+
+
+	await expect( regLoc ).toHaveAttribute( 'role', 'status' ); // What: Status Role Assertion. Why: The note has to be announced politely. How: This checks the region's role.
+	await expect( regLoc ).toBeEmpty();                         // What: Empty Region Assertion. Why: Nothing is announced before there is news. How: This checks the region holds no text.
+
+
+	await conChaFun( curPagObj ); // What: Control Change Call. Why: A new version has taken over. How: This fires the event.
+
+	await expect( regLoc ).toContainText( NOT_MES_STR ); // What: Message Region Assertion. Why: The message must reach the region that was in the page all along. How: This checks the region holds it.
+
+
+} );
+
+
+
 test( 'a new version reaching a visible app shows the note, whose "Reload" button reloads', async ( { page : curPagObj } ) => { // What: Visible Update Test. Why: A person using the app chooses when to load a new version. How: This fires a control change with the app visible, checks the note shows, and waits for its "Reload" button's reload.
 
 
