@@ -288,7 +288,7 @@
 }
 
 .intActBut,
-.intRetBut { /* What: Intro Action Button And Intro Return Button. Why: Both actions are full-width, tappable buttons. How: This gives them the shared outlined button look, easing their hover tint, press, and focus ring. */
+.intRetBut { /* What: Intro Action Button And Intro Return Button. Why: Both actions are full-width, tappable buttons. How: This gives them the shared outlined button look, easing their hover tint, hover lift, press, and focus ring. */
 
 
 	background    : transparent;
@@ -325,6 +325,13 @@
 
 
 	background : var( --bac-hov-col ); /* Background Hover Color ~= oklch( 0 0 0 ) @ 0.045 opacity */
+
+
+}
+.intActBut:where( :not( :disabled ) ):hover { /* What: Hovered Intro Action Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

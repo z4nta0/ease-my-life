@@ -17,7 +17,7 @@
 
 
 
-.helTogBut { /* What: Help Toggle Button. Why: The help toggle should be quiet but reachable, even while help mode is on. How: This draws a small muted circled glyph that help mode's dim mask leaves bright, brightening on hover, and eases its hover colors, press, and focus ring. */
+.helTogBut { /* What: Help Toggle Button. Why: The help toggle should be quiet but reachable, even while help mode is on. How: This draws a small muted circled glyph that help mode's dim mask leaves bright, brightening on hover, and eases its hover colors, hover lift, press, and focus ring. */
 
 
 	align-items     : center;
@@ -63,6 +63,13 @@
 
 	background   : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
 	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
+.helTogBut:where( :not( :disabled ) ):hover { /* What: Hovered Help Toggle Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

@@ -118,7 +118,7 @@
 
 }
 
-.helBadBut { /* What: Help Badge Button. Why: Each target gets a small "i" marker that opens its tip, large enough to meet the 24px minimum touch target. How: This draws a round outlined button at a fixed spot that takes the pointer back from the overlay, and eases its hover and open colors, press, and focus ring. */
+.helBadBut { /* What: Help Badge Button. Why: Each target gets a small "i" marker that opens its tip, large enough to meet the 24px minimum touch target. How: This draws a round outlined button at a fixed spot that takes the pointer back from the overlay, and eases its hover and open colors, hover lift, press, and focus ring. */
 
 
 	align-items     : center;
@@ -163,6 +163,13 @@
 
 	background   : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
 	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
+.helBadBut:where( :not( :disabled ) ):hover { /* What: Hovered Help Badge Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
