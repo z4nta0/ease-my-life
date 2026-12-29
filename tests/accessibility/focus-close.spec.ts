@@ -641,6 +641,69 @@ test( 'a Today reminder "Save" that takes it off today hands focus on', async ( 
 
 
 
+test( 'the Pickers tab action buttons hand focus to the button that replaces them', async ( { page : curPagObj } ) => { // What: Pick Actions Focus Test. Why: "Pick One", "Re-Roll", "Done", and "Send to Today" all go away after their own press. How: This presses each from the keyboard and checks where focus lands.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The buttons live there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	const oneButLoc = curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ); // What: One Button Locator. Why: A run starts from it. How: This finds "Pick One".
+	const senButLoc = curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ); // What: Send Button Locator. Why: A settled pick is sent with it. How: This finds "Send to Today".
+	const rerButLoc = curPagObj.locator( '[data-element-name-hook~="picRerBut"]' ); // What: Reroll Button Locator. Why: A settled pick is rolled again with it. How: This finds "Re-Roll".
+	const donButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Done' } ); // What: Done Button Locator. Why: A settled pick is dismissed with it. How: This finds "Done".
+
+
+	await curPagObj.getByRole( 'button', { name : /^Tr Picker Tester/ } ).click(); // What: Picker Choice Call. Why: A re-roll needs a picker with other items to pick. How: This shows the truly random picker.
+
+	await oneButLoc.press( 'Enter' ); // What: Pick Press Call. Why: A keyboard user runs the picker. How: This presses Enter on it.
+
+	await expect( senButLoc ).toBeFocused( { timeout : 15000 } ); // What: Settled Focus Assertion. Why: "Pick One" left the page once the run settled. How: This waits for "Send to Today" to hold focus.
+
+	await rerButLoc.press( 'Enter' ); // What: Reroll Press Call. Why: The press unmounts "Re-Roll". How: This presses Enter on it.
+
+	await expect( senButLoc ).toBeFocused( { timeout : 15000 } ); // What: Reroll Focus Assertion. Why: The new pick's "Send to Today" takes focus. How: This waits for it to hold focus.
+
+	await donButLoc.press( 'Enter' ); // What: Done Press Call. Why: The press unmounts "Done". How: This presses Enter on it.
+
+	await expect( oneButLoc ).toBeFocused(); // What: Done Focus Assertion. Why: "Pick One" takes its place. How: This checks it holds focus.
+
+	await oneButLoc.press( 'Enter' ); // What: Second Pick Press Call. Why: A second pick is sent. How: This presses Enter.
+
+	await expect( senButLoc ).toBeFocused( { timeout : 15000 } ); // What: Second Settled Assertion. Why: The send starts from the focused button. How: This waits for it.
+
+	await senButLoc.press( 'Enter' ); // What: Send Press Call. Why: The press starts the sent phase. How: This presses Enter on it.
+
+	await expect( rerButLoc ).toBeDisabled(); // What: Sent Reroll Assertion. Why: A faded button must not act or take focus. How: This checks "Re-Roll" is disabled.
+	await expect( donButLoc ).toBeDisabled(); // What: Sent Done Assertion. Why: A faded button must not act or take focus. How: This checks "Done" is disabled.
+	await expect( oneButLoc ).toBeFocused( { timeout : 15000 } ); // What: Sent Focus Assertion. Why: "Pick One" returns after the sent phase. How: This waits for it to hold focus.
+
+
+} );
+
+
+
+test( 'a pool row\u2019s "Send to Today" hands focus to its "Edit" button', async ( { page : curPagObj } ) => { // What: Row Send Focus Test. Why: A sent row swaps its button for a checkmark, and focus must not fall to the page. How: This sends a pool item from the keyboard and checks its row's "Edit" holds focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The pool lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	const senRowLoc = curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] button[aria-label^="Send "]' ).first(); // What: Send Row Locator. Why: The send works on a pool item not yet on Today. How: This finds the first one.
+	const senLabStr = ( await senRowLoc.getAttribute( 'aria-label' ) )!;                                                // What: Send Label String. Why: The row's "Edit" is named after the same item. How: This reads the button's name. // What: Non-Null Note. Why: The locator only matches buttons that carry it. How: The ! tells TypeScript it is set.
+	const iteNamStr = senLabStr.slice( 'Send '.length, -' to Today'.length );                                           // What: Item Name String. Why: The "Edit" button is found by the name. How: This cuts the item's name out.
+
+
+	await senRowLoc.press( 'Enter' ); // What: Row Send Press Call. Why: A keyboard user sends the item. How: This presses Enter on it.
+
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : `Edit ${ iteNamStr }` } ) ).toBeFocused(); // What: Edit Focus Assertion. Why: The sent button left. How: This checks the row's "Edit" holds focus.
+
+
+} );
+
+
+
 test( 'deleting the Data tab picker above an open draft keeps focus on a control', async ( { page : curPagObj } ) => { // What: Draft Neighbor Delete Test. Why: The draft's header button is disabled and "Create Picker" is gone, so the usual landing places can't take focus. How: This opens a draft, deletes the picker just above it, and checks the chosen Show tab holds focus.
 
 

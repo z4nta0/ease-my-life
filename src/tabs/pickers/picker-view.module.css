@@ -415,10 +415,11 @@
 
 }
 .picActDiv .picDonBut--leaving,
-.picActDiv .picRerBut--leaving { /* What: Picker Done Button Leaving And Picker Re-Roll Button Leaving In Picker Actions Div. Why: "Re-Roll" and "Done" fall away before their action runs. How: This plays the action exit while the button carries its leaving class. */
+.picActDiv .picRerBut--leaving { /* What: Picker Done Button Leaving And Picker Re-Roll Button Leaving In Picker Actions Div. Why: "Re-Roll" and "Done" fall away before their action runs. How: This plays the action exit while the button carries its leaving class, and stops it taking the pointer. */
 
 
-	animation : picActButLeaveFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	animation      : picActButLeaveFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	pointer-events : none;
 
 
 }

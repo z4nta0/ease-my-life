@@ -20,6 +20,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip C
 import { isaTruFun    } from '../../utils/guard.ts';         // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
 import { IteAddCom    } from './pool-row-parts.tsx';         // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
 import { IteCarCom    } from './item-card.tsx';              // What: Item Card Component. Why: The new-item draft's editor renders the shared item card, which holds the same weight/ease editor the Today tab uses. How: This is rendered inside shoNewFun, wired to the local draft-item actions.
+import { latFocFun    } from '../../ui/focus-handoff.ts';    // What: Later Focus Function. Why: A settled pick's buttons swap after a delay. How: This is called by the action buttons' handlers.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this file's own tag, class, and hook.
 import { penFacFun    } from './pending-edit.ts';            // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
@@ -313,6 +314,22 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	};
 
 	// #endregion aftExiFun
+
+
+
+	const actDivRef = React.useRef< HTMLDivElement | null >( null ); // What: Action Div Reference. Why: The action row swaps its buttons, and focus must find the one that takes their place. How: This is attached to the picActDiv element below.
+
+	const nexFocFun = ( cliEveObj : React.MouseEvent, hooNamStr : string ) => { // What: Next Focus Function. Why: An action button that unmounts or disables after its own press would drop focus to the page. How: This hands focus to the named button once it can take it, only when the pressed button held focus.
+
+
+		if ( document.activeElement !== cliEveObj.currentTarget ) return; // What: Not Held Guard. Why: A press that didn't hold focus, such as a tour's own, moves nothing. How: This returns.
+
+
+
+		latFocFun( () => actDivRef.current?.querySelector< HTMLElement >( `[data-element-name-hook~="${ hooNamStr }"]` ) ?? null, 15000 ); // What: Later Focus Call. Why: A pick's own animation runs before the next button is usable. How: This watches for it for up to 15,000ms.
+
+
+	};
 
 	// #endregion Button Exit Animation
 
@@ -1270,7 +1287,11 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-				<div className={ cssModObj.picActDiv }>{ /* What: Picker Actions Div Element. Why: Exactly one action row (the done/sent trio, or the single "Pick One" button) shows at a time. How: This wraps whichever branch below currently matches runPhaStr. */ }
+				<div
+					ref={ actDivRef }
+
+					className={ cssModObj.picActDiv }
+				>{ /* What: Picker Actions Div Element. Why: Exactly one action row (the done/sent trio, or the single "Pick One" button) shows at a time. How: This wraps whichever branch below currently matches runPhaStr. */ }
 
 
 					{ ( runPhaStr === 'done' || runPhaStr === 'sent' ) ? ( // What: Done-Or-Sent Actions Check. Why: "Send to Today", "Re-Roll", and "Done" only make sense once a pick has actually settled. How: This renders that trio while runPhaStr is 'done' or 'sent', otherwise the single "Pick One" button below.
@@ -1290,7 +1311,15 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								icoNamStr='cheEle'
 								kinValStr='primary'
 
-								onClick={ senTodFun }
+								onClick={ ( cliEveObj ) => { // What: On Click. Why: "Send to Today" unmounts once its confirmation ends. How: This hands focus to "Pick One" when it returns, then sends.
+
+
+									nexFocFun( cliEveObj, 'picOneBut' ); // What: Focus Handoff Call. Why: The button holding focus goes away. How: This asks for "Pick One".
+
+									senTodFun(); // What: Send Call. Why: The press sends the pick. How: This calls senTodFun.
+
+
+								} }
 							>{ /* What: Button Base Component. Why: This is the primary confirm action for a settled pick. How: This calls senTodFun, then re-labels itself "Sent!" once runPhaStr flips to 'sent'. Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
@@ -1315,11 +1344,19 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								data-element-name-hook='picRerBut'
 								data-tour-disabled-active={ intSenBoo || undefined } // What: Tour Disabled Active Attribute. Why: While the tour asks for "Send to Today", this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while intSenBoo is true.
 
-								disabled={ intSenBoo }
+								disabled={ intSenBoo || runPhaStr === 'sent' } // What: Disabled. Why: The tour's step, and the sent phase's faded button, must not act or take focus. How: This disables it in either case.
 								icoNamStr='refEle'
 								kinValStr='ghost'
 
-								onClick={ () => aftExiFun( rerActFun ) }
+								onClick={ ( cliEveObj ) => { // What: On Click. Why: "Re-Roll" unmounts once its exit plays. How: This hands focus to "Send to Today" once the new pick settles, then re-rolls.
+
+
+									nexFocFun( cliEveObj, 'picSenBut' ); // What: Focus Handoff Call. Why: The button holding focus goes away. How: This asks for "Send to Today".
+
+									aftExiFun( rerActFun ); // What: Reroll Call. Why: The exit plays before the new pick. How: This calls aftExiFun with rerActFun.
+
+
+								} }
 							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled only during the page tour's own intercepted step. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the original Pickers page tour), unchanged; App Features leaves "Re-Roll" fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
 
 
@@ -1331,19 +1368,27 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 								data-tour-disabled-active={ disDonBoo || undefined } // What: Tour Disabled Active Attribute. Why: While a tour step is narrating the settled pick (the page tour's "Add to Todo List" step or App Features' manual-pick step), this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while disDonBoo is true.
 
-								disabled={ disDonBoo }
+								disabled={ disDonBoo || runPhaStr === 'sent' } // What: Disabled. Why: A tour step, and the sent phase's faded button, must not act or take focus. How: This disables it in either case.
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => aftExiFun( () => { // What: On Click. Why: "Done" plays the buttons' exit before clearing the pick. How: This runs aftExiFun with a reset of the phase and the result.
+								onClick={ ( cliEveObj ) => { // What: On Click. Why: "Done" plays the buttons' exit before clearing the pick, and unmounts with it. How: This hands focus to "Pick One", then runs aftExiFun with a reset of the phase and the result.
 
 
-									setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
+									nexFocFun( cliEveObj, 'picOneBut' ); // What: Focus Handoff Call. Why: The button holding focus goes away. How: This asks for "Pick One".
 
-									setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
+									aftExiFun( () => { // What: Exit Call. Why: The pick clears after the exit. How: This runs aftExiFun with a reset callback.
 
 
-								} ) }
+										setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
+
+										setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
+
+
+									} );
+
+
+								} }
 							>Done</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to walk away from this pick without sending or re-rolling it, playing the shared exit animation first. How: This calls aftExiFun with a callback resetting straight back to idle. */ }
 
 
@@ -1362,7 +1407,15 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							icoNamStr='plaEle'
 							kinValStr='primary'
 
-							onClick={ runPicFun }
+							onClick={ ( cliEveObj ) => { // What: On Click. Why: "Pick One" disables during its run and then gives way to the settled pick's buttons. How: This hands focus to "Send to Today" once the run settles, then starts it.
+
+
+								nexFocFun( cliEveObj, 'picSenBut' ); // What: Focus Handoff Call. Why: The button holding focus goes away. How: This asks for "Send to Today".
+
+								runPicFun(); // What: Run Call. Why: The press starts a pick. How: This calls runPicFun.
+
+
+							} }
 						>
 
 
@@ -1619,7 +1672,15 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													aria-label={ `Send ${ curIteObj.name } to Today` }
 													title='Send to Today'
 
-													onClick={ () => senIteFun( curIteObj.id ) }
+													onClick={ () => { // What: On Click. Why: A sent row's button is replaced, so focus must land on a control that stays. How: This asks for the row's "Edit" button, then sends the item.
+
+
+														reqFocFun( trgMapObj.getFun( 'edi:' + curIteObj.id ) ); // What: Focus Request Call. Why: The focused button goes away. How: This asks for the row's "Edit" button.
+
+														senIteFun( curIteObj.id ); // What: Send Call. Why: The press sends this item. How: This calls senIteFun with its ID.
+
+
+													} }
 												>{ /* What: Pool Send Button Element. Why: This is the actual per-item "Send to Today" action. How: This calls senIteFun with this row's own item ID. Its tour modifier draws a fading accent outline while higSenBoo is true. */ }
 
 
