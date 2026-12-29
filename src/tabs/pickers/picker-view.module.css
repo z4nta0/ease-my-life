@@ -1145,10 +1145,38 @@
 
 
 
-.pooWeiSpa { /* What: Pool Weight Span. Why: The weight figure lines up across rows. How: This sets it in tabular figures. */
+.pooWeiSpa { /* What: Pool Weight Span. Why: The weight figure lines up across rows, and its tip opens on hover. How: This sets it in tabular figures, and eases its hover color, press dim, and focus ring. */
 
 
 	font-variant-numeric : tabular-nums;
+	transition           : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */
+
+
+}
+.pooWeiSpa:hover { /* What: Hovered Pool Weight Span. Why: Hovering the trigger opens its explanation, so it should answer the pointer. How: This darkens its figure to the main text color. */
+
+
+	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+
+
+}
+.pooWeiSpa:active { /* What: Pressed Pool Weight Span. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Weight Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.pooWeiSpa { /* What: Still Pool Weight Span. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
