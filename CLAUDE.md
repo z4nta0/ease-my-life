@@ -64,8 +64,9 @@ Added 2026-10-06. Ten Playwright suites live in `tests/`, one project each
 in `tests/playwright.config.ts` (every suite that drives a page one per
 engine, while the simulation runs in Chromium and the rules and sync suites
 run once), which starts its own dev server on port 5190 and
-a production build under `vite preview` on 5191 (never the usual 5173), and
-stops both afterwards. Every page runs in Chicago
+a production build under `vite preview` on 5191 (never the usual 5173),
+plus, when the Firebase Emulator is running, an emulator build under
+`vite preview` on 5192, and stops them afterwards. Every page runs in Chicago
 time with service workers blocked, and results, screenshots, and simulation
 traces go to `tests/output/` (git-ignored); `npx playwright show-report
 tests/output/report` opens the HTML report.
@@ -93,7 +94,9 @@ tests/output/report` opens the HTML report.
   the returning-user option, and
   scans the signed-in Account screens (unpaid, synced, the first-sync choice,
   and the reset confirm) with axe and a 320px reflow check, which the main
-  accessibility suite can't reach. `npm test` runs every suite, payments
+  accessibility suite can't reach, and loads them, with the link-sent state,
+  from the emulator build under `public/_headers`' policy (the emulator's
+  addresses added for that check only) with no policy violation. `npm test` runs every suite, payments
   included, inside the emulator.
 - `npm run test:payments`: checks the checkout and webhook functions in
   Node's own test runner (Playwright's loader can't load `firebase-admin`)
@@ -141,7 +144,8 @@ tests/output/report` opens the HTML report.
   address gives way to the root, markup typed into a picker, reminder, or
   holiday name shows as text, and local storage holds only the keys under
   "Where data lives" and no secret. Data access is checked by `test:rules`,
-  the webhook's signatures by `test:payments`, and sign-out by `test:account`.
+  the webhook's signatures by `test:payments`, and sign-out and the Account
+  screens' policy by `test:account`.
   The backend has no rate limits of its own to check.
 - `npm run test:seo`: in all three engines, the raw `/`, `/privacy`, and
   `/terms` from the preview build each have one title and one description of
@@ -475,7 +479,8 @@ Added 2026-10-20. None of this is secret: the security is in
 
 ### Paid sync
 
-Added 2026-10-20, on the `paid-sync-accounts` branch (in progress). A
+Added 2026-10-20, on the `paid-sync-accounts` branch, and shipped in 1.0.0
+on 2026-10-21. A
 one-time purchase lets an account sync the whole state between devices,
 local first: the app still runs entirely on-device, and syncs in the
 background.
