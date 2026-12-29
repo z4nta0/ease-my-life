@@ -877,6 +877,30 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 }
 
+@keyframes checkUndoneShrinkOut { /* What: Check Undone Shrink Out Keyframes. Why: An unmarked checkmark should leave rather than vanish. How: This fades and shrinks it from full size. */
+
+
+	from {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+	to {
+
+
+		opacity   : 0;
+		transform : scale( var( --cdn-pow-003-rec ) ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+
+
+	}
+
+
+}
+
 @keyframes checkDoneRipple { /* What: Check Done Ripple Keyframes. Why: Checking an item off sends a ring out from its checkbox. How: This grows the ring while thinning and fading it. */
 
 

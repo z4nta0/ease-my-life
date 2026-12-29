@@ -422,6 +422,14 @@
 
 
 }
+.cheIcoSvg.cheIcoSvg--leaving { /* What: Leaving Check Icon SVG. Why: An unmarked checkmark leaves rather than vanishing. How: This plays the shared shrink on the accelerating curve and holds its end until the icon unmounts. */
+
+
+	animation : global( checkUndoneShrinkOut ) var( --dur-ani-bas ) var( --mot-acc-eas ) forwards; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	position  : absolute;                                                                          /* What: Overlaid Mark Note. Why: A tutorial card draws the leaving mark over its Play glyph. How: This takes it out of the flow, where the box centers it. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Check Icon SVG. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -431,6 +439,15 @@
 		animation : none;
 		opacity   : 1;
 		transform : none;
+
+
+	}
+
+	.cheIcoSvg.cheIcoSvg--leaving { /* What: Motionless Leaving Check Icon SVG. Why: Someone who asked for less motion sees the mark go at once, and it must still unmount. How: This shortens the leave so its end event still fires. */
+
+
+		animation          : global( checkUndoneShrinkOut ) forwards;
+		animation-duration : .01ms;
 
 
 	}

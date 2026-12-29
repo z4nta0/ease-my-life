@@ -3,7 +3,8 @@
 
 // #region Imports
 
-import { IcoSvgCom } from '../../ui/icon.tsx'; // What: Icon SVG Component. Why: A done card's check button shows a checkmark glyph. How: This is rendered inside the button once the card is done.
+import { IcoSvgCom    } from '../../ui/icon.tsx';       // What: Icon SVG Component. Why: A done card's check button shows a checkmark glyph. How: This is rendered inside the button once the card is done.
+import { useLeaMouFun } from '../../ui/leave-mount.ts'; // What: Use Leave Mount Function. Why: The checkmark stays through its own leave once a card is unmarked. How: This is called with whether the card is done.
 
 // #endregion Imports
 
@@ -16,8 +17,8 @@ import { IcoSvgCom } from '../../ui/icon.tsx'; // What: Icon SVG Component. Why:
  * The done-toggle check button a card opens with: a checkbox-styled button
  * with a ripple span, which shows a checkmark once its card is done, and that
  * toggles the card without the card's own row click firing too. Each caller
- * hands in its own module's classes and the name of what the button marks. It
- * holds no state.
+ * hands in its own module's classes and the name of what the button marks. An
+ * unmarked card's checkmark leaves before it unmounts.
  *
  * Sections:
  *  - Components
@@ -71,6 +72,10 @@ type CbcProTyp = { ariSubStr : string, claModObj : Record< string, string >, isa
 function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogCheFun, ref } : CbcProTyp ) : React.JSX.Element {
 
 
+	const cheMouObj = useLeaMouFun< boolean >( isaDonBoo ? true : null ); // What: Check Mount Object. Why: The checkmark must stay mounted while it leaves. How: This holds it until its leave animation ends.
+
+
+
 	return (
 
 
@@ -106,15 +111,17 @@ function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogCheFun, ref } : Cbc
 
 
 
-			{ isaDonBoo && ( // What: Done Icon Check. Why: A completed card's own checkbox needs a checkmark glyph, an undone one doesn't. How: This renders the icon only while isaDonBoo is true.
+			{ cheMouObj.valAny && ( // What: Done Icon Check. Why: A done card's own checkbox needs a checkmark glyph, and an unmarked one's leaves before it goes. How: This renders the icon while the card is done and through the leave after it.
 
 
 				<IcoSvgCom
-					className={ claModObj.cheIcoSvg }
+					className={ cheMouObj.cloBoo ? ` ${ claModObj.cheIcoSvg }   ${ claModObj.cheIcoSvgLeaving } ` : claModObj.cheIcoSvg } // What: Check Icon Class. Why: The leaving modifier plays the checkmark's way out. How: This adds it while cheMouObj.cloBoo is true.
 
 					icoNamStr='cheEle'
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-				/> // What: Icon SVG Component. Why: A completed card needs a checkmark glyph. How: This renders the 'cheEle' icon only while isaDonBoo is true.
+
+					onAnimationEnd={ cheMouObj.onLeaEndFun } // What: On Animation End. Why: The checkmark unmounts once its leave ends. How: This hands the end event to the leave hook.
+				/> // What: Icon SVG Component. Why: A completed card needs a checkmark glyph. How: This renders the 'cheEle' icon while cheMouObj holds it.
 
 
 			) }

@@ -21,7 +21,7 @@
 
 // #region Components
 
-type IscProTyp = { className? : string, icoNamStr : string, sizSteStr? : string }; // What: Icon-SVG-Component Props Type. Why: An icon is drawn by name, at a rhythm step, with an optional class from its parent. How: This types IcoSvgCom's props.
+type IscProTyp = { className? : string, icoNamStr : string, onAnimationEnd? : React.AnimationEventHandler, sizSteStr? : string }; // What: Icon-SVG-Component Props Type. Why: An icon is drawn by name, at a rhythm step, with an optional class from its parent. How: This types IcoSvgCom's props.
 
 // #region IcoSvgCom
 
@@ -36,14 +36,17 @@ type IscProTyp = { className? : string, icoNamStr : string, sizSteStr? : string 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.className - Class Name: An optional class from the parent's
- *                          own module, set on the SVG so the parent can
- *                          style this one icon (e.g. animate it).
- * @param props.icoNamStr - Icon Name String: Which icon to draw, a key of the
- *                          icon table.
- * @param props.sizSteStr - Size Step String: The vertical rhythm step for
- *                          the width and height (e.g. 'bas'), defaulting
- *                          to 'p01'.
+ * @param props.className      - Class Name: An optional class from the
+ *                               parent's own module, set on the SVG so the
+ *                               parent can style this one icon (e.g. animate
+ *                               it).
+ * @param props.icoNamStr      - Icon Name String: Which icon to draw, a key
+ *                               of the icon table.
+ * @param props.onAnimationEnd - On Animation End: An optional handler for the
+ *                               SVG's own animation end, such as a leave.
+ * @param props.sizSteStr      - Size Step String: The vertical rhythm step
+ *                               for the width and height (e.g. 'bas'),
+ *                               defaulting to 'p01'.
  *
  * @returns The icon's SVG element.
  *
@@ -54,7 +57,7 @@ type IscProTyp = { className? : string, icoNamStr : string, sizSteStr? : string 
  *
 */
 
-const IcoSvgCom = ( { className, icoNamStr, sizSteStr = 'p01' } : IscProTyp ) : React.JSX.Element => { // What: Icon SVG Component. Why: The app's buttons, rows, and controls need small recognizable glyphs. How: This looks up icoNamStr in icoPatObj and renders the matching SVG shape at the sizSteStr rhythm step. // Vertical Rhythm Base Plus 1 ~= 19.304px
+const IcoSvgCom = ( { className, icoNamStr, onAnimationEnd, sizSteStr = 'p01' } : IscProTyp ) : React.JSX.Element => { // What: Icon SVG Component. Why: The app's buttons, rows, and controls need small recognizable glyphs. How: This looks up icoNamStr in icoPatObj and renders the matching SVG shape at the sizSteStr rhythm step. // Vertical Rhythm Base Plus 1 ~= 19.304px
 
 
 	const icoPatObj : Record< string, React.JSX.Element > = { // What: Icon Path Object. Why: This is the lookup table mapping every icon name to its own inline SVG shape markup. How: This is indexed below by the icoNamStr prop to pick which shape the rendered SVG actually draws.
@@ -117,6 +120,8 @@ const IcoSvgCom = ( { className, icoNamStr, sizSteStr = 'p01' } : IscProTyp ) : 
 			viewBox='0 0 24 24'
 
 			aria-hidden='true'
+
+			onAnimationEnd={ onAnimationEnd }
 		>{ /* What: Icon SVG Element. Why: This is IcoSvgCom's own single rendered element, sized and stroked identically for every glyph. How: This renders whichever shape icoPatObj[ icoNamStr ] resolves to. */ }
 
 

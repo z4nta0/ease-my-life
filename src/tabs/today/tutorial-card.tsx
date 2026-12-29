@@ -12,6 +12,7 @@ import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Comp
 import { InfTipCom    } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A blocked tutorial's Play button needs to explain why it is disabled. How: This wraps that button with the blocked reason as its tip.
 import { undTarFun    } from '../../ui/focus-handoff.ts'; // What: Undo Target Function. Why: A cancelled tutorial card's own Cancel button unmounts, and focus must land on what takes its place. How: This is called with the Cancel button when it is pressed, and the lookup it returns is passed to the focus request.
 import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A cancelled tutorial card's Cancel button takes its focus with it, and focus must land on a control that stays. How: This is called once in the card to get the request function.
+import { useLeaMouFun } from '../../ui/leave-mount.ts';   // What: Use Leave Mount Function. Why: An unchecked tutorial's checkmark stays through its own leave. How: This is called with whether the tutorial is resolved.
 
 // #endregion Imports
 
@@ -100,6 +101,10 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A cancelled tutorial card's Cancel button unmounts with its actions area, and focus must land on what takes its place. How: This is called by the Cancel button, naming the card's own undo check or the nearest control that stays.
+
+
+
+	const cheMouObj = useLeaMouFun< boolean >( tutDonBoo ? true : null ); // What: Check Mount Object. Why: The checkmark must stay mounted while it leaves. How: This holds it until its leave animation ends.
 
 
 
@@ -234,6 +239,23 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 						icoNamStr='plaEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 					/>{ /* What: Icon SVG Component. Why: A pending card needs a play glyph inviting the user to start its tutorial. How: This renders the 'plaEle' icon at a fixed size. */ }
+
+
+
+					{ cheMouObj.cloBoo && ( // What: Leaving Check Mark Check. Why: An unchecked tutorial's checkmark leaves rather than vanishing. How: This draws it over the Play glyph until its leave ends.
+
+
+						<IcoSvgCom
+							className={ ` ${ claModObj.cheIcoSvg }   ${ claModObj.cheIcoSvgLeaving } ` }
+
+							icoNamStr='cheEle'
+							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+
+							onAnimationEnd={ cheMouObj.onLeaEndFun } // What: On Animation End. Why: The checkmark unmounts once its leave ends. How: This hands the end event to the leave hook.
+						/> // What: Icon SVG Component. Why: The leaving mark is the same glyph the resolved card showed. How: This renders the 'cheEle' icon while the mark is leaving.
+
+
+					) }
 
 
 				</button>
