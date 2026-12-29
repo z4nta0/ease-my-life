@@ -295,7 +295,7 @@
 
 /* #region togSwiBut */
 
-.togSwiBut { /* What: Toggle Switch Button. Why: Each built-in day off can be turned off without deleting it. How: This draws a small rounded track that keeps its size in the row, fading to the accent when on, and eases its hover, press, and focus ring. */
+.togSwiBut { /* What: Toggle Switch Button. Why: Each built-in day off can be turned off without deleting it. How: This draws a small rounded track that keeps its size in the row, fading to the accent when on, and eases its hover, hover lift, press, and focus ring. */
 
 
 	background    : var( --bor-mai-col );                /* Border Main Color = oklch( 0.91 0.005 240 ) */
@@ -327,6 +327,13 @@
 
 
 	background : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
+.togSwiBut:where( :not( :disabled ) ):hover { /* What: Hovered Toggle Switch Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -393,7 +400,7 @@
 
 /* #region holDelBut */
 
-.holDelBut { /* What: Holiday Delete Button. Why: A custom day off can be removed with a quiet icon button. How: This draws a small muted square button that turns red on hover, and eases its hover colors, press scale, and focus ring. */
+.holDelBut { /* What: Holiday Delete Button. Why: A custom day off can be removed with a quiet icon button. How: This draws a small muted square button that turns red on hover, and eases its hover colors and lift, press scale, and focus ring. */
 
 
 	align-items     : center;
@@ -412,6 +419,13 @@
 
 	background : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
 	color      : var( --err-dar-col ); /* Error Dark Color = oklch( 0.5 0.18 25 ) */
+
+
+}
+.holDelBut:where( :not( :disabled ) ):hover { /* What: Hovered Holiday Delete Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

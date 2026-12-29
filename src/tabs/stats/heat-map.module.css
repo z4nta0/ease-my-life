@@ -157,7 +157,7 @@
 
 }
 
-.yeaArrBut { /* What: Year Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p03 rhythm step with its glyph centered, fading between states. */
+.yeaArrBut { /* What: Year Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p03 rhythm step with its glyph centered, fading between states and easing its hover lift and press. */
 
 
 	align-items     : center;
@@ -181,6 +181,13 @@
 
 	background   : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
 	border-color : oklch( from var( --acc-mai-col ) l c h / 0.5 );                      /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.yeaArrBut:where( :not( :disabled ) ):hover { /* What: Hovered Year Arrow Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

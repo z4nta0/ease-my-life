@@ -534,7 +534,7 @@
 
 /* #region ranSorBut */
 
-.ranSorBut { /* What: Rank Sort Button. Why: The list's sort direction flips from a small pill beside its title. How: This draws an outlined mono pill that never shrinks or wraps and fades between colors, and eases its press and focus ring. */
+.ranSorBut { /* What: Rank Sort Button. Why: The list's sort direction flips from a small pill beside its title. How: This draws an outlined mono pill that never shrinks or wraps and fades between colors, and eases its hover lift, press and focus ring. */
 
 
 	align-items    : center;
@@ -562,6 +562,13 @@
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 	color        : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+
+
+}
+.ranSorBut:where( :not( :disabled ) ):hover { /* What: Hovered Rank Sort Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -1792,7 +1799,7 @@
 
 }
 
-.pagArrBut { /* What: Pager Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p02 rhythm step with its glyph centered, fading between states, and easing its press and focus ring. */
+.pagArrBut { /* What: Pager Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p02 rhythm step with its glyph centered, fading between states, and easing its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -1816,6 +1823,13 @@
 
 	background   : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
 	border-color : oklch( from var( --acc-mai-col ) l c h / 0.5 );                      /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.pagArrBut:where( :not( :disabled ) ):hover { /* What: Hovered Pager Arrow Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

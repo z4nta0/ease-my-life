@@ -221,7 +221,7 @@
 
 /* #region panCloBut */
 
-.panCloBut { /* What: Panel Close Button. Why: Closing should be a quiet but easy target. How: This styles a borderless square icon button in the muted color, and eases its hover tint and color, press, and focus ring. */
+.panCloBut { /* What: Panel Close Button. Why: Closing should be a quiet but easy target. How: This styles a borderless square icon button in the muted color, and eases its hover tint and color, hover lift, press, and focus ring. */
 
 
 	align-items     : center;
@@ -244,6 +244,13 @@
 
 	background : var( --bac-hov-col ); /* Background Hover Color ~= oklch( 0 0 0 ) @ 0.045 opacity */
 	color      : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+
+
+}
+.panCloBut:where( :not( :disabled ) ):hover { /* What: Hovered Panel Close Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

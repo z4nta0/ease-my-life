@@ -380,7 +380,7 @@
 
 
 
-.styPreBut { /* What: Style Preview Button. Why: Each row can play a live preview of its style without selecting it. How: This draws a small outlined accent button pushed to the row's right edge, and eases its hover fill, disabled dimming, press, and focus ring. */
+.styPreBut { /* What: Style Preview Button. Why: Each row can play a live preview of its style without selecting it. How: This draws a small outlined accent button pushed to the row's right edge, and eases its hover fill, disabled dimming, hover lift, press, and focus ring. */
 
 
 	align-self     : center;
@@ -404,6 +404,13 @@
 
 
 	background : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+
+
+}
+.styPreBut:where( :not( :disabled ) ):hover { /* What: Hovered Style Preview Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
