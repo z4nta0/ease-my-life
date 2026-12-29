@@ -430,6 +430,13 @@
 
 
 }
+.picActDiv .picSenBut--sent:hover { /* What: Hovered Picker Send Button Sent In Picker Actions Div. Why: A button reading "Sent!" does nothing on a click, so it shouldn't answer the pointer. How: This keeps the primary button's resting fill. */
+
+
+	background : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+
+
+}
 .picDonBut[data-tour-disabled-active],
 .picRerBut[data-tour-disabled-active] { /* What: Tour-Disabled Picker Done And Re-Roll Buttons. Why: While the tour asks for "Send to Today", the "Re-Roll" and "Done" buttons must look and act unavailable, since a disabled button alone looks no different. How: This dims them and stops them taking the pointer. */
 

@@ -976,29 +976,27 @@
 
 }
 
-.raiChvSvg { /* What: Rail Chevron SVG. Why: The handle's chevron should follow the visitor's text size, and a press on it should land on the handle. How: This sizes the chevron from the rhythm's base step, lets pointer events pass through to the button, and eases its turn. */
+.raiChvSvg { /* What: Rail Chevron SVG. Why: The handle's chevron should follow the visitor's text size, and a press on it should land on the handle. How: This sizes the chevron from the rhythm's base step, lets pointer events pass through to the button, and eases its turn on one curve both ways, since it changes shape rather than arriving or leaving. */
 
 
 	height         : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
 	pointer-events : none;
-	transition     : transform var( --dur-tra-bas ) var( --mot-acc-eas ); /* Duration Transition Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	transition     : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	width          : calc( var( --ver-rhy-bas ) * 1rem );                 /* Vertical Rhythm Base ~= 14.572px */
 
 
 }
-.raiHanBut[aria-expanded='true'] .raiChvSvg { /* What: Rail Chevron SVG In Expanded Rail Handle Button. Why: While the drawer is open the chevron points back the way it will close. How: This turns it half way round, easing on the decelerating curve. */
+.raiHanBut[aria-expanded='true'] .raiChvSvg { /* What: Rail Chevron SVG In Expanded Rail Handle Button. Why: While the drawer is open the chevron points back the way it will close. How: This turns it half way round. */
 
 
-	transform  : rotate( 180deg );
-	transition : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	transform : rotate( 180deg );
 
 
 }
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Rail Chevron SVG. Why: Someone who asked for less motion shouldn't see the chevron turn. How: This applies only when the reduced-motion preference is set. */
 
 
-	.raiChvSvg,
-	.raiHanBut[aria-expanded='true'] .raiChvSvg { /* What: Still Rail Chevron SVG. Why: The chevron should simply switch. How: This turns its transition off. */
+	.raiChvSvg { /* What: Still Rail Chevron SVG. Why: The chevron should simply switch. How: This turns its transition off. */
 
 
 		transition : none;
