@@ -454,7 +454,7 @@
 
 /* #region holAddDiv */
 
-.holAddDiv { /* What: Holiday Add Div. Why: Adding a custom day off sits below the list, divided from it. How: This lays the name field, date field, and "Add" button out in a wrapping row under a hairline border, wrapping onto two lines at about 530px wide and below. */
+.holAddDiv { /* What: Holiday Add Div. Why: Adding a custom day off sits below the list, divided from it. How: This lays the name field, date field, and "Add" button out in a wrapping row under a hairline border, wrapping onto two lines at about 540px wide and below. */
 
 
 	align-items : center;
@@ -469,14 +469,14 @@
 }
 
 .holNamInp,
-.holDatInp { /* What: Holiday Name Input And Holiday Date Input. Why: The name and date fields should look like the app's other form fields while sharing the row. How: This gives them the shared field border, radius, padding, and type, lets them grow from a rhythm step, caps them at a rhythm step, and fades the border and eases the focus ring on focus. */
+.holDatInp { /* What: Holiday Name Input And Holiday Date Input. Why: The name and date fields should look like the app's other form fields while sharing the row. How: This gives them the shared field border, radius, padding, and type, lets them grow, caps them at a rhythm step, and fades the border and eases the focus ring on focus. */
 
 
 	background    : var( --bac-pag-col );                            /* Background Page Color = oklch( 0.985 0.003 240 ) */
 	border        : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	border-radius : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
 	color         : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	flex          : 1 1 calc( var( --ver-rhy-p09 ) * 1rem );         /* Vertical Rhythm Base Plus 9 ~= 183.074px */
+	flex-grow     : 1;
 	font-family   : var( --fon-fam-mai );                            /* Font Family Main = 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif */
 	font-size     : var( --fon-siz-p01 );                            /* Font Size Base Plus 1 ~= 14.572px */
 	height        : calc( var( --ver-rhy-p04 ) * 1rem );             /* Vertical Rhythm Base Plus 4 ~= 44.876px */
@@ -504,10 +504,20 @@
 
 
 }
-.holDatInp { /* What: Holiday Date Input. Why: The native date picker needs enough room to show a full date. How: This gives it a minimum width. */
+
+.holNamInp { /* What: Holiday Name Input. Why: The name field needs enough room to show its whole placeholder. How: This starts its width at the cap the shared rule gives it, so the field wraps to a line of its own rather than narrowing. */
 
 
-	min-width : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	flex-basis : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+
+
+}
+
+.holDatInp { /* What: Holiday Date Input. Why: The native date picker needs enough room to show a full date. How: This gives it a minimum width and starts it there, leaving the name field its share of the row. */
+
+
+	flex-basis : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	min-width  : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
 
 
 }
