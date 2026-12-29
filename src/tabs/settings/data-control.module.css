@@ -221,10 +221,18 @@
 
 
 }
+.setMesSpa[data-message-leave-active] { /* What: Leaving Settings Message Span. Why: The pending import prompt should ease away with its confirm buttons rather than vanish. How: This plays the shared footer swap-out on the accelerating curve, keying off data-message-leave-active. */
+
+
+	animation : global( footerSwapFadeOut ) var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */ /* What: Global footerSwapFadeOut Keyframes. Why: The footerSwapFadeOut keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Message Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
-	.setMesSpa { /* What: Still Settings Message Span. Why: The change should happen at once. How: This turns its animation off. */
+	.setMesSpa,
+	.setMesSpa[data-message-leave-active] { /* What: Still Settings Message Span. Why: The change should happen at once. How: This turns its animation off, arriving and leaving alike. */
 
 
 		animation : none;

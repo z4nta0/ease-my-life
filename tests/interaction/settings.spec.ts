@@ -4,6 +4,7 @@
 // #region Imports
 
 import { expect      } from '@playwright/test';      // What: Expect. Why: Flows assert on what they changed. How: This makes the assertions.
+import { opeImpFun   } from '../support/states.ts';  // What: Open Import Function. Why: The import prompt check needs the confirm row open. How: This exports the backup and chooses it.
 import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
 import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
@@ -361,6 +362,26 @@ test( 'the legal panels open and close', async ( { page : curPagObj } ) => { // 
 	await expect( curPagObj.locator( '[data-element-name-hook~="legBacDiv"]' ), 'panel gone' ).toHaveCount( 0 ); // What: Panel Gone Assertion. Why: The modal leaves once closed. How: This checks its backdrop is gone.
 
 	// #endregion Panel Close
+
+
+} );
+
+
+
+test( 'a cancelled import prompt leaves with its buttons', async ( { page : curPagObj } ) => { // What: Import Prompt Leave Test. Why: The prompt must fade out with the confirm pair rather than vanish. How: This opens the import confirm, cancels it, and checks the prompt was marked leaving before it went.
+
+
+	await opeImpFun( curPagObj ); // What: Import Open Call. Why: The prompt shows once a backup is chosen. How: This opens the confirm and waits for its pair.
+
+
+
+	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The leave is over too quickly to catch by looking. How: This starts recording.
+
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Cancel Click Call. Why: "Cancel" drops the staged file. How: This clicks it.
+
+	expect( await seeAniFun( curPagObj, '[data-message-leave-active]' ), 'prompt leave' ).toBe( true ); // What: Leave Assertion. Why: The prompt leaves with the buttons. How: This checks its attribute appeared.
+
+	await expect( curPagObj.locator( '[data-message-warn-active]' ), 'prompt gone' ).toHaveCount( 0 ); // What: Prompt Gone Assertion. Why: The prompt goes once it has left. How: This checks none remains.
 
 
 } );

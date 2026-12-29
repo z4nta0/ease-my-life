@@ -1159,6 +1159,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 							className={ cssModObj.setMesSpa }
 
+							data-message-leave-active={ impLeaBoo || undefined } // What: Message Leave Active Attribute. Why: The prompt leaves along with the confirm buttons rather than vanishing when they go. How: This is present while impLeaBoo is true.
 							data-message-warn-active
 						>Import <strong>{ penImpObj.namStr }</strong>? This <strong>replaces all data</strong> currently stored by this app.</span> // What: Settings Message Span Element. Why: This is the actual confirmation prompt, naming the staged file. How: This renders penImpObj's own name, and is referenced by the confirm button's own aria-describedby below.
 
