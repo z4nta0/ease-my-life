@@ -30,11 +30,13 @@ import { TIP_URL_STR  } from './support/app.ts';     // What: Tip URL String. Wh
  * preview, one project per engine), and sync (the sync engine in Node,
  * against a fake cloud copy). All but rules and sync run against the real app
  * in a browser. Playwright starts the Vite dev server on port 5190 for the
- * run, and a build served by vite preview on 5191 for checks of what ships,
- * and stops both afterwards, so a dev server already running on the usual
- * 5173 is never touched. Every page runs in Chicago time with service workers
- * blocked, so dates and caching match from run to run, and reports,
- * screenshots, and simulation traces land in tests/output, which git ignores.
+ * run, a build served by vite preview on 5191 for checks of what ships, and,
+ * when the Firebase Emulator runs, an emulator build on 5192 for the account
+ * policy check, and stops them afterwards, so a dev server already running on
+ * the usual 5173 is never touched. Every page runs in Chicago time with
+ * service workers blocked, so dates and caching match from run to run, and
+ * reports, screenshots, and simulation traces land in tests/output, which git
+ * ignores.
  *
  * Sections:
  *  - Constants
@@ -195,7 +197,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 	},
 
-	webServer : [ // What: Web Server. Why: The suites need the app running, without touching any dev server already open. How: This starts the dev server and the production preview, each on its own strict port from the repo root, and stops both when the run ends.
+	webServer : [ // What: Web Server. Why: The suites need the app running, without touching any dev server already open. How: This starts the dev server, the production preview, and, when the Firebase Emulator runs, an emulator build's preview, each on its own strict port from the repo root, and stops them when the run ends.
 
 
 		{ // What: Dev Server. Why: Every project but the security ones points its baseURL at the app as it's developed. How: This starts the Vite dev server on 5190.
