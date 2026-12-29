@@ -61,8 +61,9 @@ branch.
 ### Test suites
 
 Added 2026-10-06. Ten Playwright suites live in `tests/`, one project each
-in `tests/playwright.config.ts` (the accessibility, account, security, and
-SEO suites one per engine), which starts its own dev server on port 5190 and
+in `tests/playwright.config.ts` (every suite that drives a page one per
+engine, while the simulation runs in Chromium and the rules and sync suites
+run once), which starts its own dev server on port 5190 and
 a production build under `vite preview` on 5191 (never the usual 5173), and
 stops both afterwards. Every page runs in Chicago
 time with service workers blocked, and results, screenshots, and simulation
