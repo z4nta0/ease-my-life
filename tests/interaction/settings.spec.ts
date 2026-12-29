@@ -177,6 +177,31 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 
 
 
+test( 'an open rail drawer makes the help overlay inert', async ( { page : curPagObj } ) => { // What: Drawer Help Overlay Test. Why: Help mode's overlay sits on the body, outside the inert main area, so the drawer layer has to cover it too. How: This turns help mode on at a phone width, opens the drawer, checks the overlay turns inert, and checks Escape gives it back.
+
+
+	const oveLoc    = curPagObj.locator( '[data-element-name-hook~="modOveDiv"]' );         // What: Overlay Locator. Why: The help overlay is the layer under test. How: This finds it.
+	const raiHanLoc = curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first(); // What: Rail Handle Locator. Why: The drawer opens from its handle. How: This finds the real bar's handle.
+
+
+	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click Call. Why: The overlay only exists while help mode is on. How: This turns help mode on.
+	await raiHanLoc.click();                                                            // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
+
+	await expect( oveLoc, 'help overlay under the open drawer' ).toHaveAttribute( 'inert', '' ); // What: Overlay Inert Assertion. Why: Nothing outside the drawer may take focus or be read. How: This expects the overlay inert.
+
+	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Press Call. Why: Closing the drawer gives the overlay back. How: This presses Escape.
+
+	await expect( oveLoc, 'help overlay after the drawer closes' ).not.toHaveAttribute( 'inert', '' ); // What: Overlay Live Assertion. Why: Help mode is still on. How: This expects the overlay no longer inert.
+
+
+} );
+
+
+
 test( 'a tap on the rail drawer scrim still closes the drawer while help mode is on', async ( { page : curPagObj } ) => { // What: Help Mode Scrim Test. Why: Help mode's capture click guard must not swallow the tap that dismisses a modal layer. How: This turns help mode on at a phone width, opens the drawer, taps its scrim, and checks the drawer closed and focus returned to the handle.
 
 

@@ -28,6 +28,7 @@ import { UpdNotCom    } from './ui/update-note.tsx';             // What: Update
 import { useAppStaFun } from './state/store.ts';                 // What: Use App State Function. Why: This is the entire state layer, the app's persisted state and the actions that mutate it. How: This is called once, seeded with a clean non-persisted state during the onboarding demo, otherwise loading the real persisted state.
 import { useEmlTouFun } from './state/tour-bus.ts';              // What: Use Ease-My-Life Tour Function. Why: The Welcome Tour needs to auto-open/close the rail while running, outside the user's own manual toggling. How: This is called once to subscribe to the shared tour event bus.
 import { useEscCanFun } from './ui/escape-cancel.ts';            // What: Use Escape Cancel Function. Why: The open rail drawer closes on Escape. How: This registers the close handler on the shared escape stack.
+import { useModIneFun } from './ui/modal-inert.ts';              // What: Use Modal Inert Function. Why: An open rail drawer must hold the visitor against layers on the body too. How: This is called once with the scrim and the drawer layer flag.
 import { useRaiFocFun } from './ui/rail-focus.ts';               // What: Use Rail Focus Function. Why: A keyboard-focused pill at a rail's edge would stay half clipped. How: This is called once below to keep focused rail controls in view.
 import { useRaiWheFun } from './ui/rail-wheel.ts';               // What: Use Rail Wheel Function. Why: The pill rails scroll sideways, which a mouse wheel can't do on its own. How: This is called once in AppRooCom.
 import { useSynRunFun } from './state/sync-run.ts';              // What: Use Sync Run Function. Why: Paid sync runs from the app root, beside the state it syncs. How: This is called once, after useAppStaFun.
@@ -587,6 +588,8 @@ function AppRooCom () : React.JSX.Element {
 
 
 	useEscCanFun( modLayBoo, cloRaiFun ); // What: Use Escape Cancel Function Call. Why: Escape should close the open drawer layer. How: This registers cloRaiFun on the escape stack while modLayBoo is true.
+
+	useModIneFun( scrEleRef, modLayBoo ); // What: Use Modal Inert Function Call. Why: A layer portaled onto the body, such as help mode's overlay, must not take focus or be read over the open drawer. How: This makes the body's other children inert while modLayBoo is true, live regions aside.
 
 	// #endregion Rail Drawer Layer
 
