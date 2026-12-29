@@ -4,6 +4,7 @@
 // #region Imports
 
 import cssModObj from './cadence-control.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in cadence-control.module.css to its hashed module class.
+import React     from 'react';                        // What: React. Why: CadConCom remembers its last non-daily cadence through React's own ref. How: This is used directly (React.useRef) instead of importing individual named hooks.
 
 
 import { ancDimFun   } from '../utils/date.ts';        // What: Anchor Days-In-Month Function. Why: The yearly anchor day select needs the anchor month's length. How: This is called with a 1-based month, so February offers day 29.
@@ -302,6 +303,16 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
+	const lasCadRef = React.useRef( norCadObj.cadence ); // What: Last Cadence Reference. Why: While collapsing back to 'daily', the anchor block needs its last non-daily cadence to keep showing instead of emptying at once. How: This starts at the cadence being edited.
+
+
+	if ( norCadObj.cadence !== 'daily' ) lasCadRef.current = norCadObj.cadence; // What: Last Cadence Update. Why: The reference must follow the anchor block being shown. How: This records each non-daily cadence.
+
+
+	const shoCadStr = norCadObj.cadence === 'daily' ? lasCadRef.current : norCadObj.cadence; // What: Shown Cadence String. Why: The anchor block shows the current cadence, or the last one while it closes. How: This picks the remembered cadence on 'daily'.
+
+
+
 	const setPatFun = ( patValObj : CadFieTyp ) => onChange( patValObj ); // What: Set Patch Function. Why: Every field editor below needs one shared way to forward a partial change up to the caller. How: This calls onChange directly with whatever patch object it is given.
 
 	// #endregion Cadence Patching
@@ -483,13 +494,13 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 				<div
-					key={ norCadObj.cadence }
+					key={ shoCadStr }
 
 					className={ cssModObj.ancFadDiv }
-				>{ /* What: Anchor Fade Div Element. Why: The anchor subsection should fade in as a unit whenever the selected cadence itself changes. How: This re-keys, and so re-fades, whenever norCadObj.cadence changes, wrapping whichever of the 3 subsections below actually matches it. */ }
+				>{ /* What: Anchor Fade Div Element. Why: The anchor subsection should fade in as a unit whenever the selected cadence itself changes. How: This re-keys, and so re-fades, whenever shoCadStr changes, wrapping whichever of the 3 subsections below actually matches it. */ }
 
 
-					{ norCadObj.cadence === 'weekly' && ( // What: Weekly Visibility Check. Why: Only the weekly cadence's own anchor-weekday subsection belongs here. How: This renders it only while norCadObj.cadence is 'weekly'.
+					{ shoCadStr === 'weekly' && ( // What: Weekly Visibility Check. Why: Only the weekly cadence's own anchor-weekday subsection belongs here. How: This renders it only while shoCadStr is 'weekly'.
 
 
 						<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the weekly anchor subsection's controls as one field. How: This renders the field label/summary and the anchor-weekday select below. */ }
@@ -530,7 +541,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-					{ norCadObj.cadence === 'monthly' && ( // What: Monthly Visibility Check. Why: Only the monthly cadence's own anchor subsection belongs here. How: This renders it only while norCadObj.cadence is 'monthly'.
+					{ shoCadStr === 'monthly' && ( // What: Monthly Visibility Check. Why: Only the monthly cadence's own anchor subsection belongs here. How: This renders it only while shoCadStr is 'monthly'.
 
 
 						<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the monthly anchor subsection's controls as one field. How: This renders the field label/summary, the "Date"/"Weekday" DatModCom, whichever detail row matches it, and a clamp hint. */ }
@@ -608,7 +619,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-					{ norCadObj.cadence === 'yearly' && ( // What: Yearly Visibility Check. Why: Only the yearly cadence's own anchor subsection belongs here. How: This renders it only while norCadObj.cadence is 'yearly'.
+					{ shoCadStr === 'yearly' && ( // What: Yearly Visibility Check. Why: Only the yearly cadence's own anchor subsection belongs here. How: This renders it only while shoCadStr is 'yearly'.
 
 
 						<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the yearly anchor subsection's controls as one field. How: This renders the field label/summary, the "Date"/"Weekday" DatModCom, whichever detail row matches it, and a clamp hint. */ }
