@@ -1679,7 +1679,7 @@
 
 
 }
-.ediRaiBut:hover { /* What: Hovered Edit Rail Button. Why: The toggle should respond to the pointer. How: This tints it in the accent. */
+.ediRaiBut:where( :not( :disabled ) ):hover { /* What: Hovered Edit Rail Button. Why: The toggle should respond to the pointer. How: This tints it in the accent. */
 
 
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -1696,7 +1696,7 @@
 
 
 }
-.ediRaiBut[data-edit-mode-active]:hover { /* What: Hovered Active Edit Rail Button. Why: A chosen control a person can still click should still answer the pointer. How: This darkens its accent a step. */
+.ediRaiBut[data-edit-mode-active]:where( :not( :disabled ) ):hover { /* What: Hovered Active Edit Rail Button. Why: A chosen control a person can still click should still answer the pointer. How: This darkens its accent a step. */
 
 
 	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
@@ -1711,10 +1711,17 @@
 
 
 }
-.ediRaiBut:active { /* What: Pressed Edit Rail Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.ediRaiBut:where( :not( :disabled ) ):active { /* What: Pressed Edit Rail Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+.ediRaiBut:disabled { /* What: Disabled Edit Rail Button. Why: The toggle does nothing while the day's list is being built. How: This gives it the plain cursor. */
+
+
+	cursor : default;
 
 
 }
