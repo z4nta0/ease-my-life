@@ -75,6 +75,74 @@
 
 }
 
+/* #region dayHelSpa */
+
+.dayHelSpa { /* What: Daily Help Span. Why: The daily cadence's help bubble needs a wrapper that fades without touching the bubble's own transitions. How: This sizes the wrapper to the bubble. */
+
+
+	display : inline-flex;
+
+
+}
+.dayHelSpa[data-help-return-active] { /* What: Returning Daily Help Span. Why: A bubble coming back with the daily cadence should ease in. How: This fades it in as the cadence returns. */
+
+
+	animation : global( subtitleChangeFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global subtitleChangeFadeIn Keyframes. Why: The subtitleChangeFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
+.dayHelSpa[data-help-leave-active] { /* What: Leaving Daily Help Span. Why: A bubble that stops applying should ease away rather than vanish. How: This plays the dayHelSpaCloseFadeOut leave on the accelerating curve and lets clicks pass through while it goes. */
+
+
+	animation      : dayHelSpaCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	pointer-events : none;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Daily Help Span. Why: Someone who asked for less motion shouldn't see the bubble fade in or out. How: This applies only when the reduced-motion preference is set. */
+
+
+	.dayHelSpa[data-help-return-active] { /* What: Still Returning Daily Help Span. Why: The returning bubble should simply appear. How: This turns the fade in off. */
+
+
+		animation : none;
+
+
+	}
+	.dayHelSpa[data-help-leave-active] { /* What: Still Leaving Daily Help Span. Why: The bubble should simply go, yet its leave still has to end for it to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+
+@keyframes dayHelSpaCloseFadeOut { /* What: Daily Help Span Close Fade Out Keyframes. Why: The bubble should leave the way it came. How: This fades the bubble out. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
+
+
+	}
+
+
+}
+
+
 .helBubSpa { /* What: Help Bubble Span. Why: A small circled "?" beside the label opens its explanation without competing with the label. How: This draws a muted round badge that brightens on hover, and eases its hover colors, press dim, and focus ring. */
 
 
@@ -124,6 +192,8 @@
 
 
 }
+
+/* #endregion dayHelSpa */
 
 /* #endregion fieLabSpa */
 

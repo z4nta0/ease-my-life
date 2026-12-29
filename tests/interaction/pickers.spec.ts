@@ -163,6 +163,36 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 
 
 
+test( "the daily cadence's help bubble fades out and back with the cadence", async ( { page : curPagObj } ) => { // What: Daily Help Fade Test. Why: The bubble belongs to the daily cadence alone, and should ease away and back rather than blink. How: This opens the new picker form, picks "Weekly" and then "Daily", and checks the bubble leaves and returns with its animations.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: The cadence control sits in the new picker form. How: This opens the form.
+
+
+	const helSpaLoc = curPagObj.locator( '[class*="dayHelSpa"]' ); // What: Help Span Locator. Why: The bubble's wrapper carries its states. How: This finds it by its class.
+
+
+	await expect( helSpaLoc ).toHaveCount( 1 );                                // What: Bubble Shown Assertion. Why: The form opens on the daily cadence. How: This checks the wrapper is there.
+	await expect( helSpaLoc ).not.toHaveAttribute( 'data-help-return-active' ); // What: No First Fade Assertion. Why: The bubble doesn't fade in as the form first opens. How: This checks the return attribute is absent.
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Weekly' } ).click(); // What: Weekly Pick Call. Why: The bubble leaves off the daily cadence. How: This picks "Weekly".
+
+	await expect( helSpaLoc ).toHaveCount( 0 ); // What: Bubble Gone Assertion. Why: The wrapper unmounts once its leave ends. How: This waits for none to remain.
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Daily' } ).click(); // What: Daily Pick Call. Why: The bubble returns with the daily cadence. How: This picks "Daily".
+
+	await expect( helSpaLoc ).toHaveAttribute( 'data-help-return-active', 'true' );                                            // What: Return Attribute Assertion. Why: A returning bubble fades in. How: This checks the attribute is set.
+	expect( await helSpaLoc.evaluate( ( spaCurEle ) => getComputedStyle( spaCurEle ).animationName ) ).not.toBe( 'none' ); // What: Return Animation Assertion. Why: The attribute only means something with a fade behind it. How: This reads the wrapper's animation name.
+
+
+} );
+
+
+
 test( 'a pool item can be edited and deleted', async ( { page : curPagObj } ) => { // What: Pool Item Test. Why: Pool edits and deletes must save. How: This renames an item, then deletes it, waiting for IndexedDB to show each change.
 
 

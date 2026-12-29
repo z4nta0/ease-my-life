@@ -7,20 +7,21 @@ import cssModObj from './cadence-control.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: CadConCom remembers its last non-daily cadence through React's own ref. How: This is used directly (React.useRef) instead of importing individual named hooks.
 
 
-import { ancDimFun   } from '../utils/date.ts';        // What: Anchor Days-In-Month Function. Why: The yearly anchor day select needs the anchor month's length. How: This is called with a 1-based month, so February offers day 29.
-import { CAD_NAM_OBJ } from '../core/cadence.ts';      // What: Cadence Namespace Object. Why: The cadence normalizing and tip copy come from this one domain namespace instead of being duplicated locally. How: This is called below for its own norCadFun and tipMesFun entries.
-import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The anchor subsection needs to animate open and closed as the selected cadence changes, instead of snapping. How: This wraps the whole non-daily anchor block below, gated on the current cadence.
-import { DatModCom   } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and yearly subsections offer the shared Date-vs-Weekday toggle. How: This is rendered once inside each of those subsections.
-import { DAY_FUL_ARR } from '../utils/date.ts';        // What: Day Full Array. Why: The live summaries name each weekday in full. How: This is indexed by anchorDow or nthWeekday.
-import { DomSelCom   } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and yearly anchor days offer the shared day-of-month select. How: This is rendered once in each of those subsections, with this editor's select class and ordinal labels.
-import { DowSelCom   } from './date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
-import { HinFadCom   } from './fade-hint.tsx';         // What: Hint Fade Component. Why: The monthly and yearly clamp hints fade in and out. How: This is rendered once in each of those subsections.
-import { InfTipCom   } from './info-tip.tsx';          // What: Info Tip Component. Why: The anchor labels and the daily explanation each carry a "?" control that needs an explanatory tooltip beside its label. How: This is rendered inside AncLabCom and beside the daily "How often?" label, fed by CAD_NAM_OBJ's own tipMesFun copy.
-import { MON_FUL_ARR } from '../utils/date.ts';        // What: Month Full Array. Why: The yearly month selects and live summary name each month in full. How: This is passed to MonSelCom as its labels and indexed by anchorMonth minus 1.
-import { MonSelCom   } from './date-selects.tsx';      // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and full month names.
-import { NthSelCom   } from './date-selects.tsx';      // What: Nth Select Component. Why: The monthly and yearly nth-weekday rules offer the shared occurrence and weekday selects. How: This is rendered once in each of those modes, with this editor's select class.
-import { ordSufFun   } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Day-of-month and week-ordinal options and summaries need the correct English ordinal. How: This is called with the day number.
-import { SegConCom   } from './segmented-control.tsx'; // What: Segment Control Component. Why: The top-level cadence picker uses the shared animated segmented control. How: This is rendered once for the cadence choice.
+import { ancDimFun    } from '../utils/date.ts';        // What: Anchor Days-In-Month Function. Why: The yearly anchor day select needs the anchor month's length. How: This is called with a 1-based month, so February offers day 29.
+import { CAD_NAM_OBJ  } from '../core/cadence.ts';      // What: Cadence Namespace Object. Why: The cadence normalizing and tip copy come from this one domain namespace instead of being duplicated locally. How: This is called below for its own norCadFun and tipMesFun entries.
+import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The anchor subsection needs to animate open and closed as the selected cadence changes, instead of snapping. How: This wraps the whole non-daily anchor block below, gated on the current cadence.
+import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and yearly subsections offer the shared Date-vs-Weekday toggle. How: This is rendered once inside each of those subsections.
+import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The live summaries name each weekday in full. How: This is indexed by anchorDow or nthWeekday.
+import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and yearly anchor days offer the shared day-of-month select. How: This is rendered once in each of those subsections, with this editor's select class and ordinal labels.
+import { DowSelCom    } from './date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
+import { HinFadCom    } from './fade-hint.tsx';         // What: Hint Fade Component. Why: The monthly and yearly clamp hints fade in and out. How: This is rendered once in each of those subsections.
+import { InfTipCom    } from './info-tip.tsx';          // What: Info Tip Component. Why: The anchor labels and the daily explanation each carry a "?" control that needs an explanatory tooltip beside its label. How: This is rendered inside AncLabCom and beside the daily "How often?" label, fed by CAD_NAM_OBJ's own tipMesFun copy.
+import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The yearly month selects and live summary name each month in full. How: This is passed to MonSelCom as its labels and indexed by anchorMonth minus 1.
+import { MonSelCom    } from './date-selects.tsx';      // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and full month names.
+import { NthSelCom    } from './date-selects.tsx';      // What: Nth Select Component. Why: The monthly and yearly nth-weekday rules offer the shared occurrence and weekday selects. How: This is rendered once in each of those modes, with this editor's select class.
+import { ordSufFun    } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Day-of-month and week-ordinal options and summaries need the correct English ordinal. How: This is called with the day number.
+import { SegConCom    } from './segmented-control.tsx'; // What: Segment Control Component. Why: The top-level cadence picker uses the shared animated segmented control. How: This is rendered once for the cadence choice.
+import { useLeaMouFun } from './leave-mount.ts';        // What: Use Leave Mount Function. Why: The daily help bubble stays mounted through its fade out. How: This holds it until its leave ends.
 
 
 import type { CadFieTyp } from '../core/cadence.ts';    // What: Cadence Field Type. Why: The editor reads and patches a picker's cadence fields. How: This types CccProTyp's value and patches.
@@ -309,6 +310,16 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 	if ( norCadObj.cadence !== 'daily' ) lasCadRef.current = norCadObj.cadence; // What: Last Cadence Update. Why: The reference must follow the anchor block being shown. How: This records each non-daily cadence.
 
 
+
+	const hasLefRef = React.useRef( false ); // What: Has Left Reference. Why: The daily help bubble fades in only on a return to daily. How: This is set once a non-daily cadence has shown.
+
+
+	if ( norCadObj.cadence !== 'daily' ) hasLefRef.current = true; // What: Has Left Update. Why: A later return to daily is a return. How: This records each non-daily cadence.
+
+
+	const dayLeaObj = useLeaMouFun( norCadObj.cadence === 'daily' || null ); // What: Daily Leave Object. Why: The daily help bubble stays mounted through its fade out. How: This holds true until the leave animation's end event, then gives null.
+
+
 	const shoCadStr = norCadObj.cadence === 'daily' ? lasCadRef.current : norCadObj.cadence; // What: Shown Cadence String. Why: The anchor block shows the current cadence, or the last one while it closes. How: This picks the remembered cadence on 'daily'.
 
 
@@ -344,14 +355,27 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-			{ norCadObj.cadence === 'daily' && ( // What: Daily Help Check. Why: The daily cadence has no anchor label of its own, so its explanation of how it interacts with a picker's own Days control sits beside this label. How: This renders the InfTipCom only while norCadObj.cadence is 'daily'.
+			{ dayLeaObj.valAny && ( // What: Daily Help Check. Why: The daily cadence has no anchor label of its own, so its explanation of how it interacts with a picker's own Days control sits beside this label. How: This renders the help wrapper while norCadObj.cadence is 'daily', and through its leave afterward.
 
 
-				<InfTipCom
-					className={ cssModObj.helBubSpa }
+				<span
+					className={ cssModObj.dayHelSpa }
 
-					labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
-				>?</InfTipCom> // What: Info Tip Component. Why: The daily cadence has no anchor label of its own, so its explanation of how it interacts with a picker's own Days control sits beside this label. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy.
+					data-help-leave-active={ dayLeaObj.cloBoo || undefined }                           // What: Help Leave Active Attribute. Why: The bubble eases away once the cadence leaves daily. How: This sets the presence-only attribute while the leave plays.
+					data-help-return-active={ ( !dayLeaObj.cloBoo && hasLefRef.current ) || undefined } // What: Help Return Active Attribute. Why: The bubble fades in only when it comes back, not when the editor first opens. How: This sets the presence-only attribute on daily once another cadence has shown.
+
+					onAnimationEnd={ dayLeaObj.onLeaEndFun } // What: On Animation End. Why: The bubble unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the wrapper's own.
+				>{ /* What: Daily Help Span Element. Why: The bubble needs a wrapper that fades and reports its leave's end. How: This holds the InfTipCom below. */ }
+
+
+					<InfTipCom
+						className={ cssModObj.helBubSpa }
+
+						labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
+					>?</InfTipCom>{ /* What: Info Tip Component. Why: The daily cadence has no anchor label of its own, so its explanation of how it interacts with a picker's own Days control sits beside this label. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy. */ }
+
+
+				</span>
 
 
 			) }
