@@ -494,6 +494,44 @@ test( 'deleting the picker the Show row is narrowed to keeps focus on a control'
 
 
 
+test( 'saving a Data tab picker out of the Group filter keeps focus on a control', async ( { page : curPagObj } ) => { // What: Moved Picker Save Test. Why: "Save" can move the picker out of the chosen group, which takes its card and the focused button with it. How: This filters to a picker's group, saves it into another group, and checks focus is on a control.
+
+
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
+
+	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Card Locator. Why: The edit works on the first picker card. How: This finds it.
+	const picIdeStr = ( await picCarLoc.getAttribute( 'data-picker-row-identifier' ) )!;                               // What: Picker Identifier String. Why: The card is found again once it has left. How: This reads its ID. // What: Non-Null Note. Why: The locator only matches cards that carry it. How: The ! tells TypeScript it is set.
+	const ownCarLoc = curPagObj.locator( `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ picIdeStr }"]` ); // What: Own Card Locator. Why: Its removal shows the save moved it. How: This finds the card by its picker.
+
+
+	await opeCasFun( ownCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+
+	const groNamStr = await ownCarLoc.locator( '[data-element-name-hook~="groPilBut"][aria-checked="true"]' ).textContent(); // What: Group Name String. Why: The filter narrows to the picker's own group. How: This reads its chosen pill.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="groFilDiv"]' ).getByRole( 'tab', { name : new RegExp( `^${ groNamStr }` ) } ).click(); // What: Group Filter Call. Why: The list shows only that group. How: This presses its filter pill.
+
+	await opeCasFun( ownCarLoc, 'Controls' ); // What: Card Section Reopen Call. Why: A filter change remounts the list. How: This opens the card again.
+
+
+
+	await ownCarLoc.locator( '[data-element-name-hook~="groPilBut"][aria-checked="false"]' ).first().click(); // What: Group Change Call. Why: The new group is what takes the card out of the filter. How: This chooses another group.
+
+	await ownCarLoc.getByRole( 'button', { exact : true, name : 'Save' } ).press( 'Enter' ); // What: Save Press Call. Why: This is the save under test. How: This presses "Save" from the keyboard.
+
+	await expect( ownCarLoc ).toHaveCount( 0 ); // What: Card Gone Wait. Why: The card must have left the list. How: This waits for it to go.
+
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'data-element-name-hook', /catHeaBut|scoTabBut/ ); // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks a card header or a Show tab holds it.
+
+
+} );
+
+
+
 test( 'deleting the Data tab picker above an open draft keeps focus on a control', async ( { page : curPagObj } ) => { // What: Draft Neighbor Delete Test. Why: The draft's header button is disabled and "Create Picker" is gone, so the usual landing places can't take focus. How: This opens a draft, deletes the picker just above it, and checks the chosen Show tab holds focus.
 
 

@@ -20,8 +20,10 @@ import { DomSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Mon
 import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside FilRowCom, the fill row that PicConCom's Item Controls group shows.
+import { firTarFun    } from '../../ui/focus-handoff.ts';    // What: First Target Function. Why: A saved card that leaves the list needs its fallbacks as one lookup. How: This is called by savCloFun.
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: PicConCom's own buttons and rows need recognizable glyphs. How: This is rendered throughout PicConCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: A help tip or a disabled button still needs to explain itself on demand. How: This renders those tips in PicConCom.
+import { latFocFun    } from '../../ui/focus-handoff.ts';    // What: Later Focus Function. Why: A saved card can unmount along with Controls, leaving no hook to hand focus on. How: This is called by savCloFun.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this editor's own tag, class, and hint text.
 import { MON_ABB_ARR  } from '../../utils/date.ts';          // What: Month Abbreviation Array. Why: The yearly month selects need a short label per month. How: This is mapped to one option per month.
 import { MON_FUL_ARR  } from '../../utils/date.ts';          // What: Month Full Array. Why: The yearly cadence summary names its month in full. How: This is indexed by anchorMonth minus 1.
@@ -814,11 +816,28 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const savCloFun = () => { // What: Save Close Function. Why: "Save" keeps the draft and closes Controls. How: This commits the draft, then collapses Controls.
 
 
+		const carSelStr = `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ picDatObj.id }"]`; // What: Card Selector String. Why: The save can take this picker out of the chosen filters, card and all. How: This finds the picker's own card.
+
+		const secEleArr = [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ) ];                  // What: Section Element Array. Why: The next card is read before the save moves anything. How: This lists the tab's cards in page order.
+		const nexSecEle = secEleArr[ secEleArr.findIndex( ( secCurEle ) => secCurEle.dataset.pickerRowIdentifier === picDatObj.id ) + 1 ]; // What: Next Section Element. Why: Focus should land near where the card was. How: This reads the card after this one, undefined for the last card.
+		const nexIdeStr = nexSecEle?.dataset.pickerRowIdentifier;                                                                       // What: Next Identifier String. Why: A remounted list holds a new element for the same card. How: This reads the next card's picker ID.
+
+
 		cmtPicFun(); // What: Commit Picker Call. Why: "Save" keeps every change. How: This calls cmtPicFun.
 
 		annStaFun( 'Picker saved.' ); // What: Picker Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since Controls closes. How: This announces a fixed confirmation.
 
 		onColConFun(); // What: Collapse Controls Call. Why: "Save" closes the Controls disclosure. How: This calls the parent's own collapse callback.
+
+
+		latFocFun( firTarFun( // What: Moved Card Focus Call. Why: A card the save moved out of the filters unmounts with the focused control. How: This focuses a surviving control if focus falls to the page within 1,500ms, and only once the card is gone.
+
+
+			() => document.querySelector( carSelStr ) || !nexIdeStr ? null : document.querySelector< HTMLElement >( `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ nexIdeStr }"] [data-element-name-hook~="catHeaBut"]` ), // What: Next Card Lookup. Why: Focus should stay near the card that left. How: This reads the next picker card's header button once this card is gone.
+			() => document.querySelector( carSelStr ) ? null : document.querySelector< HTMLElement >( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' )                                          // What: Chosen Show Tab Lookup. Why: The Show row is always there. How: This reads its chosen tab once this card is gone.
+
+
+		), 1500 );
 
 
 	};
