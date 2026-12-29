@@ -23,7 +23,7 @@ import { EntCarCom    } from './entry-card.tsx';                    // What: Ent
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A Today card's own item editor is the same shared editor the Pickers and Data tabs use. How: This is rendered inline under the card being edited.
 import { FadLabCom    } from '../../ui/fade-label.tsx';             // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { FeaTipCom    } from '../../onboarding/app-features.tsx';   // What: Feature Tip Component. Why: The App Features section needs a one-time "One Last Thing…" intro the first time it is shown. How: This is rendered once shoIntBoo is true, passed actStoObj so it can mark itself seen.
-import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item's focus names its neighbors' "Edit" buttons, then the Edit Mode opener. How: This builds a lookup that walks those candidates in order.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted or skipped item's focus names its neighbors' "Edit" buttons, then the Edit Mode opener. How: This builds a lookup that walks those candidates in order.
 import { forDatFun    } from '../../utils/date.ts';                 // What: Format Date Function. Why: The header's own kicker line needs today's date in the app's shared display format. How: This formats the live now clock value shown next to the streak.
 import { forLonFun    } from '../../utils/date.ts';                 // What: Format Long Function. Why: The footer's "List generated on..." line needs the long-form date of the last generation. How: This formats staAppObj.today.generatedAt for that footer line.
 import { forTimFun    } from '../../utils/date.ts';                 // What: Format Time Function. Why: Both the header's kicker line and the footer's generated-on line need a formatted time of day. How: This formats the live now clock and staAppObj.today.generatedAt respectively.
@@ -5078,7 +5078,18 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 															onPlaTutFun={ staTouFun }
 															onRenIteFun={ ( curNamStr ) => patDraFun( { name : curNamStr } ) }
 															onRerEntFun={ hanRerFun }
-															onSkiEntFun={ hanSkiFun }
+															onSkiEntFun={ ( entIdeStr ) => { // What: On Skip Entry Function. Why: A skipped card goes, and its focused "Skip" goes with it, so focus must land on a control that stays. How: This asks for the next row's "Edit" button, else the previous row's, else the Edit Mode opener, then skips the entry.
+
+
+																const entIndNum = curGroObj.entArr.findIndex( ( curRowObj ) => curRowObj.entRcdObj.eid === entRcdObj.eid ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
+
+
+																reqFocFun( firTarFun( trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum + 1 ]?.entRcdObj.eid }` ), trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum - 1 ]?.entRcdObj.eid }` ), ediOpeFun ) ); // What: Focus Request Call. Why: Focus would fall to the page once the skipped row goes. How: This names the next row's "Edit" button first, the previous row's second, and the Edit Mode opener last.
+
+																hanSkiFun( entIdeStr ); // What: Skip Call. Why: The entry itself still has to go. How: This collapses the card, then skips the entry.
+
+
+															} }
 															onTogDonFun={ hanCheFun }
 															onTogEdiFun={ () => setActEdiStr( ( curValStr ) => curValStr === `item:${ entRcdObj.eid }` ? null : `item:${ entRcdObj.eid }` ) } // What: On Toggle Edit Function. Why: The same control opens and closes this row's editor. How: This clears actEdiStr when it already points at this row, otherwise points it at this row.
 															onUncTutFun={ uncTutFun }

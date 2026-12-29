@@ -1547,6 +1547,50 @@ test( "a header's page link and logo hand focus to the new tab", async ( { page 
 
 } );
 
+
+
+test( "skipping a Today card hands focus to the next card's \"Edit\" button", async ( { page : curPagObj } ) => { // What: Card Skip Focus Test. Why: The "Skip" button leaves with its card, and focus must not fall to the page. How: This skips, from the keyboard, the first card with an editable card after it, and checks that card's "Edit" button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The cards live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	const founBoo = await curPagObj.locator( ENT_CAR_STR ).evaluateAll( ( carEleArr ) => carEleArr.some( ( carCurEle, carIndNum ) => { // What: Found Boolean. Why: The check needs a skippable card followed by an editable one in its group. How: This marks the first such pair's "Skip" and "Edit" buttons.
+
+
+		const skiButEle = carCurEle.querySelector( '[aria-label="Skip"]:not( :disabled )' );         // What: Skip Button Element. Why: The card has to be skippable. How: This finds its live "Skip".
+		const nexCarEle = carEleArr[ carIndNum + 1 ];                                                // What: Next Card Element. Why: Focus is handed to the card after it. How: This reads it.
+		const ediButEle = nexCarEle?.parentElement === carCurEle.parentElement ? nexCarEle?.querySelector( '[aria-label="Edit"]' ) : null; // What: Edit Button Element. Why: The handoff stays within one group. How: This finds the next card's "Edit" when both share a list.
+
+
+		if ( !skiButEle || !ediButEle ) return false; // What: No Pair Guard. Why: Only a whole pair counts. How: This moves on.
+
+
+
+		skiButEle.setAttribute( 'data-probe-skip', '' ); // What: Skip Mark Call. Why: The test presses this button. How: This marks it.
+
+		ediButEle.setAttribute( 'data-probe-edit', '' ); // What: Edit Mark Call. Why: The test checks this button. How: This marks it.
+
+
+
+		return true; // What: Found Return. Why: One pair is enough. How: This stops the search.
+
+
+	} ) );
+
+
+	expect( founBoo ).toBe( true ); // What: Pair Found Assertion. Why: The test means nothing without a pair. How: This checks one was marked.
+
+
+	await curPagObj.locator( '[data-probe-skip]' ).press( 'Enter' ); // What: Skip Press Call. Why: A keyboard user skips the card. How: This presses Enter on "Skip".
+
+	await expect( curPagObj.locator( '[data-probe-skip]' ) ).toHaveCount( 0 ); // What: Card Gone Assertion. Why: The focus check only means something once the card has left. How: This waits for it to go.
+
+	await expect( curPagObj.locator( '[data-probe-edit]' ) ).toBeFocused(); // What: Edit Focus Assertion. Why: Focus stays on the neighboring card. How: This checks its "Edit" button holds it.
+
+
+} );
+
 // #endregion Module Init
 
 
