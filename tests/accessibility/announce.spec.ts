@@ -889,6 +889,15 @@ test( "a reminder editor's visibility region is in the page and empty, and holds
 	await expect( adoLocLoc ).toHaveAttribute( 'aria-live', 'polite' ); // What: Advisory Politeness Assertion. Why: A deferred reminder is not urgent enough to interrupt. How: This checks the region is polite.
 
 
+	await adoLocLoc.locator( 'p' ).evaluate( ( parCurEle ) => parCurEle.setAttribute( 'data-old-note-probe', '' ) ); // What: Old Note Mark Call. Why: A replaced note is told apart from the one it replaces. How: This marks the paragraph now showing.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Wednesday' } ).click(); // What: Wednesday On Call. Why: The reminder needs another day before Tuesday goes. How: This adds Wednesday to its days.
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Tuesday' } ).click();   // What: Tuesday Off Call. Why: The next appearance date changes. How: This removes Tuesday from its days.
+
+	await expect( adoLocLoc.locator( 'p' ) ).toHaveCount( 1 );                               // What: One Note Assertion. Why: The new message takes the old one's place. How: This checks one paragraph shows.
+	await expect( adoLocLoc.locator( 'p' ) ).not.toHaveAttribute( 'data-old-note-probe' ); // What: Fresh Note Assertion. Why: A changed message arrives as a new paragraph, so its fade plays. How: This checks the mark is gone.
+
+
 } );
 
 

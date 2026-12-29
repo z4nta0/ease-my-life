@@ -672,7 +672,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 
 
-type NotConTyp = { chiEle : React.JSX.Element, nevBoo : boolean };                                          // What: Note Content Type. Why: The note's paragraph is drawn once, whatever its wording, so the wording and its severity travel together. How: This pairs the paragraph's children with whether it is the red never warning.
+type NotConTyp = { chiEle : React.JSX.Element, keyStr : string, nevBoo : boolean };                         // What: Note Content Type. Why: The note's paragraph is drawn once, whatever its wording, so the wording, what it says, and its severity travel together. How: This pairs the paragraph's children with a key naming what they say and whether it is the red never warning.
 type VncProTyp = { kinValStr : string, notIdeStr? : string, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Visibility-Note-Component Props Type. Why: The note explains why a reminder won't show today, in one of two placements. How: This types VisNotCom's props.
 
 // #region VisNotCom
@@ -774,9 +774,10 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 
-			return { // What: Never Note Return. Why: The warning's children and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
+			return { // What: Never Note Return. Why: The warning's children, key, and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
 
 
+				keyStr : `never:${ reaPhrFun( visResObj ) }`, // What: Key String. Why: A warning with a new reason arrives afresh. How: This names the never state and its reason.
 				nevBoo : true, // What: Never Boolean. Why: The paragraph turns red only for this warning. How: This is true for the never note.
 
 				chiEle : ( // What: Never Note Children. Why: This is the red dead-configuration warning's wording, shown only in kinValStr 'schedule'. How: This holds the warning label, the reason sentence, and the bolded word "never".
@@ -835,9 +836,10 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 
-		return { // What: Advisory Note Return. Why: The advisory's children and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
+		return { // What: Advisory Note Return. Why: The advisory's children, key, and severity are handed on so the paragraph is drawn once, with its leave. How: This returns them as the note content.
 
 
+			keyStr : `${ reaPhrStr }:${ visResObj.cauStr }:${ kinWorStr }:${ nexLabStr }`, // What: Key String. Why: An advisory with a new reason or date arrives afresh. How: This joins everything its sentence depends on.
 			nevBoo : false, // What: Never Boolean. Why: The paragraph stays its calm color for an advisory. How: This is false for the advisory note.
 
 			chiEle : ( // What: Advisory Note Children. Why: This is the calm advisory shown for every non-dead mismatch, in whichever placement (settings or schedule) actually caused it. How: This renders bodTexEle followed by the next-appearance date when one is known.
@@ -878,6 +880,8 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 				<p
+					key={ notLeaObj.valAny.keyStr } // What: Note Key. Why: A changed message should arrive with the note's fade rather than switch at once. How: This remounts the paragraph whenever what it says changes.
+
 					className={` ${ cssModObj.visNotPar }   ${ notLeaObj.valAny.nevBoo ? cssModObj.visNotParNever : '' } `}
 
 					data-note-leave-active={ notLeaObj.cloBoo || undefined } // What: Note Leave Active Attribute. Why: The note eases away once nothing applies. How: This sets the presence-only attribute while the leave plays.
