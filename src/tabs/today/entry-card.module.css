@@ -75,7 +75,7 @@
 
 
 }
-.todCarArt:active:where( :not( [data-card-edit-active], [data-card-reorder-active], [data-item-drag-active], [data-card-blocked-active], .todCarArt--rolling ) ):where( :not( :has( :is( .carActDiv, .daoTitSpa ):active ) ) ) { /* What: Pressed-In Today Card Article. Why: A press should register before the toggle lands. How: This shrinks it slightly where the lift applies, though not mid re-roll, and not for a press on its own action buttons or day-off title. */
+.todCarArt:active:where( :not( [data-card-edit-active], [data-card-reorder-active], [data-item-drag-active], [data-card-blocked-active], .todCarArt--rolling ) ):where( :not( :has( :is( .carActDiv, .daoTitSpa[tabindex] ):active ) ) ) { /* What: Pressed-In Today Card Article. Why: A press should register before the toggle lands. How: This shrinks it slightly where the lift applies, though not mid re-roll, and not for a press on its own action buttons or day-off title. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the card by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
@@ -605,14 +605,14 @@
 
 
 }
-.daoTitSpa:hover { /* What: Hovered Day-Off Title Span. Why: A title that explains itself should respond to the pointer. How: This darkens its accent a step. */
+.daoTitSpa[tabindex]:hover { /* What: Hovered Day-Off Title Span. Why: A title that explains itself should respond to the pointer. How: This darkens its accent a step. */
 
 
 	color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
 
 
 }
-.daoTitSpa:active { /* What: Pressed Day-Off Title Span. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+.daoTitSpa[tabindex]:active { /* What: Pressed Day-Off Title Span. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
