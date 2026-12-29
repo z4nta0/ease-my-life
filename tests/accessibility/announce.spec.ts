@@ -524,7 +524,8 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder deleted.' );                 // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
+	await expect( remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
 
 
 } );
@@ -1094,9 +1095,15 @@ test( 'a dismissed "Install app" prompt is announced through the shared live reg
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click Call. Why: The press runs the install prompt. How: This presses "Install app".
+	const insButLoc = curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ); // What: Install Button Locator. Why: The press and its aftermath read this one button. How: This finds it.
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Install dismissed.' ); // What: Result Announcement Assertion. Why: A screen-reader user must hear the prompt's outcome. How: This checks the shared region holds the result.
+
+	await insButLoc.focus();                   // What: Install Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Install Press Call. Why: The press runs the install prompt. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Install dismissed.' );        // What: Result Announcement Assertion. Why: A screen-reader user must hear the prompt's outcome. How: This checks the shared region holds the result.
+	await expect( insButLoc ).toHaveCount( 0 );                                                 // What: Button Gone Assertion. Why: The used-up offer removes the button. How: This checks it left the page.
+	await expect( curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ) ).toBeFocused(); // What: Protect Focus Assertion. Why: Focus must not fall to the page. How: This checks the row's other button holds it.
 
 
 } );
