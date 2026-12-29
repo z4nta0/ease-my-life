@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url'; // What: File URL To Path. Why: The re
 
 // #region Constants
 
+const EMU_URL_STR = 'http://localhost:5192';                              // What: Emulator-Build URL String. Why: The account policy check needs a production build that talks to the Firebase Emulator. How: This is the address that build's preview server answers on.
 const PRE_URL_STR = 'http://localhost:5191';                              // What: Preview URL String. Why: Checks of what ships read the production build rather than the dev server. How: This is the address the preview server answers on.
 const ROO_DIR_STR = fileURLToPath( new URL( '../..', import.meta.url ) ); // What: Root Directory String. Why: The servers and npm work from the repo root, where vite.config.ts and the lockfile live. How: This resolves the folder two above this file.
 
@@ -38,7 +39,7 @@ const ROO_DIR_STR = fileURLToPath( new URL( '../..', import.meta.url ) ); // Wha
 
 // #region Exports
 
-export { PRE_URL_STR, ROO_DIR_STR }; // What: Named Exports. Why: The preview address and the repo root are set in one place. How: This exports them by name.
+export { EMU_URL_STR, PRE_URL_STR, ROO_DIR_STR }; // What: Named Exports. Why: The preview addresses and the repo root are set in one place. How: This exports them by name.
 
 // #endregion Exports
 

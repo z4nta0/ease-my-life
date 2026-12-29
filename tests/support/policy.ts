@@ -52,6 +52,10 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The policy hel
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPagObj - Current Page Object: The page to ready.
+ * @param extAdrArr - Extra Address Array: Origins the policy also allows to
+ *                    connect and frame, whose own requests are left
+ *                    untouched, such as the local Firebase Emulator's. It
+ *                    defaults to none.
  *
  * @returns A promise that settles once the headers and the listener are in
  *          place, with no value.
@@ -63,13 +67,17 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The policy hel
  *
 */
 
-async function polSetFun ( curPagObj : Page ) : Promise< void > {
+async function polSetFun ( curPagObj : Page, extAdrArr : string[] = [] ) : Promise< void > {
 
 
-	await curPagObj.route( '**/*', async ( rouCurObj ) => { // What: Header Route Call. Why: The preview server sends none of the policy's headers. How: This fetches every response as normal and fulfills it with its path's headers added.
+	await curPagObj.route( ( reqUrlObj ) => !extAdrArr.includes( reqUrlObj.origin ), async ( rouCurObj ) => { // What: Header Route Call. Why: The preview server sends none of the policy's headers, while an extra origin's replies need none. How: This fetches every response but an extra origin's as normal and fulfills it with its path's headers added.
 
 
 		const resCurObj = await rouCurObj.fetch(); // What: Response Current Object. Why: The page should get the real file. How: This fetches it from the preview server.
+		const heaPolObj = heaPatFun( new URL( rouCurObj.request().url() ).pathname ); // What: Header Policy Object. Why: The path's headers may need the extra origins added. How: This reads the headers the request's path is sent with.
+
+
+		if ( extAdrArr.length && heaPolObj[ 'content-security-policy' ] ) heaPolObj[ 'content-security-policy' ] = heaPolObj[ 'content-security-policy' ].replace( /(connect-src|frame-src) /g, `$1 ${ extAdrArr.join( ' ' ) } ` ); // What: Extra Origin Add. Why: A build that talks to local servers is allowed to reach them, and nothing else changes. How: This puts the origins first in the two directives that name servers.
 
 
 		await rouCurObj.fulfill({ // What: Fulfill Call. Why: The browser applies the app's policy from a response's headers. How: This answers with the real response and the headers its path is sent with on top.
@@ -80,8 +88,8 @@ async function polSetFun ( curPagObj : Page ) : Promise< void > {
 			headers : { // What: Merged Headers Object. Why: The response's own headers stay, with the policy's on top. How: This spreads the real headers, then the path's.
 
 
-				...resCurObj.headers(),                                       // What: Real Headers Spread. Why: The response's own headers stay. How: This spreads them in.
-				...heaPatFun( new URL( rouCurObj.request().url() ).pathname ) // What: Path Headers Spread. Why: The policy's headers go on top. How: This spreads those the request's path is sent with.
+				...resCurObj.headers(), // What: Real Headers Spread. Why: The response's own headers stay. How: This spreads them in.
+				...heaPolObj            // What: Path Headers Spread. Why: The policy's headers go on top. How: This spreads those the request's path is sent with.
 
 
 			}

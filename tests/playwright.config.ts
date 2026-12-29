@@ -4,6 +4,7 @@
 // #region Imports
 
 import { defineConfig } from '@playwright/test';     // What: Define Config. Why: Playwright's config helper passes the config through with its types. How: This wraps the exported config object.
+import { EMU_URL_STR  } from './support/servers.ts'; // What: Emulator-Build URL String. Why: The account policy check's build is served at its own address. How: This is the address Playwright waits on for that server.
 import { PRE_URL_STR  } from './support/servers.ts'; // What: Preview URL String. Why: The security suite loads the production build, since the dev server injects inline scripts the security policy would block. How: This is the security projects' baseURL and the address Playwright waits on for the preview server.
 import { ROO_DIR_STR  } from './support/servers.ts'; // What: Root Directory String. Why: Both servers must run from the repo root, where vite.config.ts lives. How: This is each server's cwd.
 import { TIM_ZON_STR  } from './support/clock.ts';   // What: Time Zone String. Why: The pages and the clock helpers must agree on the timezone. How: This sets every page's timezoneId.
@@ -220,7 +221,20 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 			url                 : PRE_URL_STR                                                   // What: URL. Why: Playwright starts the tests only once the build is served. How: This is the address it polls.
 
 
-		}
+		},
+
+		...( process.env.FIRESTORE_EMULATOR_HOST ? [ { // What: Emulator Build Server Spread. Why: The account policy check loads a production build that talks to the emulator, which only runs when emulators:exec sets its host. How: This adds the server only then.
+
+
+			command             : 'npx vite build --outDir tests/output/emulator-dist && npx vite preview --outDir tests/output/emulator-dist --port 5192 --strictPort', // What: Command. Why: The preview serves only a fresh build, kept apart from dist/. How: This builds into the test output and serves it on 5192.
+			cwd                 : ROO_DIR_STR,                                                                                                                         // What: Current Working Directory. Why: The build and Vite read their config from the repo root. How: This starts the command there.
+			env                 : { VITE_FIREBASE_EMULATOR : '127.0.0.1' },                                                                                            // What: Environment. Why: The build must reach the Firebase Emulator, never the real project. How: This builds with the emulator's host.
+			reuseExistingServer : false,                                                                                                                               // What: Reuse Existing Server. Why: A leftover server could be serving an older build. How: This never reuses a server on the port, failing the run if one is there.
+			timeout             : 180000,                                                                                                                              // What: Timeout. Why: The build runs before the server starts. How: This waits up to three minutes for it to answer.
+			url                 : EMU_URL_STR                                                                                                                          // What: URL. Why: Playwright starts the tests only once the build is served. How: This is the address it polls.
+
+
+		} ] : [] )
 
 
 	]
