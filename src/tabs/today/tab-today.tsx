@@ -35,6 +35,7 @@ import { HOL_NAM_OBJ  } from '../../core/holidays.ts';              // What: Hol
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every card/button in this file needs a small named glyph alongside its label. How: This is rendered throughout, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled action (such as a disabled "Regenerate") still needs to explain itself on hover/tap. How: This wraps whichever control needs an explanatory label throughout this file.
 import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The drag-drop order and the loader's picker set both drop missing IDs. How: This filters them through the shared truthy guard, so TypeScript sees only real IDs.
+import { latFocFun    } from '../../ui/focus-handoff.ts';           // What: Later Focus Function. Why: A merge prompt leaving with Edit Mode hands focus to an opener that mounts a render later. How: This is called by cloModFun when the prompt holds focus.
 import { LoaCarCom    } from './regeneration-loader.tsx';           // What: Loader Card Component. Why: While a list generates, each picker's slot shows a cycling placeholder card. How: This is rendered once per slot until generation settles.
 import { merOrdFun    } from './group-entries.ts';                  // What: Merge Order Function. Why: An Edit Mode drag reorders only the groups or pickers present today. How: This merges that new order back into the full saved order before it is written.
 import { norGroFun    } from '../../core/pickers.ts';               // What: Normalize Group Function. Why: A typed group rename/Page Tours rename needs the same normalization real picker groups already get. How: This is called inside reqRenFun and pagColFun.
@@ -2483,7 +2484,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const cloModFun = ( cmtEdiBoo : boolean ) => { // What: Close Mode Function. Why: Leaving Edit Mode needs to either keep or discard every drag made during the session, then play the banner's own collapse-out. How: This reverts to ordSnaRef's own snapshot unless cmtEdiBoo, clears the snapshot, flips ediModBoo off, and stages banCloBoo.
+	const cloModFun = ( cmtEdiBoo : boolean ) => { // What: Close Mode Function. Why: Leaving Edit Mode needs to either keep or discard every drag made during the session, then play the banner's own collapse-out. How: This reverts to ordSnaRef's own snapshot unless cmtEdiBoo, clears the snapshot and any pending merge prompt, flips ediModBoo off, and stages banCloBoo.
 
 
 		if ( banCloBoo ) return; // What: Already Closing Guard. Why: A close already in flight must not be re-triggered by a second call. How: This bails out early while banCloBoo is already true.
@@ -2495,6 +2496,21 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 		ordSnaRef.current = null; // What: Snapshot Clear. Why: The snapshot is no longer needed once this session has fully ended. How: This clears ordSnaRef back to null.
+
+
+		if ( document.activeElement instanceof HTMLElement && document.activeElement.closest( '[data-element-name-hook~="merConDiv"]' ) ) { // What: Merge Focus Branch. Why: A merge prompt leaves with Edit Mode, and its focused button would drop focus to the page. How: This lets go of the button, then hands focus to the Edit Mode opener once it is drawn.
+
+
+			document.activeElement.blur(); // What: Prompt Blur Call. Why: The later handoff only takes focus from the page itself. How: This drops the leaving button's focus.
+
+			latFocFun( ediOpeFun, 600 ); // What: Opener Focus Call. Why: The footer's opener mounts a render after the mode closes. How: This focuses whichever Edit Mode opener is drawn.
+
+
+		}
+
+
+
+		setMerProObj( null ); // What: Merge Prompt Clear. Why: Outside Edit Mode there's no rename button to merge from or come back to. How: This drops any pending merge.
 
 
 		setEdiModBoo( false ); // What: Edit Mode Off. Why: This is the actual mode exit. How: This flips ediModBoo to false.

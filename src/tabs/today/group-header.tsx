@@ -578,10 +578,11 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 							<div
 								className={ cssModObj.merConDiv }
 
+								data-element-name-hook='merConDiv'
 								data-banner-leave-active={ merLeaObj.cloBoo || undefined }
 
 								onAnimationEnd={ merLeaObj.onLeaEndFun }
-							>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions, and leaves on its own animation's end once the merge clears. */ }
+							>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions, and leaves on its own animation's end once the merge clears. Its data-element-name-hook is read by the Today tab's Edit Mode close and the test suites. */ }
 
 
 								<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merLeaObj's own new and old names inside the fixed explanatory copy. */ }

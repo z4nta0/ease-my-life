@@ -1025,6 +1025,45 @@ test( 'a Pickers tab pool row delete confirm hands focus to the next row', async
 
 
 
+test( 'leaving Edit Mode with Escape drops a pending group merge and hands focus to the opener', async ( { page : curPagObj } ) => { // What: Merge Prompt Close Test. Why: The merge prompt must leave with Edit Mode, and its focused "Cancel" must not drop focus to the page. How: This stages a merge by renaming a group to another's name, focuses the prompt's "Cancel", presses Escape, and checks the prompt is gone and the opener holds focus.
+
+
+	await opeTabFun( curPagObj, 'today' ); // What: Today Tab Open Call. Why: Edit Mode lives there. How: This loads the backup, opens the app, and switches to the Today tab.
+
+
+
+	const opeButLoc = curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must land on the opener drawn at this width. How: This finds the rail's toggle or the footer's button.
+	const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' );                                                                   // What: Name Button Locator. Why: A group is renamed into another. How: This finds the rename buttons.
+
+
+	await opeButLoc.click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
+
+
+	const othNamStr = ( await namButLoc.nth( 1 ).textContent() )!.trim(); // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
+
+
+	await namButLoc.first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter stages the merge prompt. How: This presses it.
+
+
+	const canButLoc = curPagObj.locator( '[data-element-name-hook~="merConDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The prompt's button holds focus when Edit Mode closes. How: This finds it.
+
+
+	await canButLoc.focus(); // What: Cancel Focus Call. Why: A keyboard user reaches it by Tab. How: This focuses it.
+
+	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Press Call. Why: Escape leaves Edit Mode. How: This presses it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="merConDiv"]' ) ).toHaveCount( 0 ); // What: Prompt Gone Assertion. Why: The prompt leaves with Edit Mode. How: This checks it's gone.
+	await expect( opeButLoc ).toBeFocused();                                                       // What: Opener Focus Assertion. Why: Focus must not fall to the page. How: This checks the opener holds it.
+
+
+} );
+
+
+
 test( 'closing Edit Mode from its banner or footer buttons hands focus to the Edit Mode opener', async ( { page : curPagObj } ) => { // What: Edit Mode Close Focus Test. Why: "Cancel" and "Done" leave the page with Edit Mode, and focus must not fall to the page. How: At a phone and a desktop width, this opens Edit Mode, presses each of the banner's and footer's buttons from the keyboard, and checks the opener that shows at that width holds focus.
 
 

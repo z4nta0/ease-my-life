@@ -94,6 +94,70 @@ const firTarFun = ( ...canFunArr : Array< () => HTMLElement | null > ) : ( () =>
 
 
 
+// #region latFocFun
+
+/**
+ * latFocFun = Later Focus Function
+ *
+ * @summary
+ * Hands focus on from a part of the page that is about to unmount along with
+ * the component that would ask for it, so no hook is left to do it. It checks
+ * each frame and focuses the control the lookup names once that control is
+ * mounted, enabled, and outside any inert part, but only while focus sits on
+ * the page itself, so it never takes focus from a control that holds it. It
+ * stops after the given time.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tarCanFun - Target Candidate Function: Looks up the control that
+ *                    should take focus, or null while there is none.
+ * @param waiMilNum - Wait Milliseconds Number: How long to keep checking.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * latFocFun(getOpeFun, 600) // => void
+ * ```
+ *
+*/
+
+const latFocFun = ( tarCanFun : () => HTMLElement | null, waiMilNum : number ) : void => { // What: Later Focus Function. Why: See the doc comment just above. How: This retries on each animation frame until the control takes focus or the time runs out.
+
+
+	const staTimNum = performance.now(); // What: Start Time Number. Why: The retries need a limit. How: This reads the clock once.
+
+
+	const tryFocFun = () => { // What: Try Focus Function. Why: The control may mount frames after the call. How: This focuses it when both the control and the page are ready, else schedules another try.
+
+
+		const tarCurEle = tarCanFun(); // What: Target Current Element. Why: The checks below need the control itself. How: This calls the lookup.
+
+
+		const fooFocBoo = !document.activeElement || document.activeElement === document.body; // What: Free Focus Boolean. Why: Focus is only handed on from the page itself. How: This checks nothing else holds it.
+		const reaTarBoo = !!tarCurEle && !tarCurEle.matches( ':disabled' );                   // What: Ready Target Boolean. Why: A missing or disabled control can't take focus. How: This checks the control is there and enabled.
+		const notIneBoo = !tarCurEle?.closest( '[inert]' );                                   // What: Not Inert Boolean. Why: An inert part of the page can't take focus. How: This checks no inert ancestor holds it.
+
+		const canFocBoo = fooFocBoo && reaTarBoo && notIneBoo; // What: Can Focus Boolean. Why: The handoff waits for all three. How: This combines the checks above.
+
+
+		if ( canFocBoo ) tarCurEle!.focus( { preventScroll : true } ); // What: Focus Call. Why: This is the handoff itself. How: This focuses the control without moving the page. // What: Non-Null Note. Why: canFocBoo is true only while the control exists. How: The ! tells TypeScript it is set.
+
+		else if ( performance.now() - staTimNum < waiMilNum ) requestAnimationFrame( tryFocFun ); // What: Retry Branch. Why: The page may not be ready yet. How: This tries again on the next frame until the time runs out.
+
+
+	};
+
+
+	requestAnimationFrame( tryFocFun ); // What: First Try Call. Why: The unmounting part is still in the page now. How: This starts on the next frame.
+
+
+};
+
+// #endregion latFocFun
+
+
+
 // #region neaUsaFun
 
 /**
@@ -350,7 +414,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 // #region Exports
 
-export { firTarFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun, type FocTarTyp, type TrgMapTyp }; // What: Named Exports. Why: These helpers, hooks, and types are this file's public bindings. How: This exports the functions and the FocTarTyp and TrgMapTyp types by name.
+export { firTarFun, latFocFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun, type FocTarTyp, type TrgMapTyp }; // What: Named Exports. Why: These helpers, hooks, and types are this file's public bindings. How: This exports the functions and the FocTarTyp and TrgMapTyp types by name.
 
 // #endregion Exports
 
