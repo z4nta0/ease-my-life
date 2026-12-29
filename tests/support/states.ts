@@ -4,6 +4,7 @@
 // #region Imports
 
 import { aniEndFun   } from './accessibility.ts'; // What: Animation End Function. Why: The legal page is read once its animations settle. How: This waits for them to finish.
+import { fakInsFun   } from './app.ts';           // What: Fake Install Function. Why: The install result state needs the browser's install offer. How: This fires a faked offer.
 import { FIX_DAY_STR } from './app.ts';           // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
 import { insClcFun   } from './clock.ts';         // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
 import { opeCarFun   } from './app.ts';           // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
@@ -1511,6 +1512,141 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		ideStr : 'reminder-name-row-phone',
 		tabStr : 'data',
 		widNum : 375
+
+
+	},
+
+	{ // What: Duplicate Conditional Name Desktop State. Why: A new conditional with a taken name shows an error beside its fields. How: This opens Data at 1,280px, adds a conditional, and names it after one in the backup.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'duplicate-conditional-name-desktop',
+		tabStr : 'data',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Duplicate Name Action Function. Why: The state shows the editor's name error. How: This opens a new row, types a taken name, and waits for the error.
+
+
+			await addConFun( curPagObj ); // What: New Conditional Call. Why: The new row holds the name field. How: This adds a conditional.
+
+			await curPagObj.getByRole( 'textbox', { name : 'Conditional name' } ).last().fill( 'Day Off' ); // What: Name Fill Call. Why: The backup already has this conditional. How: This types its name.
+
+			await curPagObj.getByRole( 'alert' ).filter( { hasText : 'already exists' } ).waitFor(); // What: Error Wait. Why: The checks read the page once the error shows. How: This waits for it.
+
+
+		}
+
+
+	},
+
+	{ // What: Duplicate Form Conditional Name Phone State. Why: A picker form's new conditional with a taken name shows an error under its field. How: This opens Pickers at 375px, attaches a new conditional in the create form, and names it after one in the backup.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'duplicate-form-conditional-phone',
+		tabStr : 'picker',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Duplicate Form Name Action Function. Why: The state shows the form's name error. How: This opens the form, attaches a new conditional, types a taken name, and waits for the error.
+
+
+			await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
+
+			await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
+
+			await curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).getByRole( 'button', { name : /New Conditional/ } ).click(); // What: New Conditional Click. Why: The name field belongs to a new conditional. How: This presses the rail's last pill.
+
+			await curPagObj.getByPlaceholder( 'Skip on rainy days' ).fill( 'Day Off' ); // What: Name Fill Call. Why: The backup already has this conditional. How: This types its name.
+
+			await curPagObj.getByRole( 'alert' ).filter( { hasText : 'already exists' } ).waitFor(); // What: Error Wait. Why: The checks read the page once the error shows. How: This waits for it.
+
+
+		}
+
+
+	},
+
+	{ // What: Group Merge Prompt Phone State. Why: Renaming a group to another's name shows a merge prompt under its header. How: This opens Today at 375px, turns Edit Mode on, and renames the first group after the second.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'group-merge-prompt-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Merge Prompt Action Function. Why: The state shows the pending merge. How: This opens Edit Mode, types the second group's name over the first, and waits for the prompt.
+
+
+			await opeEdiFun( curPagObj ); // What: Edit Mode Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
+
+
+			const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ); // What: Name Button Locator. Why: A group is renamed into another. How: This finds the rename buttons.
+			const othNamStr = ( await namButLoc.nth( 1 ).textContent() )!.trim();           // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
+
+
+			await namButLoc.first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+
+			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
+
+			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter stages the merge prompt. How: This presses it.
+
+			await curPagObj.locator( '[data-element-name-hook~="merConDiv"]' ).waitFor(); // What: Prompt Wait. Why: The checks read the page once the prompt shows. How: This waits for it.
+
+
+		}
+
+
+	},
+
+	{ // What: Reminder Advisory Phone State. Why: A schedule that skips today shows an advisory in the reminder form. How: This opens Today at 375px, opens the quick-add form, and picks a weekly schedule without today.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'reminder-advisory-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Reminder Advisory Action Function. Why: The state shows the advisory. How: This opens the form, sets a weekly schedule on Tuesday alone, and waits for the note.
+
+
+			await opeAddFun( curPagObj ); // What: Form Open Call. Why: The advisory belongs to the schedule editor. How: This opens the quick-add form.
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Weekly' } ).click();  // What: Weekly Choice Call. Why: A weekly schedule can skip today. How: This switches the repeat to weekly.
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Tuesday' } ).click(); // What: Tuesday On Call. Why: The reminder must show on another day. How: This adds Tuesday to its days.
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Monday' } ).click();  // What: Monday Off Call. Why: The fixture day is a Monday. How: This removes Monday from its days.
+
+			await curPagObj.getByText( 'will not show up in your todo list today' ).first().waitFor(); // What: Advisory Wait. Why: The checks read the page once the note shows. How: This waits for it.
+
+
+		}
+
+
+	},
+
+	{ // What: Install Result Desktop State. Why: An install's outcome is shown as a note in the storage row. How: This opens Settings at 1,280px, fakes the browser's install offer, and accepts it from "Install app".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'install-result-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Install Result Action Function. Why: The state shows the result note. How: This fires the faked offer, presses "Install app", and waits for the note.
+
+
+			await fakInsFun( curPagObj, 'accepted' ); // What: Install Offer Call. Why: The browser offers an install only on its own cue. How: This fires a faked offer that resolves accepted.
+
+			await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click. Why: The press runs the offer. How: This presses "Install app".
+
+			await curPagObj.getByText( 'Installed. Your data is now protected from browser cleanup.' ).first().waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
+
+
+		}
 
 
 	},
