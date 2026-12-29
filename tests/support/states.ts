@@ -223,12 +223,21 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 	{ // What: Pick Result Desktop State. Why: Once a picker has run, its settled pick shows a result with its own action buttons ("Send to Today", "Re-Roll", and "Done"), a look the plain Pickers tab doesn't show. How: This opens Pickers at 1,280px and presses "Pick One" on its first picker.
 
 
-		actFun : picOneFun,             // What: Pick Result Action Function. Why: The state shows the settled pick and its actions. How: This runs the shared pick helper, which waits for "Send to Today" to enable.
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'pick-result-desktop',
 		tabStr : 'picker',
-		widNum : 1280
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Pick Result Action Function. Why: The state shows the settled pick and its actions, walked from the top of the page. How: This runs the shared pick helper, then puts the Tab starting point back at the top.
+
+
+			await picOneFun( curPagObj ); // What: Pick Call. Why: The state needs a settled pick. How: This waits for "Send to Today" to enable.
+
+			await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The pick leaves "Send to Today" focused after a mouse click, and WebKit then keeps the clicked button's place as the Tab starting point, so Shift+Tab from it doesn't move. How: This puts focus and the starting point back at the top of the page.
+
+
+		}
 
 
 	}
