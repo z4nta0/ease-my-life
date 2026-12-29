@@ -193,6 +193,36 @@ test( "the daily cadence's help bubble fades out and back with the cadence", asy
 
 
 
+test( 'the empty pool note fades back in once the new item card closes', async ( { page : curPagObj } ) => { // What: Empty Note Arrival Test. Why: The note returns after "Cancel" and should ease in rather than reappear at once. How: This opens the new picker form's items step, opens and cancels a new item, and checks the note plays a fade.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: The pool sits in the new picker form. How: This opens the form.
+
+
+	await curPagObj.locator( '#picNamInp' ).fill( 'Empty Note Picker' );                                                        // What: Name Fill Call. Why: The form needs a name before "Next". How: This types one.
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                                  // What: Group Choice Call. Why: A picker needs a group. How: This picks the first one.
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click();                  // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                                 // What: Next Click Call. Why: The pool is on the second step. How: This moves on.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: The note leaves while a new item is edited. How: This opens the new item card.
+
+	await curPagObj.locator( '[data-element-name-hook~="iteAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Cancel Call. Why: Cancelling brings the note back. How: This presses the card's "Cancel".
+
+
+	const empDivLoc = curPagObj.locator( '[class*="pooEmpDiv"]' ); // What: Empty Div Locator. Why: The note is what returns. How: This finds it by its class.
+
+
+	await expect( empDivLoc ).toBeVisible();                                                                     // What: Note Back Assertion. Why: The note returns once the card closes. How: This waits for it to show.
+	expect( await empDivLoc.evaluate( ( divCurEle ) => getComputedStyle( divCurEle ).animationName ) ).not.toBe( 'none' ); // What: Note Animation Assertion. Why: The note should fade in. How: This reads its animation name.
+
+
+} );
+
+
+
 test( 'a pool item can be edited and deleted', async ( { page : curPagObj } ) => { // What: Pool Item Test. Why: Pool edits and deletes must save. How: This renames an item, then deletes it, waiting for IndexedDB to show each change.
 
 
