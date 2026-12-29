@@ -594,7 +594,11 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 							onCanNewFun={ canNewFun }
 							onColConFun={ () => actStoObj.togColFun( conKeyFun( picCurObj.id ) ) }
-							onOpeSecFun={ () => { // What: On Open Section Function. Why: The draft's first "Add Items" click must open the Items section and also queue a ready-to-type new item. How: This opens draIteBoo and arms penAutBoo together.
+							onOpeSecFun={ () => { // What: On Open Section Function. Why: The draft's first "Add Items" click must open the Items section and also queue a ready-to-type new item. How: This keeps a new row open elsewhere, then opens draIteBoo and arms penAutBoo together.
+
+
+								if ( newIteRef.current && !ownNewBoo ) cloIteFun(); // What: Other New Row Guard. Why: A new row open on another picker would block the draft's first item, leaving "Add Items" disabled with nothing to focus. How: This keeps that row and closes it first.
+
 
 
 								setDraIteBoo( true ); // What: Draft Items Open Call. Why: The draft's own Items section starts closed and must open here. How: This sets draIteBoo to true.

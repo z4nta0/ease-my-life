@@ -22,16 +22,19 @@ import { opeStaFun   } from '../support/states.ts';  // What: Open State Functio
 import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun   } from '../support/app.ts';     // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
 import { reaFixFun   } from '../support/fixture.ts'; // What: Read Fixture Function. Why: The year arrow check writes an earlier year into the backup. How: This reads the backup.
+import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: A kept row is counted in the saved state. How: This reads it.
 import { SCA_WID_ARR } from '../support/app.ts';     // What: Scan Width Array. Why: Edit Mode's buttons are checked at a phone and a desktop width, where a different opener shows. How: This lists the two widths.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: The year arrow check switches tabs on its own state. How: This switches to it.
 import { sizPagFun   } from '../support/app.ts';     // What: Size Page Function. Why: Each width is set before the app loads. How: This sizes the viewport.
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';      // What: Test. Why: Each check is its own test. How: This declares them.
+import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: A save lands a moment after the action. How: This polls until it has.
 import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: The year arrow check starts from its own state. How: This writes it.
 
 
-import type { Locator } from '@playwright/test'; // What: Locator. Why: The round trip reads the footer's two buttons. How: This types its locator parameters.
-import type { Page    } from '@playwright/test'; // What: Page. Why: The round trip presses keys on the page. How: This types its page parameter.
+import type { Locator   } from '@playwright/test';             // What: Locator. Why: The round trip reads the footer's two buttons. How: This types its locator parameters.
+import type { Page      } from '@playwright/test';             // What: Page. Why: The round trip presses keys on the page. How: This types its page parameter.
+import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: The kept row is counted in the saved state. How: This types that state.
 
 // #endregion Imports
 
@@ -526,6 +529,49 @@ test( 'saving a Data tab picker out of the Group filter keeps focus on a control
 	await expect( ownCarLoc ).toHaveCount( 0 ); // What: Card Gone Wait. Why: The card must have left the list. How: This waits for it to go.
 
 	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'data-element-name-hook', /catHeaBut|scoTabBut/ ); // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks a card header or a Show tab holds it.
+
+
+} );
+
+
+
+test( 'pressing "Add Items" on a draft with another new row open keeps that row and starts one', async ( { page : curPagObj } ) => { // What: Draft Items With Open Row Test. Why: A new row open on a saved picker blocked the draft's first item, and the button disabled itself with nothing to focus. How: This opens a new row, then a draft, presses "Add Items", and checks the first row is kept and the draft's row takes focus.
+
+
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
+
+	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Card Locator. Why: The first new row opens on a saved picker. How: This finds the first one.
+
+
+	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: The "Add to X" button lives under Items. How: This opens the card and its Items.
+
+
+
+	const picIdeStr = ( await picCarLoc.getAttribute( 'data-picker-row-identifier' ) )!; // What: Picker Identifier String. Why: The kept row is looked for in this picker's saved items. How: This reads the card's ID. // What: Non-Null Note. Why: The locator only matches cards that carry it. How: The ! tells TypeScript it is set.
+	const iteCouFun = ( staAppObj : StaAppTyp ) => staAppObj.items.filter( ( iteCurObj ) => iteCurObj.pickerId === picIdeStr ).length; // What: Item Count Function. Why: A kept new row is counted in the saved state. How: This counts that picker's items.
+	const iteCouNum = iteCouFun( ( await reaStaFun( curPagObj ) )! ); // What: Item Count Number. Why: The new row is compared with the count before it. How: This reads it from disk. // What: Non-Null Note. Why: The app has saved state once it is open. How: The ! tells TypeScript the read found one.
+
+
+	await picCarLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Row Call. Why: A new row is left open. How: This presses "Add to X".
+
+	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens beside the new row. How: This presses "Create Picker".
+
+
+
+	const draCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).last(); // What: Draft Card Locator. Why: The draft is the last card. How: This takes it.
+
+
+	await draCarLoc.getByRole( 'textbox', { name : 'Picker name' } ).fill( 'Weekend walks' ); // What: Draft Name Fill Call. Why: "Add Items" needs a name. How: This types one.
+
+	await draCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).first().click(); // What: Draft Group Call. Why: "Add Items" needs a group. How: This chooses the first one.
+
+	await draCarLoc.getByRole( 'button', { exact : true, name : 'Add Items' } ).press( 'Enter' ); // What: Add Items Press Call. Why: This is the press under test. How: This presses it from the keyboard.
+
+	await expect( draCarLoc.getByRole( 'textbox', { name : 'Item name' } ) ).toBeFocused(); // What: Draft Row Focus Assertion. Why: The draft's new row takes focus. How: This checks its name field holds it.
+
+	await waiStaFun( curPagObj, ( staAppObj ) => iteCouFun( staAppObj ) === iteCouNum + 1, 'the first new row kept' ); // What: Kept Row Wait. Why: The first new row must be kept. How: This waits for the saved picker to hold one more item.
 
 
 } );
