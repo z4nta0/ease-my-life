@@ -1124,6 +1124,30 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		staArr : [ 'rail-drawer-phone' ]
 
 
+	},
+
+	{ // What: Claimed Streak Badge Row. Why: The streak badge takes a warm tint once the day claims its point. How: This flips its data-streak-claim-active.
+
+
+		actStr : '',
+		attStr : 'data-streak-claim-active',
+		inaStr : null,
+		selStr : '[class*="todStkDiv"]',
+		staArr : [ 'today-desktop', 'today-phone' ]
+
+
+	},
+
+	{ // What: Dragged Today Group Row. Why: A group being dragged in Edit Mode lifts onto a card. How: This flips the first reachable group's data-item-drag-active.
+
+
+		actStr : '',
+		attStr : 'data-item-drag-active',
+		inaStr : null,
+		selStr : '[class*="groDraDiv"] > [class*="todGroSec"]',
+		staArr : [ 'edit-mode-desktop' ]
+
+
 	}
 
 
