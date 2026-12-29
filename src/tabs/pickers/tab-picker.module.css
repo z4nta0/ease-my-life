@@ -280,10 +280,11 @@
 
 }
 
-.addIcoSpa { /* What: Add Icon Span. Why: The plus icon sits inline beside the label. How: This makes it an inline flex box. */
+.addIcoSpa { /* What: Add Icon Span. Why: The plus icon sits inline beside the label, and a press on it must land on the control. How: This makes it an inline flex box that takes no pointer events. */
 
 
-	display : inline-flex;
+	display        : inline-flex;
+	pointer-events : none;
 
 
 }
