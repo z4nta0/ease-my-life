@@ -522,6 +522,8 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 						<IcoSvgCom
+							key={ allVacBoo ? 'mooIco' : 'spaIco' } // What: Icon Key. Why: The icon fades between its two states with its label. How: This keys it 'mooIco' while allVacBoo is true and 'spaIco' otherwise, so a change remounts it.
+
 							className={ cssModObj.vacTogSvg }
 
 							icoNamStr={ allVacBoo ? 'mooEle' : 'spaEle' } // What: Icon Name String. Why: The glyph reflects the bulk toggle's state. How: This picks the moon while allVacBoo is true and the sparkle otherwise.
