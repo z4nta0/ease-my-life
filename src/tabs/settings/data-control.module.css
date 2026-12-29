@@ -384,6 +384,27 @@
 
 }
 
+.rowTriBut--returning { /* What: Row Trigger Button Returning. Why: A row's "Import" or "Reset" button that comes back after its confirm closes should ease in rather than appear at once. How: This plays the shared footer swap-in while it carries its returning class. */
+
+
+	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Trigger Button Returning. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.rowTriBut--returning { /* What: Still Row Trigger Button Returning. Why: The button should simply swap back. How: This turns its animation off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
 /* #endregion impRowDiv */
 
 
@@ -416,6 +437,8 @@
 /* What: Row Confirm Div Pointer. Why: The reset confirm pair swaps in like the import one. How: Its rule sits in the impRowDiv region. */
 
 /* What: Disabled Tip Span Pointer. Why: A blocked reset explains itself like a blocked export. How: Its rule sits in the expRowDiv region. */
+
+/* What: Row Trigger Button Pointer. Why: The returning "Reset" button eases in like the returning "Import" one. How: Its rule sits in the impRowDiv region. */
 
 /* #endregion resRowDiv */
 

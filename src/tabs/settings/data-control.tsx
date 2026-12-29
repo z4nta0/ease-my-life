@@ -437,6 +437,8 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 	const [ conResBoo, setConResBoo ] = React.useState( false );                                                  // What: Confirm Reset Boolean And Setter. Why: The Reset row needs to know whether its own confirm pair is currently showing. How: This swaps the "Reset" button for the confirm pair below.
 	const [ resBusBoo, setResBusBoo ] = React.useState( false );                                                  // What: Reset Busy Boolean And Setter. Why: Deleting the cloud copy and signing out take a moment, and the buttons mustn't be pressed twice. How: This is true while a signed-in reset runs.
 	const [ resLeaBoo, setResLeaBoo ] = React.useState( false );                                                  // What: Reset Leaving Boolean And Setter. Why: Closing the reset confirmation should play its own leave animation before actually unmounting. How: This flags the confirm row as leaving for the duration of that animation.
+	const [ impRetBoo, setImpRetBoo ] = React.useState( false );                                                  // What: Import Returned Boolean And Setter. Why: The "Import" button that comes back after its confirm closes eases in, which one drawn with the page shouldn't. How: This turns true once a confirm has closed.
+	const [ resRetBoo, setResRetBoo ] = React.useState( false );                                                  // What: Reset Returned Boolean And Setter. Why: The "Reset" button that comes back after its confirm is backed out eases in, which one drawn with the page shouldn't. How: This turns true once a confirm has been cancelled.
 	const [ resMesStr, setResMesStr ] = React.useState< string | null >( null );                                  // What: Reset Message String And Setter. Why: A completed reset needs somewhere to report its own outcome, once the row's own "Reset" button has gone away. How: This is rendered as a status line below the reset row.
 
 
@@ -469,6 +471,8 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 			setConResBoo( false ); // What: Confirm Close. Why: The leave animation has finished, or reduced motion skipped it, so the confirm pair can unmount. How: This flips conResBoo back to false.
 
 			setResLeaBoo( false ); // What: Reset Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips resLeaBoo back to false.
+
+			setResRetBoo( true ); // What: Reset Returned Set. Why: The "Reset" button is about to come back. How: This flags resRetBoo true.
 
 
 		}, () => setResLeaBoo( true ) ); // What: Reset Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags resLeaBoo true.
@@ -752,6 +756,8 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 			setPenImpObj( null ); // What: Pending Import Clear. Why: The leave animation has finished, or reduced motion skipped it, so the confirm pair can unmount. How: This clears penImpObj back to null.
 
 			setImpLeaBoo( false ); // What: Import Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips impLeaBoo back to false.
+
+			setImpRetBoo( true ); // What: Import Returned Set. Why: The "Import" button is about to come back. How: This flags impRetBoo true.
 
 
 		}, () => setImpLeaBoo( true ) ); // What: Import Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags impLeaBoo true.
@@ -1233,6 +1239,8 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 					<ButBasCom
 						ref={ impButRef }
 
+						className={ impRetBoo ? cssModObj.rowTriButReturning : '' }
+
 						icoNamStr='uplEle'
 						kinValStr='secondary'
 						sizValStr='sm'
@@ -1348,6 +1356,8 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 					<ButBasCom
 						ref={ resButRef }
+
+						className={ resRetBoo ? cssModObj.rowTriButReturning : '' }
 
 						icoNamStr='refEle'
 						kinValStr='danger'
