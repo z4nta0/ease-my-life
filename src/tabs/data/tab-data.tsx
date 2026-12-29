@@ -25,6 +25,7 @@ import { groEntFun    } from '../../ui/filter-rail.tsx';            // What: Gro
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This is rendered in the header, toggling helOpeBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The "Create Picker" button needs a recognizable add glyph. How: This is rendered inside that button.
+import { latFocFun    } from '../../ui/focus-handoff.ts';           // What: Later Focus Function. Why: A delete can remount the list after the focus was handed on. How: This is called by delPicFun.
 import { modDefFun    } from '../../state/new-item.ts';             // What: Mode Defaults Function. Why: A draft picker's type change resets its items the same way a saved picker's does. How: This is called by patNewFun.
 import { modEntFun    } from '../../ui/filter-rail.tsx';            // What: Mode Entry Function. Why: The Type rail's mode entries are built by one shared helper rather than by this tab. How: This builds one entry per mode in use for the rail's entry list.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
@@ -540,22 +541,29 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 *
 	*/
 
-	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus off the card, to the next card where it can take focus, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd in picker-card.tsx).
+	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus off the card, to the next card where it can take focus, again if the list remounts, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd in picker-card.tsx).
 
 
 		const secEleArr = [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ) ];                   // What: Section Element Array. Why: The next card is the one after the deleted picker's own card in the list. How: This lists the tab's cards in page order, the Conditionals and Reminders cards included.
 		const nexSecEle = secEleArr[ secEleArr.findIndex( ( secCurEle ) => secCurEle.dataset.pickerRowIdentifier === picIdeStr ) + 1 ]; // What: Next Section Element. Why: Focus should land on the card that takes the deleted one's place. How: This reads the card after the deleted picker's own, undefined for the last card.
 
 
-		firTarFun( // What: Delete Focus Lookup. Why: The "Delete" that holds focus goes with its card, and each control that could take focus may be absent or disabled. How: This tries the next card's header button, "Create Picker", then the chosen Show tab, and the first usable one takes focus below.
+		const nexIdeStr = nexSecEle?.dataset.pickerRowIdentifier; // What: Next Identifier String. Why: A list the delete remounts holds a new element for the same card. How: This reads the next card's picker ID, absent for the Conditionals and Reminders cards.
+
+		const delFocFun = firTarFun( // What: Delete Focus Lookup. Why: The "Delete" that holds focus goes with its card, and each control that could take focus may be absent or disabled. How: This tries the next card's header button, "Create Picker", then the chosen Show tab, looking each up afresh.
 
 
-			() => nexSecEle?.querySelector< HTMLElement >( '[data-element-name-hook~="catHeaBut"]' ) ?? null,               // What: Next Card Lookup. Why: Focus should stay at the deleted card's place, though a draft's own header button is disabled. How: This reads the next card's header button.
+			() => ( nexIdeStr ? document.querySelector( `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ nexIdeStr }"]` ) : nexSecEle?.isConnected ? nexSecEle : null )?.querySelector< HTMLElement >( '[data-element-name-hook~="catHeaBut"]' ) ?? null, // What: Next Card Lookup. Why: Focus should stay at the deleted card's place, though a draft's own header button is disabled. How: This reads the next card's header button.
 			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' ),                         // What: Create Button Lookup. Why: The last card has no next one. How: This finds "Create Picker", absent while a draft is open or a filter hides it.
 			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ) // What: Chosen Show Tab Lookup. Why: Focus must never fall to the page, and the Show row is always there. How: This finds its chosen tab.
 
 
-		)()?.focus( { preventScroll : true } ); // What: Delete Focus Call. Why: This is the handoff itself. How: This focuses the first usable control the lookup found.
+		);
+
+
+		delFocFun()?.focus( { preventScroll : true } ); // What: Delete Focus Call. Why: This is the handoff itself. How: This focuses the first usable control the lookup found.
+
+		latFocFun( delFocFun, 1500 ); // What: Remount Focus Call. Why: A delete that empties the chosen Show tab remounts the list after the removal, taking the focused control with it. How: This focuses the lookup's control again if focus falls to the page within 1,500ms.
 
 		annStaFun( 'Picker deleted.' ); // What: Picker Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the card goes away. How: This announces a fixed confirmation.
 

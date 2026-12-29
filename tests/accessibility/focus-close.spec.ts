@@ -465,6 +465,35 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 
 
 
+test( 'deleting the picker the Show row is narrowed to keeps focus on a control', async ( { page : curPagObj } ) => { // What: Narrowed Delete Test. Why: The delete resets the Show choice, which remounts the list and destroys the control focus had just moved to. How: This narrows the list to the first picker, deletes it, and checks focus is on a control once the reset has happened.
+
+
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
+
+
+
+	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ); // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
+	const picIdeStr = ( await picCarLoc.first().getAttribute( 'data-picker-row-identifier' ) )!;                // What: Picker Identifier String. Why: The same picker's Show tab and card are found by it. How: This reads the first card's ID. // What: Non-Null Note. Why: The locator only matches cards that carry it. How: The ! tells TypeScript it is set.
+	const scoTabLoc = curPagObj.locator( `[data-element-name-hook~="scoTabBut"][data-picker-row-identifier="${ picIdeStr }"]` ); // What: Scope Tab Locator. Why: The list is narrowed through this tab, and its removal shows the reset happened. How: This finds the picker's Show tab.
+
+
+	await scoTabLoc.click(); // What: Narrow Call. Why: The list has to show only this picker. How: This presses its Show tab.
+
+	await opeCasFun( picCarLoc.first(), 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+
+	await conDelFun( curPagObj, picCarLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This focuses and presses both delete buttons from the keyboard.
+
+	await expect( scoTabLoc ).toHaveCount( 0 ); // What: Reset Wait. Why: The remount comes with the removal. How: This waits for the deleted picker's tab to go.
+
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'data-element-name-hook', /catHeaBut|datCreBut|scoTabBut/ ); // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks a card header, "Create Picker", or a Show tab holds it.
+
+
+} );
+
+
+
 test( 'deleting the Data tab picker above an open draft keeps focus on a control', async ( { page : curPagObj } ) => { // What: Draft Neighbor Delete Test. Why: The draft's header button is disabled and "Create Picker" is gone, so the usual landing places can't take focus. How: This opens a draft, deletes the picker just above it, and checks the chosen Show tab holds focus.
 
 
