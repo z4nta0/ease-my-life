@@ -623,6 +623,24 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
+	React.useEffect( () => { // What: Deleted-Under-Editor Effect. Why: A pool row can be deleted while its own editor is open, and a stale ID would leave the slot empty and block opening any other editor. How: This watches for the edited item leaving pooIteArr and clears both ediIteStr and ediCloBoo the moment it does.
+
+
+		if ( ediIteStr && !pooIteArr.some( ( iteCurObj ) => iteCurObj.id === ediIteStr ) ) { // What: Vanished Item Guard. Why: Only an item that's genuinely gone needs this cleanup. How: This checks whether ediIteStr still resolves to an item in pooIteArr.
+
+
+			setEdiIteStr( null ); // What: Clear Editing Call. Why: There's nothing left to edit once the item is gone. How: This resets ediIteStr to null.
+
+			setEdiCloBoo( false ); // What: Clear Closing Call. Why: A stale closing flag must not linger for whatever opens next. How: This resets ediCloBoo to false.
+
+
+		}
+
+
+	}, [ ediIteStr, pooIteArr ] ); // What: Effect Dependency Array. Why: This must re-check whenever the edited ID or the pool changes. How: ediIteStr names the item to check for, and pooIteArr is what it's checked against.
+
+
+
 	const draPicObj = { cadence : cadCurObj.cadence, mode : selModStr, threshold : PIC_NAM_OBJ.THR_VAL_NUM }; // What: Draft Picker Object. Why: EntEdiCom still expects a picker-shaped object to read mode/threshold/cadence off of, even though the real picker doesn't exist yet. How: This carries no ID and no easeMin or easeMax, so the shared editor reads each item's own ease band.
 
 

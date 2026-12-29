@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { addIteFun   } from '../support/app.ts';     // What: Add Items Function. Why: The deleted-under-editor check needs a pool row added through the real form. How: This adds it and saves it.
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts';  // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
@@ -1239,6 +1240,42 @@ test( 'cancelling the picker edit form hands focus back to "Edit"', async ( { pa
 
 
 
+test( 'deleting the last pool row with its editor open hands focus to "Add Item"', async ( { page : curPagObj } ) => { // What: Deleted Under Editor Test. Why: The row's "Delete" stays reachable while its item's editor is open, and the slot must not stay empty once the item is gone. How: This adds three items in the new picker form, opens the last one's editor, deletes its row from the keyboard, and checks "Add Item" returns holding focus.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: The pool sits in the new picker form. How: This opens the form.
+
+
+	await curPagObj.locator( '#picNamInp' ).fill( 'Deleted Under Editor' );                                    // What: Name Fill Call. Why: The form needs a name before "Next". How: This types one.
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: A picker needs a group. How: This picks the first one.
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: The pool is on the second step. How: This moves on.
+
+
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'First Item', 'Second Item', 'Lone Item' ] ); // What: Item Add Call. Why: A row's "Delete" is off at 2 items, so the case needs a third, and it sits last. How: This adds and saves each.
+
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Edit Lone Item' } ).click(); // What: Editor Open Call. Why: The delete happens under the open editor. How: This presses the row's "Edit".
+
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Delete Lone Item' } ).focus(); // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                                  // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await curPagObj.locator( '[class*="delActDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: The row and its editor are gone, so focus lands on the returned button. How: This checks it holds focus.
+
+
+} );
+
+
+
 test( 'a Pickers tab pool row delete confirm hands focus to the next row', async ( { page : curPagObj } ) => { // What: Pool Delete Confirm Test. Why: The confirm's "Delete" goes with the removed row, and focus must not fall to the page. How: This opens the first pool row's delete confirm, presses "Cancel" and checks focus returns to "Delete", then confirms and checks focus lands on the next row's "Delete".
 
 
@@ -1259,7 +1296,7 @@ test( 'a Pickers tab pool row delete confirm hands focus to the next row', async
 	await curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ).focus(); // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                                                // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
 
-	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
+	await curPagObj.locator( '[class*="delActDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
 
 	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ) ).toHaveCount( 0 ); // What: Row Gone Assertion. Why: The row must be gone before focus is read. How: This checks its "Delete" no longer shows.
