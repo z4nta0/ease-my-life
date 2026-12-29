@@ -779,9 +779,10 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 														const delActObj = isaDraBoo ? draActObj : actStoObj;                                                       // What: Delete Actions Object. Why: A draft picker's item is removed from draIteArr, any other from the store. How: This picks draActObj inside the draft card, else actStoObj.
 														const rmvIdeStr = iteCurObj.id;                                                                            // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own ID. How: This reads iteCurObj.id once.
 														const nexIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
+														const preIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) - 1 ]?.id; // What: Previous Identifier String. Why: A deleted last row has no next one to take its focus. How: This reads the ID of the displayed row before this one, undefined for the first row.
 
 
-														reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( picCurObj.id + ':add' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, so focus would fall to the page. How: This asks for the next row's button, else the "Add to X" button.
+														reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( picCurObj.id + ':add' ), trgMapObj.getFun( preIdeStr ?? '' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, and the add button is missing while the tutorials run. How: This asks for the next row's button, else the "Add to X" button, else the previous row's button.
 
 														annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 

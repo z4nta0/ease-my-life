@@ -1168,9 +1168,10 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 																	const tasIdeStr = curTasObj.id;                                                                            // What: Task Identifier String. Why: The deferred delTasFun call below must not close over curTasObj itself, in case it's captured after a later re-render. How: This copies the ID once.
 																	const nexIdeStr = disTasArr[ disTasArr.findIndex( ( tasCurObj ) => tasCurObj.id === tasIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
+																	const preIdeStr = disTasArr[ disTasArr.findIndex( ( tasCurObj ) => tasCurObj.id === tasIdeStr ) - 1 ]?.id; // What: Previous Identifier String. Why: A deleted last row has no next one to take its focus. How: This reads the ID of the displayed row before this one, undefined for the first row.
 
 
-																	reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( 'add' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, so focus would fall to the page. How: This asks for the next row's button, else the "New reminder" button.
+																	reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( 'add' ), trgMapObj.getFun( preIdeStr ?? '' ), () => document.querySelector< HTMLElement >( '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="catHeaBut"]' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, and the add button is missing while the tutorials run. How: This asks for the next row's button, else the add button, else the previous row's button, else the section's header toggle.
 
 																	annStaFun( 'Reminder deleted.' ); // What: Reminder Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 

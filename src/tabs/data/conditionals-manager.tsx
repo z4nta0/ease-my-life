@@ -777,9 +777,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	 * @summary
 	 * Asks the focus handoff to land on the row after a conditional that is
-	 * about to be removed, or on the "Add a conditional" button when it is the
-	 * last row, so focus has a landing place when the removed row's own
-	 * button goes.
+	 * about to be removed, so focus has a landing place when the removed row's
+	 * own button goes. A last row instead gives it to the "Add a conditional"
+	 * button, or, where that is missing, to the row before or the section's
+	 * header toggle.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -795,13 +796,14 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	*/
 
-	const focNexFun = ( conIdeStr : string ) => { // What: Focus Next Function. Why: See the doc comment just above. How: This looks up the sorted row after conIdeStr and asks for focus on its closed-row button, falling back to the add button.
+	const focNexFun = ( conIdeStr : string ) => { // What: Focus Next Function. Why: See the doc comment just above. How: This looks up the sorted rows around conIdeStr and asks for focus on the next one's closed-row button, with fallbacks.
 
 
 		const nexIdeStr = sorConArr[ sorConArr.findIndex( ( conCurObj ) => conCurObj.id === conIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the sorted row after conIdeStr, undefined for the last row.
+		const preIdeStr = sorConArr[ sorConArr.findIndex( ( conCurObj ) => conCurObj.id === conIdeStr ) - 1 ]?.id; // What: Previous Identifier String. Why: A deleted last row has no next one to take its focus. How: This reads the ID of the sorted row before conIdeStr, undefined for the first row.
 
 
-		reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( 'add' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row's button unmounts. How: This asks for the next row's button, else the "Add a conditional" button.
+		reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( 'add' ), trgMapObj.getFun( preIdeStr ?? '' ), () => document.querySelector< HTMLElement >( '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="catHeaBut"]' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row's button unmounts, and the add button is missing while the tutorials run. How: This asks for the next row's button, else the add button, else the previous row's button, else the section's header toggle.
 
 
 	};
