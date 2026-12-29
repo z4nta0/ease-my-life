@@ -434,7 +434,7 @@
 
 }
 
-.rowIcoSpa { /* What: Row Icon Span. Why: Each row leads with an icon for its reminder's kind. How: This draws a small rounded tile tinted in the accent color. */
+.rowIcoSpa { /* What: Row Icon Span. Why: Each row leads with an icon for its reminder's kind. How: This draws a small rounded tile tinted in the accent color, and eases its tint and color. */
 
 
 	align-items     : center;
@@ -445,6 +445,7 @@
 	flex            : 0 0 auto;
 	height          : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
 	justify-content : center;
+	transition      : background-color var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
 	width           : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
 
 
@@ -454,6 +455,19 @@
 
 	background : oklch( from var( --acc-sec-col ) calc( l + 0.28 ) c h ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ) */
 	color      : var( --acc-sec-col );                                    /* Accent Secondary Color = oklch( 0.62 0.13 50 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Icon Span. Why: Someone who asked for less motion shouldn't see the tint fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.rowIcoSpa { /* What: Still Row Icon Span. Why: The kind's tint should simply switch. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
