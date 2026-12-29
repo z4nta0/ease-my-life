@@ -28,7 +28,7 @@
 type SnaRcdTyp = { // What: Snapshot Record Type. Why: An element's look, and whether each part of it would ease, is compared between two moments the same way. How: This holds one value and one duration per probed property.
 
 
-	durArr : number[], // What: Duration Array. Why: A property that changes has to ease rather than snap. How: This holds each probed property's transition or animation duration in milliseconds, or 0 when neither covers it, with a color matching its parent's taking the longer of its own duration and the parent's and a currentColor border taking the color's when that's longer.
+	durArr : number[], // What: Duration Array. Why: A property that changes has to ease rather than snap. How: This holds each probed property's transition or animation duration in milliseconds, or 0 when neither covers it, with a color matching its parent's taking the longer of its own duration and the parent's and a currentColor border or decoration color taking the color's when that's longer.
 	labStr : string,   // What: Label String. Why: A problem inside a control should say which part of it snapped. How: This holds the part's tag, its first class's name, and its pseudo-element, or '' for the control itself.
 	valArr : string[]  // What: Value Array. Why: Two moments are compared property by property. How: This holds each probed property's computed value.
 
@@ -57,7 +57,7 @@ declare global { // What: Global Declaration Block. Why: The settle helper hands
 
 // #region Constants
 
-const CON_PRO_ARR = [ 'color', 'background-color', 'border-color', 'box-shadow', 'transform', 'translate', 'opacity', 'font-weight', 'text-decoration-thickness' ]; // What: Control Property Array. Why: Hover, press, and toggle feedback changes these, on a control and on what's inside it, such as a switch's knob. How: Each is compared between moments, and each that changes has to be eased, the underline's thickness included, since the app's text links thicken it on hover.
+const CON_PRO_ARR = [ 'color', 'background-color', 'border-color', 'box-shadow', 'transform', 'translate', 'opacity', 'font-weight', 'text-decoration-color', 'text-decoration-thickness' ]; // What: Control Property Array. Why: Hover, press, and toggle feedback changes these, on a control and on what's inside it, such as a switch's knob. How: Each is compared between moments, and each that changes has to be eased, the underline's thickness included, since the app's text links thicken it on hover.
 const FOC_PRO_ARR = [ ...CON_PRO_ARR, 'outline-color', 'outline-offset', 'outline-width' ];                                                                         // What: Focus Property Array. Why: A control's focus can change its look as well as draw its ring. How: Each is compared between unfocused and focused, and each that changes has to be eased.
 const EDG_PRO_ARR = [ ...FOC_PRO_ARR, '--fad-lef-off', '--fad-rig-off' ];                                                                                           // What: Edge Property Array. Why: A scrolling rail's edge fades are registered custom properties that its mask reads, so the mask's own computed value never shows them easing. How: This adds the left and right fade offsets to the focus list, for the toggle rows that flip a rail's scroll attributes, each compared and judged by a transition listing its name or all.
 const MIN_DUR_NUM = 0.5; // What: Minimum Duration Number. Why: A reduced-motion variant that JavaScript waits on keeps a .01ms duration so its end event still fires, which switches at once like none. How: A duration at or below this many milliseconds counts as no easing at all.
@@ -424,7 +424,8 @@ function movProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr
  * transition, a pseudo-element's parent being the element drawing it, and a
  * border color matching the record's own color takes the longer of its own
  * duration and the color's, since an unset border color is currentColor and
- * follows the color as it eases. An identity matrix reads as none, since the
+ * follows the color as it eases, and so does a decoration color matching the
+ * color, for the same reason. An identity matrix reads as none, since the
  * two draw the same, and a property an animation that repeats forever drives
  * on the element itself reads as looping, since the loop moves it whatever the
  * state. Every record but the element's own is labeled with its part, for a
@@ -452,7 +453,7 @@ function snaEleFun ( eleCurEle : Element, proNamArr : string[] ) : SnaRcdTyp[] {
 
 	// #region Snapshot Record Builders
 
-	const parNamObj : Record< string, string > = { 'background-color' : 'background', 'border-color' : 'border', 'outline-color' : 'outline', 'outline-offset' : 'outline-offset', 'outline-width' : 'outline', 'text-decoration-thickness' : 'text-decoration' }; // What: Parent Name Object. Why: A transition listed by a shorthand covers the longhands inside it. How: This maps each probed longhand that has a shorthand to it, and the outline's offset, which no shorthand holds, to itself. // What: Background Color Parent. Why: A background transition covers its color. How: This maps background-color to background. // What: Border Color Parent. Why: A border transition covers its color. How: This maps border-color to border. // What: Outline Color Parent. Why: An outline transition covers its color. How: This maps outline-color to outline. // What: Outline Offset Parent. Why: The outline shorthand doesn't hold the offset. How: This maps outline-offset to its own name. // What: Outline Width Parent. Why: An outline transition covers its width. How: This maps outline-width to outline. // What: Text Decoration Thickness Parent. Why: A text-decoration transition covers its thickness. How: This maps text-decoration-thickness to text-decoration.
+	const parNamObj : Record< string, string > = { 'background-color' : 'background', 'border-color' : 'border', 'outline-color' : 'outline', 'outline-offset' : 'outline-offset', 'outline-width' : 'outline', 'text-decoration-color' : 'text-decoration', 'text-decoration-thickness' : 'text-decoration' }; // What: Parent Name Object. Why: A transition listed by a shorthand covers the longhands inside it. How: This maps each probed longhand that has a shorthand to it, and the outline's offset, which no shorthand holds, to itself. // What: Background Color Parent. Why: A background transition covers its color. How: This maps background-color to background. // What: Border Color Parent. Why: A border transition covers its color. How: This maps border-color to border. // What: Outline Color Parent. Why: An outline transition covers its color. How: This maps outline-color to outline. // What: Outline Offset Parent. Why: The outline shorthand doesn't hold the offset. How: This maps outline-offset to its own name. // What: Outline Width Parent. Why: An outline transition covers its width. How: This maps outline-width to outline. // What: Text Decoration Thickness Parent. Why: A text-decoration transition covers its thickness. How: This maps text-decoration-thickness to text-decoration.
 
 
 
@@ -536,7 +537,7 @@ function snaEleFun ( eleCurEle : Element, proNamArr : string[] ) : SnaRcdTyp[] {
 	const aniProMap = window.__aniProMap || new Map< Element, Record< string, number > >(); // What: Animation Property Map. Why: A property an animation moved during the last settle counts as eased. How: This reads the map the settle left, or an empty one before any settle.
 	const borIndNum = proNamArr.indexOf( 'border-color' );                                  // What: Border Index Number. Why: An unset border color follows the color, so its place is checked against color's. How: This finds its place, or -1 when it isn't probed.
 	const colIndNum = proNamArr.indexOf( 'color' );                                         // What: Color Index Number. Why: A color matching its parent's eases with the parent's transition, and a currentColor border follows the color, so color's place is checked. How: This finds its place, or -1 when it isn't probed.
-	const borColBoo = borIndNum >= 0 && colIndNum >= 0;                                     // What: Border Color Boolean. Why: The currentColor check needs both properties probed. How: This is true when the border color and the color are both in the list.
+	const folIndArr = [ borIndNum, proNamArr.indexOf( 'text-decoration-color' ) ];         // What: Follower Index Array. Why: A border or decoration color left unset is currentColor and follows the color. How: This lists both places, each -1 when it isn't probed.
 
 
 	for ( const [ lisIndNum, lisCurEle ] of eleLisArr.entries() ) { // What: Animated Property Loop. Why: A property an animation moved, or one an endless animation keeps moving, isn't read from the transition alone. How: This gives each animated property its animation's duration, and replaces each property an endless animation on an element drives with one fixed word in that element's record.
@@ -594,7 +595,17 @@ function snaEleFun ( eleCurEle : Element, proNamArr : string[] ) : SnaRcdTyp[] {
 
 
 
-	for ( const snaRcdObj of snaRcdArr ) if ( borColBoo && snaRcdObj.valArr[ borIndNum ] === snaRcdObj.valArr[ colIndNum ] ) snaRcdObj.durArr[ borIndNum ] = Math.max( snaRcdObj.durArr[ borIndNum ], snaRcdObj.durArr[ colIndNum ] ); // What: Current Color Border Loop. Why: A border color matching the record's own color is currentColor, which follows the color as it eases. How: This gives each such border color the longer of its own duration and the color's.
+	for ( const folIndNum of folIndArr ) { // What: Current Color Follower Loop. Why: A border or decoration color matching the record's own color is currentColor, which follows the color as it eases. How: This gives each such color the longer of its own duration and the color's.
+
+
+		if ( folIndNum < 0 || colIndNum < 0 ) continue; // What: Unprobed Guard. Why: A property left out of the list has nothing to follow. How: This skips it.
+
+
+
+		for ( const snaRcdObj of snaRcdArr ) if ( snaRcdObj.valArr[ folIndNum ] === snaRcdObj.valArr[ colIndNum ] ) snaRcdObj.durArr[ folIndNum ] = Math.max( snaRcdObj.durArr[ folIndNum ], snaRcdObj.durArr[ colIndNum ] ); // What: Follower Duration Loop. Why: Each record is checked on its own colors. How: This takes the longer of the two durations where they match.
+
+
+	}
 
 	// #endregion Duration Adjustments
 
