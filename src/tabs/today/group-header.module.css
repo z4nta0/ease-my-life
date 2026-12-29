@@ -71,7 +71,7 @@
 
 	background : var( --acc-tin-col );                            /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	color      : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	transform  : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	transform  : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
 
 
 }
