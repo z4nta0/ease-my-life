@@ -1235,6 +1235,30 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 	},
 
+	{ // What: Rail Closed Phone State. Why: With the side placement at 720px and below, the closed drawer is off screen and only its handle may take focus. How: This opens Settings at 375px, moves the tab bar to the side, and leaves the drawer closed.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'rail-closed-phone',
+		tabStr : 'settings',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Rail Closed Action Function. Why: The state shows the side placement with the drawer closed. How: This picks the side placement and waits for the drawer's tabs to hide.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Placement Click. Why: The drawer only exists in the side placement. How: This presses "Side" in the placement control.
+
+			await curPagObj.locator( '[data-placement="side"]' ).waitFor(); // What: Placement Wait. Why: The handle only shows once the side layout has applied. How: This waits for the app root's placement attribute.
+
+			await curPagObj.locator( '[data-element-name-hook~="navTabBut"]' ).first().waitFor( { state : 'hidden' } ); // What: Drawer Hidden Wait. Why: The checks read the page once the closed drawer's slide has ended. How: This waits for the first tab button to hide.
+
+
+		}
+
+
+	},
+
 	{ // What: Rail Drawer Phone State. Why: With the side placement at 720px and below, the open rail is a drawer that dims the page and holds the visitor in it. How: This opens Settings at 375px, moves the tab bar to the side, and opens the drawer with its handle.
 
 
