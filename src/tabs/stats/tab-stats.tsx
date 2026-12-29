@@ -36,6 +36,7 @@ import { TAS_NAM_OBJ  } from '../../core/tasks.ts';           // What: Tasks Nam
 import { unhHisFun    } from '../../state/sample-history.ts'; // What: Unhide History Function. Why: Help mode borrows the real hidden sample pickers so the heatmap and breakdown have genuine history to show. How: This is called whenever helModBoo turns true, as long as the page tour doesn't already own the same samples.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';         // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';       // What: Use Ease-My-Life Tour Function. Why: The Welcome Tour needs to reserve top space above this page's content when its own coach card doesn't fit. How: This is called once to read the shared tour event bus's resTopNum field.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';     // What: Use Focus Handoff Function. Why: A pager arrow that disables itself must hand focus on. How: This is called once in PagNavCom.
 import { visCouFun    } from '../../state/filter-values.ts';  // What: Visible Count Function. Why: The "All" pill of a Group or Type filter row needs the total of visible pickers. How: This is called with the full picker list.
 
 
@@ -1087,6 +1088,11 @@ type PncProTyp = { alwShoBoo? : boolean, curPagNum : number, onChange : ( nexPag
 function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIteNum, uniWorStr = 'items' } : PncProTyp ) : React.JSX.Element | null {
 
 
+	const preButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Previous Button Reference. Why: "Next page" disables itself on the last page, so focus needs this other arrow to move to. How: This is attached to the "Previous page" button below.
+	const nexButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Next Button Reference. Why: "Previous page" disables itself on the first page, so focus needs this other arrow to move to. How: This is attached to the "Next page" button below.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The other arrow only becomes usable after the render the press causes. How: This focuses the requested arrow once it is ready.
+
 	const pagCouNum = Math.max( 1, Math.ceil( totIteNum / pagSizNum ) ); // What: Page Count Number. Why: The arrows need to know how many pages actually exist so the last page's next arrow can disable itself. How: This divides totIteNum by pagSizNum, rounding up, floored at 1 even for an empty list.
 
 
@@ -1114,6 +1120,8 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 
 				<button
+					ref={ preButRef }
+
 					className={ cssModObj.pagArrBut }
 
 					disabled={ curPagNum <= 0 }
@@ -1121,10 +1129,22 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 					aria-label='Previous page'
 
-					onClick={ () => onChange( curPagNum - 1 ) }
+					onClick={ () => { // What: On Click. Why: The press that reaches the first page disables this arrow. How: This hands focus to "Next page" then, and moves back one page.
+
+
+						if ( curPagNum - 1 <= 0 ) reqFocFun( nexButRef ); // What: First Page Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This asks for focus on the "Next page" arrow.
+
+
+
+						onChange( curPagNum - 1 ); // What: Page Change Call. Why: The parent owns the current page. How: This reports the previous page index.
+
+
+					} }
 				>‹</button>{ /* What: Pager Arrow Button Element. Why: The user needs a way to move back one page. How: This is disabled on the first page and otherwise calls onChange with the previous page index. */ }
 
 				<button
+					ref={ nexButRef }
+
 					className={ cssModObj.pagArrBut }
 
 					disabled={ curPagNum >= pagCouNum - 1 }
@@ -1132,7 +1152,17 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 					aria-label='Next page'
 
-					onClick={ () => onChange( curPagNum + 1 ) }
+					onClick={ () => { // What: On Click. Why: The press that reaches the last page disables this arrow. How: This hands focus to "Previous page" then, and moves forward one page.
+
+
+						if ( curPagNum + 1 >= pagCouNum - 1 ) reqFocFun( preButRef ); // What: Last Page Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This asks for focus on the "Previous page" arrow.
+
+
+
+						onChange( curPagNum + 1 ); // What: Page Change Call. Why: The parent owns the current page. How: This reports the next page index.
+
+
+					} }
 				>›</button>{ /* What: Pager Arrow Button Element. Why: The user needs a way to move forward one page. How: This is disabled on the last page and otherwise calls onChange with the next page index. */ }
 
 

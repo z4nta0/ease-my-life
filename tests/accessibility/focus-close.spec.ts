@@ -1076,6 +1076,41 @@ test( 'the heat map year arrows hand focus to each other at a limit', async ( { 
 
 } );
 
+
+
+test( 'the Reminders breakdown pager arrows hand focus to each other at a limit', async ( { page : curPagObj } ) => { // What: Pager Arrow Limit Test. Why: A press that reaches the first or last page disables the focused arrow, and focus must not fall to the page. How: This shows the Reminders scope, pages to the end and back from the keyboard, and checks focus lands on the other arrow each time.
+
+
+	await opeTabFun( curPagObj, 'stats' ); // What: Stats Tab Open Call. Why: The pager lives there. How: This loads the backup, opens the app, and switches to the Stats tab.
+
+	await curPagObj.getByRole( 'button', { name : /^Reminders/ } ).last().click(); // What: Reminders Scope Click Call. Why: Only that scope has the paged breakdown. How: This chooses the Show row's "Reminders" tab.
+
+
+	const preButLoc = curPagObj.getByRole( 'button', { name : 'Previous page' } ); // What: Previous Button Locator. Why: This arrow takes focus, then is pressed. How: This finds it by name.
+	const nexButLoc = curPagObj.getByRole( 'button', { name : 'Next page' } );     // What: Next Button Locator. Why: This arrow is pressed first. How: This finds it by name.
+
+
+	await nexButLoc.focus(); // What: Next Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+
+
+	for ( let pagIndNum = 0; pagIndNum < 99 && await nexButLoc.isEnabled(); pagIndNum++ ) await curPagObj.keyboard.press( 'Enter' ); // What: Forward Press Loop. Why: The press that reaches the last page is the one under test. How: This presses Enter until the arrow disables itself.
+
+
+
+	await expect( nexButLoc ).toBeDisabled(); // What: Last Page Assertion. Why: The arrow disables itself on the last page. How: This checks it is disabled.
+	await expect( preButLoc ).toBeFocused();  // What: Previous Focus Assertion. Why: The other arrow takes over. How: This checks "Previous page" holds focus.
+
+
+	for ( let pagIndNum = 0; pagIndNum < 99 && await preButLoc.isEnabled(); pagIndNum++ ) await curPagObj.keyboard.press( 'Enter' ); // What: Back Press Loop. Why: The press that reaches the first page is checked too. How: This presses Enter until the arrow disables itself.
+
+
+
+	await expect( preButLoc ).toBeDisabled(); // What: First Page Assertion. Why: The arrow disables itself on the first page. How: This checks it is disabled.
+	await expect( nexButLoc ).toBeFocused();  // What: Next Focus Assertion. Why: The other arrow takes over. How: This checks "Next page" holds focus.
+
+
+} );
+
 // #endregion Module Init
 
 
