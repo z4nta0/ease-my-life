@@ -156,9 +156,10 @@
 .braMarSvg { /* What: Brand Mark SVG. Why: The logo fills its button. How: This sizes the SVG to the full box as a block. */
 
 
-	display : block;
-	height  : 100%;
-	width   : 100%;
+	display        : block;
+	height         : 100%;
+	pointer-events : none;  /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	width          : 100%;
 
 
 }

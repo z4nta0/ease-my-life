@@ -5462,6 +5462,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 												<IcoSvgCom
+													className={ cssModObj.genIcoSvg }
+
 													icoNamStr='refEle'
 													sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 												/>{ /* What: Icon SVG Component. Why: The disabled "Regenerate" control keeps the same refresh icon as the real button. How: This renders the refresh glyph at the bas rhythm step, followed by the label text. */ }Regenerate

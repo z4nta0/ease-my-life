@@ -485,9 +485,10 @@
 .braMarSvg { /* What: Brand Mark SVG. Why: The logo fills its button. How: This sizes the SVG to the full box as a block. */
 
 
-	display : block;
-	height  : 100%;
-	width   : 100%;
+	display        : block;
+	height         : 100%;
+	pointer-events : none;  /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	width          : 100%;
 
 
 }
@@ -2339,6 +2340,9 @@
 
 }
 
+
+/* #region genLisSpa */
+
 .genLisSpa { /* What: Generate List Span. Why: The footer's "Regenerate" stand-in is an outlined action whose count keeps a steady width. How: This gives it a surface fill, a hairline border, and tabular numerals. */
 
 
@@ -2349,6 +2353,16 @@
 
 
 }
+
+.genIcoSvg { /* What: Generate Icon SVG. Why: A press on the stand-in's refresh icon should land on its tip's trigger. How: This lets pointer events pass through the icon. */
+
+
+	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+
+
+}
+
+/* #endregion genLisSpa */
 
 /* #endregion fooActDiv */
 

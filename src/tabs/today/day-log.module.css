@@ -94,8 +94,9 @@
 .chiIcoSvg { /* What: Chip Icon SVG. Why: The icon sits small beside the label. How: This sizes it to the base rhythm step. */
 
 
-	height : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-	width  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	height         : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	pointer-events : none;                                /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	width          : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
 
 
 }
@@ -218,8 +219,9 @@
 .cloIcoSvg { /* What: Close Icon SVG. Why: The icon fits the small button. How: This sizes it to the base rhythm step. */
 
 
-	height : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-	width  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	height         : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	pointer-events : none;                                /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	width          : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
 
 
 }
@@ -1340,9 +1342,10 @@
 .chvIcoSvg { /* What: Chevron Icon SVG. Why: The glyph sits at a fixed size. How: This sizes it to the base rhythm step as a block. */
 
 
-	display : block;
-	height  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-	width   : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	display        : block;
+	height         : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	pointer-events : none;                                /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	width          : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
 
 
 }
@@ -1446,8 +1449,9 @@
 .donIcoSvg { /* What: Done Icon SVG. Why: The icon sits small beside the count. How: This sizes it to the small rhythm step. */
 
 
-	height : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
-	width  : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
+	height         : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
+	pointer-events : none;                                /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	width          : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
 
 
 }
