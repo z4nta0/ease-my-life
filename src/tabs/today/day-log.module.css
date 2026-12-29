@@ -533,11 +533,12 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Picker Mode Span And Conditional Mode Span. Why: Someone who asked for less motion shouldn't see the pill's color fade. How: This applies only when the reduced-motion preference is set. */
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Conditionals Count Span, Picker Mode Span, And Conditional Mode Span. Why: Someone who asked for less motion shouldn't see the pill's color fade. How: This applies only when the reduced-motion preference is set. */
 
 
+	.conCouSpa,
 	.picModSpa,
-	.conModSpa { /* What: Still Picker Mode Span And Conditional Mode Span. Why: The color should simply switch. How: This turns its transition off. */
+	.conModSpa { /* What: Still Conditionals Count Span, Picker Mode Span, And Conditional Mode Span. Why: The color should simply switch. How: This turns its transition off. */
 
 
 		transition : none;
