@@ -280,7 +280,7 @@
 @container appRooDiv ( max-width : 720px ) { /* What: Narrow App Tab Nav Side. Why: On a small screen the side rail becomes an off-canvas drawer overlaying the content instead of taking its width. How: This applies only when the app is 720px wide or less. */
 
 
-	.appTabNav--side { /* What: Narrow App Tab Nav Side. Why: The rail should sit off the left edge until its handle opens it. How: This fixes the rail to the left edge, translated fully off screen, and eases its slide and its shadow back off screen on the accelerating curve. */
+	.appTabNav--side { /* What: Narrow App Tab Nav Side. Why: The rail should sit off the left edge until its handle opens it. How: This fixes the rail to the left edge, translated fully off screen and hidden so its brand and tabs leave the Tab order and accessibility tree, eases its slide and its shadow back off screen on the accelerating curve, and hides it only once the slide ends. */
 
 
 		align-items    : stretch;
@@ -292,7 +292,8 @@
 		position       : fixed;
 		top            : 0;
 		transform      : translateX( -100% );
-		transition     : transform var( --dur-tra-p02 ) var( --mot-acc-eas ), box-shadow var( --dur-tra-p02 ) var( --mot-acc-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+		transition     : transform var( --dur-tra-p02 ) var( --mot-acc-eas ), box-shadow var( --dur-tra-p02 ) var( --mot-acc-eas ), visibility 0s linear var( --dur-tra-p02 ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+		visibility     : hidden;
 		width          : calc( var( --ver-rhy-p10 ) * 1rem ); /* Vertical Rhythm Base Plus 10 ~= 242.522px */
 		z-index        : 18;                                  /* What: Drawer Stack Level. Why: The open drawer must sit above the scrim that dims everything else, at 17. How: 18 makes it the app shell's highest layer. */
 
@@ -304,6 +305,7 @@
 		box-shadow : var( --ele-sid-sha );                                                                                      /* Elevation Side Shadow ~= 19.304px 0 44.876px -14.572px plus 6.268px 0 14.572px -3.572px */ /* What: Direct Shadow Ease. Why: A shadow has no compositor version, but it changes only as the drawer opens or closes, so it repaints once per state change. How: The transition below eases the shadow directly, arriving on the decelerating curve. */
 		transform  : translateX( 0 );
 		transition : transform var( --dur-tra-p02 ) var( --mot-dec-eas ), box-shadow var( --dur-tra-p02 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+		visibility : visible;
 
 
 	}
@@ -949,10 +951,11 @@
 @container appRooDiv ( max-width : 720px ) { /* What: Narrow Rail Handle Button In App Tab Nav Side. Why: The handle only exists while the rail is a drawer. How: This applies only when the app is 720px wide or less. */
 
 
-	.appTabNav--side .raiHanBut { /* What: Shown Rail Handle Button In App Tab Nav Side. Why: The drawer needs its handle. How: This shows it. */
+	.appTabNav--side .raiHanBut { /* What: Shown Rail Handle Button In App Tab Nav Side. Why: The drawer needs its handle, even while the closed rail around it is hidden. How: This shows it and keeps it visible. */
 
 
-		display : flex;
+		display    : flex;
+		visibility : visible;
 
 
 	}

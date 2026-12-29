@@ -410,3 +410,29 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 // #endregion Module Init
 
 
+
+test( 'a closed rail drawer holds no Tab stops, and choosing a tab in it moves focus to its handle', async ( { page : curPagObj } ) => { // What: Closed Drawer Test. Why: A closed drawer is off screen, so its brand and tabs must leave the Tab order, and choosing a tab hides the focused button. How: This checks the closed drawer's tabs are hidden, opens it, presses a tab from the keyboard, and checks focus lands on the handle.
+
+
+	const raiHanLoc = curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first();                                                                           // What: Rail Handle Locator. Why: The drawer opens from its handle, and focus returns there. How: This finds the real bar's handle.
+	const staButLoc = curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first().locator( '[data-element-name-hook~="navTabBut"]' ).getByText( 'Stats' ); // What: Stats Button Locator. Why: A tab other than the open one is chosen. How: This finds the real bar's "Stats" label.
+
+
+	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+
+
+
+	await expect( staButLoc, 'tab in the closed drawer' ).toBeHidden();         // What: Hidden Tab Assertion. Why: A tab off screen must not take focus or be read. How: This expects it hidden.
+	await expect( raiHanLoc, 'handle beside the closed drawer' ).toBeVisible(); // What: Visible Handle Assertion. Why: The handle is how the drawer opens. How: This expects it shown.
+
+	await raiHanLoc.click(); // What: Drawer Open Call. Why: A tab is chosen from the open drawer. How: This presses the handle.
+
+	await curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first().getByRole( 'button', { exact : true, name : 'Stats' } ).press( 'Enter' ); // What: Tab Press Call. Why: A keyboard user chooses a tab, which closes the drawer. How: This presses Enter on "Stats".
+
+	await expect( raiHanLoc, 'handle after choosing a tab' ).toBeFocused(); // What: Handle Focus Assertion. Why: The pressed tab is hidden with the drawer. How: This expects the handle focused.
+	await expect( staButLoc, 'tab after the drawer closes' ).toBeHidden();  // What: Closed Again Assertion. Why: The drawer closed with the choice. How: This expects the tab hidden.
+
+
+} );
+
+

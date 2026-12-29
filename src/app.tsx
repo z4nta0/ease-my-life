@@ -607,12 +607,15 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-	const selTabFun = React.useCallback( ( tabIdeStr : string ) => { // What: Select Tab Function. Why: Switching tabs should always land at the top of the new tab, not keep the previous tab's scroll position. How: This sets the active tab, closes the rail, and resets the shared main scroller's scrollTop to 0.
+	const selTabFun = React.useCallback( ( tabIdeStr : string ) => { // What: Select Tab Function. Why: Switching tabs should always land at the top of the new tab, not keep the previous tab's scroll position. How: This sets the active tab, closes the rail, moves focus to the rail's handle from a tab bar where it's drawn, and resets the shared main scroller's scrollTop to 0.
 
 
 		setActIdeStr( tabIdeStr ); // What: Active Tab Update Call. Why: This is the actual tab switch. How: This writes the requested tab ID into actIdeStr.
 
 		setRaiOpeBoo( false ); // What: Rail Close Call. Why: Selecting a tab should always close an open rail drawer. How: This forces raiOpeBoo to false regardless of its prior value.
+
+
+		if ( document.activeElement?.closest( '[data-element-name-hook~="appTabNav"]' ) ) document.querySelector< HTMLElement >( '[data-element-name-hook~="raiHanBut"]' )?.focus(); // What: Drawer Focus Handoff. Why: A closing drawer hides the tab that holds focus, which would drop focus to the page. How: This focuses the rail's handle when focus sits in a tab bar, which does nothing where the handle isn't drawn.
 
 
 		if ( maiEleRef.current ) maiEleRef.current.scrollTop = 0; // What: Scroll Reset Guard. Why: The shared main scroller would otherwise keep the previous tab's scroll position. How: This zeroes the scroll position of the main element, if it's currently mounted.
