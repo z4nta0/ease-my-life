@@ -1112,6 +1112,18 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		staArr : [ 'reminder-name-row-desktop' ]
 
 
+	},
+
+	{ // What: Expanded Rail Handle Row. Why: The drawer's handle turns its chevron while the drawer is open. How: This flips its aria-expanded.
+
+
+		actStr : 'true',
+		attStr : 'aria-expanded',
+		inaStr : 'false',
+		selStr : '[class*="raiHanBut"]',
+		staArr : [ 'rail-drawer-phone' ]
+
+
 	}
 
 
