@@ -19,7 +19,7 @@
 
 /* #region butBasBut */
 
-.butBasBut { /* What: Button Base Button. Why: The base button gives action buttons one pill shape. How: This lays out the icon and label in a rounded pill, reading its fit from --but-* properties a parent may set, each falling back to a button's normal behavior, and eases its hover look, press, and focus ring. */
+.butBasBut { /* What: Button Base Button. Why: The base button gives action buttons one pill shape. How: This lays out the icon and label in a rounded pill, reading its fit from --but-* properties a parent may set, each falling back to a button's normal behavior, and eases its hover look, hover lift, press, and focus ring. */
 
 
 	align-items          : center;
@@ -35,6 +35,13 @@
 	padding              : 0 var( --spa-hor-bas );                  /* Spacing Horizontal Base ~= 14.572px */
 	transition           : background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-m02 ) var( --mot-dec-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Duration Transition Base ~= 157.8ms */
 	white-space          : var( --but-bas-whi, inherit );           /* Button Base White Space, set by its parent, falling back to inherit */ /* What: Button Wrapping. Why: A button in a tight row shouldn't wrap its label. How: A parent sets --but-bas-whi to nowrap, otherwise the button inherits as usual. */
+
+
+}
+.butBasBut:where( :not( :disabled ) ):hover { /* What: Hovered Button Base Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
