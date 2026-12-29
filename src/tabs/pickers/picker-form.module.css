@@ -1429,7 +1429,14 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Row Div Insert And Pool Row Div Removing. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+:where( .pooRowDiv[data-row-return-active] ) > * { /* What: Returned Pool Row Div Children. Why: A row's content that comes back after "Cancel" should ease in rather than reappear at once. How: This fades each part in while rising, with :where keeping any part's own animation on top. */
+
+
+	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Row Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
 	.pooRowDiv--insert,
@@ -1437,6 +1444,14 @@
 
 
 		animation-duration : .01ms;
+
+
+	}
+
+	:where( .pooRowDiv[data-row-return-active] ) > * { /* What: Still Returned Pool Row Div Children. Why: The content should simply reappear. How: This turns the fade off. */
+
+
+		animation : none;
 
 
 	}
