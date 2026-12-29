@@ -1657,7 +1657,7 @@
 
 /* #region ediRaiBut */
 
-.ediRaiBut { /* What: Edit Rail Button. Why: The toggle reads as a list action, not a group link. How: This draws a full-width dashed button on a slightly darker fill that fades between colors, and eases its press and focus ring. */
+.ediRaiBut { /* What: Edit Rail Button. Why: The toggle reads as a list action, not a group link. How: This draws a full-width dashed button on a slightly darker fill that fades between colors, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -1701,6 +1701,13 @@
 
 	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
 	color        : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
+.ediRaiBut:where( :not( :disabled ) ):hover { /* What: Hovered Edit Rail Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

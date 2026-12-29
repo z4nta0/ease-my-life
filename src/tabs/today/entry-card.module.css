@@ -256,7 +256,7 @@
 
 /* #region carGriSpa */
 
-.carGriSpa { /* What: Card Grip Span. Why: In Edit Mode a handle in place of the checkbox drags the card to a new spot. How: This draws a small muted square that takes touch drags and tints on hover, and eases its press and focus ring. */
+.carGriSpa { /* What: Card Grip Span. Why: In Edit Mode a handle in place of the checkbox drags the card to a new spot. How: This draws a small muted square that takes touch drags and tints on hover, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -272,11 +272,12 @@
 
 
 }
-.carGriSpa:hover { /* What: Hovered Card Grip Span. Why: The handle should respond to the pointer. How: This tints it with the accent and darkens its icon. */
+.carGriSpa:hover { /* What: Hovered Card Grip Span. Why: The handle should respond to the pointer. How: This tints it with the accent, darkens its icon, and raises it by a small vertical step, which the press's scale replaces. */
 
 
-	background : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
-	color      : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	background : var( --acc-tin-col );                            /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+	color      : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	transform  : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -317,7 +318,7 @@
 
 /* #region carCheBut */
 
-.carCheBut { /* What: Card Check Button. Why: The card's primary action is a real button styled as a checkbox. How: This strips the button chrome down to a small clickable rounded box that fades between states, and eases its press and focus ring. */
+.carCheBut { /* What: Card Check Button. Why: The card's primary action is a real button styled as a checkbox. How: This strips the button chrome down to a small clickable rounded box that fades between states, and eases its hover lift, press and focus ring. */
 
 
 	-webkit-appearance : none;
@@ -372,6 +373,13 @@
 	background   : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	color        : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
+
+
+}
+.carCheBut:where( :not( :disabled ) ):hover { /* What: Hovered Card Check Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -794,7 +802,7 @@
 /* #region actIcoBut */
 
 .actIcoBut,
-.actIcoSpa { /* What: Action Icon Button And Span. Why: Each action is a small icon button. How: This draws a square hit area that tints on hover, and eases its press and focus ring. */
+.actIcoSpa { /* What: Action Icon Button And Span. Why: Each action is a small icon button. How: This draws a square hit area that tints on hover, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -830,6 +838,13 @@
 
 	background : none;
 	color      : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
+.actIcoBut:where( :not( :disabled ) ):hover { /* What: Hovered Action Icon Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }

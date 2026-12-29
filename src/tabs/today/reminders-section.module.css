@@ -82,7 +82,7 @@
 /* #region remAddBut */
 
 .remAddBut,
-.remAddSpa { /* What: Reminder Add Button And Span. Why: A small round button beside the dashes opens the quick-add form. How: This draws an outlined circle that tints on hover, and eases its press and focus ring. */
+.remAddSpa { /* What: Reminder Add Button And Span. Why: A small round button beside the dashes opens the quick-add form. How: This draws an outlined circle that tints on hover, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -115,6 +115,13 @@
 
 	cursor  : default;
 	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+
+
+}
+.remAddBut:where( :not( :disabled ) ):hover { /* What: Hovered Reminder Add Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -713,7 +720,7 @@
 
 /* #region carCheBut */
 
-.carCheBut { /* What: Card Check Button. Why: The card's primary action is a real button styled as a checkbox. How: This strips the button chrome down to a small rounded box that fades between states, and eases its press and focus ring. */
+.carCheBut { /* What: Card Check Button. Why: The card's primary action is a real button styled as a checkbox. How: This strips the button chrome down to a small rounded box that fades between states, and eases its hover lift, press and focus ring. */
 
 
 	-webkit-appearance : none;
@@ -768,6 +775,13 @@
 	background   : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	color        : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
+
+
+}
+.carCheBut:where( :not( :disabled ) ):hover { /* What: Hovered Card Check Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
@@ -1037,7 +1051,7 @@
 
 /* #region actIcoBut */
 
-.actIcoBut { /* What: Action Icon Button. Why: Each action is a small icon button. How: This draws a square hit area that tints on hover, and eases its press and focus ring. */
+.actIcoBut { /* What: Action Icon Button. Why: Each action is a small icon button. How: This draws a square hit area that tints on hover, and eases its hover lift, press and focus ring. */
 
 
 	align-items     : center;
@@ -1056,6 +1070,13 @@
 
 	background : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
 	color      : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+
+
+}
+.actIcoBut:where( :not( :disabled ) ):hover { /* What: Hovered Action Icon Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 
 
 }
