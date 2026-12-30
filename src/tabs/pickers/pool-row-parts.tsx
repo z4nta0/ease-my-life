@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import React from 'react'; // What: React. Why: The slot remembers that an editor has held it. How: This is called for useState.
+import React from 'react'; // What: React. Why: The slot remembers that an editor has held it, and a row that its delete control has swapped. How: This is called for useState.
 
 
 import { annStaFun } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes, and a deleted item's row goes away, so each result must be announced to screen reader users. How: This is called once the item saves or its delete is confirmed.
@@ -121,7 +121,8 @@ type EdcProTyp = { claModObj : Record< string, string >, curIteObj : Pick< IteRc
  * @summary
  * Renders a pool row's "Edit" button and its "Delete" control side by side as
  * two cells of the row. "Delete" opens the row's delete confirm, and gives
- * way to a disabled tip explaining why once the pool holds only 2 items.
+ * way to a disabled tip explaining why once the pool holds only 2 items. A
+ * control swapped in after the row first showed is marked so it fades in.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -150,6 +151,16 @@ type EdcProTyp = { claModObj : Record< string, string >, curIteObj : Pick< IteRc
 */
 
 function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, reqFocFun, setConDelStr, trgMapObj } : EdcProTyp ) : React.JSX.Element {
+
+
+	const isaBloBoo = iteCouNum <= 2; // What: Is-A Blocked Boolean. Why: A picker must always keep at least 2 items. How: This checks the pool is at that floor.
+
+	const [ iniBloBoo ]               = React.useState( isaBloBoo ); // What: Initial Blocked Boolean. Why: The control the row first showed takes no fade. How: This keeps isaBloBoo's value from the row's first render.
+	const [ hasSwaBoo, setHasSwaBoo ] = React.useState( false );     // What: Has Swapped Boolean And Setter. Why: Once the control has swapped, each one that takes over should ease in, the first kind included. How: This starts false.
+
+
+	if ( !hasSwaBoo && isaBloBoo !== iniBloBoo ) setHasSwaBoo( true ); // What: First Swap Guard. Why: The first swap has to be marked in the same render that draws it. How: This sets hasSwaBoo during render once the control differs from the first one.
+
 
 
 	return (
@@ -185,11 +196,13 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 
 
 
-			{ iteCouNum <= 2 ? ( // What: Delete Guard Check. Why: A picker must always keep at least 2 items, so the last two rows can't offer a real delete button at all. How: This renders a disabled, explanatory InfTipCom instead of a working "Delete" button whenever the pool is at that floor.
+			{ isaBloBoo ? ( // What: Delete Guard Check. Why: A picker must always keep at least 2 items, so the last two rows can't offer a real delete button at all. How: This renders a disabled, explanatory InfTipCom instead of a working "Delete" button whenever the pool is at that floor.
 
 
 				<InfTipCom
 					className={ claModObj.pooDelSpa }
+
+					data-swap-arrive-active={ hasSwaBoo || undefined } // What: Swap Arrive Active Attribute. Why: A tip taking over from the "Delete" button should ease in rather than replace it at once. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
 
 					actNamStr='Delete'
 					labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
@@ -212,6 +225,8 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 					ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) } // What: Reference. Why: Cancelling the delete confirm hands focus back to this row's "Delete" button. How: This files the button under the row's delete key in the trigger map.
 
 					className={ claModObj.pooDelBut }
+
+					data-swap-arrive-active={ hasSwaBoo || undefined } // What: Swap Arrive Active Attribute. Why: A "Delete" button taking over from its tip should ease in rather than replace it at once. How: This sets the presence-only attribute once the row's delete control has swapped.
 
 					disabled={ disEdiBoo }
 					type='button'

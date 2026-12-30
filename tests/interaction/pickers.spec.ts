@@ -85,6 +85,8 @@ test( 'pick one and send it to Today', async ( { page : curPagObj } ) => { // Wh
 
 	expect( await seeAniFun( curPagObj, '[data-pick-sent-active]' ), 'sent flash' ).toBe( true ); // What: Sent Flash Assertion. Why: The button flashes "Sent". How: This checks its attribute appeared.
 
+	await expect( curPagObj.locator( '[data-send-return-active]' ), 'picked row eases in' ).toHaveCSS( 'animation-name', /pooSenSpaReturnFadeIn/ ); // What: Row Stand-In Fade Assertion. Why: The picked item's row swaps to its stand-in, which should ease in. How: This checks the one marked stand-in plays its fade.
+
 	// #endregion Send To Today
 
 
@@ -313,6 +315,46 @@ test( 'the form creates a new picker with items', async ( { page : curPagObj } )
 
 
 } );
+
+
+
+test( "a row's delete control fades in as it swaps with its tip", async ( { page : curPagObj } ) => { // What: Delete Swap Test. Why: At 2 items each "Delete" gives way to a tip and comes back with a third, and neither should swap at once. How: This creates a picker with 3 items, deletes one, adds one, and checks each swapped control plays its fade.
+
+
+	await crePicFun( curPagObj, 'Swap Picker', [ 'Swap Item A', 'Swap Item B', 'Swap Item C' ] ); // What: Picker Create Call. Why: The swap happens at the 2-item floor. How: This builds a picker with 3 items.
+
+
+	const delButLoc = curPagObj.getByRole( 'button', { name : 'Delete Swap Item A' } );      // What: Delete Button Locator. Why: One delete takes the pool to its floor. How: This finds the first item's button.
+	const swaConLoc = curPagObj.locator( '[data-swap-arrive-active]' );                      // What: Swapped Control Locator. Why: Each swapped control carries the attribute. How: This finds them all.
+
+
+	await expect( delButLoc ).toBeVisible(); // What: Row Shown Assertion. Why: The new picker's pool has to be on screen. How: This waits for the first item's button.
+	await expect( swaConLoc ).toHaveCount( 0 ); // What: No First Fade Assertion. Why: A control doesn't fade in as its row first shows. How: This checks none is marked.
+
+
+	await delButLoc.click(); // What: Delete Click Call. Why: The delete starts from the row. How: This opens the confirm.
+
+	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Confirm Click Call. Why: The confirm removes the item. How: This presses its "Delete".
+
+
+	await expect( swaConLoc ).toHaveCount( 2 ); // What: Tips Marked Assertion. Why: Both remaining rows swap to the tip. How: This waits for two marked controls.
+
+	await expect( swaConLoc.first() ).toHaveCSS( 'animation-name', /pooDelSwapFadeIn/ ); // What: Tip Fade Assertion. Why: The tip eases in. How: This checks its animation.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Add Click Call. Why: A third item brings "Delete" back. How: This opens a new row.
+
+	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Swap Item D' ); // What: Name Fill Call. Why: The new item needs a name. How: This types it.
+
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The third item joins the pool. How: This saves it.
+
+
+	await expect( curPagObj.getByRole( 'button', { name : 'Delete Swap Item B' } ) ).toHaveCSS( 'animation-name', /pooDelSwapFadeIn/ ); // What: Button Fade Assertion. Why: The returning button eases in. How: This checks its animation.
+
+
+} );
+
+
 
 // #endregion Module Init
 

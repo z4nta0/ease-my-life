@@ -356,7 +356,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of the store. How: This holds the ID currently playing that removal animation; the row's own onAnimationEnd handler below both clears it and calls actions.delIteFun.
 	const [ senIdeStr, setSenIdeStr ] = React.useState< string | null >( null ); // What: Sent Identifier String And Setter. Why: A pool item just sent to Today via its own per-row button needs a brief checkmark confirmation on that exact row. How: This holds the ID currently showing that confirmation, cleared 1,400ms later by senIteFun.
-	const [ senHisSet, setSenHisSet ] = React.useState< Set< string > >( () => new Set() ); // What: Sent History Set And Setter. Why: The stand-in that takes over from a sent check should ease in, unlike one there from the start. How: This holds the ID of every item sent from a row since the view mounted.
+	const [ senHisSet, setSenHisSet ] = React.useState< Set< string > >( () => new Set() ); // What: Sent History Set And Setter. Why: The stand-in that takes over from a sent check should ease in, unlike one there from the start. How: This holds the ID of every item sent from a row or the stage since the view mounted.
 
 
 
@@ -1030,6 +1030,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		annStaFun( 'Added to Today.' ); // What: Pick Added Announce Call. Why: A screen-reader user needs to hear the confirmation, which the stage only shows. How: This announces a fixed confirmation.
 
+		setSenHisSet( ( preHisSet ) => new Set( preHisSet ).add( picResObj.picObj!.id ) ); // What: Stage Sent History Add Call. Why: The picked item's pool row swaps to its stand-in, which should ease in. How: This adds the picked item's ID to senHisSet. // What: Non-Null Note. Why: The guard above returns unless the result holds a picked item. How: The ! tells TypeScript it is set inside the callback.
+
 		setRunPhaStr( 'sent' ); // What: Sent Phase Call. Why: The stage and button both need to show their own "sent" confirmation state. How: This writes 'sent' into runPhaStr. // What: Confirmation Beat Note. Why: The stage swaps to an "Added to Today" checkmark and the button morphs to "Sent!", then the picker resets to idle so it's ready for the next pick. How: The setRunPhaStr( 'sent' ) call on this line drives that swap; the timeout below resets everything 1,500ms later.
 
 
@@ -1654,7 +1656,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													className={ cssModObj.pooSenSpa }
 
 													data-action-disabled-active // What: Action Disabled Active Attribute. Why: An item already on Today can't be sent again, so the tip standing in for "Send to Today" always looks unavailable. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
-													data-send-return-active={ senHisSet.has( curIteObj.id ) || undefined } // What: Send Return Active Attribute. Why: A stand-in taking over from the sent check should ease in rather than replace it at once. How: This sets the presence-only attribute for an item sent from its row, which InfTipCom forwards to its trigger.
+													data-send-return-active={ senHisSet.has( curIteObj.id ) || undefined } // What: Send Return Active Attribute. Why: A stand-in newly taking over from a row's send or its sent check should ease in rather than replace it at once. How: This sets the presence-only attribute for an item sent from its row or the stage, which InfTipCom forwards to its trigger.
 
 													labTexStr='This item is already included in the Today tab.'
 												>{ /* What: Info Tip Component. Why: An item already on Today can't be sent again, and the user should know why the button is inert. How: This wraps the calendar glyph with an explanatory tooltip instead of a real button. */ }
