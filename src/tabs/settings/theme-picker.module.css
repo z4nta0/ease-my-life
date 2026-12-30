@@ -61,7 +61,7 @@
 
 /* #region theRowDiv */
 
-.theRowDiv { /* What: Theme Row Div. Why: Each theme previews as a full-width strip of its colors that can be picked. How: This lays out a clipped rounded strip with a transparent frame that fades in when the row is focused or selected, and eases its frame color, focus ring, and press. */
+.theRowDiv { /* What: Theme Row Div. Why: Each theme previews as a full-width strip of its colors that can be picked. How: This lays out a clipped rounded strip with a transparent frame that fades in when the row is focused or selected, and eases its frame color, hover lift, focus ring, and press. */
 
 
 	border         : var( --bor-wid-bas ) solid transparent; /* Border Width Base ~= 1.160px */
@@ -88,6 +88,13 @@
 
 
 	border-color : var( --bor-hov-col ); /* Border Hover Color = oklch( 0.83 0.005 240 ) */
+
+
+}
+.theRowDiv:hover:where( :not( [aria-checked='true'] ):not( [data-option-select-active] ) ) { /* What: Lifted Hovered Theme Row Div. Why: A theme row a click acts on lifts under the pointer, which the chosen one doesn't need. How: This raises an unchosen row by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
 
 
 }

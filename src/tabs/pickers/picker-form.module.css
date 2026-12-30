@@ -610,7 +610,7 @@
 
 /* #region modOptLab */
 
-.modOptLab { /* What: Mode Option Label. Why: Each pick mode is a card with its radio beside its name and hints. How: This draws a rounded outlined card that fades between states, and eases its press and focus ring. */
+.modOptLab { /* What: Mode Option Label. Why: Each pick mode is a card with its radio beside its name and hints. How: This draws a rounded outlined card that fades between states, and eases its hover lift, press, and focus ring. */
 
 
 	align-items    : flex-start;
@@ -631,6 +631,13 @@
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
+.modOptLab:hover:where( :not( [data-option-select-active] ) ) { /* What: Lifted Hovered Mode Option Label. Why: A card a click acts on lifts under the pointer, which the chosen mode's doesn't need. How: This raises an unchosen card by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
 
 
 }
