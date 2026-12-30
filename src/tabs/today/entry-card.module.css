@@ -61,7 +61,7 @@
 
 
 }
-.todCarArt:active:where( :not( [data-card-edit-active] ) ) { /* What: Pressed Today Card Article. Why: A press should register before the toggle lands. How: This shades the card while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the done and reorder rules still win by order. */
+.todCarArt:active:where( :not( [data-card-edit-active] ) ):where( :not( :has( :is( .carActDiv, .daoTitSpa[tabindex] ):active ) ) ) { /* What: Pressed Today Card Article. Why: A press should register before the toggle lands. How: This shades the card while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the done and reorder rules still win by order. The guard leaves out a press in the actions area or on a day-off title's tip, which the card's click ignores. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
@@ -112,7 +112,7 @@
 
 
 }
-.todCarArt[data-card-done-active]:active:not( [data-card-reorder-active] ):where( :not( [data-card-edit-active] ) ) { /* What: Pressed Done Today Card Article. Why: A click on a done card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface, except in Edit Mode, where a press starts a drag, and while its editor is open, since a click does nothing to a card being edited. The :where wrapper adds no specificity. */
+.todCarArt[data-card-done-active]:active:not( [data-card-reorder-active] ):where( :not( [data-card-edit-active] ) ):where( :not( :has( :is( .carActDiv, .daoTitSpa[tabindex] ):active ) ) ) { /* What: Pressed Done Today Card Article. Why: A click on a done card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface, except in Edit Mode, where a press starts a drag, and while its editor is open, since a click does nothing to a card being edited. The :where wrapper adds no specificity. The guard leaves out a press in the actions area or on a day-off title's tip, which the card's click ignores. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
@@ -178,7 +178,7 @@
 
 
 }
-.todCarArt--tutorial[data-card-needed-active]:active { /* What: Pressed Needed Today Card Article Tutorial. Why: A click on the flagged card still starts its mini-tour, and its warm tint would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface. */
+.todCarArt--tutorial[data-card-needed-active]:active:where( :not( :has( :is( .carActDiv, .daoTitSpa[tabindex] ):active ) ) ) { /* What: Pressed Needed Today Card Article Tutorial. Why: A click on the flagged card still starts its mini-tour, and its warm tint would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface. The guard leaves out a press in the actions area or on a day-off title's tip, which the card's click ignores. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */

@@ -512,7 +512,7 @@
 
 
 }
-.todCarArt:active:where( :not( [data-card-edit-active] ) ) { /* What: Pressed Today Card Article. Why: A press should register before the toggle lands. How: This shades the card while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the done rule still wins by order, which the pressed done rule below answers. */
+.todCarArt:active:where( :not( [data-card-edit-active] ) ):where( :not( :has( .carActDiv:active ) ) ) { /* What: Pressed Today Card Article. Why: A press should register before the toggle lands. How: This shades the card while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the done rule still wins by order, which the pressed done rule below answers. The guard leaves out a press in the actions area, which the card's click ignores. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
@@ -549,7 +549,7 @@
 
 
 }
-.todCarArt[data-card-done-active]:active:not( [data-card-edit-active] ) { /* What: Pressed Done Today Card Article. Why: A click on a done reminder card toggles it back, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface, except while its editor is open, where the card isn't clickable. */
+.todCarArt[data-card-done-active]:active:not( [data-card-edit-active] ):where( :not( :has( .carActDiv:active ) ) ) { /* What: Pressed Done Today Card Article. Why: A click on a done reminder card toggles it back, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface, except while its editor is open, where the card isn't clickable. The guard leaves out a press in the actions area, which the card's click ignores. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
