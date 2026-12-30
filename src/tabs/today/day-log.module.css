@@ -1137,12 +1137,12 @@
 
 }
 
-.notAppSpa { /* What: Not Applicable Span. Why: A value that doesn't apply reads faint. How: This sets it in small faded mono type. */
+.notAppSpa { /* What: Not Applicable Span. Why: A value that doesn't apply reads quiet, yet still has to meet the 4.5:1 text contrast. How: This sets it in small muted mono type. */
 
 
-	color       : oklch( from var( --tex-mut-col ) l c h / var( --cdn-pow-002-rec ) ); /* Text Muted Color = oklch( 0.5 0.012 250 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
-	font-family : var( --fon-fam-sec );                                                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size   : var( --fon-siz-bas );                                                /* Font Size Base = 11px */
+	color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size   : var( --fon-siz-bas ); /* Font Size Base = 11px */
 
 
 }
