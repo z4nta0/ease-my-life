@@ -656,7 +656,7 @@
 
 
 
-.entNamInp { /* What: Entry Name Input. Why: An editing card renames its item in place, styled like the name it replaces. How: This draws a field with no box border and just an underline, and eases the underline's color and focus ring. */
+.entNamInp { /* What: Entry Name Input. Why: An editing card renames its item in place, styled like the name it replaces. How: This draws a field with no box border and just an underline, ends a name too long for a narrow screen in an ellipsis while the field is unfocused, and eases the underline's color and focus ring. */
 
 
 	animation      : global( subtitleChangeFadeIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
@@ -670,6 +670,7 @@
 	letter-spacing : -0.01em;
 	margin         : 0;
 	padding        : var( --spa-ver-m09 ) 0;                          /* Spacing Vertical Base Minus 9 ~= 1.160px */
+	text-overflow  : ellipsis;
 	transition     : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
 	width          : 100%;
 
