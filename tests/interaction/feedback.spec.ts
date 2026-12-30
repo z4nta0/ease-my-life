@@ -5,6 +5,7 @@
 
 import { aniFinFun   } from '../support/feedback.ts'; // What: Animation Finish Function. Why: Each look is read once its motion has settled, not after a fixed pause. How: This waits two frames, then for every finite animation around the element to end.
 import { cliBloFun   } from '../support/feedback.ts'; // What: Click Block Function. Why: Pressing a control shouldn't check off a card or switch tabs mid-check. How: This cancels every click in the page.
+import { COL_PRO_ARR } from '../support/feedback.ts'; // What: Collapse Property Array. Why: A disclosure's toggle is read over its grid row too. How: This is the focus list plus the grid rows.
 import { CON_PRO_ARR } from '../support/feedback.ts'; // What: Control Property Array. Why: A control's looks, such as its hover, are compared over the same properties. How: This lists them.
 import { EDG_PRO_ARR } from '../support/feedback.ts'; // What: Edge Property Array. Why: A rail's edge fade toggles are read over the fade offsets as well. How: This is the focus list plus the left and right fade offsets.
 import { expect      } from '@playwright/test';       // What: Expect. Why: Each state passes only when every probed control and toggle responds. How: This asserts on what each check reads, such as that its problem list is empty.
@@ -1163,6 +1164,18 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		staArr : [ 'edit-mode-desktop' ]
 
 
+	},
+
+	{ // What: Open Disclosure Row. Why: A disclosure opens and closes by its grid row, with its content fading and sliding in. How: This flips the first reachable open disclosure's data-collapse-open-active.
+
+
+		actStr : '',
+		attStr : 'data-collapse-open-active',
+		inaStr : null,
+		selStr : '[class*="colDisDiv"][data-collapse-open-active]',
+		staArr : [ 'data-card-desktop' ]
+
+
 	}
 
 
@@ -2084,7 +2097,8 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
  * ({@link movProFun}). A row that flips a rail's scroll attribute also reads
  * its two edge fade offsets, which only a transition naming them can ease,
  * and a row that flips the custom theme's dark state also reads the
- * placeholder color property its name field eases. A
+ * placeholder color property its name field eases, and a row that flips a
+ * disclosure's open state also reads its grid rows. A
  * kind with no reachable element in a state its row names is a problem too,
  * so the check can't pass by quietly losing one.
  *
@@ -2127,7 +2141,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 		const oriValStr = await togCurObj.getAttribute( togTarObj.attStr ); // What: Original Value String. Why: The element is left as the page had it. How: This reads the attribute's value, or null when it's absent.
-		const proNamArr = /^data-scroll-(start|end)-active$/.test( togTarObj.attStr ) ? EDG_PRO_ARR : togTarObj.attStr === 'data-theme-dark-active' ? PLA_PRO_ARR : FOC_PRO_ARR;                                                                                                    // What: Property Name Array. Why: A rail's edge fades are custom properties that only its scroll attributes change, so only those rows read them. How: This picks the list with the fade offsets for a scroll attribute row, or the focus list for any other.
+		const proNamArr = /^data-scroll-(start|end)-active$/.test( togTarObj.attStr ) ? EDG_PRO_ARR : togTarObj.attStr === 'data-theme-dark-active' ? PLA_PRO_ARR : togTarObj.attStr === 'data-collapse-open-active' ? COL_PRO_ARR : FOC_PRO_ARR;                                                                                                    // What: Property Name Array. Why: A rail's edge fades are custom properties that only its scroll attributes change, so only those rows read them. How: This picks the list with the fade offsets for a scroll attribute row, or the focus list for any other.
 		const togDesStr = await togCurObj.evaluate( ( togCurEle ) => `${ togCurEle.tagName.toLowerCase() } "${ ( togCurEle.getAttribute( 'aria-label' ) || togCurEle.textContent || '' ).trim().slice( 0, 30 ) }"` ); // What: Toggle Description String. Why: A problem should name the element a person would recognize. How: This joins its tag with its label or the start of its text.
 
 
