@@ -29,12 +29,14 @@ import { test          } from '@playwright/test';          // What: Test. Why: E
  * preview server builds before the run, and the shipped dependencies, such as
  * the headers holding the app to its own strict policy with nothing from
  * another origin but the Firebase and reCAPTCHA addresses the optional paid
- * sync needs. The npm audit check skips with a message when npm can't reach
- * its registry.
+ * sync needs. The npm audit check also covers the workbox packages the
+ * service worker ships, and skips with a message when npm can't reach its
+ * registry.
  *
  * Sections:
  *  - Constants
  *  - Module State
+ *  - Helpers
  *  - Module Init
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -101,6 +103,71 @@ const ALO_KEY_ARR = [ // What: Allowed Key Array. Why: The Firebase web config's
 ];
 
 // #endregion Module State
+
+
+
+// #region Helpers
+
+type AudRepTyp = { metadata? : { vulnerabilities? : Record< string, number > }, vulnerabilities? : Record< string, { severity : string } > }; // What: Audit Report Type. Why: Only the counts and each package's severity are read from npm's report. How: This types those two fields.
+
+// #region audRepFun
+
+/**
+ * audRepFun = Audit Report Function
+ *
+ * @summary
+ * Runs npm audit at the repo root and reads its JSON report. npm exits with an
+ * error when it finds advisories but still prints the report, so the output is
+ * kept from a failed run too. When npm can't reach its registry, the report
+ * comes back without its counts.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param extArgArr - Extra Argument Array: The arguments added to npm audit,
+ *                    such as leaving out dev dependencies.
+ *
+ * @returns The parsed report, empty when there was no output.
+ *
+ * @example
+ * ```ts
+ * audRepFun(['--omit=dev']) // => { metadata, vulnerabilities }
+ * ```
+ *
+*/
+
+function audRepFun ( extArgArr : string[] ) : AudRepTyp {
+
+
+	let audTexStr = ''; // What: Audit Text String. Why: npm reports its findings as JSON on standard output, even when it exits with an error for finding some. How: This holds that output.
+
+
+
+	try { // What: Audit Run Attempt. Why: npm audit exits with an error when it finds advisories, which would otherwise end the test. How: This runs the audit so a failed exit can be caught below.
+
+
+		audTexStr = execFileSync( 'npm', [ 'audit', ...extArgArr, '--json' ], { cwd : ROO_DIR_STR, encoding : 'utf8' } ); // What: Audit Run Assignment. Why: The advisories come from npm's registry. How: This runs npm audit with the extra arguments.
+
+
+	}
+
+	catch ( errCatObj ) { // What: Audit Failure Catch. Why: A failed exit still carries the findings on its standard output. How: This reads that output into the audit text.
+
+
+		audTexStr = String( ( errCatObj as { stdout? : string } ).stdout ?? '' ); // What: Failed Audit Output Assignment. Why: npm audit exits with an error when it finds advisories, and still prints them. How: This keeps the output the error carries. // What: Type Assertion Note. Why: A failed execFileSync throws an error carrying the command's output. How: The as reads its stdout field.
+
+
+	}
+
+
+
+	return JSON.parse( audTexStr || '{}' ) as AudRepTyp; // What: Audit Report Return. Why: The caller reads the counts and severities. How: This parses npm's JSON, or an empty object when there was no output. // What: Type Assertion Note. Why: JSON.parse returns any. How: The as names only the fields read.
+
+
+}
+
+// #endregion audRepFun
+
+// #endregion Helpers
 
 
 
@@ -263,49 +330,24 @@ test( 'the built app holds no secrets beyond its browser keys', () => { // What:
 
 
 
-test( 'the shipped dependencies have no high or critical advisory', () => { // What: Dependency Audit Test. Why: A known hole in a library the app or its functions ship reaches every visitor or the accounts. How: This runs npm audit on the production dependencies and checks the high and critical counts.
+test( 'the shipped dependencies, workbox included, have no high or critical advisory', () => { // What: Dependency Audit Test. Why: A known hole in a library the app or its functions ship reaches every visitor or the accounts. How: This audits both sets of dependencies and checks the high and critical counts, then the workbox packages.
 
 
-	// #region Audit Run
+	const proRepObj = audRepFun( [ '--omit=dev' ] ); // What: Production Report Object. Why: The shipped dependencies are the production ones. How: This audits them alone.
+	const fulRepObj = audRepFun( [] );               // What: Full Report Object. Why: The service worker's workbox code ships through a dev dependency. How: This audits every dependency.
 
-	let audTexStr = ''; // What: Audit Text String. Why: npm reports its findings as JSON on standard output, even when it exits with an error for finding some. How: This holds that output.
-
-
-
-	try { // What: Audit Run Attempt. Why: npm audit exits with an error when it finds advisories, which would otherwise end the test. How: This runs the audit so a failed exit can be caught below.
+	const vulCouObj = proRepObj.metadata?.vulnerabilities; // What: Vulnerability Count Object. Why: Only a real report has counts. How: This reads them, or undefined when npm couldn't reach its registry.
 
 
-		audTexStr = execFileSync( 'npm', [ 'audit', '--omit=dev', '--json' ], { cwd : ROO_DIR_STR, encoding : 'utf8' } ); // What: Audit Run Assignment. Why: The advisories come from npm's registry. How: This runs npm audit on the production dependencies.
-
-
-	}
-
-	catch ( errCatObj ) { // What: Audit Failure Catch. Why: A failed exit still carries the findings on its standard output. How: This reads that output into the audit text.
-
-
-		audTexStr = String( ( errCatObj as { stdout? : string } ).stdout ?? '' ); // What: Failed Audit Output Assignment. Why: npm audit exits with an error when it finds advisories, and still prints them. How: This keeps the output the error carries. // What: Type Assertion Note. Why: A failed execFileSync throws an error carrying the command's output. How: The as reads its stdout field.
-
-
-	}
-
-	// #endregion Audit Run
+	test.skip( !vulCouObj || !fulRepObj.metadata?.vulnerabilities, 'npm audit could not reach the registry, so the dependencies went unchecked.' ); // What: Offline Skip. Why: Without a report there's nothing to check, and passing would hide that. How: This skips the test with a message saying why.
 
 
 
-	// #region Audit Counts
-
-	const audDatObj = JSON.parse( audTexStr || '{}' ) as { metadata? : { vulnerabilities? : Record< string, number > } }; // What: Audit Data Object. Why: The counts are read by severity. How: This parses npm's JSON, or an empty object when there was no output. // What: Type Assertion Note. Why: JSON.parse returns any. How: The as names only the fields read.
-	const vulCouObj = audDatObj.metadata?.vulnerabilities;                                                                // What: Vulnerability Count Object. Why: Only a real report has counts. How: This reads them, or undefined when npm couldn't reach its registry.
-
-	// #endregion Audit Counts
-
-
-
-	test.skip( !vulCouObj, 'npm audit could not reach the registry, so the dependencies went unchecked.' ); // What: Offline Skip. Why: Without a report there's nothing to check, and passing would hide that. How: This skips the test with a message saying why.
-
+	const worBadArr = Object.entries( fulRepObj.vulnerabilities ?? {} ).filter( ( [ pacNamStr, pacRepObj ] ) => pacNamStr.startsWith( 'workbox-' ) && [ 'critical', 'high' ].includes( pacRepObj.severity ) ).map( ( [ pacNamStr ] ) => pacNamStr ); // What: Workbox Bad Array. Why: A severe advisory in a workbox package reaches visitors through the worker. How: This lists the workbox packages the full audit rates high or critical.
 
 
 	expect( vulCouObj!.high + vulCouObj!.critical ).toBe( 0 ); // What: No Severe Advisory Assertion. Why: A high or critical advisory needs fixing before the app ships. How: This checks there are none. // What: Non-Null Note. Why: The skip above ends the test when the counts are missing. How: The ! says they're present here.
+	expect( worBadArr ).toEqual( [] );                         // What: No Severe Workbox Assertion. Why: The worker's code has to be clear of them too. How: This checks no workbox package is listed.
 
 
 } );
