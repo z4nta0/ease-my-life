@@ -41,9 +41,10 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
  * runs. The app repeats the same control many times over (a real list holds
  * dozens of identical cards), so the probe samples by kind: on each state it
  * groups every reachable link, button, form field, label-wrapped radio, and
- * focusable role by its tag, class list, type, role, and state attributes, and
- * probes the first one of each kind it can reach with the pointer, so each
- * kind of control the checked states show is read without probing every row. A
+ * focusable role by its tag, class list, type, role, checked state, and state
+ * attributes, and probes the first one of each kind it can reach with the
+ * pointer, so each kind of control the checked states show is read without
+ * probing every row. A
  * kind it couldn't reach is printed as a note. Each probed control has to look
  * different hovered than at rest, pressed than hovered, and focused the
  * keyboard way than unfocused, and a text field focused than unfocused, and
@@ -1369,14 +1370,16 @@ async function kinLisFun ( curPagObj : Page, conSelStr : string, perKinNum : num
 		for ( const conCurEle of document.querySelectorAll( kinArgArr[ 0 ] ) ) { // What: Element Sort Loop. Why: Every element the selector matches is judged on its own. How: This keeps each one a person can reach, by kind.
 
 
-			const conRecObj = conCurEle.getBoundingClientRect(); // What: Control Rect Object. Why: An element with no size isn't drawn. How: This reads its box.
+			const drwLabEle = conCurEle.matches( 'input[type="radio"], input[type="checkbox"]' ) ? conCurEle.closest( 'label' ) : null; // What: Drawing Label Element. Why: A radio or checkbox inside a label can be a hidden zero-size input whose label draws it. How: This finds that label, or null for any other control.
+			const drwBoxEle = drwLabEle || conCurEle;                                                                                   // What: Drawn Box Element. Why: Size and visibility are judged on what a person sees. How: This is the label when one draws the control, else the control.
+			const conRecObj = drwBoxEle.getBoundingClientRect();                                                                        // What: Control Rect Object. Why: An element with no size isn't drawn. How: This reads its box.
 
 			const notDisBoo = !conCurEle.matches( ':disabled' );                                                  // What: Not Disabled Boolean. Why: A disabled control takes no input. How: This is true when the element isn't disabled.
 			const notHidBoo = !conCurEle.closest( '[aria-hidden="true"]' );                                       // What: Not Hidden Boolean. Why: A hidden copy, such as the ghost tab bar a placement change plays, isn't a control a person uses. How: This is true when no ancestor hides it.
 			const notIneBoo = !conCurEle.closest( '[inert]' );                                                    // What: Not Inert Boolean. Why: Inert content, such as the page behind a modal, can't be reached. How: This is true when no ancestor is inert.
 			const sizNonBoo = conRecObj.width > 0 && conRecObj.height > 0;                                        // What: Size Nonzero Boolean. Why: A zero-sized element isn't drawn. How: This is true when its box has both a width and a height.
 			const tabOrdBoo = conCurEle.getAttribute( 'tabindex' ) !== '-1';                                      // What: Tab Order Boolean. Why: A control taken out of the tab order isn't one a person reaches. How: This is true unless its tabindex is -1.
-			const visCheBoo = conCurEle.checkVisibility( { opacityProperty : true, visibilityProperty : true } ); // What: Visible Check Boolean. Why: An element hidden by display, visibility, or a zero opacity can't be seen. How: This asks the browser.
+			const visCheBoo = drwBoxEle.checkVisibility( { opacityProperty : true, visibilityProperty : true } ); // What: Visible Check Boolean. Why: An element hidden by display, visibility, or a zero opacity can't be seen. How: This asks the browser.
 
 			const reaConBoo = notDisBoo && notHidBoo && notIneBoo && sizNonBoo && tabOrdBoo && visCheBoo; // What: Reachable Control Boolean. Why: An element counts only when all of these hold. How: This combines them.
 
@@ -1385,7 +1388,7 @@ async function kinLisFun ( curPagObj : Page, conSelStr : string, perKinNum : num
 
 
 
-			const kinSigStr = [ conCurEle.tagName, conCurEle.getAttribute( 'class' ) || '', conCurEle.getAttribute( 'type' ) || '', conCurEle.getAttribute( 'role' ) || '', ...[ ...conCurEle.attributes ].filter( ( attCurObj ) => /^(aria-(checked|current|disabled|pressed|selected)|data-[a-z-]+-active)$/.test( attCurObj.name ) ).map( ( attCurObj ) => `${ attCurObj.name }=${ attCurObj.value }` ) ].join( '|' ); // What: Kind Signature String. Why: Elements of one tag, class list, type, role, and state share their styling, so one stands for the rest, while a current tab looks different from the others. How: This joins the four with each state attribute the element carries, such as aria-current.
+			const kinSigStr = [ conCurEle.tagName, conCurEle.getAttribute( 'class' ) || '', conCurEle.getAttribute( 'type' ) || '', conCurEle.getAttribute( 'role' ) || '', conCurEle.matches( ':checked' ) ? 'checked' : '', ...[ ...conCurEle.attributes ].filter( ( attCurObj ) => /^(aria-(checked|current|disabled|pressed|selected)|data-[a-z-]+-active)$/.test( attCurObj.name ) ).map( ( attCurObj ) => `${ attCurObj.name }=${ attCurObj.value }` ) ].join( '|' ); // What: Kind Signature String. Why: Elements of one tag, class list, type, role, checked state, and state attributes share their styling, so one stands for the rest, while a current tab looks different from the others. How: This joins them with each state attribute the element carries, such as aria-current.
 			const kinNumArr = kinNumMap.get( kinSigStr ) || []; // What: Kind Number Array. Why: The kind's sample grows up to its limit. How: This reads the kind's marks so far, or starts them.
 
 
@@ -1483,10 +1486,11 @@ async function parMovFun ( curPagObj : Page ) : Promise< void > {
  * @summary
  * Scrolls an element into view and reports whether the pointer can reach it
  * there: true when the topmost element at the center of its box is the
- * element itself, something inside it, or the label holding it, and false
- * when something else covers it, such as a bar over the scrolled content. A
- * control that still waits above the screen, the skip link, counts as
- * reachable, since it's focused before it's hovered.
+ * element itself or something inside it, and false when something else covers
+ * it, such as a bar over the scrolled content. A radio or checkbox inside a
+ * label is judged by its label's box instead. A control that still waits
+ * above the screen, the skip link, counts as reachable, since it's focused
+ * before it's hovered.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1504,11 +1508,14 @@ async function parMovFun ( curPagObj : Page ) : Promise< void > {
 async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boolean > {
 
 
-	await hanCurObj.evaluate( ( hanCurEle ) => hanCurEle.scrollIntoView( { block : 'center', inline : 'center' } ) ); // What: Element Scroll Call. Why: An element has to be on screen to hover or press. How: This scrolls it to the middle of its scrollers, clear of a bar at either edge.
+	const boxHanObj = ( await hanCurObj.evaluateHandle( ( hanCurEle ) => ( hanCurEle.matches( 'input[type="radio"], input[type="checkbox"]' ) && hanCurEle.closest( 'label' ) ) || hanCurEle ) ).asElement()!; // What: Box Handle Object. Why: A radio or checkbox inside a label is drawn, scrolled to, and pointed at through its label. How: This takes the label holding one, or the element itself. // What: Non-Null Note. Why: The page function always returns an element. How: The element or its label is an element, so asElement can't be null.
+
+
+	await boxHanObj.evaluate( ( boxCurEle ) => boxCurEle.scrollIntoView( { block : 'center', inline : 'center' } ) ); // What: Element Scroll Call. Why: An element has to be on screen to hover or press. How: This scrolls it to the middle of its scrollers, clear of a bar at either edge.
 
 
 
-	return hanCurObj.evaluate( ( hanCurEle ) => { // What: Hit Check Return. Why: Only the page knows what sits topmost at a point. How: This compares the element at the box's center with the element.
+	return boxHanObj.evaluate( ( hanCurEle ) => { // What: Hit Check Return. Why: Only the page knows what sits topmost at a point. How: This compares the element at the box's center with the element.
 
 
 		const hanRecObj = hanCurEle.getBoundingClientRect();                                                                       // What: Handle Rect Object. Why: The hit is tested at the box's center. How: This reads the box.
@@ -1519,7 +1526,7 @@ async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boo
 
 
 
-		return !!hitCurEle && ( hanCurEle.contains( hitCurEle ) || hitCurEle === hanCurEle.closest( 'label' ) ); // What: Hit Verdict Return. Why: A covered element can't be hovered. How: This is true when the topmost element is the element, inside it, or its label.
+		return !!hitCurEle && hanCurEle.contains( hitCurEle ); // What: Hit Verdict Return. Why: A covered element can't be hovered. How: This is true when the topmost element is the box's element or inside it.
 
 
 	} );
