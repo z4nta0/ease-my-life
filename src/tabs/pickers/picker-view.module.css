@@ -1234,6 +1234,13 @@
 
 
 }
+.pooSenSpa[data-send-return-active] { /* What: Returned Pool Send Span. Why: The stand-in that takes over from the sent check should ease in rather than replace it at once. How: This fades it in as it mounts, up to its own dimmed strength. */
+
+
+	animation : pooSenSpaReturnFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
 .pooSenBut--tour { /* What: Pool Send Button Tour. Why: App Features' manual-pick tour points at the "Send to Today" button inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
 
 
@@ -1280,6 +1287,27 @@
 
 		animation     : none;
 		outline-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+	}
+	.pooSenSpa[data-send-return-active] { /* What: Still Returned Pool Send Span. Why: The stand-in should simply show. How: This turns the fade off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+@keyframes pooSenSpaReturnFadeIn { /* What: Pool Send Span Return Fade In Keyframes. Why: The shared fades end at full strength, which would jump back to the stand-in's dimmed one. How: This fades it from clear to whatever opacity it has. */
+
+
+	from {
+
+
+		opacity : 0;
 
 
 	}

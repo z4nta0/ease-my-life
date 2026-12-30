@@ -356,6 +356,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of the store. How: This holds the ID currently playing that removal animation; the row's own onAnimationEnd handler below both clears it and calls actions.delIteFun.
 	const [ senIdeStr, setSenIdeStr ] = React.useState< string | null >( null ); // What: Sent Identifier String And Setter. Why: A pool item just sent to Today via its own per-row button needs a brief checkmark confirmation on that exact row. How: This holds the ID currently showing that confirmation, cleared 1,400ms later by senIteFun.
+	const [ senHisSet, setSenHisSet ] = React.useState< Set< string > >( () => new Set() ); // What: Sent History Set And Setter. Why: The stand-in that takes over from a sent check should ease in, unlike one there from the start. How: This holds the ID of every item sent from a row since the view mounted.
 
 
 
@@ -448,6 +449,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		annStaFun( 'Added to Today.' ); // What: Row Added Announce Call. Why: A screen-reader user needs to hear that the send worked, since focus moves off the sent button. How: This announces a fixed confirmation.
 
 		setSenIdeStr( iteIdeStr ); // What: Sent Row Flag Call. Why: The exact row just sent needs its own brief confirmation state. How: This writes iteIdeStr into senIdeStr.
+
+		setSenHisSet( ( preHisSet ) => new Set( preHisSet ).add( iteIdeStr ) ); // What: Sent History Add Call. Why: This row's stand-in should ease in once the check gives way to it. How: This adds iteIdeStr to senHisSet.
 
 		setTimeout( () => setSenIdeStr( ( preIdeStr ) => ( preIdeStr === iteIdeStr ? null : preIdeStr ) ), 1400 ); // What: Sent Row Clear Timeout. Why: The confirmation must not linger forever, but also must not clear a different row's own more recent confirmation. How: This clears senIdeStr 1,400ms later, only if it still matches this exact item.
 
@@ -1651,6 +1654,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													className={ cssModObj.pooSenSpa }
 
 													data-action-disabled-active // What: Action Disabled Active Attribute. Why: An item already on Today can't be sent again, so the tip standing in for "Send to Today" always looks unavailable. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
+													data-send-return-active={ senHisSet.has( curIteObj.id ) || undefined } // What: Send Return Active Attribute. Why: A stand-in taking over from the sent check should ease in rather than replace it at once. How: This sets the presence-only attribute for an item sent from its row, which InfTipCom forwards to its trigger.
 
 													labTexStr='This item is already included in the Today tab.'
 												>{ /* What: Info Tip Component. Why: An item already on Today can't be sent again, and the user should know why the button is inert. How: This wraps the calendar glyph with an explanatory tooltip instead of a real button. */ }
