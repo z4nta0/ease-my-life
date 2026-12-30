@@ -50,7 +50,7 @@ import { test          } from '@playwright/test';          // What: Test. Why: E
 const ALO_HOS_ARR = [ // What: Allowed Host Array. Why: The only other origins the app talks to are Firebase's and reCAPTCHA's, for the optional paid sync. How: Each entry is one host the policy may name over HTTPS.
 
 
-	'apis.google.com',                         // What: Google API Loader Host. Why: Google sign-in's frame loads its script loader from here. How: This allows it in script-src.
+	'apis.google.com',                         // What: Google API Loader Host. Why: Google sign-in's frame loads its script loader from here, and the loader sends a usage ping back. How: This allows it in script-src, and the ping's one path in connect-src.
 	'content-firebaseappcheck.googleapis.com', // What: App Check Host. Why: App Check trades its reCAPTCHA proof for a token here. How: This allows it in connect-src.
 	`${ LIV_PRO_STR }.firebaseapp.com`,        // What: Authentication Domain Host. Why: The project's own auth domain runs Google sign-in's hidden frame. How: This allows it in frame-src.
 	'firestore.googleapis.com',                // What: Firestore Host. Why: The cloud copy lives in Firestore. How: This allows it in connect-src.

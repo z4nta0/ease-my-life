@@ -14,12 +14,13 @@
 # runs, for the optional paid sync. That lets the Content-Security-Policy stay
 # strict, naming each address rather than allowing broad ones: Firestore, which
 # holds the cloud copy, the two auth services that sign in and renew tokens,
-# App Check's token exchange, and reCAPTCHA's own requests (connect-src), the
-# project's own auth domain, whose hidden frame runs Google sign-in's pop-up,
-# and reCAPTCHA's frames (frame-src), and Google's API loader that the sign-in
-# frame needs, plus reCAPTCHA's scripts (script-src). The reCAPTCHA addresses
-# are the ones Google's reCAPTCHA FAQ lists for a CSP. None of it loads unless
-# someone uses an account.
+# App Check's token exchange, reCAPTCHA's own requests, and the usage ping
+# Google's API loader sends (connect-src), the project's own auth domain,
+# whose hidden frame runs Google sign-in's pop-up, and reCAPTCHA's frames
+# (frame-src), and Google's API loader that the sign-in frame needs, plus
+# reCAPTCHA's scripts (script-src). The reCAPTCHA addresses are the ones
+# Google's reCAPTCHA FAQ lists for a CSP. None of it loads unless someone uses
+# an account.
 #
 # font-src, img-src, and manifest-src fall back to default-src 'self' and need
 # no lines of their own, and worker-src falls back to script-src, which allows
@@ -55,7 +56,7 @@
 
 # What: Security Headers Rule. Why: Every response should refuse framing, sniffing, plain HTTP, unused browser features, and anything loaded from an origin the policy doesn't name. How: This applies the Content-Security-Policy, the permissions and referrer policies, HSTS, a nosniff content type, and a deny on framing to every path.
 /*
-	Content-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self' https://content-firebaseappcheck.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com/recaptcha/; form-action 'self'; frame-ancestors 'none'; frame-src https://ease-my-life-4ce18.firebaseapp.com https://recaptcha.google.com/recaptcha/ https://www.google.com/recaptcha/; object-src 'none'; script-src 'self' https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'
+	Content-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self' https://apis.google.com/js/gen_204 https://content-firebaseappcheck.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com/recaptcha/; form-action 'self'; frame-ancestors 'none'; frame-src https://ease-my-life-4ce18.firebaseapp.com https://recaptcha.google.com/recaptcha/ https://www.google.com/recaptcha/; object-src 'none'; script-src 'self' https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'
 	Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
 	Referrer-Policy: same-origin
 	Strict-Transport-Security: max-age=63072000; includeSubDomains
