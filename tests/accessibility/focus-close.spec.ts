@@ -20,7 +20,6 @@ import { opeCasFun   } from '../support/app.ts';                       // What: 
 import { opeConFun   } from '../support/app.ts';                       // What: Open Conditional Function. Why: The boost check boots its own state, then works inside the Conditionals card. How: This opens the card.
 import { opeFixFun   } from '../support/app.ts';                       // What: Open Fixture Function. Why: The Today and help checks need the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts';                    // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
-import { opeResFun   } from '../support/states.ts';                    // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
 import { opeStaFun   } from '../support/states.ts';                    // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
 import { opeTabFun   } from '../support/app.ts';                       // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun   } from '../support/app.ts';                       // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
@@ -1249,18 +1248,26 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 
 
-test( 'cancelling the reset confirm hands focus back to "Reset"', async ( { page : curPagObj } ) => { // What: Reset Cancel Focus Test. Why: The confirm pair's "Cancel" goes away on press, so focus has to land on the row's own "Reset" button. How: This opens the pair and presses "Cancel", then checks focus.
+test( 'the reset confirm takes focus on its "Reset" and "Cancel" hands it back', async ( { page : curPagObj } ) => { // What: Reset Cancel Focus Test. Why: Opening the pair swaps away the focused "Reset", and "Cancel" goes away on press, so focus has to be handed on both times. How: This opens the pair from the keyboard, checks its "Reset" holds focus, presses "Cancel", then checks the row's "Reset" holds it.
 
 
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The reset row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
-	await opeResFun( curPagObj ); // What: Reset Confirm Open Call. Why: The pair holds the "Cancel" button. How: This presses "Reset" and waits for the pair.
 
+	const resButLoc = curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ); // What: Reset Button Locator. Why: The row's "Reset" and the pair's "Reset" share a name, and only one shows at a time. How: This finds whichever is drawn.
+
+
+	await resButLoc.focus();                   // What: Reset Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Reset Press Call. Why: The pair opens from the button. How: This presses Enter on it.
+
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ) ).toBeVisible(); // What: Pair Assertion. Why: The focus check needs the pair drawn. How: This checks its "Cancel" shows.
+	await expect( resButLoc ).toBeFocused();                                                                                                           // What: Confirm Focus Assertion. Why: Focus must move onto the pair's own "Reset". How: This checks it holds focus.
 
 
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Reset Cancel Click Call. Why: This is the cancel under test. How: This presses the pair's "Cancel".
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ) ).toBeFocused(); // What: Reset Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Reset" button holds focus.
+	await expect( resButLoc ).toBeFocused(); // What: Reset Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Reset" button holds focus.
 
 
 } );
