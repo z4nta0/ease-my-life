@@ -839,7 +839,21 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-			if ( opeIdeStr != null ) { setOpeIdeStr( null ); return; } // What: Close Tip Guard. Why: Backing out of an open tip should not also leave help mode altogether. How: This closes just the open tip and stops, once one is actually open.
+			if ( opeIdeStr != null ) { // What: Close Tip Guard. Why: Backing out of an open tip should not also leave help mode altogether. How: This closes just the open tip and stops, once one is actually open.
+
+
+				if ( document.activeElement?.closest( '[data-element-name-hook~="helTipDiv"]' ) ) document.querySelector< HTMLElement >( '[data-badge-open-active]' )?.focus( { preventScroll : true } ); // What: Tip Focus Handoff Guard. Why: A scrolling tip can hold focus, and closing it would drop focus to the page. How: This focuses the open tip's badge first when focus sits inside the tip.
+
+
+
+				setOpeIdeStr( null ); // What: Tip Close Call. Why: Escape backs out of the open tip. How: This clears opeIdeStr back to null.
+
+
+
+				return; // What: Tip Closed Return. Why: Help mode stays on after this Escape. How: This stops before the exit below.
+
+
+			}
 
 
 

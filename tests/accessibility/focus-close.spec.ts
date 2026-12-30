@@ -1096,6 +1096,43 @@ test( 'leaving help mode with Escape hands focus from a badge to the help toggle
 
 
 
+test( 'closing a scrolling help tip from inside it with Escape hands focus to its badge', async ( { browserName : broNamStr, page : curPagObj } ) => { // What: Tip Escape Focus Test. Why: A scrolling tip can take focus, and closing it must not drop focus to the page. How: This opens the nav badge's tip in a short window, focuses its scrolling body, presses Escape, and checks the badge holds focus.
+
+
+	test.skip( broNamStr === 'webkit', "WebKit gives a scrolling box no focus, so focus can't sit inside the tip." ); // What: WebKit Skip. Why: The state under test can't happen there. How: This skips the test in that engine with a message saying why.
+
+
+
+	await curPagObj.setViewportSize( { height : 420, width : 375 } ); // What: Short Viewport Call. Why: The tip only scrolls where its content outgrows the room. How: This makes the window phone sized and short.
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Today tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+
+
+	const badButLoc = curPagObj.locator( '[data-element-name-hook~="helBadBut"]' ).first();           // What: Badge Button Locator. Why: The nav's badge is drawn first. How: This finds the first badge.
+	const tipBodLoc = curPagObj.locator( '[data-element-name-hook~="helTipDiv"] > div[style*="overflow"]' ); // What: Tip Body Locator. Why: The tip's capped inner wrapper is what scrolls. How: This finds the child carrying the overflow style.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Open Call. Why: The badges show only in help mode. How: This turns it on.
+
+	await badButLoc.press( 'Enter' ); // What: Badge Press Call. Why: The badge opens its tip. How: This presses Enter on it.
+
+	await expect.poll( () => tipBodLoc.evaluate( ( bodCurEle ) => bodCurEle.scrollHeight > bodCurEle.clientHeight ) ).toBe( true ); // What: Scrolling Tip Assertion. Why: The test means something only where the tip scrolls. How: This waits for its content to outgrow its box.
+
+	await tipBodLoc.focus(); // What: Tip Focus Call. Why: A keyboard user scrolls the tip once it holds focus. How: This focuses its scrolling body.
+
+	await expect( tipBodLoc ).toBeFocused(); // What: Tip Focused Assertion. Why: Escape has to be pressed from inside the tip. How: This checks the body holds focus.
+
+	await curPagObj.keyboard.press( 'Escape' ); // What: Tip Close Call. Why: Escape closes the open tip. How: This presses Escape.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="helTipDiv"]' ) ).toHaveCount( 0 ); // What: Tip Closed Assertion. Why: The tip must be gone before focus is read. How: This checks it left.
+	await expect( badButLoc ).toBeFocused();                                                        // What: Badge Focus Assertion. Why: Focus must not fall to the page. How: This checks the tip's badge holds focus.
+
+
+} );
+
+
+
 test( 'cancelling a tutorial card hands focus to its undo check', async ( { page : curPagObj } ) => { // What: Tutorial Cancel Test. Why: The "Cancel tutorial" button leaves with its actions area once the card turns cancelled, and focus must not fall to the page. How: This opens the checklist, presses "Cancel tutorial" from the keyboard, and checks the same card's undo check holds focus.
 
 
