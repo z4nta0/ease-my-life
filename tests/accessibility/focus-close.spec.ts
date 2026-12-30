@@ -1690,6 +1690,75 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 
 
 
+test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back', async ( { page : curPagObj } ) => { // What: Tour End Focus Test. Why: The coach card unmounts with the pressed button, and focus must not fall to the page. How: This takes two tutorials from the keyboard, ends one with "Skip" and walks the other to "Done", and checks focus lands on the control that started it or the main area.
+
+
+	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The ! tells TypeScript it is set.
+
+
+	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
+
+
+
+	const staButLoc = curPagObj.getByRole( 'button', { name : /^Start the / } );                                 // What: Start Button Locator. Why: A card's start control opens its intro card. How: This finds them.
+	const diaLoc    = curPagObj.locator( '[data-element-name-hook~="intScrDiv"]' );                              // What: Dialog Locator. Why: The intro card is read by its hook. How: This finds it.
+	const coaLoc    = curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ); // What: Coach Locator. Why: The tour's buttons sit on the visible card. How: This leaves out the hidden measurer.
+	const focLoc    = curPagObj.locator( ':focus' );                                                             // What: Focused Locator. Why: Each end is checked by what holds focus. How: This finds the focused element.
+	const touActLoc = curPagObj.locator( 'body[data-tour-active]' );                                             // What: Tour Active Locator. Why: The body carries this mark while a tour runs. How: This finds it.
+
+
+	// #region Skip End
+
+	await staButLoc.first().press( 'Enter' ); // What: First Start Call. Why: A keyboard user opens a tutorial. How: This presses Enter on the first card.
+
+	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: First Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
+
+	await coaLoc.getByRole( 'button', { exact : true, name : 'Skip' } ).press( 'Enter' ); // What: Coach Skip Call. Why: A keyboard user ends the tour early. How: This presses Enter on "Skip".
+
+	await expect( touActLoc ).toHaveCount( 0 ); // What: Tour Over Assertion. Why: The focus check only means something once the tour is over. How: This waits for the body's tour mark to leave.
+
+	await expect( focLoc ).toHaveAttribute( 'data-element-name-hook', /carCheBut|appConMai/ ); // What: Skip Focus Assertion. Why: Focus must not fall to the page. How: This checks the start control or the main area holds it.
+
+	// #endregion Skip End
+
+
+
+	// #region Done End
+
+	await curPagObj.getByRole( 'button', { name : /^Start the .*Stats/ } ).press( 'Enter' ); // What: Second Start Call. Why: The Stats page tour's steps all advance from the keyboard. How: This presses Enter on its card.
+
+	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: Second Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
+
+
+	await expect( coaLoc ).toHaveCount( 1 ); // What: Tour Started Assertion. Why: The walk's end check would pass before the tour starts. How: This waits for the coach card.
+
+
+	const nexButLoc = coaLoc.getByRole( 'button', { name : /^(Next ›|Done)$/ } ); // What: Next Button Locator. Why: A step advances by its primary button. How: This finds it by label.
+
+
+	await expect( async () => { // What: Done Walk Assertion. Why: "Done" sits on the tour's last step, reached one step at a time. How: This advances from the keyboard until the card is gone, retrying while a step settles.
+
+
+		if ( await nexButLoc.count() && await nexButLoc.isEnabled() ) await nexButLoc.press( 'Enter', { timeout : 1000 } ); // What: Next Press Guard. Why: An enabled primary button moves the tour on. How: This presses Enter on it.
+
+		else await curPagObj.locator( '[data-tab-button-key="stats"]' ).press( 'Enter', { timeout : 1000 } ); // What: Tab Press Branch. Why: The first step waits for the Stats tab itself. How: This presses Enter on it.
+
+
+
+		await expect( touActLoc ).toHaveCount( 0, { timeout : 1000 } ); // What: Tour Over Check. Why: The card also hides between steps, so only the body's tour mark tells the walk has ended. How: This fails the try until the mark leaves.
+
+
+	} ).toPass( { timeout : 60000 } );
+
+	await expect( focLoc ).toHaveAttribute( 'data-element-name-hook', /carCheBut|appConMai/ ); // What: Done Focus Assertion. Why: Focus must not fall to the page. How: This checks the start control or the main area holds it.
+
+	// #endregion Done End
+
+
+} );
+
+
+
 test( "a header's page link and logo hand focus to the new tab", async ( { page : curPagObj } ) => { // What: Header Switch Focus Test. Why: The pressed button unmounts with its tab, and focus must not fall to the page. How: This presses the Settings header's "Data page" link and then the logo from the keyboard, and checks the main area holds focus after each.
 
 

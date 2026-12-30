@@ -7,15 +7,17 @@ import cssModObj from './tour-runner.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: This is the UI library GuiTouCom and its supporting helpers are built on. How: This is used directly (React.useState, for one) throughout, instead of importing individual named hooks.
 
 
-import { createPortal } from 'react-dom';             // What: Create Portal. Why: The dim layer, spotlight, and coach card must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with GuiTouCom's own JSX and document.body inside the porBodFun helper below.
-import { durMilFun    } from '../utils/rhythm.ts';    // What: Duration Millisecond Function. Why: The overlay copy left behind at a tour's end needs a removal fallback that outlasts its leave animation. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { emlTouObj    } from '../state/tour-bus.ts';  // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below and never read synchronously here.
-import { finTarFun    } from '../ui/target-rects.ts'; // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
-import { InfTipCom    } from '../ui/info-tip.tsx';    // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
-import { rhyPixFun    } from '../utils/rhythm.ts';    // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
-import { scrBehFun    } from '../utils/motion.ts';    // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for the behavior of each scroll scrMovFun makes.
-import { uniRecFun    } from '../ui/target-rects.ts'; // What: Union Rect Function. Why: A step's highlight and coach placement are measured against the one box enclosing every target, each clipped against its scrollable rows first. How: This is called with the step's matched elements.
-import { useEmlTouFun } from '../state/tour-bus.ts';  // What: Use Ease-My-Life Tour Function. Why: GuiTouCom needs to know whether a drag gesture is in progress elsewhere in the app, so it can hide its own coach card during one. How: This is called once to subscribe to the shared tour bus and read its own draActBoo field.
+import { createPortal } from 'react-dom';              // What: Create Portal. Why: The dim layer, spotlight, and coach card must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with GuiTouCom's own JSX and document.body inside the porBodFun helper below.
+import { durMilFun    } from '../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: The overlay copy left behind at a tour's end needs a removal fallback that outlasts its leave animation. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { emlTouObj    } from '../state/tour-bus.ts';   // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below and never read synchronously here.
+import { finTarFun    } from '../ui/target-rects.ts';  // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
+import { firTarFun    } from '../ui/focus-handoff.ts'; // What: First Target Function. Why: An ended tour's focus has a first choice and a fallback. How: This builds the lookup.
+import { InfTipCom    } from '../ui/info-tip.tsx';     // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
+import { latFocFun    } from '../ui/focus-handoff.ts'; // What: Later Focus Function. Why: The coach card unmounts with the tour, so no hook of its own is left to move focus. How: This is called once the tour ends.
+import { rhyPixFun    } from '../utils/rhythm.ts';     // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
+import { scrBehFun    } from '../utils/motion.ts';     // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for the behavior of each scroll scrMovFun makes.
+import { uniRecFun    } from '../ui/target-rects.ts';  // What: Union Rect Function. Why: A step's highlight and coach placement are measured against the one box enclosing every target, each clipped against its scrollable rows first. How: This is called with the step's matched elements.
+import { useEmlTouFun } from '../state/tour-bus.ts';   // What: Use Ease-My-Life Tour Function. Why: GuiTouCom needs to know whether a drag gesture is in progress elsewhere in the app, so it can hide its own coach card during one. How: This is called once to subscribe to the shared tour bus and read its own draActBoo field.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The tour records its progress through the store's actions. How: This types GtcProTyp's actStoObj.
@@ -157,6 +159,57 @@ const arrHorFun = ( curRecObj : { left : number, width : number }, coaLefNum : n
 const coaWidFun = ( vieWidNum : number ) : number => Math.min( rhyPixFun( 'p10' ) + ( rhyPixFun( 'bas' ) + rhyPixFun( 'm12' ) ) * 2, vieWidNum - rhyPixFun( 'm01' ) * 2 ); // What: Coach Width Function. Why: The coach card should fit its body text like help mode's tip, without outgrowing a narrow viewport. How: This takes the smaller of the text width plus padding and borders, and the viewport less its edge margins. // Vertical Rhythm Base Plus 10 ~= 242.522px, Vertical Rhythm Base ~= 14.572px, Vertical Rhythm Base Minus 12 ~= 0.499px, Vertical Rhythm Base Minus 1 = 11px
 
 // #endregion coaWidFun
+
+
+
+// #region endFocFun
+
+/**
+ * endFocFun = End Focus Function
+ *
+ * @summary
+ * Hands focus on once a tour ends, since its coach card goes away with the
+ * focused button inside it. Focus goes to the control that started the tour
+ * while that control is still on the page, drawn, and enabled, and otherwise
+ * to the open tab's main area. It only moves focus from the page itself, and
+ * it clears the recorded control from the tour bus.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * endFocFun() // => void
+ * ```
+ *
+*/
+
+const endFocFun = () : void => { // What: End Focus Function. Why: Focus must not fall to the page as a tour ends. How: This asks for focus on the starting control, else the main area.
+
+
+	const opeCurEle = emlTouObj.get().staOpeEle; // What: Opener Current Element. Why: The control that started the tour is the first choice. How: This reads it from the tour bus.
+
+
+	emlTouObj.set( { staOpeEle : null } ); // What: Start Opener Clear. Why: A later tour with no intro card must not inherit this one's control. How: This empties the bus field.
+
+
+
+	latFocFun( firTarFun( // What: Focus Request Call. Why: The coach card is still in the page during this call. How: This retries for up to 600ms until a candidate can take focus.
+
+
+		() => opeCurEle?.isConnected && opeCurEle.getClientRects().length > 0 ? opeCurEle : null, // What: Opener Lookup. Why: A control that left the page or is hidden can't take focus. How: This returns it while it is drawn.
+		() => document.querySelector< HTMLElement >( '[data-element-name-hook~="appConMai"]' )    // What: Main Lookup. Why: The open tab is the fallback. How: This finds the main area.
+
+
+	), 600 );
+
+
+};
+
+// #endregion endFocFun
 
 
 
@@ -1559,7 +1612,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * persisted activeTour checkpoint, calls the caller's own onFinTouFun,
 	 * then lands back on a pristine, top-scrolled Today through todTopFun, so
 	 * a caller's last step never needs to also be sttBoo just to stick the
-	 * landing.
+	 * landing, and hands focus on through endFocFun.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1583,6 +1636,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 		todTopFun( actIdeStr, selTabFun ); // What: Today Landing. Why: A finished tour should always end on a pristine Today, regardless of which tab/scroll position its last step left things in. How: This calls the shared todTopFun helper with the current actIdeStr tab and selTabFun.
 
+		endFocFun(); // What: End Focus Call. Why: The pressed "Done" goes away with the card. How: This hands focus on.
+
 
 	}, [ actIdeStr, actStoObj, onFinTouFun, selTabFun ] ); // What: Callback Dependency Array. Why: This callback must re-close over a fresh onFinTouFun whenever the prop itself changes, and over fresh actIdeStr/selTabFun so the landing logic always targets the current tab state. How: actStoObj clears the checkpoint and never changes identity, onFinTouFun is the completion hook being called, actIdeStr is read to decide whether a tab switch is needed, and selTabFun is the function that performs it.
 
@@ -1601,7 +1656,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * steObjArr. It clears the persisted activeTour checkpoint, calls the
 	 * caller's own onSkiTouFun (or onFinTouFun when onSkiTouFun was omitted)
 	 * with the click-guard suppressed so that callback's own synthetic clicks
-	 * go through, then lands back on a pristine Today through todTopFun.
+	 * go through, then lands back on a pristine Today through todTopFun and
+	 * hands focus on through endFocFun.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1632,6 +1688,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 		todTopFun( actIdeStr, selTabFun ); // What: Today Landing. Why: A skipped tour should always end on a pristine Today too, same as a finished one. How: This calls the shared todTopFun helper with the current actIdeStr tab and selTabFun.
+
+		endFocFun(); // What: End Focus Call. Why: The pressed "Skip" goes away with the card. How: This hands focus on.
 
 
 	};

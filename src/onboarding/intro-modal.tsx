@@ -8,6 +8,7 @@ import React     from 'react';                    // What: React. Why: This is t
 
 
 import { createPortal } from 'react-dom';              // What: Create Portal. Why: The modal must render into <body> so it lays over the whole app instead of being clipped by an ancestor's own overflow/stacking context. How: This is called with the modal's own JSX and document.body inside IntModCom's return.
+import { emlTouObj    } from '../state/tour-bus.ts';   // What: Ease-My-Life Tour Object. Why: A started tour has to learn which control opened its card. How: This is written when the primary button is pressed.
 import { firTarFun    } from '../ui/focus-handoff.ts'; // What: First Target Function. Why: A skipped card's focus has a first choice and fallbacks. How: This builds the opener lookup.
 import { latFocFun    } from '../ui/focus-handoff.ts'; // What: Later Focus Function. Why: The modal unmounts on a choice, so no hook of its own is left to move focus. How: This is called after each button's handler.
 import { redMotFun    } from '../utils/motion.ts';     // What: Reduced Motion Function. Why: A user who prefers reduced motion should not see the card's own slide-in entrance animation. How: This is called below to decide whether the rise entrance modifier class is applied.
@@ -225,7 +226,17 @@ function IntModCom ( { begLabStr = 'Get started', focMaiBoo = false, icoTopEle, 
 
 						className={` ${ cssModObj.intActBut }   ${ cssModObj.intActButPrimary } `}
 
-						onClick={ staLeaFun( () => { onBegTouFun(); latFocFun( coaTarFun, 3000 ); } ) } // What: On Click. Why: Every intro card button unmounts the card, so focus moves into the tour it starts. How: This starts the leave, then runs onBegTouFun and waits for the coach card.
+						onClick={ staLeaFun( () => { // What: On Click. Why: Every intro card button unmounts the card, so focus moves into the tour it starts, and the tour's end needs to know which control opened it. How: This starts the leave, then records the opener, runs onBegTouFun, and waits for the coach card.
+
+
+							emlTouObj.set( { staOpeEle : opeCurEle } ); // What: Start Opener Publish. Why: The tour outlives this card. How: This puts the opener on the tour bus.
+
+							onBegTouFun(); // What: Begin Tour Call. Why: The press starts the tour. How: This calls onBegTouFun.
+
+							latFocFun( coaTarFun, 3000 ); // What: Coach Focus Call. Why: The pressed button unmounts with the card. How: This waits for the coach card and focuses it.
+
+
+						} ) }
 					>{ begLabStr }</button>{ /* What: Intro Action Button Element. Why: This is the tour's own main call to action, styled as the primary button. How: This is focused on mount via priButRef and calls onBegTouFun once the leave ends after a click, then moves focus into the tour. */ }
 
 					<button
