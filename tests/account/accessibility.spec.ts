@@ -17,6 +17,7 @@ import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch 
 import { reaFixFun   } from '../support/fixture.ts';       // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
 import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The Account screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
+import { selTabFun   } from '../support/app.ts';           // What: Select Tab Function. Why: The Account section is opened before a sign-in that keeps it mounted. How: This switches to a tab.
 import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
 import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: The signed-in screens are reached by signing in. How: This signs a device in with an emailed link.
 import { synWaiFun   } from '../support/account.ts';       // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
@@ -140,6 +141,61 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 
 
+// #region setChoFun
+
+/**
+ * setChoFun = Set Choice Function
+ *
+ * @summary
+ * Prepares a sign-in that stops at the first-sync choice: creates a paid
+ * account whose cloud copy already exists, loads the real-data backup on the
+ * device, and opens the app, still signed out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that resolves with the account's email address.
+ *
+ * @example
+ * ```ts
+ * await setChoFun(curPagObj) // => 'a11y-choice@example.com'
+ * ```
+ *
+*/
+
+async function setChoFun ( curPagObj : Page ) : Promise< string > {
+
+
+	const emaAdrStr = uniEmaFun( 'a11y-choice' );   // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
+	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
+
+
+	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
+
+
+		method : 'PATCH', // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
+
+		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
+
+
+	} );
+
+	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: The device has data of its own. How: This writes the backup.
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The app boots on the backup. How: This opens it.
+
+
+
+	return emaAdrStr; // What: Email Address Return. Why: The caller signs in with it. How: This hands it back.
+
+
+}
+
+// #endregion setChoFun
+
+
+
 // #region opeChoFun
 
 /**
@@ -166,23 +222,8 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 async function opeChoFun ( curPagObj : Page ) : Promise< void > {
 
 
-	const emaAdrStr = uniEmaFun( 'a11y-choice' );   // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
-	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
+	const emaAdrStr = await setChoFun( curPagObj ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
 
-
-	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
-
-
-		method : 'PATCH', // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
-
-		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
-
-
-	} );
-
-	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: The device has data of its own. How: This writes the backup.
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The app boots on the backup. How: This opens it.
 
 	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
 
@@ -301,6 +342,35 @@ test( 'the first-sync choice hands focus on and announces the result', async ( {
 
 	await expect( curPagObj.locator( '.livRegDiv' ), 'the first sync’s result is announced' ).toHaveText( /^Synced at / ); // What: Result Announcement Assertion. Why: The choice starts a sync whose result a screen reader user has to hear. How: This checks the live region holds the synced sentence.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
+
+
+} );
+
+
+
+test( 'the first-sync choice announces its question when it appears', async ( { page : curPagObj } ) => { // What: Choice Question Test. Why: Sync waits on this answer, which a screen reader user has to hear. How: This signs in by pasting the link, so the Account section stays mounted, and checks the live region holds the question.
+
+
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+
+
+	const emaAdrStr = await setChoFun( curPagObj ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
+
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Open Call. Why: The Account section has to be mounted before the sign-in. How: This opens the Settings tab.
+
+	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The paste field takes the emailed link. How: This requests a link and reads it back.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).fill( new URL( linAdrStr, curPagObj.url() ).href ); // What: Link Paste Call. Why: Pasting signs in without a reload. How: This types the full link.
+
+	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).press( 'Enter' ); // What: Paste Submit Call. Why: The form finishes the sign-in. How: This presses Enter.
+
+	await expect( curPagObj.locator( '.livRegDiv' ), 'the choice’s question is announced' ).toHaveText( 'Which data should this account keep?', { timeout : 30000 } ); // What: Question Announcement Assertion. Why: The sign-in and the first sync both have to finish first. How: This checks the live region holds the question.
 
 
 

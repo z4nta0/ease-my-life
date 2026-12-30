@@ -434,6 +434,33 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
+	// #region Choice Question Announcement
+
+	const preStaRef = React.useRef( accSynObj.synStaStr ); // What: Previous Status Reference. Why: The question is announced only when the choice row appears, not when the section mounts with it showing. How: This holds the sync status the last run saw.
+
+
+	React.useEffect( () => { // What: Choice Question Effect. Why: A sign-in or first sync that stops to ask which data to keep would otherwise leave a screen reader user hearing only "Signed in.". How: This announces the choice row's question once the status turns to `choose`.
+
+
+		const preStaStr = preStaRef.current; // What: Previous Status String. Why: A run with the row already showing isn't an arrival. How: This reads the reference before it is updated.
+
+
+		preStaRef.current = accSynObj.synStaStr; // What: Previous Status Update. Why: The next run needs this run's status. How: This stores it.
+
+
+		if ( accSynObj.synStaStr !== 'choose' || preStaStr === 'choose' ) return; // What: No Arrival Guard. Why: Only the row's arrival is news. How: This returns unless the status just turned to `choose`.
+
+
+
+		annStaFun( 'Which data should this account keep?' ); // What: Question Announce Call. Why: Sync waits on this answer. How: This announces the row's own question.
+
+
+	}, [ accSynObj.synStaStr ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the sync status changes. How: synStaStr is the value it compares.
+
+	// #endregion Choice Question Announcement
+
+
+
 	// #region Button Result Handoff
 
 	const buyButRef = React.useRef< HTMLButtonElement | null >( null );                                 // What: Buy Button Reference. Why: "Unlock sync" must get focus back once it re-enables. How: This is attached to that button.
