@@ -1874,6 +1874,28 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		}
 
 
+	},
+
+	{ // What: Stats Reminders Phone State. Why: The "Reminders" scope holds a paged breakdown, whose pager arrows no other state draws. How: This opens Stats at 375px and presses the "Reminders" scope tab.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'stats-reminders-phone',
+		tabStr : 'stats',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Stats Reminders Action Function. Why: The pager only shows under the "Reminders" scope. How: This presses that scope tab and waits for the pager.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="scoTabBut"]' ).filter( { hasText : 'Reminders' } ).click(); // What: Reminders Scope Click. Why: Pressing the tab narrows the page to reminders. How: This presses the one carrying that word.
+
+			await curPagObj.getByRole( 'button', { name : 'Next page' } ).first().waitFor(); // What: Pager Wait. Why: The checks read the page once the breakdown pages. How: This waits for the "Next page" arrow.
+
+
+		}
+
+
 	}
 
 
