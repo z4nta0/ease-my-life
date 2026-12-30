@@ -7,18 +7,19 @@ import cssModObj from './day-log.module.css'; // What: CSS Module Object. Why: T
 import React     from 'react';                // What: React. Why: This is the UI library every component in this file is built on. How: This is used directly (React.useState, for one) throughout, instead of importing individual named hooks.
 
 
-import { CAD_NAM_OBJ } from '../../core/cadence.ts';      // What: Cadence Namespace Object. Why: An ease-mode item's subline needs CAD_NAM_OBJ.uniWorFun to phrase its range in the picker's own cadence unit (days/weeks/months/years) instead of always "days". How: This is called once inside iteSubFun below.
-import { ColDisCom   } from '../../ui/collapse.tsx';      // What: Collapse Disclosure Component. Why: PicBloCom's own item table only needs to exist in the DOM while its block is actually expanded. How: This wraps that table, driven by PicBloCom's own open/closed state.
-import { CON_NAM_OBJ } from '../../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The conditional rows and the picker suppression check read the conditionals engine's own helpers, such as the mode check, and the odds labels fall back to its shared default odds. How: This calls CON_NAM_OBJ helpers (modValFun, for one) and reads DEF_ODD_NUM.
-import { dayGapFun   } from '../../utils/date.ts';        // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
-import { InfTipCom   } from '../../ui/info-tip.tsx';      // What: Info Tip Component. Why: The item, conditional, reminder, and mode labels in this file can truncate and need the shared reveal-on-truncation tooltip. How: This wraps those labels in the panel components below.
-import { isoDayFun   } from '../../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
-import { isoMidFun   } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
-import { midDatFun   } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
-import { parDatFun   } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
-import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file converts a drift band to days against the shared full-charge ceiling, a conditional's own range falls back to the pickers' default band, and a picker with no group falls under the shared name for ungrouped pickers. How: This calls the pickers' drift-to-day conversion and reads their shared defaults, such as THR_VAL_NUM.
-import { SED_NAM_OBJ } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
-import { TAS_NAM_OBJ } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the check for which tasks are due today. How: These are called in RemLogCom below.
+import { CAD_NAM_OBJ  } from '../../core/cadence.ts';      // What: Cadence Namespace Object. Why: An ease-mode item's subline needs CAD_NAM_OBJ.uniWorFun to phrase its range in the picker's own cadence unit (days/weeks/months/years) instead of always "days". How: This is called once inside iteSubFun below.
+import { ColDisCom    } from '../../ui/collapse.tsx';      // What: Collapse Disclosure Component. Why: PicBloCom's own item table only needs to exist in the DOM while its block is actually expanded. How: This wraps that table, driven by PicBloCom's own open/closed state.
+import { CON_NAM_OBJ  } from '../../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The conditional rows and the picker suppression check read the conditionals engine's own helpers, such as the mode check, and the odds labels fall back to its shared default odds. How: This calls CON_NAM_OBJ helpers (modValFun, for one) and reads DEF_ODD_NUM.
+import { dayGapFun    } from '../../utils/date.ts';        // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
+import { InfTipCom    } from '../../ui/info-tip.tsx';      // What: Info Tip Component. Why: The item, conditional, reminder, and mode labels in this file can truncate and need the shared reveal-on-truncation tooltip. How: This wraps those labels in the panel components below.
+import { isoDayFun    } from '../../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
+import { isoMidFun    } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
+import { midDatFun    } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
+import { parDatFun    } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file converts a drift band to days against the shared full-charge ceiling, a conditional's own range falls back to the pickers' default band, and a picker with no group falls under the shared name for ungrouped pickers. How: This calls the pickers' drift-to-day conversion and reads their shared defaults, such as THR_VAL_NUM.
+import { SED_NAM_OBJ  } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
+import { TAS_NAM_OBJ  } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the check for which tasks are due today. How: These are called in RemLogCom below.
+import { useLeaMouFun } from '../../ui/leave-mount.ts';    // What: Use Leave Mount Function. Why: A status chip or done count that goes away fades out before it unmounts. How: This is called by StaIcoCom and DonChiCom to hold the chip through its leave.
 
 
 import type { ConRcdTyp } from '../../core/data-model.ts'; // What: Conditional Record Type. Why: The log describes each conditional gating a group. How: This types conSubFun's conRcdObj.
@@ -109,6 +110,10 @@ const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNu
 };
 
 // #endregion STA_TAB_OBJ
+
+
+
+const CHI_KEY_ARR : StaKeyTyp[] = [ 'auto', 'push', 'roll', 'skip', 'done' ]; // What: Chip Key Array. Why: A row's status chips read in this fixed order, and each keeps its own place so it can leave on its own. How: StaChiCom maps this into one StaIcoCom per key.
 
 // #endregion Constants
 
@@ -587,7 +592,7 @@ function useHasMouFun () : boolean {
 
 // #region Components
 
-type ApcProTyp = { arrClaStr : string, children : React.ReactNode, claNamStr : string, hasMouBoo : boolean, titStr? : string }; // What: Arrival-Span-Component Props Type. Why: A tile or chip that appears after its log has opened eases in, while the ones there from the start stay still. How: This types ArrSpaCom's props, named Apc since Asc already belongs to another component.
+type ApcProTyp = { arrClaStr : string, children : React.ReactNode, claNamStr : string, cloBoo? : boolean, hasMouBoo : boolean, onLeaEndFun? : ( aniEveObj : React.AnimationEvent ) => void, titStr? : string }; // What: Arrival-Span-Component Props Type. Why: A tile or chip that appears after its log has opened eases in, while the ones there from the start stay still. How: This types ArrSpaCom's props, named Apc since Asc already belongs to another component.
 
 // #region ArrSpaCom
 
@@ -596,17 +601,23 @@ type ApcProTyp = { arrClaStr : string, children : React.ReactNode, claNamStr : s
  *
  * @summary
  * A span that takes its arrival class only when it mounted after the log
- * around it had, so a status that turns up later fades in.
+ * around it had, so a status that turns up later fades in. While it is
+ * leaving it is marked so, and it reports the end of that animation.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.arrClaStr - Arrival Class String: The module class that plays
- *                          the arrival.
- * @param props.children  - Children: What the span holds.
- * @param props.claNamStr - Class Name String: The span's own classes.
- * @param props.hasMouBoo - Has Mounted Boolean: {@link useHasMouFun}
- * @param props.titStr    - Title String: The span's title text, omitted when
- *                          it has none.
+ * @param props.arrClaStr   - Arrival Class String: The module class that
+ *                            plays the arrival.
+ * @param props.children    - Children: What the span holds.
+ * @param props.claNamStr   - Class Name String: The span's own classes.
+ * @param props.cloBoo      - Closing Boolean: True while the span is leaving,
+ *                            omitted for a span that never leaves.
+ * @param props.hasMouBoo   - Has Mounted Boolean: {@link useHasMouFun}
+ * @param props.onLeaEndFun - On Leave End Function: Receives the span's
+ *                            animation end events, omitted for a span that
+ *                            never leaves.
+ * @param props.titStr      - Title String: The span's title text, omitted
+ *                            when it has none.
  *
  * @returns The span.
  *
@@ -617,7 +628,7 @@ type ApcProTyp = { arrClaStr : string, children : React.ReactNode, claNamStr : s
  *
 */
 
-function ArrSpaCom ( { arrClaStr, children, claNamStr, hasMouBoo, titStr } : ApcProTyp ) : React.JSX.Element {
+function ArrSpaCom ( { arrClaStr, children, claNamStr, cloBoo, hasMouBoo, onLeaEndFun, titStr } : ApcProTyp ) : React.JSX.Element {
 
 
 	const [ arrBoo ] = React.useState( hasMouBoo ); // What: Arrived Boolean. Why: Only the first look at the flag says whether this span arrived later. How: This keeps the value hasMouBoo had when the span mounted.
@@ -630,8 +641,12 @@ function ArrSpaCom ( { arrClaStr, children, claNamStr, hasMouBoo, titStr } : Apc
 		<span
 			className={ arrBoo ? ` ${ claNamStr }   ${ arrClaStr } ` : claNamStr }
 
+			data-chip-leave-active={ cloBoo || undefined } // What: Chip Leave Active Attribute. Why: A chip that is going away fades out. How: This sets the presence-only attribute while the leave plays.
+
 			title={ titStr }
-		>{ children }</span> // What: Arrival Span Element. Why: The chip or tile is the thing that fades in. How: This adds the arrival class when the span arrived after its log.
+
+			onAnimationEnd={ onLeaEndFun } // What: On Animation End. Why: A leaving chip unmounts once its fade out has ended. How: This hands the end event to the leave, when the span has one.
+		>{ children }</span> // What: Arrival Span Element. Why: The chip or tile is the thing that fades in and out. How: This adds the arrival class when the span arrived after its log.
 
 
 	);
@@ -726,6 +741,79 @@ function IcoSetCom ( { className, icoKeyStr, stoWidNum = 2 } : IecProTyp ) : Rea
 }
 
 // #endregion IcoSetCom
+
+
+
+type DccProTyp = { donCouNum : number, hasMouBoo : boolean }; // What: Done-Chip-Component Props Type. Why: A picker block's header counts its done items. How: This types DonChiCom's props.
+
+// #region DonChiCom
+
+/**
+ * DonChiCom = Done Chip Component
+ *
+ * @summary
+ * A picker block header's done count beside a check glyph. It draws only
+ * while at least one item is done, fades in when that happens after the
+ * block has mounted, and holds its last count through a fade out once the
+ * count returns to zero.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.donCouNum - Done Count Number: How many items are done today.
+ * @param props.hasMouBoo - Has Mounted Boolean: {@link useHasMouFun}
+ *
+ * @returns The done chip, or null while there is nothing to show.
+ *
+ * @example
+ * ```tsx
+ * DonChiCom({ donCouNum, hasMouBoo }) // => <DonChiCom />
+ * ```
+ *
+*/
+
+function DonChiCom ( { donCouNum, hasMouBoo } : DccProTyp ) : React.JSX.Element | null {
+
+
+	const donLeaObj = useLeaMouFun< number >( donCouNum > 0 ? donCouNum : null ); // What: Done Leave Object. Why: The chip must stay mounted through its fade out, still showing its last count. How: This holds the count until the leave animation's end event, then gives null.
+
+
+	if ( donLeaObj.valAny === null ) return null; // What: No Count Guard. Why: A header with nothing done shows no chip. How: This renders nothing once no count is held.
+
+
+
+	return (
+
+
+		<ArrSpaCom
+			arrClaStr={ cssModObj.donChiSpaArrive }
+			claNamStr={ cssModObj.donChiSpa }
+			cloBoo={ donLeaObj.cloBoo }
+			hasMouBoo={ hasMouBoo }
+			onLeaEndFun={ donLeaObj.onLeaEndFun }
+		>{ /* What: Arrival Span Component. Why: The done count reads with its own check glyph. How: This wraps the glyph and the count. */ }
+
+
+			<IcoSetCom
+				className={ cssModObj.donIcoSvg }
+
+				icoKeyStr='cheEle'
+				stoWidNum={ 3 }
+			/>{ /* What: Icon Set Component. Why: A check glyph marks the completed count. How: This draws the check at a bolder stroke. */ }
+
+
+
+			<span>{ donLeaObj.valAny } done</span>{ /* What: Done Count Span Element. Why: This says how many items are done today. How: This renders the held count followed by the word "done". */ }
+
+
+		</ArrSpaCom>
+
+
+	);
+
+
+}
+
+// #endregion DonChiCom
 
 
 
@@ -995,6 +1083,76 @@ function PanHeaCom ( { icoKeyStr, kicTexStr, onCloLogFun } : PhcProTyp ) : React
 
 
 
+type SicProTyp = { chiKeyStr : StaKeyTyp, hasMouBoo : boolean, shoBoo : boolean }; // What: Status-Icon-Component Props Type. Why: Each status chip in a row comes and goes on its own. How: This types StaIcoCom's props.
+
+// #region StaIcoCom
+
+/**
+ * StaIcoCom = Status Icon Component
+ *
+ * @summary
+ * One status chip in an item's row: a tinted tile holding the status's glyph.
+ * It draws only while shown, fades in when earned after the row has drawn,
+ * and holds through a fade out once the status goes away.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.chiKeyStr - Chip Key String: Which status the chip stands for.
+ * @param props.hasMouBoo - Has Mounted Boolean: {@link useHasMouFun}
+ * @param props.shoBoo    - Show Boolean: True while the item holds the status.
+ *
+ * @returns The chip, or null while there is nothing to show.
+ *
+ * @example
+ * ```tsx
+ * StaIcoCom({ chiKeyStr, hasMouBoo, shoBoo }) // => <StaIcoCom />
+ * ```
+ *
+*/
+
+function StaIcoCom ( { chiKeyStr, hasMouBoo, shoBoo } : SicProTyp ) : React.JSX.Element | null {
+
+
+	const chiLeaObj = useLeaMouFun< boolean >( shoBoo ? true : null ); // What: Chip Leave Object. Why: The chip must stay mounted through its fade out. How: This holds the chip until the leave animation's end event, then gives null.
+
+
+	if ( chiLeaObj.valAny === null ) return null; // What: No Chip Guard. Why: A status the item doesn't hold shows no chip. How: This renders nothing once the chip has left.
+
+
+
+	return (
+
+
+		<ArrSpaCom
+			arrClaStr={ cssModObj.staIcoSpaArrive }
+			claNamStr={` ${ cssModObj.staIcoSpa }   ${ chiKeyStr === 'auto' ? cssModObj.staIcoSpaAuto : '' }   ${ chiKeyStr === 'push' ? cssModObj.staIcoSpaPush : '' }   ${ chiKeyStr === 'roll' ? cssModObj.staIcoSpaRoll : '' }   ${ chiKeyStr === 'skip' ? cssModObj.staIcoSpaSkip : '' }   ${ chiKeyStr === 'done' ? cssModObj.staIcoSpaDone : '' } `}
+			cloBoo={ chiLeaObj.cloBoo }
+			hasMouBoo={ hasMouBoo }
+			onLeaEndFun={ chiLeaObj.onLeaEndFun }
+			titStr={ STA_TAB_OBJ[ chiKeyStr ].labStr }
+		>{ /* What: Arrival Span Component. Why: Each status gets its own small colored icon. How: This wraps IcoSetCom for the key's glyph and stroke width, tinted by the staIcoSpa modifier class matching chiKeyStr. */ }
+
+
+			<IcoSetCom
+				className={ cssModObj.icoGlySvg }
+
+				icoKeyStr={ STA_TAB_OBJ[ chiKeyStr ].icoStr }
+				stoWidNum={ STA_TAB_OBJ[ chiKeyStr ].widNum }
+			/>{ /* What: Icon Set Component. Why: This is the chip's own glyph. How: This draws the key's glyph at its own stroke width. */ }
+
+
+		</ArrSpaCom>
+
+
+	);
+
+
+}
+
+// #endregion StaIcoCom
+
+
+
 type ShcProTyp = { iteFlaObj : IteFlaTyp | undefined }; // What: Status-Chip-Component Props Type. Why: An item's status chips show what happened to it today. How: This types StaChiCom's props, named Shc since Scc already belongs to another component.
 
 // #region StaChiCom
@@ -1078,31 +1236,19 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 			className={ cssModObj.rowStaSpa }
 
 			data-element-name-hook='logStaSpa'
-		>{ /* What: Row Status Span Element. Why: This is StaChiCom's own root element, holding every chip this item earned today. How: This maps chiKeyArr into one small icon span per chip below. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Row Status Span Element. Why: This is StaChiCom's own root element, holding every chip this item earned today. How: This maps each status key into a chip slot below, drawn while chiKeyArr holds the key. Its data-element-name-hook is read by help mode. */ }
 
 
-			{ chiKeyArr.map( ( chiKeyStr ) => ( // What: Chip Map Callback. Why: One small span is needed per earned chip. How: This renders each chiKeyArr key as a titled icon span, reading its glyph, title, and stroke width from STA_TAB_OBJ.
+			{ CHI_KEY_ARR.map( ( chiKeyStr ) => ( // What: Chip Map Callback. Why: Each status keeps its own place, so a chip that goes away can fade out there. How: This renders one StaIcoCom per key, shown while chiKeyArr holds the key.
 
 
-				<ArrSpaCom
+				<StaIcoCom
 					key={ chiKeyStr }
 
-					arrClaStr={ cssModObj.staIcoSpaArrive }
-					claNamStr={` ${ cssModObj.staIcoSpa }   ${ chiKeyStr === 'auto' ? cssModObj.staIcoSpaAuto : '' }   ${ chiKeyStr === 'push' ? cssModObj.staIcoSpaPush : '' }   ${ chiKeyStr === 'roll' ? cssModObj.staIcoSpaRoll : '' }   ${ chiKeyStr === 'skip' ? cssModObj.staIcoSpaSkip : '' }   ${ chiKeyStr === 'done' ? cssModObj.staIcoSpaDone : '' } `}
+					chiKeyStr={ chiKeyStr }
 					hasMouBoo={ hasMouBoo }
-					titStr={ STA_TAB_OBJ[ chiKeyStr ].labStr }
-				>{ /* What: Arrival Span Component. Why: Each earned status gets its own small colored icon, which fades in when earned after the row drew. How: This wraps IcoSetCom for the key's glyph and stroke width, tinted by the staIcoSpa modifier class matching chiKeyStr. */ }
-
-
-					<IcoSetCom
-						className={ cssModObj.icoGlySvg }
-
-						icoKeyStr={ STA_TAB_OBJ[ chiKeyStr ].icoStr }
-						stoWidNum={ STA_TAB_OBJ[ chiKeyStr ].widNum }
-					/>{ /* What: Icon Set Component. Why: This is the chip's own glyph. How: This draws the key's glyph at its own stroke width. */ }
-
-
-				</ArrSpaCom>
+					shoBoo={ chiKeyArr.includes( chiKeyStr ) }
+				/> // What: Status Icon Component. Why: Each status gets its own chip. How: This draws the chip while the item holds the status, and through its fade out.
 
 
 			))}
@@ -1798,39 +1944,17 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 
 
-				<span className={ cssModObj.bloSumSpa }>{ /* What: Block Summary Span Element. Why: The header's own right-hand side summarizes this picker's own item/done counts. How: This renders the item count, plus a done chip once donCouNum is positive. */ }
+				<span className={ cssModObj.bloSumSpa }>{ /* What: Block Summary Span Element. Why: The header's own right-hand side summarizes this picker's own item/done counts. How: This renders the item count, plus DonChiCom's done chip. */ }
 
 
 					<span>{ picIteArr.length } item{ picIteArr.length === 1 ? '' : 's' }</span>{ /* What: Item Count Span Element. Why: The header always shows how many items this picker has. How: This renders picIteArr's own length, pluralized. */ }
 
 
 
-					{ donCouNum > 0 && ( // What: Done Chip Visibility Check. Why: The done chip only makes sense once at least 1 item is actually completed. How: This renders the chip only while donCouNum is positive.
-
-
-						<ArrSpaCom
-							arrClaStr={ cssModObj.donChiSpaArrive }
-							claNamStr={ cssModObj.donChiSpa }
-							hasMouBoo={ hasMouBoo }
-						>{ /* What: Arrival Span Component. Why: The done count reads with its own check glyph. How: This wraps the glyph and the count. */ }
-
-
-							<IcoSetCom
-								className={ cssModObj.donIcoSvg }
-
-								icoKeyStr='cheEle'
-								stoWidNum={ 3 }
-							/>{ /* What: Icon Set Component. Why: A check glyph marks the completed count. How: This draws the check at a bolder stroke. */ }
-
-
-
-							<span>{ donCouNum } done</span>{ /* What: Done Count Span Element. Why: This says how many items are done today. How: This renders donCouNum followed by the word "done". */ }
-
-
-						</ArrSpaCom>
-
-
-					) }
+					<DonChiCom
+						donCouNum={ donCouNum }
+						hasMouBoo={ hasMouBoo }
+					/>{ /* What: Done Chip Component. Why: The done count only makes sense once at least 1 item is actually completed. How: This draws the chip while donCouNum is positive, and through its fade out. */ }
 
 
 				</span>

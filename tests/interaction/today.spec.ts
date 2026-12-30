@@ -590,6 +590,51 @@ test( 'the day log opens and closes', async ( { page : curPagObj } ) => { // Wha
 
 
 
+test( 'the day log’s done chips fade out on an uncheck', async ( { page : curPagObj } ) => { // What: Done Chip Leave Test. Why: A status taken back while the log is open should ease out rather than vanish. How: This checks a card with its group's log open, unchecks it, and checks both done chips fade out and leave.
+
+
+	// #region Chip Arrival
+
+	const groSecLoc = curPagObj.locator( PIC_GRO_STR ).first();                        // What: Group Section Locator. Why: The card and the log share one group. How: This finds the first picker group.
+	const butCurLoc = groSecLoc.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }` ).first(); // What: Button Current Locator. Why: The first unchecked card is checked off. How: This finds its button.
+	const butHanObj = ( await butCurLoc.elementHandle() )!;                             // What: Button Handle Object. Why: The uncheck clicks the same card. How: This holds the button. // What: Non-Null Note. Why: The fixed day has an unchecked card. How: The ! tells TypeScript the handle exists.
+
+
+	await groSecLoc.locator( '[data-element-name-hook~="logChiBut"]' ).first().click(); // What: Log Open Call. Why: The chips show in the open log. How: This clicks the group's log chip.
+
+	await butHanObj.click(); // What: Check Click Call. Why: Checking off earns the chips. How: This clicks the card's button.
+
+
+	const chiSpaLoc = groSecLoc.locator( '[data-element-name-hook~="logStaSpa"] [title="Completed"]' ); // What: Chip Span Locator. Why: The row's done chip is one of the two that leave. How: This finds it by its title.
+	const donCouLoc = groSecLoc.getByText( /^\d+ done$/ );                                             // What: Done Count Locator. Why: The header's done count is the other. How: This finds it by its words.
+
+
+	await expect( chiSpaLoc, 'row done chip' ).toHaveCount( 1 );    // What: Row Chip Assertion. Why: The check-off earns the chip. How: This checks it drew.
+	await expect( donCouLoc, 'header done chip' ).toHaveCount( 1 ); // What: Header Chip Assertion. Why: The header counts the done item. How: This checks it drew.
+
+	// #endregion Chip Arrival
+
+
+
+	// #region Chip Leave
+
+	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The leave is confirmed. How: This starts recording.
+
+	await butHanObj.click(); // What: Uncheck Click Call. Why: Unchecking takes the status back. How: This clicks the same button.
+
+
+	expect( await seeAniFun( curPagObj, '[data-chip-leave-active]' ), 'chip leave' ).toBe( true ); // What: Leave Mark Assertion. Why: The chips fade out rather than vanish. How: This checks the leave mark was set.
+
+	await expect( chiSpaLoc, 'row done chip gone' ).toHaveCount( 0 );    // What: Row Chip Gone Assertion. Why: The fade ends by unmounting the chip. How: This checks none is left.
+	await expect( donCouLoc, 'header done chip gone' ).toHaveCount( 0 ); // What: Header Chip Gone Assertion. Why: The header chip unmounts too. How: This checks none is left.
+
+	// #endregion Chip Leave
+
+
+} );
+
+
+
 test( 'refilling an Ease Down item keeps its streak going', async ( { page : curPagObj } ) => { // What: Refill Streak Test. Why: An item refilled just before running out used to end its streak once checked off, so the next day picked a new item. How: This stages an Ease Down entry about to run out, refills its item in the editor, checks it off, and checks the item stays active.
 
 

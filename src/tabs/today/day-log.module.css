@@ -373,7 +373,15 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Arriving Spans. Why: Someone who asked for less motion shouldn't see this fade. How: This applies only when the reduced-motion preference is set. */
+.donChiSpa[data-chip-leave-active],
+.staIcoSpa[data-chip-leave-active] { /* What: Leaving Done Chip And Status Icon Spans. Why: A status taken back while the log is open should ease out rather than vanish. How: This fades it out before it unmounts. */
+
+
+	animation : chipLeaveFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Arriving And Leaving Spans. Why: Someone who asked for less motion shouldn't see these fades. How: This applies only when the reduced-motion preference is set. */
 
 
 	.donChiSpa--arrive,
@@ -382,6 +390,15 @@
 
 
 		animation : none;
+
+
+	}
+
+	.donChiSpa[data-chip-leave-active],
+	.staIcoSpa[data-chip-leave-active] { /* What: Instant Leaving Done Chip And Status Icon Spans. Why: The status should go at once, while still ending the animation its handler waits on. How: This shortens the fade to .01ms. */
+
+
+		animation-duration : .01ms;
 
 
 	}
@@ -404,6 +421,28 @@
 
 
 		opacity : 1;
+
+
+	}
+
+
+}
+
+@keyframes chipLeaveFadeOut { /* What: Chip Leave Fade Out Keyframes. Why: A status taken back should ease away. How: This fades it out. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
 
 
 	}
