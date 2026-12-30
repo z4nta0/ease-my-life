@@ -1507,7 +1507,11 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 											type='button'
 
-											onClick={ () => { // What: On Click. Why: Tapping "Add New Conditional" opens the inline conditional editor with a fresh draft. How: This selects 'new' and seeds conDraObj.
+											onClick={ () => { // What: On Click. Why: Tapping "Add New Conditional" opens the inline conditional editor with a fresh draft. How: This selects 'new' and seeds conDraObj, unless the pill is already chosen.
+
+
+												if ( conSelStr === 'new' ) return; // What: Already Chosen Guard. Why: A second tap must not throw away the name and settings typed into the new conditional. How: This stops while 'new' is already selected.
+
 
 
 												setConSelStr( 'new' ); // What: New Conditional Select Call. Why: The new-conditional pill becomes the selected one. How: This writes 'new' into conSelStr.

@@ -193,6 +193,34 @@ test( "the daily cadence's help bubble fades out and back with the cadence", asy
 
 
 
+test( 'a click on the chosen "Add New Conditional" pill keeps the typed name', async ( { page : curPagObj } ) => { // What: Chosen Conditional Pill Test. Why: A second tap on the chosen pill used to throw away what was typed into the new conditional. How: This types a name into a new conditional, clicks its pill again, and checks the name stays.
+
+
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click();       // What: Form Open Call. Why: The conditional rail sits in the new picker form. How: This opens the form.
+	await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns it on.
+
+
+	const newButLoc = curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).getByRole( 'button', { name : 'Add New Conditional' } ); // What: New Button Locator. Why: This pill is pressed twice. How: This finds it in the rail.
+	const namInpLoc = curPagObj.locator( 'input[id^="conNamInp--"]' );                                                                      // What: Name Input Locator. Why: The typed name is what a reseed would lose. How: This finds the new conditional's field.
+
+
+	await newButLoc.click(); // What: New Conditional Click. Why: The name field opens from the new-conditional pill. How: This clicks it.
+
+	await namInpLoc.fill( 'Typed Gate Name' ); // What: Name Fill Call. Why: A typed name differs from the seeded one. How: This types it.
+
+	await newButLoc.click(); // What: Chosen Pill Click. Why: This is the click under test. How: This clicks the chosen pill again.
+
+	await expect( namInpLoc ).toHaveValue( 'Typed Gate Name' ); // What: Name Kept Assertion. Why: The second click must not reseed the draft. How: This checks the typed name is still there.
+
+
+} );
+
+
+
 test( 'the empty pool note and "Add Item" fade back in once the new item card closes', async ( { page : curPagObj } ) => { // What: Empty Note Arrival Test. Why: The note returns after "Cancel" and should ease in rather than reappear at once. How: This opens the new picker form's items step, opens and cancels a new item, and checks that the note and "Add Item" play a fade, which the button doesn't on first showing.
 
 
