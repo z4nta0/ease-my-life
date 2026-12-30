@@ -82,7 +82,7 @@ const FEE_REA_ARR = [ 'checklist-desktop', 'conditional-name-row-desktop', 'data
 const FEE_TOG_ARR = [ 'group-name-editor-desktop' ];                                                                                                                                                                                                                                                                                                                                                                                    // What: Feedback Toggle Array. Why: Probing another control blurs an open group name field, which closes it and replaces what was found. How: This names the states probed for their toggles alone.
 const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];                                                                                                                                                                                                                                                                             // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration state.
 const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]), select, textarea';                                                                                                                                                                                                                                                                                                                            // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
-const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                                                                                                                                                                                                                                                                                                 // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
+const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"], [data-header-toggle-active]';                                                                                                                                                                                                                                                                                                                                        // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each card and row by its CSS module class, whose name Vite keeps inside the hashed class, and a Data section header whose click toggles it by its attribute.
 const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                                                                                                                                                                                                                                                                                               // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
 const DAT_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'data-' ) );                                                                                                                                                                                                                                                                                                                                             // What: Data Identifier Array. Why: The Data tab's chevrons show on its states. How: This lists the Data states' names.
 const PIC_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'picker' ) );                                                                                                                                                                                                                                                                                                                                            // What: Pickers Identifier Array. Why: The Pickers tab's add button shows on its states. How: This lists the Pickers states' names.
@@ -1907,7 +1907,10 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
  * each one that gives no hover feedback. Each is scrolled into view, read at
  * rest with the pointer parked and again while hovered, every look read once
  * its motion has settled, and one that looks the same both ways is a problem,
- * unless {@link stiConFun} finds it still, such as an open row's header.
+ * unless {@link stiConFun} finds it still, such as an open row's header. A
+ * Data section header whose click toggles it is also read with the pointer
+ * held down on it, where it has to change again from its hovered look, under
+ * the same easing rules.
  * Normally every probed property that changes, on the card or anything inside
  * it, has to be eased ({@link snaProFun}); under reduced motion none of them
  * may ease ({@link movProFun}), while the hover look still has to change.
@@ -2010,6 +2013,35 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
 
 
 		proLisArr.push( ...choProFun( redMotBoo, resSnaArr, hovSnaArr, CON_PRO_ARR, tarDesStr, 'when hovered' ) ); // What: Motion Change Check. Why: Each change a state causes should ease normally and switch at once under reduced motion. How: This records each property that changes against the expectation for the page's motion setting.
+
+
+		const preTogBoo = await tarCurObj.evaluate( ( tarCurEle ) => tarCurEle.matches( '[data-header-toggle-active]' ) ); // What: Press Toggle Boolean. Why: A toggling header's press is feedback of its own, which no control probe reads. How: This checks the card for the header's attribute.
+
+
+		if ( preTogBoo ) { // What: Header Press Branch. Why: The header dims under a press on its own space. How: This holds the pointer down where it hovers, reads the look, and releases off the header.
+
+
+			await curPagObj.mouse.down(); // What: Pointer Down Call. Why: The pressed look shows only while the pointer is held. How: This presses on the spot already hovered.
+
+			await tarCurObj.evaluate( aniFinFun ); // What: Press Settle Call. Why: The pressed look is read once it has eased in. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+
+
+			const preSnaArr = await tarCurObj.evaluate( snaEleFun, CON_PRO_ARR ); // What: Press Snapshot Array. Why: The pressed look is compared with the hovered one. How: This records it.
+
+
+			await parMovFun( curPagObj ); // What: Pointer Park Call. Why: A release on the header would count as a click. How: This moves the pointer to a clear spot first.
+
+			await curPagObj.mouse.up(); // What: Pointer Up Call. Why: The next kind is probed with nothing held. How: This releases the pointer.
+
+
+			if ( !tarStiObj.dowBoo && valSigFun( hovSnaArr ) === valSigFun( preSnaArr ) ) proLisArr.push( `${ tarDesStr } looks the same pressed` ); // What: Press Check. Why: A pressed header has to respond, under reduced motion too. How: This records one that doesn't change.
+
+
+
+			proLisArr.push( ...choProFun( redMotBoo, hovSnaArr, preSnaArr, CON_PRO_ARR, tarDesStr, 'when pressed' ) ); // What: Press Motion Check. Why: The press eases normally and switches at once under reduced motion. How: This records each property that changes against the expectation.
+
+
+		}
 
 
 	}
