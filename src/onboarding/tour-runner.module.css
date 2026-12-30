@@ -188,6 +188,13 @@
 
 
 }
+.touOveDiv[data-tour-leave-active] .coaCarDiv { /* What: Leaving Coach Card Div. Why: The overlay copy left behind at the tour's end would restart the card's fade in from nothing, blinking the card out while the overlay fades. How: This turns that fade in off inside the leaving copy, so the card fades out with it. */
+
+
+	animation : none;
+
+
+}
 .coaCarDiv::before { /* What: Coach Card Div Arrow. Why: The card should point at the element its step explains. How: This draws a small rotated square that pokes out of the card's edge. */
 
 

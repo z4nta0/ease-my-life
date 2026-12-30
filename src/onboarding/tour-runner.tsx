@@ -887,7 +887,7 @@ function TouOveCom ( { children } : TvcProTyp ) : React.JSX.Element {
 			const remCopFun = () => leaEle.remove(); // What: Remove Copy Function. Why: The copy must go once its fade is over, however the end is noticed. How: This removes the copy from the page.
 
 
-			leaEle.addEventListener( 'animationend', remCopFun ); // What: Fade End Listener. Why: The copy is removed when its own fade ends, which still fires under reduced motion. How: This calls remCopFun on the animation's end event.
+			leaEle.addEventListener( 'animationend', ( aniEveObj ) => { if ( aniEveObj.target === leaEle ) remCopFun(); } ); // What: Fade End Listener. Why: The copy is removed when its own fade ends, which still fires under reduced motion, not when a descendant's animation ends and bubbles up. How: This calls remCopFun on the copy's own animation end event.
 
 			window.setTimeout( remCopFun, durMilFun( 'p03' ) ); // What: Removal Fallback Timer. Why: A fade that never ends, such as one in a hidden tab, must not leave the copy behind. How: This removes the copy a few duration steps after the fade's own length. // Duration Base Plus 3 ~= 366.9ms
 
