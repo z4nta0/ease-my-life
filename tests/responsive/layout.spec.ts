@@ -30,10 +30,12 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * three ways: the page or the main area scrolling sideways; visible content
  * reaching past the screen's edges, or text spilling out of its own box,
  * outside any container that scrolls sideways; and controls (buttons, inputs,
- * tabs) overlapping one another. Each problem about an element names it by
- * its hook, label, or tag, followed by its opening text. A full-page
- * screenshot of every state lands in tests/output/responsive for a look by
- * eye, since no measurement catches everything that looks wrong.
+ * tabs) and group progress dashes overlapping one another. Each problem about
+ * an element names it by its hook, label, or tag, followed by its opening
+ * text. A full-page screenshot of every state lands in tests/output/responsive
+ * for a look by eye, since no measurement catches everything that looks wrong.
+ * Each state is also checked for overlaps alone at 320 pixels, the narrowest
+ * width the reflow checks use.
  *
  * Sections:
  *  - Constants
@@ -48,6 +50,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 // #region Constants
 
+const NAR_WID_NUM = 320;                                                 // What: Narrow Width Number. Why: Crowded rows collide first on the narrowest screen. How: The overlap check alone runs at this width.
 const OUT_DIR_OBJ = new URL( '../output/responsive/', import.meta.url ); // What: Output Directory Object. Why: Screenshots land where git ignores them. How: This is tests/output/responsive.
 const VIE_WID_ARR = [ 375, 414, 768, 1024, 1280 ];                       // What: Viewport Width Array. Why: Phones from 375 up, a tablet, and desktops. How: This lists the widths measured.
 
@@ -96,7 +99,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 	// #region Check Setup
 
 	const vieWidNum = document.documentElement.clientWidth;                                                      // What: Viewport Width Number. Why: Overflow is measured against the screen's width. How: This reads it.
-	const conSelStr = 'a[href], button, input, select, textarea, [role="button"], [role="radio"], [role="tab"]'; // What: Control Selector String. Why: Overlap matters between things people tap. How: This selects the links, form fields, buttons, and elements with a button, radio, or tab role.
+	const conSelStr = 'a[href], button, input, select, textarea, [role="button"], [role="radio"], [role="tab"], [data-element-name-hook~="groProDiv"]'; // What: Control Selector String. Why: Overlap matters between things people tap, and progress dashes drawn over one of them hide it. How: This selects the links, form fields, buttons, elements with a button, radio, or tab role, and the group progress dashes.
 
 	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 
@@ -533,5 +536,32 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 } );
 
 // #endregion Module Init
+
+
+
+for ( const pagStaObj of PAG_STA_ARR ) test( `${ pagStaObj.namStr } keeps its controls apart at ${ NAR_WID_NUM }px`, async ( { page : curPagObj } ) => { // What: Narrow Overlap Test Loop. Why: A row that fits wider screens can draw over itself on the narrowest. How: This declares one overlap check per state.
+
+
+	await sizPagFun( curPagObj, NAR_WID_NUM ); // What: Page Size Call. Why: The check is about the narrowest width. How: This sizes the page.
+
+	await opeFixFun( curPagObj ); // What: App Open Call. Why: Layouts are measured on real data. How: This opens the backup on the fixed day.
+
+
+	if ( pagStaObj.tabStr !== 'today' ) await selTabFun( curPagObj, pagStaObj.tabStr ); // What: Tab Switch Call. Why: Each state lives on a tab. How: This switches to it.
+
+
+
+	await pagStaObj.prpFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
+
+	await curPagObj.waitForTimeout( 500 ); // What: Settle Wait. Why: Layout can shift for a moment after opening things. How: This waits half a second.
+
+
+	const oveMesArr = ( await meaLayFun( curPagObj ) ).filter( ( issCurStr ) => issCurStr.startsWith( 'controls overlap' ) ); // What: Overlap Message Array. Why: This check is about things drawn over each other. How: This keeps only the overlap problems.
+
+
+	expect( oveMesArr, oveMesArr.join( '\n' ) ).toEqual( [] ); // What: No Overlap Assertion. Why: Nothing may be drawn over a control. How: This expects no problems.
+
+
+} );
 
 

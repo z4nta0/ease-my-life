@@ -330,7 +330,11 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 	const proDivEle = ( // What: Progress Div Element. Why: The dash row sits either directly in the header or beside the caller's right slot, so it is built once. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh.
 
 
-		<div className={ cssModObj.groProDiv }>{ /* What: Group Progress Div Element. Why: The dash-bar row is its own visual band beneath the name/count row. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh. */ }
+		<div
+			className={ cssModObj.groProDiv }
+
+			data-element-name-hook='groProDiv'
+		>{ /* What: Group Progress Div Element. Why: The dash-bar row is its own visual band beneath the name/count row. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh. Its data-element-name-hook is read by the responsive suite's overlap check. */ }
 
 
 			{ [ ...Array( totCouNum ).keys() ].map( ( curIndNum ) => ( // What: Dash Row Map. Why: One dash is needed per row in this group, regardless of what data backs it. How: This maps every index from 0 to totCouNum - 1 (Array.keys yields the indices themselves) to one <i>.

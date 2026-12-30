@@ -21,12 +21,13 @@
 
 /* #region groHeaHed */
 
-.groHeaHed { /* What: Group Header Header. Why: The name cluster and the progress dashes share one row, pushed to opposite ends. How: This spreads them apart in a centered flex row. */
+.groHeaHed { /* What: Group Header Header. Why: The name cluster and the progress dashes share one row, pushed to opposite ends, and on a narrow screen the dashes must not draw over the cluster. How: This spreads them apart in a centered flex row, wrapping the right side onto a line of its own where the two don't fit even with the name wrapped, which depends on the name's length (for Reminders, at about 366px wide and below). */
 
 
 	align-items     : center;
 	display         : flex;
-	gap             : var( --spa-hor-bas ); /* Spacing Horizontal Base ~= 14.572px */
+	flex-wrap       : wrap;
+	gap             : var( --spa-ver-m03 ) var( --spa-hor-bas ); /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base ~= 14.572px */
 	justify-content : space-between;
 
 
@@ -35,13 +36,14 @@
 
 /* #region heaLefDiv */
 
-.heaLefDiv { /* What: Header Left Div. Why: The grip, name, count, and Day Log chip read as one left cluster. How: This lines them up on their text baseline, allowing the cluster to shrink. */
+.heaLefDiv { /* What: Header Left Div. Why: The grip, name, count, and Day Log chip read as one left cluster. How: This lines them up on their text baseline, taking the room the header's right side leaves. */
 
 
 	align-items : baseline;
 	display     : flex;
+	flex        : 1 1 0;
 	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-	min-width   : 0;
+	min-width   : min-content; /* What: Wrap Floor. Why: The header's right side should wrap only once the cluster can't shrink any further. How: With the zero basis, the header's line break counts the cluster at this narrowest width. */
 
 
 }
@@ -360,12 +362,13 @@
 
 /* #region heaRigDiv */
 
-.heaRigDiv { /* What: Header Right Div. Why: The progress dashes and a caller's extra control, such as an add button, sit together at the header's right end. How: This lines them up in a centered row, keeping the header a two-child row. */
+.heaRigDiv { /* What: Header Right Div. Why: The progress dashes and a caller's extra control, such as an add button, sit together at the header's right end. How: This lines them up in a centered row, keeping the header a two-child row, and stays at the right end when wrapped. */
 
 
 	align-items : center;
 	display     : flex;
 	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
+	margin-left : auto;
 
 
 }
@@ -373,11 +376,12 @@
 
 /* #region groProDiv */
 
-.groProDiv { /* What: Group Progress Div. Why: One dash per row shows the group's progress at a glance. How: This lays the dashes out in a tight row. */
+.groProDiv { /* What: Group Progress Div. Why: One dash per row shows the group's progress at a glance. How: This lays the dashes out in a tight row, staying at the right end when wrapped. */
 
 
-	display : flex;
-	gap     : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
+	display     : flex;
+	gap         : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
+	margin-left : auto;
 
 
 }
