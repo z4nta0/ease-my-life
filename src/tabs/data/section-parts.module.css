@@ -86,7 +86,7 @@
 
 
 }
-.catHeaBut:hover { /* What: Hovered Category Header Button. Why: The control should respond to the pointer. How: This shades it with the shared hover tint. */
+.catHeaBut:where( :not( :disabled ) ):hover { /* What: Hovered Category Header Button. Why: The control should respond to the pointer, but a disabled one takes no hover. How: This shades an enabled button with the shared hover tint, with :where keeping the rule's specificity low. */
 
 
 	background : var( --bac-hov-col ); /* Background Hover Color ~= oklch( 0 0 0 ) @ 0.045 opacity */
@@ -97,6 +97,13 @@
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.catHeaBut:disabled { /* What: Disabled Category Header Button. Why: A header that can't toggle should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
 
 
 }
@@ -246,7 +253,7 @@
 
 
 }
-.catTogBut:hover { /* What: Hovered Category Toggle Button. Why: The control should respond to the pointer. How: This shades its well a notch darker. */
+.catTogBut:where( :not( :disabled ) ):hover { /* What: Hovered Category Toggle Button. Why: The control should respond to the pointer, but a disabled one takes no hover. How: This shades an enabled button's well a notch darker, with :where keeping the rule's specificity low. */
 
 
 	background : var( --bor-fil-col ); /* Border Fill Color = oklch( 0.93 0.005 240 ) */
@@ -257,6 +264,13 @@
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.catTogBut:disabled { /* What: Disabled Category Toggle Button. Why: A toggle that can't open or close should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
 
 
 }
@@ -425,7 +439,7 @@
 
 
 }
-.rowAddBut:not( [data-row-add-idle-active] ):hover { /* What: Hovered Row Add Button. Why: The button should respond to the pointer while a press adds a row, which the disabled span beside it never does. How: This tints it in the accent color, except while a new row is already in progress. */
+.rowAddBut:not( [data-row-add-idle-active] ):where( :not( :disabled ) ):hover { /* What: Hovered Row Add Button. Why: The button should respond to the pointer while a press adds a row, which neither a disabled button nor the disabled span beside it does. How: This tints it in the accent color, except while it is disabled or a new row is already in progress. */
 
 
 	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -445,6 +459,13 @@
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.rowAddBut:disabled { /* What: Disabled Row Add Button. Why: A button that can't add a row should not invite a click. How: This drops the pointer cursor. */
+
+
+	cursor : default;
 
 
 }
