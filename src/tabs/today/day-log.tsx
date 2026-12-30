@@ -2442,7 +2442,17 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 
-							{ rowStaStr === 'due' && <span className={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaDue } `}>Due today</span> }{ /* What: Due Status Visibility Check. Why: A due-today row shows a plain "Due today" pill. How: This renders only while rowStaStr is 'due'. Its due modifier tints the pill in the soft accent. */ }
+							{ rowStaStr === 'due' && ( // What: Due Status Visibility Check. Why: A due-today row shows a plain "Due today" pill. How: This renders only while rowStaStr is 'due'.
+
+
+								<ArrSpaCom
+									arrClaStr={ cssModObj.staPilSpaArrive }
+									claNamStr={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaDue } `}
+									hasMouBoo={ hasMouBoo }
+								>Due today</ArrSpaCom> // What: Arrival Span Component. Why: A row unchecked with its log open should ease back to "Due today" rather than swap at once. How: This renders the pill, tinted in the soft accent by its due modifier, and fades it in when it arrives after the log opened.
+
+
+							) }
 
 
 
