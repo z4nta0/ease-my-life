@@ -410,6 +410,62 @@ test( 'the first-sync choice keeps focus when the window regains focus', async (
 
 
 
+test( 'a first-sync choice made while a run is in flight still settles', async ( { page : curPagObj } ) => { // What: Choice In Flight Test. Why: A choice pressed during another sync run used to be dropped, leaving the question up and nothing announced. How: This holds the window focus run's read of the cloud, presses the choice meanwhile, releases the read, and checks the first sync finishes.
+
+
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+
+
+	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is what gets pressed. How: This reaches it.
+
+
+
+	// #region Held Run
+
+	const relFunArr : Array< () => void > = []; // What: Release Function Array. Why: Each held request is let through later. How: This collects one release per request.
+
+
+	await curPagObj.route( /Firestore\/Listen\//, async ( rouCurObj ) => { // What: Read Hold Route. Why: The focus run has to stay under way while the choice is pressed. How: This holds each read request until the test releases it.
+
+
+		await new Promise< void >( ( relCurFun ) => { relFunArr.push( relCurFun ); } ); // What: Release Wait. Why: The request waits for the test. How: This records its release.
+
+		await rouCurObj.continue().catch( () => {} ); // What: Request Continue. Why: A released request goes on to the emulator, unless the page already gave it up. How: This continues it, ignoring a closed one.
+
+
+	} );
+
+	await curPagObj.evaluate( () => window.dispatchEvent( new Event( 'focus' ) ) ); // What: Window Focus Call. Why: Returning to the window starts a run with no choice. How: This fires the window's focus event.
+
+	await expect.poll( () => relFunArr.length, { message : 'the focus run is waiting on the cloud' } ).toBeGreaterThan( 0 ); // What: Held Run Assertion. Why: The press has to land while that run is under way. How: This waits for its read to be held.
+
+	// #endregion Held Run
+
+
+
+	// #region Choice Press
+
+	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).click(); // What: Choice Press Call. Why: This is the press that was dropped. How: This clicks the choice.
+
+	await curPagObj.unroute( /Firestore\/Listen\// ); // What: Route Removal. Why: Later reads pass freely. How: This removes the hold.
+
+	for ( const relCurFun of relFunArr ) relCurFun(); // What: Release Loop. Why: The held run can now finish. How: This lets each held request through.
+
+
+	await expect( curPagObj.locator( '.livRegDiv' ), 'the first sync’s result is announced' ).toHaveText( /^Synced at /, { timeout : 30000 } ); // What: Result Announcement Assertion. Why: The kept choice has to run. How: This checks the live region holds the synced sentence.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ), 'the choice row is gone' ).toHaveCount( 0 );                    // What: Row Gone Assertion. Why: The question is answered. How: This checks the choice button left.
+
+	// #endregion Choice Press
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A screen that logged an error failed even if it passed. How: This expects no errors.
+
+
+} );
+
+
+
 test( 'the link-sent and link-needs-address screens pass the accessibility checks', async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Link Screens Test. Why: A signed-out device shows a paste form once a link is sent and a finish form when a link opens where it wasn't requested, and neither is reached by signing in. How: This reaches each and checks it.
 
 

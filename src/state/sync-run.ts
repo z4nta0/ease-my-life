@@ -327,6 +327,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const accCurRef = React.useRef< AccUsrTyp | null >( null );                                                   // What: Account Current Reference. Why: Listeners and timers read the latest account. How: This mirrors accUsrObj.
 	const accKnoRef = React.useRef( false );                                                                      // What: Account Known Reference. Why: A new day's list waits until the account is known, which arrives in a callback. How: This is true once the first account callback has run.
 	const aplPenRef = React.useRef( false );                                                                      // What: Apply Pending Reference. Why: A state the hook applied isn't a change to sync. How: This marks the next state change as the hook's own.
+	const choPenRef = React.useRef< { choStr : 'account' | 'device', uidStr : string } | null >( null );          // What: Choice Pending Reference. Why: A choice pressed while a sync runs must reach a later run, or the question would stay up unanswered. How: This holds it with its account's UID until a run carrying it completes or fails.
 	const firModRef = React.useRef< Promise< typeof import( '../platform/firebase.ts' ) > | null >( null );       // What: Firebase Module Reference. Why: Firebase loads at most once, and only when needed. How: This holds the import's promise.
 	const idlTimRef = React.useRef< number | null >( null );                                                      // What: Idle Timer Reference. Why: The two-minute wait restarts on each change, and hiding the app or any sync starting cuts it short. How: This holds the pending timer.
 	const preStaRef = React.useRef( staAppObj );                                                                  // What: Previous State Reference. Why: Only a real change starts the wait, not the first render. How: This holds the last state seen.
@@ -678,7 +679,9 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	 * choValStr settles a first sync onto an account that already holds data:
 	 * 'account' adopts the account's data, and 'device' keeps this device's,
 	 * replacing the account's copy. Omitted, such a first sync stops at the
-	 * 'choose' status for the person to decide.
+	 * 'choose' status for the person to decide. A choice is kept for its
+	 * account until a run carrying it completes or fails, so one made while a
+	 * sync runs, or met by a busy cloud, reaches the next run.
 	 *
 	 * A finished sync writes the sync status, this device's record, and the
 	 * last sync time, and applies any merged state through the import action
@@ -709,7 +712,11 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		const accRunObj = accCurRef.current; // What: Account Run Object. Why: Only a paid account syncs. How: This reads the account.
 
 
-		if ( !accRunObj || !accRunObj.paiBoo || wipActRef.current ) return; // What: Unpaid Guard. Why: Sync is the paid feature, and never runs during a reset. How: This returns.
+		if ( !accRunObj || !accRunObj.paiBoo || wipActRef.current ) { choPenRef.current = null; return; } // What: Unpaid Guard. Why: Sync is the paid feature, and never runs during a reset, and a choice must not outlast the account or data it was made about. How: This drops any pending choice and returns.
+
+
+
+		if ( choValStr ) choPenRef.current = { choStr : choValStr, uidStr : accRunObj.uidStr }; // What: Choice Keep Guard. Why: A run already going would otherwise lose the choice. How: This records it for this account before the busy check.
 
 
 
@@ -717,10 +724,13 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
+		const runChoStr = choPenRef.current?.uidStr === accRunObj.uidStr ? choPenRef.current.choStr : null; // What: Run Choice String. Why: This run carries the pending choice, but only one made for this account. How: This reads it, or null when none waits.
+
+
 		runActRef.current = true; // What: Run Mark. Why: Other requests wait for this sync. How: This marks it running.
 
 
-		setSynRawStr( ( preStaStr ) => !choValStr && preStaStr === 'choose' ? preStaStr : 'syncing' ); // What: Syncing Status. Why: The screen shows the sync, but a run with no choice yet only checks the account again, and swapping the waiting choice row away for it would drop focus from a keyboard user's button. How: This sets the status, leaving 'choose' in place for a run that carries no choice.
+		setSynRawStr( ( preStaStr ) => !runChoStr && preStaStr === 'choose' ? preStaStr : 'syncing' ); // What: Syncing Status. Why: The screen shows the sync, but a run with no choice yet only checks the account again, and swapping the waiting choice row away for it would drop focus from a keyboard user's button. How: This sets the status, leaving 'choose' in place for a run that carries no choice.
 
 
 		const idlWasBoo = idlTimRef.current !== null; // What: Idle Was Boolean. Why: A sync that fails, or finds the cloud busy, has to leave a waiting change waiting. How: This is true when a change was waiting as this sync began.
@@ -753,11 +763,11 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 				const rmtManObj = await synBacObj.getManFun(); // What: Remote Manifest Object. Why: Only an account that already holds data needs a choice. How: This reads its manifest.
 
 
-				if ( rmtManObj && hasDatFun( begStaObj ) && !choValStr ) { setSynRawStr( 'choose' ); return; } // What: Choice Guard. Why: Both copies hold data, and only the person knows which to keep. How: This waits for their choice.
+				if ( rmtManObj && hasDatFun( begStaObj ) && !runChoStr ) { setSynRawStr( 'choose' ); return; } // What: Choice Guard. Why: Both copies hold data, and only the person knows which to keep. How: This waits for their choice.
 
 
 
-				if ( rmtManObj && choValStr === 'device' ) synMetObj = { docs : rmtManObj.docs, rev : rmtManObj.rev }; // What: Device Choice. Why: Keeping this device means the account's copy counts as unchanged, so this device's documents replace it entirely. How: This uses the account's hashes as the last sync.
+				if ( rmtManObj && runChoStr === 'device' ) synMetObj = { docs : rmtManObj.docs, rev : rmtManObj.rev }; // What: Device Choice. Why: Keeping this device means the account's copy counts as unchanged, so this device's documents replace it entirely. How: This uses the account's hashes as the last sync.
 
 
 			}
@@ -767,7 +777,19 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			const resSynObj = await synRunFun( synBacObj, begStaObj, metRcdObj.changedAt, synMetObj, isoDayFun( new Date() ) ); // What: Result Sync Object. Why: The engine does the sync. How: This runs it from begStaObj.
 
 
-			if ( resSynObj.synStaStr === 'newer' ) { setSynRawStr( 'newer' ); return; } // What: Newer Schema Guard. Why: This version of the app can't read the account's copy. How: This shows the status and stops.
+			if ( resSynObj.synStaStr === 'newer' ) { // What: Newer Schema Check. Why: This version of the app can't read the account's copy. How: This shows the status and stops.
+
+
+				choPenRef.current = null; // What: Choice Clear. Why: The run carrying it has finished, and this version can't act on it. How: This drops it.
+
+				setSynRawStr( 'newer' ); // What: Newer Status. Why: The screen says why sync stopped. How: This sets the status.
+
+
+
+				return; // What: Newer Return. Why: Nothing more can be done with this copy. How: This ends this run.
+
+
+			}
 
 
 
@@ -801,6 +823,9 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
+			choPenRef.current = null; // What: Choice Clear. Why: The first sync is recorded, so the choice is spent. How: This drops it.
+
+
 			if ( resSynObj.merStaObj ) { // What: Merge Apply Check. Why: Changes from another device land here. How: This replaces the state through the import action, marked as the hook's own change.
 
 
@@ -830,6 +855,10 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 			console.warn( errCatObj ); // What: Failure Log. Why: The cause stays visible to anyone debugging. How: This logs it.
+
+			if ( runChoStr ) choPenRef.current = null; // What: Failed Choice Clear. Why: A choice whose run failed is asked for again rather than applied later on its own. How: This drops it only when this run carried it.
+
+
 
 			setSynRawStr( navigator.onLine ? 'error' : 'offline' ); // What: Failure Status. Why: Being offline is normal, and any other failure isn't. How: This picks the status by connection.
 
