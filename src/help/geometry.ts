@@ -299,9 +299,9 @@ function claPadFun ( tarRecObj : EdgRecTyp, padHorNum : number, padVerNum : numb
 
 
 		padBotNum : cliRecObj.bottom - tarRecObj.bottom, // What: Pad Bottom Number. Why: The bottom side's own surviving pad is however far the clipped rect's own bottom still sits below tarRecObj's own bottom. How: This subtracts tarRecObj's own bottom from cliRecObj's own bottom.
-		padLefNum : tarRecObj.left - cliRecObj.left,     // What: Pad Left Number. Why: The left side's own surviving pad is however far the clipped rect's own left still sits left of tarRecObj's own left. How: This subtracts cliRecObj's own left from tarRecObj's own left.
-		padRigNum : cliRecObj.right - tarRecObj.right,   // What: Pad Right Number. Why: The right side's own surviving pad is however far the clipped rect's own right still sits right of tarRecObj's own right. How: This subtracts tarRecObj's own right from cliRecObj's own right.
-		padTopNum : tarRecObj.top - cliRecObj.top        // What: Pad Top Number. Why: The top side's own surviving pad is however far the clipped rect's own top still sits above tarRecObj's own top. How: This subtracts cliRecObj's own top from tarRecObj's own top.
+		padLefNum : tarRecObj.left - Math.max( cliRecObj.left, Math.min( 0, tarRecObj.left ) ),                    // What: Pad Left Number. Why: The left side's surviving pad stops at the screen's edge, so a highlight never runs past it. How: This subtracts the clipped left, held at 0 or the target's own left, from tarRecObj's own left.
+		padRigNum : Math.min( cliRecObj.right, Math.max( window.innerWidth, tarRecObj.right ) ) - tarRecObj.right, // What: Pad Right Number. Why: The right side's surviving pad stops at the screen's edge, so a highlight never runs past it. How: This subtracts tarRecObj's own right from the clipped right, held at the window's width or the target's own right.
+		padTopNum : tarRecObj.top - cliRecObj.top // What: Pad Top Number. Why: The top side's own surviving pad is however far the clipped rect's own top still sits above tarRecObj's own top. How: This subtracts cliRecObj's own top from tarRecObj's own top.
 
 
 	};
@@ -502,7 +502,8 @@ const defPadFun = () : number => rhyPixFun( 'm02' ); // What: Default Pad Functi
  *                    corner placement.
  *
  * @returns { bottom, height, left, top, width } for the badge's own
- *          fixed-position placement.
+ *          fixed-position placement, nudged in from the left edge when it
+ *          would only partly pass it.
  *
  * @example
  * ```ts
@@ -524,6 +525,10 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 
 
+	const keeLefFun = ( rawLefNum : number ) : number => rawLefNum < -badSizFun() ? rawLefNum : Math.max( rhyPixFun( 'm05' ), rawLefNum ); // What: Keep Left Function. Why: A badge only partly past the left edge should nudge in to stay visible, like the top. How: This raises its left position to the m05 step unless the badge is wholly off screen. // Vertical Rhythm Base Minus 5 ~= 3.572px
+
+
+
 	if ( cenBadBoo ) { // What: Center Mode Branch. Why: A column group member's own badge centers over its column's top edge instead of using the usual corner placement. How: This returns early with a horizontally-centered badge rect.
 
 
@@ -531,7 +536,7 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 
 
-		return badBoxFun( lefBadNum, topBadNum ); // What: Centered Badge Return. Why: A column group member's own badge is complete once centered. How: This builds the badge rect around the centered left position.
+		return badBoxFun( keeLefFun( lefBadNum ), topBadNum ); // What: Centered Badge Return. Why: A column group member's own badge is complete once centered. How: This builds the badge rect around the centered left position, kept on screen.
 
 
 	}
@@ -550,7 +555,7 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 
 
-	return badBoxFun( lefBadNum, topBadNum ); // What: Badge Rect Return. Why: The caller needs the final fixed-position badge rect back. How: This builds it from the corner placement's left and the vertical top.
+	return badBoxFun( keeLefFun( lefBadNum ), topBadNum ); // What: Badge Rect Return. Why: The caller needs the final fixed-position badge rect back. How: This builds it from the corner placement's left, kept on screen, and the vertical top.
 
 
 }
