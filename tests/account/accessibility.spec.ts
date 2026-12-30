@@ -466,6 +466,43 @@ test( 'a first-sync choice made while a run is in flight still settles', async (
 
 
 
+test( 'a retried first sync that stops to ask announces the question and focuses a choice', async ( { page : curPagObj } ) => { // What: Retried First Sync Test. Why: "Sync now" after a failed first sync can end at the question, which unmounts the button. How: This fails the first sync's cloud reads, presses "Sync now" from the keyboard once they pass, and checks the announcement and focus.
+
+
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+
+
+	const emaAdrStr = await setChoFun( curPagObj ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
+
+
+	await curPagObj.route( /Firestore\/Listen\//, ( rouCurObj ) => rouCurObj.abort() ); // What: Read Abort Route. Why: The first sync has to fail. How: This drops each read request.
+
+	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accStaSpa"]' ) ).toHaveText( /^The last sync didn’t finish/, { timeout : 30000 } ); // What: Failed Sync Wait. Why: The retry starts from the error status. How: This waits for the error sentence.
+
+
+
+	await curPagObj.unroute( /Firestore\/Listen\// ); // What: Route Removal. Why: The retry has to reach the cloud. How: This removes the abort.
+
+
+	errMesArr.length = 0; // What: Staged Error Clear. Why: The browser logs the dropped requests, which the test caused. How: This empties the list before the retry.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).press( 'Enter' ); // What: Sync Now Press Call. Why: A keyboard user retries. How: This presses Enter on "Sync now".
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeFocused( { timeout : 30000 } );                                   // What: Choice Focus Assertion. Why: "Sync now" unmounted while it held focus. How: This checks the first choice holds focus.
+	await expect( curPagObj.locator( '.livRegDiv' ), 'the question is what stays announced' ).toHaveText( 'Which data should this account keep?' ); // What: Question Announcement Assertion. Why: The status sentence must not replace the question. How: This checks the shared region.
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A retry that logged an error failed even if it passed. How: This expects no errors.
+
+
+} );
+
+
+
 test( 'the link-sent and link-needs-address screens pass the accessibility checks', async ( { browserName : engNamStr, page : curPagObj } ) => { // What: Link Screens Test. Why: A signed-out device shows a paste form once a link is sent and a finish form when a link opens where it wasn't requested, and neither is reached by signing in. How: This reaches each and checks it.
 
 

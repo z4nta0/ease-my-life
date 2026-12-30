@@ -543,13 +543,30 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-	React.useEffect( () => { // What: Sync Result Effect. Why: A sync a person asked for ends in a sentence that screen readers must hear, and its disabled button must get focus back. How: This announces the sentence and focuses "Sync now" once the run ends.
+	React.useEffect( () => { // What: Sync Result Effect. Why: A sync a person asked for ends in a sentence that screen readers must hear, or in the first-sync question, and focus must not be lost. How: This announces the sentence and focuses "Sync now" once the run ends, or focuses the first choice when the run ends asking.
 
 
 		const penReqObj = nowPenRef.current; // What: Pending Request Object. Why: The effect only acts on a sync a person asked for. How: This reads the record.
 
 
 		if ( !penReqObj ) return; // What: No Request Guard. Why: Background syncs announce nothing. How: This returns.
+
+
+
+		if ( accSynObj.synStaStr === 'choose' && penReqObj.seeBoo ) { // What: Choice Result Branch. Why: A retried first sync can end by asking which data to keep, which the question's own announcement covers, and "Sync now" unmounts. How: This clears the record, announces nothing, and hands a held focus to the first choice.
+
+
+			nowPenRef.current = null; // What: Request Clear. Why: One press is handled once. How: This clears the record.
+
+
+			if ( penReqObj.focBoo ) document.querySelector< HTMLElement >( '[data-element-name-hook~="accChoBut"]' )?.focus( { preventScroll : true } ); // What: Choice Button Focus Call. Why: "Sync now" left the page while it held focus. How: This focuses the first choice, found by its hook.
+
+
+
+			return; // What: Choice Return. Why: There is no result to announce yet. How: This ends the effect.
+
+
+		}
 
 
 
