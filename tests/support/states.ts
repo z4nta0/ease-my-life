@@ -475,12 +475,11 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'today',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them, and the first group's log holds reminder rows while the second's, the one left open, holds item rows. How: This sends the first two chips their click events directly, which works at any width and leaves the second group's log open, since the second click replaces the first.
+		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: The first group's log holds reminder rows while the second's, the one left open, holds item rows. How: This clicks the first two log chips, which leaves the second group's log open, since the second click replaces the first.
 
 
-			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' );  // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
-			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).nth( 1 ).dispatchEvent( 'click' ); // What: Second Chip Click Call. Why: The second group's log holds item rows. How: This sends its chip a click event.
-
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().click();  // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This clicks its chip.
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).nth( 1 ).click(); // What: Second Chip Click Call. Why: The second group's log holds item rows. How: This clicks its chip.
 
 		}
 
