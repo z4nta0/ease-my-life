@@ -255,7 +255,7 @@ document.addEventListener( 'visibilitychange', () => { // What: Visibility Chang
 
 	if ( document.visibilityState === 'visible' && navigator.serviceWorker ) navigator.serviceWorker.getRegistration().then( ( worRegObj ) => worRegObj?.update() ).catch( () => {} ); // What: Update Check Call. Why: Coming back to the app is when to look for a new version. How: This asks the registration to look for one, ignoring a failed check, such as one made offline.
 
-	else relSafFun(); // What: Hidden Reload Call. Why: A hidden app with an update ready and nothing being edited can reload unseen. How: This tries the safe reload.
+	else if ( updReaBoo ) relNowFun(); // What: Hidden Reload Call. Why: A hidden app with an update ready and nothing being edited can reload unseen. How: This tries the safe reload.
 
 
 } );

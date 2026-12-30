@@ -637,10 +637,11 @@ Cloudflare's nameservers, on the Free plan, in front of Netlify.
   before changing nameservers.
 - **Netlify's certificate**: Netlify still issues the site's own
   certificate, which Full (strict) requires, and renews it without its DNS
-  zone. The current one runs to December 23, 2026, so check the project's
-  Domain management, HTTPS section after its renewal (about late November
-  2026). If renewal fails, set `@` and `www` to DNS only for a few minutes,
-  renew, and proxy them again.
+  zone. It renewed on November 22, 2026 (Let's Encrypt, for the bare domain
+  and `www`, confirmed by the user 2026-12-29) and renews again before
+  February 20, 2027, so check the project's Domain management, HTTPS section
+  after that renewal. If renewal fails, set `@` and `www` to DNS only for a
+  few minutes, renew, and proxy them again.
 
 ## Project-specific rules
 

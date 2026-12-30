@@ -304,7 +304,7 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 
 	// #region Second Hide Check
 
-	await visSetFun( curPagObj, 'hidden' ); // What: Hide Again Call. Why: The sync ends while the app is out of sight. How: This hides the app, which still holds the reload back.
+	await Promise.all( [ expect( curPagObj.waitForEvent( 'load', { timeout : 1000 } ), 'no reload' ).rejects.toThrow( /Timeout/ ), visSetFun( curPagObj, 'hidden' ) ] ); // What: Hidden No Load Wait. Why: A wrong reload takes a moment to land, so the mark read at once could still be there. How: This listens for a load while hiding the app, which still holds the reload back, and expects the wait to time out.
 
 	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: Hidden No Reload Assertion. Why: Hiding again must not reload while sync is busy. How: This checks the mark is still set.
 
