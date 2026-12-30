@@ -1066,6 +1066,31 @@ test( 'skipping a Today reminder announces it and focuses a neighboring check bu
 
 
 
+test( 'cancelling a Today reminder skip confirm hands focus back to "Skip reminder"', async ( { page : curPagObj } ) => { // What: Skip Cancel Focus Test. Why: The confirm's "Cancel" leaves with the confirm, and focus must not fall to the page. How: This adds a reminder, opens its skip confirm from the keyboard, presses "Cancel", and checks "Skip reminder" holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: Reminders live on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+	await addRemFun( curPagObj, 'Focus Skip Cancel' ); // What: Reminder Add Call. Why: The confirm belongs to a reminder card. How: This adds one through the quick-add form.
+
+
+	const remCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Focus Skip Cancel' } ); // What: Reminder Card Locator. Why: Every step works on the added reminder's card. How: This finds it by its name.
+	const skiButLoc = remCarLoc.getByRole( 'button', { name : 'Skip reminder' } );                                              // What: Skip Button Locator. Why: Focus must return to the button that opened the confirm. How: This finds it by name.
+
+
+	await skiButLoc.focus();                   // What: Skip Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Skip Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                        // What: Cancel Press Call. Why: "Cancel" closes the confirm. How: This presses Enter on it.
+
+	await expect( skiButLoc ).toBeFocused(); // What: Skip Focus Assertion. Why: The confirm is gone, so focus must not fall to the page. How: This checks "Skip reminder" holds focus.
+
+
+} );
+
+
+
 test( 'closing the Privacy or Terms window hands focus back to its "View" button', async ( { page : curPagObj } ) => { // What: Legal Window Close Test. Why: The window unmounts with its focused control, and focus must not fall to the page. How: This opens each document, closes one with Escape and one with "Close", and checks its "View" button holds focus.
 
 
