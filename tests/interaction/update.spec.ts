@@ -237,7 +237,7 @@ test( 'a new version reaching a hidden app with nothing being edited reloads it'
 
 
 
-test( 'a new version reaching a hidden app with an editor open waits and shows the note', async ( { page : curPagObj } ) => { // What: Busy Update Test. Why: A reload would throw away an unsaved edit. How: This opens the reminder form, hides the app, fires a control change, and checks no reload comes while the note shows.
+test( 'a new version reaching a hidden app with an editor open waits and shows the note', async ( { page : curPagObj } ) => { // What: Busy Update Test. Why: A reload would throw away an unsaved edit. How: This opens the reminder form, takes focus off its field, hides the app, fires a control change, checks the note shows, and hides the app again to check no reload comes.
 
 
 	// #region Update Setup
@@ -247,6 +247,8 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 
 
 	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Form Open Call. Why: An open add form is something being edited. How: This opens the reminder form.
+
+	await curPagObj.evaluate( () => ( document.activeElement as HTMLElement ).blur() ); // What: Field Blur Call. Why: A focused text field holds the reload back by itself, and this test is about the open form. How: This takes focus off the form's field. // What: Type Assertion Note. Why: A click on "Add" leaves an element focused. How: The as lets blur be called on it.
 
 	await marStiFun( curPagObj ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
 
@@ -265,6 +267,16 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: The open form must survive. How: This checks the page's mark is still set.
 
 	// #endregion Update Checks
+
+
+
+	// #region Second Editor Hide Check
+
+	await Promise.all( [ expect( curPagObj.waitForEvent( 'load', { timeout : 1000 } ), 'no reload' ).rejects.toThrow( /Timeout/ ), visSetFun( curPagObj, 'hidden' ) ] ); // What: Editor Hidden No Load Wait. Why: A wrong reload takes a moment to land, so the mark read at once could still be there. How: This listens for a load while hiding the app, which the open form still holds the reload back, and expects the wait to time out.
+
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: Editor Hidden No Reload Assertion. Why: Hiding again must not reload while a form is open. How: This checks the mark is still set.
+
+	// #endregion Second Editor Hide Check
 
 
 } );
