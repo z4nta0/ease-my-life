@@ -200,6 +200,54 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 
 
 
+test( 'under reduced motion, saving a new conditional or reminder keeps focus on its row', async ( { page : curPagObj } ) => { // What: Reduced Motion Save Focus Test. Why: With no collapse to play, the new row's editor leaves in the same commit, taking the focused "Save" with it. How: This adds one of each under reduced motion, presses "Save" from the keyboard, and checks focus lands on the new row's button.
+
+
+	await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The close runs with no animation. How: This sets the preference.
+
+
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
+
+
+
+	// #region Conditional Save
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Focus Conditional' ); // What: Name Fill Call. Why: A conditional needs a name. How: This types one.
+
+	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).press( 'Enter' ); // What: Save Press Call. Why: A keyboard user saves. How: This presses Enter on "Save".
+
+	await expect( conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]', { hasText : 'Focus Conditional' } ) ).toBeFocused(); // What: Conditional Focus Assertion. Why: Focus must not fall to the page. How: This checks the new row's button holds it.
+
+	// #endregion Conditional Save
+
+
+
+	// #region Reminder Save
+
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Reminders have their own card. How: This finds it.
+
+
+	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+	await opeDisFun( remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).last() ); // What: Items Open Call. Why: The reminder rows sit in the last section. How: This opens it.
+
+	await remSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Reminder Add Click Call. Why: New reminders start from the add button. How: This opens a new row.
+
+	await remSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Focus Reminder' ); // What: Reminder Name Fill Call. Why: A named row is easy to find. How: This types one.
+
+	await remSecLoc.locator( '[data-element-name-hook~="inlEdiDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).press( 'Enter' ); // What: Reminder Save Press Call. Why: A keyboard user saves. How: This presses Enter on "Save".
+
+	await expect( remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]', { hasText : 'Focus Reminder' } ) ).toBeFocused(); // What: Reminder Focus Assertion. Why: Focus must not fall to the page. How: This checks the new row's button holds it.
+
+	// #endregion Reminder Save
+
+
+} );
+
+
+
 test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { // What: Reminder Options Test. Why: Reminder class options save from the matrix. How: This flips one option, saves, and waits for IndexedDB to hold the change.
 
 

@@ -1028,7 +1028,15 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 											} ) : undefined }
-											onSavNewFun={ isaPenBoo ? ( () => savAniFun( tidNamStr ) ) : undefined } // What: On Save New Function. Why: Only a brand-new row commits through the animated save. How: This passes an arrow calling savAniFun with tidNamStr for the pending row, otherwise undefined.
+											onSavNewFun={ isaPenBoo ? ( () => { // What: On Save New Function. Why: Only a brand-new row commits through the animated save, and its focused "Save" goes with the editor, at once under reduced motion. How: This asks for focus on the row's button, then calls savAniFun with tidNamStr, and is undefined for any row but the pending one.
+
+
+												reqFocFun( trgMapObj.getFun( conCurObj.id ) ); // What: Focus Request Call. Why: Focus would fall to the page once the editor unmounts. How: This asks for focus on that row button.
+
+												savAniFun( tidNamStr ); // What: Animated Save Call. Why: The row collapses before the conditional is added. How: This calls savAniFun with tidNamStr.
+
+
+											} ) : undefined }
 										/> // What: Conditional Editor Component. Why: This is the actual editor body for this one conditional. How: This is passed the live conditional, its draft, and every handler this row needs.
 
 
