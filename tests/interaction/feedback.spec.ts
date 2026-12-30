@@ -1634,7 +1634,9 @@ async function resSnaFun ( curPagObj : Page, hanCurObj : ElementHandle< Element 
  * of a filter rail marked still (data-rail-still-active) unless the pill
  * carries data-pill-live-active, whose click still changes something, and
  * so may a card whose tutorial is blocked (a data-*-blocked-active attribute),
- * whose click returns at once. A control that is disabled through
+ * whose click returns at once, and so may an add button marked idle (a
+ * data-*-idle-active attribute), whose press does nothing while its new row is
+ * in progress. A control that is disabled through
  * aria-disabled or a data-*-disabled-active attribute, such as an info tip
  * trigger standing in for a disabled button, may skip both looks; one that
  * only holds a disabled control doesn't. A hover card that isn't a control and
@@ -1664,6 +1666,7 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 	const bloMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-blocked-active$/.test( attCurObj.name ) );                                                   // What: Blocked Marked Boolean. Why: A tutorial card whose tutorial is blocked ignores a click, so it stays still on hover, while a needed but runnable one keeps its hover look. How: This is true for an element carrying a data-*-blocked-active attribute.
 	const cheRadBoo = conCurEle.matches( '[role="radio"][aria-checked="true"], input[type="radio"]:checked' );                                                                       // What: Checked Radio Boolean. Why: The user decided on 2026-11-18 that a chosen theme row or mode card stays still, since clicking it re-chooses the same one. How: This is true for a radio role marked checked or a native radio that is.
 	const disWraBoo = conCurEle.matches( '[aria-disabled="true"]' ) || [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-disabled-active$/.test( attCurObj.name ) ); // What: Disabled Wrap Boolean. Why: The user decided on 2026-11-18 that an info tip trigger around a disabled control stays still on hover and on press, since its action can't run. How: This is true for an element marked aria-disabled or by a data-*-disabled-active attribute, such as the tip on the already-included "Send to Today" button, and never for a control that merely holds a disabled one.
+	const idlMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-idle-active$/.test( attCurObj.name ) );                                                      // What: Idle Marked Boolean. Why: An add button does nothing while its new row is already in progress, so it stays still on hover while keeping its press look. How: This is true for an element carrying a data-*-idle-active attribute.
 	const poiOffBoo = !conCurEle.matches( conSelStr ) && getComputedStyle( conCurEle ).cursor !== 'pointer';                                                                         // What: Pointer Off Boolean. Why: A card that isn't a control and shows no pointer cursor, such as an open row's header, does nothing on a click, so it stays still per the user's decision of 2026-11-18. How: This is true for a non-control whose computed cursor isn't the pointer.
 	const segChoBoo = conCurEle.matches( '[data-element-name-hook~="segConBut"][aria-pressed="true"]' );                                                                             // What: Segment Chosen Boolean. Why: The user decided on 2026-12-07 that the chosen segment of a segmented control stays still on hover, since a click on it does nothing, while other pressed controls, a help or filter toggle, still toggle off. How: This is true for a segmented control button marked pressed, matched by its hook so no other aria-pressed control is freed.
 	const selMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-select-active$/.test( attCurObj.name ) );                                                    // What: Selected Marked Boolean. Why: The user decided on 2026-11-19 that a selected tab, range pill, or chip whose click re-selects what is already selected stays still. How: This is true for an element carrying a data-*-select-active attribute, such as the Stats tab's selected range pill.
@@ -1687,7 +1690,7 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 
 
 		dowBoo : disWraBoo,                                                                                           // What: Down Boolean. Why: Only a control whose action can't run may skip the press look too. How: This is true for a disabled wrapper.
-		hovBoo : bloMarBoo || cheRadBoo || curMarBoo || disWraBoo || poiOffBoo || segChoBoo || selMarBoo || stiPilBoo // What: Hover Boolean. Why: Every still case may skip the hover look. How: This is true when any of the eight holds.
+		hovBoo : bloMarBoo || cheRadBoo || curMarBoo || disWraBoo || idlMarBoo || poiOffBoo || segChoBoo || selMarBoo || stiPilBoo // What: Hover Boolean. Why: Every still case may skip the hover look. How: This is true when any of the nine holds.
 
 
 	};
