@@ -18,7 +18,7 @@
 
 /* #region catHeaHed */
 
-.catHeaHed { /* What: Category Header Header. Why: The header opens and closes the whole section. How: This spreads its contents across a padded row with a pointer cursor and no text selection. */
+.catHeaHed { /* What: Category Header Header. Why: The header opens and closes the whole section. How: This spreads its contents across a padded row with a pointer cursor and no text selection, and eases its hover shade and press dim. */
 
 
 	align-items     : center;
@@ -28,7 +28,35 @@
 	justify-content : space-between;
 	min-height      : calc( var( --ver-rhy-p05 ) * 1rem );       /* Vertical Rhythm Base Plus 5 ~= 59.447px */
 	padding         : var( --spa-ver-m01 ) var( --spa-hor-bas ); /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base ~= 14.572px */
+	transition      : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), background var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base Minus 1 ~= 119.2ms */
 	user-select     : none;
+
+
+}
+.catHeaHed[data-header-toggle-active]:hover:not( :has( button:hover ) ) { /* What: Hovered Category Header Header. Why: A click on the header's padding or gaps toggles the section too, so it should answer the pointer there. How: This shades it with the shared hover tint while the pointer is on no button inside it. */
+
+
+	background : var( --bac-hov-col ); /* Background Hover Color ~= oklch( 0 0 0 ) @ 0.045 opacity */
+
+
+}
+.catHeaHed[data-header-toggle-active]:active:not( :has( button:active ) ) { /* What: Pressed Category Header Header. Why: A press on the header's own space should register like one on its toggle. How: This drops it to about 75% strength while no button inside it is pressed. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Category Header Header. Why: Someone who asked for less motion shouldn't see this ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.catHeaHed { /* What: Still Category Header Header. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

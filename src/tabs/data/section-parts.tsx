@@ -149,9 +149,10 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onCatButFun, o
 			className={ cssModObj.catHeaHed }
 
 			data-element-name-hook='catHeaHed'
+			data-header-toggle-active={ ( !!onCatHeaFun && !butDisBoo ) || undefined } // What: Header Toggle Active Attribute. Why: Only a header whose click toggles its section may answer a hover or a press. How: This sets the presence-only attribute while the caller handles header clicks and the toggle isn't disabled.
 
 			onClick={ onCatHeaFun }
-		>{ /* What: Category Header Header Element. Why: Every section shares the same header shape (chevron, name, and count). How: This wraps the toggle button and any extra controls, and calls onCatHeaFun when clicked. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Category Header Header Element. Why: Every section shares the same header shape (chevron, name, and count). How: This wraps the toggle button and any extra controls, and calls onCatHeaFun when clicked. Its header toggle attribute gives it a hover and press look. Its data-element-name-hook is read by help mode. */ }
 
 
 			<button
