@@ -124,8 +124,8 @@ tests/output/report` opens the HTML report.
 - `npm run test:responsive`: measures every tab at 375 to 1280px for
   sideways scrolling, off-screen or spilling content, and overlapping
   controls (a control laid absolutely over its sibling, such as the custom
-  theme's name, is placed there by design), saving a screenshot of each, in
-  Chromium, Firefox, and WebKit.
+  theme's name, is placed there by design), saving a screenshot of each, and
+  checks the overlaps alone at 320px, in Chromium, Firefox, and WebKit.
 - `npm run test:rules`: checks `firestore.rules` in the Firebase Emulator,
   which it starts and stops around the suite (it needs Java 21): a paid,
   verified owner reads and writes its own copy one revision at a time, and
