@@ -328,7 +328,7 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onTogCatFun, ref, sumTex
 
 
 
-type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : string, disValBoo? : boolean, onAddRowFun : () => void, touDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
+type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addIdlBoo? : boolean, addLabStr : string, disValBoo? : boolean, onAddRowFun : () => void, touDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
 
 // #region RowAddCom
 
@@ -346,6 +346,9 @@ type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : stri
  * @param props.addButRef   - Add Button Reference: The caller's own ref,
  *                            attached to the real button so focus can return
  *                            to it.
+ * @param props.addIdlBoo   - Add Idle Boolean: Whether a press on the real
+ *                            button does nothing for now, so it takes no
+ *                            hover look, never when it's left out.
  * @param props.addLabStr   - Add Label String: The row's visible label, also
  *                            the action the disabled tip names.
  * @param props.disValBoo   - Disabled Value Boolean: Whether the real button
@@ -368,7 +371,7 @@ type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : stri
  *
 */
 
-function RowAddCom ( { addButRef, addLabStr, disValBoo, onAddRowFun, touDisBoo, tutProBoo } : RdcProTyp ) : React.JSX.Element {
+function RowAddCom ( { addButRef, addIdlBoo, addLabStr, disValBoo, onAddRowFun, touDisBoo, tutProBoo } : RdcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -409,6 +412,7 @@ function RowAddCom ( { addButRef, addLabStr, disValBoo, onAddRowFun, touDisBoo, 
 					className={ cssModObj.rowAddBut }
 
 					data-element-name-hook='rowAddBut'
+					data-row-add-idle-active={ addIdlBoo || undefined } // What: Row Add Idle Active Attribute. Why: A button a press can't use for now must not promise one on hover. How: This sets the presence-only attribute while addIdlBoo is true.
 
 					disabled={ disValBoo }
 

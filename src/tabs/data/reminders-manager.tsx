@@ -1021,6 +1021,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 							<RowAddCom
 								addButRef={ trgMapObj.setFun( 'add' ) } // What: Add Button Reference. Why: A cancelled or deleted row hands focus to the "New reminder" button. How: This files the button under the add key in the trigger map.
+								addIdlBoo={ !!newTasObj } // What: Add Idle Boolean. Why: A press does nothing while a brand-new reminder is still unkept. How: This is true while newTasObj holds one.
 								addLabStr='New reminder'
 								touDisBoo
 								tutProBoo={ tutProBoo }

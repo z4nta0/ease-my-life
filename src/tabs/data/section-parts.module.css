@@ -397,7 +397,7 @@
 
 
 }
-.rowAddBut:hover { /* What: Hovered Row Add Button. Why: The live button should respond to the pointer, which the disabled span beside it never does. How: This tints it in the accent color. */
+.rowAddBut:not( [data-row-add-idle-active] ):hover { /* What: Hovered Row Add Button. Why: The button should respond to the pointer while a press adds a row, which the disabled span beside it never does. How: This tints it in the accent color, except while a new row is already in progress. */
 
 
 	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
