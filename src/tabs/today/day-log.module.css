@@ -1719,7 +1719,7 @@
 	.remRowDiv { /* What: Tightest Reminders Table Grid. Why: The when and status columns need to shrink again. How: This narrows both value columns a rhythm step further. */
 
 
-		grid-template-columns : 1fr calc( var( --ver-rhy-p06 ) * 1rem ) calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.761px */
+		grid-template-columns : 1fr calc( var( --ver-rhy-p06 ) * 1rem ) calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.751px */
 
 
 	}
