@@ -1727,7 +1727,7 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 
 
 
-test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back', async ( { page : curPagObj } ) => { // What: Tour End Focus Test. Why: The coach card unmounts with the pressed button, and focus must not fall to the page. How: This takes two tutorials from the keyboard, ends one with "Skip" and walks the other to "Done", and checks focus lands on the control that started it or the main area.
+test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back', async ( { page : curPagObj } ) => { // What: Tour End Focus Test. Why: The coach card unmounts with the pressed button, and focus must not fall to the page. How: This takes two tutorials from the keyboard, ends one with "Skip" and walks the other to "Done", and checks focus lands on the control that started the first and, since that one is gone by then, on the main area after the second.
 
 
 	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The ! tells TypeScript it is set.
@@ -1746,6 +1746,8 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 
 	// #region Skip End
 
+	await staButLoc.first().evaluate( ( butCurEle ) => butCurEle.setAttribute( 'data-test-opener-active', '' ) ); // What: Opener Mark Call. Why: The same button becomes the card's undo check, so it's followed by a mark rather than by name. How: This sets a test attribute on it.
+
 	await staButLoc.first().press( 'Enter' ); // What: First Start Call. Why: A keyboard user opens a tutorial. How: This presses Enter on the first card.
 
 	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: First Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
@@ -1754,7 +1756,7 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 
 	await expect( touActLoc ).toHaveCount( 0 ); // What: Tour Over Assertion. Why: The focus check only means something once the tour is over. How: This waits for the body's tour mark to leave.
 
-	await expect( focLoc ).toHaveAttribute( 'data-element-name-hook', /carCheBut|appConMai/ ); // What: Skip Focus Assertion. Why: Focus must not fall to the page. How: This checks the start control or the main area holds it.
+	await expect( curPagObj.locator( '[data-test-opener-active]' ) ).toBeFocused(); // What: Skip Focus Assertion. Why: The skipped card keeps its button, so focus returns to it. How: This checks the marked start control holds it.
 
 	// #endregion Skip End
 
@@ -1762,7 +1764,14 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 
 	// #region Done End
 
-	await curPagObj.getByRole( 'button', { name : /^Start the .*Stats/ } ).press( 'Enter' ); // What: Second Start Call. Why: The Stats page tour's steps all advance from the keyboard. How: This presses Enter on its card.
+	const staStsLoc = curPagObj.getByRole( 'button', { name : /^Start the .*Stats/ } ); // What: Stats Start Locator. Why: The second walk takes the Stats page tour. How: This finds its card's start button.
+
+
+	await curPagObj.locator( '[data-test-opener-active]' ).evaluate( ( butCurEle ) => butCurEle.removeAttribute( 'data-test-opener-active' ) ); // What: Mark Clear Call. Why: The next check must find only the second card's button. How: This removes the test attribute.
+
+	await staStsLoc.evaluate( ( butCurEle ) => butCurEle.setAttribute( 'data-test-opener-active', '' ) ); // What: Second Mark Call. Why: The Done path has to show its button is gone. How: This sets the test attribute on it.
+
+	await staStsLoc.press( 'Enter' ); // What: Second Start Call. Why: The Stats page tour's steps all advance from the keyboard. How: This presses Enter on its card.
 
 	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: Second Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
 
@@ -1787,7 +1796,8 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 
 	} ).toPass( { timeout : 60000 } );
 
-	await expect( focLoc ).toHaveAttribute( 'data-element-name-hook', /carCheBut|appConMai/ ); // What: Done Focus Assertion. Why: Focus must not fall to the page. How: This checks the start control or the main area holds it.
+	await expect( curPagObj.locator( '[data-test-opener-active]' ) ).toHaveCount( 0 );                      // What: Opener Gone Assertion. Why: The main area is the target only when the starting control left. How: This checks the marked button is gone.
+	await expect( focLoc ).toHaveAttribute( 'data-element-name-hook', /appConMai/ );                        // What: Done Focus Assertion. Why: Focus must not fall to the page. How: This checks the main area holds it.
 
 	// #endregion Done End
 
