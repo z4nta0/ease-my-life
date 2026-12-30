@@ -255,6 +255,7 @@ function ConSupCom () : React.JSX.Element {
 	const [ draMesStr, setDraMesStr ] = React.useState( '' );    // What: Draft Message String And Setter. Why: The message field needs somewhere to hold its own typed value before sending. How: This is bound to the message textarea below and read by senForFun.
 	const [ senTimNum, setSenTimNum ] = React.useState( 0 );     // What: Sent Time Number And Setter. Why: A successful send needs both a truthy flag and a fresh React key to replay the "sent" note if the user sends a second message later. How: This is set to Date.now() on a successful send and used as both the visibility check and the key below.
 	const [ shoErrBoo, setShoErrBoo ] = React.useState( false ); // What: Show Error Boolean And Setter. Why: Pressing "Send" with an empty field needs to surface a validation message. How: This is set true by senForFun's own guard and cleared once a send attempt passes validation.
+	const [ attCouNum, setAttCouNum ] = React.useState( 0 );     // What: Attempt Count Number And Setter. Why: A second refused send has to be announced again. How: This counts the refused send attempts, and keys the validation message.
 	const [ senFaiBoo, setSenFaiBoo ] = React.useState( false ); // What: Send Failed Boolean And Setter. Why: A failed POST needs to surface the fallback address instead of leaving the user stuck. How: This is set inside senForFun's own catch handler.
 	const [ adrCopBoo, setAdrCopBoo ] = React.useState( false ); // What: Address Copied Boolean And Setter. Why: The fallback "Copy address" button needs to confirm the copy actually happened. How: This is set true by copAdrFun and cleared 2,400ms later.
 	const [ botFieStr, setBotFieStr ] = React.useState( '' );    // What: Bot Field String And Setter. Why: A spam bot filling this hidden field is the signal a real human never would. How: This is posted alongside the real fields and left for Netlify's own spam filtering to act on.
@@ -431,7 +432,18 @@ function ConSupCom () : React.JSX.Element {
 
 
 
-		if ( !canSenBoo ) { setShoErrBoo( true ); return; } // What: Draft Validity Guard. Why: Both fields are required before anything can be sent. How: This surfaces the validation message and bails out whenever canSenBoo is false.
+		if ( !canSenBoo ) { // What: Draft Validity Guard. Why: Both fields are required before anything can be sent. How: This surfaces the validation message and bails out whenever canSenBoo is false.
+
+
+			setShoErrBoo( true ); // What: Show Error Set. Why: The refusal needs its message. How: This sets the validation-error flag.
+
+			setAttCouNum( ( preAttNum ) => preAttNum + 1 ); // What: Attempt Count Call. Why: A new key remounts the message, so the alert region announces each refusal. How: This adds one to the count.
+
+
+			return; // What: Refused Return. Why: Nothing is sent while a field is empty. How: This stops here.
+
+
+		}
 
 
 
@@ -732,7 +744,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 									<span
-										key='verr' // What: Validation Key. Why: The validation message keeps a name of its own beside the failure message. How: This keys the span 'verr'.
+										key={ `verr-${ attCouNum }` } // What: Validation Key. Why: Each refused send must be announced, and the message keeps a name of its own beside the failure message. How: This keys the span by the refused send count.
 
 										className={ cssModObj.supValSpa }
 									>Please fill out both form fields.</span> // What: Support Validation Span Element. Why: This is the actual validation copy shown on an empty-field send attempt. How: This renders fixed text explaining what is missing.

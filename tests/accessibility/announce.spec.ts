@@ -154,6 +154,31 @@ test( 'an empty send puts the validation note in the alert region', async ( { pa
 
 
 
+test( 'a second empty send shows the validation note anew', async ( { page : curPagObj } ) => { // What: Repeat Empty Send Test. Why: The same note staying on screen would say nothing to a screen reader user on a second refusal. How: This presses "Send" twice with nothing typed and checks the second note is a new element.
+
+
+	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
+
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: First Send Click Call. Why: An empty send is refused. How: This presses "Send" with nothing typed.
+
+	await expect( curPagObj.locator( `${ ALE_LOC_STR } span` ) ).toHaveText( 'Please fill out both form fields.' ); // What: First Note Assertion. Why: The note must show before it can be replaced. How: This checks its sentence.
+
+
+	const firNotEle = ( await curPagObj.locator( `${ ALE_LOC_STR } span` ).elementHandle() )!; // What: First Note Element. Why: A region announces what is added to it, so the second note must not be this element. How: This holds the first note. // What: Non-Null Note. Why: The assertion above proved the note is there. How: The ! tells TypeScript the handle is set.
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Second Send Click Call. Why: The second refusal is the case under test. How: This presses "Send" again.
+
+	await expect.poll( () => firNotEle.evaluate( ( notCurEle ) => notCurEle.isConnected ), 'the first note is replaced' ).toBe( false );     // What: Old Note Gone Assertion. Why: Only a new element is announced again. How: This checks the first note left the page.
+	await expect( curPagObj.locator( `${ ALE_LOC_STR } span` ), 'one note shows' ).toHaveText( 'Please fill out both form fields.' ); // What: Second Note Assertion. Why: The refusal must still be told. How: This checks the new note holds the sentence.
+
+
+} );
+
+
+
 test( 'a failed send puts the fallback note in the alert region and hands focus back to "Send"', async ( { page : curPagObj } ) => { // What: Failed Send Test. Why: Screen reader users have to hear that the message didn't go through. How: This sends with the connection dropped and checks the alert region and the focus.
 
 
