@@ -130,7 +130,7 @@
 	padding          : 0 var( --spa-hor-m02 );                                             /* Spacing Horizontal Base Minus 2 ~= 8.304px */
 	transform-origin : left center;
 	transition       : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
-	width            : auto;
+	width            : 100%; /* What: Shrinkable Width. Why: An automatic width would set the header's narrowest width and push the page sideways on a narrow phone. How: A percentage width adds nothing to that narrowest width, and max-width still caps the field. */
 
 
 }
