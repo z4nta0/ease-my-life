@@ -603,8 +603,8 @@ ask for, beside the Settings modal that shows them in the app.
   service worker precaches them, and Workbox's clean URL matching serves them
   before its app fallback (checked in all three engines).
 - **Checked** by `tests/accessibility/legal-pages.spec.ts` in all three
-  engines: axe at 375 and 1,280px, the skip link, reflow at 320px, and no
-  motion under reduced motion.
+  engines: axe at 375 and 1,280px, the skip link, every link and button's
+  name, a Tab walk, reflow at 320px, and no motion under reduced motion.
 - **Editing the text**: change `legal-text.tsx`, and the modal and both
   pages follow.
 
