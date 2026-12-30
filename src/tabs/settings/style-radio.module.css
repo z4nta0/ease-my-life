@@ -120,8 +120,8 @@
 
 
 }
-.modOptLab:active,
-.modOptLab[data-option-select-active]:active { /* What: Pressed Mode Option Label. Why: A press on a full-width row should register, and a scale would jostle the row, so it tints instead; the chosen row takes the same tint, since its hover rule would otherwise hold the accent. How: This shades it with the pressed surface, which its background transition eases. */
+.modOptLab:where( :not( :has( .styPreBut:active ) ) ):active,
+.modOptLab[data-option-select-active]:where( :not( :has( .styPreBut:active ) ) ):active { /* What: Pressed Mode Option Label. Why: A press on a full-width row should register, and a scale would jostle the row, so it tints instead; the chosen row takes the same tint, since its hover rule would otherwise hold the accent, and a press on "Preview", which only previews, leaves the row alone. How: This shades it with the pressed surface, which its background transition eases, unless "Preview" is what's pressed. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
