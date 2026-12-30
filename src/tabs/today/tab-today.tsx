@@ -4713,7 +4713,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-								{ ediModBoo ? 'Done' : 'Edit Mode' }{ /* What: Edit Mode Label Expression. Why: The same rail button enters and leaves Edit Mode. How: This reads "Done" while Edit Mode is on, otherwise "Edit Mode". */ }
+								<FadLabCom labTexStr={ ediModBoo ? 'Done' : 'Edit Mode' } />{ /* What: Fade Label Component. Why: The same rail button enters and leaves Edit Mode, and its words should cross-fade as it does. How: This reads "Done" while Edit Mode is on, otherwise "Edit Mode". */ }
 
 
 							</button>
