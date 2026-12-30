@@ -345,13 +345,14 @@
 /* #endregion setInfDiv */
 
 
-.rowConDiv { /* What: Row Confirm Div. Why: A destructive action's "Cancel" and confirm buttons swap in for its single button. How: This lines them up in a row that keeps its size and plays the shared footer swap-in. */
+.rowConDiv { /* What: Row Confirm Div. Why: A destructive action's "Cancel" and confirm buttons swap in for its single button. How: This lines them up in a row that keeps its size, wraps where its row stacks and runs out of room, and plays the shared footer swap-in. */
 
 
 	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	display   : flex;
 	flex      : 0 0 auto;
-	gap       : var( --spa-hor-m02 );                                                      /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+	flex-wrap : wrap;
+	gap       : var( --spa-ver-m02 ) var( --spa-hor-m02 );                                 /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base Minus 2 ~= 8.304px */
 
 
 }
@@ -412,6 +413,20 @@
 /* #region resRowDiv */
 
 /* What: Reset Row Div Pointer. Why: The reset row sits in the same row shape as the others, shared with them. How: Its rule sits in the stoRowDiv region. */
+@container appRooDiv ( max-width : 640px ) { /* What: Narrow Reset Row Div With Cloud Confirm. Why: The signed-in confirm's three buttons are wider than a narrow row can hold beside its text. How: This applies only when the app is 640px wide or less. */
+
+
+	.resRowDiv:has( .rowConDiv > :nth-child( 3 ) ) { /* What: Stacked Reset Row Div. Why: The three buttons need the row's full width. How: This stacks the text above the buttons while the confirm holds a third one. */
+
+
+		align-items    : flex-start;
+		flex-direction : column;
+
+
+	}
+
+
+}
 
 
 /* #region setInfDiv */
