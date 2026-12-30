@@ -17,6 +17,7 @@ import { odcCarFun   } from '../support/app.ts';                       // What: 
 import { ONB_STI_ARR } from '../../src/state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: The tutorial check needs a sample task ID. How: This reads it.
 import { opeCarFun   } from '../support/app.ts';                       // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';                       // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
+import { opeConFun   } from '../support/app.ts';                       // What: Open Conditional Function. Why: The boost check boots its own state, then works inside the Conditionals card. How: This opens the card.
 import { opeFixFun   } from '../support/app.ts';                       // What: Open Fixture Function. Why: The Today and help checks need the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts';                    // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts';                    // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
@@ -971,6 +972,44 @@ test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to
 
 
 	await conRotFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round-Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
+
+
+} );
+
+
+
+test( 'a boost "Reset" hands focus on as it disables itself', async ( { page : curPagObj } ) => { // What: Boost Reset Focus Test. Why: A press disables the focused "Reset", and focus must not fall to the page. How: This gives the conditionals a boost, resets the first listed one from the keyboard, and checks a control in the card holds focus.
+
+
+	const staAppObj = reaFixFun(); // What: State App Object. Why: "Reset" is only usable on a boost above zero. How: This reads the backup.
+
+
+	for ( const conCurObj of staAppObj.conditionals ) Object.assign( conCurObj, { mode : 'dynamic', value : 5 } ); // What: Boost Set Loop. Why: Whichever conditional the card lists first must carry a boost to reset. How: This makes each one dynamic with a value of 5.
+
+
+
+
+	await wriStaFun( curPagObj, staAppObj ); // What: State Load Call. Why: The app boots on the written state. How: This writes it into storage.
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The app reads the state at launch. How: This opens it.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Switch Call. Why: The Conditionals card lives there. How: This switches to the Data tab.
+
+
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the card and finds it.
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the boost. How: This opens the first conditional's row.
+
+
+	const resButLoc = conSecLoc.getByRole( 'button', { name : 'Reset boost to zero' } ); // What: Reset Button Locator. Why: This is the button under test. How: This finds it by name.
+
+
+	await resButLoc.focus();                   // What: Reset Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Reset Press Call. Why: The press resets the boost. How: This presses Enter on it.
+
+	await expect( resButLoc ).toBeDisabled();                       // What: Disabled Assertion. Why: A zero boost leaves nothing to reset. How: This checks the button disabled itself.
+	await expect( conSecLoc.locator( ':focus:not(:disabled)' ) ).toHaveCount( 1 ); // What: Focus Kept Assertion. Why: Focus must land on a control rather than the page. How: This checks something in the card holds it.
 
 
 } );

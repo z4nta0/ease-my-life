@@ -7,8 +7,9 @@ import cssModObj from './boost-reset.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: BooResCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { durMilFun } from '../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The "Reset" tick loop's shortest and longest durations come from the duration scale. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function. Why: Under reduced motion the boost value drops to 0 at once instead of ticking down. How: This is checked when "Reset" is pressed.
+import { durMilFun } from '../utils/rhythm.ts';  // What: Duration Millisecond Function. Why: The "Reset" tick loop's shortest and longest durations come from the duration scale. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { neaUsaFun } from './focus-handoff.ts';  // What: Nearest Usable Function. Why: Pressing "Reset" disables the focused button, and focus must not fall to the page. How: This finds the control focus moves to.
+import { redMotFun } from '../utils/motion.ts';  // What: Reduced Motion Function. Why: Under reduced motion the boost value drops to 0 at once instead of ticking down. How: This is checked when "Reset" is pressed.
 
 // #endregion Imports
 
@@ -43,7 +44,8 @@ type BrcProTyp = { booValNum : number, onResBooFun : () => void, sufTexStr? : st
  * @summary
  * The dynamic-mode "+N" Boost value plus its "Reset" lever. Clicking
  * "Reset" commits the value to 0 (via onResBooFun) and animates the shown
- * number ticking down to zero.
+ * number ticking down to zero. The press disables the button, so focus moves
+ * first to the usable control nearest it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -78,10 +80,17 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 	React.useEffect( () => () => cancelAnimationFrame( aniFraRef.current ), [] );                     // What: Unmount Cleanup Effect. Why: A tick loop still running when this component unmounts must not keep scheduling frames forever. How: This cancels whatever frame ID aniFraRef holds when the component unmounts.
 
 
-	const runResFun = () => { // What: Run Reset Function. Why: Clicking "Reset" must commit the real booValNum to 0 immediately while animating the shown number ticking down to match. How: This guards against a no-op reset, respects reduced motion, then drives a duration-scaled eased tick loop down to 0.
+	const runResFun = ( cliEveObj : React.MouseEvent< HTMLButtonElement > ) => { // What: Run Reset Function. Why: Clicking "Reset" must commit the real booValNum to 0 immediately while animating the shown number ticking down to match. How: This guards against a no-op reset, hands focus on from the button, respects reduced motion, then drives a duration-scaled eased tick loop down to 0.
 
 
 		if ( !booValNum ) return; // What: No Value Guard. Why: There is nothing to reset when the boost is already at 0. How: This bails out before touching onResBooFun or starting any animation.
+
+
+
+		const butCurEle = cliEveObj.currentTarget; // What: Button Current Element. Why: The focus check below needs the pressed button itself. How: This reads it from the click event.
+
+
+		if ( document.activeElement === butCurEle ) neaUsaFun( butCurEle )?.focus( { preventScroll : true } ); // What: Nearest Focus Branch. Why: The reset disables the button, which would drop its focus to the page. How: This moves focus to the usable control nearest the button, while the button still holds it.
 
 
 
