@@ -3,7 +3,9 @@
 
 // #region Imports
 
+import { addRemFun   } from './app.ts';           // What: Add Reminder Function. Why: The reminder confirm and editor states need a reminder on Today. How: This adds one through the quick-add form.
 import { aniEndFun   } from './accessibility.ts'; // What: Animation End Function. Why: The legal page is read once its animations settle. How: This waits for them to finish.
+import { ENT_CAR_STR } from './today.ts';         // What: Entry Card String. Why: The item confirm state opens a real entry card's editor. How: This selects one.
 import { fakInsFun   } from './app.ts';           // What: Fake Install Function. Why: The install result state needs the browser's install offer. How: This fires a faked offer.
 import { FIX_DAY_STR } from './app.ts';           // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
 import { insClcFun   } from './clock.ts';         // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
@@ -11,6 +13,7 @@ import { opeCarFun   } from './app.ts';           // What: Open Card Function. W
 import { opeConFun   } from './app.ts';           // What: Open Conditional Function. Why: The Conditionals card must be open before a row is added. How: This finds the card and opens it when it reads closed.
 import { opeDisFun   } from './app.ts';           // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
 import { opeFixFun   } from './app.ts';           // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
+import { opePicFun   } from './app.ts';           // What: Open Picker Function. Why: The picker confirm state works in the first picker's card. How: This opens it and its "Controls".
 import { picOneFun   } from './today.ts';         // What: Pick One Function. Why: The pick state needs a pick the reel has settled on. How: This presses "Pick One" and waits for "Send to Today" to enable.
 import { remCarFun   } from './app.ts';           // What: Reminder Card Function. Why: The reminder state works inside the Reminders card. How: This opens the card and its section and hands the card back.
 import { selTabFun   } from './app.ts';           // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
@@ -1891,6 +1894,125 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			await curPagObj.locator( '[data-element-name-hook~="scoTabBut"]' ).filter( { hasText : 'Reminders' } ).click(); // What: Reminders Scope Click. Why: Pressing the tab narrows the page to reminders. How: This presses the one carrying that word.
 
 			await curPagObj.getByRole( 'button', { name : 'Next page' } ).first().waitFor(); // What: Pager Wait. Why: The checks read the page once the breakdown pages. How: This waits for the "Next page" arrow.
+
+
+		}
+
+
+	},
+
+	{ // What: Item Delete Confirm Phone State. Why: A Today item editor's delete confirm swaps its footer's buttons. How: This opens Today at 375px, opens the first item's editor, and presses its "Delete".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'item-delete-confirm-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Item Confirm Action Function. Why: The state shows the confirm open. How: This presses "Edit", then the editor's "Delete", and waits for its "Cancel".
+
+
+			await curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ).click(); // What: Editor Open Click. Why: The confirm lives in the editor's footer. How: This presses the first card's "Edit".
+
+			await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the footer's "Delete".
+
+			await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
+
+
+		}
+
+
+	},
+
+	{ // What: Picker Delete Confirm Phone State. Why: A Data picker's delete confirm swaps its footer's buttons. How: This opens Data at 375px, opens the first picker's "Controls", and presses its "Delete".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'picker-delete-confirm-phone',
+		tabStr : 'data',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Picker Confirm Action Function. Why: The state shows the confirm open. How: This opens the card's "Controls", presses the footer's "Delete", and waits for its "Cancel".
+
+
+			const picCarLoc = await opePicFun( curPagObj ); // What: Picker Card Locator. Why: The footer sits in the first card's "Controls". How: This opens both.
+
+
+			await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the footer's "Delete".
+
+			await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
+
+
+		}
+
+
+	},
+
+	{ // What: Pool Delete Confirm Phone State. Why: A pool row's delete confirm takes over the row's buttons. How: This opens Pickers at 375px and presses the first pool row's delete button.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'pool-delete-confirm-phone',
+		tabStr : 'picker',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Pool Confirm Action Function. Why: The state shows the confirm open. How: This presses the first row's delete button and waits for the confirm.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Delete "]' ).first().click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the first row's delete button.
+
+			await curPagObj.locator( '[class*="delActDiv"]' ).first().getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
+
+
+		}
+
+
+	},
+
+	{ // What: Skip Confirm Phone State. Why: A reminder card's skip confirm swaps its buttons. How: This opens Today at 375px, adds a reminder, and presses its "Skip reminder".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'skip-confirm-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Skip Confirm Action Function. Why: The state shows the confirm open. How: This adds a reminder, presses its "Skip reminder", and waits for "Confirm".
+
+
+			await addRemFun( curPagObj, 'Check Reminder' ); // What: Reminder Add Call. Why: The confirm belongs to a reminder card. How: This adds one.
+
+			await curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Check Reminder' } ).getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Click. Why: The press opens the confirm. How: This presses the card's "Skip reminder".
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for "Confirm".
+
+
+		}
+
+
+	},
+
+	{ // What: Reminder Editor Phone State. Why: A Today reminder's open editor holds fields and buttons no other state draws. How: This opens Today at 375px, adds a reminder, and presses its "Edit reminder".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'reminder-editor-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Reminder Editor Action Function. Why: The state shows the editor open. How: This adds a reminder, presses its "Edit reminder", and waits for the footer.
+
+
+			await addRemFun( curPagObj, 'Check Reminder' ); // What: Reminder Add Call. Why: The editor belongs to a reminder card. How: This adds one.
+
+			await curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Check Reminder' } ).getByRole( 'button', { name : 'Edit reminder' } ).click(); // What: Edit Click. Why: The press opens the editor. How: This presses the card's "Edit reminder".
+
+			await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).waitFor(); // What: Editor Wait. Why: The checks read the page once the editor shows. How: This waits for its footer.
 
 
 		}
