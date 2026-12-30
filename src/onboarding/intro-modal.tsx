@@ -38,7 +38,7 @@ import { useModIneFun } from '../ui/modal-inert.ts';   // What: Use Modal Inert 
 
 // #region Components
 
-type ImcProTyp = { begLabStr? : string, focMaiBoo? : boolean, icoTopEle : React.ReactNode, onBegTouFun : () => void, onRetUsrFun? : () => void, onSkiTouFun : () => void, parEleArr : React.ReactNode[], pilLabArr? : string[], retLabStr? : string, skiLabStr? : string, titHeaStr : string }; // What: Intro-Modal-Component Props Type. Why: Every tour opens with the same intro modal, filled with its own icon, heading, paragraphs, pills, and button labels. How: This types IntModCom's props.
+type ImcProTyp = { begLabStr? : string, butOnlBoo? : boolean, focMaiBoo? : boolean, icoTopEle : React.ReactNode, onBegTouFun : () => void, onRetUsrFun? : () => void, onSkiTouFun : () => void, parEleArr : React.ReactNode[], pilLabArr? : string[], retLabStr? : string, skiLabStr? : string, titHeaStr : string }; // What: Intro-Modal-Component Props Type. Why: Every tour opens with the same intro modal, filled with its own icon, heading, paragraphs, pills, and button labels. How: This types IntModCom's props.
 
 // #region IntModCom
 
@@ -54,12 +54,16 @@ type ImcProTyp = { begLabStr? : string, focMaiBoo? : boolean, icoTopEle : React.
  * the button labels fall back to defaults; only the structure and the two
  * buttons' own styling are meant to stay identical across every tour that uses
  * this component. Each button label has a default, such as "Get started",
- * which a caller can replace.
+ * which a caller can replace. Escape and a tap of the dimmed backdrop act as
+ * the skip button does, unless the caller keeps the modal to its buttons.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.begLabStr   - Begin Label String: The primary button's own
  *                            visible text; defaults to "Get started".
+ * @param props.butOnlBoo   - Button Only Boolean: True keeps the modal to its
+ *                            buttons, ignoring Escape and backdrop taps;
+ *                            defaults to false.
  * @param props.focMaiBoo   - Focus Main Boolean: True sends focus to the main
  *                            area after a skip, for a card no control
  *                            opened; defaults to false, which returns it
@@ -99,7 +103,7 @@ type ImcProTyp = { begLabStr? : string, focMaiBoo? : boolean, icoTopEle : React.
  *
 */
 
-function IntModCom ( { begLabStr = 'Get started', focMaiBoo = false, icoTopEle, onBegTouFun, onRetUsrFun, onSkiTouFun, parEleArr, pilLabArr, retLabStr = 'I’ve used Ease My Life before', skiLabStr = 'Skip', titHeaStr } : ImcProTyp ) : React.ReactPortal {
+function IntModCom ( { begLabStr = 'Get started', butOnlBoo = false, focMaiBoo = false, icoTopEle, onBegTouFun, onRetUsrFun, onSkiTouFun, parEleArr, pilLabArr, retLabStr = 'I’ve used Ease My Life before', skiLabStr = 'Skip', titHeaStr } : ImcProTyp ) : React.ReactPortal {
 
 
 	const redMotBoo = redMotFun(); // What: Reduced Motion Boolean. Why: The card's own slide-in entrance animation should be skipped when the user prefers reduced motion. How: This calls the shared redMotFun() check once per render.
@@ -110,6 +114,8 @@ function IntModCom ( { begLabStr = 'Get started', focMaiBoo = false, icoTopEle, 
 
 	const [ opeCurEle ] = React.useState( () => document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null ); // What: Opener Current Element. Why: A skipped tour hands focus back to the control that opened its card. How: This reads the focused control on the first render, before the primary button takes focus.
 	const [ artCurEle ] = React.useState( () => opeCurEle?.closest( 'article' ) ?? null );                                                                                  // What: Article Current Element. Why: A cancelled card swaps its start control for an undo check in the same card. How: This reads the card holding the opener.
+
+	const scrPreRef = React.useRef( false ); // What: Scrim Press Reference. Why: A drag that starts on the card and ends on the backdrop sends a click to the backdrop, and isn't a tap on it. How: This records whether the latest press started on the backdrop itself.
 
 	const priButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Primary Button Reference. Why: The primary action button needs a stable handle so it can be focused on mount. How: This starts null and is attached to the primary button's own ref prop below.
 
@@ -154,6 +160,46 @@ function IntModCom ( { begLabStr = 'Get started', focMaiBoo = false, icoTopEle, 
 
 
 
+	// #region Skip Handling
+
+	const skiLeaFun = staLeaFun( () => { onSkiTouFun(); latFocFun( focMaiBoo ? maiTarFun : opeTarFun, 600 ); } ); // What: Skip Leave Function. Why: The skip button, Escape, and a backdrop tap all decline the tour the same way, and a skipped card must hand focus on rather than drop it to the page. How: This starts the leave, then runs onSkiTouFun and focuses the opener, or the main area when focMaiBoo asks.
+
+
+	React.useEffect( () => { // What: Escape Skip Effect. Why: A modal closes on Escape, unless the caller keeps it to its buttons. How: This listens for keys on the document, subscribing again on each render so it calls the latest skiLeaFun.
+
+
+		if ( butOnlBoo ) return; // What: Button Only Guard. Why: A button-only modal ignores Escape. How: This skips the listener.
+
+
+
+		const escKeyFun = ( keyDowObj : KeyboardEvent ) => { // What: Escape Key Function. Why: Escape declines the tour, and no other layer should act on the same press. How: This marks an Escape handled and runs skiLeaFun.
+
+
+			if ( keyDowObj.key !== 'Escape' ) return; // What: Non Escape Guard. Why: Escape is the one key this handler acts on. How: This ignores every other key.
+
+
+
+			keyDowObj.preventDefault(); // What: Handled Mark Call. Why: A listener that checks for a handled Escape, such as the inline editors' shared one, must leave this press alone. How: This prevents the key's default action.
+
+			skiLeaFun(); // What: Skip Call. Why: Escape acts as the skip button does. How: This calls skiLeaFun.
+
+
+		};
+
+
+		document.addEventListener( 'keydown', escKeyFun, true ); // What: Escape Listener Add. Why: The press must be marked before a bubble phase listener reads it. How: This registers escKeyFun in the capture phase.
+
+
+
+		return () => document.removeEventListener( 'keydown', escKeyFun, true ); // What: Escape Listener Cleanup. Why: The listener must not outlive the modal or go stale. How: This removes the same function.
+
+
+	} );
+
+	// #endregion Skip Handling
+
+
+
 	return createPortal( // What: Modal Portal Return. Why: The modal must lay over the whole app rather than render inside whichever tab mounted it. How: This portals the scrim and its card onto document.body.
 
 
@@ -168,7 +214,9 @@ function IntModCom ( { begLabStr = 'Get started', focMaiBoo = false, icoTopEle, 
 			role='dialog'
 
 			onAnimationEnd={ ( aniEveObj ) => { if ( leaFunObj && aniEveObj.target === aniEveObj.currentTarget ) leaFunObj.runFun(); } } // What: On Animation End. Why: The chosen button's handler must wait for the scrim's own leave to finish, not a child's animation ending. How: This runs the stored handler once, only when the animation that ended is the scrim's own and a leave is playing.
-		>{ /* What: Intro Scrim Div Element. Why: This is the modal's own full-viewport, scrollable backdrop. How: This wraps the intro card below and marks itself as an accessible dialog named by titHeaStr. Its data-element-name-hook is read by the Escape-key handler and the test suites. */ }
+			onClick={ ( cliEveObj ) => { if ( !butOnlBoo && scrPreRef.current && cliEveObj.target === cliEveObj.currentTarget ) skiLeaFun(); } } // What: On Click. Why: A tap of the dimmed backdrop declines the tour. How: This runs skiLeaFun when the press and the click both landed on the backdrop itself and the modal isn't button-only.
+			onPointerDown={ ( poiEveObj ) => { scrPreRef.current = poiEveObj.target === poiEveObj.currentTarget; } } // What: On Pointer Down. Why: The click handler needs to know where the press started. How: This records whether it started on the backdrop itself.
+		>{ /* What: Intro Scrim Div Element. Why: This is the modal's own full-viewport, scrollable backdrop. How: This wraps the intro card below, marks itself as an accessible dialog named by titHeaStr, and takes a tap on itself as a skip unless butOnlBoo is set. Its data-element-name-hook is read by the Escape-key handler and the test suites. */ }
 
 
 			<div
@@ -242,7 +290,7 @@ function IntModCom ( { begLabStr = 'Get started', focMaiBoo = false, icoTopEle, 
 					<button
 						className={` ${ cssModObj.intActBut }   ${ cssModObj.intActButGhost } `}
 
-						onClick={ staLeaFun( () => { onSkiTouFun(); latFocFun( focMaiBoo ? maiTarFun : opeTarFun, 600 ); } ) } // What: On Click. Why: A skipped card must hand focus on rather than drop it to the page. How: This starts the leave, then runs onSkiTouFun and focuses the opener, or the main area when focMaiBoo asks.
+						onClick={ skiLeaFun }
 					>{ skiLabStr }</button>{ /* What: Intro Action Button Element. Why: A user must always be able to decline a tour instead of taking it, so this is styled as the quieter ghost button. How: This calls onSkiTouFun once the leave ends after a click. */ }
 
 					{ onRetUsrFun && ( // What: Returning User Check. Why: Not every intro modal offers a way past onboarding for someone who has used the app before. How: This shows the text button when the caller passes its handler.

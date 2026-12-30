@@ -468,6 +468,43 @@ const lauRunFun = async ( curPagObj : Page, butSelStr : string ) : Promise< void
 
 // #endregion lauRunFun
 
+
+
+// #region modStaFun
+
+/**
+ * modStaFun = Modal Stays Function
+ *
+ * @summary
+ * Checks that the open intro modal is still up and not leaving, after giving
+ * a wrong close half a second to happen.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page showing the modal.
+ * @param actNamStr - Action Name String: Names the press in a failure.
+ *
+ * @returns A promise that settles once the modal is checked, with no value.
+ *
+ * @example
+ * ```ts
+ * await modStaFun(curPagObj, 'Escape') // => Promise<void>
+ * ```
+ *
+*/
+
+const modStaFun = async ( curPagObj : Page, actNamStr : string ) : Promise< void > => { // What: Modal Stays Function. Why: Some presses must leave the modal open. How: This waits, then checks the modal.
+
+
+	await curPagObj.waitForTimeout( 500 ); // What: Leave Wait. Why: A wrong close would take a moment to show. How: This gives it half a second.
+
+	await expect( curPagObj.locator( INT_MOD_STR ), `${ actNamStr } leaves the modal open` ).toBeVisible(); // What: Modal Open Assertion. Why: The press must not close the modal. How: This expects it showing.
+
+
+};
+
+// #endregion modStaFun
+
 // #endregion Helpers
 
 
@@ -585,6 +622,102 @@ for ( const vieWidNum of SCA_WID_ARR ) test( `the whole onboarding at ${ vieWidN
 
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: No Errors Assertion. Why: The whole onboarding must run cleanly. How: This expects no errors.
+
+
+} );
+
+
+
+test( 'an intro modal closes on Escape and a backdrop tap, but the welcome one does not', async ( { page : curPagObj } ) => { // What: Intro Dismiss Test. Why: A tutorial's intro card declines on Escape or a backdrop tap, while the first-run welcome card stays button-only. How: This checks each press on the welcome card, then on two launchers' cards.
+
+
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: Any page error fails the run. How: This collects them.
+
+
+
+	// #region Page Setup
+
+	await sizPagFun( curPagObj, SCA_WID_ARR[ 0 ] ); // What: Page Size Call. Why: The backdrop beside the card is narrowest on a phone. How: This sizes the page to the first scan width.
+
+	await insClcFun( curPagObj, FIX_DAY_STR, 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
+
+	await curPagObj.goto( '/' ); // What: App Load Call. Why: An empty install shows the Welcome modal. How: This opens the app.
+
+	const intModLoc = curPagObj.locator( INT_MOD_STR ); // What: Intro Modal Locator. Why: Each check reads the open modal. How: This finds it.
+
+	// #endregion Page Setup
+
+
+
+	// #region Welcome Card Stays
+
+	await intModLoc.waitFor( { timeout : 15000 } ); // What: Welcome Wait. Why: The modal opens after the app loads. How: This waits for it.
+
+	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Press Call. Why: The welcome card must ignore Escape. How: This presses it.
+
+	await modStaFun( curPagObj, 'Escape on the welcome card' ); // What: Welcome Escape Check. Why: The card must stay. How: This checks it.
+
+	await intModLoc.click( { position : { x : 4, y : 4 } } ); // What: Backdrop Click Call. Why: The welcome card must ignore a backdrop tap. How: This clicks the backdrop's corner.
+
+	await modStaFun( curPagObj, 'a backdrop tap on the welcome card' ); // What: Welcome Tap Check. Why: The card must stay. How: This checks it.
+
+	await intModLoc.getByRole( 'button', { name : 'I’ll explore myself' } ).click(); // What: Welcome Skip Click. Why: The launchers follow a skipped welcome. How: This presses the skip button.
+
+	// #endregion Welcome Card Stays
+
+
+
+	// #region Tutorial Card Skips
+
+	const lauButLoc = curPagObj.locator( LAU_BUT_STR ).first(); // What: Launcher Button Locator. Why: Each dismissal needs a tutorial card. How: This finds the first unplayed launcher.
+
+
+	await lauButLoc.click(); // What: Launcher Click Call. Why: The launcher opens its intro modal. How: This clicks it.
+
+	await intModLoc.getByRole( 'heading' ).click(); // What: Card Click Call. Why: A tap on the card must not decline the tour. How: This clicks its heading.
+
+	await modStaFun( curPagObj, 'a tap on the card' ); // What: Card Tap Check. Why: The card must stay. How: This checks it.
+
+
+
+	const heaBoxObj = ( await intModLoc.getByRole( 'heading' ).boundingBox() )!; // What: Heading Box Object. Why: The drag starts on the card. How: This reads the heading's place. // What: Non-Null Note. Why: The heading was just clicked, so it's drawn. How: The ! tells TypeScript the box is set.
+
+
+	await curPagObj.mouse.move( heaBoxObj.x + 5, heaBoxObj.y + 5 ); // What: Drag Start Move. Why: The drag starts on the card. How: This moves onto the heading.
+
+	await curPagObj.mouse.down(); // What: Drag Press Call. Why: The press lands on the card. How: This presses the button.
+
+	await curPagObj.mouse.move( 4, 4 ); // What: Drag End Move. Why: The release lands on the backdrop. How: This moves to its corner.
+
+	await curPagObj.mouse.up(); // What: Drag Release Call. Why: A drag off the card isn't a tap on the backdrop. How: This releases there.
+
+	await modStaFun( curPagObj, 'a drag from the card to the backdrop' ); // What: Drag Check. Why: The card must stay. How: This checks it.
+
+	await intModLoc.click( { position : { x : 4, y : 4 } } ); // What: Backdrop Click Call. Why: A backdrop tap declines the tour. How: This clicks the backdrop's corner.
+
+	await expect( intModLoc ).toHaveCount( 0 ); // What: Tap Closed Assertion. Why: The tap closes the card. How: This expects it gone.
+
+	await waiStaFun( curPagObj, ( staAppObj ) => Object.values( staAppObj.onboarding.checklist ).filter( ( cheEntObj ) => cheEntObj.status === 'cancelled' ).length === 1, 'tap cancelled the tutorial' ); // What: Tap Saved Wait. Why: A backdrop tap records what the skip button does. How: This waits for one cancelled entry.
+
+
+
+	await lauButLoc.click(); // What: Next Launcher Click Call. Why: Escape needs a card of its own. How: This opens the next unplayed launcher.
+
+	await intModLoc.waitFor( { timeout : 15000 } ); // What: Next Modal Wait. Why: Escape needs the card up. How: This waits for it.
+
+	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Skip Call. Why: Escape declines the tour. How: This presses it.
+
+	await expect( intModLoc ).toHaveCount( 0 ); // What: Escape Closed Assertion. Why: Escape closes the card. How: This expects it gone.
+
+	await waiStaFun( curPagObj, ( staAppObj ) => Object.values( staAppObj.onboarding.checklist ).filter( ( cheEntObj ) => cheEntObj.status === 'cancelled' ).length === 2, 'Escape cancelled the tutorial' ); // What: Escape Saved Wait. Why: Escape records what the skip button does. How: This waits for two cancelled entries.
+
+	await expect( curPagObj.locator( 'body' ) ).not.toBeFocused(); // What: Focus Kept Assertion. Why: A skipped card hands focus on. How: This expects focus off the page body.
+
+	// #endregion Tutorial Card Skips
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: No Errors Assertion. Why: Dismissing cards must run cleanly. How: This expects no errors.
 
 
 } );

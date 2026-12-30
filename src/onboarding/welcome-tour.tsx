@@ -578,6 +578,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 			<IntModCom
 				begLabStr='Take the quick tour'
+				butOnlBoo // What: Button Only Boolean. Why: A stray Escape or backdrop tap must not skip the first-run onboarding. How: This keeps the welcome modal to its buttons.
 				focMaiBoo
 				icoTopEle={ BRA_ICO_ELE }
 				parEleArr={ [ // What: Paragraph Element Array. Why: The intro modal's own body needs its full set of paragraphs passed as one prop. How: This holds the 3 paragraph entries below, mixing a JSX fragment (for bolded phrases) and plain strings.
