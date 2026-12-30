@@ -93,7 +93,7 @@
 
 
 }
-.catHeaBut:active { /* What: Pressed Category Header Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+.catHeaBut:where( :not( :disabled ) ):active { /* What: Pressed Category Header Button. Why: A text-styled control presses by dimming, and a disabled one, which a press can't change, stays still. How: This drops an enabled button to about 75% strength, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
@@ -260,7 +260,7 @@
 
 
 }
-.catTogBut:active { /* What: Pressed Category Toggle Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+.catTogBut:where( :not( :disabled ) ):active { /* What: Pressed Category Toggle Button. Why: A text-styled control presses by dimming, and a disabled one, which a press can't change, stays still. How: This drops an enabled button to about 75% strength, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
@@ -455,7 +455,7 @@
 
 
 }
-.rowAddBut:active { /* What: Pressed Row Add Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+.rowAddBut:where( :not( :disabled ) ):active { /* What: Pressed Row Add Button. Why: A text-styled control presses by dimming, and a disabled one, which a press can't change, stays still. How: This drops an enabled button to about 75% strength, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
