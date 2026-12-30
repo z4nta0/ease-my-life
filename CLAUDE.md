@@ -384,7 +384,7 @@ build, served with `_redirects`, `_headers`, and compression.
     preview image in `public/assets/` keep their names, so a changed one
     takes a new name, as `og-image-3.png` did.
   - `build.sourcemap` is on, since the repository is public, and the
-    security suite's secret search passes over the maps.
+    security suite's secret search reads the maps too.
   - The boot splash script and the service worker's registration script
     (`injectRegister : 'script-defer'`) load deferred, which took the first
     paint from about 1.20s to 1.05s.
