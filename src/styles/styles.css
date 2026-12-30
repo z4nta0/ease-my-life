@@ -1109,7 +1109,6 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 
 		max-height : calc( var( --ver-rhy-p09 ) * 1rem ); /* Vertical Rhythm Base Plus 9 ~= 183.074px */ /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
-		opacity    : 1;
 
 
 	}
