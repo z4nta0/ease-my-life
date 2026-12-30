@@ -10,7 +10,7 @@ import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Pro
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Each link and button must be announced by a clean name. How: This reads the accessibility tree and returns the badly named links and buttons it finds.
 import { opeStaFun   } from '../support/states.ts';        // What: Open State Function. Why: Each check opens and settles its state first. How: This loads it and waits for it.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels. How: This is the width the reflow check opens each state at.
-import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check reads how far the page reaches past the viewport. How: This measures the root element's scroll width less its visible width.
+import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check reads how far the page reaches past the viewport. How: This lists what reaches past the viewport's sides.
 import { test        } from '@playwright/test';            // What: Test. Why: Each check of each state is its own test. How: This declares them.
 
 // #endregion Imports
@@ -191,14 +191,14 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each che
 
 
 
-	test( `${ staRcdObj.ideStr } reflows at ${ REF_WID_NUM }px without scrolling sideways`, async ( { page : curPagObj } ) => { // What: Reflow Test. Why: Zoomed-in visitors read in one column without scrolling sideways. How: This opens the state at the reflow width and compares the page's scroll width with its visible width.
+	test( `${ staRcdObj.ideStr } reflows at ${ REF_WID_NUM }px without scrolling sideways`, async ( { page : curPagObj } ) => { // What: Reflow Test. Why: Zoomed-in visitors read in one column without scrolling sideways. How: This opens the state at the reflow width and lists anything reaching past the viewport's sides.
 
 
 		await opeStaFun( curPagObj, { ...staRcdObj, widNum : REF_WID_NUM } ); // What: Narrow State Open Call. Why: Reflow is judged at WCAG's narrowest width. How: This opens the state with its width replaced by the reflow width.
 
 
 
-		expect( await sidOveFun( curPagObj ) ).toBeLessThanOrEqual( 0 ); // What: No Sideways Scroll Assertion. Why: The page passes only when nothing reaches past the viewport's width. How: This expects the page's sideways overflow, its scroll width less its visible width, to stay at zero or below.
+		expect( await sidOveFun( curPagObj ) ).toEqual( [] ); // What: No Sideways Overflow Assertion. Why: The page passes only when nothing reaches past the viewport's sides. How: This expects no overflow problems, clipped content included.
 
 
 	} );

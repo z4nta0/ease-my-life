@@ -137,27 +137,115 @@ async function scaAxeFun ( curPagObj : Page, incSelArr : string[] = [] ) : Promi
  * sidOveFun = Sideways Overflow Function
  *
  * @summary
- * Measures how far the page's content reaches past the viewport's width, as
- * the root element's scroll width less its visible width. A page that doesn't
- * scroll sideways measures zero or less.
+ * Lists what reaches past the viewport's sides: the page itself when its root
+ * element's scroll width outgrows its visible width, and each outermost
+ * drawn element whose box crosses the left or right edge, since the app's own
+ * containers clip such content without ever scrolling the page. Content held
+ * in a sideways scroller of its own, cut off behind an ellipsis, hidden from
+ * sight, or marked aria-hidden, such as the background flourish, is left out.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPagObj - Current Page Object: The page to measure.
  *
- * @returns A promise that resolves with the overflow in CSS pixels.
+ * @returns A promise that resolves with one line per problem.
  *
  * @example
  * ```ts
- * await sidOveFun(curPagObj) // => 0
+ * await sidOveFun(curPagObj) // => []
  * ```
  *
 */
 
-async function sidOveFun ( curPagObj : Page ) : Promise< number > {
+async function sidOveFun ( curPagObj : Page ) : Promise< string[] > {
 
 
-	return curPagObj.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth ); // What: Overflow Width Return. Why: The root element is what scrolls the page sideways. How: This subtracts its visible width from its scrollable width in the page.
+	return curPagObj.evaluate( () => { // What: Overflow Lines Return. Why: Only the page can measure its own boxes. How: This checks the page's scroll width, then each element's box, in the page.
+
+
+		const vieWidNum = document.documentElement.clientWidth; // What: View Width Number. Why: Overflow is measured against the visible width. How: This reads it.
+		const proLisArr : string[] = [];                        // What: Problem List Array. Why: The check reports every offender at once. How: This collects one line each.
+
+
+		if ( document.documentElement.scrollWidth > vieWidNum ) proLisArr.push( `page scrolls sideways: ${ document.documentElement.scrollWidth.toLocaleString( 'en-US' ) } wide on a ${ vieWidNum.toLocaleString( 'en-US' ) } screen` ); // What: Page Scroll Check. Why: The page must never scroll sideways. How: This compares its scroll width with its visible width.
+
+
+
+		const offEdgFun = ( curDomEle : Element | null ) => { // What: Off Edge Function. Why: An element and its parent are judged the same way. How: This reports whether a box crosses the left or right edge.
+
+
+			const eleRecObj = curDomEle?.getBoundingClientRect(); // What: Element Rect Object. Why: Overflow is measured from the element's box. How: This measures it.
+
+
+
+			return !!eleRecObj && ( eleRecObj.right > vieWidNum + 1 || eleRecObj.left < -1 ); // What: Off Edge Return. Why: A pixel of rounding is not an overflow. How: This checks both edges with that allowance.
+
+
+		};
+
+
+
+		const scrAncFun = ( curDomEle : Element ) => { // What: Scroll Ancestor Function. Why: A container that scrolls sideways, like a pill rail, holds its overflow on purpose. How: This looks for such an ancestor.
+
+
+			for ( let ancDomEle = curDomEle.parentElement; ancDomEle && ancDomEle !== document.body; ancDomEle = ancDomEle.parentElement ) if ( [ 'auto', 'scroll' ].includes( getComputedStyle( ancDomEle ).overflowX ) ) return true; // What: Ancestor Walk Loop. Why: Any sideways scroller contains the element, while one that only clips would cut it off. How: This returns true at the first scroller found.
+
+
+
+			return false; // What: No Ancestor Return. Why: Nothing contains the element sideways. How: This returns false.
+
+
+		};
+
+
+
+		const trnAncFun = ( curDomEle : Element ) => { // What: Truncated Ancestor Function. Why: Text cut off behind an ellipsis is truncated on purpose. How: This looks for an ellipsis ancestor.
+
+
+			for ( let ancDomEle = curDomEle.parentElement; ancDomEle && ancDomEle !== document.body; ancDomEle = ancDomEle.parentElement ) if ( getComputedStyle( ancDomEle ).textOverflow === 'ellipsis' ) return true; // What: Truncation Walk Loop. Why: The truncating box holds the cut text. How: This returns true at the first ellipsis box found.
+
+
+
+			return false; // What: No Truncation Return. Why: Nothing cuts the element off on purpose. How: This returns false.
+
+
+		};
+
+
+
+		for ( const curDomEle of Array.from( document.querySelectorAll( 'body *' ) ) ) { // What: Element Loop. Why: A clipping container hides overflow from the page's scroll width. How: This walks every element.
+
+
+			const eleRecObj = curDomEle.getBoundingClientRect(); // What: Element Rect Object. Why: An empty box shows nothing. How: This measures it.
+			const eleStyObj = getComputedStyle( curDomEle );     // What: Element Style Object. Why: Hidden elements can't look cut off. How: This reads their styles.
+
+			const ariHidBoo = !!curDomEle.closest( '[aria-hidden="true"]' ); // What: ARIA Hidden Boolean. Why: Decorative content, such as the flourish, is meant to bleed. How: This looks for a hiding ancestor or itself.
+			const notDraBoo = eleRecObj.width <= 1 || eleRecObj.height <= 1; // What: Not Drawn Boolean. Why: A visually hidden or empty box isn't seen. How: This checks its size.
+			const unsShoBoo = eleStyObj.visibility === 'hidden' || Number( eleStyObj.opacity ) === 0; // What: Unseen Shown Boolean. Why: A hidden or fully transparent box can't be seen. How: This checks its visibility and opacity.
+
+
+			if ( ariHidBoo || notDraBoo || unsShoBoo || scrAncFun( curDomEle ) || trnAncFun( curDomEle ) ) continue; // What: Unjudged Guard. Why: Hidden, decorative, and contained elements are fine. How: This skips them.
+
+
+
+			if ( !offEdgFun( curDomEle ) || offEdgFun( curDomEle.parentElement ) ) continue; // What: Outermost Guard. Why: A child of an overflowing parent repeats its report. How: This keeps only the outermost offender.
+
+
+
+			const eleNamStr = curDomEle.getAttribute( 'data-element-name-hook' ) || curDomEle.getAttribute( 'aria-label' ) || curDomEle.tagName.toLowerCase(); // What: Element Name String. Why: The report names the element as clearly as it can. How: This takes the hook, then the label, then the tag.
+
+
+			proLisArr.push( `off screen: ${ eleNamStr } "${ ( curDomEle.textContent || '' ).trim().slice( 0, 40 ) }" spans ${ Math.round( eleRecObj.left ).toLocaleString( 'en-US' ) } to ${ Math.round( eleRecObj.right ).toLocaleString( 'en-US' ) } on a ${ vieWidNum.toLocaleString( 'en-US' ) } screen` ); // What: Off Screen Report. Why: Content must stay on screen. How: This records the offender and its span.
+
+
+		}
+
+
+
+		return proLisArr; // What: Problem List Return. Why: The caller expects none. How: This returns the collected lines.
+
+
+	} );
 
 
 }
