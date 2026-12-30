@@ -923,6 +923,8 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 						<span
+							key={ perMesObj.texStr } // What: Persist Message Key. Why: A new result replacing a shown one should pop in rather than swap at once. How: A new text remounts the span, replaying its pop.
+
 							className={ cssModObj.setMesSpa }
 
 							data-message-error-active={ !perMesObj.okaBoo || undefined } // What: Message Error Active Attribute. Why: A failed attempt reads red. How: This is present only while perMesObj.okaBoo is false.
