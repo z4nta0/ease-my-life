@@ -1599,6 +1599,48 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
+	// #region supRunFun
+
+	/**
+	 * supRunFun = Suppressed Run Function
+	 *
+	 * @summary
+	 * Runs a callback with the click-guard suppressed, so the synthetic
+	 * clicks the callback makes aren't blocked as off-target. The guard is
+	 * back on once the callback returns.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param runCalFun - Run Callback Function: The callback to run while the
+	 *                    guard is suppressed.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * supRunFun(runCalFun) // => void
+	 * ```
+	 *
+	*/
+
+	const supRunFun = ( runCalFun : () => void ) => { // What: Suppressed Run Function. Why: The guard would otherwise block a caller-driven synthetic click, since curSteRef still points at the current step. How: This flips supGuaRef on, calls runCalFun, and flips it back off.
+
+
+		supGuaRef.current = true; // What: Guard Suppression. Why: runCalFun's own synthetic clicks must not be blocked by the guard, see supGuaRef's own comment above. How: This flips supGuaRef.current on.
+
+
+		runCalFun(); // What: Suppressed Callback. Why: The caller's work runs while the guard is off. How: This calls runCalFun with no arguments.
+
+
+		supGuaRef.current = false; // What: Guard Suppression Release. Why: The suppression must only cover the callback's own synthetic clicks, not any real click made afterward. How: This flips supGuaRef.current back off.
+
+
+	};
+
+	// #endregion supRunFun
+
+
+
 	// #region Tour Completion Actions
 
 	// #region finTouFun
@@ -1678,13 +1720,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		actStoObj.setOnbFun( { activeTour : null } ); // What: Active Tour Clear. Why: A skipped tour must not still look resBoo to a future mount. How: This overwrites the persisted checkpoint with null.
 
 
-		supGuaRef.current = true; // What: Guard Suppression. Why: A caller's own onSkiTouFun can drive real synthetic clicks to undo in-progress state (e.g. clicking Edit Mode's real "Cancel" button), and curSteRef.current still points at the step being left, so without this the guard would read that click as off-target and block it via preventDefault/stopPropagation before the target's own handler ever runs, the same reasoning as bacSteFun's own onBacTouFun call below. How: This flips supGuaRef.current on before calling onSkiTouFun/onFinTouFun.
-
-
-		( onSkiTouFun || onFinTouFun )(); // What: Skip Or Finish Callback. Why: onSkiTouFun is optional; a caller that does not need the distinction (e.g. a tour with nothing to clean up on a "Skip") can omit it and everything still funnels through onFinTouFun. How: This calls whichever of the two is actually present.
-
-
-		supGuaRef.current = false; // What: Guard Suppression Release. Why: The suppression above must only cover onSkiTouFun/onFinTouFun's own synthetic clicks, not any real click the user makes afterward. How: This flips supGuaRef.current back off immediately after the call above returns.
+		supRunFun( () => ( onSkiTouFun || onFinTouFun )() ); // What: Skip Or Finish Callback. Why: onSkiTouFun is optional; a caller that does not need the distinction (e.g. a tour with nothing to clean up on a "Skip") can omit it and everything still funnels through onFinTouFun. A caller's own onSkiTouFun can drive real synthetic clicks to undo in-progress state (e.g. clicking Edit Mode's real "Cancel" button), so it runs with the click-guard suppressed. How: This calls whichever of the two is actually present through supRunFun.
 
 
 		todTopFun( actIdeStr, selTabFun ); // What: Today Landing. Why: A skipped tour should always end on a pristine Today too, same as a finished one. How: This calls the shared todTopFun helper with the current actIdeStr tab and selTabFun.
@@ -1740,13 +1776,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		if ( onBacTouFun ) { // What: On-Go-Back Guard. Why: Not every caller supplies undo side effects. How: This only runs the suppressed onBacTouFun call when the prop is actually present.
 
 
-			supGuaRef.current = true; // What: Guard Suppression. Why: onBacTouFun's own synthetic clicks must not be blocked by the guard below, see supGuaRef's own comment above. How: This flips supGuaRef.current on before calling onBacTouFun.
-
-
-			onBacTouFun( claSteNum ); // What: On-Go-Back Callback. Why: The caller's own undo side effects must run before the step index actually changes. How: This calls onBacTouFun with the destination step number.
-
-
-			supGuaRef.current = false; // What: Guard Suppression Release. Why: The suppression above must only cover onBacTouFun's own synthetic clicks. How: This flips supGuaRef.current back off immediately after the call above returns.
+			supRunFun( () => onBacTouFun( claSteNum ) ); // What: On-Go-Back Callback. Why: The caller's own undo side effects must run before the step index actually changes, and their synthetic clicks must not be blocked by the click-guard. How: This calls onBacTouFun with the destination step number through supRunFun.
 
 
 		}
@@ -1799,13 +1829,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		if ( curSteObj.runFun ) { // What: Run Side Effect Guard. Why: Not every step supplies a side effect. How: This only runs the suppressed curSteObj.runFun() call when the current step actually names one.
 
 
-			supGuaRef.current = true; // What: Guard Suppression. Why: A runFun() that drives a real click on something outside the current step's own target (e.g. staging the next step's target on a different part of the page) would otherwise get blocked by the same document-level guard that stops the user clicking off-target, since curSteRef.current still points at this step (the index has not advanced yet), so a synthetic click landing anywhere else would read as off-target and get preventDefault/stopPropagation'd before its own handler ever runs. How: This flips supGuaRef.current on before calling curSteObj.runFun().
-
-
-			curSteObj.runFun(); // What: Run Callback. Why: The step's own declared side effect must actually execute. How: This calls curSteObj.runFun() with no arguments.
-
-
-			supGuaRef.current = false; // What: Guard Suppression Release. Why: The suppression above must only cover runFun()'s own synthetic clicks. How: This flips supGuaRef.current back off immediately after the call above returns.
+			supRunFun( () => curSteObj.runFun!() ); // What: Run Callback. Why: The step's own declared side effect must run, and a runFun() that drives a real click outside the step's own target (e.g. staging the next step's target) would otherwise be blocked by the click-guard before the target's own handler ran. How: This calls curSteObj.runFun() with no arguments through supRunFun. // What: Non-Null Note. Why: The guard above found runFun present, and TypeScript can't carry that into the callback. How: The ! asserts it.
 
 
 		}
