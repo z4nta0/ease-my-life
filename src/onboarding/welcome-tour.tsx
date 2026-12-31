@@ -341,6 +341,42 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 
+	// #region donSkiFun
+
+	/**
+	 * donSkiFun = Done Skip Function
+	 *
+	 * @summary
+	 * Marks the welcome modal done and then runs the shared skip cleanup, for
+	 * the ways out of the modal that don't take the tour.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * donSkiFun() // => void
+	 * ```
+	 *
+	*/
+
+	const donSkiFun = () => { // What: Done Skip Function. Why: Leaving the modal without the tour must both retire it and reach the tutorial checklist. How: This calls welDonFun and then skiEndFun.
+
+
+		welDonFun(); // What: Welcome Done Call. Why: The welcome modal should never show again. How: This persists onboarding.welcomed as true.
+
+		skiEndFun(); // What: Skip End Call. Why: Today needs its setup checklist, the same as after a skip from inside the tour. How: This seeds and hides the samples, then finishes the tour.
+
+
+	};
+
+	// #endregion donSkiFun
+
+
+
 	// #region Tour Steps
 
 	// #region steObjArr
@@ -607,12 +643,10 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 				} }
-				onRetUsrFun={ () => { // What: On Returning User Function. Why: Someone who has used the app before is restoring a backup or signing in to sync, and needs neither the tour nor the tutorials. How: This persists welcomed, runs skiEndFun's shared skip cleanup, then opens Settings at the Account section, with "Import" just above it.
+				onRetUsrFun={ () => { // What: On Returning User Function. Why: Someone who has used the app before is restoring a backup or signing in to sync, and needs neither the tour nor the tutorials. How: This persists welcomed and runs the skip cleanup through donSkiFun, then opens Settings at the Account section, with "Import" just above it.
 
 
-					welDonFun(); // What: Welcome Done Call. Why: The welcome modal should never show again. How: This persists onboarding.welcomed as true.
-
-					skiEndFun(); // What: Skip End Call. Why: If the person changes their mind and imports nothing, Today still has its setup checklist, the same as after a skip, and an import or sync replaces all of it anyway. How: This seeds and hides the samples, then finishes the tour.
+					donSkiFun(); // What: Done Skip Call. Why: The modal should never show again, and if the person changes their mind and imports nothing, Today still has its setup checklist, which an import or sync replaces anyway. How: This persists welcomed and runs the skip cleanup.
 
 					selTabFun( 'settings' ); // What: Settings Switch Call. Why: Signing in and importing both live on the Settings tab. How: This switches to it.
 
@@ -640,12 +674,10 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 				} }
-				onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skipping still needs to land on the exact same "few small tutorials" checklist phase the full tour reaches at its own last step, since without it Today would have nothing to show. How: This persists welcomed, runs skiEndFun's shared skip cleanup, and lands back on a pristine Today.
+				onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skipping still needs to land on the exact same "few small tutorials" checklist phase the full tour reaches at its own last step, since without it Today would have nothing to show. How: This persists welcomed and runs the skip cleanup through donSkiFun, then lands back on a pristine Today.
 
 
-					welDonFun(); // What: Welcome Done Call. Why: Skipping is also the point this welcome modal should never show again. How: This persists onboarding.welcomed as true.
-
-					skiEndFun(); // What: Skip End Call. Why: Skipping from the modal must reach the tutorial checklist phase, the same as skipping from inside the tour. How: This seeds and hides the samples, then finishes the tour.
+					donSkiFun(); // What: Done Skip Call. Why: Skipping retires the modal and must reach the tutorial checklist phase, the same as skipping from inside the tour. How: This persists welcomed and runs the skip cleanup.
 
 					todTopFun( actIdeStr, selTabFun ); // What: Today Landing Call. Why: Skipping should always land back on a pristine, top-scrolled Today, same as the guided tour's own "Skip" and "Done" paths. How: This hands the active tab ID and the tab switcher to todTopFun.
 
