@@ -1155,11 +1155,10 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
-	const extFieEle = ( () => { // What: Extra Fields Element. Why: Every repeat kind except 'once' has its own extra schedule subsection, computed once as an IIFE and rendered inside the collapse below. How: This resolves curRepStr, then renders whichever of the 6 conditional blocks below match it.
+	const curRepStr = tasRcdObj.repeat === 'once' ? lasExtRef.current : tasRcdObj.repeat; // What: Current Repeat String. Why: While collapsing back to 'once', the subsection below should keep showing its last real kind instead of blanking. How: This picks lasExtRef's own remembered kind only while tasRcdObj.repeat is 'once'.
 
 
-		const curRepStr = tasRcdObj.repeat === 'once' ? lasExtRef.current : tasRcdObj.repeat; // What: Current Repeat String. Why: While collapsing back to 'once', the subsection below should keep showing its last real kind instead of blanking. How: This picks lasExtRef's own remembered kind only while tasRcdObj.repeat is 'once'.
-
+	const extFieEle = ( () => { // What: Extra Fields Element. Why: Every repeat kind except 'once' has its own extra schedule subsection, computed once as an IIFE and rendered inside the collapse below. How: This reads curRepStr and renders whichever of the 6 conditional blocks below match it.
 
 
 		return (
@@ -1613,7 +1612,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 				<div
-					key={ tasRcdObj.repeat === 'once' ? lasExtRef.current : tasRcdObj.repeat } // What: Extra Kind Key. Why: A genuine kind switch should remount the subsection, but collapsing back to 'once' should not. How: This keys on the remembered last kind while repeat is 'once', the real repeat otherwise.
+					key={ curRepStr } // What: Extra Kind Key. Why: A genuine kind switch should remount the subsection, but collapsing back to 'once' should not. How: This keys on the remembered last kind while repeat is 'once', the real repeat otherwise.
 
 					className={ cssModObj.remExtDiv }
 
