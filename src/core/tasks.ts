@@ -12,6 +12,7 @@ import { HOL_NAM_OBJ } from './holidays.ts';         // What: Holidays Namespace
 import { isoDayFun   } from '../utils/date.ts';      // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { isoMidFun   } from '../utils/date.ts';      // What: ISO Midnight Function. Why: Stored ISO day strings are turned back into local-midnight dates for day counts and the once-date horizon. How: This is called with a YYYY-MM-DD string and returns its Date.
 import { midDatFun   } from '../utils/date.ts';      // What: Midnight Date Function. Why: Day counts and the day search both start from a date with its time-of-day stripped. How: This rebuilds a Date from its own year, month, and day alone.
+import { monDatFun   } from '../utils/date.ts';      // What: Month Date Function. Why: Summaries name a plain date by month and day. How: This formats such dates.
 import { nwmDayFun   } from '../utils/date.ts';      // What: Nth-Weekday-Month Day Function. Why: An nth-weekday schedule needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
 import { ordSufFun   } from '../utils/date.ts';      // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier Function. Why: A new reminder with no ID of its own needs a fresh one. How: This mints a 'tk_' ID.
@@ -840,7 +841,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 
 
-			const datLabStr = isoMidFun( tasRcdObj.onceDate ).toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Date Label String. Why: This is the actual short, locale-formatted date the label displays. How: This turns the onceDate string into its local-midnight Date and formats it.
+			const datLabStr = monDatFun( isoMidFun( tasRcdObj.onceDate ) ); // What: Date Label String. Why: This is the actual short, locale-formatted date the label displays. How: This turns the onceDate string into its local-midnight Date and formats it.
 
 
 
@@ -949,7 +950,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 			const dayLabStr = tasRcdObj.dateMode === 'nthWeekday' // What: Day Label String. Why: The day clause reads completely differently depending on dateMode. How: This branches on tasRcdObj's own dateMode, naming either an Nth-weekday-of-month or a plain month/day via the locale's own short date formatting.
 				? `${ ordSufFun( tasRcdObj.nthOrdinal || NTH_ORD_NUM ) } ${ DAY_ABB_ARR[ tasRcdObj.nthWeekday ?? NTH_WDY_NUM ] } of ${ monAbbStr }`                           // What: Nth-Weekday Branch. Why: This mode names the target occurrence, weekday, and month. How: This joins the ordinal nthOrdinal, the short weekday name, and monAbbStr.
-				: new Date( 2001, ( tasRcdObj.month || 1 ) - 1, tasRcdObj.day || 1 ).toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Plain Date Branch. Why: This mode names only the target month and day. How: This formats a throwaway Date (year 2001 is arbitrary) with the locale's own short date formatting.
+				: monDatFun( new Date( 2001, ( tasRcdObj.month || 1 ) - 1, tasRcdObj.day || 1 ) ); // What: Plain Date Branch. Why: This mode names only the target month and day. How: This formats a throwaway Date (year 2001 is arbitrary) with the locale's own short date formatting.
 
 
 

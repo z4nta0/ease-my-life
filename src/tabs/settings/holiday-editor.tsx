@@ -12,6 +12,7 @@ import { ButBasCom    } from '../../ui/button.tsx';        // What: Button Base 
 import { durMilFun    } from '../../utils/rhythm.ts';      // What: Duration Millisecond Function. Why: The row's exit timer must end with its exit animation. How: This returns a duration step's length in milliseconds.
 import { HOL_NAM_OBJ  } from '../../core/holidays.ts';     // What: Holidays Namespace Object. Why: The Holidays section needs a holidays state even on an old save without one, and the computed U.S. holiday list for the current year. How: This is called via HOL_NAM_OBJ.resStaFun() and HOL_NAM_OBJ.cmpYeaFun() inside HolEdiCom.
 import { IcoSvgCom    } from '../../ui/icon.tsx';          // What: Icon SVG Component. Why: The custom-holiday delete button needs a small trash glyph. How: This is rendered with a specific name/size prop.
+import { monDatFun    } from '../../utils/date.ts';        // What: Month Date Function. Why: A recurring holiday shows its month and day. How: This formats that date.
 import { shoDatFun    } from '../../utils/date.ts';        // What: Short Date Function. Why: Each custom holiday shows its date compactly. How: This is called with the holiday's Date.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx'; // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Handoff Function. Why: Removing a custom holiday must not drop focus to the page. How: This is called once inside HolEdiCom.
@@ -159,8 +160,8 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 	// #region Date Formatting
 
-	const reaDayFun = ( holDatObj : Date ) => holDatObj.toLocaleDateString( 'en-US', { weekday : 'long' } );                                                                        // What: Real Day Function. Why: An observed holiday (one shifted off a weekend) needs to also say which weekday it actually falls on. How: This formats holDatObj as just its own full weekday name.
-	const reuDatFun = ( monValNum : number, dayValNum : number ) => new Date( 2000, monValNum - 1, dayValNum ).toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Recurring Date Function. Why: A custom holiday recurs every year on the same month/day, so it needs a year-agnostic "Month Day" label instead of a real date. How: This builds a throwaway Date in the leap year 2000, so Feb 29 stays Feb 29, purely to reuse toLocaleDateString's own formatting.
+	const reaDayFun = ( holDatObj : Date ) => holDatObj.toLocaleDateString( 'en-US', { weekday : 'long' } );                 // What: Real Day Function. Why: An observed holiday (one shifted off a weekend) needs to also say which weekday it actually falls on. How: This formats holDatObj as just its own full weekday name.
+	const reuDatFun = ( monValNum : number, dayValNum : number ) => monDatFun( new Date( 2000, monValNum - 1, dayValNum ) ); // What: Recurring Date Function. Why: A custom holiday recurs every year on the same month/day, so it needs a year-agnostic "Month Day" label instead of a real date. How: This builds a throwaway Date in the leap year 2000, so Feb 29 stays Feb 29, purely to reuse toLocaleDateString's own formatting.
 
 	// #endregion Date Formatting
 

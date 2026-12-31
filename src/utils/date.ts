@@ -272,6 +272,34 @@ const isoMidFun = ( isoValStr : string ) : Date => { // What: ISO Midnight Funct
 
 
 
+// #region lonDatFun
+
+/**
+ * lonDatFun = Long Date Function
+ *
+ * @summary
+ * The US English date with the full weekday name, the short month, and the
+ * day, for the long-form date displays.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param datValObj - Date Value Object: The day to format.
+ *
+ * @returns The formatted date.
+ *
+ * @example
+ * ```ts
+ * lonDatFun(new Date(2026, 4, 13)) // => 'Wednesday, May 13'
+ * ```
+ *
+*/
+
+const lonDatFun = ( datValObj : Date ) : string => datValObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Long Date Function. Why: Several views show a date with its full weekday name. How: This formats datValObj through the locale API.
+
+// #endregion lonDatFun
+
+
+
 // #region midDatFun
 
 /**
@@ -298,6 +326,34 @@ const isoMidFun = ( isoValStr : string ) : Date => { // What: ISO Midnight Funct
 const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear(), inpDatObj.getMonth(), inpDatObj.getDate() ); // What: Midnight Date Function. Why: Day counts and period-start comparisons must ignore whatever time-of-day a Date carries. How: This rebuilds a Date from inpDatObj's own year, month, and day alone, dropping the time component entirely.
 
 // #endregion midDatFun
+
+
+
+// #region monDatFun
+
+/**
+ * monDatFun = Month Date Function
+ *
+ * @summary
+ * The US English short month and day, for dates that need no weekday or
+ * year.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param datValObj - Date Value Object: The day to format.
+ *
+ * @returns The formatted date.
+ *
+ * @example
+ * ```ts
+ * monDatFun(new Date(2026, 4, 13)) // => 'May 13'
+ * ```
+ *
+*/
+
+const monDatFun = ( datValObj : Date ) : string => datValObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Month Date Function. Why: Several views show a date as its short month and day. How: This formats datValObj through the locale API.
+
+// #endregion monDatFun
 
 
 
@@ -611,14 +667,14 @@ const forDatFun = ( isoDatStr? : string ) : string => { // What: Format Date Fun
  *
 */
 
-const forLonFun = ( isoDatStr? : string | null ) : string => { // What: Format Long Function. Why: A few spots (long-form date displays) need the full weekday name instead of the short 3-letter one. How: This builds a Date from isoDatStr (or now, when omitted) and formats it via toLocaleDateString with a long weekday.
+const forLonFun = ( isoDatStr? : string | null ) : string => { // What: Format Long Function. Why: A few spots (long-form date displays) need the full weekday name instead of the short 3-letter one. How: This builds a Date from isoDatStr (or now, when omitted) and formats it through lonDatFun.
 
 
 	const parDatObj = parDatFun( isoDatStr ); // What: Parsed Date Object. Why: The argument may be an ISO string or omitted for "right now". How: This calls parDatFun, which builds a Date from isoDatStr when given, otherwise the current moment.
 
 
 
-	return parDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Long Date Return. Why: The caller needs the actual formatted string, not the Date object itself. How: This formats parDatObj as e.g. "Wednesday, May 13" via the locale API.
+	return lonDatFun( parDatObj ); // What: Long Date Return. Why: The caller needs the actual formatted string, not the Date object itself. How: This formats parDatObj through lonDatFun.
 
 
 };
@@ -697,7 +753,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { ancClaFun, ancDimFun, DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dayLisFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, shoDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { ancClaFun, ancDimFun, DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dayLisFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, lonDatFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, monDatFun, nexDatFun, nwmDayFun, ordSufFun, parDatFun, shoDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 

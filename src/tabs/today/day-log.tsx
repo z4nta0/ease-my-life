@@ -15,6 +15,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';      // What: Info Tip Com
 import { isoDayFun    } from '../../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { isoMidFun    } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { midDatFun    } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
+import { monDatFun    } from '../../utils/date.ts';        // What: Month Date Function. Why: A far due date reads as a plain calendar date. How: This formats that date.
 import { parDatFun    } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file converts a drift band to days against the shared full-charge ceiling, a conditional's own range falls back to the pickers' default band, and a picker with no group falls under the shared name for ungrouped pickers. How: This calls the pickers' drift-to-day conversion and reads their shared defaults, such as THR_VAL_NUM. It also checks which kind a mode is.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
@@ -361,7 +362,7 @@ function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
 
-	return 'Due ' + dueDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Due Date Return. Why: Two weeks out or more reads better as a plain calendar date than a large day count. How: This formats dueDatObj as e.g. "Due Jun 12".
+	return 'Due ' + monDatFun( dueDatObj ); // What: Due Date Return. Why: Two weeks out or more reads better as a plain calendar date than a large day count. How: This formats dueDatObj as e.g. "Due Jun 12".
 
 
 }

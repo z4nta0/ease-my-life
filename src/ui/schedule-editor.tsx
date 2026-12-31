@@ -15,6 +15,7 @@ import { dayLisFun    } from '../utils/date.ts';        // What: Day List Functi
 import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and annual default date modes offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { HinFadCom    } from './fade-hint.tsx';         // What: Hint Fade Component. Why: The monthly and annual clamp hints fade in and out. How: This is rendered once in each of those subsections.
 import { isoMidFun    } from '../utils/date.ts';        // What: ISO Midnight Function. Why: The label for a chosen date needs its string turned into a Date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
+import { lonDatFun    } from '../utils/date.ts';        // What: Long Date Function. Why: The anchor and start date links name the weekday. How: This formats each link's date.
 import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is passed to MonSelCom as the month names its options show.
 import { MON_FIF_STR  } from './date-selects.tsx';      // What: Month Fifth String. Why: A monthly 5th occurrence names its fallback. How: This is the hint shown while that rule is chosen.
 import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
@@ -198,7 +199,7 @@ function datLabFun ( isoDatStr : string | null | undefined ) : string {
 
 
 
-	return datCurObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Date Label Return. Why: The caller needs the actual formatted string. How: This formats datCurObj using a fixed en-US weekday, short month, and day shape.
+	return lonDatFun( datCurObj ); // What: Date Label Return. Why: The caller needs the actual formatted string. How: This formats datCurObj using a fixed en-US weekday, short month, and day shape.
 
 
 }
