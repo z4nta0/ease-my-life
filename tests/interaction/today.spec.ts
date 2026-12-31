@@ -5,6 +5,7 @@
 
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder flow adds a reminder through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { donCouFun   } from '../support/today.ts';   // What: Done Count Function. Why: Check-offs are recognized by the done count. How: This counts done entries.
+import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: Most flows act on a real entry card. How: This selects them, leaving out reminders and tutorials.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Every flow asserts what it changed. How: This makes the assertions.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The refill flow reopens the day it started on. How: This is that Chicago date.
@@ -269,6 +270,9 @@ test( 'a Today card lifts on hover and presses in, but not in Edit Mode', async 
 	const traReaFun = () => carArtLoc.evaluate( ( carCurEle ) => new DOMMatrix( getComputedStyle( carCurEle ).transform ) ); // What: Transform Read Function. Why: The lift and press are both transforms. How: This reads the card's computed one.
 
 
+
+	// #region Hover And Press Look
+
 	await carArtLoc.scrollIntoViewIfNeeded(); // What: Card Scroll Call. Why: The pointer needs the card on screen. How: This scrolls to it.
 
 	await carArtLoc.hover( { position : { x : 40, y : 8 } } ); // What: Card Hover Call. Why: The lift shows under the pointer. How: This hovers the card near its top, clear of its controls.
@@ -285,12 +289,19 @@ test( 'a Today card lifts on hover and presses in, but not in Edit Mode', async 
 
 	await curPagObj.mouse.up(); // What: Press End Call. Why: The button is let go. How: This releases it.
 
+	// #endregion Hover And Press Look
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: In Edit Mode a card drags rather than toggles. How: This opens Edit Mode.
+
+
+	// #region Edit Mode Stillness
+
+	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: In Edit Mode a card drags rather than toggles. How: This opens Edit Mode.
 
 	await carArtLoc.hover( { position : { x : 40, y : 8 } } ); // What: Edit Hover Call. Why: The same spot is read again. How: This hovers the card.
 
 	expect( ( await traReaFun() ).m42 ).toBe( 0 ); // What: No Lift Assertion. Why: A draggable card stays put. How: This checks it has no vertical shift.
+
+	// #endregion Edit Mode Stillness
 
 
 } );
@@ -447,7 +458,7 @@ test( 'Edit Mode opens and cancels without reordering', async ( { page : curPagO
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The order must match afterwards. How: This reads it. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: Edit Mode opens from the rail or the footer. How: This clicks whichever shows first.
+	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: Edit Mode opens from the rail or the footer. How: This clicks whichever shows first.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="ediBanDiv"]' ), 'edit banner' ).toBeVisible();        // What: Banner Assertion. Why: Edit Mode shows its banner. How: This checks it's visible.
 	await expect( curPagObj.locator( '[data-element-name-hook~="carGriSpa"]' ).first(), 'drag grips' ).toBeVisible(); // What: Grip Assertion. Why: Edit Mode swaps checkboxes for drag grips. How: This checks a grip shows.
@@ -521,7 +532,7 @@ test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Gro
 
 	// #region Rename Target
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This clicks whichever "Edit Mode" button shows first.
+	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This clicks whichever "Edit Mode" button shows first.
 
 
 	const namButLoc = curPagObj.locator( `${ PIC_GRO_STR } [data-element-name-hook~="groNamBut"]` ).first();      // What: Name Button Locator. Why: The first picker group's name opens its rename field. How: This finds it, skipping the Reminders and tour groups.

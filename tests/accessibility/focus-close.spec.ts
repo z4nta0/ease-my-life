@@ -7,10 +7,12 @@ import { addIteFun   } from '../support/app.ts';                       // What: 
 import { addRemFun   } from '../support/app.ts';                       // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts';                    // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { conDelFun   } from '../support/app.ts';                       // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { EDI_OPE_STR } from '../support/app.ts';                       // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from '../support/today.ts';                     // What: Entry Card String. Why: The Today item checks open an editor from an entry card. How: This is the selector for an ordinary item's card.
 import { expect      } from '@playwright/test';                        // What: Expect. Why: Each check asserts on where focus lands and on what the page shows. How: This asserts on what each check reads.
 import { fakInsFun   } from '../support/app.ts';                       // What: Fake Install Function. Why: The install check needs the browser's install offer faked. How: This fires the install event with an outcome.
 import { fakPerFun   } from '../support/app.ts';                       // What: Fake Persistence Function. Why: The protect check needs the browser's persistence request faked. How: This registers a fake that answers the request.
+import { filDetFun   } from '../support/app.ts';                       // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This fills the name, group, and mode and presses "Next".
 import { HOL_NAM_STR } from '../support/app.ts';                       // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { neiRemFun   } from '../support/app.ts';                       // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
 import { odcCarFun   } from '../support/app.ts';                       // What: Open-Data-Conditional Card Function. Why: The conditional checks work inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
@@ -527,15 +529,15 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 
 
 	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' );                                                                                                 // What: All Card Locator. Why: The next card is whatever card follows the deleted one in the list, a picker or not. How: This finds every card in page order.
-	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' );                                                                     // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps work on the first picker card. How: This finds it.
 	const posIndNum = ( await allCarLoc.evaluateAll( ( carEleArr ) => carEleArr.map( ( curRefEle ) => curRefEle.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
 
 
-	await opeCasFun( picCarLoc.first(), 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
-	const delButLoc = picCarLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
+	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
 
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
@@ -555,18 +557,18 @@ test( 'deleting the picker the Show row is narrowed to keeps focus on a control'
 
 
 
-	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ); // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
-	const picIdeStr = ( await picCarLoc.first().getAttribute( 'data-picker-row-identifier' ) )!;                // What: Picker Identifier String. Why: The same picker's Show tab and card are found by it. How: This reads the first card's ID. // What: Non-Null Note. Why: The locator only matches cards that carry it. How: The ! tells TypeScript it is set.
+	const picCarLoc = picCarFun( curPagObj );                                                                                    // What: Picker Card Locator. Why: The steps work on the first picker card. How: This finds it.
+	const picIdeStr = ( await picCarLoc.getAttribute( 'data-picker-row-identifier' ) )!;                                         // What: Picker Identifier String. Why: The same picker's Show tab and card are found by it. How: This reads the first card's ID. // What: Non-Null Note. Why: The locator only matches cards that carry it. How: The ! tells TypeScript it is set.
 	const scoTabLoc = curPagObj.locator( `[data-element-name-hook~="scoTabBut"][data-picker-row-identifier="${ picIdeStr }"]` ); // What: Scope Tab Locator. Why: The list is narrowed through this tab, and its removal shows the reset happened. How: This finds the picker's Show tab.
 
 
 	await scoTabLoc.click(); // What: Narrow Call. Why: The list has to show only this picker. How: This presses its Show tab.
 
-	await opeCasFun( picCarLoc.first(), 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
-	await conDelFun( curPagObj, picCarLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This focuses and presses both delete buttons from the keyboard.
+	await conDelFun( curPagObj, picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This focuses and presses both delete buttons from the keyboard.
 
 	await expect( scoTabLoc ).toHaveCount( 0 ); // What: Reset Wait. Why: The remount comes with the removal. How: This waits for the deleted picker's tab to go.
 
@@ -584,8 +586,8 @@ test( 'saving a Data tab picker out of the Group filter keeps focus on a control
 
 
 
-	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Card Locator. Why: The edit works on the first picker card. How: This finds it.
-	const picIdeStr = ( await picCarLoc.getAttribute( 'data-picker-row-identifier' ) )!;                               // What: Picker Identifier String. Why: The card is found again once it has left. How: This reads its ID. // What: Non-Null Note. Why: The locator only matches cards that carry it. How: The ! tells TypeScript it is set.
+	const picCarLoc = picCarFun( curPagObj );                                                                                    // What: Picker Card Locator. Why: The steps work on the first picker card. How: This finds it.
+	const picIdeStr = ( await picCarLoc.getAttribute( 'data-picker-row-identifier' ) )!;                                         // What: Picker Identifier String. Why: The card is found again once it has left. How: This reads its ID. // What: Non-Null Note. Why: The locator only matches cards that carry it. How: The ! tells TypeScript it is set.
 	const ownCarLoc = curPagObj.locator( `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ picIdeStr }"]` ); // What: Own Card Locator. Why: Its removal shows the save moved it. How: This finds the card by its picker.
 
 
@@ -622,7 +624,7 @@ test( 'pressing "Add Items" on a draft with another new row open keeps that row 
 
 
 
-	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Card Locator. Why: The first new row opens on a saved picker. How: This finds the first one.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps work on the first picker card. How: This finds it.
 
 
 	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: The "Add to X" button lives under Items. How: This opens the card and its Items.
@@ -1176,6 +1178,9 @@ test( 'closing the Privacy or Terms window hands focus back to its "View" button
 	const terButLoc = curPagObj.locator( '[data-element-name-hook~="terRowDiv"] button' ); // What: Terms Button Locator. Why: Focus must return to the button that opened the window. How: This finds the Terms of Service's "View" button.
 
 
+
+	// #region Privacy Window Round Trip
+
 	await priButLoc.focus();                   // What: Privacy Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' ); // What: Privacy Open Call. Why: The window opens from the button. How: This presses Enter on it.
 
@@ -1186,7 +1191,11 @@ test( 'closing the Privacy or Terms window hands focus back to its "View" button
 	await expect( curPagObj.getByRole( 'dialog' ) ).toHaveCount( 0 ); // What: Privacy Closed Assertion. Why: The window must be gone before focus is read. How: This checks no dialog shows.
 	await expect( priButLoc ).toBeFocused();                          // What: Privacy Focus Assertion. Why: The window left the page, so focus returns to the button that opened it. How: This checks "View" holds it.
 
+	// #endregion Privacy Window Round Trip
 
+
+
+	// #region Terms Window Round Trip
 
 	await terButLoc.focus();                   // What: Terms Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' ); // What: Terms Open Call. Why: The window opens from the button. How: This presses Enter on it.
@@ -1195,6 +1204,8 @@ test( 'closing the Privacy or Terms window hands focus back to its "View" button
 
 	await expect( curPagObj.getByRole( 'dialog' ) ).toHaveCount( 0 ); // What: Terms Closed Assertion. Why: The window must be gone before focus is read. How: This checks no dialog shows.
 	await expect( terButLoc ).toBeFocused();                          // What: Terms Focus Assertion. Why: The window left the page, so focus returns to the button that opened it. How: This checks "View" holds it.
+
+	// #endregion Terms Window Round Trip
 
 
 } );
@@ -1301,6 +1312,8 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 
 
+	// #region Confirmed Import
+
 	await opeImpFun( curPagObj ); // What: Import Confirm Open Call. Why: The pair holds the "Import" button to confirm. How: This chooses the app's own backup and waits for the pair.
 
 
@@ -1309,7 +1322,11 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Confirmed Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Import" button holds focus.
 
+	// #endregion Confirmed Import
 
+
+
+	// #region Cancelled Import
 
 	await opeImpFun( curPagObj ); // What: Import Confirm Reopen Call. Why: A second pair holds the "Cancel" button. How: This chooses the backup again and waits for the pair.
 
@@ -1319,7 +1336,11 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Cancelled Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Import" button holds focus.
 
+	// #endregion Cancelled Import
 
+
+
+	// #region Unreadable File Import
 
 	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Import' } ).evaluate( ( impCurEle : HTMLElement ) => impCurEle.blur() ); // What: Focus Drop Call. Why: "Import" already holds focus from the cancel above, so the check below would pass without any handoff. How: This takes focus off it.
 
@@ -1338,6 +1359,8 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'That file couldn’t be read as a backup.' ); // What: Failure Announcement Assertion. Why: The file is read in the background, so focus is only checked once the failure is known. How: This waits for the live region's message.
 
 	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Failure Focus Assertion. Why: A failed read has no pair, so focus must stay on a real control. How: This checks the row's own "Import" button holds focus.
+
+	// #endregion Unreadable File Import
 
 
 } );
@@ -1427,11 +1450,7 @@ test( 'deleting the last pool row with its editor open hands focus to "Add Item"
 
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: The pool sits in the new picker form. How: This opens the form.
 
-
-	await curPagObj.locator( '#picNamInp' ).fill( 'Deleted Under Editor' );                                    // What: Name Fill Call. Why: The form needs a name before "Next". How: This types one.
-	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: A picker needs a group. How: This picks the first one.
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
-	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: The pool is on the second step. How: This moves on.
+	await filDetFun( curPagObj, 'Deleted Under Editor' ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
 
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'First Item', 'Second Item', 'Lone Item' ] ); // What: Item Add Call. Why: A row's "Delete" is off at 2 items, so the case needs a third, and it sits last. How: This adds and saves each.
@@ -1486,7 +1505,7 @@ test( 'leaving Edit Mode with Escape drops a pending group merge and hands focus
 
 
 
-	const opeButLoc = curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must land on the opener drawn at this width. How: This finds the rail's toggle or the footer's button.
+	const opeButLoc = curPagObj.locator( EDI_OPE_STR ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must land on the opener drawn at this width. How: This finds the rail's toggle or the footer's button.
 	const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' );                                                                   // What: Name Button Locator. Why: A group is renamed into another. How: This finds the rename buttons.
 
 
@@ -1530,7 +1549,7 @@ test( 'closing Edit Mode from its banner or footer buttons hands focus to the Ed
 
 
 
-		const opeButLoc = curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must return to the opener drawn at this width. How: This finds the rail's toggle or the footer's button, whichever shows.
+		const opeButLoc = curPagObj.locator( EDI_OPE_STR ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must return to the opener drawn at this width. How: This finds the rail's toggle or the footer's button, whichever shows.
 
 
 		for ( const scoHooStr of [ 'ediBanSpa', 'ediActDiv' ] ) for ( const butNamStr of [ 'Done', 'Cancel' ] ) { // What: Button Loop. Why: The banner and the footer each carry both buttons. How: This presses each pair's button once.
@@ -1602,6 +1621,8 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 
 
 
+	// #region Conditional Delete
+
 	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: The sole conditional sits in it. How: This finds the section.
 
 
@@ -1616,6 +1637,11 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 
 	await expect( conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first() ).toBeFocused(); // What: Header Focus Assertion. Why: With no row and no add button left, the section's toggle takes focus. How: This checks it holds focus.
 
+	// #endregion Conditional Delete
+
+
+
+	// #region Reminder Delete
 
 	const remSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Reminder Section Locator. Why: The reminders sit in it. How: This opens the card and its Items, and hands the card back.
 
@@ -1631,6 +1657,8 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 	await conDelFun( curPagObj, remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This presses each of the confirm's two "Delete" buttons from the keyboard.
 
 	await expect( curPagObj.locator( '[data-previous-row]' ) ).toBeFocused(); // What: Previous Row Focus Assertion. Why: With no next row and no add button, the row before takes focus. How: This checks the marked row holds it.
+
+	// #endregion Reminder Delete
 
 
 } );
@@ -1691,7 +1719,7 @@ test( 'Enter in a Today group name closes the field and focuses the rename butto
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Mode Call. Why: Group names are only editable there. How: This turns it on.
+	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Mode Call. Why: Group names are only editable there. How: This turns it on.
 
 	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Open Call. Why: The name field opens from the rename button. How: This presses the first one.
 

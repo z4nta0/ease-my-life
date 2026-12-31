@@ -46,10 +46,11 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
-const FIX_DAY_STR = '2026-10-05';                                // What: Fixture Day String. Why: The suites open the backup on one Chicago day, after its daily run time, so every list is built the same way. How: This is that date, the fixture's first day.
-const HOL_NAM_STR = '[aria-label="Name of the day off to add"]'; // What: Holiday Name String. Why: The add form's name field is found by its label wherever a holiday is added or focus returns to it. How: This selects it.
-const SCA_WID_ARR = [ 375, 1280 ];                               // What: Scan Width Array. Why: Pages are scanned and walked at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
-const TIP_URL_STR = '/robots.txt?tip-page';                      // What: Tip URL String. Why: The "Buy Me a Coffee" button needs a tip page address in tests, and a real one would leave the test server. How: This same-origin placeholder is the test server's VITE_TIP_URL.
+const EDI_OPE_STR = '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]'; // What: Edit Opener String. Why: Edit Mode opens from the rail's toggle or the footer's button, whichever the width shows. How: This selects both.
+const FIX_DAY_STR = '2026-10-05';                                                                   // What: Fixture Day String. Why: The suites open the backup on one Chicago day, after its daily run time, so every list is built the same way. How: This is that date, the fixture's first day.
+const HOL_NAM_STR = '[aria-label="Name of the day off to add"]';                                    // What: Holiday Name String. Why: The add form's name field is found by its label wherever a holiday is added or focus returns to it. How: This selects it.
+const SCA_WID_ARR = [ 375, 1280 ];                                                                  // What: Scan Width Array. Why: Pages are scanned and walked at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
+const TIP_URL_STR = '/robots.txt?tip-page';                                                         // What: Tip URL String. Why: The "Buy Me a Coffee" button needs a tip page address in tests, and a real one would leave the test server. How: This same-origin placeholder is the test server's VITE_TIP_URL.
 
 // #endregion Constants
 
@@ -234,85 +235,6 @@ const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< voi
 
 
 
-// #region crePicFun
-
-/**
- * crePicFun = Create Picker Function
- *
- * @summary
- * Creates a picker through the Pickers tab's form the way a person does: it
- * opens the form, types the name, picks the group, chooses "Truly Random",
- * moves to the Items step, adds the items, and presses "Create Picker". The
- * group is the first existing one, or a new group typed into its own field
- * when a name is given. A check of the filled form can run just before the
- * create click. It expects the Pickers tab open, and returns once the click
- * lands, without waiting for the picker to be saved.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page running the app.
- * @param picNamStr - Picker Name String: The name to give the picker.
- * @param iteNamArr - Item Name Array: The names to give its items, in order.
- * @param newGroStr - New Group String: The name of a new group to create for
- *                    the picker, or undefined to use the first existing
- *                    group. Defaults to undefined.
- * @param befCreFun - Before Create Function: Runs once the items are added,
- *                    before "Create Picker" is pressed. Defaults to
- *                    undefined.
- *
- * @returns A promise that settles once "Create Picker" is clicked, with no
- *          value.
- *
- * @example
- * ```ts
- * await crePicFun(curPagObj, 'Test Picker', ['A', 'B']) // => Promise<void>
- * ```
- *
-*/
-
-const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : string[], newGroStr? : string, befCreFun? : () => Promise< void > ) : Promise< void > => { // What: Create Picker Function. Why: Several suites build a picker through the real form. How: This fills each step of the form and creates the picker.
-
-
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-
-	await curPagObj.locator( '#picNamInp' ).fill( picNamStr ); // What: Name Fill Call. Why: A picker needs a name. How: This types picNamStr.
-
-
-
-	if ( newGroStr === undefined ) await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click(); // What: Group Choice Call. Why: A picker needs a group. How: This picks the first existing group when no new one is named.
-
-
-
-	if ( newGroStr !== undefined ) { // What: New Group Branch. Why: A new group starts from its own chip and field. How: This opens the field and types the group's name.
-
-
-		await curPagObj.locator( '[data-element-name-hook~="forGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own chip. How: This opens the inline field.
-
-		await curPagObj.locator( 'input[aria-label="New group name"]' ).fill( newGroStr ); // What: Group Fill Call. Why: The new group needs a name. How: This types newGroStr.
-
-
-	}
-
-
-
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
-	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
-
-	await addIteFun( curPagObj, curPagObj, 'iteAddBut', iteNamArr ); // What: Item Add Call. Why: A new picker needs its items. How: This adds each in turn through the form's rows.
-
-	if ( befCreFun ) await befCreFun(); // What: Before Create Call. Why: A caller can check the filled form. How: This runs befCreFun when one is given.
-
-
-
-	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker and its items. How: This clicks it.
-
-
-};
-
-// #endregion crePicFun
-
-
-
 // #region fakInsFun
 
 /**
@@ -439,6 +361,125 @@ const fakPerFun = async ( curPagObj : Page, graBoo : boolean ) : Promise< void >
 };
 
 // #endregion fakPerFun
+
+
+
+// #region filDetFun
+
+/**
+ * filDetFun = Fill Details Function
+ *
+ * @summary
+ * Fills the new picker form's Details step the way a person does: it types
+ * the name, picks the group, chooses "Truly Random", and presses "Next". The
+ * group is the first existing one, or a new group typed into its own field
+ * when a name is given. It expects the form open on the Details step.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param picNamStr - Picker Name String: The name to give the picker.
+ * @param newGroStr - New Group String: The name of a new group to create for
+ *                    the picker, or undefined to use the first existing
+ *                    group. Defaults to undefined.
+ *
+ * @returns A promise that settles once "Next" is clicked, with no value.
+ *
+ * @example
+ * ```ts
+ * await filDetFun(curPagObj, 'Test Picker') // => Promise<void>
+ * ```
+ *
+*/
+
+const filDetFun = async ( curPagObj : Page, picNamStr : string, newGroStr? : string ) : Promise< void > => { // What: Fill Details Function. Why: Several suites fill the new picker form's first step. How: This fills the name, group, and mode and moves to the Items step.
+
+
+	await curPagObj.locator( '#picNamInp' ).fill( picNamStr ); // What: Name Fill Call. Why: A picker needs a name. How: This types picNamStr.
+
+
+
+	if ( newGroStr === undefined ) await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click(); // What: Group Choice Call. Why: A picker needs a group. How: This picks the first existing group when no new one is named.
+
+
+
+	if ( newGroStr !== undefined ) { // What: New Group Branch. Why: A new group starts from its own chip and field. How: This opens the field and types the group's name.
+
+
+		await curPagObj.locator( '[data-element-name-hook~="forGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own chip. How: This opens the inline field.
+
+		await curPagObj.locator( 'input[aria-label="New group name"]' ).fill( newGroStr ); // What: Group Fill Call. Why: The new group needs a name. How: This types newGroStr.
+
+
+	}
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
+
+
+};
+
+// #endregion filDetFun
+
+
+
+// #region crePicFun
+
+/**
+ * crePicFun = Create Picker Function
+ *
+ * @summary
+ * Creates a picker through the Pickers tab's form the way a person does: it
+ * opens the form, types the name, picks the group, chooses "Truly Random",
+ * moves to the Items step, adds the items, and presses "Create Picker". The
+ * group is the first existing one, or a new group typed into its own field
+ * when a name is given. A check of the filled form can run just before the
+ * create click. It expects the Pickers tab open, and returns once the click
+ * lands, without waiting for the picker to be saved.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param picNamStr - Picker Name String: The name to give the picker.
+ * @param iteNamArr - Item Name Array: The names to give its items, in order.
+ * @param newGroStr - New Group String: The name of a new group to create for
+ *                    the picker, or undefined to use the first existing
+ *                    group. Defaults to undefined.
+ * @param befCreFun - Before Create Function: Runs once the items are added,
+ *                    before "Create Picker" is pressed. Defaults to
+ *                    undefined.
+ *
+ * @returns A promise that settles once "Create Picker" is clicked, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await crePicFun(curPagObj, 'Test Picker', ['A', 'B']) // => Promise<void>
+ * ```
+ *
+*/
+
+const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : string[], newGroStr? : string, befCreFun? : () => Promise< void > ) : Promise< void > => { // What: Create Picker Function. Why: Several suites build a picker through the real form. How: This fills each step of the form and creates the picker.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
+
+	await filDetFun( curPagObj, picNamStr, newGroStr ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
+
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', iteNamArr ); // What: Item Add Call. Why: A new picker needs its items. How: This adds each in turn through the form's rows.
+
+	if ( befCreFun ) await befCreFun(); // What: Before Create Call. Why: A caller can check the filled form. How: This runs befCreFun when one is given.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker and its items. How: This clicks it.
+
+
+};
+
+// #endregion crePicFun
 
 
 
@@ -1201,7 +1242,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, addRowFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, addRowFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 

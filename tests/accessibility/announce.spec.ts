@@ -7,10 +7,12 @@ import { addIteFun   } from '../support/app.ts';     // What: Add Items Function
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
+import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: The Today item editor opens from an entry card. How: This selects the day's cards.
 import { expect      } from '@playwright/test';      // What: Expect. Why: The checks assert what each result announces, and many also assert where focus lands. How: This asserts on what each check reads.
 import { fakInsFun   } from '../support/app.ts';     // What: Fake Install Function. Why: The install results need the browser's install offer faked. How: This fires the install event with an outcome.
 import { fakPerFun   } from '../support/app.ts';     // What: Fake Persistence Function. Why: The protect results need the browser's persistence request faked. How: This registers a fake that answers the request.
+import { filDetFun   } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This fills the name, group, and mode and presses "Next".
 import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: A conditional check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the rows a result needs. How: This opens the card's header when it reads closed.
@@ -263,7 +265,7 @@ test( "a Today group header's merge status and name alert regions are in the pag
 	await expect( aleLoc ).toBeEmpty(); // What: Empty Alert Assertion. Why: No rename has collided yet, and a real group header's rename merges instead of blocking, so this alert only has its empty state to check here. How: This checks the region holds no text.
 	await expect( staLoc ).toBeEmpty(); // What: Empty Status Assertion. Why: No rename is pending yet. How: This checks the region holds no text.
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
+	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
 
 
 	const othNamStr = ( await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).nth( 1 ).textContent() )!.trim(); // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name from its rename button. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
@@ -290,7 +292,7 @@ test( 'a confirmed Today group merge is announced and focus lands on the other g
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
+	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
 
 
 	const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ); // What: Name Button Locator. Why: Each group's rename button holds its name. How: This finds them.
@@ -798,11 +800,7 @@ test( "a saved new item in the picker form's pool is announced through the share
 
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
 
-	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' ); // What: Name Fill Call. Why: The form needs a name before the Items step. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: The form needs a group before the Items step. How: This picks the first group.
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: The form needs a mode before the Items step. How: This picks "Truly Random".
-	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
+	await filDetFun( curPagObj, 'Announced Form Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Announced Form Item' ] ); // What: Item Add Call. Why: The saved item is what gets announced. How: This adds it through the form's row and presses its "Save".
 
@@ -847,11 +845,7 @@ test( "a deleted item in the picker form's pool is announced through the shared 
 
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
 
-	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Form Picker' ); // What: Name Fill Call. Why: The form needs a name before the Items step. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: The form needs a group before the Items step. How: This picks the first group.
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: The form needs a mode before the Items step. How: This picks "Truly Random".
-	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
+	await filDetFun( curPagObj, 'Announced Form Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Gone Item', 'Next Item', 'Last Item' ] ); // What: Items Add Call. Why: A delete is offered only above the two item floor. How: This adds each through the form's row and presses its "Save".
 

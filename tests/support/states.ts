@@ -5,6 +5,7 @@
 
 import { addRemFun   } from './app.ts';           // What: Add Reminder Function. Why: The reminder confirm and editor states need a reminder on Today. How: This adds one through the quick-add form.
 import { aniEndFun   } from './accessibility.ts'; // What: Animation End Function. Why: The legal page is read once its animations settle. How: This waits for them to finish.
+import { EDI_OPE_STR } from './app.ts';           // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from './today.ts';         // What: Entry Card String. Why: The item confirm state opens a real entry card's editor. How: This selects one.
 import { fakInsFun   } from './app.ts';           // What: Fake Install Function. Why: The install result state needs the browser's install offer. How: This fires a faked offer.
 import { FIX_DAY_STR } from './app.ts';           // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
@@ -312,7 +313,7 @@ async function addConFun ( curPagObj : Page ) : Promise< void > {
  *
  * @param curPagObj - Current Page Object: The page to drive.
  * @param outStr    - Outcome String: What the prompt's choice resolves to,
- *                     'accepted' or 'dismissed'.
+ *                    'accepted' or 'dismissed'.
  *
  * @returns A promise that settles once "Install app" is pressed, with no
  *          value.
@@ -401,7 +402,7 @@ async function opeAddFun ( curPagObj : Page ) : Promise< void > {
 async function opeEdiFun ( curPagObj : Page ) : Promise< void > {
 
 
-	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode, and the rail's button shows above 760px wide while the footer's shows at 760px and below. How: This presses whichever "Edit Mode" button is shown.
+	await curPagObj.locator( EDI_OPE_STR ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode, and the rail's button shows above 760px wide while the footer's shows at 760px and below. How: This presses whichever "Edit Mode" button is shown.
 
 
 }
