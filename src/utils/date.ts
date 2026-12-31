@@ -158,6 +158,37 @@ const ancDimFun = ( monOneNum : number ) : number => dimCouFun( 2024, monOneNum 
 
 
 
+// #region ancClaFun
+
+/**
+ * ancClaFun = Anchor Clamp Function
+ *
+ * @summary
+ * A yearly anchor day capped at the most days its month can hold, so a day
+ * kept from a longer month still names one the chosen month has. Month
+ * numbers are 1-based.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dayValNum - Day Value Number: The anchor day to cap.
+ * @param monOneNum - Month One Number: The 1-indexed month to cap it to (1
+ *                    for January through 12 for December).
+ *
+ * @returns The anchor day, no larger than the month's leap year length.
+ *
+ * @example
+ * ```ts
+ * ancClaFun(31, 4) // => 30
+ * ```
+ *
+*/
+
+const ancClaFun = ( dayValNum : number, monOneNum : number ) : number => Math.min( dayValNum, ancDimFun( monOneNum ) ); // What: Anchor Clamp Function. Why: Capping an anchor day to its month's length is one decision. How: This takes the smaller of the day and ancDimFun's month length.
+
+// #endregion ancClaFun
+
+
+
 // #region isoDayFun
 
 /**
@@ -666,7 +697,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { ancDimFun, DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dayLisFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, shoDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { ancClaFun, ancDimFun, DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dayLisFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, shoDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 

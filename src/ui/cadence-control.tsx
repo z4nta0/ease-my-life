@@ -7,6 +7,7 @@ import cssModObj from './cadence-control.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: CadConCom remembers its last non-daily cadence through React's own ref. How: This is used directly (React.useRef) instead of importing individual named hooks.
 
 
+import { ancClaFun    } from '../utils/date.ts';        // What: Anchor Clamp Function. Why: A stored anchor day can outlast a month change. How: This caps the day shown in the summary and the select.
 import { ancDimFun    } from '../utils/date.ts';        // What: Anchor Days-In-Month Function. Why: The yearly anchor day select needs the anchor month's length. How: This is called with a 1-based month, so February offers day 29.
 import { CAD_NAM_OBJ  } from '../core/cadence.ts';      // What: Cadence Namespace Object. Why: The cadence normalizing and tip copy come from this one domain namespace instead of being duplicated locally. How: This is called below for its own norCadFun and tipMesFun entries.
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The anchor subsection needs to animate open and closed as the selected cadence changes, instead of snapping. How: This wraps the whole non-daily anchor block below, gated on the current cadence.
@@ -664,7 +665,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 								fadSumBoo={ true }
 								fieLabEle={ yeaLabEle }
 								sumKeyStr={ norCadObj.dateMode }
-							>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of <strong>{ MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] }</strong>, every year</> : <>surfaces <strong>every { MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] } { ordSufFun( Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) ) }</strong></> }</FieLabCom>{ /* What: Field Label Component. Why: This is the yearly subsection's own label and live summary of which date (or nth weekday of month) the picker surfaces on. How: This re-keys, and so re-fades, the summary whenever norCadObj.dateMode changes, rendering one of the 2 branches. */ }
+							>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of <strong>{ MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] }</strong>, every year</> : <>surfaces <strong>every { MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] } { ordSufFun( ancClaFun( norCadObj.anchorDay, norCadObj.anchorMonth ) ) }</strong></> }</FieLabCom>{ /* What: Field Label Component. Why: This is the yearly subsection's own label and live summary of which date (or nth weekday of month) the picker surfaces on. How: This re-keys, and so re-fades, the summary whenever norCadObj.dateMode changes, rendering one of the 2 branches. */ }
 
 
 
@@ -719,7 +720,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 										dayCouNum={ ancDimFun( norCadObj.anchorMonth ) } // What: Day Count Number. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as ancDimFun gives the anchor month.
 										ordLabBoo={ true }
-										value={ Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) } // What: Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped at the anchor month's own day count.
+										value={ ancClaFun( norCadObj.anchorDay, norCadObj.anchorMonth ) } // What: Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped by ancClaFun at the anchor month's own day count.
 
 										ariLabStr='Anchor day'
 

@@ -7,6 +7,7 @@ import cssModObj from './picker-controls.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: PicConCom is built directly on React's own APIs. How: This is used directly for hooks and fragments (React.useState and the like) instead of importing individual named hooks.
 
 
+import { ancClaFun    } from '../../utils/date.ts';            // What: Anchor Clamp Function. Why: A saved anchor day can exceed the chosen month's length. How: This caps the day the yearly select shows.
 import { ancDimFun    } from '../../utils/date.ts';            // What: Anchor Days-In-Month Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a 1-based month.
 import { annStaFun    } from '../../ui/announce.ts';           // What: Announce Status Function. Why: A saved Controls draft needs to tell screen reader users the result, since Controls closes and the focused button goes away. How: This is called once, from savCloFun.
 import { ButBasCom    } from '../../ui/button.tsx';            // What: Button Base Component. Why: PicConCom's own footer and inline actions need consistently-styled buttons. How: This is rendered throughout PicConCom.
@@ -1462,7 +1463,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 											dayCouNum={ ancDimFun( draPicObj.anchorMonth ?? 1 ) } // What: Day Count Number. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by ancDimFun.
 											ordLabBoo={ false }
-											value={ Math.min( draPicObj.anchorDay ?? 1, ancDimFun( draPicObj.anchorMonth ?? 1 ) ) } // What: Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This takes the smaller of anchorDay and the month's length from ancDimFun.
+											value={ ancClaFun( draPicObj.anchorDay ?? 1, draPicObj.anchorMonth ?? 1 ) } // What: Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This caps anchorDay at the month's length through ancClaFun.
 
 											ariLabStr='Anchor day'
 
