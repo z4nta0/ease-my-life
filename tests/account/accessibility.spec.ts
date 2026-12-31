@@ -12,6 +12,7 @@ import { linSenFun   } from '../support/account.ts';       // What: Link Sent Fu
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: A flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
 import { opeUnpFun   } from '../support/account.ts';       // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
+import { pasLinFun   } from '../support/account.ts';       // What: Paste Link Function. Why: The pasted link signs in the same way in both account specs. How: This fills the paste field and presses Enter.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
 import { resOpeFun   } from '../support/account.ts';       // What: Reset Open Function. Why: The signed-in reset confirm is checked. How: This opens it.
 import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The Account screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
@@ -337,9 +338,7 @@ test( 'the first-sync choice announces its question when it appears', async ( { 
 	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The paste field takes the emailed link. How: This requests a link and reads it back.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).fill( new URL( linAdrStr, curPagObj.url() ).href ); // What: Link Paste Call. Why: Pasting signs in without a reload. How: This types the full link.
-
-	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).press( 'Enter' ); // What: Paste Submit Call. Why: The form finishes the sign-in. How: This presses Enter.
+	await pasLinFun( curPagObj, linAdrStr ); // What: Link Sign-In Call. Why: Pasting the link signs in without a reload. How: This pastes it and submits.
 
 	await expect( curPagObj.locator( '.livRegDiv' ), 'the choice’s question is announced' ).toHaveText( 'Which data should this account keep?', { timeout : 30000 } ); // What: Question Announcement Assertion. Why: The sign-in and the first sync both have to finish first. How: This checks the live region holds the question.
 

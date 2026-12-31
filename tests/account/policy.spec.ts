@@ -3,20 +3,22 @@
 
 // #region Imports
 
-import { EMU_URL_STR } from '../support/servers.ts'; // What: Emulator-Build URL String. Why: The policy check loads a production build that talks to the emulator. How: This is its address.
-import { expect      } from '@playwright/test';      // What: Expect. Why: A screen passes only when the policy refuses nothing. How: This asserts on what the browser reported.
-import { linNeeFun   } from '../support/account.ts'; // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
-import { linSenFun   } from '../support/account.ts'; // What: Link Sent Function. Why: The link-sent screen is checked on a fresh install. How: This reaches it.
-import { opeUnpFun   } from '../support/account.ts'; // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
-import { polSetFun   } from '../support/policy.ts';  // What: Policy Setup Function. Why: The pages load under the headers Netlify really sends. How: This adds the headers and the violation listener.
-import { polVioFun   } from '../support/policy.ts';  // What: Policy Violation Function. Why: Each screen reads what the browser refused. How: This reads the recorded violations.
-import { resOpeFun   } from '../support/account.ts'; // What: Reset Open Function. Why: The signed-in reset confirm is checked. How: This opens it.
-import { setChoFun   } from '../support/account.ts'; // What: Set Choice Function. Why: The first-sync choice needs its account and data. How: This prepares both.
-import { sigLinFun   } from '../support/account.ts'; // What: Sign-In Link Function. Why: The signed-in screens are reached by signing in. How: This signs a device in with an emailed link.
-import { swiPaiFun   } from '../support/account.ts'; // What: Switch Paid Function. Why: The paid screens follow the unpaid one on the same device. How: This signs out and signs in a new paid account.
-import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
-import { uniEmaFun   } from '../support/account.ts'; // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
-import { watErrFun   } from '../support/watch.ts';   // What: Watch Errors Function. Why: A violation is also logged as a console error, which outlasts a reload. How: This collects page and console errors.
+import { AUT_EMU_STR } from '../support/emulator.ts'; // What: Authentication Emulator String. Why: The added policy names the auth emulator. How: This is its address.
+import { EMU_URL_STR } from '../support/servers.ts';  // What: Emulator-Build URL String. Why: The policy check loads a production build that talks to the emulator. How: This is its address.
+import { expect      } from '@playwright/test';       // What: Expect. Why: A screen passes only when the policy refuses nothing. How: This asserts on what the browser reported.
+import { FIR_EMU_STR } from '../support/emulator.ts'; // What: Firestore Emulator String. Why: The added policy names the Firestore emulator. How: This is its address.
+import { linNeeFun   } from '../support/account.ts';  // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
+import { linSenFun   } from '../support/account.ts';  // What: Link Sent Function. Why: The link-sent screen is checked on a fresh install. How: This reaches it.
+import { opeUnpFun   } from '../support/account.ts';  // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
+import { polSetFun   } from '../support/policy.ts';   // What: Policy Setup Function. Why: The pages load under the headers Netlify really sends. How: This adds the headers and the violation listener.
+import { polVioFun   } from '../support/policy.ts';   // What: Policy Violation Function. Why: Each screen reads what the browser refused. How: This reads the recorded violations.
+import { resOpeFun   } from '../support/account.ts';  // What: Reset Open Function. Why: The signed-in reset confirm is checked. How: This opens it.
+import { setChoFun   } from '../support/account.ts';  // What: Set Choice Function. Why: The first-sync choice needs its account and data. How: This prepares both.
+import { sigLinFun   } from '../support/account.ts';  // What: Sign-In Link Function. Why: The signed-in screens are reached by signing in. How: This signs a device in with an emailed link.
+import { swiPaiFun   } from '../support/account.ts';  // What: Switch Paid Function. Why: The paid screens follow the unpaid one on the same device. How: This signs out and signs in a new paid account.
+import { test        } from '@playwright/test';       // What: Test. Why: Each flow is its own test. How: This declares them.
+import { uniEmaFun   } from '../support/account.ts';  // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
+import { watErrFun   } from '../support/watch.ts';    // What: Watch Errors Function. Why: A violation is also logged as a console error, which outlasts a reload. How: This collects page and console errors.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive one page. How: This types their page parameter.
@@ -51,7 +53,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 // #region Constants
 
-const EMU_ADR_ARR = [ 'http://127.0.0.1:8080', 'http://127.0.0.1:9099' ]; // What: Emulator Address Array. Why: The emulator build talks to these, which the live policy rightly never names. How: These are the Firestore and auth emulators' default addresses.
+const EMU_ADR_ARR = [ FIR_EMU_STR, AUT_EMU_STR ]; // What: Emulator Address Array. Why: The emulator build talks to these, which the live policy rightly never names. How: These are the Firestore and auth emulators' addresses.
 
 // #endregion Constants
 

@@ -19,6 +19,7 @@ import { locDayFun   } from '../support/clock.ts';           // What: Local Day 
 import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
 import { opeAppFun   } from '../support/account.ts';         // What: Open App Function. Why: A flow that starts on a fresh install opens the app with the welcome tour skipped. How: This opens the app and skips the tour.
 import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
+import { pasLinFun   } from '../support/account.ts';         // What: Paste Link Function. Why: The pasted link signs in the same way in both account specs. How: This fills the paste field and presses Enter.
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first device starts on real data. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';         // What: Read State Function. Why: The new-day flow compares what each device saved. How: This reads a device's state.
 import { selTabFun   } from '../support/app.ts';             // What: Select Tab Function. Why: Sign-in and holidays are on the Settings tab. How: This switches to it.
@@ -63,30 +64,16 @@ import type { StaAppTyp      } from '../../src/core/data-model.ts'; // What: Sta
 
 // #region Constants
 
-const DAY_TWO_STR = '2026-10-06';     // What: Day Two String. Why: The second device opens on the next day with the first day's list. How: This is that Chicago date.
+const CHE_ROU_STR = '**/.netlify/functions/checkout'; // What: Checkout Route String. Why: Both purchase flows stub the checkout function. How: This is the address pattern they match.
+const DAY_TWO_STR = '2026-10-06';                     // What: Day Two String. Why: The second device opens on the next day with the first day's list. How: This is that Chicago date.
 const ENT_CHE_STR = '[data-element-name-hook~="todCarArt"]:not( [data-element-name-hook~="chrCarArt"], [data-element-name-hook~="daoCarArt"], [data-element-name-hook~="remCarArt"], [data-element-name-hook~="tutCarArt"] ) [data-element-name-hook~="carCheBut"]'; // What: Entry Check String. Why: The check-off has to land on a picked entry, not a reminder, a charging card, a day off, or a tutorial card. How: This finds the check button of a plain Today card.
-const HOL_NAM_STR = 'Synced Holiday'; // What: Holiday Name String. Why: The second device's change must be found on the first. How: This names the holiday it adds.
+const HOL_NAM_STR = 'Synced Holiday';                 // What: Holiday Name String. Why: The second device's change must be found on the first. How: This names the holiday it adds.
 
 // #endregion Constants
 
 
 
 // #region Helpers
-
-type TwoDevTyp = { // What: Two Device Type. Why: Both two-device tests read the same set of contexts, pages, and error lists. How: This is the shape twoDevFun hands back.
-
-
-	emaAdrStr : string;         // What: Email Address String. Why: Both devices sign in to the one account. How: This is its address.
-	fixStaObj : StaAppTyp;      // What: Fixture State Object. Why: The first device starts on real data. How: This is the backup.
-	oneCotObj : BrowserContext; // What: One Context Object. Why: The first device has its own storage. How: This is its context.
-	oneErrArr : string[];       // What: One Error Array. Why: The first device is watched for errors. How: This is the list collecting them.
-	onePagObj : Page;           // What: One Page Object. Why: The first device's app runs here. How: This is its page.
-	twoCotObj : BrowserContext; // What: Two Context Object. Why: The second device has separate storage. How: This is its context.
-	twoErrArr : string[];       // What: Two Error Array. Why: The second device is watched for errors. How: This is the list collecting them.
-	twoPagObj : Page;           // What: Two Page Object. Why: The second device's app runs here. How: This is its page.
-
-
-};
 
 // #region cliSynFun
 
@@ -161,6 +148,21 @@ async function seeOutFun ( curPagObj : Page ) : Promise< void > {
 // #endregion seeOutFun
 
 
+
+type TwoDevTyp = { // What: Two Device Type. Why: Both two-device tests read the same set of contexts, pages, and error lists. How: This is the shape twoDevFun hands back.
+
+
+	emaAdrStr : string;         // What: Email Address String. Why: Both devices sign in to the one account. How: This is its address.
+	fixStaObj : StaAppTyp;      // What: Fixture State Object. Why: The first device starts on real data. How: This is the backup.
+	oneCotObj : BrowserContext; // What: One Context Object. Why: The first device has its own storage. How: This is its context.
+	oneErrArr : string[];       // What: One Error Array. Why: The first device is watched for errors. How: This is the list collecting them.
+	onePagObj : Page;           // What: One Page Object. Why: The first device's app runs here. How: This is its page.
+	twoCotObj : BrowserContext; // What: Two Context Object. Why: The second device has separate storage. How: This is its context.
+	twoErrArr : string[];       // What: Two Error Array. Why: The second device is watched for errors. How: This is the list collecting them.
+	twoPagObj : Page;           // What: Two Page Object. Why: The second device's app runs here. How: This is its page.
+
+
+};
 
 // #region twoDevFun
 
@@ -410,7 +412,7 @@ test( 'an unpaid account buys sync, and the app picks up the paid claim on its o
 	const uidValStr = await creAccFun( emaAdrStr, false ); // What: UID Value String. Why: The claim is set on this account mid-flow. How: This creates it unpaid.
 
 
-	await curPagObj.route( '**/.netlify/functions/checkout', async ( rouCurObj ) => { // What: Checkout Stub. Why: The dev server has no functions, and no real checkout may be made. How: This sets the claim, as Polar's webhook would, and answers with the app's own return address.
+	await curPagObj.route( CHE_ROU_STR, async ( rouCurObj ) => { // What: Checkout Stub. Why: The dev server has no functions, and no real checkout may be made. How: This sets the claim, as Polar's webhook would, and answers with the app's own return address.
 
 
 		await claSetFun( uidValStr ); // What: Webhook Stand-In. Why: The purchase lands while the buyer is away. How: This sets the paid claim.
@@ -456,7 +458,7 @@ test( 'a checkout that fails to start explains itself and hands focus back to "U
 
 	await creAccFun( emaAdrStr, false ); // What: Account Create Call. Why: Only an unpaid account is offered the purchase. How: This creates it with no paid claim.
 
-	await curPagObj.route( '**/.netlify/functions/checkout', ( rouCurObj ) => rouCurObj.fulfill( { json : {} } ) ); // What: Checkout Stub. Why: The failure is staged, and an error status would itself log a page error. How: This answers with no checkout address.
+	await curPagObj.route( CHE_ROU_STR, ( rouCurObj ) => rouCurObj.fulfill( { json : {} } ) ); // What: Checkout Stub. Why: The failure is staged, and an error status would itself log a page error. How: This answers with no checkout address.
 
 	await freSigFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: Only a signed-in account can buy. How: This opens the app, skips the welcome tour, and signs in.
 
@@ -692,9 +694,7 @@ test( 'signing out after a pasted link clears the link-sent sentence', async ( {
 	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The paste field takes the emailed link. How: This requests a link and reads it back.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).fill( new URL( linAdrStr, curPagObj.url() ).href ); // What: Link Paste Call. Why: Pasting signs in without a reload. How: This types the full link.
-
-	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).press( 'Enter' ); // What: Paste Submit Call. Why: The form finishes the sign-in. How: This presses Enter.
+	await pasLinFun( curPagObj, linAdrStr ); // What: Link Sign-In Call. Why: Pasting the link signs in without a reload. How: This pastes it and submits.
 
 	await curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ).click(); // What: Sign Out Click. Why: This is the action under test. How: This clicks "Sign out".
 
