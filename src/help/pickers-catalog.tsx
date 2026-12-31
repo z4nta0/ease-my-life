@@ -38,12 +38,71 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * comments; each item's opening line carries its identity comment instead.
  *
  * Sections:
+ *  - Components
  *  - Constants
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Components
+
+type IicProTyp = { icoNamStr : string }; // What: Inline-Icon-Component Props Type. Why: A tip's prose names which icon to draw. How: This types InlIcoCom's props.
+
+// #region InlIcoCom
+
+/**
+ * InlIcoCom = Inline Icon Component
+ *
+ * @summary
+ * A small icon dropped into a tip's prose, sitting centered on the line, so a
+ * reader can match a sentence back to the button it names.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.icoNamStr - Icon Name String: Which icon to draw, a key of the
+ *                          icon table in ui/icon.tsx.
+ *
+ * @returns The span holding the icon.
+ *
+ * @example
+ * ```tsx
+ * InlIcoCom({ icoNamStr : 'ediEle' }) // => <InlIcoCom />
+ * ```
+ *
+*/
+
+function InlIcoCom ( { icoNamStr } : IicProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span className={ cssModObj.inlIcoSpa }>{ /* What: Inline Icon Span Element. Why: An icon dropped into prose should sit neatly among the words. How: This wraps the icon in the box the module centers on the line. */ }
+
+
+			<IcoSvgCom
+				className={ cssModObj.inlIcoSvg }
+
+				icoNamStr={ icoNamStr }
+				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+			/>{ /* What: Icon SVG Component. Why: The sentence beside it names the button this glyph belongs to. How: This draws the icoNamStr glyph at the base rhythm step, nudged up by the module's own rule. */ }
+
+
+		</span>
+
+
+	);
+
+
+}
+
+// #endregion InlIcoCom
+
+// #endregion Components
 
 
 
@@ -209,7 +268,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		bodEle : (
 
 
-			<>This lists all of the items that are in this picker’s pool, including their values (if applicable). The <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='calEle' sizSteStr='bas' /></span> “Send to Today” button will send the item to your todo list on the Today page, the <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='ediEle' sizSteStr='bas' /></span> “Edit” button will allow you to edit the item’s properties, and the <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='traEle' sizSteStr='bas' /></span> “Delete” button will delete the item after asking for confirmation.</> // What: Body Fragment. Why: This tip's own body mixes text with inline icons. How: This wraps the whole run as one element. // Vertical Rhythm Base ~= 14.572px
+			<>This lists all of the items that are in this picker’s pool, including their values (if applicable). The <InlIcoCom icoNamStr='calEle' /> “Send to Today” button will send the item to your todo list on the Today page, the <InlIcoCom icoNamStr='ediEle' /> “Edit” button will allow you to edit the item’s properties, and the <InlIcoCom icoNamStr='traEle' /> “Delete” button will delete the item after asking for confirmation.</> // What: Body Fragment. Why: This tip's own body mixes text with inline icons. How: This wraps the whole run as one element.
 
 
 		)
