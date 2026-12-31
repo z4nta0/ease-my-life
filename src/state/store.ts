@@ -614,6 +614,48 @@ const patMapFun = ( curMapObj : Record< string, { status : CheStaTyp } > | undef
 
 
 
+// #region picNamFun
+
+/**
+ * picNamFun = Picker Name Function
+ *
+ * @summary
+ * Tidies a picker's name and de-duplicates it against the other visible
+ * pickers, leaving out the picker itself so one keeping its name never
+ * collides with its own prior name. Hidden pickers (onboarding's sample
+ * pickers) are left out too, since they can't be seen.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param namRawStr - Name Raw String: The name as the form gave it.
+ * @param picRcdArr - Picker Record Array: Every current picker.
+ * @param picIdeStr - Picker Identifier String: The picker being named.
+ *
+ * @returns The tidied name, suffixed where a visible picker already has it.
+ *
+ * @example
+ * ```ts
+ * picNamFun(namRawStr, picRcdArr, picIdeStr) // => 'Chores (2)'
+ * ```
+ *
+*/
+
+function picNamFun ( namRawStr : string, picRcdArr : PicRcdTyp[], picIdeStr : string ) : string {
+
+
+	const sibNamArr = picRcdArr.filter( ( curPicObj ) => !curPicObj.hidden && curPicObj.id !== picIdeStr ).map( ( curPicObj ) => curPicObj.name ); // What: Sibling Names Array. Why: The name must not collide with another visible picker. How: This lists every other visible picker's own name.
+
+
+
+	return uniNamFun( norPicFun( namRawStr ) || namRawStr, sibNamArr ); // What: Unique Name Return. Why: The committed name must be tidied and unique. How: This de-duplicates the tidied name, falling back to the raw one, against sibNamArr.
+
+
+}
+
+// #endregion picNamFun
+
+
+
 // #region stkSynFun
 
 /**
@@ -3119,27 +3161,17 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				 * finNamStr = Final Name String
 				 *
 				 * @summary
-				 * Tidies and de-duplicates the picker name against the
-				 * existing visible pickers only, excluding the picker itself
+				 * Tidies and de-duplicates the picker name through picNamFun,
 				 * so a replaceId update keeping its name never collides with
-				 * its own prior name. Hidden pickers (onboarding's sample
-				 * pickers) are excluded, since they can't be seen. The name is
-				 * kept verbatim, only tidied, when picArgObj.id is one of
-				 * onboarding's fixed sample IDs, so a re-seeded sample keeps
-				 * its canonical name.
+				 * its own prior name. The name is kept verbatim, only tidied,
+				 * when picArgObj.id is one of onboarding's fixed sample IDs,
+				 * so a re-seeded sample keeps its canonical name.
 				 *
 				 * @author z4nta0 <https://github.com/z4nta0>
 				 *
 				*/
 
-				const finNamStr = !!picArgObj.id && ONB_SPI_ARR.includes( picArgObj.id ) ? ( norPicFun( picArgObj.name ) || picArgObj.name ) : uniNamFun( // What: Final Name String. Why: Onboarding sample pickers are tidied but never given a de-duplication suffix; every other picker needs a unique name. How: This tidies the name for a sample picker, else de-duplicates it against the other visible pickers.
-
-
-					norPicFun( picArgObj.name ) || picArgObj.name,                                                                                      // What: Tidied Name Argument. Why: The de-duplication starts from the tidied name. How: This normalizes picArgObj.name, falling back to the raw name.
-					curStaObj.pickers.filter( ( curPicObj ) => !curPicObj.hidden && curPicObj.id !== picIdeStr ).map( ( curPicObj ) => curPicObj.name ) // What: Sibling Names Argument. Why: The new name must not collide with another visible picker. How: This lists every other visible picker's own name.
-
-
-				);
+				const finNamStr = !!picArgObj.id && ONB_SPI_ARR.includes( picArgObj.id ) ? ( norPicFun( picArgObj.name ) || picArgObj.name ) : picNamFun( picArgObj.name, curStaObj.pickers, picIdeStr ); // What: Final Name String. Why: Onboarding sample pickers are tidied but never given a de-duplication suffix; every other picker needs a unique name. How: This tidies the name for a sample picker, else tidies and de-duplicates it through picNamFun.
 
 				// #endregion finNamStr
 
@@ -3407,14 +3439,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			const finNamStr = uniNamFun( // What: Final Name String. Why: The committed picker still needs its own name tidied and de-duplicated against every other visible picker. How: This calls uniNamFun with the tidied name against every other visible picker's own name.
-
-
-				norPicFun( picArgObj.name ) || picArgObj.name,                                                                                      // What: Tidied Name Argument. Why: The de-duplication starts from the tidied name. How: This normalizes picArgObj.name, falling back to the raw name.
-				curStaObj.pickers.filter( ( picFilObj ) => !picFilObj.hidden && picFilObj.id !== picIdeStr ).map( ( picFilObj ) => picFilObj.name ) // What: Sibling Names Argument. Why: The edited name must not collide with another visible picker. How: This lists every other visible picker's own name.
-
-
-			);
+			const finNamStr = picNamFun( picArgObj.name, curStaObj.pickers, picIdeStr ); // What: Final Name String. Why: The committed picker still needs its own name tidied and de-duplicated against every other visible picker. How: This calls picNamFun with the form's name.
 
 
 
