@@ -232,7 +232,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.daily && !curStaObj.daily.mode ) curStaObj.daily.mode = 'auto'; // What: Daily Mode Backfill. Why: Whether the Daily Generator runs on its own or only manually was added later, defaulting to 'auto'. How: This backfills curStaObj.daily.mode when curStaObj.daily exists but lacks one.
+	if ( curStaObj && curStaObj.daily && !curStaObj.daily.mode ) curStaObj.daily.mode = SED_NAM_OBJ.DEF_MOD_STR; // What: Daily Mode Backfill. Why: Whether the Daily Generator runs on its own or only manually was added later, defaulting to the seed's own default mode. How: This backfills curStaObj.daily.mode when curStaObj.daily exists but lacks one.
 
 
 

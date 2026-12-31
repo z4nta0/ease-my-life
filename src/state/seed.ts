@@ -74,6 +74,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 
 // #region Constants
 
+const DEF_MOD_STR = 'auto';  // What: Default Mode String. Why: The Daily Generator's mode needs one default, automatic, wherever a mode isn't set. How: This is the mode key read as that fallback.
 const DEF_RUN_STR = '04:00'; // What: Default Run String. Why: The Daily Generator's auto-run time needs one default, 4:00am, wherever a run time isn't set. How: This is that time as a 24-hour "HH:MM" string.
 
 
@@ -239,7 +240,7 @@ function buiCleFun () : CleStaTyp {
 
 		conditionalLog  : [],                                                          // What: Conditional Log. Why: A brand-new user has no conditional trigger history at all. How: This is an empty array.
 		conditionals    : [],                                                          // What: Conditionals. Why: A brand-new user has no conditionals at all. How: This is an empty array.
-		daily           : { mode : 'auto', pickerIds : [], runTime : DEF_RUN_STR },    // What: Daily. Why: The Daily Generator needs a valid, empty configuration to start from. How: This is an empty pickerIds list paired with the app's own default runTime/mode.
+		daily           : { mode : DEF_MOD_STR, pickerIds : [], runTime : DEF_RUN_STR }, // What: Daily. Why: The Daily Generator needs a valid, empty configuration to start from. How: This is an empty pickerIds list paired with the app's own default runTime/mode.
 		holidays        : HOL_NAM_OBJ.defStaFun(),                                     // What: Holidays. Why: A brand-new user still needs a real, canonical holidays-state shape. How: This calls HOL_NAM_OBJ's own defStaFun.
 		items           : [],                                                          // What: Items. Why: A brand-new user has no items at all. How: This is an empty array.
 		onboarding      : { dismissed : false, welcomed : false },                     // What: Onboarding. Why: A brand-new user must actually see onboarding (the welcome modal, tour, and checklist). How: This marks onboarding as neither welcomed nor dismissed.
@@ -748,6 +749,7 @@ const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the one names
 
 
 	buiCleFun   : buiCleFun,   // What: Build Clean Function. Why: A brand-new install, and a hard reset, both need this fresh empty-state shape rather than any sample data. How: This exports buiCleFun under its own matching name.
+	DEF_MOD_STR : DEF_MOD_STR, // What: Default Mode String. Why: Code that needs a generator mode when none is set reads this one default. How: This exports DEF_MOD_STR under its own matching name.
 	DEF_RUN_STR : DEF_RUN_STR, // What: Default Run String. Why: Code that needs a run time when none is set reads this one default. How: This exports DEF_RUN_STR under its own matching name.
 	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: A mode's display label and explanatory hint text are read from this one shared table. How: This exports MOD_DEF_OBJ under its own matching name.
 	modLabFun   : modLabFun,   // What: Mode Label Function. Why: A mode label lookup needs one fallback to the raw key for an unknown mode. How: This exports modLabFun under its own matching name.

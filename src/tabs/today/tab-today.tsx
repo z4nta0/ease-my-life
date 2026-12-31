@@ -3633,7 +3633,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const daiRcdObj : Partial< DaiSetTyp > = staAppObj.daily || {}; // What: Daily Record Object. Why: Every check below reads this same resolved Daily Generator config. How: This reads staAppObj.daily, falling back to an empty object.
 
 
-		if ( ( daiRcdObj.mode || 'auto' ) !== 'auto' ) return; // What: Not Auto Mode Guard. Why: A manual-only Daily Generator must never run itself. How: This bails out of the effect entirely unless daiRcdObj.mode resolves to 'auto'.
+		if ( ( daiRcdObj.mode || SED_NAM_OBJ.DEF_MOD_STR ) !== 'auto' ) return; // What: Not Auto Mode Guard. Why: A manual-only Daily Generator must never run itself. How: This bails out of the effect entirely unless daiRcdObj.mode resolves to 'auto'.
 
 
 
