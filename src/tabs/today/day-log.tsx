@@ -18,6 +18,7 @@ import { midDatFun    } from '../../utils/date.ts';        // What: Midnight Dat
 import { parDatFun    } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file converts a drift band to days against the shared full-charge ceiling, a conditional's own range falls back to the pickers' default band, and a picker with no group falls under the shared name for ungrouped pickers. How: This calls the pickers' drift-to-day conversion and reads their shared defaults, such as THR_VAL_NUM. It also checks which kind a mode is.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
+import { shoDatFun    } from '../../utils/date.ts';        // What: Short Date Function. Why: A compact date reads the same everywhere. How: This formats the Date shown.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the check for which tasks are due today. How: These are called in RemLogCom below.
 import { useLeaMouFun } from '../../ui/leave-mount.ts';    // What: Use Leave Mount Function. Why: A status chip or done count that goes away fades out before it unmounts. How: This is called by StaIcoCom and DonChiCom to hold the chip through its leave.
 
@@ -2447,7 +2448,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 			<PanHeaCom
 				icoKeyStr='clcEle'
-				kicTexStr={ `Reminders log · ${ ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ) }` } // What: Kicker Text String. Why: The kicker names which day this snapshot covers. How: This joins "Reminders log" with ancDatObj formatted as e.g. "Wed, Jun 12".
+				kicTexStr={ `Reminders log · ${ shoDatFun( ancDatObj ) }` } // What: Kicker Text String. Why: The kicker names which day this snapshot covers. How: This joins "Reminders log" with ancDatObj formatted as e.g. "Wed, Jun 12".
 
 				onCloLogFun={ onCloLogFun }
 			/>{ /* What: Panel Header Component. Why: The panel opens with a clock glyph, the day it covers, and its close button. How: This renders the shared panel header with the clock glyph. */ }

@@ -31,6 +31,7 @@ import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers N
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
 import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every "Conditionals", "Reminders", and picker box below.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
+import { shoDatFun    } from '../../utils/date.ts';           // What: Short Date Function. Why: A compact date reads the same everywhere. How: This formats the Date shown.
 import { STA_HEL_ARR  } from '../../help/stats-catalog.tsx';  // What: Stats Help Array. Why: Help mode needs this page's own tooltip copy, keyed to its elements. How: This is passed straight through to HelOveCom.
 import { STA_NAM_OBJ  } from './stats-data.ts';               // What: Stats Namespace Object. Why: The conditional summary, the vacation replay, and the pick gap averages are derived in their own file. How: This is called inside the memos that build them.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';           // What: Tasks Namespace Object. Why: Which reminder types actually opt into Stats is a persisted, normalized setting. How: This is called via TAS_NAM_OBJ.norOptFun on the raw persisted reminderOpts.
@@ -432,7 +433,7 @@ function relWheFun ( wheIsoStr : string ) : string {
 
 
 
-	return wheDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Short Label Return. Why: A reminder's completion time reads best as one compact, consistently shaped date label. How: This formats wheDatObj as "weekday, month day" using the locale formatter.
+	return shoDatFun( wheDatObj ); // What: Short Label Return. Why: A reminder's completion time reads best as one compact, consistently shaped date label. How: This formats wheDatObj as "weekday, month day" using the locale formatter.
 
 
 }
