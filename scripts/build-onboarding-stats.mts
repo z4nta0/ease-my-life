@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';                             // What: F
 import { isoDayFun     } from '../src/utils/date.ts';                 // What: ISO Day Function. Why: Today's day index needs the same local-calendar YYYY-MM-DD key the app stores. How: This formats today's date as that key in simDatFun.
 import { ONB_ASP_ARR   } from '../src/state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: These are the Welcome Tour's sample picker definitions, the first one leading. How: The picker and item records are both built from it.
 import { ONB_TAS_ARR   } from '../src/state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: The sample reminder history needs the real "Take trash out for pickup" task definition. How: This is searched by ID for TRA_TAS_OBJ.
+import { PIC_NAM_OBJ   } from '../src/core/pickers.ts';               // What: Pickers Namespace Object. Why: The rebuilt records take the app's own threshold and drift band defaults. How: This reads THR_VAL_NUM, DEF_EAS_OBJ, and PIC_EAS_OBJ.
 import { SED_NAM_OBJ   } from '../src/state/seed.ts';                 // What: Seed Namespace Object. Why: The sample history should come from the same pick simulator the app's own seeding uses. How: Its picLogFun runs once in simDatFun over a 365-day span.
 import { writeFileSync } from 'node:fs';                              // What: Write File Sync. Why: The generated file has to land on disk. How: This writes buiOutFun's text to OUT_PAT_STR in the module init.
 
@@ -120,17 +121,17 @@ const buiIteFun = () : Partial< IteRcdTyp >[] => ONB_ASP_ARR.flatMap( ( curPicOb
 	return { // What: Item Record Return. Why: This is one item in the record shape addPicFun builds. How: This sets its IDs, name, weight, and value, then the drift fields for an ease item.
 
 
-		id       : curIteObj.id,                                                        // What: ID. Why: Each item keeps its own ID. How: This copies it from the definition.
-		name     : curIteObj.name,                                                      // What: Name. Why: Each item keeps its own name. How: This copies it from the definition.
-		pickerId : curPicObj.id,                                                        // What: Picker ID. Why: Each item points at its picker. How: This copies the picker's ID.
-		value    : curIteObj.value != null ? curIteObj.value : ( isaDowBoo ? 100 : 0 ), // What: Value. Why: An item without a set value starts full for ease-down and empty otherwise. How: This keeps the definition's value or falls back by mode.
-		weight   : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),                           // What: Weight. Why: Ease-down items all weigh the same, and others default to 1. How: This forces 1 for ease-down and otherwise keeps the definition's weight.
+		id       : curIteObj.id,                                                                            // What: ID. Why: Each item keeps its own ID. How: This copies it from the definition.
+		name     : curIteObj.name,                                                                          // What: Name. Why: Each item keeps its own name. How: This copies it from the definition.
+		pickerId : curPicObj.id,                                                                            // What: Picker ID. Why: Each item points at its picker. How: This copies the picker's ID.
+		value    : curIteObj.value != null ? curIteObj.value : ( isaDowBoo ? PIC_NAM_OBJ.THR_VAL_NUM : 0 ), // What: Value. Why: An item without a set value starts full for ease-down and empty otherwise. How: This keeps the definition's value or falls back by mode.
+		weight   : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),                                               // What: Weight. Why: Ease-down items all weigh the same, and others default to 1. How: This forces 1 for ease-down and otherwise keeps the definition's weight.
 
 		...( isaEasBoo ? { // What: Ease Drift Spread. Why: Only an ease item carries its own drift band. How: This adds both bounds, with the app's defaults, for an ease item only.
 
 
-			easeMax : curIteObj.easeMax ?? 14, // What: Ease Maximum. Why: The item's upper drift bound defaults to 14. How: This keeps the definition's value or falls back.
-			easeMin : curIteObj.easeMin ?? 7   // What: Ease Minimum. Why: The item's lower drift bound defaults to 7. How: This keeps the definition's value or falls back.
+			easeMax : curIteObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, // What: Ease Maximum. Why: The item's upper drift bound takes the app's per-item default. How: This keeps the definition's value or falls back.
+			easeMin : curIteObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin  // What: Ease Minimum. Why: The item's lower drift bound takes the app's per-item default. How: This keeps the definition's value or falls back.
 
 
 		} : {} )
@@ -171,14 +172,14 @@ const buiIteFun = () : Partial< IteRcdTyp >[] => ONB_ASP_ARR.flatMap( ( curPicOb
 const buiPicFun = () : Partial< PicRcdTyp >[] => ONB_ASP_ARR.map( ( curPicObj ) => ( { // What: Build Picker Function. Why: The pick simulator needs real picker records, not their bare seed definitions. How: This maps each ONB_ASP_ARR entry to the record shape addPicFun builds.
 
 
-	daysOfWeek : [ ...DAY_IND_ARR ], // What: Days Of Week. Why: The sample pickers run every day. How: This copies the list of all seven weekdays.
-	easeMax    : 20,                 // What: Ease Maximum. Why: A new picker without its own upper drift bound gets the default. How: This mirrors addPicFun's default.
-	easeMin    : 10,                 // What: Ease Minimum. Why: A new picker without its own lower drift bound gets the default. How: This mirrors addPicFun's default.
-	group      : curPicObj.group,    // What: Group. Why: Each sample picker keeps its own group. How: This copies it from the definition.
-	id         : curPicObj.id,       // What: ID. Why: Each sample picker keeps its own ID, which its items point at. How: This copies it from the definition.
-	mode       : curPicObj.mode,     // What: Mode. Why: Each sample picker keeps its own picking mode. How: This copies it from the definition.
-	name       : curPicObj.name,     // What: Name. Why: Each sample picker keeps its own name. How: This copies it from the definition.
-	threshold  : 100                 // What: Threshold. Why: A new picker without its own charge threshold gets the default. How: This mirrors addPicFun's default.
+	daysOfWeek : [ ...DAY_IND_ARR ],              // What: Days Of Week. Why: The sample pickers run every day. How: This copies the list of all seven weekdays.
+	easeMax    : PIC_NAM_OBJ.PIC_EAS_OBJ.easeMax, // What: Ease Maximum. Why: A new picker without its own upper drift bound gets the default. How: This mirrors addPicFun's default.
+	easeMin    : PIC_NAM_OBJ.PIC_EAS_OBJ.easeMin, // What: Ease Minimum. Why: A new picker without its own lower drift bound gets the default. How: This mirrors addPicFun's default.
+	group      : curPicObj.group,                 // What: Group. Why: Each sample picker keeps its own group. How: This copies it from the definition.
+	id         : curPicObj.id,                    // What: ID. Why: Each sample picker keeps its own ID, which its items point at. How: This copies it from the definition.
+	mode       : curPicObj.mode,                  // What: Mode. Why: Each sample picker keeps its own picking mode. How: This copies it from the definition.
+	name       : curPicObj.name,                  // What: Name. Why: Each sample picker keeps its own name. How: This copies it from the definition.
+	threshold  : PIC_NAM_OBJ.THR_VAL_NUM          // What: Threshold. Why: A new picker without its own charge threshold gets the default. How: This mirrors addPicFun's default.
 
 
 } ) );
