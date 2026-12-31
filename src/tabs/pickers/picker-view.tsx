@@ -221,8 +221,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const intSenBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 7;                         // What: Intercept Send Boolean. Why: The Pickers page tour's own "Add to Todo List" step wants the real "Send to Today" -> "Sent!" animation to play, so the user sees what the button actually does, but explicitly does not want a real entry landing on Today from it, since this is a tutorial pick on a disposable sample picker, not something the user meant to act on. How: This gates on the exact tour ID and step that step is shown at.
 	const disDonBoo = intSenBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 3 ); // What: Disable Done Boolean. Why: "Done" needs the same visual and functional disabling during App Features' own "Make your first manual pick" tour's equivalent step, since leaving would discard the very pick that tour just walked the user through making, and would also make the step's own target (this whole done/sent view) vanish. How: "Re-Roll" is deliberately not included here, unlike intSenBoo above: App Features wants "Re-Roll" to stay genuinely usable without counting as this step's own advancing click; this is deliberately a separate flag from intSenBoo, since that one also skips the real actions.addEntFun call in senTodFun below, which is correct for the page tour's disposable sample pick but wrong here.
 	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item "Send to Today"/"Edit"/"Delete" buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
-	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, "Send to Today" should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only "Edit"/"Delete" stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, not pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
-	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable "Send to Today" buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled "Send to Today" branches.
+	const pooSteBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Pool Step Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable "Send to Today" buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This marks the manual pick tour's own Step 5 (index 4). Its pulse is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled "Send to Today" branches.
+	const disEdiBoo = disIteBoo || pooSteBoo;                                                                                           // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, "Send to Today" should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only "Edit"/"Delete" stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, not pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
 	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 9;                         // What: Disable Add Boolean. Why: Step 10 ("Add Picker Item") highlights "Add Item" but explicitly doesn't want the user opening the real create-item form from a disposable tutorial picker. How: This gates on the exact tour ID and step that step is shown at.
 
 	// #endregion Tour Gating
@@ -296,6 +296,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	// #region Button Exit Animation
 
 	const [ butLeaBoo, setButLeaBoo ] = React.useState( false ); // What: Button Leaving Boolean And Setter. Why: "Re-Roll" and "Done" both need their own out-animation to play for a beat before the real state transition happens underneath them. How: This is flipped true by aftExiFun and cleared once the exit's own p01 duration step has passed, right before the real action actually runs.
+
+	const butExiBoo = butLeaBoo || runPhaStr === 'sent'; // What: Buttons Exit Boolean. Why: "Re-Roll" and "Done" leave together, for their exit or a send. How: This is true while either applies.
 
 
 
@@ -1381,9 +1383,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 							<ButBasCom
-								className={` ${ cssModObj.picRerBut }   ${ ( butLeaBoo || runPhaStr === 'sent' ) ? cssModObj.picRerButLeaving : '' } `}
+								className={` ${ cssModObj.picRerBut }   ${ butExiBoo ? cssModObj.picRerButLeaving : '' } `}
 
-								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '60ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
+								style={{ animationDelay : butExiBoo ? '0ms' : '60ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
 								data-element-name-hook='picRerBut'
 								data-tour-disabled-active={ intSenBoo || undefined } // What: Tour Disabled Active Attribute. Why: While the tour asks for "Send to Today", this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while intSenBoo is true.
@@ -1406,9 +1408,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 							<ButBasCom
-								className={` ${ cssModObj.picDonBut }   ${ ( butLeaBoo || runPhaStr === 'sent' ) ? cssModObj.picDonButLeaving : '' } `}
+								className={` ${ cssModObj.picDonBut }   ${ butExiBoo ? cssModObj.picDonButLeaving : '' } `}
 
-								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '120ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
+								style={{ animationDelay : butExiBoo ? '0ms' : '120ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
 								data-tour-disabled-active={ disDonBoo || undefined } // What: Tour Disabled Active Attribute. Why: While a tour step is narrating the settled pick (the page tour's "Add to Todo List" step or App Features' manual-pick step), this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while disDonBoo is true.
 
@@ -1707,7 +1709,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 												<button
-													className={` ${ cssModObj.pooSenBut }   ${ higSenBoo ? cssModObj.pooSenButTour : '' } `}
+													className={` ${ cssModObj.pooSenBut }   ${ pooSteBoo ? cssModObj.pooSenButTour : '' } `}
 
 													disabled={ disIteBoo }
 													type='button'
@@ -1724,7 +1726,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 													} }
-												>{ /* What: Pool Send Button Element. Why: This is the actual per-item "Send to Today" action. How: This calls senIteFun with this row's own item ID. Its tour modifier draws a fading accent outline while higSenBoo is true. */ }
+												>{ /* What: Pool Send Button Element. Why: This is the actual per-item "Send to Today" action. How: This calls senIteFun with this row's own item ID. Its tour modifier draws a fading accent outline while pooSteBoo is true. */ }
 
 
 													<IcoSvgCom
