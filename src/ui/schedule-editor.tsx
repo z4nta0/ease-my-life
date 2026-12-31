@@ -563,7 +563,7 @@ function IntRowCom ( { ariLabStr, desIdeStr, maxValStr, onChange, uniLabStr, val
 				min='1'
 				placeholder='2'
 				type='number'
-				value={ value || 1 } // What: Interval Value Fallback. Why: The number input needs an interval to show before one is set. How: This shows value, or 1 when it's missing or 0.
+				value={ value || 1 } // What: Interval Value Fallback. Why: The number input needs an interval to show before one is set. How: This shows value, or the shared fallback when it's missing or 0.
 
 				aria-describedby={ desIdeStr }
 				aria-label={ ariLabStr }
@@ -625,6 +625,10 @@ type FfcProTyp = { ancHinEle : React.ReactNode, ariLabStr : string, desIdeStr : 
 function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, onChange, uniWorStr } : FfcProTyp ) : React.JSX.Element {
 
 
+	const intResNum = intValNum || 1; // What: Interval Resolved Number. Why: An unset interval reads as 1 everywhere it's compared or shown. How: This is intValNum, or 1 when it's missing or 0.
+
+
+
 	return (
 
 
@@ -634,11 +638,11 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 			<FieLabCom
 				fadSumBoo={ true }
 				fieLabStr='Frequency'
-				sumKeyStr={ String( intValNum || 1 ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intValNum, or 1 when it's missing or 0, so a new interval remounts it.
+				sumKeyStr={ String( intResNum ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intResNum, so a new interval remounts it.
 			>{ /* What: Field Label Component. Why: This is the live cadence summary, re-fading whenever the interval changes. How: This picks between the plain unit word and an "every N" phrase with the plural unit word, based on intValNum. */ }
 
 
-				shows on the Today page <strong>every { ( intValNum || 1 ) > 1 ? `${ intValNum } ${ uniWorStr }s` : uniWorStr }</strong>
+				shows on the Today page <strong>every { intResNum > 1 ? `${ intValNum } ${ uniWorStr }s` : uniWorStr }</strong>
 
 
 			</FieLabCom>
@@ -647,7 +651,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 			<IntRowCom
 				maxValStr={ maxValStr }
-				uniLabStr={ ( intValNum || 1 ) === 1 ? uniWorStr : `${ uniWorStr }s` } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
+				uniLabStr={ intResNum === 1 ? uniWorStr : `${ uniWorStr }s` } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
 				value={ intValNum }
 
 				ariLabStr={ ariLabStr }
@@ -660,7 +664,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 			<AncFadCom
 				ancHinEle={ ancHinEle }
-				isaOpeBoo={ ( intValNum || 1 ) > 1 } // What: Is-An Open Boolean. Why: The counted-from hint is only meaningful once the interval is above 1. How: This is true while intValNum, read as 1 when unset, is above 1.
+				isaOpeBoo={ intResNum > 1 } // What: Is-An Open Boolean. Why: The counted-from hint is only meaningful once the interval is above 1. How: This is true while intResNum is above 1.
 			/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
@@ -996,12 +1000,16 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 	// #region Clamp Hint Texts
 
 	const monHinStr : string | null = tasRcdObj.dateMode === 'nthWeekday' // What: Month Hint String. Why: Each monthly date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint or the plain-date one, null when neither edge case applies.
-		? ( ( tasRcdObj.nthOrdinal || 1 ) === 5 ? MON_FIF_STR : null ) // What: Nth-Weekday Hint Branch. Why: A requested 5th occurrence doesn't exist in every month. How: This gives the hint only for an ordinal of 5.
+		? ( ( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) === 5 ? MON_FIF_STR : null ) // What: Nth-Weekday Hint Branch. Why: A requested 5th occurrence doesn't exist in every month. How: This gives the hint only for an ordinal of 5.
 		: ( ( tasRcdObj.dayOfMonth || 1 ) > 28 ? MON_SHO_STR : null );           // What: Plain Date Hint Branch. Why: A day past 28 doesn't exist in every month. How: This gives the hint only for a day past 28.
-	const yeaFifBoo = tasRcdObj.dateMode === 'nthWeekday' && ( tasRcdObj.nthOrdinal || 1 ) === 5;                        // What: Year Fifth Boolean. Why: Only a yearly 5th-occurrence rule has a fallback to name. How: This is true in nth-weekday mode with an ordinal of 5.
+	const yeaFifBoo = tasRcdObj.dateMode === 'nthWeekday' && ( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) === 5;                        // What: Year Fifth Boolean. Why: Only a yearly 5th-occurrence rule has a fallback to name. How: This is true in nth-weekday mode with an ordinal of 5.
 	const yeaHinStr : string | null = yeaFifBoo ? YEA_FIF_STR : null; // What: Year Hint String. Why: A requested 5th occurrence doesn't exist in every year for a given month. How: This gives the hint only while yeaFifBoo holds.
 
 	// #endregion Clamp Hint Texts
+
+
+
+	const intResNum = tasRcdObj.interval || 1; // What: Interval Resolved Number. Why: An unset interval reads as 1 wherever the field rows compare or show it. How: This is tasRcdObj.interval, or 1 when it's missing or 0.
 
 
 
@@ -1094,8 +1102,8 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 		<NthSelCom
 			className={` ${ cssModObj.ancPicSel } `}
 
-			dowValNum={ tasRcdObj.nthWeekday ?? 0 } // What: Day-Of-Week Value Number. Why: The weekday select needs a choice to show before one is set. How: This shows the reminder's nthWeekday, or Sunday's 0 when it's missing.
-			ordValNum={ tasRcdObj.nthOrdinal || 1 } // What: Ordinal Value Number. Why: The ordinal select needs a choice to show before one is set. How: This shows the reminder's nthOrdinal, or 1 when it's missing or 0.
+			dowValNum={ tasRcdObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM } // What: Day-Of-Week Value Number. Why: The weekday select needs a choice to show before one is set. How: This shows the reminder's nthWeekday, or the Sunday fallback when it's missing.
+			ordValNum={ tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM } // What: Ordinal Value Number. Why: The ordinal select needs a choice to show before one is set. How: This shows the reminder's nthOrdinal, or the shared fallback when it's missing or 0.
 
 			desIdeStr={ schNotStr }
 
@@ -1177,12 +1185,12 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						<FieLabCom
 							fadSumBoo={ true }
 							fieLabStr='On these days'
-							sumKeyStr={ String( tasRcdObj.interval || 1 ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on tasRcdObj.interval, or 1 when it's missing or 0, so a new interval remounts it.
+							sumKeyStr={ String( intResNum ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intResNum, so a new interval remounts it.
 						>{ /* What: Field Label Component. Why: This is the live summary of which days and how often the reminder shows. How: This re-keys (and so re-fades) whenever interval changes, rendering one of the 2 branches below. */ }
 
 
 							{ ( tasRcdObj.daysOfWeek && tasRcdObj.daysOfWeek.length ) // What: Days Chosen Check. Why: The summary can only name days once at least one is chosen. How: This picks the chosen-days phrase while daysOfWeek has entries, the prompt otherwise.
-								? <>shows on the Today page <strong>every { ( tasRcdObj.interval || 1 ) > 1 ? `${ tasRcdObj.interval } weeks on ` : '' }{ dayLisFun( tasRcdObj.daysOfWeek ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is selected, so the summary names every chosen weekday in order. How: This lists daysOfWeek through dayLisFun, prefixed by the every-N-weeks clause when interval is above 1.
+								? <>shows on the Today page <strong>every { intResNum > 1 ? `${ tasRcdObj.interval } weeks on ` : '' }{ dayLisFun( tasRcdObj.daysOfWeek ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is selected, so the summary names every chosen weekday in order. How: This lists daysOfWeek through dayLisFun, prefixed by the every-N-weeks clause when interval is above 1.
 								: 'pick at least one day' // What: No Days Fallback. Why: No day is selected yet, an invalid, incomplete configuration. How: This renders a plain prompt instead of a broken summary.
 							}
 
@@ -1193,7 +1201,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 						<IntRowCom
 							maxValStr='52'
-							uniLabStr={ ( tasRcdObj.interval || 1 ) === 1 ? 'week on' : 'weeks on' } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
+							uniLabStr={ intResNum === 1 ? 'week on' : 'weeks on' } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
 							value={ tasRcdObj.interval }
 
 							ariLabStr='Interval in weeks'
@@ -1216,7 +1224,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 						<AncFadCom
 							ancHinEle={ ancHinEle }
-							isaOpeBoo={ ( tasRcdObj.interval || 1 ) > 1 } // What: Is-An Open Boolean. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This is true while the interval, read as 1 when unset, is above 1.
+							isaOpeBoo={ intResNum > 1 } // What: Is-An Open Boolean. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This is true while intResNum is above 1.
 						/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1 week. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
@@ -1240,11 +1248,11 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						<FieLabCom
 							fadSumBoo={ true }
 							fieLabStr='Frequency'
-							sumKeyStr={ String( tasRcdObj.interval || 1 ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on tasRcdObj.interval, or 1 when it's missing or 0, so a new interval remounts it.
+							sumKeyStr={ String( intResNum ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intResNum, so a new interval remounts it.
 						>{ /* What: Field Label Component. Why: This is the cadence summary, fading whenever the interval changes. How: This names tasRcdObj's own interval directly, or says "every day" for 1. */ }
 
 
-							shows on the Today page <strong>{ ( tasRcdObj.interval || 1 ) === 1 ? 'every day' : `every ${ tasRcdObj.interval } days` }</strong>
+							shows on the Today page <strong>{ intResNum === 1 ? 'every day' : `every ${ tasRcdObj.interval } days` }</strong>
 
 
 						</FieLabCom>
@@ -1253,7 +1261,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 						<IntRowCom
 							maxValStr='365'
-							uniLabStr={ ( tasRcdObj.interval || 1 ) === 1 ? 'day' : 'days' } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word when the interval reads as 1 and the plural otherwise.
+							uniLabStr={ intResNum === 1 ? 'day' : 'days' } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word when the interval reads as 1 and the plural otherwise.
 							value={ tasRcdObj.interval }
 
 							ariLabStr='Interval in days'
@@ -1312,7 +1320,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 							shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The monthly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
-								? <>on the { ordSufFun( tasRcdObj.nthOrdinal || 1 ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? 0 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday, e.g. "the 2nd Tuesday". How: This names tasRcdObj's own nthOrdinal and nthWeekday.
+								? <>on the { ordSufFun( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday, e.g. "the 2nd Tuesday". How: This names tasRcdObj's own nthOrdinal and nthWeekday.
 								: <>every { ordSufFun( tasRcdObj.dayOfMonth || 1 ) }</>                                               // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain ordinal day, e.g. "every 15th". How: This names tasRcdObj's own dayOfMonth.
 							} of the month</strong>
 
@@ -1350,7 +1358,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 									dayCouNum={ 31 }
 									ordLabBoo={ true }
-									value={ tasRcdObj.dayOfMonth || 1 } // What: Value. Why: The select needs a day to show before one is set. How: This shows tasRcdObj.dayOfMonth, or 1 when it's missing or 0.
+									value={ tasRcdObj.dayOfMonth || 1 } // What: Value. Why: The select needs a day to show before one is set. How: This shows tasRcdObj.dayOfMonth, or the shared fallback when it's missing or 0.
 
 									ariLabStr='Day of the month'
 									desIdeStr={ schNotStr }
@@ -1418,7 +1426,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 							shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The yearly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
-								? <>the { ordSufFun( tasRcdObj.nthOrdinal || 1 ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? 0 ] } of { MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday within a named month, e.g. "the 2nd Tuesday of June". How: This names tasRcdObj's own nthOrdinal, nthWeekday, and month.
+								? <>the { ordSufFun( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ] } of { MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday within a named month, e.g. "the 2nd Tuesday of June". How: This names tasRcdObj's own nthOrdinal, nthWeekday, and month.
 								: <>{ MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] } { tasRcdObj.day || 1 }</>                                                                         // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain month/day, e.g. "June 15". How: This names tasRcdObj's own month and day.
 							}</strong>
 
@@ -1474,7 +1482,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 									dayCouNum={ 31 }
 									ordLabBoo={ false }
-									value={ tasRcdObj.day || 1 } // What: Value. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or 1 when it's missing or 0.
+									value={ tasRcdObj.day || 1 } // What: Value. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or the shared fallback when it's missing or 0.
 
 									ariLabStr='Day'
 									desIdeStr={ schNotStr }

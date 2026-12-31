@@ -10,6 +10,7 @@ import { isaIntFun   } from '../utils/guard.ts'; // What: Is-An Integer Function
 import { isoDayFun   } from '../utils/date.ts';  // What: ISO Day Function. Why: Period keys are local-calendar YYYY-MM-DD strings. How: This formats a Date as that key.
 import { midDatFun   } from '../utils/date.ts';  // What: Midnight Date Function. Why: Period-start comparisons must ignore whatever time-of-day a date carries. How: This rebuilds a Date from its own year, month, and day alone.
 import { nwmDayFun   } from '../utils/date.ts';  // What: Nth-Weekday-Month Day Function. Why: An nth-weekday cadence needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
+import { TAS_NAM_OBJ } from './tasks.ts';        // What: Tasks Namespace Object. Why: The nth-weekday fallbacks are declared by the reminders engine, which shares them. How: This is read by tarDayFun.
 
 
 import type { CadNamTyp } from './data-model.ts'; // What: Cadence Name Type. Why: isaCadFun narrows a checked string to a real cadence. How: This is its type guard's target.
@@ -91,6 +92,10 @@ type CadFieTyp = Partial< Pick< PicRcdTyp, 'anchorDay' | 'anchorDom' | 'anchorDo
 
 // #region Constants
 
+const ANC_DAY_NUM = 1; // What: Anchor Day Number. Why: A yearly anchor with no saved day needs one, and every reader must agree. How: This is the 1st of the month, read as that fallback.
+const ANC_DOM_NUM = 1; // What: Anchor Day-Of-Month Number. Why: A monthly anchor with no saved day needs one, and every reader must agree. How: This is the 1st of the month, read as that fallback.
+const ANC_DOW_NUM = 0; // What: Anchor Day-Of-Week Number. Why: A weekly anchor with no saved weekday needs one when it's shown, and the readers must agree. How: This is Sunday's day number, read as that fallback.
+const ANC_MON_NUM = 1; // What: Anchor Month Number. Why: A yearly anchor with no saved month needs one, and every reader must agree. How: This is January, read as that fallback.
 const CAD_STR_ARR : string[] = [ 'daily', 'weekly', 'monthly', 'yearly' ]; // What: Cadence String Array. Why: This is the fixed set of valid cadence values every picker's own cadence field must fall back to one of. How: This is read by isaCadFun below.
 
 // #endregion Constants
@@ -352,7 +357,7 @@ function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
  *
 */
 
-function tarDayFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : number, domFieStr : 'anchorDay' | 'anchorDom' ) : number { return picCadObj.dateMode === 'nthWeekday' ? nwmDayFun( yeaValNum, monOneNum, picCadObj.nthOrdinal ?? 1, picCadObj.nthWeekday ?? 0 ) : Math.min( picCadObj[ domFieStr ] ?? 1, dimCouFun( yeaValNum, monOneNum ) ); } // What: Target Day Body. Why: perStaFun needs this exact same dateMode branch for both monthly and yearly cadences. How: This resolves via nwmDayFun in nth-weekday mode, or picCadObj's own plain field (clamped to the real month length) otherwise.
+function tarDayFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : number, domFieStr : 'anchorDay' | 'anchorDom' ) : number { return picCadObj.dateMode === 'nthWeekday' ? nwmDayFun( yeaValNum, monOneNum, picCadObj.nthOrdinal ?? TAS_NAM_OBJ.NTH_ORD_NUM, picCadObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ) : Math.min( picCadObj[ domFieStr ] ?? ANC_DOM_NUM, dimCouFun( yeaValNum, monOneNum ) ); } // What: Target Day Body. Why: perStaFun needs this exact same dateMode branch for both monthly and yearly cadences. How: This resolves via nwmDayFun in nth-weekday mode, or picCadObj's own plain field (clamped to the real month length) otherwise.
 
 // #endregion tarDayFun
 
@@ -442,7 +447,7 @@ function perStaFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : Da
 	if ( curCadStr === 'yearly' ) { // What: Yearly Case Check. Why: A yearly period's own start depends on whether midDatObj has already reached this year's anchor date or still belongs to the previous year's, a multi-step resolution unlike daily's direct return. How: This branches into the current-year guard and previous-year fallback below whenever curCadStr is 'yearly'.
 
 
-		const monIndNum = ( picCadObj.anchorMonth ?? 1 ) - 1;                                          // What: Month Index Number. Why: The Date constructors below need the anchor month as a 0-indexed JS Date month, and each tarDayFun call adds 1 back to it. How: This subtracts 1 from picCadObj's own anchorMonth, defaulted to January.
+		const monIndNum = ( picCadObj.anchorMonth ?? ANC_MON_NUM ) - 1;                                          // What: Month Index Number. Why: The Date constructors below need the anchor month as a 0-indexed JS Date month, and each tarDayFun call adds 1 back to it. How: This subtracts 1 from picCadObj's own anchorMonth, defaulted to ANC_MON_NUM.
 		const curTarNum = tarDayFun( picCadObj, midDatObj.getFullYear(), monIndNum + 1, 'anchorDay' ); // What: Current Target Number. Why: This year's own anchor day within anchorMonth must be known before deciding whether midDatObj has already passed it. How: This calls tarDayFun for midDatObj's own year and monIndNum.
 		const curAncObj = new Date( midDatObj.getFullYear(), monIndNum, curTarNum );                   // What: Current Anchor Object. Why: The guard below needs a real Date to compare midDatObj against, not just a day number. How: This builds that Date from midDatObj's own year, monIndNum, and curTarNum.
 
@@ -719,16 +724,20 @@ function uniWorFun ( cadValStr : string | null | undefined, couValNum : number )
 const CAD_NAM_OBJ = { // What: Cadence Namespace Object. Why: This file's cadence logic is reached through one namespace object rather than several individual named exports. How: This maps each exported implementation onto an external property name matching it exactly.
 
 
-	enfWeeFun : enfWeeFun, // What: Enforce Weekly Function. Why: Callers need a weekly picker's own anchor day folded back into its selected days by this exact name. How: This exports enfWeeFun under its own matching name.
-	fulPerFun : fulPerFun, // What: Full Period Function. Why: Callers check whether a picker has already completed its own current period by this exact name. How: This exports fulPerFun under its own matching name.
-	isaCadFun : isaCadFun, // What: Is-A Cadence Function. Why: Callers validate an arbitrary string as a real cadence value by this exact name. How: This exports isaCadFun under its own matching name.
-	isaDayFun : isaDayFun, // What: Is-A Day Function. Why: Callers check whether a picker runs on a given weekday by this exact name. How: This exports isaDayFun under its own matching name.
-	locTipFun : locTipFun, // What: Locked Tip Function. Why: Callers need the explanatory tooltip text for a weekly cadence's own locked anchor day by this exact name. How: This exports locTipFun under its own matching name.
-	norCadFun : norCadFun, // What: Normalize Cadence Function. Why: Callers need every cadence-related field a picker needs filled in, defaulted consistently, by this exact name. How: This exports norCadFun under its own matching name.
-	perKeyFun : perKeyFun, // What: Period Key Function. Why: Callers need a given date's own comparable period key by this exact name. How: This exports perKeyFun under its own matching name.
-	resCadFun : resCadFun, // What: Resolve Cadence Function. Why: Callers read a picker's own cadence, defaulted to daily, by this exact name. How: This exports resCadFun under its own matching name.
-	tipMesFun : tipMesFun, // What: Tip Message Function. Why: Callers need the explanatory tooltip text for a given cadence by this exact name. How: This exports tipMesFun under its own matching name.
-	uniWorFun : uniWorFun  // What: Unit Word Function. Why: Callers need a cadence's own human-readable unit word (day/week/month/year) by this exact name. How: This exports uniWorFun under its own matching name.
+	ANC_DAY_NUM : ANC_DAY_NUM, // What: Anchor Day Number. Why: An unsaved anchor day reads as this one fallback everywhere. How: This exports ANC_DAY_NUM under its own matching name.
+	ANC_DOM_NUM : ANC_DOM_NUM, // What: Anchor Day-Of-Month Number. Why: An unsaved day of the month reads as this one fallback everywhere. How: This exports ANC_DOM_NUM under its own matching name.
+	ANC_DOW_NUM : ANC_DOW_NUM, // What: Anchor Day-Of-Week Number. Why: An unsaved anchor weekday reads as this one fallback everywhere. How: This exports ANC_DOW_NUM under its own matching name.
+	ANC_MON_NUM : ANC_MON_NUM, // What: Anchor Month Number. Why: An unsaved anchor month reads as this one fallback everywhere. How: This exports ANC_MON_NUM under its own matching name.
+	enfWeeFun   : enfWeeFun,   // What: Enforce Weekly Function. Why: Callers need a weekly picker's own anchor day folded back into its selected days by this exact name. How: This exports enfWeeFun under its own matching name.
+	fulPerFun   : fulPerFun,   // What: Full Period Function. Why: Callers check whether a picker has already completed its own current period by this exact name. How: This exports fulPerFun under its own matching name.
+	isaCadFun   : isaCadFun,   // What: Is-A Cadence Function. Why: Callers validate an arbitrary string as a real cadence value by this exact name. How: This exports isaCadFun under its own matching name.
+	isaDayFun   : isaDayFun,   // What: Is-A Day Function. Why: Callers check whether a picker runs on a given weekday by this exact name. How: This exports isaDayFun under its own matching name.
+	locTipFun   : locTipFun,   // What: Locked Tip Function. Why: Callers need the explanatory tooltip text for a weekly cadence's own locked anchor day by this exact name. How: This exports locTipFun under its own matching name.
+	norCadFun   : norCadFun,   // What: Normalize Cadence Function. Why: Callers need every cadence-related field a picker needs filled in, defaulted consistently, by this exact name. How: This exports norCadFun under its own matching name.
+	perKeyFun   : perKeyFun,   // What: Period Key Function. Why: Callers need a given date's own comparable period key by this exact name. How: This exports perKeyFun under its own matching name.
+	resCadFun   : resCadFun,   // What: Resolve Cadence Function. Why: Callers read a picker's own cadence, defaulted to daily, by this exact name. How: This exports resCadFun under its own matching name.
+	tipMesFun   : tipMesFun,   // What: Tip Message Function. Why: Callers need the explanatory tooltip text for a given cadence by this exact name. How: This exports tipMesFun under its own matching name.
+	uniWorFun   : uniWorFun    // What: Unit Word Function. Why: Callers need a cadence's own human-readable unit word (day/week/month/year) by this exact name. How: This exports uniWorFun under its own matching name.
 
 
 };

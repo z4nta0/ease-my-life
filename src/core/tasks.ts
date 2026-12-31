@@ -107,6 +107,8 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
 
 // #region Constants
 
+const NTH_ORD_NUM = 1; // What: Nth Ordinal Number. Why: An nth-weekday rule with no saved occurrence needs one, and every reader must agree. How: This is the 1st occurrence, read as that fallback.
+const NTH_WDY_NUM = 0; // What: Nth Weekday Number. Why: An nth-weekday rule with no saved weekday needs one, and its readers must agree. How: This is Sunday's day number, read as that fallback.
 const TAS_KIN_ARR : readonly RemKinTyp[] = [ 'once', 'recurring' ]; // What: Task Kind Array. Why: The one-time and recurring reminder classes are walked together wherever both are read. How: This lists the two kinds in the order the screens show them.
 
 // #endregion Constants
@@ -312,7 +314,7 @@ function defTasFun ( tasInpObj : Partial< TasRcdTyp > = {} ) : TasRcdTyp {
 		lastDone   : tasInpObj.lastDone ?? null,                                                            // What: Last Done. Why: Every task needs a defined (if empty) completion marker for isaDueFun/isaDonFun to read. How: This keeps tasInpObj's own lastDone when given, otherwise defaults to null.
 		month      : tasInpObj.month || curDatObj.getMonth() + 1,                                           // What: Month. Why: An annual task needs its own target month. How: This keeps tasInpObj's own month when given, otherwise defaults to today's own 1-indexed month.
 		name       : tasInpObj.name || '',                                                                  // What: Name. Why: A brand new draft still needs a defined (if empty) name field to bind an input to. How: This keeps tasInpObj's own name when given, otherwise falls back to an empty string.
-		nthOrdinal : tasInpObj.nthOrdinal || 1,                                                             // What: Nth Ordinal. Why: Nth-weekday mode (monthly or annual) needs which occurrence (1st through 5th) to target. How: This keeps tasInpObj's own nthOrdinal when given, otherwise defaults to 1.
+		nthOrdinal : tasInpObj.nthOrdinal || NTH_ORD_NUM,                                                             // What: Nth Ordinal. Why: Nth-weekday mode (monthly or annual) needs which occurrence (1st through 5th) to target. How: This keeps tasInpObj's own nthOrdinal when given, otherwise defaults to NTH_ORD_NUM.
 		nthWeekday : tasInpObj.nthWeekday ?? curDatObj.getDay(),                                            // What: Nth Weekday. Why: Nth-weekday mode also needs which weekday to target. How: This keeps tasInpObj's own nthWeekday when it's a real value, otherwise defaults to today's own weekday.
 		onceDate   : tasInpObj.onceDate || curIsoFun(),                                                     // What: Once Date. Why: A one-time task's own due window starts here (today by default), and setting a future date defers it. How: This keeps tasInpObj's own onceDate when given, otherwise defaults to today via curIsoFun.
 		repeat     : tasInpObj.repeat || 'once',                                                            // What: Repeat. Why: Every task needs one of the 5 recognized schedule kinds; a brand new draft defaults to the simplest one. How: This keeps tasInpObj's own repeat when given, otherwise falls back to 'once'.
@@ -475,7 +477,7 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 
 
 
-			if ( tasRcdObj.dateMode === 'nthWeekday' ) return cheDatObj.getDate() === nwmDayFun( cheDatObj.getFullYear(), cheDatObj.getMonth() + 1, tasRcdObj.nthOrdinal || 1, tasRcdObj.nthWeekday ?? 0 ); // What: Nth-Weekday Mode Guard. Why: In this mode the target day is whichever Nth weekday nwmDayFun resolves for cheDatObj's own month, not a plain day-of-month at all. How: This returns that comparison directly, short-circuiting the plain-date branch below.
+			if ( tasRcdObj.dateMode === 'nthWeekday' ) return cheDatObj.getDate() === nwmDayFun( cheDatObj.getFullYear(), cheDatObj.getMonth() + 1, tasRcdObj.nthOrdinal || NTH_ORD_NUM, tasRcdObj.nthWeekday ?? NTH_WDY_NUM ); // What: Nth-Weekday Mode Guard. Why: In this mode the target day is whichever Nth weekday nwmDayFun resolves for cheDatObj's own month, not a plain day-of-month at all. How: This returns that comparison directly, short-circuiting the plain-date branch below.
 
 
 
@@ -503,7 +505,7 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 
 
 
-			if ( tasRcdObj.dateMode === 'nthWeekday' ) return cheDatObj.getDate() === nwmDayFun( cheDatObj.getFullYear(), tasRcdObj.month, tasRcdObj.nthOrdinal || 1, tasRcdObj.nthWeekday ?? 0 ); // What: Nth-Weekday Mode Guard. Why: In this mode the target day is whichever Nth weekday nwmDayFun resolves within tasRcdObj's own target month, not a plain day at all. How: This returns that comparison directly, short-circuiting the plain-date branch below.
+			if ( tasRcdObj.dateMode === 'nthWeekday' ) return cheDatObj.getDate() === nwmDayFun( cheDatObj.getFullYear(), tasRcdObj.month, tasRcdObj.nthOrdinal || NTH_ORD_NUM, tasRcdObj.nthWeekday ?? NTH_WDY_NUM ); // What: Nth-Weekday Mode Guard. Why: In this mode the target day is whichever Nth weekday nwmDayFun resolves within tasRcdObj's own target month, not a plain day at all. How: This returns that comparison directly, short-circuiting the plain-date branch below.
 
 
 
@@ -928,7 +930,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 			const uniLabStr = intCouNum === 1 ? 'Monthly' : `Every ${ intCouNum } months`; // What: Unit Label String. Why: A plain monthly cadence reads better as "Monthly" than "Every 1 months". How: This picks the singular phrasing only when intCouNum is exactly 1.
 
 			const dayLabStr = tasRcdObj.dateMode === 'nthWeekday' // What: Day Label String. Why: The day clause reads completely differently depending on dateMode. How: This branches on tasRcdObj's own dateMode, naming either an Nth-weekday or a plain ordinal day.
-				? `${ ordSufFun( tasRcdObj.nthOrdinal || 1 ) } ${ DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? 0 ] }` // What: Nth-Weekday Branch. Why: This mode names the target occurrence and weekday. How: This joins the ordinal nthOrdinal with its full weekday name.
+				? `${ ordSufFun( tasRcdObj.nthOrdinal || NTH_ORD_NUM ) } ${ DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? NTH_WDY_NUM ] }` // What: Nth-Weekday Branch. Why: This mode names the target occurrence and weekday. How: This joins the ordinal nthOrdinal with its full weekday name.
 				: ordSufFun( tasRcdObj.dayOfMonth || 1 );                                                     // What: Plain Date Branch. Why: This mode names only the target day-of-month. How: This suffixes dayOfMonth via ordSufFun.
 
 
@@ -946,7 +948,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 			const monAbbStr = new Date( 2001, ( tasRcdObj.month || 1 ) - 1, 1 ).toLocaleDateString( 'en-US', { month : 'short' } ); // What: Month Abbreviation String. Why: The Nth-weekday branch below needs a short month name to name the target month. How: This builds a throwaway Date (year 2001 is arbitrary) from tasRcdObj's own month and formats it.
 
 			const dayLabStr = tasRcdObj.dateMode === 'nthWeekday' // What: Day Label String. Why: The day clause reads completely differently depending on dateMode. How: This branches on tasRcdObj's own dateMode, naming either an Nth-weekday-of-month or a plain month/day via the locale's own short date formatting.
-				? `${ ordSufFun( tasRcdObj.nthOrdinal || 1 ) } ${ DAY_ABB_ARR[ tasRcdObj.nthWeekday ?? 0 ] } of ${ monAbbStr }`                           // What: Nth-Weekday Branch. Why: This mode names the target occurrence, weekday, and month. How: This joins the ordinal nthOrdinal, the short weekday name, and monAbbStr.
+				? `${ ordSufFun( tasRcdObj.nthOrdinal || NTH_ORD_NUM ) } ${ DAY_ABB_ARR[ tasRcdObj.nthWeekday ?? NTH_WDY_NUM ] } of ${ monAbbStr }`                           // What: Nth-Weekday Branch. Why: This mode names the target occurrence, weekday, and month. How: This joins the ordinal nthOrdinal, the short weekday name, and monAbbStr.
 				: new Date( 2001, ( tasRcdObj.month || 1 ) - 1, tasRcdObj.day || 1 ).toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Plain Date Branch. Why: This mode names only the target month and day. How: This formats a throwaway Date (year 2001 is arbitrary) with the locale's own short date formatting.
 
 
@@ -1458,6 +1460,8 @@ const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import thi
 	isaStaFun   : isaStaFun,   // What: Is-A Stale Function. Why: Callers drop a previous-day completed one-time task by this exact name. How: This exports isaStaFun under its own matching name.
 	nexEliFun   : nexEliFun,   // What: Next Eligible Function. Why: Callers need a task's own next eligible occurrence by this exact name. How: This exports nexEliFun under its own matching name.
 	norOptFun   : norOptFun,   // What: Normalize Options Function. Why: Callers need a fully-shaped options object by this exact name. How: This exports norOptFun under its own matching name.
+	NTH_ORD_NUM : NTH_ORD_NUM, // What: Nth Ordinal Number. Why: An unsaved occurrence reads as this one fallback everywhere. How: This exports NTH_ORD_NUM under its own matching name.
+	NTH_WDY_NUM : NTH_WDY_NUM, // What: Nth Weekday Number. Why: An unsaved weekday reads as this one fallback everywhere. How: This exports NTH_WDY_NUM under its own matching name.
 	optForFun   : optForFun,   // What: Options For Function. Why: Callers need a specific task's own governing options object by this exact name. How: This exports optForFun under its own matching name.
 	sumTasFun   : sumTasFun,   // What: Summary Task Function. Why: Callers need a task's own human-readable schedule summary by this exact name. How: This exports sumTasFun under its own matching name.
 	TAS_KIN_ARR : TAS_KIN_ARR, // What: Task Kind Array. Why: Callers walk both reminder classes by this exact name. How: This exports TAS_KIN_ARR under its own matching name.

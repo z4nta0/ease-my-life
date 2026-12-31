@@ -39,6 +39,7 @@ import { PIC_NAM_OBJ  } from '../../core/pickers.ts';          // What: Pickers 
 import { redMotFun    } from '../../utils/motion.ts';          // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
 import { scrStaFun    } from '../../utils/motion.ts';          // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the start of its row, which should be scrolled back into view. How: This is called with the rail or the group row once its pills have reordered.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';            // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
+import { TAS_NAM_OBJ  } from '../../core/tasks.ts';            // What: Tasks Namespace Object. Why: The nth-weekday fallbacks are declared by the reminders engine. How: This is read wherever an unsaved ordinal or weekday needs one.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx';     // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { UnmWatCom    } from './unmount-watcher.ts';           // What: Unmount Watcher Component. Why: Controls that close without "Save", "Cancel", or "Delete" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';          // What: Use Edge Fade Function. Why: The group pill row needs its edge fades wired for as long as it is mounted. How: This is called once in PicConCom's Group Picker section, with the group pill row's ref.
@@ -371,8 +372,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		<NthSelCom
 			className={ cssModObj.cadOptSel }
 
-			dowValNum={ draPicObj.nthWeekday ?? 0 }
-			ordValNum={ draPicObj.nthOrdinal ?? 1 }
+			dowValNum={ draPicObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM }
+			ordValNum={ draPicObj.nthOrdinal ?? TAS_NAM_OBJ.NTH_ORD_NUM }
 
 			onPatChaFun={ patPicFun }
 		/> // What: Nth Select Component. Why: An nth-weekday cadence needs its own ordinal and target weekday. How: This renders both selects, committing each change through patPicFun.
@@ -387,7 +388,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 			className={ cssModObj.cadOptSel }
 
 			monNamArr={ MON_ABB_ARR }
-			value={ draPicObj.anchorMonth ?? 1 }
+			value={ draPicObj.anchorMonth ?? CAD_NAM_OBJ.ANC_MON_NUM }
 
 			ariLabStr='Anchor month'
 
@@ -1304,7 +1305,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-										if ( curCadStr === 'weekly' ) return <>surfaces once a week, <strong>every { DAY_FUL_ARR[ draPicObj.anchorDow ?? 0 ] }</strong>{ taiEndStr }</>; // What: Weekly Branch Return. Why: A weekly cadence just needs its own anchor weekday named. How: This reads draPicObj.anchorDow into DAY_FUL_ARR.
+										if ( curCadStr === 'weekly' ) return <>surfaces once a week, <strong>every { DAY_FUL_ARR[ draPicObj.anchorDow ?? CAD_NAM_OBJ.ANC_DOW_NUM ] }</strong>{ taiEndStr }</>; // What: Weekly Branch Return. Why: A weekly cadence just needs its own anchor weekday named. How: This reads draPicObj.anchorDow into DAY_FUL_ARR.
 
 
 
@@ -1312,8 +1313,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 											return isaNthBoo // What: Monthly Summary Return. Why: A monthly cadence reads differently anchored to a date vs. an nth weekday. How: This returns one of the 2 summaries below based on isaNthBoo.
-												? <>surfaces once a month, <strong>on the { ordSufFun( draPicObj.nthOrdinal ?? 1 ) } { DAY_FUL_ARR[ draPicObj.nthWeekday ?? 0 ] }</strong>{ taiEndStr }</> // What: Nth-Weekday Monthly Phrase. Why: An nth-weekday anchor names its ordinal and weekday, e.g. "the 2nd Tuesday". How: This reads nthOrdinal and nthWeekday.
-												: <>surfaces once a month, <strong>on the { ordSufFun( draPicObj.anchorDom ?? 1 ) }</strong>{ taiEndStr }</>;                                              // What: Date Monthly Phrase. Why: A date anchor names its day of the month, e.g. "the 15th". How: This reads anchorDom.
+												? <>surfaces once a month, <strong>on the { ordSufFun( draPicObj.nthOrdinal ?? TAS_NAM_OBJ.NTH_ORD_NUM ) } { DAY_FUL_ARR[ draPicObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ] }</strong>{ taiEndStr }</> // What: Nth-Weekday Monthly Phrase. Why: An nth-weekday anchor names its ordinal and weekday, e.g. "the 2nd Tuesday". How: This reads nthOrdinal and nthWeekday.
+												: <>surfaces once a month, <strong>on the { ordSufFun( draPicObj.anchorDom ?? CAD_NAM_OBJ.ANC_DOM_NUM ) }</strong>{ taiEndStr }</>;                                              // What: Date Monthly Phrase. Why: A date anchor names its day of the month, e.g. "the 15th". How: This reads anchorDom.
 
 
 										}
@@ -1321,8 +1322,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 										return isaNthBoo // What: Yearly Branch Return. Why: The only remaining cadence is yearly, which also reads differently anchored to a date vs. an nth weekday. How: This returns one of 2 summaries based on isaNthBoo.
-											? <>surfaces once a year, <strong>on the { ordSufFun( draPicObj.nthOrdinal ?? 1 ) } { DAY_FUL_ARR[ draPicObj.nthWeekday ?? 0 ] } of { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? 1 ) - 1 ] }</strong>{ taiEndStr }</> // What: Nth-Weekday Yearly Phrase. Why: An nth-weekday anchor names its ordinal, weekday, and month, e.g. "the 2nd Tuesday of June". How: This reads nthOrdinal, nthWeekday, and anchorMonth.
-											: <>surfaces once a year, <strong>on { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? 1 ) - 1 ] } { ordSufFun( draPicObj.anchorDay ?? 1 ) }</strong>{ taiEndStr }</>;                                                     // What: Date Yearly Phrase. Why: A date anchor names its month and day, e.g. "June 15th". How: This reads anchorMonth and anchorDay.
+											? <>surfaces once a year, <strong>on the { ordSufFun( draPicObj.nthOrdinal ?? TAS_NAM_OBJ.NTH_ORD_NUM ) } { DAY_FUL_ARR[ draPicObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ] } of { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? CAD_NAM_OBJ.ANC_MON_NUM ) - 1 ] }</strong>{ taiEndStr }</> // What: Nth-Weekday Yearly Phrase. Why: An nth-weekday anchor names its ordinal, weekday, and month, e.g. "the 2nd Tuesday of June". How: This reads nthOrdinal, nthWeekday, and anchorMonth.
+											: <>surfaces once a year, <strong>on { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? CAD_NAM_OBJ.ANC_MON_NUM ) - 1 ] } { ordSufFun( draPicObj.anchorDay ?? CAD_NAM_OBJ.ANC_DAY_NUM ) }</strong>{ taiEndStr }</>;                                                     // What: Date Yearly Phrase. Why: A date anchor names its month and day, e.g. "June 15th". How: This reads anchorMonth and anchorDay.
 
 
 									})()}
@@ -1368,7 +1369,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									<DowSelCom
 										className={ cssModObj.cadOptSel }
 
-										value={ draPicObj.anchorDow ?? 0 }
+										value={ draPicObj.anchorDow ?? CAD_NAM_OBJ.ANC_DOW_NUM }
 
 										ariLabStr='Anchor weekday'
 
@@ -1420,7 +1421,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 										dayCouNum={ 31 }
 										ordLabBoo={ true }
-										value={ draPicObj.anchorDom ?? 1 }
+										value={ draPicObj.anchorDom ?? CAD_NAM_OBJ.ANC_DOM_NUM }
 
 										ariLabStr='Anchor day of month'
 
@@ -1461,9 +1462,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 										<DomSelCom
 											className={ cssModObj.cadOptSel }
 
-											dayCouNum={ ancDimFun( draPicObj.anchorMonth ?? 1 ) } // What: Day Count Number. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by ancDimFun.
+											dayCouNum={ ancDimFun( draPicObj.anchorMonth ?? CAD_NAM_OBJ.ANC_MON_NUM ) } // What: Day Count Number. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by ancDimFun.
 											ordLabBoo={ false }
-											value={ ancClaFun( draPicObj.anchorDay ?? 1, draPicObj.anchorMonth ?? 1 ) } // What: Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This caps anchorDay at the month's length through ancClaFun.
+											value={ ancClaFun( draPicObj.anchorDay ?? CAD_NAM_OBJ.ANC_DAY_NUM, draPicObj.anchorMonth ?? CAD_NAM_OBJ.ANC_MON_NUM ) } // What: Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This caps anchorDay at the month's length through ancClaFun.
 
 											ariLabStr='Anchor day'
 
@@ -1513,8 +1514,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 							<WdyChiCom
-								locDayNum={ draPicObj.cadence === 'weekly' ? ( draPicObj.anchorDow ?? 0 ) : null } // What: Locked Day Number. Why: Only a weekly cadence pins its anchor weekday on. How: This passes anchorDow for a weekly cadence, otherwise null.
-								locTipStr={ draPicObj.cadence === 'weekly' ? CAD_NAM_OBJ.locTipFun( draPicObj.anchorDow ?? 0 ) : '' } // What: Locked Tip String. Why: The pinned anchor weekday explains why it can't be turned off. How: This passes CAD_NAM_OBJ.locTipFun's text for a weekly cadence, otherwise an empty string.
+								locDayNum={ draPicObj.cadence === 'weekly' ? ( draPicObj.anchorDow ?? CAD_NAM_OBJ.ANC_DOW_NUM ) : null } // What: Locked Day Number. Why: Only a weekly cadence pins its anchor weekday on. How: This passes anchorDow for a weekly cadence, otherwise null.
+								locTipStr={ draPicObj.cadence === 'weekly' ? CAD_NAM_OBJ.locTipFun( draPicObj.anchorDow ?? CAD_NAM_OBJ.ANC_DOW_NUM ) : '' } // What: Locked Tip String. Why: The pinned anchor weekday explains why it can't be turned off. How: This passes CAD_NAM_OBJ.locTipFun's text for a weekly cadence, otherwise an empty string.
 								sizValStr='sm'
 								value={ draPicObj.daysOfWeek || [ ...DAY_IND_ARR ] } // What: Value. Why: A picker with no saved daysOfWeek runs on every day. How: This passes daysOfWeek, or all seven weekday numbers when it's unset.
 
