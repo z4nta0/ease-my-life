@@ -291,18 +291,22 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const uniWorFun = ( valCouNum : number ) => CAD_NAM_OBJ.uniWorFun( picDatObj && picDatObj.cadence, valCouNum ); // What: Unit Word Function. Why: Every day count below needs a correctly-pluralized cadence unit word next to it. How: This calls CAD_NAM_OBJ.uniWorFun with the picker's own cadence and valCouNum.
 
 
+	const sooStrEle = <strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong>; // What: Soonest Strong Element. Why: Both directions bold the same lower bound. How: This pairs the day count with its unit word.
+	const latStrEle = <strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong>; // What: Latest Strong Element. Why: Both directions bold the same upper bound. How: This pairs the day count with its unit word.
+
 	const sooSubEle = isaDowBoo // What: Soonest Subtitle Element. Why: The Soonest/Shortest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days minimum" for ease-down, or "N days until pickable again" otherwise.
-		? <>stays picked <strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong> minimum</>  // What: Ease-Down Soonest Branch. Why: Ease-down's lower bound is a minimum stay. How: This phrases it as "stays picked N days minimum".
-		: <><strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong> until pickable again</>; // What: Ease-Up Soonest Branch. Why: Ease-up's lower bound is a cooldown before the item can return. How: This phrases it as "N days until pickable again".
+		? <>stays picked { sooStrEle } minimum</>  // What: Ease-Down Soonest Branch. Why: Ease-down's lower bound is a minimum stay. How: This phrases it as "stays picked N days minimum".
+		: <>{ sooStrEle } until pickable again</>; // What: Ease-Up Soonest Branch. Why: Ease-up's lower bound is a cooldown before the item can return. How: This phrases it as "N days until pickable again".
 
 	const latSubEle = isaDowBoo // What: Latest Subtitle Element. Why: The Latest/Longest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days maximum" for ease-down, or "N days until pick is mandatory" otherwise.
-		? <>stays picked <strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> maximum</>     // What: Ease-Down Latest Branch. Why: Ease-down's upper bound is a maximum stay. How: This phrases it as "stays picked N days maximum".
-		: <><strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> until pick is mandatory</>; // What: Ease-Up Latest Branch. Why: Ease-up's upper bound is when the item is forced back in. How: This phrases it as "N days until pick is mandatory".
+		? <>stays picked { latStrEle } maximum</>     // What: Ease-Down Latest Branch. Why: Ease-down's upper bound is a maximum stay. How: This phrases it as "stays picked N days maximum".
+		: <>{ latStrEle } until pick is mandatory</>; // What: Ease-Up Latest Branch. Why: Ease-up's upper bound is when the item is forced back in. How: This phrases it as "N days until pick is mandatory".
 
-	const chrValNum = iteDatObj.value ?? 0;                          // What: Charge Value Number. Why: The Fill and Refill rows both show and compare the item's charge. How: This reads item.value, treating a missing one as 0.
+	const chrValNum = iteDatObj.value ?? 0;                          // What: Charge Value Number. Why: The Fill, Refill, and Boost rows all show or compare the item's value. How: This reads item.value, treating a missing one as 0.
 	const thrValNum = PIC_NAM_OBJ.thrValFun( picDatObj?.threshold ); // What: Threshold Value Number. Why: A picker with no threshold of its own still needs a ceiling for the Fill and Refill rows to check against. How: This reads the picker's threshold, or THR_VAL_NUM when none is set.
+	const chrFulBoo = chrValNum >= thrValNum;                        // What: Charge Full Boolean. Why: The Fill and Refill rows word and disable a full item differently. How: This is true once the charge reaches the threshold.
 
-	const chrSubEle = chrValNum < thrValNum // What: Charge Subtitle Element. Why: The Fill and Refill rows' live summary words the charge differently below the picker's own threshold, at it for ease-down, and at it for ease-up. How: This renders the partial phrasing below thrValNum, and otherwise the full phrasing, which Fill follows with the charge.
+	const chrSubEle = !chrFulBoo // What: Charge Subtitle Element. Why: The Fill and Refill rows' live summary words the charge differently below the picker's own threshold, at it for ease-down, and at it for ease-up. How: This renders the partial phrasing while chrFulBoo is false, and otherwise the full phrasing, which Fill follows with the charge.
 		? <>item at <strong>{ Math.round( chrValNum ) } charge</strong></>            // What: Partial Charge Branch. Why: Below the threshold the summary gives the charge. How: This phrases it as "item at N charge".
 		: isaDowBoo                                                                   // What: Full Charge Direction Check. Why: Ease-down's full summary omits the charge while ease-up's gives it. How: This branches on isaDowBoo.
 		? <>item is <strong>fully charged</strong></>                                 // What: Ease-Down Full Branch. Why: Ease-down's Refill row only needs to say the item is full. How: This phrases it as "item is fully charged".
@@ -404,9 +408,9 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								key={ isaDowBoo ? 'down' : 'up' } // What: Charge Row Key. Why: A mode switch between ease-up and ease-down must remount the row. How: This is 'down' while isaDowBoo is true, and 'up' otherwise.
 
 								claModObj={ cssModObj }
-								isaDisBoo={ chrValNum >= thrValNum }
+								isaDisBoo={ chrFulBoo }
 								isaDowBoo={ isaDowBoo }
-								isaFulBoo={ chrValNum >= thrValNum }
+								isaFulBoo={ chrFulBoo }
 								labTexStr={ isaDowBoo ? 'Refill' : 'Fill' } // What: Label Text String. Why: Ease-down reads "Refill" and ease-up reads "Fill". How: This picks the label by isaDowBoo.
 								subTexEle={ chrSubEle }
 
@@ -487,11 +491,11 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 						<EdiLabCom
 							heaTexStr='Boost'
-							subKeyStr={ ( iteDatObj.value || 0 ) > 0 ? 'boost' : 'none' } // What: Subtitle Key String. Why: The subtitle fades between its boosted and unboosted text. How: This keys the span 'boost' while the item's value is above 0 and 'none' otherwise, so a change remounts it.
+							subKeyStr={ chrValNum > 0 ? 'boost' : 'none' } // What: Subtitle Key String. Why: The subtitle fades between its boosted and unboosted text. How: This keys the span 'boost' while chrValNum is above 0 and 'none' otherwise, so a change remounts it.
 						>{ /* What: Editor Label Component. Why: The label and the live boost subtitle read as one stacked cluster, the subtitle refreshing with a fade between its boosted and unboosted text. How: This renders the label "Boost" and a subtitle of one of two phrasings depending on whether item.value is currently positive. */ }
 
 
-							{ ( iteDatObj.value || 0 ) > 0 ? <><strong>+{ iteDatObj.value }</strong> to weight, resets when picked</> : <><strong>no bonus</strong> to weight, increases when not picked</> }{ /* What: Boost Subtitle Choice. Why: The subtitle should say whether the item currently carries a boost. How: This shows the boost amount while the value is above 0 and "no bonus" otherwise. */ }
+							{ chrValNum > 0 ? <><strong>+{ iteDatObj.value }</strong> to weight, resets when picked</> : <><strong>no bonus</strong> to weight, increases when not picked</> }{ /* What: Boost Subtitle Choice. Why: The subtitle should say whether the item currently carries a boost. How: This shows the boost amount while the value is above 0 and "no bonus" otherwise. */ }
 
 
 						</EdiLabCom>
@@ -502,7 +506,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 							<BooResCom
-								booValNum={ iteDatObj.value || 0 } // What: Boost Value Number. Why: The boost control needs a number to show before the item has one. How: This passes iteDatObj.value, or 0 when it's missing.
+								booValNum={ chrValNum } // What: Boost Value Number. Why: The boost control needs a number to show before the item has one. How: This passes chrValNum, which is 0 when the item has no value.
 
 								onResBooFun={ () => onPatIteFun( { value : 0 } ) }
 							/>{ /* What: Boost Reset Component. Why: This is the actual control for zeroing out a dynamic item's own accumulated boost. How: This is passed item.value and writes 0 into the draft via onPatIteFun on reset. */ }
