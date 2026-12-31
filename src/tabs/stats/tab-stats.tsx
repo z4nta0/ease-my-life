@@ -3092,8 +3092,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
+	// #region Row Tag Elements
+
 	const inaTagEle = <span className={ cssModObj.staTagSpa }>inactive</span>;                                         // What: Inactive Tag Element. Why: A live conditional's row and a live item's row each flag themselves inactive with the same small tag. How: This renders the "inactive" span in the tag class once, and the rows show it under their own inactive checks.
 	const delTagEle = <span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaDeleted } `}>deleted</span>; // What: Deleted Tag Element. Why: A since-deleted conditional's row and a since-deleted item's row each flag themselves with the same small tag. How: This renders the "deleted" span in the tag and deleted-tag classes once, and the rows show it while their own delBoo flag is true.
+
+	// #endregion Row Tag Elements
 
 
 

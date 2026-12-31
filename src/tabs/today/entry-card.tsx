@@ -498,6 +498,8 @@ type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : stri
 function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, entRcdObj, isaEdiBoo, isaRmvBoo, isaRolBoo, jusCheStr, onGriDowFun, onPlaTutFun, onRenIteFun, onRerEntFun, onSkiEntFun, onTogDonFun, onTogEdiFun, onUncTutFun, picRcdObj, staAppObj } : EccProTyp ) : React.JSX.Element | null {
 
 
+	// #region Return Fade Tracking
+
 	const [ hasEdiBoo, setHasEdiBoo ] = React.useState( false ); // What: Had Editing Boolean And Setter. Why: The name fades back in after an edit, but not each time a card mounts. How: This turns true once the row has been edited.
 	const [ hasEdmBoo, setHasEdmBoo ] = React.useState( false ); // What: Had Edit-Mode Boolean And Setter. Why: The card's controls fade back in after Edit Mode, but not each time a card mounts. How: This turns true once the card has been in Edit Mode.
 
@@ -513,11 +515,15 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 	const edmRetBoo = hasEdmBoo && !ediModBoo; // What: Edit-Mode Returned Boolean. Why: Only controls coming back after Edit Mode should ease in. How: This is true once the card has left Edit Mode.
 
+	// #endregion Return Fade Tracking
+
 
 
 	const disTipStr = 'This action is disabled for this type of item.'; // What: Disabled Tip String. Why: Every disabled action icon on a day-off or charging row shares the exact same explanation. How: This is passed as the labTexStr of each of those rows' DisActCom actions below.
 
 
+
+	// #region Row Click Handling
 
 	const togRowFun = ( cliEveObj : React.MouseEvent ) => { // What: Toggle Row Function. Why: Both row click handlers end the same way once their own busy guards pass. How: This ignores a click inside the card's own actions area, and otherwise toggles the row's done state through onTogDonFun.
 
@@ -544,6 +550,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 
 	};
+
+	// #endregion Row Click Handling
 
 
 

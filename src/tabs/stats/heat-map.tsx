@@ -209,16 +209,25 @@ type HmcProTyp = { actDayNum : number, actYeaNum : number | null, datYeaArr : nu
 function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, heaSelStr, isaRemBoo, onSelDayFun, onYeaJumFun, ranInsStr, ranKicStr, scoValStr, yeaPagBoo } : HmcProTyp ) : React.JSX.Element {
 
 
+	// #region Hint Return Tracking
+
 	const [ hasSelBoo, setHasSelBoo ] = React.useState( false ); // What: Has Selected Boolean And Setter. Why: The hint arrives with motion only once it comes back after a day was shown, not as the card first draws. How: This turns true the first time a selected day renders.
 
 
 	React.useEffect( () => { if ( heaSelStr ) setHasSelBoo( true ); }, [ heaSelStr ] ); // What: Selection Seen Effect. Why: The returning hint needs to know a detail panel was shown before it. How: This records that a day was selected. // What: Effect Dependency Array. Why: This effect only needs to re-run when the selection changes. How: heaSelStr is read directly inside the effect.
 
+	// #endregion Hint Return Tracking
+
+
+
+	// #region Year Arrow Focus Handoff
 
 	const preButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Previous Button Reference. Why: "Next year" disables itself on the latest year, so focus needs this other arrow to move to. How: This is attached to the "Previous year" button below.
 	const nexButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Next Button Reference. Why: "Previous year" disables itself on the earliest year, so focus needs this other arrow to move to. How: This is attached to the "Next year" button below.
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The other arrow only becomes usable after the render the press causes. How: This focuses the requested arrow once it is ready.
+
+	// #endregion Year Arrow Focus Handoff
 
 
 
@@ -341,6 +350,8 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 						{ heaDayArr.map( ( dayCurObj ) => { // What: Heat Cell Render. Why: Every day in the window needs its own colored, tappable cell. How: This computes that day's own heat level and tooltip text, then returns the cell button.
 
 
+							// #region Heat Level
+
 							let levValNum; // What: Level Value Number. Why: The cell's own heat level is computed differently for a Reminders day (raw volume) than a pick day (a ratio). How: This is assigned in exactly one of the two branches below.
 
 
@@ -357,7 +368,11 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 							}
 
+							// #endregion Heat Level
 
+
+
+							// #region Tooltip Text
 
 							const heaTexStr = isaRemBoo // What: Heat Text String. Why: The tooltip's own first line differs in shape between a Reminders day and a pick day. How: This phrases either a "done" count or a "done/total" fraction.
 								? `${ dayCurObj.datStr } · ${ dayCurObj.donNum } done`                   // What: Reminders Head Branch. Why: A reminder day has no separate total. How: This shows the done count.
@@ -374,10 +389,22 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 
 							const titTexStr = namTexArr.length ? `${ heaTexStr }\n${ namTexArr.join( '\n' ) }` : heaTexStr;                                                                   // What: Title Text String. Why: The cell's own native tooltip needs the head line plus every bullet line joined together, or just the head line when nothing was logged. How: This joins heaTexStr and namTexArr with newlines, or falls back to heaTexStr alone.
+
+							// #endregion Tooltip Text
+
+
+
 							const selDayBoo = heaSelStr === dayCurObj.datStr; // What: Selected Day Boolean. Why: A tapped cell needs its own distinct styling. How: This compares heaSelStr against this cell's own date.
+
+
+
+							// #region Accessible Label
+
 							const ariHeaStr = isaRemBoo ? `${ dayCurObj.datStr }, ${ dayCurObj.donNum } done` : `${ dayCurObj.datStr }, ${ dayCurObj.donNum } of ${ dayCurObj.totNum } done`; // What: ARIA Head String. Why: A screen reader should hear the day and its count in words rather than the tooltip's dot and slash. How: This phrases a done count for a Reminders day and done of total for a pick day.
 							const ariNamArr = ( dayCurObj.iteArr || [] ).map( ( iteCurObj ) => !isaRemBoo && iteCurObj.donBoo ? `${ iteCurObj.namStr }, done` : iteCurObj.namStr );           // What: ARIA Name Array. Why: Each logged item should be named, with a done item said as "done" rather than shown with a check mark. How: This maps each item to its name, adding "done" for a completed pick.
 							const ariLabStr = ariNamArr.length ? `${ ariHeaStr }: ${ ariNamArr.join( '; ' ) }` : ariHeaStr;                                                                   // What: ARIA Label String. Why: The cell's screen-reader name carries the same facts as its tooltip, in words. How: This joins the head and the item names, or uses the head alone on an empty day.
+
+							// #endregion Accessible Label
 
 
 

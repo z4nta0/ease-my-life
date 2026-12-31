@@ -648,11 +648,15 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
+	// #region Finish Form Visibility
+
 	const accReaBoo = !accSynObj.accLoaBoo; // What: Account Ready Boolean. Why: The finish form waits until the account is known. How: This negates the loading flag.
 	const linWaiBoo = accSynObj.linNeeBoo;  // What: Link Waiting Boolean. Why: An opened link may still need its address. How: This reads that flag.
 	const usrMisBoo = !accUsrObj;           // What: User Missing Boolean. Why: Only a signed-out visitor finishes a sign-in. How: This is true without a user.
 
 	const finShoBoo = accReaBoo && usrMisBoo && linWaiBoo; // What: Finish Show Boolean. Why: The finish form shows for a link still waiting on its address. How: This combines the three checks.
+
+	// #endregion Finish Form Visibility
 
 
 

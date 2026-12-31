@@ -337,8 +337,6 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 	// #endregion skiEndFun
 
-	// #endregion Tour Exits
-
 
 
 	// #region donSkiFun
@@ -374,6 +372,8 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	};
 
 	// #endregion donSkiFun
+
+	// #endregion Tour Exits
 
 
 

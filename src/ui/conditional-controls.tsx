@@ -304,6 +304,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
+	// #region Row Values
+
 	const chrValNum = conDraObj.value ?? 0;                         // What: Charge Value Number. Why: The Fill/Refill row below shows the conditional's own current charge. How: This reads conDraObj.value, treating a missing one as 0.
 	const thrValNum = PIC_NAM_OBJ.thrValFun( conDraObj.threshold ); // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
 	const booCurNum = conDraObj.value || 0;                         // What: Boost Current Number. Why: The boost summary, its key, and its reset control all show the draft's miss-boost. How: This reads conDraObj.value, treating a missing or zero value as 0.
@@ -315,6 +317,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const chrSubEle = isaFulBoo // What: Charge Subtitle Element. Why: The Fill/Refill row's live summary reads differently once the charge is full. How: This renders the full phrasing at the ceiling, and otherwise the rounded charge.
 		? <>conditional is <strong>fully charged</strong></>                       // What: Full Charge Branch. Why: At the ceiling the summary only needs to say it is full. How: This phrases it as "conditional is fully charged".
 		: <>conditional at <strong>{ Math.round( chrValNum ) } charge</strong></>; // What: Partial Charge Branch. Why: Below the ceiling the summary gives the charge. How: This phrases it as "conditional at N charge".
+
+	// #endregion Row Values
 
 
 
