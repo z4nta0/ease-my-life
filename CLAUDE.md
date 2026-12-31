@@ -700,7 +700,8 @@ Decided 2026-12-07, in the full audit.
 - **The first-run welcome modal closes only through its buttons** (Q87): not
   on Escape and not on a tap of the dimmer, so a stray tap can't skip the
   onboarding. This is an exception to the modal layer rule, which closes a
-  layer on both.
+  layer on both. The tutorial intro cards follow the rule (Q216, decided
+  2026-12-30): Escape or a tap on their dimmer acts as their "Skip".
 - **An open help tip stays open on another click** (Q88): a click on another
   tagged element opens that element's tip in its place, and a click on the
   tab bar or the help toggle leaves the tip open. This is intended.
