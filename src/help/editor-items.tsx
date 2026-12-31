@@ -3,6 +3,9 @@
 
 // #region Imports
 
+import { CAN_EDI_ELE } from './shared-items.tsx'; // What: Cancel Editor Element. Why: An editor footer tip's "Cancel" line is shared. How: This is placed in each such body.
+
+
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every shared item is a catalog item whose selector is optional. How: This types EDI_HEL_OBJ's entries.
 
 // #endregion Imports
@@ -192,7 +195,7 @@ const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help i
 
 				<p><b>Delete:</b> This button permanently deletes this item, after asking you to confirm.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p><b>Cancel:</b> This button discards any changes and closes this editor without saving.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				{ CAN_EDI_ELE }
 
 				<p><b>Save:</b> This button saves your changes to this item.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 

@@ -34,6 +34,10 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 // #region Constants
 
+const CAN_EDI_ELE = <p><b>Cancel:</b> This button discards any changes and closes this editor without saving.</p>; // What: Cancel Editor Element. Why: Every editor footer's tip explains the "Cancel" button with the same words. How: The catalogs drop it into their own bodies.
+
+
+
 const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain the same controls with the same words. How: Each key names a control and holds the parts of its item the catalogs agree on: a title and body, a body alone, or a selector alone, with a selector or padding where every catalog reaches the control the same way.
 
 
@@ -351,7 +355,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 // #region Exports
 
-export { SHA_HEL_OBJ }; // What: Named Export. Why: This object is the file's one public binding. How: This exports the shared entries by name.
+export { CAN_EDI_ELE, SHA_HEL_OBJ }; // What: Named Exports. Why: These are the file's public bindings. How: This exports the shared entries by name.
 
 // #endregion Exports
 
