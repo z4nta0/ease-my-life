@@ -93,6 +93,44 @@ async function hidAriFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region hidStiFun
+
+/**
+ * hidStiFun = Hidden Still Function
+ *
+ * @summary
+ * Hides the app while something holds a new version back and checks that no
+ * reload comes: it listens up to 1,000ms for a load as the app hides, then
+ * checks the page's mark is still set. It expects the page already marked.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The marked page whose app holds the
+ *                    update back.
+ *
+ * @returns A promise that settles once the mark is checked, with no value.
+ *
+ * @example
+ * ```ts
+ * await hidStiFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function hidStiFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await Promise.all( [ expect( curPagObj.waitForEvent( 'load', { timeout : 1000 } ), 'no reload' ).rejects.toThrow( /Timeout/ ), visSetFun( curPagObj, 'hidden' ) ] ); // What: Hidden No Load Wait. Why: A wrong reload takes a moment to land, so the mark read at once could still be there. How: This listens for a load while hiding the app and expects the wait to time out.
+
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: Hidden No Reload Assertion. Why: Hiding must not reload while the update is held back. How: This checks the mark is still set.
+
+
+}
+
+// #endregion hidStiFun
+
+
+
 // #region opeWorFun
 
 /**
@@ -270,13 +308,7 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 
 
 
-	// #region Second Editor Hide Check
-
-	await Promise.all( [ expect( curPagObj.waitForEvent( 'load', { timeout : 1000 } ), 'no reload' ).rejects.toThrow( /Timeout/ ), visSetFun( curPagObj, 'hidden' ) ] ); // What: Editor Hidden No Load Wait. Why: A wrong reload takes a moment to land, so the mark read at once could still be there. How: This listens for a load while hiding the app, which the open form still holds the reload back, and expects the wait to time out.
-
-	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: Editor Hidden No Reload Assertion. Why: Hiding again must not reload while a form is open. How: This checks the mark is still set.
-
-	// #endregion Second Editor Hide Check
+	await hidStiFun( curPagObj ); // What: Editor Hidden Check Call. Why: Hiding again must not reload while a form is open. How: This hides the app and checks no reload comes.
 
 
 } );
@@ -314,13 +346,7 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 
 
 
-	// #region Second Hide Check
-
-	await Promise.all( [ expect( curPagObj.waitForEvent( 'load', { timeout : 1000 } ), 'no reload' ).rejects.toThrow( /Timeout/ ), visSetFun( curPagObj, 'hidden' ) ] ); // What: Hidden No Load Wait. Why: A wrong reload takes a moment to land, so the mark read at once could still be there. How: This listens for a load while hiding the app, which still holds the reload back, and expects the wait to time out.
-
-	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: Hidden No Reload Assertion. Why: Hiding again must not reload while sync is busy. How: This checks the mark is still set.
-
-	// #endregion Second Hide Check
+	await hidStiFun( curPagObj ); // What: Busy Hidden Check Call. Why: Hiding again must not reload while sync is busy. How: This hides the app and checks no reload comes.
 
 
 

@@ -79,6 +79,44 @@ async function sidPlaFun ( curPagObj : Page ) : Promise< void > {
 
 // #endregion sidPlaFun
 
+
+
+// #region helDraFun
+
+/**
+ * helDraFun = Help Drawer Function
+ *
+ * @summary
+ * Turns help mode on with the rail drawer open: it moves the tab bar to the
+ * side at a phone width, presses the help toggle, and opens the drawer from
+ * its handle. It expects the Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to size and drive.
+ *
+ * @returns A promise that settles once the handle is pressed, with no value.
+ *
+ * @example
+ * ```ts
+ * await helDraFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function helDraFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+
+	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click Call. Why: The checks read the page with help mode on. How: This turns help mode on.
+	await curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first().click(); // What: Drawer Open Call. Why: The drawer is the layer under test. How: This presses the real bar's handle.
+
+
+}
+
+// #endregion helDraFun
+
 // #endregion Helpers
 
 
@@ -180,16 +218,10 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 test( 'an open rail drawer makes the help overlay inert', async ( { page : curPagObj } ) => { // What: Drawer Help Overlay Test. Why: Help mode's overlay sits on the body, outside the inert main area, so the drawer layer has to cover it too. How: This turns help mode on at a phone width, opens the drawer, checks the overlay turns inert, and checks Escape gives it back.
 
 
-	const oveLoc    = curPagObj.locator( '[data-element-name-hook~="modOveDiv"]' );         // What: Overlay Locator. Why: The help overlay is the layer under test. How: This finds it.
-	const raiHanLoc = curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first(); // What: Rail Handle Locator. Why: The drawer opens from its handle. How: This finds the real bar's handle.
+	const oveLoc = curPagObj.locator( '[data-element-name-hook~="modOveDiv"]' ); // What: Overlay Locator. Why: The help overlay is the layer under test. How: This finds it.
 
 
-	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
-
-
-
-	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click Call. Why: The overlay only exists while help mode is on. How: This turns help mode on.
-	await raiHanLoc.click();                                                            // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
+	await helDraFun( curPagObj ); // What: Help Drawer Call. Why: The overlay is read with help mode on and the drawer open. How: This sizes the page, turns help mode on, and opens the drawer.
 
 	await expect( oveLoc, 'help overlay under the open drawer' ).toHaveAttribute( 'inert', '' ); // What: Overlay Inert Assertion. Why: Nothing outside the drawer may take focus or be read. How: This expects the overlay inert.
 
@@ -208,12 +240,8 @@ test( 'a tap on the rail drawer scrim still closes the drawer while help mode is
 	const raiHanLoc = curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first(); // What: Rail Handle Locator. Why: The drawer opens from its handle, and focus returns there. How: This finds the real bar's handle.
 
 
-	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+	await helDraFun( curPagObj ); // What: Help Drawer Call. Why: The guard under test only runs with help mode on, and the drawer is the layer under test. How: This sizes the page, turns help mode on, and opens the drawer.
 
-
-
-	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click();                              // What: Help Toggle Click Call. Why: The guard under test only runs while help mode is on. How: This turns help mode on.
-	await raiHanLoc.click();                                                                                         // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
 	await curPagObj.locator( '[data-element-name-hook~="raiScrDiv"]' ).click( { position : { x : 340, y : 400 } } ); // What: Scrim Tap Call. Why: A tap on the dimmed area closes the drawer. How: This clicks the scrim's right edge, clear of the drawer that covers its left side.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first(), 'rail after the scrim tap' ).not.toHaveAttribute( 'data-rail-open-active', '' ); // What: Rail Closed Assertion. Why: The scrim tap closes the drawer even with help mode on. How: This expects the rail no longer open.
