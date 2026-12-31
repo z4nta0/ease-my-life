@@ -87,6 +87,46 @@ const THR_VAL_NUM = 100; // What: Threshold Value Number. Why: The ease drift/da
 
 // #region Name Normalization
 
+// #region groNamFun
+
+/**
+ * groNamFun = Group Names Function
+ *
+ * @summary
+ * Lists each group name the pickers use, once, optionally leaving one name
+ * out, for the collision checks a group rename runs.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picRcdArr - Picker Record Array: The pickers to read groups from.
+ * @param excGroStr - Excluded Group String: A name to leave out, such as the
+ *                    group being renamed.
+ *
+ * @returns The distinct group names, in the pickers' order.
+ *
+ * @example
+ * ```ts
+ * groNamFun(picRcdArr, 'Chores') // => ['Meals', 'Errands']
+ * ```
+ *
+*/
+
+function groNamFun ( picRcdArr : PicRcdTyp[], excGroStr? : string ) : string[] {
+
+
+	const groSeeSet = new Set( picRcdArr.filter( ( curPicObj ) => curPicObj.group && curPicObj.group !== excGroStr ).map( ( curPicObj ) => curPicObj.group ) ); // What: Group Seen Set. Why: Each name is wanted once. How: This collects the matching pickers' group fields in a Set.
+
+
+
+	return [ ...groSeeSet ]; // What: Group Names Return. Why: The callers need an array they can search and add to. How: This spreads groSeeSet.
+
+
+}
+
+// #endregion groNamFun
+
+
+
 // #region titCasFun
 
 /**
@@ -1524,6 +1564,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	EAS_TOL_NUM : EAS_TOL_NUM, // What: Ease Tolerance Number. Why: The half-unit depletion checks outside this file use the same slack. How: This exports EAS_TOL_NUM under its own matching name.
 	easEliFun   : easEliFun,   // What: Ease Eligible Function. Why: This tells whether an ease-mode item is currently eligible to be picked. How: This exports easEliFun under its own matching name.
 	getSteFun   : getSteFun,   // What: Get Step Function. Why: This gives the step an ease item or conditional moves by, its own kept one or a fresh roll. How: This exports getSteFun under its own matching name.
+	groNamFun   : groNamFun,   // What: Group Names Function. Why: A group rename checks the other names in use. How: This exports groNamFun under its own matching name.
 	isaEasFun   : isaEasFun,   // What: Is-An Ease Function. Why: Callers need to know whether a mode is an ease mode. How: This exports isaEasFun under its own matching name.
 	isaProFun   : isaProFun,   // What: Is-A Probability Function. Why: Callers need to know whether a mode is random or weighted. How: This exports isaProFun under its own matching name.
 	isaWeiFun   : isaWeiFun,   // What: Is-A Weight Function. Why: Callers need to know whether a mode uses user-set weights. How: This exports isaWeiFun under its own matching name.

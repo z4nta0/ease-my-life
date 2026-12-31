@@ -1028,8 +1028,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		const tarNamStr = norGroFun( triValStr ) || triValStr;                                                                                    // What: Target Name String. Why: The typed name needs the same normalization a real group name would get before comparison. How: This calls norGroFun, falling back to the raw trimmed value if normalization returns nothing.
-		const exiGroArr = [ ...new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.group ).map( ( curPicObj ) => curPicObj.group ) ) ]; // What: Existing Group Array. Why: The collision check needs every real group name currently in use. How: This deduplicates every picker's own group field via a Set.
+		const tarNamStr = norGroFun( triValStr ) || triValStr;        // What: Target Name String. Why: The typed name needs the same normalization a real group name would get before comparison. How: This calls norGroFun, falling back to the raw trimmed value if normalization returns nothing.
+		const exiGroArr = PIC_NAM_OBJ.groNamFun( staAppObj.pickers ); // What: Existing Group Array. Why: The collision check needs every real group name currently in use. How: This reads the pickers' group names through groNamFun.
 
 
 		exiGroArr.push( 'Reminders' ); // What: Reminders Name Push. Why: "Reminders" is the other fixed section header that isn't itself a real group, and still must not collide. How: This appends the literal string 'Reminders' to exiGroArr.
@@ -2441,8 +2441,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const reqRenFun = ( oldNamStr : string, rawNewStr : string ) => { // What: Request Rename Function. Why: A group header's own rename entry point needs to normalize the typed name and, if it resolves to a different existing group, defer to a merge confirm rather than rename straight away. How: This normalizes rawNewStr, then either stages merProObj or calls actStoObj.renGroFun directly.
 
 
-		const othGroArr = [ ...new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.group && curPicObj.group !== oldNamStr ).map( ( curPicObj ) => curPicObj.group ) ) ]; // What: Other Group Array. Why: The collision check below needs every other real group name, excluding the one being renamed. How: This deduplicates every non-matching picker's own group field via a Set.
-		const tarNamStr = norGroFun( rawNewStr, othGroArr ); // What: Target Name String. Why: This is the actual normalized candidate name. How: This calls norGroFun with rawNewStr and othGroArr.
+		const othGroArr = PIC_NAM_OBJ.groNamFun( staAppObj.pickers, oldNamStr ); // What: Other Group Array. Why: The collision check below needs every other real group name, excluding the one being renamed. How: This reads the pickers' group names through groNamFun.
+		const tarNamStr = norGroFun( rawNewStr, othGroArr );                     // What: Target Name String. Why: This is the actual normalized candidate name. How: This calls norGroFun with rawNewStr and othGroArr.
 
 
 		if ( !tarNamStr || tarNamStr === oldNamStr ) return null; // What: No-Op Guard. Why: An empty or unchanged normalized name has nothing to rename. How: This bails out early with null when either condition holds.

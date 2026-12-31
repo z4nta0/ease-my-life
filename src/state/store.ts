@@ -1860,8 +1860,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		renGroFun : ( oldNamStr, rawNamStr ) => setAppStaObj( ( curStaObj ) => { // What: Rename Group Function. Why: This renames a group everywhere: rewriting every member picker's own group, remapping the groupOrder slot + pickerOrder key. If the new name matches an existing group (case-insensitively, via the normalizer's own collision reuse) this becomes a merge, folding the 2 groups together; the merge must be confirmed before invoking. How: See the inline comments below for each step.
 
 
-			const othGroArr = [ ...new Set( curStaObj.pickers.filter( ( curPicObj ) => curPicObj.group && curPicObj.group !== oldNamStr ).map( ( curPicObj ) => curPicObj.group ) ) ]; // What: Other Group Array. Why: The normalizer needs every other existing group name to detect a same-name collision (a merge). How: This collects the distinct group of every picker not already in oldNamStr.
-			const nexNamStr = norGroFun( rawNamStr, othGroArr ) || String( rawNamStr || '' ).trim();                                                                                   // What: Next Name String. Why: The normalizer both tidies rawNamStr and reuses an existing collision's own exact casing. How: This calls norGroFun with othGroArr, falling back to a plain trim when it returns nothing.
+			const othGroArr = PIC_NAM_OBJ.groNamFun( curStaObj.pickers, oldNamStr );                 // What: Other Group Array. Why: The normalizer needs every other existing group name to detect a same-name collision (a merge). How: This reads every other group name through groNamFun.
+			const nexNamStr = norGroFun( rawNamStr, othGroArr ) || String( rawNamStr || '' ).trim(); // What: Next Name String. Why: The normalizer both tidies rawNamStr and reuses an existing collision's own exact casing. How: This calls norGroFun with othGroArr, falling back to a plain trim when it returns nothing.
 
 
 			if ( !nexNamStr || nexNamStr === oldNamStr ) return curStaObj; // What: No-Op Guard. Why: An empty result, or a name that didn't actually change, has nothing to rename. How: This returns curStaObj unchanged when either holds.
