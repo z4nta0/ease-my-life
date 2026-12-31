@@ -88,6 +88,80 @@ type TwoDevTyp = { // What: Two Device Type. Why: Both two-device tests read the
 
 };
 
+// #region cliSynFun
+
+/**
+ * cliSynFun = Click Sync Function
+ *
+ * @summary
+ * Presses "Sync now" on a signed-in device and waits for the sync to finish.
+ * It expects the Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that settles once the status reads "Synced", with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await cliSynFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function cliSynFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Sync Click. Why: The sync runs without waiting two minutes. How: This clicks "Sync now".
+
+	await synWaiFun( curPagObj ); // What: Sync Finish Wait. Why: Later steps read what the sync did. How: This waits for the sync to finish.
+
+
+}
+
+// #endregion cliSynFun
+
+
+
+// #region seeOutFun
+
+/**
+ * seeOutFun = See Signed-Out Function
+ *
+ * @summary
+ * Switches to the Settings tab and checks its Account section offers sign-in
+ * again.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that settles once the sign-in button shows, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await seeOutFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function seeOutFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account shows on the Settings tab. How: This switches to it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Signed Out Assertion. Why: A signed-out device has to be offered sign-in again. How: This expects the sign-in button.
+
+
+}
+
+// #endregion seeOutFun
+
+
+
 // #region twoDevFun
 
 /**
@@ -175,9 +249,7 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 	await holSavFun( twoPagObj, HOL_NAM_STR, '2026-11-03' ); // What: Holiday Save Call. Why: The second device makes a change to carry back. How: This names, dates, and adds a holiday, then waits for it in storage.
 
-	await twoPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Second Sync Click. Why: The change goes up without waiting two minutes. How: This clicks "Sync now".
-
-	await synWaiFun( twoPagObj ); // What: Change Upload Wait. Why: The holiday must reach the cloud. How: This waits for the sync.
+	await cliSynFun( twoPagObj ); // What: Sync Call. Why: The change goes up without waiting two minutes. How: This clicks "Sync now" and waits for the sync.
 
 	// #endregion Holiday Change Upload
 
@@ -268,9 +340,7 @@ test( "a device opened with yesterday's list takes the day's list another device
 
 	await selTabFun( fouPagObj, 'settings' ); // What: Tab Switch Call. Why: "Sync now" is on the Settings tab. How: This switches to it.
 
-	await fouPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: First Sync Click. Why: Day two's checked-off list goes up without waiting two minutes. How: This clicks "Sync now".
-
-	await synWaiFun( fouPagObj ); // What: Day Two Upload Wait. Why: The list has to reach the cloud before the second device opens. How: This waits for the sync.
+	await cliSynFun( fouPagObj ); // What: Sync Call. Why: Day two's checked-off list goes up without waiting two minutes. How: This clicks "Sync now" and waits for the sync.
 
 	// #endregion Day Two Check-Off
 
@@ -302,9 +372,7 @@ test( "a device opened with yesterday's list takes the day's list another device
 
 	// #region First Device Final Check
 
-	await fouPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Final Sync Click. Why: Anything the second device uploaded would land on the first now. How: This clicks "Sync now".
-
-	await synWaiFun( fouPagObj ); // What: Final Sync Wait. Why: The first device's list is read after the sync. How: This waits for it.
+	await cliSynFun( fouPagObj ); // What: Sync Call. Why: Anything the second device uploaded would land on the first now. How: This clicks "Sync now" and waits for the sync.
 
 
 	const oneEndObj = await reaStaFun( fouPagObj ); // What: One End Object. Why: The first device's list must survive the second device's launch. How: This reads it after the final sync.
@@ -690,9 +758,7 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 
 	await curPagObj.reload(); // What: Reload Call. Why: A session Firebase still held would sign the device back in as the app loads. How: This reloads the app.
 
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account shows on the Settings tab. How: This switches to it.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Still Signed Out Assertion. Why: The session has to be gone, not just hidden until the next load. How: This expects the sign-in button after the reload.
+	await seeOutFun( curPagObj ); // What: Signed-Out Check Call. Why: The session has to be gone, not just hidden until the next load. How: This opens the Settings tab and expects the sign-in button.
 
 	// #endregion Reload Check
 
@@ -724,9 +790,8 @@ test( 'a deleted account sends the visitor back to sign in', async ( { page : cu
 
 	await curPagObj.reload(); // What: Reload Call. Why: The sign-in library checks its saved user with the server as the app loads. How: This reloads the app.
 
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account shows on the Settings tab. How: This switches to it.
+	await seeOutFun( curPagObj ); // What: Signed-Out Check Call. Why: The visitor has to be offered sign-in again. How: This opens the Settings tab and expects the sign-in button.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible();    // What: Signed Out Assertion. Why: The visitor has to be offered sign-in again. How: This expects the sign-in button.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toHaveCount( 0 ); // What: No Sign-Out Assertion. Why: The signed-in rows must be gone. How: This expects no "Sign out" button.
 
 	// #endregion Revoked Session Check
@@ -774,9 +839,7 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	await curPagObj.getByRole( 'button', { name : /explore myself/ } ).click(); // What: Welcome Skip Click. Why: The reset device opens on the welcome modal. How: This skips it.
 
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account shows on the Settings tab. How: This switches to it.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Signed Out Assertion. Why: The reset signed the device out. How: This expects the sign-in button back.
+	await seeOutFun( curPagObj ); // What: Signed-Out Check Call. Why: The reset signed the device out. How: This opens the Settings tab and expects the sign-in button.
 
 	// #endregion Reset Device Check
 

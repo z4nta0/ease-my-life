@@ -470,6 +470,45 @@ async function freSigFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 
 
 
+// #region opeUnpFun
+
+/**
+ * opeUnpFun = Open Unpaid Function
+ *
+ * @summary
+ * Reaches the unpaid screen: creates an account without the paid claim, signs
+ * a fresh install in to it, and waits for "Unlock sync".
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The new account's address.
+ *
+ * @returns A promise that settles once "Unlock sync" shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeUnpFun(curPagObj, 'unpaid@example.com') // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeUnpFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
+
+
+	await creAccFun( emaAdrStr, false ); // What: Unpaid Account Call. Why: The unpaid screen shows "Unlock sync". How: This creates the account without the claim.
+
+	await freSigFun( curPagObj, emaAdrStr ); // What: Unpaid Sign-In Call. Why: The screen is signed in, starting on a fresh install. How: This opens the app, skips the welcome tour, and signs in the unpaid account.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ) ).toBeVisible(); // What: Unlock Row Wait. Why: The screen is ready once "Unlock sync" shows. How: This waits for it.
+
+
+}
+
+// #endregion opeUnpFun
+
+
+
 // #region synWaiFun
 
 /**
@@ -665,13 +704,55 @@ async function setChoFun ( curPagObj : Page, emaPrfStr : string ) : Promise< str
 
 // #endregion setChoFun
 
+
+
+// #region swiPaiFun
+
+/**
+ * swiPaiFun = Switch Paid Function
+ *
+ * @summary
+ * Moves a signed-in device to a new paid account: signs out, creates the
+ * account with the claim, signs in, and waits for the sync.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The paid account's address.
+ *
+ * @returns A promise that settles once the status reads "Synced", with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await swiPaiFun(curPagObj, 'paid@example.com') // => Promise<void>
+ * ```
+ *
+*/
+
+async function swiPaiFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ).click(); // What: Sign-Out Click. Why: The paid account signs in next on the same device. How: This signs out.
+
+	await creAccFun( emaAdrStr ); // What: Paid Account Call. Why: The paid screens show sync. How: This creates the account with the claim.
+
+	await sigLinFun( curPagObj, emaAdrStr ); // What: Paid Sign-In Call. Why: The screen is signed in. How: This signs in the paid account.
+
+	await synWaiFun( curPagObj ); // What: Sync Wait Call. Why: The paid screen is read once synced. How: This waits for it.
+
+
+}
+
+// #endregion swiPaiFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, linSenFun, opeAppFun, resOpeFun, setChoFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, linSenFun, opeAppFun, opeUnpFun, resOpeFun, setChoFun, sigLinFun, swiPaiFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 

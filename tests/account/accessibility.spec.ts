@@ -3,16 +3,15 @@
 
 // #region Imports
 
-import { creAccFun   } from '../support/account.ts';       // What: Create Account Function. Why: A signed-in screen needs its own emulator account. How: This creates one.
 import { expect      } from '@playwright/test';            // What: Expect. Why: A screen passes only with no violations and no sideways scroll. How: This makes the assertions.
 import { fieProFun   } from '../support/scripted.ts';      // What: Field Problems Function. Why: The Account screens' text fields need labels and placeholder text, as the main suite checks. How: This lists each field problem on the page.
-import { freSigFun   } from '../support/account.ts';       // What: Fresh Sign-In Function. Why: The unpaid screen starts on a fresh install. How: This opens the app, skips the welcome tour, and signs in.
 import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The Account screens must be usable without a mouse, as the main suite checks. How: This walks the page with the Tab key and lists each problem.
 import { linNeeFun   } from '../support/account.ts';       // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
 import { linReqFun   } from '../support/account.ts';       // What: Link Request Function. Why: The link-sent state is reached by requesting a link. How: This sends one and leaves the page showing the state.
 import { linSenFun   } from '../support/account.ts';       // What: Link Sent Function. Why: The link-sent screen is checked on a fresh install. How: This reaches it.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: A flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
+import { opeUnpFun   } from '../support/account.ts';       // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
 import { resOpeFun   } from '../support/account.ts';       // What: Reset Open Function. Why: The signed-in reset confirm is checked. How: This opens it.
 import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The Account screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
@@ -20,7 +19,7 @@ import { selTabFun   } from '../support/app.ts';           // What: Select Tab F
 import { setChoFun   } from '../support/account.ts';       // What: Set Choice Function. Why: The first-sync choice needs its account and data. How: This prepares both.
 import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
 import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: The signed-in screens are reached by signing in. How: This signs a device in with an emailed link.
-import { synWaiFun   } from '../support/account.ts';       // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
+import { swiPaiFun   } from '../support/account.ts';       // What: Switch Paid Function. Why: The paid screens follow the unpaid one on the same device. How: This signs out and signs in a new paid account.
 import { tabTopFun   } from '../support/scripted.ts';      // What: Tab Top Function. Why: A click moves the Tab starting point, and the keyboard walk should begin at the top. How: This puts it back there.
 import { test        } from '@playwright/test';            // What: Test. Why: Each flow is its own test. How: This declares them.
 import { uniEmaFun   } from '../support/account.ts';       // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
@@ -49,6 +48,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * cloud copy, and further tests check where focus lands on that choice.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Module Init
  *
@@ -58,7 +58,52 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 
 
+// #region Constants
+
+const LIS_PAT_REG = /Firestore\/Listen\//; // What: Listen Pattern Regular-Expression. Why: The choice tests hold or drop the sync's read requests. How: This matches Firestore's Listen address.
+
+// #endregion Constants
+
+
+
 // #region Helpers
+
+// #region setWidFun
+
+/**
+ * setWidFun = Set Width Function
+ *
+ * @summary
+ * Sizes the page to one width, 900px tall, and waits 400ms for container
+ * queries and transitions to finish.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to size.
+ * @param widValNum - Width Value Number: The viewport width in CSS pixels.
+ *
+ * @returns A promise that settles once the wait ends, with no value.
+ *
+ * @example
+ * ```ts
+ * await setWidFun(curPagObj, 375) // => Promise<void>
+ * ```
+ *
+*/
+
+async function setWidFun ( curPagObj : Page, widValNum : number ) : Promise< void > {
+
+
+	await curPagObj.setViewportSize( { height : 900, width : widValNum } ); // What: Width Set Call. Why: Each check reads one width. How: This resizes the page.
+
+	await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: Container queries and transitions finish after a resize. How: This waits a moment.
+
+
+}
+
+// #endregion setWidFun
+
+
 
 // #region chePagFun
 
@@ -95,9 +140,7 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 	for ( const widValNum of [ 1280, 375 ] ) { // What: Width Loop. Why: The section lays out differently on a phone. How: This scans at desktop and phone widths.
 
 
-		await curPagObj.setViewportSize( { height : 900, width : widValNum } ); // What: Width Set Call. Why: Each width is scanned. How: This resizes the page.
-
-		await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: Container queries and transitions finish after a resize. How: This waits a moment.
+		await setWidFun( curPagObj, widValNum ); // What: Width Set Call. Why: Each width is scanned. How: This resizes the page and waits for it to settle.
 
 
 		const axeResObj = await scaAxeFun( curPagObj, [ '[data-element-name-hook~="setAccSec"]', '[data-element-name-hook~="resRowDiv"]' ] ); // What: Axe Result Object. Why: The scan decides the test, and covers only what signing in changes, since the main suite scans the rest of Settings. How: This runs axe-core with the suite's tags on the Account section and the reset row.
@@ -110,9 +153,7 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 
 
-	await curPagObj.setViewportSize( { height : 900, width : 1280 } ); // What: Scripted Width Set Call. Why: The scripted checks run at desktop width, where the loop above ended on the phone's. How: This resizes the page.
-
-	await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: Container queries and transitions finish after a resize. How: This waits a moment.
+	await setWidFun( curPagObj, 1280 ); // What: Width Set Call. Why: The scripted checks run at desktop width, where the loop above ended on the phone's. How: This resizes the page and waits for it to settle.
 
 	expect( await namProFun( curPagObj ), 'link and button names' ).toEqual( [] );              // What: No Name Problems Assertion. Why: A screen passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
 	expect( await fieProFun( curPagObj ), 'text field labels and placeholders' ).toEqual( [] ); // What: No Field Problems Assertion. Why: A screen passes only when every shown text field has a label and placeholder text. How: This compares the problems with an empty list, so a failure prints each one.
@@ -127,9 +168,7 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 
 
-	await curPagObj.setViewportSize( { height : 900, width : REF_WID_NUM } ); // What: Reflow Width Set Call. Why: WCAG reflow allows no sideways scroll at 320px. How: This resizes the page.
-
-	await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: The layout settles after a resize. How: This waits a moment.
+	await setWidFun( curPagObj, REF_WID_NUM ); // What: Width Set Call. Why: WCAG reflow allows no sideways scroll at 320px. How: This resizes the page and waits for it to settle.
 
 	expect( await sidOveFun( curPagObj ), `sideways overflow at ${ REF_WID_NUM }px` ).toEqual( [] ); // What: Reflow Assertion. Why: The page passes only when nothing reaches past its sides, measured the way the main suite does. How: This expects no overflow problems.
 
@@ -199,11 +238,7 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { b
 
 	// #region Unpaid Screen
 
-	await creAccFun( unpEmaStr, false ); // What: Unpaid Account Call. Why: The unpaid screen shows "Unlock sync". How: This creates the account without the claim.
-
-	await freSigFun( curPagObj, unpEmaStr ); // What: Unpaid Sign-In Call. Why: The screen is signed in, starting on a fresh install. How: This opens the app, skips the welcome tour, and signs in the unpaid account.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ) ).toBeVisible(); // What: Unlock Row Wait. Why: The screen is ready once "Unlock sync" shows. How: This waits for it.
+	await opeUnpFun( curPagObj, unpEmaStr ); // What: Unpaid Open Call. Why: The unpaid screen is the one checked. How: This creates the account, signs a fresh install in, and waits for "Unlock sync".
 
 	await chePagFun( curPagObj, engNamStr ); // What: Unpaid Check Call. Why: The unpaid screen must pass. How: This checks it.
 
@@ -213,15 +248,9 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { b
 
 	// #region Paid Screens
 
-	await curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ).click(); // What: Sign-Out Click. Why: The paid account signs in next on the same device. How: This signs out.
+	await curPagObj.setViewportSize( { height : 900, width : 1280 } ); // What: Width Reset Call. Why: The earlier check left the page at a narrow width, so the sign-out and sign-in run at the desktop width. How: This restores the width.
 
-	await creAccFun( paiEmaStr ); // What: Paid Account Call. Why: The paid screens show sync. How: This creates the account with the claim.
-
-	await curPagObj.setViewportSize( { height : 900, width : 1280 } ); // What: Width Reset Call. Why: The earlier check left the page at a narrow width, so the sign-in runs at the desktop width. How: This restores the width.
-
-	await sigLinFun( curPagObj, paiEmaStr ); // What: Paid Sign-In Call. Why: The screen is signed in. How: This signs in the paid account.
-
-	await synWaiFun( curPagObj ); // What: Sync Wait Call. Why: The paid screen is scanned once synced. How: This waits for it.
+	await swiPaiFun( curPagObj, paiEmaStr ); // What: Paid Switch Call. Why: The paid screens show sync. How: This signs out, signs in a new paid account, and waits for the sync.
 
 	await chePagFun( curPagObj, engNamStr ); // What: Paid Check Call. Why: The synced screen must pass. How: This checks it.
 
@@ -367,7 +396,7 @@ test( 'a first-sync choice made while a run is in flight still settles', async (
 	const relFunArr : Array< () => void > = []; // What: Release Function Array. Why: Each held request is let through later. How: This collects one release per request.
 
 
-	await curPagObj.route( /Firestore\/Listen\//, async ( rouCurObj ) => { // What: Read Hold Route. Why: The focus run has to stay under way while the choice is pressed. How: This holds each read request until the test releases it.
+	await curPagObj.route( LIS_PAT_REG, async ( rouCurObj ) => { // What: Read Hold Route. Why: The focus run has to stay under way while the choice is pressed. How: This holds each read request until the test releases it.
 
 
 		await new Promise< void >( ( relCurFun ) => { relFunArr.push( relCurFun ); } ); // What: Release Wait. Why: The request waits for the test. How: This records its release.
@@ -389,7 +418,7 @@ test( 'a first-sync choice made while a run is in flight still settles', async (
 
 	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).click(); // What: Choice Press Call. Why: This is the press that was dropped. How: This clicks the choice.
 
-	await curPagObj.unroute( /Firestore\/Listen\// ); // What: Route Removal. Why: Later reads pass freely. How: This removes the hold.
+	await curPagObj.unroute( LIS_PAT_REG ); // What: Route Removal. Why: Later reads pass freely. How: This removes the hold.
 
 	for ( const relCurFun of relFunArr ) relCurFun(); // What: Release Loop. Why: The held run can now finish. How: This lets each held request through.
 
@@ -417,7 +446,7 @@ test( 'a retried first sync that stops to ask announces the question and focuses
 	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
 
 
-	await curPagObj.route( /Firestore\/Listen\//, ( rouCurObj ) => rouCurObj.abort() ); // What: Read Abort Route. Why: The first sync has to fail. How: This drops each read request.
+	await curPagObj.route( LIS_PAT_REG, ( rouCurObj ) => rouCurObj.abort() ); // What: Read Abort Route. Why: The first sync has to fail. How: This drops each read request.
 
 	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
 
@@ -425,7 +454,7 @@ test( 'a retried first sync that stops to ask announces the question and focuses
 
 
 
-	await curPagObj.unroute( /Firestore\/Listen\// ); // What: Route Removal. Why: The retry has to reach the cloud. How: This removes the abort.
+	await curPagObj.unroute( LIS_PAT_REG ); // What: Route Removal. Why: The retry has to reach the cloud. How: This removes the abort.
 
 
 	errMesArr.length = 0; // What: Staged Error Clear. Why: The browser logs the dropped requests, which the test caused. How: This empties the list before the retry.
