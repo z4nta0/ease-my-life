@@ -15,6 +15,7 @@ import { watErrFun     } from '../support/watch.ts';   // What: Watch Errors Fun
 
 
 import type { APIRequestContext } from '@playwright/test'; // What: API Request Context. Why: The preview check fetches raw pages through the test's request context. How: This types its request parameter.
+import type { APIResponse       } from '@playwright/test'; // What: API Response. Why: The icon check hands back the response it fetched. How: This types icoSerFun's return.
 
 // #endregion Imports
 
@@ -175,6 +176,50 @@ const SYN_PRI_STR = readFileSync( CON_PAT_STR, 'utf8' ).match( /SYN_PRI_STR = '\
 
 
 // #region Helpers
+
+// #region icoSerFun
+
+/**
+ * icoSerFun = Icon Served Function
+ *
+ * @summary
+ * Fetches one linked icon and checks it's served as an image, since a missing
+ * one falls through to the app's HTML, which a 200 status alone would pass.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param reqCotObj - Request Context Object: The request context that
+ *                    fetches the icon.
+ * @param icoHreStr - Icon Hypertext-Reference String: The icon's address.
+ *
+ * @returns A promise that resolves with the icon's response.
+ * @see {@link icoResObj}
+ *
+ * @example
+ * ```ts
+ * await icoSerFun(reqCotObj, '/favicon.ico') // => the icon's response
+ * ```
+ *
+*/
+
+async function icoSerFun ( reqCotObj : APIRequestContext, icoHreStr : string ) : Promise< APIResponse > {
+
+
+	const icoResObj = await reqCotObj.get( icoHreStr ); // What: Icon Response Object. Why: The icon has to exist where its link points. How: This fetches it.
+
+
+	expect( [ icoHreStr, icoResObj.ok(), ( icoResObj.headers()[ 'content-type' ] || '' ).startsWith( 'image/' ) ] ).toEqual( [ icoHreStr, true, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML, which a 200 status alone would pass. How: This checks the status and the served type.
+
+
+
+	return icoResObj; // What: Icon Response Return. Why: The caller reads more from the same response. How: This hands it back.
+
+
+}
+
+// #endregion icoSerFun
+
+
 
 // #region imaSizFun
 
@@ -493,11 +538,8 @@ test( 'every icon the head links to is served at its size', async ( { page : cur
 	for ( const [ icoHreStr, icoSizStr ] of icoLinArr ) { // What: Icon Check Loop. Why: Every linked icon has to be real. How: This fetches each one in turn.
 
 
-		const icoResObj = await reqCotObj.get( icoHreStr ); // What: Icon Response Object. Why: The icon has to exist where its link points. How: This fetches it.
-		const icoBufObj = await icoResObj.body();           // What: Icon Buffer Object. Why: A file's type and a PNG's size are read from its bytes. How: This reads them.
-
-
-		expect( [ icoHreStr, icoResObj.ok(), ( icoResObj.headers()[ 'content-type' ] || '' ).startsWith( 'image/' ) ] ).toEqual( [ icoHreStr, true, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML, which a 200 status alone would pass. How: This checks the file is served as an image, naming it on failure.
+		const icoResObj = await icoSerFun( reqCotObj, icoHreStr ); // What: Icon Response Object. Why: The icon has to exist and be served as an image. How: This fetches and checks it.
+		const icoBufObj = await icoResObj.body();                  // What: Icon Buffer Object. Why: A file's type and a PNG's size are read from its bytes. How: This reads them.
 
 
 
@@ -576,10 +618,7 @@ for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Icon Loop. Wh
 		for ( const icoHreStr of icoHreArr ) { // What: Icon Served Loop. Why: Every linked icon has to be real. How: This fetches each one in turn.
 
 
-			const icoResObj = await reqCotObj.get( icoHreStr ); // What: Icon Response Object. Why: The icon has to exist where its link points. How: This fetches it.
-
-
-			expect( [ icoHreStr, icoResObj.ok(), ( icoResObj.headers()[ 'content-type' ] || '' ).startsWith( 'image/' ) ] ).toEqual( [ icoHreStr, true, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML, which a 200 status alone would pass. How: This checks the file is served as an image, naming it on failure.
+			await icoSerFun( reqCotObj, icoHreStr ); // What: Icon Served Call. Why: The icon has to exist and be served as an image. How: This fetches and checks it.
 
 
 		}

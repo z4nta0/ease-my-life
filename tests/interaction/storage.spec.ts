@@ -222,10 +222,10 @@ const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's 
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every flow can fake an IndexedDB fault and starts on real data. How: This installs the fault script, starts the watcher, and opens the backup.
 
 
-	await curPagObj.addInitScript( () => { // What: Fault Script. Why: A slow or hung IndexedDB can't be produced on demand otherwise. How: This wraps IDBFactory.prototype.open, and IDBObjectStore.prototype.get for a slow launch, while emlTesIdbMod is set.
+	await curPagObj.addInitScript( ( modKeyStr : string ) => { // What: Fault Script. Why: A slow or hung IndexedDB can't be produced on demand otherwise. How: This wraps IDBFactory.prototype.open, and IDBObjectStore.prototype.get for a slow launch, while the key modKeyStr names is set.
 
 
-		const modValStr = localStorage.getItem( 'emlTesIdbMod' ); // What: Mode Value String. Why: Only a launch with a fault set is changed. How: This reads 'hang', 'slow', or null.
+		const modValStr = localStorage.getItem( modKeyStr ); // What: Mode Value String. Why: Only a launch with a fault set is changed. How: This reads 'hang', 'slow', or null.
 
 
 		if ( !modValStr ) return; // What: Healthy Launch Guard. Why: A launch without a fault runs IndexedDB as is. How: This returns early.
@@ -324,7 +324,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 		// #endregion Fault Wrappers
 
 
-	} );
+	}, IDB_MOD_STR );
 
 
 

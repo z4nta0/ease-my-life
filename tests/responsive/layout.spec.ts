@@ -38,6 +38,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * width the reflow checks use.
  *
  * Sections:
+ *  - Types
  *  - Constants
  *  - Helpers
  *  - Module Init
@@ -45,6 +46,14 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Types
+
+type PagStaTyp = { namStr : string, prpFun : ( curPagObj : Page ) => Promise< void >, tabStr : string }; // What: Page State Type. Why: Each measured state is a tab plus a setup step, a no-op for most. How: This holds its name, tab, and setup.
+
+// #endregion Types
 
 
 
@@ -423,7 +432,53 @@ const nooPrpFun = async () => {}; // What: No-Op Prepare Function. Why: Most sta
 
 
 
-type PagStaTyp = { namStr : string, prpFun : ( curPagObj : Page ) => Promise< void >, tabStr : string }; // What: Page State Type. Why: Each measured state is a tab plus a setup step, a no-op for most. How: This holds its name, tab, and setup.
+// #region opePagFun
+
+/**
+ * opePagFun = Open Page-State Function
+ *
+ * @summary
+ * Loads one page state at one width: sizes the page, opens the app on the
+ * backup, switches to the state's tab unless it is Today, runs the state's
+ * own setup, and waits half a second for the layout to settle.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to load the state on.
+ * @param vieWidNum - Viewport Width Number: The width to size the page to.
+ * @param pagStaObj - Page State Object: The tab and setup step to load.
+ *
+ * @returns A promise that settles once the state is loaded, with no value.
+ *
+ * @example
+ * ```ts
+ * await opePagFun(curPagObj, 375, pagStaObj) // => Promise<void>
+ * ```
+ *
+*/
+
+const opePagFun = async ( curPagObj : Page, vieWidNum : number, pagStaObj : PagStaTyp ) : Promise< void > => { // What: Open Page-State Function. Why: Both layout checks load a state the same way. How: This sizes the page, opens the app and the tab, and runs the state's setup.
+
+
+	await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: Each check runs at one width. How: This sizes the page, phone-tall below tablet width.
+
+	await opeFixFun( curPagObj ); // What: App Open Call. Why: Layouts are measured on real data. How: This opens the backup on the fixed day.
+
+
+	if ( pagStaObj.tabStr !== 'today' ) await selTabFun( curPagObj, pagStaObj.tabStr ); // What: Tab Switch Call. Why: Each state lives on a tab. How: This switches to it.
+
+
+
+	await pagStaObj.prpFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
+
+	await curPagObj.waitForTimeout( 500 ); // What: Settle Wait. Why: Layout can shift for a moment after opening things. How: This waits half a second.
+
+
+};
+
+// #endregion opePagFun
+
+
 
 const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as they open, and the expanded states most likely to crowd, are measured. How: Each row is one state.
 
@@ -483,22 +538,7 @@ test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Page Opt
 for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) test( `${ pagStaObj.namStr } at ${ vieWidNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj }, tesInfObj ) => { // What: Layout Test Loop. Why: Every state is checked at every width. How: This declares one test per pair.
 
 
-	// #region Page Setup
-
-	await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: Each test runs at one width. How: This sizes the page, phone-tall below tablet width.
-
-	await opeFixFun( curPagObj ); // What: App Open Call. Why: Layouts are measured on real data. How: This opens the backup on the fixed day.
-
-
-	if ( pagStaObj.tabStr !== 'today' ) await selTabFun( curPagObj, pagStaObj.tabStr ); // What: Tab Switch Call. Why: Each state lives on a tab. How: This switches to it.
-
-
-
-	await pagStaObj.prpFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
-
-	await curPagObj.waitForTimeout( 500 ); // What: Settle Wait. Why: Layout can shift for a moment after opening things. How: This waits half a second.
-
-	// #endregion Page Setup
+	await opePagFun( curPagObj, vieWidNum, pagStaObj ); // What: State Load Call. Why: The state is measured once it is loaded at this width. How: This loads and settles it.
 
 
 
@@ -535,25 +575,12 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 
 } );
 
-// #endregion Module Init
-
 
 
 for ( const pagStaObj of PAG_STA_ARR ) test( `${ pagStaObj.namStr } keeps its controls apart at ${ NAR_WID_NUM }px`, async ( { page : curPagObj } ) => { // What: Narrow Overlap Test Loop. Why: A row that fits wider screens can draw over itself on the narrowest. How: This declares one overlap check per state.
 
 
-	await sizPagFun( curPagObj, NAR_WID_NUM ); // What: Page Size Call. Why: The check is about the narrowest width. How: This sizes the page.
-
-	await opeFixFun( curPagObj ); // What: App Open Call. Why: Layouts are measured on real data. How: This opens the backup on the fixed day.
-
-
-	if ( pagStaObj.tabStr !== 'today' ) await selTabFun( curPagObj, pagStaObj.tabStr ); // What: Tab Switch Call. Why: Each state lives on a tab. How: This switches to it.
-
-
-
-	await pagStaObj.prpFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
-
-	await curPagObj.waitForTimeout( 500 ); // What: Settle Wait. Why: Layout can shift for a moment after opening things. How: This waits half a second.
+	await opePagFun( curPagObj, NAR_WID_NUM, pagStaObj ); // What: State Load Call. Why: The check is about the narrowest width. How: This loads and settles the state.
 
 
 	const oveMesArr = ( await meaLayFun( curPagObj ) ).filter( ( issCurStr ) => issCurStr.startsWith( 'controls overlap' ) ); // What: Overlap Message Array. Why: This check is about things drawn over each other. How: This keeps only the overlap problems.
@@ -563,5 +590,7 @@ for ( const pagStaObj of PAG_STA_ARR ) test( `${ pagStaObj.namStr } keeps its co
 
 
 } );
+
+// #endregion Module Init
 
 
