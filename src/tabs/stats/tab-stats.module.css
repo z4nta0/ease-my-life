@@ -1044,6 +1044,8 @@
 
 }
 
+/* What: Stats Tag Span Pointer. Why: The "inactive" tag beside the value draws the same outlined chip as the summary rows'. How: Its rule is written once, in the namRowSpa region above. */
+
 .kinTagSpa { /* What: Kind Tag Span. Why: A reminder's kind or a conditional's mode reads as a small outlined chip. How: This draws a small uppercase mono pill. */
 
 
@@ -1317,6 +1319,18 @@
 
 
 
+.staEmpDiv { /* What: Stat Empty Div. Why: A card with nothing to show says so quietly. How: This sets muted text with a little padding. */
+
+
+	color     : var( --tex-mut-col );                      /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-size : var( --fon-siz-p01 );                      /* Font Size Base Plus 1 ~= 14.572px */
+	padding   : var( --spa-ver-bas ) var( --spa-hor-m07 ); /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Minus 7 ~= 2.035px */
+
+
+}
+
+
+
 /* #region sumHeaDiv */
 
 .sumHeaDiv { /* What: Summary Header Div. Why: A summary card's kicker and its headline stats share the top. How: This spreads them across a wrapping baseline row, wrapping at about 430px wide and below on the Reminders card. */
@@ -1501,6 +1515,18 @@
 /* #endregion sumIteIte */
 
 /* #endregion sumLisUno */
+
+
+
+.sumEmpDiv { /* What: Summary Empty Div. Why: A summary or log with nothing in range says so quietly. How: This sets muted text with a little padding. */
+
+
+	color     : var( --tex-mut-col );   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-size : var( --fon-siz-p01 );   /* Font Size Base Plus 1 ~= 14.572px */
+	padding   : var( --spa-ver-m03 ) 0; /* Spacing Vertical Base Minus 3 ~= 6.268px */
+
+
+}
 
 
 
@@ -1723,6 +1749,8 @@
 
 }
 
+/* What: Metric Number Span Pointer. Why: A grouped row's total reads in the same tabular mono as the other counts. How: Its base rule is written once, in the conValSpa region above. */
+
 .logWheSpa { /* What: Log When Span. Why: A one-digit day is narrower than a two-digit one, which would shift the pill before it. How: This fixes it at a rhythm step, right-aligned in small muted mono on one line. */
 
 
@@ -1866,28 +1894,6 @@
 /* #endregion pagArrDiv */
 
 /* #endregion pagNavDiv */
-
-
-
-.staEmpDiv { /* What: Stat Empty Div. Why: A card with nothing to show says so quietly. How: This sets muted text with a little padding. */
-
-
-	color     : var( --tex-mut-col );                      /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-size : var( --fon-siz-p01 );                      /* Font Size Base Plus 1 ~= 14.572px */
-	padding   : var( --spa-ver-bas ) var( --spa-hor-m07 ); /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Minus 7 ~= 2.035px */
-
-
-}
-
-.sumEmpDiv { /* What: Summary Empty Div. Why: A summary or log with nothing in range says so quietly. How: This sets muted text with a little padding. */
-
-
-	color     : var( --tex-mut-col );   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-size : var( --fon-siz-p01 );   /* Font Size Base Plus 1 ~= 14.572px */
-	padding   : var( --spa-ver-m03 ) 0; /* Spacing Vertical Base Minus 3 ~= 6.268px */
-
-
-}
 
 /* #endregion staBodDiv */
 

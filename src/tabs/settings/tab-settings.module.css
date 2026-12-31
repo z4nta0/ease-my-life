@@ -454,27 +454,6 @@
 
 }
 
-.subHeaDiv { /* What: Subsection Header Div. Why: Each Appearance topic names itself in a small label. How: This sets it in small uppercase muted mono type. */
-
-
-	color          : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-family    : var( --fon-fam-sec );                   /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 11px */
-	letter-spacing : calc( var( --cdn-pow-011-rec ) * 1em ); /* Core-Design-Number to the Power of 11 Reciprocal ~= 0.045em */
-	text-transform : uppercase;
-
-
-}
-
-.styCarDiv { /* What: Style Card Div. Why: The animation lists bleed edge to edge in an unpadded card. How: This clips them to the card's rounded corners. */
-
-
-	overflow : hidden;
-
-
-}
-
-
 
 /* #region setRowDiv */
 
@@ -763,6 +742,81 @@
 /* #endregion setRowDiv */
 
 /* #endregion sysPreDiv */
+
+
+
+/* #region celStyDiv */
+
+/* What: Celebration Style Div Pointer. Why: This topic stacks its heading, copy, and control like every Appearance topic, sharing their rule. How: Its rule sits in the sysPreDiv region. */
+
+.subHeaDiv { /* What: Subsection Header Div. Why: Each Appearance topic names itself in a small label. How: This sets it in small uppercase muted mono type. */
+
+
+	color          : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family    : var( --fon-fam-sec );                   /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                   /* Font Size Base = 11px */
+	letter-spacing : calc( var( --cdn-pow-011-rec ) * 1em ); /* Core-Design-Number to the Power of 11 Reciprocal ~= 0.045em */
+	text-transform : uppercase;
+
+
+}
+
+/* What: Section Sub Paragraph Pointer. Why: The topic's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+.styCarDiv { /* What: Style Card Div. Why: The animation lists bleed edge to edge in an unpadded card. How: This clips them to the card's rounded corners. */
+
+
+	overflow : hidden;
+
+
+}
+
+/* #endregion celStyDiv */
+
+
+
+/* #region picAniDiv */
+
+/* What: Picker Animation Div Pointer. Why: This topic stacks its heading, copy, and control like every Appearance topic, sharing their rule. How: Its rule sits in the sysPreDiv region. */
+
+/* What: Subsection Header Div Pointer. Why: The topic names itself in the same small label as the other Appearance topics. How: Its rule sits in the celStyDiv region. */
+
+/* What: Section Sub Paragraph Pointer. Why: The topic's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+/* What: Style Card Div Pointer. Why: The animation list bleeds edge to edge like the celebration card's. How: Its rule sits in the celStyDiv region. */
+
+/* #endregion picAniDiv */
+
+
+
+/* #region setLayDiv */
+
+/* What: Settings Layout Div Pointer. Why: This topic stacks its heading, copy, and control like every Appearance topic, sharing their rule. How: Its rule sits in the sysPreDiv region. */
+
+/* What: Subsection Header Div Pointer. Why: The topic names itself in the same small label as the other Appearance topics. How: Its rule sits in the celStyDiv region. */
+
+/* What: Section Sub Paragraph Pointer. Why: The topic's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+
+
+/* #region setRowDiv */
+
+/* What: Settings Row Div Pointer. Why: The placement row puts its text on the left and its control on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+/* #endregion setRowDiv */
+
+/* #endregion setLayDiv */
 
 /* #endregion setAppSec */
 

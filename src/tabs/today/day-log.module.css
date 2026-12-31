@@ -1675,6 +1675,8 @@
 
 /* What: Log Table Div Pointer. Why: An open picker block's table is the element the Conditionals section's table uses, with every row, cell, and column label. How: Its rules sit in the logTabDiv region of the logConDiv region. */
 
+/* What: Log Empty Div Pointer. Why: A picker with no items says so in the same muted message the other empty logs use. How: Its rule sits in the logBodDiv region. */
+
 /* #endregion logTabDiv */
 
 /* #endregion logBloDiv */
