@@ -22,6 +22,7 @@ import type { DatModTyp } from '../core/data-model.ts'; // What: Date Mode Type.
  *
  * Sections:
  *  - Constants
+ *  - Helpers
  *  - Components
  *  - Exports
  *
@@ -43,6 +44,14 @@ const DAT_MOD_ARR : { keyStr : DatModTyp, labStr : string }[] = [ // What: Date 
 ];
 
 // #endregion Constants
+
+
+
+// #region Helpers
+
+const datModFun = ( datModStr : string | undefined ) : DatModTyp => datModStr === 'nthWeekday' ? 'nthWeekday' : 'date'; // What: Date Mode Function. Why: An older schedule may carry no dateMode at all, which should read as the plain date mode. How: This maps anything other than 'nthWeekday' to 'date'.
+
+// #endregion Helpers
 
 
 
@@ -86,7 +95,7 @@ function DatModCom ( { desIdeStr, onChange, value } : DmcProTyp ) : React.JSX.El
 		<SegConCom
 			layVarStr='snug' // What: Layout Variant String. Why: The two "Day selection" options should sit snug at their content's width instead of spreading across the field. How: SegConCom applies its snug layout for this value.
 			optIteArr={ DAT_MOD_ARR }
-			value={ value === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Value. Why: An older schedule may carry no dateMode at all, which should read as the plain date mode. How: This maps anything other than 'nthWeekday' to 'date'.
+			value={ datModFun( value ) } // What: Value. Why: A schedule with no dateMode should show the plain date mode. How: This maps value through datModFun.
 
 			ariLabStr='Day selection'
 			desIdeStr={ desIdeStr }
@@ -108,7 +117,7 @@ function DatModCom ( { desIdeStr, onChange, value } : DmcProTyp ) : React.JSX.El
 
 // #region Exports
 
-export { DatModCom }; // What: Named Export. Why: The date mode toggle is one shared component. How: This exports DatModCom by name; DAT_MOD_ARR stays private to this file.
+export { DatModCom, datModFun }; // What: Named Exports. Why: The date mode toggle and its fallback rule are shared. How: This exports both by name; DAT_MOD_ARR stays private to this file.
 
 // #endregion Exports
 

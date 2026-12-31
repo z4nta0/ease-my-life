@@ -9,6 +9,7 @@ import React     from 'react';                        // What: React. Why: SchEd
 
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The editor's own schedule subsections need to animate open and closed instead of snapping. How: This wraps the counted-from hint inside AncFadCom and the once and extra fields in SchEdiCom.
 import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and annual subsections offer the same Date-vs-Weekday toggle the cadence editor does. How: This is rendered once inside each of those subsections.
+import { datModFun    } from './date-mode.tsx';         // What: Date Mode Function. Why: A summary keys on the date mode, with a missing one read as the date mode. How: This maps the task's dateMode.
 import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The nth-weekday summaries name a weekday in full. How: This is indexed by tasRcdObj.nthWeekday.
 import { dayLisFun    } from '../utils/date.ts';        // What: Day List Function. Why: The weekly summary names a multi-day list in short form. How: This joins the chosen weekday numbers into one ordered list of short names.
 import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and annual default date modes offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
@@ -1306,7 +1307,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						<FieLabCom
 							fadSumBoo={ true }
 							fieLabStr='Day of the month'
-							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Summary Key String. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
+							sumKeyStr={ datModFun( tasRcdObj.dateMode ) } // What: Summary Key String. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
 						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
 
@@ -1412,7 +1413,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						<FieLabCom
 							fadSumBoo={ true }
 							fieLabStr='Date each year'
-							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Summary Key String. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
+							sumKeyStr={ datModFun( tasRcdObj.dateMode ) } // What: Summary Key String. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
 						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
 
