@@ -157,6 +157,42 @@ const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditiona
 
 // #region Helpers
 
+// #region cleSamFun
+
+/**
+ * cleSamFun = Clear Samples Function
+ *
+ * @summary
+ * Removes help mode's hidden sample pickers and sample reminders together, so
+ * neither set stays in the user's real data.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param actStoObj - Action Store Object: The store actions that remove them.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * cleSamFun(actStoObj) // => void
+ * ```
+ *
+*/
+
+function cleSamFun ( actStoObj : ActStoTyp ) : void {
+
+
+	clePicFun( actStoObj ); // What: Clear Pickers Call. Why: The sample pickers must go. How: This removes them.
+
+	cleTasFun( actStoObj ); // What: Clear Tasks Call. Why: The sample reminders must go too. How: This removes them.
+
+
+}
+
+// #endregion cleSamFun
+
+
+
 // #region neaFocFun
 
 /**
@@ -275,9 +311,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		else { // What: Clear Guard. Why: Turning help mode off must remove both sample sets so they never leak into the user's real data view. How: This calls both clear helpers otherwise.
 
 
-			clePicFun( actStoObj ); // What: Clear Pickers Call. Why: The sample pickers must not leak into the real data view. How: This removes them.
-
-			cleTasFun( actStoObj ); // What: Clear Tasks Call. Why: The sample reminders must not leak either. How: This removes them.
+			cleSamFun( actStoObj ); // What: Sample Clear Call. Why: The sample data must not leak into the real data view. How: This calls cleSamFun.
 
 
 		}
@@ -291,9 +325,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	React.useEffect( () => () => { // What: Unmount Cleanup Effect. Why: Navigating away from this tab entirely must not leave help mode's own sample data behind. How: This returns a cleanup that clears both sample sets, run once on unmount.
 
 
-		clePicFun( actStoObj ); // What: Clear Pickers Call. Why: Leaving the tab must not strand sample pickers. How: This removes them on unmount.
-
-		cleTasFun( actStoObj ); // What: Clear Tasks Call. Why: Leaving the tab must not strand sample reminders. How: This removes them on unmount.
+		cleSamFun( actStoObj ); // What: Sample Clear Call. Why: Leaving the tab must not strand sample data. How: This calls cleSamFun.
 
 
 	}, [ actStoObj ] ); // What: Effect Dependency Array. Why: This cleanup only needs to run once, on unmount. How: actStoObj never changes identity, so the returned cleanup still runs only when the tab goes away.
@@ -415,10 +447,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-			newIteRef.current = null; // What: New Item Clear. Why: A kept item is no longer brand new. How: This clears newIteRef.
-
-
-			setNewIteObj( null ); // What: New Item Object Clear. Why: The item now lives with its picker. How: This clears newIteObj.
+			cleNewFun(); // What: New Item Clear Call. Why: A kept item is no longer brand new. How: This calls cleNewFun.
 
 
 		}
@@ -516,6 +545,18 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	};
 
 	// #endregion buiOpeFun
+
+
+
+	const cleNewFun = () => { // What: Clear New Function. Why: A kept, dropped, or saved item stops being the local new one. How: This clears the new item's ID and local object.
+
+
+		newIteRef.current = null; // What: New Item Clear. Why: The item is no longer brand new. How: This clears newIteRef.
+
+		setNewIteObj( null ); // What: New Item Object Clear. Why: The local copy goes away. How: This clears newIteObj.
+
+
+	};
 
 	// #endregion Item Editor State
 
@@ -827,10 +868,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 			hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: The row's unmount must not keep this draft. How: This records it as handled.
 
-			newIteRef.current = null; // What: New Item Clear. Why: No new item is being added once the draft is gone. How: This clears newIteRef.
-
-
-			setNewIteObj( null ); // What: New Item Object Clear. Why: The local new item goes away with its draft picker. How: This clears newIteObj.
+			cleNewFun(); // What: New Item Clear Call. Why: No new item is being added once the draft is gone. How: This calls cleNewFun.
 
 			setOpeIteStr( null ); // What: Open Item Clear. Why: No row stays open. How: This resets opeIteStr to null.
 
@@ -935,10 +973,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		// #region Draft Reset
 
-		newIteRef.current = null; // What: New Item Clear. Why: No new item is in progress once the draft is saved. How: This clears newIteRef.
-
-
-		setNewIteObj( null ); // What: New Item Object Clear. Why: Any local new item went with the draft. How: This clears newIteObj.
+		cleNewFun(); // What: New Item Clear Call. Why: No new item is in progress once the draft is saved. How: This calls cleNewFun.
 
 		resDraFun(); // What: Reset Draft Call. Why: The saved picker is no longer a draft, and its items now live in the store. How: This calls resDraFun.
 
