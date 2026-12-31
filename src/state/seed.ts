@@ -79,6 +79,7 @@ const DEF_CEL_STR = 'confetti'; // What: Default Celebration String. Why: The co
 const DEF_MOD_STR = 'auto';     // What: Default Mode String. Why: The Daily Generator's mode needs one default, automatic, wherever a mode isn't set. How: This is the mode key read as that fallback.
 const DEF_PLA_STR = 'bottom';   // What: Default Placement String. Why: The tab bar needs one default placement wherever none is saved. How: This is the tabPlacement value read as that fallback.
 const DEF_RUN_STR = '04:00';    // What: Default Run String. Why: The Daily Generator's auto-run time needs one default, 4:00am, wherever a run time isn't set. How: This is that time as a 24-hour "HH:MM" string.
+const DON_RAT_NUM = 0.82;       // What: Done Rate Number. Why: Both history simulations complete a pick this often, so their streaks and charts look used. How: This is the chance a simulated pick is marked done.
 
 
 // #region MOD_DEF_OBJ
@@ -633,7 +634,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-			const isaDonBoo = Math.random() < 0.82;                                               // What: Is-A Done Boolean. Why: A real generated pick is usually, but not always, actually completed. How: This rolls an 82% chance of having been completed.
+			const isaDonBoo = Math.random() < DON_RAT_NUM;                                               // What: Is-A Done Boolean. Why: A real generated pick is usually, but not always, actually completed. How: This rolls an 82% chance of having been completed.
 			const souRolNum = Math.random();                                                      // What: Source Roll Number. Why: The source mix below needs one shared random roll to pick from. How: This rolls once, reused by souValStr's own ternary chain directly below.
 			const souValStr = souRolNum < 0.10 ? 'manual' : souRolNum < 0.16 ? 'reroll' : 'auto'; // What: Source Value String. Why: Most picks come from the Daily Generator, with a smaller mix of hand-pushed and rerolled picks. How: This resolves souRolNum into 'manual' (10%), 'reroll' (6%), or 'auto' (the remaining 84%).
 
@@ -721,7 +722,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 			const depEndBoo = chrValNum <= 0; // What: Depleted End Boolean. Why: The row logged below needs to know whether this simulated day completed a full depletion cycle. How: This is true exactly when chrValNum has reached 0.
 
 
-			logPicFun( curDatObj, curPicObj, actIteObj, Math.random() < 0.82, 'auto', undefined, depEndBoo ); // What: Ease Down Pick Log Call. Why: Every simulated day of an Ease Down streak still needs its own logged row. How: This logs actIteObj, rolling its own done state independently of the charge simulation.
+			logPicFun( curDatObj, curPicObj, actIteObj, Math.random() < DON_RAT_NUM, 'auto', undefined, depEndBoo ); // What: Ease Down Pick Log Call. Why: Every simulated day of an Ease Down streak still needs its own logged row. How: This logs actIteObj, rolling its own done state independently of the charge simulation.
 
 
 			if ( depEndBoo ) actIteObj = null; // What: Depleted Release Guard. Why: A fully depleted item must release so the next day can choose a fresh one. How: This clears actIteObj once depEndBoo is true.

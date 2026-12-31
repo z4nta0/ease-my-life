@@ -628,6 +628,10 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 	let seqCouNum = 0; // What: Sequence Count Number. Why: Every hydrated row across all 3 logs needs its own unique ID, and none of the source data carries one. How: This starts at 0 and is incremented once per row created below, shared across all 3 maps.
 
 
+	const rowIdeFun = ( preIdeStr : string ) : string => preIdeStr + ( seqCouNum++ ).toString( 36 ); // What: Row Identifier Function. Why: All three logs mint IDs the same way from one shared counter. How: This appends the next count, base-36 encoded, to preIdeStr.
+
+
+
 	const picLogArr = ( staRawObj.pickLog || [] ).map( ( picRowObj ) : PclRowTyp => { // What: Pick Log Array. Why: Every precomputed pick-log row must become a real, dated pickLog row matching state.pickLog's own shape. How: This maps staRawObj's own pickLog array (or an empty array if missing) through the per-row logic below.
 
 
@@ -660,7 +664,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 			done        : picRowObj.done,                             // What: Done. Why: The row must record whether this pick was ever actually completed. How: This is copied straight from picRowObj's own done.
 			eid         : null,                                       // What: Entry Identifier. Why: A live pickLog row carries the ID of its Today entry, but a precomputed sample row has none. How: This is always null, since no real Today entry ever backed this hydrated row.
 			group       : picRowObj.group,                            // What: Group. Why: This denormalized copy lets the row survive a later rename or deletion of the picker's own group. How: This is copied straight from picRowObj's own group.
-			id          : 'pls_ob_' + ( seqCouNum++ ).toString( 36 ), // What: ID. Why: Every pickLog row needs its own unique identifier. How: This mints one from the shared seqCouNum counter, prefixed and base-36 encoded.
+			id          : rowIdeFun( 'pls_ob_' ), // What: ID. Why: Every pickLog row needs its own unique identifier. How: This mints one through rowIdeFun.
 			itemId      : picRowObj.itemId,                           // What: Item ID. Why: Stats and other consumers filter/group pickLog rows by the item they belong to. How: This is copied straight from picRowObj's own itemId.
 			itemName    : picRowObj.itemName,                         // What: Item Name. Why: This denormalized copy lets the row survive a later rename or deletion of the item itself. How: This is copied straight from picRowObj's own itemName.
 			pickerId    : picRowObj.pickerId,                         // What: Picker ID. Why: Stats and other consumers filter/group pickLog rows by the picker they belong to. How: This is copied straight from picRowObj's own pickerId.
@@ -690,7 +694,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 			completedAt : rowTimObj.toISOString(),                   // What: Completed At. Why: state.reminderLog's own completedAt field expects a real ISO string. How: This is rowTimObj's own ISO string, resolved above.
 			name        : remRowObj.name,                            // What: Name. Why: This denormalized copy lets the row survive a later rename or deletion of the task itself. How: This is copied straight from remRowObj's own name.
-			rowId       : 'rl_ob_' + ( seqCouNum++ ).toString( 36 ), // What: Row ID. Why: Every reminderLog row needs its own unique identifier. How: This mints one from the shared seqCouNum counter, prefixed and base-36 encoded.
+			rowId       : rowIdeFun( 'rl_ob_' ), // What: Row ID. Why: Every reminderLog row needs its own unique identifier. How: This mints one through rowIdeFun.
 			taskId      : remRowObj.taskId,                          // What: Task ID. Why: Stats and other consumers filter/group reminderLog rows by the task they belong to. How: This is copied straight from remRowObj's own taskId.
 			type        : remRowObj.type                             // What: Type. Why: Stats distinguishes a one-time completion from a recurring one. How: This is copied straight from remRowObj's own type.
 
@@ -713,7 +717,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 
 			name      : skiRowObj.name,                            // What: Name. Why: This denormalized copy lets the row survive a later rename or deletion of the task itself. How: This is copied straight from skiRowObj's own name.
-			rowId     : 'rs_ob_' + ( seqCouNum++ ).toString( 36 ), // What: Row ID. Why: Every reminderSkipLog row needs its own unique identifier. How: This mints one from the shared seqCouNum counter, prefixed and base-36 encoded.
+			rowId     : rowIdeFun( 'rs_ob_' ), // What: Row ID. Why: Every reminderSkipLog row needs its own unique identifier. How: This mints one through rowIdeFun.
 			skippedAt : rowTimObj.toISOString(),                   // What: Skipped At. Why: state.reminderSkipLog's own skippedAt field expects a real ISO string. How: This is rowTimObj's own ISO string, resolved above.
 			taskId    : skiRowObj.taskId,                          // What: Task ID. Why: Stats and other consumers filter/group reminderSkipLog rows by the task they belong to. How: This is copied straight from skiRowObj's own taskId.
 			type      : skiRowObj.type                             // What: Type. Why: Stats distinguishes a one-time skip from a recurring one. How: This is copied straight from skiRowObj's own type.
