@@ -1043,6 +1043,18 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
+	const finNewFun = ( cloReaStr : 'cancel' | 'save' ) => { // What: Finish New Function. Why: "Cancel" and "Save" on a new item both hand focus on and start the editor's closing. How: This asks for focus on "Add Item", then records why it closes.
+
+
+		reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closing editor unmounts. How: This asks for focus on the "Add Item" button that takes the editor's place.
+
+		setActCloStr( cloReaStr ); // What: Close Reason Call. Why: The closing animation plays before the item is kept or dropped. How: This sets actCloStr to cloReaStr.
+
+
+	};
+
+
+
 	return (
 
 
@@ -2041,9 +2053,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" discards the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, then starts the editor's closing animation as a cancel.
 
 
-											reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
-
-											setActCloStr( 'cancel' ); // What: Cancel Close Call. Why: A cancelled new item plays its closing animation, then is dropped. How: This sets actCloStr to 'cancel'.
+											finNewFun( 'cancel' ); // What: Cancel Close Call. Why: A cancelled new item plays its closing animation, then is dropped. How: This calls finNewFun.
 
 
 										} }
@@ -2073,9 +2083,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, starts the editor's closing animation as a save, then announces the save.
 
 
-											reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
-
-											setActCloStr( 'save' ); // What: Save Close Call. Why: A saved new item plays its closing animation, then becomes a row. How: This sets actCloStr to 'save'.
+											finNewFun( 'save' ); // What: Save Close Call. Why: A saved new item plays its closing animation, then becomes a row. How: This calls finNewFun.
 
 											annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
