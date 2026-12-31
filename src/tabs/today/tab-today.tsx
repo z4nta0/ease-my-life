@@ -2606,7 +2606,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	}, [ ediModBoo ] ); // What: Effect Dependency Array. Why: This effect only ever needs to re-run when ediModBoo itself changes. How: ediModBoo is exactly what gates whether the listener should even be subscribed, and the listener reaches the current cloModFun through cloModRef.
 
+	// #endregion Edit Mode
 
+
+
+	// #region Row Focus Handoff
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A closing control names the control that takes focus next. How: This is the function useFocHanFun returns, which focuses the named control once it is mounted.
 	const trgMapObj = useTrgMapFun(); // What: Trigger Map Object. Why: Each row's inline editor hands focus back to the "Edit" button that opened it. How: This keeps each row's "Edit" button by key for the editor's ColDisCom, and for a deleted row's neighbors.
@@ -2651,7 +2655,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	// #endregion neiFocFun
 
+	// #endregion Row Focus Handoff
 
+
+
+	// #region Edit Mode Closing and Dragging
 
 	// #region cloEdiFun
 
@@ -2876,7 +2884,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	// #endregion iteDraFun
 
-	// #endregion Edit Mode
+	// #endregion Edit Mode Closing and Dragging
 
 
 
