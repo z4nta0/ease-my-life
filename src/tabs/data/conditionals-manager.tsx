@@ -17,12 +17,12 @@ import { conDraFun    } from '../../ui/conditional-controls.tsx';   // What: Con
 import { DEF_SOR_STR  } from './list-sorting.ts';                   // What: Default Sort String. Why: A list with no saved sort choice starts in name order. How: This is the sort key every Data tab list falls back to.
 import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: The conditional editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered once inside ConEdiCom.
 import { finRowFun    } from './row-close.ts';                      // What: Finish Row Function. Why: A row's close work runs the same steps in every list. How: This is called with the work to run once the row has collapsed.
-import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed row must name the next row's button, then the add button, as one lookup. How: This is called inside focNexFun.
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a conditional must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is checked via tutProFun in ConManCom.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A conditional's sortable Range falls back to the shared full-charge ceiling and default drift band. How: This calls PIC_NAM_OBJ.thrValFun and reads DEF_EAS_OBJ in conRanFun. It also checks which kind a mode is.
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A brand-new conditional draft needs its own ID at once. How: This mints a 'cnd_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should not have a deleted row's editor held mounted for a collapse that does not play. How: This is checked in delAniFun before the row is marked as closing.
+import { rmvTarFun    } from './row-close.ts';                      // What: Remove Target Function. Why: A removed row must hand focus to a neighbor or the add button. How: This builds that lookup from the shown rows.
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
 import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Each conditional mode's own label comes from this shared catalog. How: This calls SED_NAM_OBJ.modLabFun in ConManCom for each row's type label.
@@ -804,11 +804,9 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	const focNexFun = ( conIdeStr : string ) => { // What: Focus Next Function. Why: See the doc comment just above. How: This looks up the sorted rows around conIdeStr and asks for focus on the next one's closed-row button, with fallbacks.
 
 
-		const nexIdeStr = sorConArr[ sorConArr.findIndex( ( conCurObj ) => conCurObj.id === conIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the sorted row after conIdeStr, undefined for the last row.
-		const preIdeStr = sorConArr[ sorConArr.findIndex( ( conCurObj ) => conCurObj.id === conIdeStr ) - 1 ]?.id; // What: Previous Identifier String. Why: A deleted last row has no next one to take its focus. How: This reads the ID of the sorted row before conIdeStr, undefined for the first row.
 
 
-		reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( 'add' ), trgMapObj.getFun( preIdeStr ?? '' ), () => document.querySelector< HTMLElement >( '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="catHeaBut"]' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row's button unmounts, and the add button is missing while the tutorials run. How: This asks for the next row's button, else the add button, else the previous row's button, else the section's header toggle.
+		reqFocFun( rmvTarFun( sorConArr, conIdeStr, trgMapObj, 'add', () => document.querySelector< HTMLElement >( '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="catHeaBut"]' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row's button unmounts, and the add button is missing while the tutorials run. How: This asks for the next row's button, else the add button, else the previous row's button, else the section's header toggle.
 
 
 	};

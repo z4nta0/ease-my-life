@@ -18,13 +18,13 @@ import { conKeyFun   } from '../../state/store.ts';      // What: Controls Key F
 import { DEF_SOR_STR } from './list-sorting.ts';         // What: Default Sort String. Why: A list with no saved sort choice starts in name order. How: This is the sort key every Data tab list falls back to.
 import { EntEdiCom   } from '../../ui/entry-editor.tsx'; // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { finRowFun   } from './row-close.ts';            // What: Finish Row Function. Why: A row's close work runs the same steps in every list. How: This is called with the work to run once the row has collapsed.
-import { firTarFun   } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A deleted item row must name its first focus choice and its fallbacks as one lookup. How: This is called in the item editor's delete handler.
 import { freEdiFun   } from './list-sorting.ts';         // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per card, given the sorted items and the shared frozen index.
 import { IcoSvgCom   } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The vacation toggle needs a recognizable glyph. How: This is rendered inside the toggle.
 import { InfTipCom   } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A truncated mode or group label still needs to show its full text on demand. How: This wraps those two labels.
 import { iteKeyFun   } from '../../state/store.ts';      // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math the picking engine uses. How: This is called for the ease band and its day conversion. It also checks which kind a mode is.
 import { PicConCom   } from './picker-controls.tsx';     // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks and when-it-runs body. How: This is rendered inside the Controls disclosure.
+import { rmvTarFun   } from './row-close.ts';            // What: Remove Target Function. Why: A removed row must hand focus to a neighbor or the add button. How: This builds that lookup from the shown rows.
 import { RowAddCom   } from './section-parts.tsx';       // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the item list.
 import { RowHeaCom   } from './section-parts.tsx';       // What: Row Header Component. Why: Each item row's header swaps between a live name input and a toggle button. How: This is rendered once per item.
 import { SED_NAM_OBJ } from '../../state/seed.ts';       // What: Seed Namespace Object. Why: The header's mode label and the Controls summary come from the shared mode catalog. How: This is read (MOD_DEF_OBJ) for those two texts.
@@ -287,6 +287,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 	const incDaiBoo = isaDraBoo ? picCurObj.includeInDaily! : staAppObj.daily.pickerIds.includes( picCurObj.id );             // What: Included Daily Boolean. Why: PicConCom needs to know this picker's own current Daily Generator membership. How: This reads the draft's own includeInDaily for the draft card, else checks staAppObj.daily.pickerIds for picCurObj.id. // What: Non-Null Note. Why: staNewFun always sets the draft's includeInDaily, and its edits only ever replace it with another boolean. How: The ! tells TypeScript it's set on a draft.
 	const conColBoo = !!colMapObj[ conKeyFun( picCurObj.id ) ];                                                               // What: Controls Collapsed Boolean. Why: The Controls disclosure's own persisted state is keyed separately from the card's own open/closed state. How: This reads colMapObj at the ':controls' suffix key.
 	const iteColBoo = isaDraBoo ? !draIteBoo : !!colMapObj[ iteKeyFun( picCurObj.id ) ];                                      // What: Items Collapsed Boolean. Why: A draft's own Items section tracks draIteBoo instead of the normal persisted map. How: This reads draIteBoo for a draft, otherwise the persisted entry at the ':items' suffix key.
+	const addKeyStr = picCurObj.id + ':add';                                                                                  // What: Add Key String. Why: The add button is filed and found under one key per picker. How: This joins the picker's ID and ':add'.
 
 	// #endregion Card Values
 
@@ -638,7 +639,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 							<RowAddCom
-								addButRef={ trgMapObj.setFun( picCurObj.id + ':add' ) } // What: Add Button Reference. Why: A closing item editor hands focus back to the add button. How: This files the add button under this picker's ':add' key in the trigger map.
+								addButRef={ trgMapObj.setFun( addKeyStr ) } // What: Add Button Reference. Why: A closing item editor hands focus back to the add button. How: This files the add button under this picker's ':add' key in the trigger map.
 								addLabStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
 								disValBoo={ detAddBoo }
 								touDisBoo
@@ -762,7 +763,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 													onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: Cancelling drops the row's draft, and a brand-new item goes away entirely. How: This marks the draft handled and closes the row, then drops a new item once the row's collapse animation finishes.
 
 
-														canRowFun( draIteObj, hanDraRef, newIteRef, () => setNewIteObj( null ), () => reqFocFun( trgMapObj.getFun( picCurObj.id + ':add' ) ), iteCurObj.id, setOpeIteStr ); // What: Cancel Row Call. Why: Cancelling drops the row's draft, closes it, and drops a brand-new item once the row's collapse has played. How: This hands canRowFun the draft, the handled and new-item refs, a drop that clears newIteObj, a focus request for the "Add to X" button that opened the row, the item's ID, and the open item setter.
+														canRowFun( draIteObj, hanDraRef, newIteRef, () => setNewIteObj( null ), () => reqFocFun( trgMapObj.getFun( addKeyStr ) ), iteCurObj.id, setOpeIteStr ); // What: Cancel Row Call. Why: Cancelling drops the row's draft, closes it, and drops a brand-new item once the row's collapse has played. How: This hands canRowFun the draft, the handled and new-item refs, a drop that clears newIteObj, a focus request for the "Add to X" button that opened the row, the item's ID, and the open item setter.
 
 
 													} }
@@ -778,11 +779,9 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 														const delActObj = isaDraBoo ? draActObj : actStoObj;                                                       // What: Delete Actions Object. Why: A draft picker's item is removed from draIteArr, any other from the store. How: This picks draActObj inside the draft card, else actStoObj.
 														const rmvIdeStr = iteCurObj.id;                                                                            // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own ID. How: This reads iteCurObj.id once.
-														const nexIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
-														const preIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) - 1 ]?.id; // What: Previous Identifier String. Why: A deleted last row has no next one to take its focus. How: This reads the ID of the displayed row before this one, undefined for the first row.
 
 
-														reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( picCurObj.id + ':add' ), trgMapObj.getFun( preIdeStr ?? '' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, and the add button is missing while the tutorials run. How: This asks for the next row's button, else the "Add to X" button, else the previous row's button.
+														reqFocFun( rmvTarFun( disIteArr, rmvIdeStr, trgMapObj, addKeyStr ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, and the add button is missing while the tutorials run. How: This asks for the next row's button, else the "Add to X" button, else the previous row's button.
 
 														annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 

@@ -3,13 +3,15 @@
 
 // #region Imports
 
-import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The deferred drop of a cancelled new row and the deferred finish of a closed row must wait out the row's collapse animation. How: This reads the duration step the collapse plays at.
-import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Function. Why: A user who prefers reduced motion should see a row's finish happen at once. How: This reports whether the visitor asked for reduced motion.
+import { durMilFun } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: The deferred drop of a cancelled new row and the deferred finish of a closed row must wait out the row's collapse animation. How: This reads the duration step the collapse plays at.
+import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A removed row must name its first focus choice and its fallbacks as one lookup. How: This returns the first usable control.
+import { redMotFun } from '../../utils/motion.ts';     // What: Reduced Motion Function. Why: A user who prefers reduced motion should see a row's finish happen at once. How: This reports whether the visitor asked for reduced motion.
 
 
-import type { Dispatch       } from 'react'; // What: Dispatch Type. Why: The close and cancel helpers take a state setter. How: This types the open row setter.
-import type { RefObject      } from 'react'; // What: Reference Object Type. Why: The cancel helper writes two of the list's refs. How: This types them.
-import type { SetStateAction } from 'react'; // What: Set State Action Type. Why: The open row setter takes an updater function. How: This types the setter's argument.
+import type { Dispatch       } from 'react';                     // What: Dispatch Type. Why: The close and cancel helpers take a state setter. How: This types the open row setter.
+import type { RefObject      } from 'react';                     // What: Reference Object Type. Why: The cancel helper writes two of the list's refs. How: This types them.
+import type { SetStateAction } from 'react';                     // What: Set State Action Type. Why: The open row setter takes an updater function. How: This types the setter's argument.
+import type { TrgMapTyp      } from '../../ui/focus-handoff.ts'; // What: Trigger Map Type. Why: The removal helper looks up each row's button by key. How: This types its trgMapObj.
 
 // #endregion Imports
 
@@ -22,8 +24,9 @@ import type { SetStateAction } from 'react'; // What: Set State Action Type. Why
  * The steps the Data tab's lists of editable rows share when a row's editor
  * closes: closing the row only while it is still the open one, cancelling a
  * row's edits, which drops a brand-new row after its collapse, and finishing
- * a row's close work at once or after its collapse. Each list passes in its
- * own refs, setters, and finish functions.
+ * a row's close work at once or after its collapse, plus the focus choice for
+ * a removed row. Each list passes in its own refs, setters, and finish
+ * functions.
  *
  * Sections:
  *  - Helpers
@@ -174,13 +177,60 @@ function finRowFun ( finWorFun : () => void ) : void {
 
 // #endregion finRowFun
 
+
+
+// #region rmvTarFun
+
+/**
+ * rmvTarFun = Remove Target Function
+ *
+ * @summary
+ * Builds the focus lookup for a row that is about to be removed: the next
+ * row's button, then the list's add button, then the previous row's button,
+ * then any last fallback the list passes in.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param disRowArr - Displayed Row Array: The list's rows in the order shown.
+ * @param rmvIdeStr - Remove Identifier String: The ID of the row being
+ *                    removed.
+ * @param trgMapObj - Trigger Map Object: The list's map of row and add
+ *                    buttons.
+ * @param addKeyStr - Add Key String: The key the add button is filed under.
+ * @param lasCanFun - Last Candidate Function: An optional lookup tried after
+ *                    the others.
+ *
+ * @returns A lookup returning the first usable control, or null.
+ *
+ * @example
+ * ```ts
+ * rmvTarFun(disRowArr, rmvIdeStr, ...) // => () => HTMLElement | null
+ * ```
+ *
+*/
+
+function rmvTarFun ( disRowArr : Array< { id : string } >, rmvIdeStr : string, trgMapObj : TrgMapTyp, addKeyStr : string, lasCanFun? : () => HTMLElement | null ) : () => HTMLElement | null {
+
+
+	const rmvIndNum = disRowArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ); // What: Remove Index Number. Why: The rows around the removed one are found from its place. How: This finds the row by ID.
+	const nexIdeStr = disRowArr[ rmvIndNum + 1 ]?.id;                                     // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after it, undefined for the last row.
+	const preIdeStr = disRowArr[ rmvIndNum - 1 ]?.id;                                     // What: Previous Identifier String. Why: A deleted last row has no next one to take its focus. How: This reads the ID of the row before it, undefined for the first row.
+
+
+	return firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( addKeyStr ), trgMapObj.getFun( preIdeStr ?? '' ), ...( lasCanFun ? [ lasCanFun ] : [] ) ); // What: Removal Target Return. Why: The caller hands this lookup to its focus request. How: This orders the candidates, adding lasCanFun only when given.
+
+
+}
+
+// #endregion rmvTarFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { canRowFun, cloOpeFun, finRowFun }; // What: Named Exports. Why: These three row-close steps are this file's public bindings. How: This exports all three by name.
+export { canRowFun, cloOpeFun, finRowFun, rmvTarFun }; // What: Named Exports. Why: These row-close steps are this file's public bindings. How: This exports each by name.
 
 // #endregion Exports
 
