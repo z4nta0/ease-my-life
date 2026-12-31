@@ -22,17 +22,16 @@ import { opeFixFun   } from '../support/app.ts';                       // What: 
 import { opeImpFun   } from '../support/states.ts';                    // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeStaFun   } from '../support/states.ts';                    // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
 import { opeTabFun   } from '../support/app.ts';                       // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
+import { opeWriFun   } from '../support/app.ts';                       // What: Open Written State Function. Why: Some checks start on a state of their own. How: This writes it, opens the app, and switches tabs.
 import { picCarFun   } from '../support/app.ts';                       // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
 import { reaFixFun   } from '../support/fixture.ts';                   // What: Read Fixture Function. Why: The year arrow check writes an earlier year into the backup. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';                   // What: Read State Function. Why: A kept row is counted in the saved state. How: This reads it.
 import { remCarFun   } from '../support/app.ts';                       // What: Reminder Card Function. Why: A check works inside the Reminders card. How: This opens the card and a named section, and hands the card back.
 import { SCA_WID_ARR } from '../support/app.ts';                       // What: Scan Width Array. Why: Edit Mode's buttons are checked at a phone and a desktop width, where a different opener shows. How: This lists the two widths.
-import { selTabFun   } from '../support/app.ts';                       // What: Select Tab Function. Why: The year arrow check switches tabs on its own state. How: This switches to it.
 import { sizPagFun   } from '../support/app.ts';                       // What: Size Page Function. Why: Each width is set before the app loads. How: This sizes the viewport.
 import { subHolFun   } from '../support/app.ts';                       // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';                        // What: Test. Why: Each check is its own test. How: This declares them.
 import { waiStaFun   } from '../support/storage.ts';                   // What: Wait State Function. Why: A save lands a moment after the action. How: This polls until it has.
-import { wriStaFun   } from '../support/storage.ts';                   // What: Write State Function. Why: The year arrow check starts from its own state. How: This writes it.
 
 
 import type { Locator   } from '@playwright/test';             // What: Locator. Why: The round trip reads the footer's two buttons. How: This types its locator parameters.
@@ -64,6 +63,46 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 
 // #region Helpers
+
+// #region conPooFun
+
+/**
+ * conPooFun = Confirm Pool Delete Function
+ *
+ * @summary
+ * Confirms a pool row delete from the keyboard: focuses the row's "Delete" and
+ * presses Enter to open the confirm, then focuses the confirm's own "Delete"
+ * and presses Enter. It expects the row on screen.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param delButLoc - Delete Button Locator: The row's "Delete" button.
+ *
+ * @returns A promise that settles once the second press lands, with no value.
+ *
+ * @example
+ * ```ts
+ * await conPooFun(curPagObj, delButLoc) // => Promise<void>
+ * ```
+ *
+*/
+
+async function conPooFun ( curPagObj : Page, delButLoc : Locator ) : Promise< void > {
+
+
+	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await curPagObj.locator( '[class*="delActDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' );                                                                          // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+
+}
+
+// #endregion conPooFun
+
+
 
 // #region conRotFun
 
@@ -196,6 +235,44 @@ async function opeFirFun ( curPagObj : Page ) : Promise< Locator > {
 }
 
 // #endregion opeFirFun
+
+
+
+// #region opeIdeFun
+
+/**
+ * opeIdeFun = Open Identified State Function
+ *
+ * @summary
+ * Opens the shared state with the given ID, such as the empty install's
+ * checklist, the way the accessibility checks open every state.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the state on.
+ * @param staIdeStr - State Identifier String: The state's ID.
+ *
+ * @returns A promise that settles once the state is open, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeIdeFun(curPagObj, 'welcome-phone') // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeIdeFun ( curPagObj : Page, staIdeStr : string ) : Promise< void > {
+
+
+	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === staIdeStr )!; // What: State Record Object. Why: The ID names one shared state. How: This finds it. // What: Non-Null Note. Why: Callers pass an ID the list holds. How: The lookup cannot miss.
+
+
+	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The check starts from the state. How: This opens it.
+
+
+}
+
+// #endregion opeIdeFun
 
 // #endregion Helpers
 
@@ -989,11 +1066,7 @@ test( 'a boost "Reset" hands focus on as it disables itself', async ( { page : c
 
 
 
-	await wriStaFun( curPagObj, staAppObj ); // What: State Load Call. Why: The app boots on the written state. How: This writes it into storage.
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The app reads the state at launch. How: This opens it.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Switch Call. Why: The Conditionals card lives there. How: This switches to the Data tab.
+	await opeWriFun( curPagObj, staAppObj, 'data' ); // What: State Open Call. Why: The check starts on the written state, on the Data tab. How: This writes it, opens the app, and switches there.
 
 
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the card and finds it.
@@ -1200,10 +1273,7 @@ test( 'closing a scrolling help tip from inside it with Escape hands focus to it
 test( 'cancelling a tutorial card hands focus to its undo check', async ( { page : curPagObj } ) => { // What: Tutorial Cancel Test. Why: The "Cancel tutorial" button leaves with its actions area once the card turns cancelled, and focus must not fall to the page. How: This opens the checklist, presses "Cancel tutorial" from the keyboard, and checks the same card's undo check holds focus.
 
 
-	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
-
-
-	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
+	await opeIdeFun( curPagObj, 'checklist-desktop' ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
 
 
 
@@ -1372,11 +1442,7 @@ test( 'deleting the last pool row with its editor open hands focus to "Add Item"
 
 
 
-	await curPagObj.getByRole( 'button', { exact : true, name : 'Delete Lone Item' } ).focus(); // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                  // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
-
-	await curPagObj.locator( '[class*="delActDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+	await conPooFun( curPagObj, curPagObj.getByRole( 'button', { exact : true, name : 'Delete Lone Item' } ) ); // What: Pool Delete Confirm Call. Why: This is the confirmed delete under test. How: This presses the row's "Delete" and the confirm's from the keyboard.
 
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: The row and its editor are gone, so focus lands on the returned button. How: This checks it holds focus.
@@ -1403,11 +1469,7 @@ test( 'a Pickers tab pool row delete confirm hands focus to the next row', async
 
 
 
-	await curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ).focus(); // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                                // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
-
-	await curPagObj.locator( '[class*="delActDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+	await conPooFun( curPagObj, curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ) ); // What: Pool Delete Confirm Call. Why: This is the confirmed delete under test. How: This presses the row's "Delete" and the confirm's from the keyboard.
 
 	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ firLabStr }"]` ) ).toHaveCount( 0 ); // What: Row Gone Assertion. Why: The row must be gone before focus is read. How: This checks its "Delete" no longer shows.
 	await expect( curPagObj.locator( `[data-element-name-hook~="pooIteDiv"] [aria-label="${ secLabStr }"]` ) ).toBeFocused();    // What: Next Focus Assertion. Why: The removed row took its confirm with it, so focus lands on the next row's "Delete". How: This checks that button holds it.
@@ -1536,11 +1598,7 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 	staAppObj.onboarding   = { ...staAppObj.onboarding!, activeTour : null, checklist : {}, checklistDone : false };     // What: Checklist Reset. Why: A finished checklist would end the tutorials. How: This marks it unfinished. // What: Non-Null Note. Why: The backup carries onboarding state. How: The spread always finds it.
 
 
-	await wriStaFun( curPagObj, staAppObj ); // What: State Load Call. Why: The app boots on the written state. How: This writes it into storage.
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The app reads the state at launch. How: This opens it.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Switch Call. Why: The lists live there. How: This switches to the Data tab.
+	await opeWriFun( curPagObj, staAppObj, 'data' ); // What: State Open Call. Why: The check starts on the written state, on the Data tab. How: This writes it, opens the app, and switches there.
 
 
 
@@ -1660,11 +1718,7 @@ test( 'the heat map year arrows hand focus to each other at a limit', async ( { 
 
 	staAppObj.pickLog.unshift( { ...staAppObj.pickLog[ staAppObj.pickLog.length - 1 ], date : '2024-03-01' } ); // What: Old Row Add. Why: An earlier year's row makes the pager show whatever the backup holds. How: This copies the newest row onto an early date.
 
-	await wriStaFun( curPagObj, staAppObj ); // What: State Load Call. Why: The app boots on the written state. How: This writes it into storage.
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The app reads the state at launch. How: This opens it.
-
-	await selTabFun( curPagObj, 'stats' ); // What: Stats Tab Switch Call. Why: The year arrows live there. How: This switches to the Stats tab.
+	await opeWriFun( curPagObj, staAppObj, 'stats' ); // What: State Open Call. Why: The check starts on the written state, on the Stats tab. How: This writes it, opens the app, and switches there.
 
 	const preButLoc = curPagObj.getByRole( 'button', { name : 'Previous year' } ); // What: Previous Button Locator. Why: This arrow is pressed first. How: This finds it by name.
 	const nexButLoc = curPagObj.getByRole( 'button', { name : 'Next year' } );     // What: Next Button Locator. Why: This arrow takes focus, then is pressed. How: This finds it by name.
@@ -1729,10 +1783,7 @@ test( 'the Reminders breakdown pager arrows hand focus to each other at a limit'
 test( 'skipping the welcome card hands focus to the open tab', async ( { page : curPagObj } ) => { // What: Welcome Skip Focus Test. Why: The skip button unmounts the welcome card, and focus must not fall to the page. How: This presses the skip button from the keyboard on an empty install and checks the main area holds focus.
 
 
-	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'welcome-phone' )!; // What: State Record Object. Why: An empty install opens on the welcome card. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
-
-
-	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The card shows on an empty install. How: This opens the state.
+	await opeIdeFun( curPagObj, 'welcome-phone' ); // What: State Open Call. Why: The card shows on an empty install. How: This opens the state.
 
 
 
@@ -1748,10 +1799,7 @@ test( 'skipping the welcome card hands focus to the open tab', async ( { page : 
 test( 'starting the tour from the welcome card hands focus to the coach card', async ( { page : curPagObj } ) => { // What: Welcome Start Focus Test. Why: The start button unmounts the welcome card, and focus must not fall to the page. How: This presses the start button from the keyboard on an empty install and checks a coach card control holds focus.
 
 
-	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'welcome-phone' )!; // What: State Record Object. Why: An empty install opens on the welcome card. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
-
-
-	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The card shows on an empty install. How: This opens the state.
+	await opeIdeFun( curPagObj, 'welcome-phone' ); // What: State Open Call. Why: The card shows on an empty install. How: This opens the state.
 
 
 
@@ -1767,10 +1815,7 @@ test( 'starting the tour from the welcome card hands focus to the coach card', a
 test( 'a tutorial card intro hands focus back to the card on a skip and to the tour on a start', async ( { page : curPagObj } ) => { // What: Tutorial Intro Focus Test. Why: A mini tour's intro card unmounts on either button, and focus must not fall to the page. How: This opens a tutorial from the keyboard, skips it and checks the card's undo check holds focus, then starts another and checks focus is on the coach card.
 
 
-	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
-
-
-	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
+	await opeIdeFun( curPagObj, 'checklist-desktop' ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
 
 
 
@@ -1799,10 +1844,7 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back', async ( { page : curPagObj } ) => { // What: Tour End Focus Test. Why: The coach card unmounts with the pressed button, and focus must not fall to the page. How: This takes two tutorials from the keyboard, ends one with "Skip" and walks the other to "Done", and checks focus lands on the control that started the first and, since that one is gone by then, on the main area after the second.
 
 
-	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The ! tells TypeScript it is set.
-
-
-	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
+	await opeIdeFun( curPagObj, 'checklist-desktop' ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
 
 
 

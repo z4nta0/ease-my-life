@@ -903,6 +903,48 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
 
 
 
+// #region opeWriFun
+
+/**
+ * opeWriFun = Open Written State Function
+ *
+ * @summary
+ * Starts a page on a given saved state: writes it into storage, opens the app
+ * on it, and, when a tab is named, switches to that tab.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param staAppObj - State App Object: The saved state to start on.
+ * @param tabIdeStr - Tab Identifier String: The tab to switch to, left out to
+ *                    stay on the one the app opens on.
+ *
+ * @returns A promise that settles once the app is open, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeWriFun(curPagObj, staAppObj, 'data') // => Promise<void>
+ * ```
+ *
+*/
+
+const opeWriFun = async ( curPagObj : Page, staAppObj : StaAppTyp, tabIdeStr? : string ) : Promise< void > => { // What: Open Written State Function. Why: Several checks start the app on a state of their own. How: This writes it, opens the app, and switches tabs when asked.
+
+
+	await wriStaFun( curPagObj, staAppObj ); // What: State Load Call. Why: The app boots on the written state. How: This writes it into storage.
+
+	await curPagObj.goto( '/' ); // What: App Load. Why: The app reads the state at launch. How: This opens it.
+
+
+	if ( tabIdeStr ) await selTabFun( curPagObj, tabIdeStr ); // What: Tab Switch Branch. Why: Some checks work on one tab. How: This switches to it when one is named.
+
+
+};
+
+// #endregion opeWriFun
+
+
+
 // #region opeTabFun
 
 /**
@@ -1120,7 +1162,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 

@@ -7,11 +7,13 @@ import { admPosFun   } from './emulator.ts';                 // What: Admin Post
 import { AUT_EMU_STR } from './emulator.ts';                 // What: Authentication Emulator String. Why: Emailed sign-in links are read back from the auth emulator. How: This is its address.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: Admin calls name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: Signing in waits for what the page shows. How: This makes the assertions.
+import { manUrlFun   } from './emulator.ts';                 // What: Manifest URL Function. Why: The first-sync choice needs a cloud copy. How: This builds its REST address.
+import { opeWriFun   } from './app.ts';                      // What: Open Written State Function. Why: A device signing in with data starts from a saved state. How: This writes it and opens the app.
+import { ownFetFun   } from './emulator.ts';                 // What: Owner Fetch Function. Why: The cloud copy is written as the emulator's owner. How: This fetches with the owner's rights.
 import { reaFixFun   } from './fixture.ts';                  // What: Read Fixture Function. Why: A device signing in with data uploads the real-data backup. How: This reads it.
 import { selTabFun   } from './app.ts';                      // What: Select Tab Function. Why: Sign-in happens on the Settings tab. How: This switches to it.
 import { subHolFun   } from './app.ts';                      // What: Submit Holiday Function. Why: The change to sync is a holiday added through the real form. How: This names, dates, and adds it.
 import { waiStaFun   } from './storage.ts';                  // What: Wait State Function. Why: The holiday must be saved before it can sync. How: This polls the saved state.
-import { wriStaFun   } from './storage.ts';                  // What: Write State Function. Why: A device signing in with data starts from a saved state. How: This writes it.
 
 
 import type { AdmRepTyp } from './emulator.ts';                // What: Admin Reply Type. Why: The claim helper hands back the emulator's reply. How: This types claSetFun's result.
@@ -306,6 +308,82 @@ async function opeAppFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region linSenFun
+
+/**
+ * linSenFun = Link Sent Function
+ *
+ * @summary
+ * Reaches the link-sent state: opens a fresh install with the welcome tour
+ * skipped, asks for a sign-in link, and waits for the paste field. It leaves
+ * the device signed out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The address the link goes to.
+ *
+ * @returns A promise that settles once the paste field shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await linSenFun(curPagObj, 'sync@example.com') // => Promise<void>
+ * ```
+ *
+*/
+
+async function linSenFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
+
+
+	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
+
+	await linReqFun( curPagObj, emaAdrStr ); // What: Link Request Call. Why: Sending a link shows the paste form. How: This sends one and leaves the page on that state.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ) ).toBeVisible(); // What: Paste Field Wait. Why: The screen is ready once the paste field shows. How: This waits for it.
+
+
+}
+
+// #endregion linSenFun
+
+
+
+// #region resOpeFun
+
+/**
+ * resOpeFun = Reset Open Function
+ *
+ * @summary
+ * Opens the reset confirm on a signed-in device's Settings tab and waits for
+ * the cloud option it offers.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that settles once the cloud option shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await resOpeFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function resOpeFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Open Click. Why: The signed-in confirm has its cloud option. How: This opens it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="resCldBut"]' ) ).toBeVisible(); // What: Confirm Wait. Why: The screen is ready once the cloud option shows. How: This waits for it.
+
+
+}
+
+// #endregion resOpeFun
+
+
+
 // #region sigLinFun
 
 /**
@@ -449,9 +527,7 @@ const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.lo
 async function bacUplFun ( curPagObj : Page, emaAdrStr : string, staAppObj : StaAppTyp ) : Promise< void > {
 
 
-	await wriStaFun( curPagObj, staAppObj ); // What: State Load Call. Why: The device holds data to upload. How: This writes the state into its storage.
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The app boots on the written state. How: This opens it.
+	await opeWriFun( curPagObj, staAppObj ); // What: State Open Call. Why: The device holds data to upload, and the app boots on it. How: This writes the state into its storage and opens the app.
 
 	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: Only a signed-in device syncs. How: This signs it in through the emailed link.
 
@@ -535,13 +611,67 @@ const uniEmaFun = ( emaPrfStr : string ) : string => `${ emaPrfStr }-${ Date.now
 
 // #endregion uniEmaFun
 
+
+
+// #region setChoFun
+
+/**
+ * setChoFun = Set Choice Function
+ *
+ * @summary
+ * Prepares a sign-in that stops at the first-sync choice: creates a paid
+ * account whose cloud copy already exists, loads the real-data backup on the
+ * device, and opens the app, still signed out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaPrfStr - Email Prefix String: The start of the account's address.
+ *
+ * @returns A promise that resolves with the account's email address.
+ *
+ * @example
+ * ```ts
+ * await setChoFun(curPagObj, 'choice') // => the account's address
+ * ```
+ *
+*/
+
+async function setChoFun ( curPagObj : Page, emaPrfStr : string ) : Promise< string > {
+
+
+	const emaAdrStr = uniEmaFun( emaPrfStr );       // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
+	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
+
+
+	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
+
+
+		method : 'PATCH', // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
+
+		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
+
+
+	} );
+
+	await opeWriFun( curPagObj, reaFixFun() ); // What: Backup Open Call. Why: The device has data of its own. How: This writes the backup and opens the app.
+
+
+
+	return emaAdrStr; // What: Email Address Return. Why: The caller signs in with it. How: This hands it back.
+
+
+}
+
+// #endregion setChoFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, opeAppFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, linSenFun, opeAppFun, resOpeFun, setChoFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 

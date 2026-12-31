@@ -10,14 +10,14 @@ import { freSigFun   } from '../support/account.ts';       // What: Fresh Sign-I
 import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The Account screens must be usable without a mouse, as the main suite checks. How: This walks the page with the Tab key and lists each problem.
 import { linNeeFun   } from '../support/account.ts';       // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
 import { linReqFun   } from '../support/account.ts';       // What: Link Request Function. Why: The link-sent state is reached by requesting a link. How: This sends one and leaves the page showing the state.
-import { manUrlFun   } from '../support/emulator.ts';      // What: Manifest URL Function. Why: The choice's setup writes the cloud copy's manifest directly. How: This builds its REST address.
+import { linSenFun   } from '../support/account.ts';       // What: Link Sent Function. Why: The link-sent screen is checked on a fresh install. How: This reaches it.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: A flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
-import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch Function. Why: The cloud copy is written as the emulator's owner. How: This fetches with the owner token.
-import { reaFixFun   } from '../support/fixture.ts';       // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
+import { resOpeFun   } from '../support/account.ts';       // What: Reset Open Function. Why: The signed-in reset confirm is checked. How: This opens it.
 import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The Account screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
 import { selTabFun   } from '../support/app.ts';           // What: Select Tab Function. Why: The Account section is opened before a sign-in that keeps it mounted. How: This switches to a tab.
+import { setChoFun   } from '../support/account.ts';       // What: Set Choice Function. Why: The first-sync choice needs its account and data. How: This prepares both.
 import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
 import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: The signed-in screens are reached by signing in. How: This signs a device in with an emailed link.
 import { synWaiFun   } from '../support/account.ts';       // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
@@ -26,7 +26,6 @@ import { test        } from '@playwright/test';            // What: Test. Why: E
 import { uniEmaFun   } from '../support/account.ts';       // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This lists each violation by rule and target.
 import { watErrFun   } from '../support/watch.ts';         // What: Watch Errors Function. Why: A screen fails on any page error. How: This collects them.
-import { wriStaFun   } from '../support/storage.ts';       // What: Write State Function. Why: The first-sync choice starts from the backup. How: This writes it.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive one page. How: This types their page parameter.
@@ -141,61 +140,6 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 
 
-// #region setChoFun
-
-/**
- * setChoFun = Set Choice Function
- *
- * @summary
- * Prepares a sign-in that stops at the first-sync choice: creates a paid
- * account whose cloud copy already exists, loads the real-data backup on the
- * device, and opens the app, still signed out.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The device's page.
- *
- * @returns A promise that resolves with the account's email address.
- *
- * @example
- * ```ts
- * await setChoFun(curPagObj) // => 'a11y-choice@example.com'
- * ```
- *
-*/
-
-async function setChoFun ( curPagObj : Page ) : Promise< string > {
-
-
-	const emaAdrStr = uniEmaFun( 'a11y-choice' );   // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
-	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
-
-
-	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
-
-
-		method : 'PATCH', // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
-
-		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
-
-
-	} );
-
-	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: The device has data of its own. How: This writes the backup.
-
-	await curPagObj.goto( '/' ); // What: App Load. Why: The app boots on the backup. How: This opens it.
-
-
-
-	return emaAdrStr; // What: Email Address Return. Why: The caller signs in with it. How: This hands it back.
-
-
-}
-
-// #endregion setChoFun
-
-
-
 // #region opeChoFun
 
 /**
@@ -222,7 +166,7 @@ async function setChoFun ( curPagObj : Page ) : Promise< string > {
 async function opeChoFun ( curPagObj : Page ) : Promise< void > {
 
 
-	const emaAdrStr = await setChoFun( curPagObj ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
+	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
 
 
 	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
@@ -289,9 +233,7 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { b
 
 	await curPagObj.setViewportSize( { height : 900, width : 1280 } ); // What: Width Reset Call. Why: The reset row is opened at desktop width. How: This restores the width.
 
-	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Open Click. Why: The signed-in confirm has its cloud option. How: This opens it.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="resCldBut"]' ) ).toBeVisible(); // What: Confirm Wait. Why: The screen is ready once the cloud option shows. How: This waits for it.
+	await resOpeFun( curPagObj ); // What: Reset Open Call. Why: The signed-in confirm has its cloud option. How: This opens it and waits for that option.
 
 	await chePagFun( curPagObj, engNamStr ); // What: Confirm Check Call. Why: The reset confirm must pass. How: This checks it.
 
@@ -358,7 +300,7 @@ test( 'the first-sync choice announces its question when it appears', async ( { 
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
-	const emaAdrStr = await setChoFun( curPagObj ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
+	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
 
 
 	await selTabFun( curPagObj, 'settings' ); // What: Settings Open Call. Why: The Account section has to be mounted before the sign-in. How: This opens the Settings tab.
@@ -472,7 +414,7 @@ test( 'a retried first sync that stops to ask announces the question and focuses
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
-	const emaAdrStr = await setChoFun( curPagObj ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
+	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
 
 
 	await curPagObj.route( /Firestore\/Listen\//, ( rouCurObj ) => rouCurObj.abort() ); // What: Read Abort Route. Why: The first sync has to fail. How: This drops each read request.
@@ -513,11 +455,7 @@ test( 'the link-sent and link-needs-address screens pass the accessibility check
 
 	// #region Link Sent Screen
 
-	await opeAppFun( curPagObj ); // What: App Open Call. Why: The device starts as a fresh install on the welcome modal. How: This opens the app and skips the tour.
-
-	await linReqFun( curPagObj, emaAdrStr ); // What: Link Request Call. Why: Sending a link shows the paste form. How: This sends one and leaves the page on that state.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ) ).toBeVisible(); // What: Paste Field Wait. Why: The screen is ready once the paste field shows. How: This waits for it.
+	await linSenFun( curPagObj, emaAdrStr ); // What: Link Sent Call. Why: Sending a link shows the paste form. How: This reaches that state on a fresh install.
 
 	await chePagFun( curPagObj, engNamStr ); // What: Link Sent Check Call. Why: The link-sent screen must pass. How: This checks it.
 
