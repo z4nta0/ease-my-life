@@ -237,6 +237,42 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ runPhaStr, setRunPhaStr ] = React.useState( 'idle' );                   // What: Run Phase String And Setter. Why: Every part of this view's stage and action row renders differently depending on where the current run actually is. How: This starts on 'idle' and is advanced by the run, settle, send, and "Done" actions and by the tour effects. // What: Run Phase Values Note. Why: The phase drives every stage render, so its possible values are worth listing. How: It is one of 'idle', 'running', 'done', 'sent', or 'empty'.
 
 
+	// #region resPicFun
+
+	/**
+	 * resPicFun = Reset Pick Function
+	 *
+	 * @summary
+	 * Returns the stage to its pre-pick state: the run phase goes back to
+	 * 'idle' and the pick result is cleared.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * resPicFun() // => void
+	 * ```
+	 *
+	*/
+
+	const resPicFun = () => { // What: Reset Pick Function. Why: A sent pick and the "Done" button both leave the view ready for another pick. How: This writes 'idle' into the run phase and clears the result.
+
+
+		setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
+
+		setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
+
+
+	};
+
+	// #endregion resPicFun
+
+
+
 	React.useEffect( () => { // What: Tour Reset Effect. Why: Resets this view back to idle whenever the Pickers page tour's own onBacTouFun bumps touBusObj.resNonNum: a Back from its "Add to Todo List" step to "Manual Generation" needs "Pick One" showing again, not whatever real "Send to Today"/"Re-Roll"/"Done" state a completed pick left behind. How: This is guarded on truthiness (not just present in the deps array) so the unset/0 starting value doesn't also reset on every fresh mount, only a genuine bump does anything.
 
 
@@ -1035,12 +1071,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		setRunPhaStr( 'sent' ); // What: Sent Phase Call. Why: The stage and button both need to show their own "sent" confirmation state. How: This writes 'sent' into runPhaStr. // What: Confirmation Beat Note. Why: The stage swaps to an "Added to Today" checkmark and the button morphs to "Sent!", then the picker resets to idle so it's ready for the next pick. How: The setRunPhaStr( 'sent' ) call on this line drives that swap; the timeout below resets everything 1,500ms later.
 
 
-		setTimeout( () => { // What: Delayed Reset Call. Why: The confirmation must not linger forever before the view is ready for another pick. How: This resets both runPhaStr and picResObj 1,500ms later.
+		setTimeout( () => { // What: Delayed Reset Call. Why: The confirmation must not linger forever before the view is ready for another pick. How: This calls resPicFun 1,500ms later.
 
 
-			setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
-
-			setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
+			resPicFun(); // What: Reset Pick Call. Why: The stage returns to its starting state, with the previous pick no longer applying. How: This calls resPicFun.
 
 
 		}, 1500 ); // What: Sent Confirmation Delay. Why: The "Sent!" confirmation needs time to be read before the view resets. How: This holds it for 1,500ms.
@@ -1390,9 +1424,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									aftExiFun( () => { // What: Exit Call. Why: The pick clears after the exit. How: This runs aftExiFun with a reset callback.
 
 
-										setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
-
-										setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
+										resPicFun(); // What: Reset Pick Call. Why: The stage returns to its starting state, with the previous pick no longer applying. How: This calls resPicFun.
 
 
 									} );
