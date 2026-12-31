@@ -22,6 +22,7 @@ import { hidHisFun    } from '../../state/sample-history.ts'; // What: Hide Hist
 import { IcoSvgCom    } from '../../ui/icon.tsx';             // What: Icon SVG Component. Why: Several small glyphs, such as the streak flame, are needed throughout this page. How: This is rendered with a specific name and size wherever one of those glyphs is shown.
 import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that "N/A" value.
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
+import { isoMidFun    } from '../../utils/date.ts';           // What: ISO Midnight Function. Why: A saved day string becomes a local-midnight Date to step or format. How: This is called with a YYYY-MM-DD string.
 import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built by one shared helper rather than by this tab. How: This builds one entry per mode in use for the rail's entry list.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { PagHeaCom    } from '../../ui/page-header.tsx';      // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
@@ -78,7 +79,8 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 
 // #region Types
 
-type RemTotTyp = { couNum : number, namStr : string, typStr : RemKinTyp }; // What: Reminder Total Type. Why: The "Completions" and "Skipped" pivots total each reminder under its latest name and type. How: This describes one reminder's running total.
+type DayEntTyp = { donNum : number, iteArr : { donBoo : boolean, namStr : string }[], totNum : number }; // What: Day Entry Type. Why: The heatmap rolls each day up as a done count, a total, and its items. How: This describes one day of the rollup.
+type RemTotTyp = { couNum : number, namStr : string, typStr : RemKinTyp };                               // What: Reminder Total Type. Why: The "Completions" and "Skipped" pivots total each reminder under its latest name and type. How: This describes one reminder's running total.
 
 // #endregion Types
 
@@ -256,6 +258,67 @@ const TYP_MET_ARR = [ // What: Type Meta Array. Why: This defines the one-time v
 
 // #region Helpers
 
+const dirLabFun = ( dirStr : string ) : string => dirStr === 'desc' ? 'High → Low' : 'Low → High'; // What: Direction Label Function. Why: Each count list's sort toggle names its direction the same way. How: This reads "High → Low" for 'desc', else "Low → High".
+
+
+
+const empDayFun = () : DayEntTyp => ( { donNum : 0, iteArr : [], totNum : 0 } ); // What: Empty Day Function. Why: A day with nothing logged yet starts from one zeroed entry. How: This returns a fresh one each call.
+
+
+
+const forDecFun = ( valNum : number ) : string => ( Math.round( valNum * 10 ) / 10 ).toFixed( 1 ); // What: Format Decimal Function. Why: Period counts always show one forced decimal place. How: This rounds to one decimal and formats it.
+
+
+
+// #region isaCouFun
+
+/**
+ * isaCouFun = Is-A Count Function
+ *
+ * @summary
+ * Whether a reminder log or skip log row counts in Stats: its type is opted
+ * in, its task isn't hidden, and its moment falls inside the active range.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param rowCurObj - Row Current Object: The row's task ID and type.
+ * @param timValStr - Time Value String: When the row happened, as a
+ *                    timestamp string.
+ * @param enaTypArr - Enabled Type Array: The reminder types opted into
+ *                    Stats.
+ * @param hidTasSet - Hidden Task Set: The IDs of hidden tasks.
+ * @param cutIsoStr - Cutoff ISO String: The earliest date that counts, none
+ *                    for all time.
+ *
+ * @returns True while the row counts.
+ *
+ * @example
+ * ```ts
+ * isaCouFun(rowCurObj, timValStr, enaTypArr, hidTasSet, null) // => boolean
+ * ```
+ *
+*/
+
+function isaCouFun ( rowCurObj : Pick< RmlRowTyp, 'taskId' | 'type' >, timValStr : string, enaTypArr : readonly RemKinTyp[], hidTasSet : Set< string >, cutIsoStr : string | null ) : boolean {
+
+
+	if ( !enaTypArr.includes( rowCurObj.type ) ) return false; // What: Type Guard. Why: Only a row whose own type opts into Stats counts. How: This rejects any other type.
+
+
+
+	if ( hidTasSet.has( rowCurObj.taskId ) ) return false; // What: Hidden Task Guard. Why: A hidden task's own history must not surface. How: This rejects any row belonging to a hidden task.
+
+
+
+	return STA_NAM_OBJ.isaRanFun( isoDayFun( new Date( timValStr ) ), cutIsoStr ); // What: Range Return. Why: Only a row inside the active range counts. How: This tests the row's own day against cutIsoStr.
+
+
+}
+
+// #endregion isaCouFun
+
+
+
 // #region outCouFun
 
 /**
@@ -312,7 +375,7 @@ function outCouFun ( outValStr : PclOutTyp, picLogArr : PclRowTyp[], hidPicSet :
 
 
 
-		if ( cutIsoStr && rowCurObj.date < cutIsoStr ) continue; // What: Range Guard. Why: Only rows inside the active range should count. How: This skips any row dated before cutIsoStr.
+		if ( !STA_NAM_OBJ.isaRanFun( rowCurObj.date, cutIsoStr ) ) continue; // What: Range Guard. Why: Only rows inside the active range should count. How: This skips any row dated before cutIsoStr.
 
 
 
@@ -329,6 +392,10 @@ function outCouFun ( outValStr : PclOutTyp, picLogArr : PclRowTyp[], hidPicSet :
 }
 
 // #endregion outCouFun
+
+
+
+const pagCouFun = ( totIteNum : number, pagSizNum : number ) : number => Math.max( 1, Math.ceil( totIteNum / pagSizNum ) ); // What: Page Count Function. Why: A pager and its list must agree on how many pages exist. How: This divides the item count by the page size, rounding up, floored at 1 even for an empty list.
 
 
 
@@ -522,6 +589,10 @@ function segTalFun< T extends { keyStr : string }, U > ( segMetArr : readonly T[
 }
 
 // #endregion segTalFun
+
+
+
+const togDirFun = ( dirStr : string ) : string => dirStr === 'desc' ? 'asc' : 'desc'; // What: Toggle Direction Function. Why: Each sort toggle flips its list's direction the same way. How: This turns 'desc' into 'asc', and anything else into 'desc'.
 
 // #endregion Helpers
 
@@ -1093,7 +1164,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The other arrow only becomes usable after the render the press causes. How: This focuses the requested arrow once it is ready.
 
-	const pagCouNum = Math.max( 1, Math.ceil( totIteNum / pagSizNum ) ); // What: Page Count Number. Why: The arrows need to know how many pages actually exist so the last page's next arrow can disable itself. How: This divides totIteNum by pagSizNum, rounding up, floored at 1 even for an empty list.
+	const pagCouNum = pagCouFun( totIteNum, pagSizNum ); // What: Page Count Number. Why: The arrows need to know how many pages actually exist so the last page's next arrow can disable itself. How: This asks pagCouFun for it.
 
 
 
@@ -1875,7 +1946,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	// #region Reminder Availability
 
 	const remOptObj = React.useMemo( () => TAS_NAM_OBJ.norOptFun( staAppObj.reminderOpts ), [ staAppObj.reminderOpts ] );                                 // What: Reminder Options Object. Why: Which reminder types opt into Stats is a persisted setting that may be missing/partial on an older save. How: This normalizes the raw persisted reminderOpts via TAS_NAM_OBJ's own helper. It's memoized on the saved options, so it keeps one identity until they change.
-	const enaTypArr = React.useMemo( () => ( [ 'once', 'recurring' ] as const ).filter( ( typCurStr ) => remOptObj[ typCurStr ].stats ), [ remOptObj ] ); // What: Enabled Type Array. Why: Every reminder-scoped query below needs to know exactly which of the two types are opted into Stats. How: This keeps whichever of 'once'/'recurring' has its own stats flag turned on, memoized on remOptObj so the dependency arrays below see one stable array until the options change. // What: Type Assertion Note. Why: Each reminder type name indexes the reminder options. How: The two names are read as a constant tuple so each one is a real key of those options.
+	const enaTypArr = React.useMemo( () => TAS_NAM_OBJ.TAS_KIN_ARR.filter( ( typCurStr ) => remOptObj[ typCurStr ].stats ), [ remOptObj ] );         // What: Enabled Type Array. Why: Every reminder-scoped query below needs to know exactly which of the two types are opted into Stats. How: This keeps whichever of 'once'/'recurring' has its own stats flag turned on, memoized on remOptObj so the dependency arrays below see one stable array until the options change.
 	const remEnaBoo = enaTypArr.length > 0; // What: Reminder Enabled Boolean. Why: The whole Reminders scope, and its Type-row pill, should only exist once at least one reminder type opts in. How: This is true when enaTypArr isn't empty.
 
 
@@ -2011,7 +2082,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 			const actRowBoo = !rowCurObj.outcome;                                      // What: Active Row Boolean. Why: Rejected and skipped rows never count here. How: This keeps only rows with no outcome.
-			const ranMatBoo = !cutIsoStr || rowCurObj.date >= cutIsoStr;               // What: Range Match Boolean. Why: Only rows inside the active range count. How: This passes every row with no cutoff, otherwise only rows on or after it.
+			const ranMatBoo = STA_NAM_OBJ.isaRanFun( rowCurObj.date, cutIsoStr );      // What: Range Match Boolean. Why: Only rows inside the active range count. How: This passes every row with no cutoff, otherwise only rows on or after it.
 			const scoMatBoo = scoValStr === 'all' || rowCurObj.pickerId === scoValStr; // What: Scope Match Boolean. Why: A single-picker scope only counts its own rows. How: This passes every row under 'all', otherwise only the scoped picker's.
 			const visPicBoo = !hidPicSet.has( rowCurObj.pickerId );                    // What: Visible Picker Boolean. Why: A hidden picker's own history must not surface. How: This checks the row's picker against hidPicSet.
 
@@ -2053,9 +2124,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 		( staAppObj.reminderLog || [] ) // What: Reminder Log Source. Why: The chain below starts from the raw completion log. How: This falls back to an empty array for a fresh install.
-			.filter( ( rowCurObj ) => enaTypArr.includes( rowCurObj.type ) )                                      // What: Enabled Type Filter. Why: Only reminder types opted into Stats count. How: This keeps rows whose own type is in enaTypArr.
-			.filter( ( rowCurObj ) => !hidTasSet.has( rowCurObj.taskId ) )                                        // What: Hidden Task Filter. Why: A hidden task's own history must not surface. How: This drops rows whose task is in hidTasSet.
-			.filter( ( rowCurObj ) => !cutIsoStr || isoDayFun( new Date( rowCurObj.completedAt ) ) >= cutIsoStr ) // What: Range Filter. Why: Only completions inside the active range count. How: This keeps rows completed on or after cutIsoStr, or every row with no cutoff.
+			.filter( ( rowCurObj ) => isaCouFun( rowCurObj, rowCurObj.completedAt, enaTypArr, hidTasSet, cutIsoStr ) ) // What: Counted Row Filter. Why: Only rows opted into Stats, unhidden, and inside the range count. How: This keeps the rows isaCouFun passes, by completion time.
 
 
 	), [ cutIsoStr, enaTypArr, hidTasSet, staAppObj.reminderLog ] ); // What: Memo Dependency Array. Why: This filtered view only ever needs recomputing when the raw log, the enabled-types set, the range cutoff, or the hidden-task set changes. How: enaTypArr is memoized on remOptObj, so it only gets a new identity when the saved reminder options change.
@@ -2065,7 +2134,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const dayAggMap = React.useMemo( () => { // What: Day Aggregate Map Memo. Why: The heatmap, streak, and full-days count all need one shared per-day rollup, built once instead of separately per card. How: This walks either remRowArr or picRowArr (whichever scope is active) into a Map keyed by calendar day. // Per-day aggregation, one { donNum, iteArr, totNum } entry per calendar day, each iteArr entry a { donBoo, namStr } pair. A pick day counts every active pick row toward totNum and only completed ones toward donNum; a reminder day counts every completion toward both.
 
 
-		const outDayMap = new Map< string, { donNum : number, iteArr : { donBoo : boolean, namStr : string }[], totNum : number } >(); // What: Output Day Map. Why: The per-day rollup needs a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled by whichever branch below runs.
+		const outDayMap = new Map< string, DayEntTyp >(); // What: Output Day Map. Why: The per-day rollup needs a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled by whichever branch below runs.
 
 
 		if ( isaRemBoo ) { // What: Reminders Aggregation Branch. Why: A reminder completion has no "possible total" the way a pick day does, so its own day entry counts done and total identically. How: This walks remRowArr, incrementing both done and total for every completion on its own day.
@@ -2075,7 +2144,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 				const dayKeyStr = isoDayFun( new Date( rowCurObj.completedAt ) );                        // What: Day Key String. Why: The Map needs a plain calendar-day string to key each entry by. How: This converts the row's own completedAt timestamp via isoDayFun.
-				const dayEntObj = outDayMap.get( dayKeyStr ) || { donNum : 0, iteArr : [], totNum : 0 }; // What: Day Entry Object. Why: A day's own entry might already exist from an earlier completion the same day. How: This looks it up, or starts a fresh zeroed entry.
+				const dayEntObj = outDayMap.get( dayKeyStr ) || empDayFun(); // What: Day Entry Object. Why: A day's own entry might already exist from an earlier completion the same day. How: This looks it up, or starts a fresh zeroed entry.
 
 
 				dayEntObj.donNum++; // What: Done Increment. Why: Every reminder completion counts as done. How: This increments donNum.
@@ -2105,7 +2174,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			for ( const rowCurObj of picRowArr ) { // What: Pick Row Aggregation Loop. Why: Every logged pick needs folding into its own calendar day's entry. How: This looks up (or lazily creates) that day's entry, then increments it and appends the item's own name/done state.
 
 
-				const dayEntObj = outDayMap.get( rowCurObj.date ) || { donNum : 0, iteArr : [], totNum : 0 }; // What: Day Entry Object. Why: A day's own entry might already exist from an earlier pick the same day. How: This looks it up, or starts a fresh zeroed entry.
+				const dayEntObj = outDayMap.get( rowCurObj.date ) || empDayFun(); // What: Day Entry Object. Why: A day's own entry might already exist from an earlier pick the same day. How: This looks it up, or starts a fresh zeroed entry.
 
 
 				dayEntObj.totNum++; // What: Total Increment. Why: Every active pick row counts toward the day's total. How: This increments totNum.
@@ -2284,7 +2353,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		// #region Day Fill
 
-		const staDatObj = new Date( staIsoStr + 'T00:00:00' ); // What: Start Date Object. Why: The fill loop below needs a real Date to step forward one day at a time from. How: This parses staIsoStr at local midnight.
+		const staDatObj = isoMidFun( staIsoStr ); // What: Start Date Object. Why: The fill loop below needs a real Date to step forward one day at a time from. How: This parses staIsoStr at local midnight.
 		const outDayArr = [];                                  // What: Output Day Array. Why: The finished grid needs building up one day at a time between the bounds computed above. How: This starts empty and is filled by the loop below.
 
 
@@ -2299,7 +2368,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 				datStr : dayKeyStr, // What: Date String. Why: The cell's own date field must name its day. How: This is dayKeyStr, the day's ISO string.
 
-				...( dayAggMap.get( dayKeyStr ) || { donNum : 0, iteArr : [], totNum : 0 } ) // What: Day Aggregate Spread. Why: The cell needs whatever aggregate data exists for its day, or a zeroed placeholder when nothing was logged. How: This spreads either the real aggregate entry or a zeroed default.
+				...( dayAggMap.get( dayKeyStr ) || empDayFun() ) // What: Day Aggregate Spread. Why: The cell needs whatever aggregate data exists for its day, or a zeroed placeholder when nothing was logged. How: This spreads either the real aggregate entry or a zeroed default.
 
 
 			});
@@ -2535,7 +2604,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-			if ( cutIsoStr && rowCurObj.date < cutIsoStr ) continue; // What: Range Guard. Why: Only rows inside the active range are relevant here. How: This skips any row dated before cutIsoStr.
+			if ( !STA_NAM_OBJ.isaRanFun( rowCurObj.date, cutIsoStr ) ) continue; // What: Range Guard. Why: Only rows inside the active range are relevant here. How: This skips any row dated before cutIsoStr.
 
 
 
@@ -2739,7 +2808,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		return { // What: Cadence Return. Why: A cadenced picker's own value column always shows one forced decimal place, with a matching singular/plural unit word. How: This rounds perValNum to one decimal and asks CAD_NAM_OBJ.uniWorFun for the matching word.
 
 
-			numStr : ( Math.round( perValNum * 10 ) / 10 ).toFixed( 1 ), // What: Number String. Why: A cadenced value always shows one forced decimal place. How: This rounds perValNum to one decimal and formats it.
+			numStr : forDecFun( perValNum ), // What: Number String. Why: A cadenced value always shows one forced decimal place. How: This formats perValNum through forDecFun.
 			worStr : CAD_NAM_OBJ.uniWorFun( staCadStr, perValNum )       // What: Word String. Why: The value needs a matching singular or plural period word. How: This asks CAD_NAM_OBJ.uniWorFun for it.
 
 
@@ -2762,7 +2831,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-			if ( isaCadBoo ) return `${ ( Math.round( dayCouNum * 10 ) / 10 ).toFixed( 1 ) } ${ CAD_NAM_OBJ.uniWorFun( staCadStr, dayCouNum ) }`; // What: Eligible Cadenced Case. Why: A cadenced picker's own eligible reading is already a period count. How: This phrases it with one decimal and the matching period word.
+			if ( isaCadBoo ) return `${ forDecFun( dayCouNum ) } ${ CAD_NAM_OBJ.uniWorFun( staCadStr, dayCouNum ) }`; // What: Eligible Cadenced Case. Why: A cadenced picker's own eligible reading is already a period count. How: This phrases it with one decimal and the matching period word.
 
 
 
@@ -2784,7 +2853,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-			return `${ ( Math.round( perValNum * 10 ) / 10 ).toFixed( 1 ) } ${ CAD_NAM_OBJ.uniWorFun( staCadStr, perValNum ) }`; // What: Calendar Cadenced Return. Why: This is the phrased period-count reading. How: This formats perValNum with one decimal and the matching period word.
+			return `${ forDecFun( perValNum ) } ${ CAD_NAM_OBJ.uniWorFun( staCadStr, perValNum ) }`; // What: Calendar Cadenced Return. Why: This is the phrased period-count reading. How: This formats perValNum with one decimal and the matching period word.
 
 
 		}
@@ -2973,18 +3042,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		const remTotMap = new Map(); // What: Reminder Total Map. Why: Every skip needs filing under its own reminder before the totals can be sorted. How: This starts empty and is filled by the loop below.
 
 
-		for ( const rowCurObj of ( staAppObj.reminderSkipLog || [] ) ) { // What: Skip Grouping Loop. Why: Every logged skip contributes one to its own reminder's running total, subject to the same type/hidden/range rules as remRowArr. How: This filters non-matching rows, then tallies each remaining row through remTalFun.
+		for ( const rowCurObj of ( staAppObj.reminderSkipLog || [] ) ) { // What: Skip Grouping Loop. Why: Every logged skip contributes one to its own reminder's running total, subject to the same type/hidden/range rules as remRowArr. How: This skips non-matching rows through isaCouFun, then tallies each remaining row through remTalFun.
 
 
-			if ( !enaTypArr.includes( rowCurObj.type ) ) continue; // What: Type Guard. Why: Only a skip whose own type opts into Stats should count. How: This skips any row whose type isn't in enaTypArr.
-
-
-
-			if ( hidTasSet.has( rowCurObj.taskId ) ) continue; // What: Hidden Task Guard. Why: A hidden task's own history must not surface in this count. How: This skips any row belonging to a hidden task.
-
-
-
-			if ( cutIsoStr && isoDayFun( new Date( rowCurObj.skippedAt ) ) < cutIsoStr ) continue; // What: Range Guard. Why: Only a skip inside the active range should count. How: This skips any row whose own skippedAt converts to a day before cutIsoStr.
+			if ( !isaCouFun( rowCurObj, rowCurObj.skippedAt, enaTypArr, hidTasSet, cutIsoStr ) ) continue; // What: Counted Row Guard. Why: Only a skip opted into Stats, unhidden, and inside the range counts. How: This skips any row isaCouFun rejects, by skip time.
 
 
 
@@ -3016,7 +3077,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	const remBreArr = remMetStr === 'skipped' ? remSkiArr : remMetStr === 'completions' ? remDonArr : remLatArr; // What: Reminder Breakdown Array. Why: The card's own rendered list depends on which of the three metric pivots is active. How: This selects remSkiArr/remDonArr/remLatArr by remMetStr.
-	const remPagNum = Math.max( 1, Math.ceil( remBreArr.length / REM_SIZ_NUM ) );                                // What: Reminder Page Number. Why: remSafNum needs the total page count to clamp the current page. How: This divides remBreArr's own length by REM_SIZ_NUM, rounding up, floored at 1.
+	const remPagNum = pagCouFun( remBreArr.length, REM_SIZ_NUM );                                                  // What: Reminder Page Number. Why: remSafNum needs the total page count to clamp the current page. How: This asks pagCouFun for remBreArr's own length at REM_SIZ_NUM rows a page.
 	const remSafNum = Math.min( remIndNum, remPagNum - 1 );                                                      // What: Reminder Safe Number. Why: remIndNum can go stale if the underlying list shrinks (e.g. switching metric pivots), landing past the new last page. How: This clamps remIndNum down to the highest valid page index.
 	const remIteArr = remBreArr.slice( remSafNum * REM_SIZ_NUM, ( remSafNum + 1 ) * REM_SIZ_NUM );               // What: Reminder Item Array. Why: Only the current page's own slice of remBreArr should actually render. How: This slices remBreArr from the safe page's own start to its own end.
 
@@ -3355,7 +3416,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ isaConBoo && ( () => { // What: Conditionals Body Visibility Check. Why: This entire block only renders while the Conditionals scope is active. How: This IIFE computes one small local formatter once, then returns the headline cards and breakdown list together.
 
 
-						const conDayFun = ( datIsoStr : string ) => new Date( datIsoStr + 'T00:00:00' ).toLocaleDateString( undefined, { day : 'numeric', month : 'short' } ); // What: Conditional Day Function. Why: Both the headline "last fired" card and the breakdown's own "Last Fired" column need the same short date label. How: This formats an ISO date string as a locale "month day" label.
+						const conDayFun = ( datIsoStr : string ) => isoMidFun( datIsoStr ).toLocaleDateString( undefined, { day : 'numeric', month : 'short' } ); // What: Conditional Day Function. Why: Both the headline "last fired" card and the breakdown's own "Last Fired" column need the same short date label. How: This formats an ISO date string as a locale "month day" label.
 
 
 
@@ -3413,9 +3474,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									<RanHeaCom
 										kicTexStr='Conditionals breakdown'
 										ranDirStr={ conSorStr }
-										sorLabStr={ conSorStr === 'desc' ? 'High → Low' : 'Low → High' } // What: Sort Label String. Why: The toggle names the current direction in words. How: This is "High → Low" while conSorStr is 'desc' and "Low → High" otherwise.
+										sorLabStr={ dirLabFun( conSorStr ) } // What: Sort Label String. Why: The toggle names the current direction in words. How: This asks dirLabFun for conSorStr's label.
 
-										onTogSorFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+										onTogSorFun={ () => setConSorStr( togDirFun ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This flips it through togDirFun.
 									/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -3855,9 +3916,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<RanHeaCom
 									kicTexStr='Reminders breakdown'
 									ranDirStr={ remSorStr }
-									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' ) } // What: Sort Label String. Why: The toggle names the current direction in words, dated for the "Recent" metric. How: This reads "Newest → Oldest" or "Oldest → Newest" for "Recent", and "High → Low" or "Low → High" for the others, by remSorStr.
+									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : dirLabFun( remSorStr ) } // What: Sort Label String. Why: The toggle names the current direction in words, dated for the "Recent" metric. How: This reads "Newest → Oldest" or "Oldest → Newest" for "Recent", and dirLabFun's label for the others, by remSorStr.
 
-									onTogSorFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+									onTogSorFun={ () => setRemSorStr( togDirFun ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This flips it through togDirFun.
 								/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -4081,9 +4142,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<RanHeaCom
 								kicTexStr='Pick breakdown'
 								ranDirStr={ sorDirStr }
-								sorLabStr={ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' } // What: Sort Label String. Why: The toggle names the current direction in words. How: This is "High → Low" while sorDirStr is 'desc' and "Low → High" otherwise.
+								sorLabStr={ dirLabFun( sorDirStr ) } // What: Sort Label String. Why: The toggle names the current direction in words. How: This asks dirLabFun for sorDirStr's label.
 
-								onTogSorFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+								onTogSorFun={ () => setSorDirStr( togDirFun ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This flips it through togDirFun.
 							/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 

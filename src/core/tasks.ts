@@ -20,6 +20,7 @@ import { wkdDayFun   } from '../utils/date.ts';      // What: Weekend Day Functi
 
 import type { HolStaTyp } from './data-model.ts'; // What: Holiday State Type. Why: Holiday exclusions read the saved holiday settings. How: This types every holStaObj parameter.
 import type { RemClaTyp } from './data-model.ts'; // What: Reminder Class Type. Why: optForFun hands back one class's switches. How: This types its return.
+import type { RemKinTyp } from './data-model.ts'; // What: Reminder Kind Type. Why: The kind list holds the two reminder classes. How: This types TAS_KIN_ARR.
 import type { RemOptTyp } from './data-model.ts'; // What: Reminder Options Type. Why: Exclusions read the saved per-class switches. How: This types every remOptObj parameter.
 import type { TasRcdTyp } from './data-model.ts'; // What: Task Record Type. Why: The reminder functions here read saved reminders. How: This types each task parameter and the defaulted record.
 
@@ -73,6 +74,7 @@ import type { TasRcdTyp } from './data-model.ts'; // What: Task Record Type. Why
  *
  * Sections:
  *  - Types
+ *  - Constants
  *  - Helpers
  *  - Exports
  *
@@ -100,6 +102,14 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
 };
 
 // #endregion Types
+
+
+
+// #region Constants
+
+const TAS_KIN_ARR : readonly RemKinTyp[] = [ 'once', 'recurring' ]; // What: Task Kind Array. Why: The one-time and recurring reminder classes are walked together wherever both are read. How: This lists the two kinds in the order the screens show them.
+
+// #endregion Constants
 
 
 
@@ -1408,22 +1418,23 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import this one namespace object rather than several individual named exports. How: This maps each of this file's public functions onto an external property name matching its internal name exactly, so each external name reads the same as its internal one.
 
 
-	curIsoFun : curIsoFun, // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
-	defOptFun : defOptFun, // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
-	defTasFun : defTasFun, // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.
-	dueTodFun : dueTodFun, // What: Due Today Function. Why: Callers need the due, non-hidden, sorted task list by this exact name. How: This exports dueTodFun under its own matching name.
-	isaDonFun : isaDonFun, // What: Is-A Done Function. Why: Callers check whether a task's own occurrence is already completed by this exact name. How: This exports isaDonFun under its own matching name.
-	isaDueFun : isaDueFun, // What: Is-A Due Function. Why: Callers check whether a task is due on a given date by this exact name. How: This exports isaDueFun under its own matching name.
-	isaFulFun : isaFulFun, // What: Is-A Full Function. Why: A one-time task counts as finished once it has been completed, on whichever day. How: This exports isaFulFun under its own matching name.
-	isaReuFun : isaReuFun, // What: Is-A Recurring Function. Why: Callers check whether a task belongs to the recurring (vs one-time) options class by this exact name. How: This exports isaReuFun under its own matching name.
-	isaStaFun : isaStaFun, // What: Is-A Stale Function. Why: Callers drop a previous-day completed one-time task by this exact name. How: This exports isaStaFun under its own matching name.
-	nexEliFun : nexEliFun, // What: Next Eligible Function. Why: Callers need a task's own next eligible occurrence by this exact name. How: This exports nexEliFun under its own matching name.
-	norOptFun : norOptFun, // What: Normalize Options Function. Why: Callers need a fully-shaped options object by this exact name. How: This exports norOptFun under its own matching name.
-	optForFun : optForFun, // What: Options For Function. Why: Callers need a specific task's own governing options object by this exact name. How: This exports optForFun under its own matching name.
-	sumTasFun : sumTasFun, // What: Summary Task Function. Why: Callers need a task's own human-readable schedule summary by this exact name. How: This exports sumTasFun under its own matching name.
-	tasKinFun : tasKinFun, // What: Task Kind Function. Why: Callers need the kind label a reminder log records by this exact name. How: This exports tasKinFun under its own matching name.
-	todVisFun : todVisFun, // What: Today Visibility Function. Why: Callers need the full visible/cause/next advisory for a single task by this exact name. How: This exports todVisFun under its own matching name.
-	visTodFun : visTodFun  // What: Visible Today Function. Why: Callers need the actually-visible-on-Today task list by this exact name. How: This exports visTodFun under its own matching name.
+	curIsoFun   : curIsoFun,   // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
+	defOptFun   : defOptFun,   // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
+	defTasFun   : defTasFun,   // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.
+	dueTodFun   : dueTodFun,   // What: Due Today Function. Why: Callers need the due, non-hidden, sorted task list by this exact name. How: This exports dueTodFun under its own matching name.
+	isaDonFun   : isaDonFun,   // What: Is-A Done Function. Why: Callers check whether a task's own occurrence is already completed by this exact name. How: This exports isaDonFun under its own matching name.
+	isaDueFun   : isaDueFun,   // What: Is-A Due Function. Why: Callers check whether a task is due on a given date by this exact name. How: This exports isaDueFun under its own matching name.
+	isaFulFun   : isaFulFun,   // What: Is-A Full Function. Why: A one-time task counts as finished once it has been completed, on whichever day. How: This exports isaFulFun under its own matching name.
+	isaReuFun   : isaReuFun,   // What: Is-A Recurring Function. Why: Callers check whether a task belongs to the recurring (vs one-time) options class by this exact name. How: This exports isaReuFun under its own matching name.
+	isaStaFun   : isaStaFun,   // What: Is-A Stale Function. Why: Callers drop a previous-day completed one-time task by this exact name. How: This exports isaStaFun under its own matching name.
+	nexEliFun   : nexEliFun,   // What: Next Eligible Function. Why: Callers need a task's own next eligible occurrence by this exact name. How: This exports nexEliFun under its own matching name.
+	norOptFun   : norOptFun,   // What: Normalize Options Function. Why: Callers need a fully-shaped options object by this exact name. How: This exports norOptFun under its own matching name.
+	optForFun   : optForFun,   // What: Options For Function. Why: Callers need a specific task's own governing options object by this exact name. How: This exports optForFun under its own matching name.
+	sumTasFun   : sumTasFun,   // What: Summary Task Function. Why: Callers need a task's own human-readable schedule summary by this exact name. How: This exports sumTasFun under its own matching name.
+	TAS_KIN_ARR : TAS_KIN_ARR, // What: Task Kind Array. Why: Callers walk both reminder classes by this exact name. How: This exports TAS_KIN_ARR under its own matching name.
+	tasKinFun   : tasKinFun,   // What: Task Kind Function. Why: Callers need the kind label a reminder log records by this exact name. How: This exports tasKinFun under its own matching name.
+	todVisFun   : todVisFun,   // What: Today Visibility Function. Why: Callers need the full visible/cause/next advisory for a single task by this exact name. How: This exports todVisFun under its own matching name.
+	visTodFun   : visTodFun    // What: Visible Today Function. Why: Callers need the actually-visible-on-Today task list by this exact name. How: This exports visTodFun under its own matching name.
 
 
 };

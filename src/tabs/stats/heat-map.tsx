@@ -8,6 +8,7 @@ import React     from 'react';                 // What: React. Why: The heatmap'
 
 
 import { CarSurCom    } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The heatmap card shares the same card chrome as every other stat card. How: This wraps the whole heatmap card.
+import { isoMidFun    } from '../../utils/date.ts';       // What: ISO Midnight Function. Why: A saved day string becomes a local-midnight Date for its header. How: This is called with the selected day's string.
 import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A year arrow that disables itself must hand focus on. How: This is called once in HeaMapCom.
 
 // #endregion Imports
@@ -419,7 +420,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 
 
-						const selDatObj = new Date( selDayObj.datStr + 'T00:00:00' );                                                         // What: Selected Date Object. Why: The detail panel's own header needs a real Date to format a label from. How: This parses selDayObj.datStr at local midnight.
+						const selDatObj = isoMidFun( selDayObj.datStr );                                                                      // What: Selected Date Object. Why: The detail panel's own header needs a real Date to format a label from. How: This parses selDayObj.datStr at local midnight.
 						const selLabStr = selDatObj.toLocaleDateString( undefined, { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Selected Label String. Why: The detail panel's own header needs a short, readable date label. How: This formats selDatObj as a short weekday, month, and day in the visitor's locale.
 
 

@@ -49,6 +49,148 @@ type VacCheTyp = { inaDayFun : ( iteIdeStr : string, dayIsoStr : string ) => boo
 
 type ConStaTyp = { actBoo? : boolean, delBoo : boolean, firArr : string[], firNum : number, ideStr : string, intNum : number | null, lasStr : string | null, maxNum? : number, minNum? : number, modStr : string, namStr : string, oddNum? : number, ratNum : number | null, totNum : number }; // What: Conditional Stats Type. Why: Each conditional's summary row carries its totals, fire dates, and rate, and a deleted one lacks the settings only a live one has. How: This describes one row conStaFun returns, with the live-only fields optional.
 
+// #region freGapFun
+
+/**
+ * freGapFun = Frequency Gap Function
+ *
+ * @summary
+ * Works out, for each item of a single picker, the average gap between its own
+ * consecutive pick days, both in calendar days and in days the item was
+ * eligible (not inactive). It returns an empty map for any scope but a single
+ * non-ease-down picker.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param isaPicBoo - Is-A Picker Boolean: Whether a single real picker is the
+ *                    scope.
+ * @param easDowBoo - Ease Down Boolean: Whether that picker is ease-down.
+ * @param picRowArr - Pick Row Array: The active pick rows in scope.
+ * @param actDatArr - Active Date Array: Every distinct date with a pick.
+ * @param vacCheObj - Vacation Check Object: The inactive-day replay for each
+ *                    item.
+ *
+ * @returns A map of item ID to its gaps and pick-day count.
+ * @see {@link outGapMap}
+ *
+ * @example
+ * ```ts
+ * freGapFun(isaPicBoo, easDowBoo, picRowArr, ...) // => gap map
+ * ```
+ *
+*/
+
+function freGapFun ( isaPicBoo : boolean, easDowBoo : boolean, picRowArr : PclRowTyp[], actDatArr : string[], vacCheObj : VacCheTyp ) : Map< string, FreGapTyp > {
+
+
+	const outGapMap = new Map(); // What: Output Gap Map. Why: The per-item gap results need a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled below.
+
+
+
+	if ( !isaPicBoo || easDowBoo ) return outGapMap; // What: Scope Guard. Why: "Frequency" only applies to a single-picker, non-ease-down scope; an ease-down picker uses "Spent" instead. How: This returns the still-empty map otherwise.
+
+
+
+	const iteDatMap = new Map(); // What: Item Date Map. Why: Each item's own pick dates need grouping before gaps between them can be measured. How: This starts empty and is filled by the loop below.
+
+
+	for ( const rowCurObj of picRowArr ) { // What: Date Grouping Loop. Why: Every logged pick contributes one date to its own item's set. How: This adds rowCurObj's own date to that item's own Set, lazily creating it on first use.
+
+
+		if ( !iteDatMap.has( rowCurObj.itemId ) ) iteDatMap.set( rowCurObj.itemId, new Set() ); // What: Lazy Set Guard. Why: An item's own date set must exist before a date can be added to it. How: This seeds an empty Set the first time an item's ID is seen.
+
+
+
+		iteDatMap.get( rowCurObj.itemId ).add( rowCurObj.date ); // What: Date Add. Why: This is the actual filing of the date under its own item. How: This adds rowCurObj.date to that item's own Set.
+
+
+	}
+
+
+
+	for ( const [ iteIdeStr, iteDatSet ] of iteDatMap ) { // What: Per-Item Gap Loop. Why: Every item with at least one pick date needs its own average-gap computation in both units. How: This sorts the item's own dates, builds an eligible-day index, then averages consecutive gaps.
+
+
+		const sorDatArr = [ ...iteDatSet ].sort();                                                           // What: Sorted Date Array. Why: Consecutive-gap math requires the item's own pick dates in chronological order. How: This spreads and sorts the item's own date Set.
+		const eliDatArr = actDatArr.filter( ( dayIsoStr ) => !vacCheObj.inaDayFun( iteIdeStr, dayIsoStr ) ); // What: Eligible Date Array. Why: The eligible-day index must exclude any day this specific item was inactive, even if the picker itself ran that day. How: This filters actDatArr down to days vacCheObj.inaDayFun reports as active for this item.
+		const eliIndMap = new Map( eliDatArr.map( ( dayIsoStr, indCurNum ) => [ dayIsoStr, indCurNum ] ) );  // What: Eligible Index Map. Why: Converting a calendar date into its own eligible-day position requires a fast lookup. How: This maps each eligible date to its own position in eliDatArr.
+
+		let gapEliNum = null; // What: Gap Eligible Number. Why: The eligible-unit average defaults to "no data" until at least two pick dates exist. How: This starts null and is overwritten below when there's enough data.
+		let gapCalNum = null; // What: Gap Calendar Number. Why: The calendar-unit average defaults to "no data" until at least two pick dates exist. How: This starts null and is overwritten below when there's enough data.
+
+
+		if ( sorDatArr.length >= 2 ) { // What: Enough Data Check. Why: An average gap needs at least two pick dates to measure a gap between. How: This computes both sums only when there are at least two dates.
+
+
+			let eliSumNum = 0; // What: Eligible Sum Number. Why: The loop below needs a running eligible-unit total before it can be averaged. How: This starts at zero and is added to below.
+			let calSumNum = 0; // What: Calendar Sum Number. Why: The loop below needs a running calendar-unit total before it can be averaged. How: This starts at zero and is added to below.
+
+
+			for ( let indCurNum = 1; indCurNum < sorDatArr.length; indCurNum++ ) { // What: Consecutive Gap Loop. Why: Every consecutive pair of pick dates contributes one gap in each unit. How: This adds the eligible-index difference and the calendar-day difference for each pair.
+
+
+				eliSumNum += ( eliIndMap.get( sorDatArr[ indCurNum ] ) ?? 0 ) - ( eliIndMap.get( sorDatArr[ indCurNum - 1 ] ) ?? 0 ); // What: Eligible Gap Add. Why: This is the actual eligible-day distance between one pick and the next. How: This subtracts the earlier date's own eligible index from the later one's.
+				calSumNum += Math.round( dayGapFun( new Date( sorDatArr[ indCurNum ] ), new Date( sorDatArr[ indCurNum - 1 ] ) ) );   // What: Calendar Gap Add. Why: This is the actual wall-clock day distance between one pick and the next. How: This adds the rounded days between the two dates.
+
+
+			}
+
+
+
+			gapEliNum = eliSumNum / ( sorDatArr.length - 1 ); // What: Average Eligible Gap Assignment. Why: The finished eligible-unit average needs storing for the metric to read. How: This divides the summed eligible gaps by the number of gaps measured.
+			gapCalNum = calSumNum / ( sorDatArr.length - 1 ); // What: Average Calendar Gap Assignment. Why: The finished calendar-unit average needs storing for the metric to read. How: This divides the summed calendar gaps by the number of gaps measured.
+
+
+		}
+
+
+
+		outGapMap.set( iteIdeStr, { calNum : gapCalNum, couNum : sorDatArr.length, eliNum : gapEliNum } ); // What: Item Gap Store. Why: The "Frequency" metric needs both averages plus the item's distinct pick-day count. How: This sets the finished per-item result under its own iteIdeStr key.
+
+
+	}
+
+
+
+	return outGapMap; // What: Frequency Gap Return. Why: This is the finished per-item gap map the "Frequency" metric reads from. How: This returns the map built above.
+
+
+}
+
+// #endregion freGapFun
+
+
+
+// #region isaRanFun
+
+/**
+ * isaRanFun = Is-A Range Function
+ *
+ * @summary
+ * Whether a day counts inside the active range: every day with no cutoff,
+ * otherwise a day on or after the cutoff.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dayIsoStr - Day ISO String: The day being checked.
+ * @param cutIsoStr - Cutoff ISO String: The earliest date that counts, none
+ *                    for all time.
+ *
+ * @returns True while the day is in range.
+ *
+ * @example
+ * ```ts
+ * isaRanFun(dayIsoStr, cutIsoStr) // => boolean
+ * ```
+ *
+*/
+
+const isaRanFun = ( dayIsoStr : string, cutIsoStr : string | null ) : boolean => !cutIsoStr || dayIsoStr >= cutIsoStr; // What: Is-A Range Function. Why: Every range-filtered figure on the tab has to agree on which days count. How: This passes every day with no cutoff, else a day on or after it.
+
+// #endregion isaRanFun
+
+
+
 // #region conStaFun
 
 /**
@@ -85,7 +227,7 @@ function conStaFun ( conDefArr : ConRcdTyp[], conLogArr : CdlRowTyp[], cutIsoStr
 
 	// #region Accumulator Build
 
-	const ranRowArr = conLogArr.filter( ( rowCurObj ) => !cutIsoStr || rowCurObj.date >= cutIsoStr ); // What: Ranged Row Array. Why: Only trigger evaluations inside the active range should count toward the summarized stats. How: This keeps every log row whose own date is on or after cutIsoStr, or every row at all when there's no cutoff.
+	const ranRowArr = conLogArr.filter( ( rowCurObj ) => isaRanFun( rowCurObj.date, cutIsoStr ) ); // What: Ranged Row Array. Why: Only trigger evaluations inside the active range should count toward the summarized stats. How: This keeps every log row whose own date is on or after cutIsoStr, or every row at all when there's no cutoff.
 	const conAccMap = new Map();                                                                      // What: Conditional Accumulator Map. Why: Both live and deleted conditionals need one shared accumulator, keyed by ID, to build up their own totals into. How: This starts empty and is populated by the two loops below.
 
 
@@ -228,118 +370,6 @@ function conStaFun ( conDefArr : ConRcdTyp[], conLogArr : CdlRowTyp[], cutIsoStr
 
 
 type FreGapTyp = { calNum : number | null, couNum : number, eliNum : number | null }; // What: Frequency Gap Type. Why: An item's average pick gap is kept in two units beside its distinct pick-day count. How: This describes one entry freGapFun returns, with each average null until two pick days exist.
-
-// #region freGapFun
-
-/**
- * freGapFun = Frequency Gap Function
- *
- * @summary
- * Works out, for each item of a single picker, the average gap between its own
- * consecutive pick days, both in calendar days and in days the item was
- * eligible (not inactive). It returns an empty map for any scope but a single
- * non-ease-down picker.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param isaPicBoo - Is-A Picker Boolean: Whether a single real picker is the
- *                    scope.
- * @param easDowBoo - Ease Down Boolean: Whether that picker is ease-down.
- * @param picRowArr - Pick Row Array: The active pick rows in scope.
- * @param actDatArr - Active Date Array: Every distinct date with a pick.
- * @param vacCheObj - Vacation Check Object: The inactive-day replay for each
- *                    item.
- *
- * @returns A map of item ID to its gaps and pick-day count.
- * @see {@link outGapMap}
- *
- * @example
- * ```ts
- * freGapFun(isaPicBoo, easDowBoo, picRowArr, ...) // => gap map
- * ```
- *
-*/
-
-function freGapFun ( isaPicBoo : boolean, easDowBoo : boolean, picRowArr : PclRowTyp[], actDatArr : string[], vacCheObj : VacCheTyp ) : Map< string, FreGapTyp > {
-
-
-	const outGapMap = new Map(); // What: Output Gap Map. Why: The per-item gap results need a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled below.
-
-
-
-	if ( !isaPicBoo || easDowBoo ) return outGapMap; // What: Scope Guard. Why: "Frequency" only applies to a single-picker, non-ease-down scope; an ease-down picker uses "Spent" instead. How: This returns the still-empty map otherwise.
-
-
-
-	const iteDatMap = new Map(); // What: Item Date Map. Why: Each item's own pick dates need grouping before gaps between them can be measured. How: This starts empty and is filled by the loop below.
-
-
-	for ( const rowCurObj of picRowArr ) { // What: Date Grouping Loop. Why: Every logged pick contributes one date to its own item's set. How: This adds rowCurObj's own date to that item's own Set, lazily creating it on first use.
-
-
-		if ( !iteDatMap.has( rowCurObj.itemId ) ) iteDatMap.set( rowCurObj.itemId, new Set() ); // What: Lazy Set Guard. Why: An item's own date set must exist before a date can be added to it. How: This seeds an empty Set the first time an item's ID is seen.
-
-
-
-		iteDatMap.get( rowCurObj.itemId ).add( rowCurObj.date ); // What: Date Add. Why: This is the actual filing of the date under its own item. How: This adds rowCurObj.date to that item's own Set.
-
-
-	}
-
-
-
-	for ( const [ iteIdeStr, iteDatSet ] of iteDatMap ) { // What: Per-Item Gap Loop. Why: Every item with at least one pick date needs its own average-gap computation in both units. How: This sorts the item's own dates, builds an eligible-day index, then averages consecutive gaps.
-
-
-		const sorDatArr = [ ...iteDatSet ].sort();                                                           // What: Sorted Date Array. Why: Consecutive-gap math requires the item's own pick dates in chronological order. How: This spreads and sorts the item's own date Set.
-		const eliDatArr = actDatArr.filter( ( dayIsoStr ) => !vacCheObj.inaDayFun( iteIdeStr, dayIsoStr ) ); // What: Eligible Date Array. Why: The eligible-day index must exclude any day this specific item was inactive, even if the picker itself ran that day. How: This filters actDatArr down to days vacCheObj.inaDayFun reports as active for this item.
-		const eliIndMap = new Map( eliDatArr.map( ( dayIsoStr, indCurNum ) => [ dayIsoStr, indCurNum ] ) );  // What: Eligible Index Map. Why: Converting a calendar date into its own eligible-day position requires a fast lookup. How: This maps each eligible date to its own position in eliDatArr.
-
-		let gapEliNum = null; // What: Gap Eligible Number. Why: The eligible-unit average defaults to "no data" until at least two pick dates exist. How: This starts null and is overwritten below when there's enough data.
-		let gapCalNum = null; // What: Gap Calendar Number. Why: The calendar-unit average defaults to "no data" until at least two pick dates exist. How: This starts null and is overwritten below when there's enough data.
-
-
-		if ( sorDatArr.length >= 2 ) { // What: Enough Data Check. Why: An average gap needs at least two pick dates to measure a gap between. How: This computes both sums only when there are at least two dates.
-
-
-			let eliSumNum = 0; // What: Eligible Sum Number. Why: The loop below needs a running eligible-unit total before it can be averaged. How: This starts at zero and is added to below.
-			let calSumNum = 0; // What: Calendar Sum Number. Why: The loop below needs a running calendar-unit total before it can be averaged. How: This starts at zero and is added to below.
-
-
-			for ( let indCurNum = 1; indCurNum < sorDatArr.length; indCurNum++ ) { // What: Consecutive Gap Loop. Why: Every consecutive pair of pick dates contributes one gap in each unit. How: This adds the eligible-index difference and the calendar-day difference for each pair.
-
-
-				eliSumNum += ( eliIndMap.get( sorDatArr[ indCurNum ] ) ?? 0 ) - ( eliIndMap.get( sorDatArr[ indCurNum - 1 ] ) ?? 0 ); // What: Eligible Gap Add. Why: This is the actual eligible-day distance between one pick and the next. How: This subtracts the earlier date's own eligible index from the later one's.
-				calSumNum += Math.round( dayGapFun( new Date( sorDatArr[ indCurNum ] ), new Date( sorDatArr[ indCurNum - 1 ] ) ) );   // What: Calendar Gap Add. Why: This is the actual wall-clock day distance between one pick and the next. How: This adds the rounded days between the two dates.
-
-
-			}
-
-
-
-			gapEliNum = eliSumNum / ( sorDatArr.length - 1 ); // What: Average Eligible Gap Assignment. Why: The finished eligible-unit average needs storing for the metric to read. How: This divides the summed eligible gaps by the number of gaps measured.
-			gapCalNum = calSumNum / ( sorDatArr.length - 1 ); // What: Average Calendar Gap Assignment. Why: The finished calendar-unit average needs storing for the metric to read. How: This divides the summed calendar gaps by the number of gaps measured.
-
-
-		}
-
-
-
-		outGapMap.set( iteIdeStr, { calNum : gapCalNum, couNum : sorDatArr.length, eliNum : gapEliNum } ); // What: Item Gap Store. Why: The "Frequency" metric needs both averages plus the item's distinct pick-day count. How: This sets the finished per-item result under its own iteIdeStr key.
-
-
-	}
-
-
-
-	return outGapMap; // What: Frequency Gap Return. Why: This is the finished per-item gap map the "Frequency" metric reads from. How: This returns the map built above.
-
-
-}
-
-// #endregion freGapFun
-
-
 
 type SpeGapTyp = { calNum : number, eliNum : number }; // What: Spent Gap Type. Why: An ease-down item's average cycle is kept in calendar days and in picks. How: This describes one entry speGapFun returns.
 
@@ -603,6 +633,7 @@ const STA_NAM_OBJ = { // What: Stats Namespace Object. Why: This file's derivati
 
 	conStaFun : conStaFun, // What: Conditional Stats Function. Why: The tab builds its per-conditional summary rows by this exact name. How: This exports conStaFun under its own matching name.
 	freGapFun : freGapFun, // What: Frequency Gap Function. Why: The tab builds each item's average pick gaps by this exact name. How: This exports freGapFun under its own matching name.
+	isaRanFun : isaRanFun, // What: Is-A Range Function. Why: The tab filters its own rows by the same range test. How: This exports isaRanFun under its own matching name.
 	speGapFun : speGapFun, // What: Spent Gap Function. Why: The tab builds each ease-down item's average cycle lengths by this exact name. How: This exports speGapFun under its own matching name.
 	vacCheFun : vacCheFun  // What: Vacation Check Function. Why: The tab replays each item's vacation toggles by this exact name. How: This exports vacCheFun under its own matching name.
 
