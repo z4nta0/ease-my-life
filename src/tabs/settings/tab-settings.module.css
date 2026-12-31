@@ -760,6 +760,76 @@
 
 /* #endregion togSwiBut */
 
+/* #endregion setRowDiv */
+
+/* #endregion sysPreDiv */
+
+/* #endregion setAppSec */
+
+
+
+/* #region setDaiSec */
+
+/* What: Settings Daily Section Pointer. Why: The Daily Generator section stacks its heading, intro, and rows like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
+
+
+/* #region secHeaDiv */
+
+/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
+
+/* #endregion secHeaDiv */
+
+
+/* What: Section Sub Paragraph Pointer. Why: The section's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
+
+
+
+/* #region setRowDiv */
+
+/* What: Settings Row Div Pointer. Why: The automatic-run row puts its text on the left and its toggle on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+
+
+/* #region togSwiBut */
+
+/* What: Toggle Switch Button Pointer. Why: The automatic-run row's switch looks and moves like the other switches. How: Its rules sit in the togSwiBut region. */
+
+/* What: Switch Knob Italic Pointer. Why: The automatic-run row's switch knob slides like the others. How: Its rules sit in the togSwiBut region. */
+
+/* #endregion togSwiBut */
+
+/* #endregion setRowDiv */
+
+
+
+/* #region runTimDiv */
+
+/* What: Run Time Div Pointer. Why: The run time row puts its text on the left and its time field on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
 
 .runTimInp { /* What: Run Time Input. Why: The run time is typed into a fixed-width field at the row's end. How: This draws a rounded field at a fixed rhythm-step width with tabular digits that borders in the accent on focus, easing that border color and its focus ring. */
 
@@ -815,6 +885,26 @@
 
 }
 
+/* #endregion runTimDiv */
+
+
+
+/* #region notRowDiv */
+
+/* What: Notify Row Div Pointer. Why: The notification row puts its text on the left and its controls on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+
 .setChiSpa { /* What: Settings Chip Span. Why: Each fact is a small neutral chip. How: This draws a bordered mono pill that never wraps, and eases the fill, border, and text color its good and warning states switch to. */
 
 
@@ -866,141 +956,6 @@
 
 
 }
-
-.docOpeBut { /* What: Document Open Button. Why: Each legal row opens its document with a small secondary button at the row's end. How: This draws a small outlined pill that never shrinks or wraps and presses in slightly, and eases its hover border, hover lift, press, and focus ring. */
-
-
-	align-items    : center;
-	background     : var( --bac-sur-col );                            /* Background Surface Color = oklch( 0.975 0.004 240 ) */
-	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius  : 999px;
-	color          : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	display        : inline-flex;
-	flex           : 0 0 auto;
-	font-size      : var( --fon-siz-p01 );                            /* Font Size Base Plus 1 ~= 14.572px */
-	font-weight    : 500;
-	gap            : var( --spa-hor-m04 );                            /* Spacing Horizontal Base Minus 4 ~= 4.732px */
-	height         : calc( var( --ver-rhy-p02 ) * 1rem );             /* Vertical Rhythm Base Plus 2 ~= 25.572px */
-	letter-spacing : calc( var( --cdn-pow-019-rec ) * -1em );         /* Core-Design-Number to the Power of 19 Reciprocal ~= -0.005em */
-	padding        : 0 var( --spa-hor-m01 );                          /* Spacing Horizontal Base Minus 1 = 11px */
-	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-m02 ) var( --mot-dec-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Duration Transition Base ~= 157.8ms */
-	white-space    : nowrap;
-
-
-}
-.docOpeBut:hover { /* What: Hovered Document Open Button. Why: The button should respond to the pointer. How: This darkens its border. */
-
-
-	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-
-
-}
-.docOpeBut:where( :not( :disabled ) ):hover { /* What: Hovered Document Open Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
-
-
-	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
-
-
-}
-.docOpeBut:active { /* What: Pressed Document Open Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Document Open Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.docOpeBut { /* What: Still Document Open Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-/* #endregion setRowDiv */
-
-/* #endregion sysPreDiv */
-
-/* #endregion setAppSec */
-
-
-
-/* #region setDaiSec */
-
-/* What: Settings Daily Section Pointer. Why: The Daily Generator section stacks its heading, intro, and rows like every other section, sharing their rule. How: Its rule sits in the setAppSec region. */
-
-
-/* #region secHeaDiv */
-
-/* What: Section Header Div Pointer. Why: The section names itself in the same header as the others, shared with them. How: Its rule sits in the secHeaDiv region. */
-
-/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the rail's. How: Its rule is shared with the rail kicker div and sits above the rail kicker div's own rule. */
-
-/* #endregion secHeaDiv */
-
-
-/* What: Section Sub Paragraph Pointer. Why: The section's intro reads as the same muted copy as the others. How: Its rule sits in the setAppSec region. */
-
-
-
-/* #region setRowDiv */
-
-/* What: Settings Row Div Pointer. Why: The automatic-run row puts its text on the left and its toggle on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
-
-
-/* #region setInfDiv */
-
-/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
-
-/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
-
-/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
-
-/* #endregion setInfDiv */
-
-/* #endregion setRowDiv */
-
-
-
-/* #region runTimDiv */
-
-/* What: Run Time Div Pointer. Why: The run time row puts its text on the left and its time field on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
-
-
-/* #region setInfDiv */
-
-/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
-
-/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
-
-/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
-
-/* #endregion setInfDiv */
-
-/* #endregion runTimDiv */
-
-
-
-/* #region notRowDiv */
-
-/* What: Notify Row Div Pointer. Why: The notification row puts its text on the left and its controls on the right like every other row, sharing their rule. How: Its rule sits in the setRowDiv region. */
-
-
-/* #region setInfDiv */
-
-/* What: Settings Info Div Pointer. Why: The row stacks its name and description like every other row. How: Its rule sits in the setInfDiv region. */
-
-/* What: Settings Name Span Pointer. Why: The row names itself like every other row. How: Its rule sits in the setInfDiv region. */
-
-/* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
-
-/* #endregion setInfDiv */
 
 /* #endregion notRowDiv */
 
@@ -1259,6 +1214,63 @@
 
 /* #endregion setInfDiv */
 
+
+.docOpeBut { /* What: Document Open Button. Why: Each legal row opens its document with a small secondary button at the row's end. How: This draws a small outlined pill that never shrinks or wraps and presses in slightly, and eases its hover border, hover lift, press, and focus ring. */
+
+
+	align-items    : center;
+	background     : var( --bac-sur-col );                            /* Background Surface Color = oklch( 0.975 0.004 240 ) */
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : 999px;
+	color          : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	display        : inline-flex;
+	flex           : 0 0 auto;
+	font-size      : var( --fon-siz-p01 );                            /* Font Size Base Plus 1 ~= 14.572px */
+	font-weight    : 500;
+	gap            : var( --spa-hor-m04 );                            /* Spacing Horizontal Base Minus 4 ~= 4.732px */
+	height         : calc( var( --ver-rhy-p02 ) * 1rem );             /* Vertical Rhythm Base Plus 2 ~= 25.572px */
+	letter-spacing : calc( var( --cdn-pow-019-rec ) * -1em );         /* Core-Design-Number to the Power of 19 Reciprocal ~= -0.005em */
+	padding        : 0 var( --spa-hor-m01 );                          /* Spacing Horizontal Base Minus 1 = 11px */
+	transition     : background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-m02 ) var( --mot-dec-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Duration Transition Base ~= 157.8ms */
+	white-space    : nowrap;
+
+
+}
+.docOpeBut:hover { /* What: Hovered Document Open Button. Why: The button should respond to the pointer. How: This darkens its border. */
+
+
+	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
+.docOpeBut:where( :not( :disabled ) ):hover { /* What: Hovered Document Open Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+
+
+	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.docOpeBut:active { /* What: Pressed Document Open Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Document Open Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.docOpeBut { /* What: Still Document Open Button. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
 /* #endregion priRowDiv */
 
 
@@ -1277,6 +1289,9 @@
 /* What: Settings Sub Span Pointer. Why: The row's description reads as quiet supporting copy. How: Its rule sits in the setInfDiv region. */
 
 /* #endregion setInfDiv */
+
+
+/* What: Document Open Button Pointer. Why: The terms row opens its document with the same small button. How: Its rules sit in the priRowDiv region. */
 
 /* #endregion terRowDiv */
 

@@ -70,9 +70,6 @@
 
 }
 
-
-/* #region conSubDiv */
-
 .conSubDiv,
 .conSubLeg { /* What: Controls Subhead Div And Legend. Why: Each group is named in quiet mono type. How: This sets it small, uppercase, and muted. */
 
@@ -108,9 +105,6 @@
 
 
 }
-
-/* #endregion conSubDiv */
-
 
 
 /* #region basRowDiv */
@@ -1416,6 +1410,26 @@
 /* #region setLinDiv */
 
 /* What: Setting Line Div Pointer. Why: The cadence row is another setting line, and its rule is written once in the first setLinDiv region. How: This marks where the shared setLinDiv rule applies, so the cadence controls' rules below sit under their parent. */
+
+
+/* #region setLabSpa */
+
+/* What: Setting Label Span Pointer. Why: The cadence row stacks its name and explanation like every setting. How: Its rule sits in the setLabSpa region. */
+
+
+/* #region setNamSpa */
+
+/* What: Setting Name Span Pointer. Why: The cadence row leads with its name like every setting. How: Its rules sit in the setNamSpa region. */
+
+/* What: Cadence Help Span Pointer. Why: The cadence name carries the inline help tip. How: Its rules sit in the setNamSpa region. */
+
+/* #endregion setNamSpa */
+
+
+/* What: Setting Sub Span Pointer. Why: The line under the cadence's name explains its current value. How: Its rules sit in the setLabSpa region. */
+
+/* #endregion setLabSpa */
+
 
 
 /* #region cadConDiv */

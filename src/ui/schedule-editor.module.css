@@ -612,7 +612,15 @@
 
 }
 
-/* What: Field Hint Paragraph Pointer. Why: The faded "Counted from" hint is a field hint paragraph like the others. How: Its rule sits in the fieHinPar region. */
+/* #region fieHinPar */
+
+/* What: Field Hint Paragraph Pointer. Why: The hint is a field hint paragraph like the others. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Inline Input Pointer. Why: The link swaps to the same small date input. How: Its rules sit in the fieHinPar region. */
+
+/* #endregion fieHinPar */
 
 /* #endregion ancFadDiv */
 
@@ -643,7 +651,75 @@
 
 }
 
+/* #region forFieDiv */
+
 /* What: Form Field Div Pointer. Why: The fields inside the fade wrapper are form field divs like the others. How: Their rules sit in the forFieDiv region. */
+
+
+/* #region fieLabDiv */
+
+/* What: Field Label Div Pointer. Why: The fields inside the fade wrapper hold the same label row. How: Its rules sit in the fieLabDiv region. */
+
+/* What: Field Label Span Pointer. Why: The fields inside the fade wrapper hold the same captions. How: Its rules sit in the fieLabDiv region. */
+
+/* What: Field Subtitle Span Pointer. Why: The fields inside the fade wrapper hold the same live summaries. How: Its rules sit in the fieLabDiv region. */
+
+/* #endregion fieLabDiv */
+
+
+
+/* #region visLivDiv */
+
+/* What: Visibility Live Div Pointer. Why: The fields inside the fade wrapper hold the same live region. How: Its rules sit in the visLivDiv region. */
+
+/* What: Visibility Note Paragraph Pointer. Why: The fields inside the fade wrapper hold the same schedule notes. How: Its rules sit in the visLivDiv region. */
+
+/* #endregion visLivDiv */
+
+
+
+/* #region fieHinPar */
+
+/* What: Field Hint Paragraph Pointer. Why: The hint is a field hint paragraph like the others. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Inline Input Pointer. Why: The link swaps to the same small date input. How: Its rules sit in the fieHinPar region. */
+
+/* #endregion fieHinPar */
+
+
+
+/* #region fieRowDiv */
+
+/* What: Field Row Div Pointer. Why: The fields inside the fade wrapper hold the same input rows. How: Its rules sit in the fieRowDiv region. */
+
+/* What: Every Number Input Pointer. Why: The fields inside the fade wrapper hold the same every-N counts. How: Its rules sit in the fieRowDiv region. */
+
+/* What: Anchor Pick Select Pointer. Why: The fields inside the fade wrapper hold the same anchor selects. How: Its rules sit in the fieRowDiv region. */
+
+/* #endregion fieRowDiv */
+
+
+
+/* #region ancFadDiv */
+
+/* What: Anchor Fade Div Pointer. Why: The fields inside the fade wrapper hold the same "Counted from" wrapper. How: Its rules sit in the ancFadDiv region. */
+
+
+/* #region fieHinPar */
+
+/* What: Field Hint Paragraph Pointer. Why: The hint is a field hint paragraph like the others. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Inline Input Pointer. Why: The link swaps to the same small date input. How: Its rules sit in the fieHinPar region. */
+
+/* #endregion fieHinPar */
+
+/* #endregion ancFadDiv */
+
+/* #endregion forFieDiv */
 
 /* #endregion remExtDiv */
 

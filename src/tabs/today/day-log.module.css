@@ -354,16 +354,6 @@
 
 
 }
-
-.icoGlySvg { /* What: Icon Glyph SVG. Why: The glyph sits small in its tile. How: This sizes it to the base rhythm step. */
-
-
-	height : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-	width  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-
-
-}
-
 .donChiSpa--arrive,
 .staIcoSpa--arrive,
 .staPilSpa--arrive { /* What: Arriving Done Chip, Status Icon, And Status Pill Spans. Why: A status earned after the log opened should ease in rather than appear at once. How: This fades it in as it mounts. */
@@ -446,6 +436,15 @@
 
 
 	}
+
+
+}
+
+.icoGlySvg { /* What: Icon Glyph SVG. Why: The glyph sits small in its tile. How: This sizes it to the base rhythm step. */
+
+
+	height : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	width  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
 
 
 }
@@ -1594,6 +1593,18 @@
 
 
 
+.bloHeaBut .bloSumSpa,
+.bloHeaDiv .bloResSpa { /* What: Header Summary Column. Why: The summary or rested note takes the header's last column. How: This places it in column 3. */
+
+
+	grid-column : 3;
+
+
+}
+
+
+
+
 /* #region bloResSpa */
 
 .bloResSpa { /* What: Block Rested Span. Why: A picker that rested today says so, and why, at its header's end. How: This stacks the note right-aligned in small uppercase accent mono type. */
@@ -1609,14 +1620,6 @@
 	letter-spacing : 0.03em;
 	margin-left    : auto;
 	text-transform : uppercase;
-
-
-}
-.bloHeaBut .bloSumSpa,
-.bloHeaDiv .bloResSpa { /* What: Header Summary Column. Why: The summary or rested note takes the header's last column. How: This places it in column 3. */
-
-
-	grid-column : 3;
 
 
 }
@@ -1734,6 +1737,8 @@
 
 
 }
+
+/* What: Header Status Span Pointer. Why: The reminders table's "Status" label aligns like the log's. How: Its rule sits in the tabHeaDiv region. */
 
 /* #endregion remHeaDiv */
 

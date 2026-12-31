@@ -1276,6 +1276,8 @@
 
 
 
+/* #region schTogDiv */
+
 .schTogDiv { /* What: Schedule Toggle Div. Why: The holidays and duplicates settings put their text beside a switch. How: This spreads them across a top-aligned row. */
 
 
@@ -1286,6 +1288,17 @@
 
 
 }
+
+
+/* #region togSwiBut */
+
+/* What: Toggle Switch Button Pointer. Why: The schedule settings' switches look and move like the conditional's. How: Its rules sit in the togSwiBut region under conTogDiv. */
+
+/* What: Switch Knob Italic Pointer. Why: The schedule settings' switch knobs slide like the conditional's. How: Its rules sit in the togSwiBut region under conTogDiv. */
+
+/* #endregion togSwiBut */
+
+/* #endregion schTogDiv */
 
 /* #endregion schSetDiv */
 

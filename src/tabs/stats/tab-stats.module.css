@@ -523,6 +523,7 @@
 
 }
 
+/* What: Stats Kicker Div Pointer. Why: The breakdown opens with the same small eyebrow label the other stats kickers use. How: Its rule is shared with the Stats Kicker Span and sits in the picker identity region. */
 .ranHeaDiv .staKicDiv { /* What: Stats Kicker Div In Rank Header Div. Why: A long title should wrap rather than squeeze the sort toggle. How: This lets the kicker shrink. */
 
 
