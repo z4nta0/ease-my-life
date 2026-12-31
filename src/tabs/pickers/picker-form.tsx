@@ -25,6 +25,7 @@ import { IcoSvgCom    } from '../../ui/icon.tsx';                 // What: Icon 
 import { IteAddCom    } from './pool-row-parts.tsx';              // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
 import { IteCarCom    } from './item-card.tsx';                   // What: Item Card Component. Why: The new-item draft's editor renders the shared item card, which holds the same weight/ease editor the Today tab uses. How: This is rendered inside shoNewFun, wired to the local draft-item actions.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';            // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this form's own tag and class.
+import { NEW_ITE_STR  } from '../../state/new-item.ts';           // What: New Item String. Why: A new item's default name is declared once. How: This is read wherever one is needed.
 import { norConFun    } from '../../core/pickers.ts';             // What: Normalize Conditional Function. Why: A new inline conditional's name must be compared against existing ones the same way the store itself normalizes them. How: This is called on the conditional draft's own name before checking it for a collision.
 import { norGroFun    } from '../../core/pickers.ts';             // What: Normalize Group Function. Why: A newly-typed group name must be normalized the same way the store itself normalizes group names. How: This is called on the new-group input's value to compute the picker's effective group.
 import { penFacFun    } from './pending-edit.ts';                 // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
@@ -702,10 +703,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 		}
 
-		else { // What: Generated Name Branch. Why: Outside a tour, a fresh item needs a sensible, non-colliding default name. How: This starts from "New item" and appends an incrementing number until it no longer collides with an existing name.
+		else { // What: Generated Name Branch. Why: Outside a tour, a fresh item needs a sensible, non-colliding default name. How: This starts from NEW_ITE_STR and appends an incrementing number until it no longer collides with an existing name.
 
 
-			const basNamStr = 'New item'; // What: Base Name String. Why: This is the starting point every generated name is built from. How: This is reused below both as the bare default and as the prefix for a numbered variant.
+			const basNamStr = NEW_ITE_STR; // What: Base Name String. Why: This is the starting point every generated name is built from. How: This is reused below both as the bare default and as the prefix for a numbered variant.
 
 			let dupCouNum = 1; // What: Duplicate Count Number. Why: The loop below needs a running counter to append once the bare name collides. How: This starts at 1 and increments each time the candidate name still collides.
 
@@ -993,7 +994,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 				...conDraObj, // What: Conditional Draft Spread. Why: The new conditional keeps every field the inline editor set. How: This copies conDraObj.
 
-				name : conTidStr || 'Conditional' // What: Name. Why: The saved conditional needs a tidy name, even if the field was left blank. How: This uses conTidStr, falling back to 'Conditional'.
+				name : conTidStr || CON_NAM_OBJ.DEF_NAM_STR // What: Name. Why: The saved conditional needs a tidy name, even if the field was left blank. How: This uses conTidStr, falling back to 'Conditional'.
 
 
 			};

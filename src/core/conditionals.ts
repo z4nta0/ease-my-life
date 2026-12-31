@@ -62,7 +62,8 @@ import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Ty
 
 // #region Constants
 
-const DEF_ODD_NUM = 50; // What: Default Odds Number. Why: A weighted or dynamic conditional saved without its own odds, and a brand-new draft, both need one shared starting value. How: This is the odds percentage every oddsPct fallback reads.
+const DEF_NAM_STR = 'Conditional'; // What: Default Name String. Why: A conditional saved with a blank name still needs one, and every reader must agree. How: This is the name read as that fallback.
+const DEF_ODD_NUM = 50;            // What: Default Odds Number. Why: A weighted or dynamic conditional saved without its own odds, and a brand-new draft, both need one shared starting value. How: This is the odds percentage every oddsPct fallback reads.
 
 // #endregion Constants
 
@@ -539,6 +540,7 @@ const CON_NAM_OBJ = { // What: Conditionals Namespace Object. Why: This is the s
 
 	advValFun   : advValFun,   // What: Advance Value Function. Why: Callers advance a conditional's value on a dependent picker's first completion of the day by this exact name. How: This exports advValFun under its own matching name.
 	carFulFun   : carFulFun,   // What: Card Full Function. Why: Callers get the patch for a completed day-off card by this exact name. How: This exports carFulFun under its own matching name.
+	DEF_NAM_STR : DEF_NAM_STR, // What: Default Name String. Why: Callers fall back to this one name. How: This exports DEF_NAM_STR under its own matching name.
 	DEF_ODD_NUM : DEF_ODD_NUM, // What: Default Odds Number. Why: Callers fall back to the same odds for a conditional saved without its own by this exact name. How: This exports DEF_ODD_NUM under its own matching name.
 	modValFun   : modValFun,   // What: Mode Value Function. Why: Callers classify a conditional's own mode by this exact name. How: This exports modValFun under its own matching name.
 	namTakFun   : namTakFun,   // What: Name Taken Function. Why: Callers check that a conditional's name is free. How: This exports namTakFun under its own matching name.

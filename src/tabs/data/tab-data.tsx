@@ -29,6 +29,7 @@ import { latFocFun    } from '../../ui/focus-handoff.ts';           // What: Lat
 import { modDefFun    } from '../../state/new-item.ts';             // What: Mode Defaults Function. Why: A draft picker's type change resets its items the same way a saved picker's does. How: This is called by patNewFun.
 import { modEntFun    } from '../../ui/filter-rail.tsx';            // What: Mode Entry Function. Why: The Type rail's mode entries are built by one shared helper rather than by this tab. How: This builds one entry per mode in use for the rail's entry list.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
+import { NEW_ITE_STR  } from '../../state/new-item.ts';             // What: New Item String. Why: A new item's default name is declared once. How: This is read wherever one is needed.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
 import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
@@ -529,7 +530,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const buiOpeFun = ( picDatObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >, sibIteArr : IteRcdTyp[] ) => { // What: Build Open Function. Why: The draft picker's first item and a saved picker's "Add to X" button start a new item the same way. How: This builds the item, marks and stores it as the new one, and opens its row with the insert entrance.
 
 
-		const buiIteObj = buiIteFun( picDatObj, sibIteArr, 'New item' ); // What: Built Item Object. Why: A new item starts as a local draft with the same defaults the store would give it. How: This builds an item named 'New item' for picDatObj from sibIteArr.
+		const buiIteObj = buiIteFun( picDatObj, sibIteArr, NEW_ITE_STR ); // What: Built Item Object. Why: A new item starts as a local draft with the same defaults the store would give it. How: This builds an item named 'New item' for picDatObj from sibIteArr.
 
 
 		newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: "Cancel" must discard this exact item rather than keep it. How: This flags its ID as the brand-new, not-yet-kept item.
@@ -940,7 +941,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 			...curIteObj, // What: Current Item Spread. Why: Every other field carries over as drafted. How: This spreads curIteObj.
 
-			name  : curIteObj.name.trim() || 'New item',                                      // What: Name. Why: A created item never keeps stray spaces or a blank name. How: This trims the name, falling back to 'New item'.
+			name  : curIteObj.name.trim() || NEW_ITE_STR,                                      // What: Name. Why: A created item never keeps stray spaces or a blank name. How: This trims the name, falling back to 'New item'.
 			value : filAllBoo ? Math.max( curIteObj.value ?? 0, thrValNum ) : curIteObj.value // What: Value. Why: A pending "Fill all" charges every item. How: This raises the value to thrValNum when filAllBoo, else keeps it.
 
 

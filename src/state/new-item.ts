@@ -24,12 +24,21 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * gives the fields every item resets to when its picker changes type.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const NEW_ITE_STR = 'New item'; // What: New Item String. Why: Every new item, however it's made, starts from this one name. How: This is the name a new item takes before the user types one.
+
+// #endregion Constants
 
 
 
@@ -179,7 +188,7 @@ function modDefFun ( newModStr : string, thrValNum : number ) : Partial< IteRcdT
 
 // #region Exports
 
-export { buiIteFun, modDefFun }; // What: Named Exports. Why: Item building and the type-change reset are exported together. How: This exports buiIteFun and modDefFun by name.
+export { buiIteFun, modDefFun, NEW_ITE_STR }; // What: Named Exports. Why: Item building, the default item name, and the type-change reset are exported together. How: This exports buiIteFun and modDefFun by name.
 
 // #endregion Exports
 
