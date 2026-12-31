@@ -553,10 +553,11 @@ type RtcProTyp = { actStoObj : ActStoTyp, onCloForFun : () => void, onCloTouFun 
 function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr } : RtcProTyp ) : React.JSX.Element {
 
 
-	const varCopObj = VAR_COP_OBJ[ varKeyStr ]; // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
+	const varCopObj = VAR_COP_OBJ[ varKeyStr ];  // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
+	const touIdeStr = `reminder-${ varKeyStr }`; // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'reminder-' prefix and varKeyStr.
 
-	const { draRepStr }                          = useEmlTouFun();                                       // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.
-	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `reminder-${ varKeyStr }` ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
+	const { draRepStr }                          = useEmlTouFun();                       // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.
+	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, touIdeStr ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
 
 
 
@@ -663,7 +664,7 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
 			selTabFun={ () => {} } // What: Select Tab Function. Why: Every step of this tour stays on Today, so there is never a tab to switch to. How: This passes a no-op in place of the app-wide selTabFun, which this mount never receives.
 			steObjArr={ steObjArr }
-			touIdeStr={ `reminder-${ varKeyStr }` }
+			touIdeStr={ touIdeStr }
 
 			onBacTouFun={ ( tarSteNum ) => { if ( tarSteNum === 0 ) onCloForFun(); } } // What: On Back Tour Function. Why: "Back" to Step 1 re-highlights the "+" button, which toggles the add form open or closed. How: Closing it here keeps Step 1's own click meaning "open the form", instead of closing an already-open one.
 			onFinTouFun={ () => cloTouFun( 'finished' ) } // What: On Finish Tour Function. Why: This only fires from buiSubFun's own cirBoo, after the real click that saves the reminder has already reached the button's own handler. How: This deliberately does not touch the form, since closing it here would discard the save instead of letting it happen.

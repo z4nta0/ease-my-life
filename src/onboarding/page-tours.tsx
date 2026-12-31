@@ -220,10 +220,11 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 	const touRcdObj = ONB_EPT_ARR.find( ( curTouObj ) => curTouObj.ideStr === pagIdeStr )!; // What: Tour Record Object. Why: This page's own real page key/label are read off its own ONB_EPT_ARR manifest entry. How: This searches ONB_EPT_ARR for the entry whose own ID matches pagIdeStr. // What: Non-Null Note. Why: A page tour is only opened with an ID taken from ONB_EPT_ARR. How: The ! tells TypeScript the find returns its record.
 	const navTarObj = NAV_TAR_OBJ[ touRcdObj.pagStr ];                                      // What: Nav Target Object. Why: The intro modal's own fallback titStr/bodEle come from the shared nav-button catalog. How: This looks up NAV_TAR_OBJ by touRcdObj's own page.
 	const pagCopObj = PAG_COP_OBJ[ pagIdeStr ];                                             // What: Page Copy Object. Why: The intro modal's own title/body/pills prefer this page's own dedicated copy when it has one. How: This looks up PAG_COP_OBJ by pagIdeStr.
+	const touIdeStr = `page-${ pagIdeStr }`;                                                // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'page-' prefix and pagIdeStr.
 
 
 
-	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `page-${ pagIdeStr }` ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
+	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, touIdeStr ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
 
 	// #endregion Tour Setup
 
@@ -390,7 +391,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
 			selTabFun={ selTabFun }
 			steObjArr={ steObjArr }
-			touIdeStr={ `page-${ pagIdeStr }` }
+			touIdeStr={ touIdeStr }
 
 			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: A real, one-way UI transition (the Pickers tour's own pick animation, or Today's own Edit Mode) must be reversed by a real control so a "Back" finds its target step's own selector again. How: This branches on pagIdeStr first, then on tarSteNum, driving whichever real DOM control or bus nonce reverses that specific transition.
 

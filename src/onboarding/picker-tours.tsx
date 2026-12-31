@@ -929,10 +929,11 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 	const picRcdObj = ( staAppObj.pickers || [] ).find( ( curPicObj ) => curPicObj.id === picIdeStr )!; // What: Picker Record Object. Why: The intro modal and every mode-gating check below need this sample's own live picker record. How: This searches staAppObj.pickers for the entry whose own ID matches picIdeStr. // What: Non-Null Note. Why: A picker tour only opens from a sample picker's card, so that picker exists. How: The ! tells TypeScript the find returns its record.
 	const picCopObj = PIC_COP_OBJ[ picIdeStr ];                                                         // What: Picker Copy Object. Why: The intro modal's own second paragraph needs this sample's own copy. How: This looks up PIC_COP_OBJ by picIdeStr.
 	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode ).toLowerCase();                            // What: Mode Label String. Why: The intro modal's own pill needs a human-readable mode label, not the raw mode key. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode, which falls back to the raw mode key, then lower-cases the result.
+	const touIdeStr = `picker-${ picIdeStr }`;                                                          // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'picker-' prefix and picIdeStr.
 
 
 
-	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `picker-${ picIdeStr }` ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
+	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, touIdeStr ); // What: Resume Tour Object. Why: A reload resumes an interrupted run on its saved checkpoint. How: This is the persisted tour matching this tour's ID, or null. // What: Tour Phase String And Setter. Why: This mini-tour shows either its intro modal or its running tour. How: These hold 'intro' or 'tour' and write it.
 
 	// #endregion Tour Setup
 
@@ -1058,7 +1059,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
 			selTabFun={ selTabFun }
 			steObjArr={ steObjArr }
-			touIdeStr={ `picker-${ picIdeStr }` }
+			touIdeStr={ touIdeStr }
 
 			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: Back from some steps needs a one-way change reversed or a closed editor reopened. How: This branches on tarSteNum, clicking the real DOM control that reverses the one-way transition the tour is backing out of (the form's "Details" tab or the item editor's "Cancel" button), or bumping the bus's reopen nonce where no real control can undo the step.
 
