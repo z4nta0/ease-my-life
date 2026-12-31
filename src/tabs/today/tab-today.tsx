@@ -114,6 +114,10 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
 
 // #region Helpers
 
+const ediKeyFun = ( entIdeStr : string | undefined ) : string => `edi:${ entIdeStr }`; // What: Edit Key Function. Why: A row's "Edit" button is filed and looked up in the trigger map under one key. How: This prefixes the entry ID with "edi:", leaving a missing neighbor's ID as a key nothing is filed under.
+
+
+
 // #region ediOpeFun
 
 /**
@@ -206,6 +210,10 @@ const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : n
 const isaRunFun = ( picRcdObj : PicRcdTyp, dowTodNum : number, holTodStr : string | null ) : boolean => CAD_NAM_OBJ.isaDayFun( picRcdObj, dowTodNum ) && !( picRcdObj.skipHolidays && holTodStr ); // What: Is-A Run Function. Why: See the doc comment just above. How: This is true when the weekday gate passes and the picker doesn't skip a holiday that today is.
 
 // #endregion isaRunFun
+
+
+
+const iteSloFun = ( entIdeStr : string ) : string => `item:${ entIdeStr }`; // What: Item Slot Function. Why: An entry's item editor holds the tab's one editor slot under its own key. How: This prefixes the entry ID with "item:".
 
 
 
@@ -1210,7 +1218,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const [ actEdiStr, setActEdiStr ] = React.useState< string | null >( null ); // What: Active Editor String And Setter. Why: Only one inline editor on this tab should be open at a time. How: This is read and written by the item editor and, through RemSecCom, the reminder editors and the quick-add form. // actEdiStr/setActEdiStr: a picker item's inline editor (`item:<eid>`), a reminder's inline editor, or its quick-add form (owned by RemSecCom, passed down below) all read/write this same lifted slot, so opening any one of them collapses whichever of the others was open (each keeps its unsaved edits in a local draft that collapsing drops, see useIteDraFun below and RemSecCom's own useTasDraFun).
 
-	const ediEntObj = actEdiStr ? staAppObj.today.entries.find( ( curEntObj ) => `item:${ curEntObj.eid }` === actEdiStr ) : null; // What: Editing Entry Object. Why: The open item editor's draft needs to know which entry it belongs to. How: This finds the entry whose own editor key matches actEdiStr, or null when no item editor is open.
+	const ediEntObj = actEdiStr ? staAppObj.today.entries.find( ( curEntObj ) => iteSloFun( curEntObj.eid ) === actEdiStr ) : null; // What: Editing Entry Object. Why: The open item editor's draft needs to know which entry it belongs to. How: This finds the entry whose own editor key matches actEdiStr, or null when no item editor is open.
 	const ediIteObj = ediEntObj ? staAppObj.items.find( ( curIteObj ) => curIteObj.id === ediEntObj.itemId ) || null : null;       // What: Editing Item Object. Why: The draft is a copy of this entry's own item. How: This looks the item up by the entry's itemId, or null when there's none.
 
 	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( actStoObj, ediIteObj ); // What: Commit Draft Function. Why: The open card's name input and its editor both edit one local draft, committed only on "Save". How: This calls useIteDraFun with the open item and keeps its commit. // What: Draft Item Object. Why: The card's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
@@ -1253,12 +1261,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const [ jusCheStr, setJusCheStr ] = React.useState< string | null >( null ); // What: Just Checked String And Setter. Why: A just-completed row needs a brief "fresh" cue, keyed by its own eid. How: This is set by hanCheFun below and cleared once the check ripple's p05 duration step ends.
 
-	const rinEleRef = React.useRef< HTMLDivElement | null >( null );            // What: Ring Element Reference. Why: The celebration effect below needs a direct DOM handle to trigger CSS classes on. How: This is attached to the proRinDiv div's own ref prop below.
-	const stkEleRef = React.useRef< HTMLDivElement | null >( null );            // What: Streak Element Reference. Why: The streak-pulse effect below needs a direct DOM handle to trigger its own CSS class on. How: This is attached to the todStkDiv div's own ref prop below.
-	const preDonRef = React.useRef( donCouNum );                                // What: Previous Done Reference. Why: The celebration effect needs last render's own donCouNum to detect a genuine rise. How: This starts at the initial donCouNum and is overwritten at the end of that same effect.
-	const preFulRef = React.useRef( totCouNum > 0 && donCouNum === totCouNum ); // What: Previous Full Reference. Why: The celebration effect needs last render's own completion state to detect a genuine 0-to-1 transition into "all done". How: This starts at the initial completion state and is overwritten at the end of that same effect.
-	const preClaRef = React.useRef( !!staAppObj.today.streakClaimed );          // What: Previous Claimed Reference. Why: The streak-pulse effect needs last render's own claimed state to detect a genuine false-to-true transition. How: This starts at the initial claimed state and is overwritten at the end of that same effect.
-	const isaFulBoo = totCouNum > 0 && donCouNum === totCouNum;                 // What: Is-A Full Boolean. Why: The header's title swap needs a live completion check. How: This is true only once totCouNum is positive and donCouNum has reached it exactly.
+	const isaFulBoo = totCouNum > 0 && donCouNum === totCouNum;        // What: Is-A Full Boolean. Why: The header's title swap needs a live completion check. How: This is true only once totCouNum is positive and donCouNum has reached it exactly.
+	const rinEleRef = React.useRef< HTMLDivElement | null >( null );   // What: Ring Element Reference. Why: The celebration effect below needs a direct DOM handle to trigger CSS classes on. How: This is attached to the proRinDiv div's own ref prop below.
+	const stkEleRef = React.useRef< HTMLDivElement | null >( null );   // What: Streak Element Reference. Why: The streak-pulse effect below needs a direct DOM handle to trigger its own CSS class on. How: This is attached to the todStkDiv div's own ref prop below.
+	const preDonRef = React.useRef( donCouNum );                       // What: Previous Done Reference. Why: The celebration effect needs last render's own donCouNum to detect a genuine rise. How: This starts at the initial donCouNum and is overwritten at the end of that same effect.
+	const preFulRef = React.useRef( isaFulBoo );                       // What: Previous Full Reference. Why: The celebration effect needs last render's own completion state to detect a genuine 0-to-1 transition into "all done". How: This starts at the initial completion state and is overwritten at the end of that same effect.
+	const preClaRef = React.useRef( !!staAppObj.today.streakClaimed ); // What: Previous Claimed Reference. Why: The streak-pulse effect needs last render's own claimed state to detect a genuine false-to-true transition. How: This starts at the initial claimed state and is overwritten at the end of that same effect.
 
 	const [ celNonNum, setCelNonNum ] = React.useState( 0 ); // What: Celebration Nonce Number And Setter. Why: Bumped every time the day transitions into complete, so the celebratory title re-mounts and replays its per-word reveal. How: This is incremented by the celebration effect below.
 
@@ -1316,12 +1324,44 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	React.useEffect( () => { // What: Celebration Effect. Why: This is the actual celebration trigger, described in the doc comment above this whole region. How: This detects either a fresh transition into complete (the richer celebration) or an ordinary done-count rise (the plain pulse), fires the matching CSS/particle sequence, then cleans up once those sequences finish.
 
 
+		// #region updPreFun
+
+		/**
+		 * updPreFun = Update Previous Function
+		 *
+		 * @summary
+		 * Records this run's done count and completion state in preDonRef and
+		 * preFulRef, so the next run can tell a rise or a fresh completion.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param void - This function takes no parameters.
+		 *
+		 * @returns This function does not return anything.
+		 *
+		 * @example
+		 * ```ts
+		 * updPreFun() // => void
+		 * ```
+		 *
+		*/
+
+		const updPreFun = () : void => { // What: Update Previous Function. Why: Each way out of this effect has to record the values it saw. How: This writes donCouNum and isaFulBoo into their refs.
+
+
+			preDonRef.current = donCouNum; // What: Previous Done Update. Why: The next run of this effect must compare against the count that is current now. How: This overwrites preDonRef with the fresh donCouNum.
+			preFulRef.current = isaFulBoo; // What: Previous Complete Update. Why: The next run of this effect must compare against the completion state that is current now. How: This overwrites preFulRef with isaFulBoo.
+
+
+		};
+
+		// #endregion updPreFun
+
+
+
 		// #region Full Completion Check
 
-		const fulNowBoo = totCouNum > 0 && donCouNum === totCouNum; // What: Full Now Boolean. Why: This effect's own fresh completion check must be computed here, not read from isaFulBoo, since it needs to compare against preFulRef before that ref is updated. How: This mirrors isaFulBoo's own computation.
-
-
-		if ( fulNowBoo && !preFulRef.current && rinEleRef.current ) { // What: Fresh Completion Branch. Why: The richer "all done" celebration only plays on a genuine false-to-true transition, never on a re-render that was already complete. How: This checks fulNowBoo against preFulRef's own prior value.
+		if ( isaFulBoo && !preFulRef.current && rinEleRef.current ) { // What: Fresh Completion Branch. Why: The richer "all done" celebration only plays on a genuine false-to-true transition, never on a re-render that was already complete. How: This checks isaFulBoo against preFulRef's own prior value.
 
 
 			const rinCurEle = rinEleRef.current; // What: Ring Current Element. Why: Every DOM manipulation below targets this same node. How: This reads rinEleRef.current once and reuses it throughout this branch.
@@ -1468,8 +1508,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			// #endregion Celebration Fire Sequence
 
 
-			preDonRef.current = donCouNum; // What: Previous Done Update. Why: The next run of this effect must compare against the count that is current now. How: This overwrites preDonRef with the fresh donCouNum.
-			preFulRef.current = fulNowBoo; // What: Previous Complete Update. Why: The next run of this effect must compare against the completion state that is current now. How: This overwrites preFulRef with fulNowBoo.
+			updPreFun(); // What: Previous Values Update Call. Why: The next run of this effect must compare against the values that are current now. How: This calls updPreFun.
 
 
 
@@ -1485,7 +1524,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		// #region Tick Pulse
 
 		const donRisBoo = donCouNum > preDonRef.current; // What: Done Rise Boolean. Why: A pulse only plays when the done count actually went up. How: This compares donCouNum against preDonRef's own prior value.
-		const notFulBoo = !fulNowBoo;                    // What: Not Full Boolean. Why: A rise that completes the whole day already got the full celebration above. How: This negates fulNowBoo.
+		const notFulBoo = !isaFulBoo;                    // What: Not Full Boolean. Why: A rise that completes the whole day already got the full celebration above. How: This negates isaFulBoo.
 		const rinMouBoo = !!rinEleRef.current;           // What: Ring Mounted Boolean. Why: The pulse needs the progress ring's own node to animate. How: This coerces rinEleRef.current to a boolean.
 
 		const ticPulBoo = donRisBoo && notFulBoo && rinMouBoo; // What: Tick Pulse Boolean. Why: The plain pulse branch below runs only when all three hold. How: This combines the three checks above.
@@ -1498,8 +1537,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const pulEndTim = plaClaFun( rinCurEle, cssModObj.proRinDivPulsing, durMilFun( 'p06' ) ); // What: Pulse End Timeout. Why: The per-tick pulse replays its class, and that class must clear itself once the animation finishes. How: This replays proRinDiv--pulsing and removes it after the glow pulse's own p06 duration step, the longest of the pulse's animations. // Duration Base Plus 6 ~= 853.0ms
 
 
-			preDonRef.current = donCouNum; // What: Previous Done Update. Why: The next run of this effect must compare against the count that is current now. How: This overwrites preDonRef with the fresh donCouNum.
-			preFulRef.current = fulNowBoo; // What: Previous Complete Update. Why: The next run of this effect must compare against the completion state that is current now. How: This overwrites preFulRef with fulNowBoo.
+			updPreFun(); // What: Previous Values Update Call. Why: The next run of this effect must compare against the values that are current now. How: This calls updPreFun.
 
 
 
@@ -1514,13 +1552,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		// #region Previous Value Tracking
 
-		preDonRef.current = donCouNum; // What: Previous Done Update. Why: Even a non-rise (a drop, or a no-op re-render) still needs preDonRef to track the latest value for next time. How: This overwrites preDonRef with the current donCouNum.
-		preFulRef.current = fulNowBoo; // What: Previous Complete Update. Why: Same reasoning as preDonRef just above, for the completion state. How: This overwrites preFulRef with the current fulNowBoo.
+		updPreFun(); // What: Previous Values Update Call. Why: The next run of this effect must compare against the values that are current now. How: This calls updPreFun.
 
 		// #endregion Previous Value Tracking
 
 
-	}, [ celStyStr, donCouNum, totCouNum ] ); // What: Effect Dependency Array. Why: This effect re-runs when the ring's numerator or denominator changes, or when the celebration style does. How: donCouNum/totCouNum are what preDonRef/preFulRef are compared against, and a re-run from a celebration style change finds no rise and only refreshes the refs.
+	}, [ celStyStr, donCouNum, isaFulBoo, totCouNum ] ); // What: Effect Dependency Array. Why: This effect re-runs when the ring's numerator or denominator changes, or when the celebration style does. How: donCouNum, totCouNum, and isaFulBoo are what preDonRef/preFulRef are compared against, and a re-run from a celebration style change finds no rise and only refreshes the refs.
 
 	// #endregion Completion Celebration
 
@@ -1841,7 +1878,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const hanDelFun = ( entIdeStr : string, iteIdeStr : string ) => { // What: Handle Delete Function. Why: Deleting a picker item from its Today editor should play the same card slide-out as skip, then remove the item (which drops the entry too). How: This closes the item's own editor, then either removes immediately (reduced motion) or stages the same removal animation skip uses.
 
 
-		setActEdiStr( relEdiFun( `item:${ entIdeStr }` ) ); // What: Editor Close. Why: A deleted item's own editor must not stay open. How: This clears actEdiStr only if it currently points at this exact item's own editor slot.
+		setActEdiStr( relEdiFun( iteSloFun( entIdeStr ) ) ); // What: Editor Close. Why: A deleted item's own editor must not stay open. How: This clears actEdiStr only if it currently points at this exact item's own editor slot.
 
 		annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the card goes away. How: This announces a fixed confirmation.
 
@@ -2578,6 +2615,46 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
+	// #region neiFocFun
+
+	/**
+	 * neiFocFun = Neighbor Focus Function
+	 *
+	 * @summary
+	 * Asks for the control that takes focus when an entry's row is about to
+	 * go: the next row's "Edit" button, else the previous row's, else the
+	 * Edit Mode opener.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param entRowArr - Entry Row Array: The rows of the group the going
+	 *                    entry sits in.
+	 * @param entIdeStr - Entry Identifier String: The going entry's ID.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * neiFocFun(curGroObj.entArr, entIdeStr) // => void
+	 * ```
+	 *
+	*/
+
+	const neiFocFun = ( entRowArr : TodGroTyp[ 'entArr' ], entIdeStr : string ) : void => { // What: Neighbor Focus Function. Why: A skipped or deleted row takes its focused button with it. How: This finds the row's place and requests focus on a control that stays.
+
+
+		const entIndNum = entRowArr.findIndex( ( curRowObj ) => curRowObj.entRcdObj.eid === entIdeStr ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
+
+
+		reqFocFun( firTarFun( trgMapObj.getFun( ediKeyFun( entRowArr[ entIndNum + 1 ]?.entRcdObj.eid ) ), trgMapObj.getFun( ediKeyFun( entRowArr[ entIndNum - 1 ]?.entRcdObj.eid ) ), ediOpeFun ) ); // What: Focus Request Call. Why: Focus would fall to the page once the row goes. How: This names the next row's "Edit" button first, the previous row's second, and the Edit Mode opener last.
+
+
+	};
+
+	// #endregion neiFocFun
+
+
+
 	// #region cloEdiFun
 
 	/**
@@ -2986,14 +3063,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			 *
 			*/
 
-			const picCadStr = CAD_NAM_OBJ.resCadFun( picRcdObj ); // What: Picker Cadence String. Why: Every branch in this region reads this same resolved cadence. How: This reads picRcdObj.cadence, falling back to 'daily'.
+			const picCadStr = CAD_NAM_OBJ.resCadFun( picRcdObj );                                           // What: Picker Cadence String. Why: Every branch in this region reads this same resolved cadence. How: This reads picRcdObj.cadence, falling back to 'daily'.
+			const perKeyStr = picCadStr !== 'daily' ? CAD_NAM_OBJ.perKeyFun( picRcdObj, genNowObj ) : null; // What: Period Key String. Why: A non-daily picker's card belongs to one specific period, named the same way everywhere below. How: This computes the period key only for a non-daily picker, otherwise null.
 
 
-			if ( picCadStr !== 'daily' ) { // What: Non-Daily Branch. Why: See the doc comment just above. How: This runs the period-key/carry/completed checks and, when none of them apply, falls through to the fresh-surface path below.
+			if ( picCadStr !== 'daily' ) { // What: Non-Daily Branch. Why: See the doc comment just above. How: This runs the carry/completed checks and, when none of them apply, falls through to the fresh-surface path below.
 
 
-				const perKeyStr = CAD_NAM_OBJ.perKeyFun( picRcdObj, genNowObj ); // What: Period Key String. Why: This identifies exactly which period (week/month/year) this picker's own card belongs to right now. How: This calls CAD_NAM_OBJ.perKeyFun.
-				const exiEntObj = exiPicMap.get( picIdeStr );                    // What: Existing Entry Object. Why: A live entry already on screen for this exact period must be carried or recognized as satisfied. How: This reads exiPicMap at picIdeStr.
+				const exiEntObj = exiPicMap.get( picIdeStr ); // What: Existing Entry Object. Why: A live entry already on screen for this exact period must be carried or recognized as satisfied. How: This reads exiPicMap at picIdeStr.
 
 
 				if ( exiEntObj && exiEntObj.periodKey === perKeyStr ) { // What: Same Period Branch. Why: An entry already logged against this exact period needs either carrying (still open) or skipping (already satisfied). How: This checks exiEntObj.done to choose between the two.
@@ -3068,7 +3145,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						kind          : 'dayoff',                                   // What: Kind. Why: The entry must render as a day-off card. How: This is the fixed 'dayoff' kind.
 						pickerName    : picRcdObj.name,                             // What: Picker Name. Why: The card's title also names the suppressed picker. How: This passes picRcdObj's own name.
 
-						...( picCadStr !== 'daily' ? { periodKey : CAD_NAM_OBJ.perKeyFun( picRcdObj, genNowObj ) } : {} ) // What: Period Key Spread. Why: A non-daily picker's card belongs to one specific period. How: This adds a periodKey only when the picker is not daily.
+						...( perKeyStr ? { periodKey : perKeyStr } : {} ) // What: Period Key Spread. Why: A non-daily picker's card belongs to one specific period. How: This adds a periodKey only when perKeyStr is set.
 
 
 					});
@@ -3106,7 +3183,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			const perKeyStr = picCadStr !== 'daily' ? CAD_NAM_OBJ.perKeyFun( picRcdObj, genNowObj ) : null;   // What: Period Key String. Why: A fresh non-daily pick still needs to be tagged with the period it belongs to, so a future generation can recognize it as already-current. How: This computes the period key only for a non-daily picker, otherwise null.
 			const picResObj = PIC_NAM_OBJ.picIteFun( picRcdObj, staAppObj.items, { excNamSet : picNamSet } ); // What: Pick Result Object. Why: This is the actual picking engine call for this picker. How: This calls PIC_NAM_OBJ.picIteFun, passing picNamSet so an avoidDuplicates picker won't re-surface an already-committed name.
 
 
@@ -3190,13 +3266,51 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
+		// #region buiSloFun
+
+		/**
+		 * buiSloFun = Build Slot Function
+		 *
+		 * @summary
+		 * Builds the loader's slot map from ordSloArr, every slot holding the
+		 * same status beside its own information.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param staSloStr - Status Slot String: The status every slot gets.
+		 *
+		 * @returns A map from picker ID to its slot.
+		 * @see {@link sloMapObj}
+		 *
+		 * @example
+		 * ```ts
+		 * buiSloFun('pending') // => { [picIdeStr]: GenSloTyp }
+		 * ```
+		 *
+		*/
+
+		const buiSloFun = ( staSloStr : GenSloTyp[ 'staStr' ] ) : Record< string, GenSloTyp > => { // What: Build Slot Function. Why: The first pending map and the settled map are built the same way. How: This writes one { staStr, ...infObj } entry per ordSloArr member.
+
+
+			const sloMapObj : Record< string, GenSloTyp > = {}; // What: Slot Map Object. Why: Every slot needs its own record under its picker ID. How: This is populated just below from ordSloArr.
+
+
+			for ( const curSloObj of ordSloArr ) sloMapObj[ curSloObj.picStr ] = { staStr : staSloStr, ...curSloObj.infObj }; // What: Slot Map Populate. Why: This is the actual per-slot seed. How: This writes one entry per ordSloArr member.
+
+
+
+			return sloMapObj;
+
+
+		};
+
+		// #endregion buiSloFun
+
+
+
 		// #region Cascade Initialization
 
-		const iniSloObj : Record< string, GenSloTyp > = {}; // What: Initial Slot Object. Why: Every slot must start pending, before the loop below flips each to active then settled in turn. How: This is populated just below from ordSloArr.
-
-
-		for ( const curSloObj of ordSloArr ) iniSloObj[ curSloObj.picStr ] = { staStr : 'pending', ...curSloObj.infObj }; // What: Initial Slot Populate. Why: This is the actual per-slot seed every LoaCarCom reads from at the very start of the cascade. How: This writes one { staStr: 'pending', ...infObj } entry per ordSloArr member.
-
+		const iniSloObj = buiSloFun( 'pending' ); // What: Initial Slot Object. Why: Every slot must start pending, before the loop below flips each to active then settled in turn. How: This calls buiSloFun with 'pending'.
 
 
 		genMapRef.current = iniSloObj; // What: Generate Map Reference Set. Why: The departing-entry computation further below needs to read this synchronously, before React has necessarily committed the matching state update. How: This mirrors iniSloObj into genMapRef.
@@ -3215,11 +3329,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( redMotFun() ) { // What: Reduced Motion Branch. Why: The picks are already fully computed above, so the pending-active-settled cascade is pure theatre for a user who won't perceive it as smooth anyway; this commits every slot straight to settled instead of making them wait genTotNum for a list that already exists. How: This builds and publishes an all-settled map immediately.
 
 
-			const finSloObj : Record< string, GenSloTyp > = {}; // What: Final Slot Object. Why: Every slot needs to land at 'settled' in one shot. How: This is populated just below from ordSloArr.
-
-
-			for ( const curSloObj of ordSloArr ) finSloObj[ curSloObj.picStr ] = { staStr : 'settled', ...curSloObj.infObj }; // What: Settled Slot Populate. Why: This is the actual all-settled map. How: This writes one { staStr: 'settled', ...infObj } entry per ordSloArr member.
-
+			const finSloObj = buiSloFun( 'settled' ); // What: Final Slot Object. Why: Every slot needs to land at 'settled' in one shot. How: This calls buiSloFun with 'settled'.
 
 
 			setGenMapObj( finSloObj ); // What: Generate Map Set. Why: Every LoaCarCom needs to render its own final settled state immediately. How: This publishes finSloObj into genMapObj.
@@ -5069,10 +5179,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 															actStoObj={ actStoObj }
 															cheExiBoo={ cheExiBoo }
 															draNamStr={ draIteObj && draIteObj.id === entRcdObj.itemId ? draIteObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this card's own item.
-															ediCalRef={ trgMapObj.setFun( `edi:${ entRcdObj.eid }` ) } // What: Edit Callback Reference. Why: The row's inline editor hands focus back to this button when it closes. How: This files the card's "Edit" button under this entry's key in the trigger map.
+															ediCalRef={ trgMapObj.setFun( ediKeyFun( entRcdObj.eid ) ) } // What: Edit Callback Reference. Why: The row's inline editor hands focus back to this button when it closes. How: This files the card's "Edit" button under this entry's key in the trigger map.
 															ediModBoo={ ediModBoo }
 															entRcdObj={ entRcdObj }
-															isaEdiBoo={ actEdiStr === `item:${ entRcdObj.eid }` }
+															isaEdiBoo={ actEdiStr === iteSloFun( entRcdObj.eid ) }
 															isaRmvBoo={ rmvIdeSet.has( entRcdObj.eid ) || leaEntSet.has( entRcdObj.eid ) } // What: Is-A Removing Boolean. Why: A row leaving the list plays its collapse animation. How: This is true when the row's eid is in rmvIdeSet (a skip or delete) or leaEntSet (dropped by a regenerate).
 															isaRolBoo={ rolIdeSet.has( entRcdObj.eid ) }
 															jusCheStr={ jusCheStr }
@@ -5086,25 +5196,22 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 															onSkiEntFun={ ( entIdeStr ) => { // What: On Skip Entry Function. Why: A skipped card goes, and its focused "Skip" goes with it, so focus must land on a control that stays. How: This asks for the next row's "Edit" button, else the previous row's, else the Edit Mode opener, then skips the entry.
 
 
-																const entIndNum = curGroObj.entArr.findIndex( ( curRowObj ) => curRowObj.entRcdObj.eid === entRcdObj.eid ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
-
-
-																reqFocFun( firTarFun( trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum + 1 ]?.entRcdObj.eid }` ), trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum - 1 ]?.entRcdObj.eid }` ), ediOpeFun ) ); // What: Focus Request Call. Why: Focus would fall to the page once the skipped row goes. How: This names the next row's "Edit" button first, the previous row's second, and the Edit Mode opener last.
+																neiFocFun( curGroObj.entArr, entRcdObj.eid ); // What: Neighbor Focus Call. Why: Focus would fall to the page once the skipped row goes. How: This asks for a neighboring row's "Edit" button, else the Edit Mode opener.
 
 																hanSkiFun( entIdeStr ); // What: Skip Call. Why: The entry itself still has to go. How: This collapses the card, then skips the entry.
 
 
 															} }
 															onTogDonFun={ hanCheFun }
-															onTogEdiFun={ () => setActEdiStr( ( curValStr ) => curValStr === `item:${ entRcdObj.eid }` ? null : `item:${ entRcdObj.eid }` ) } // What: On Toggle Edit Function. Why: The same control opens and closes this row's editor. How: This clears actEdiStr when it already points at this row, otherwise points it at this row.
+															onTogEdiFun={ () => setActEdiStr( ( curValStr ) => curValStr === iteSloFun( entRcdObj.eid ) ? null : iteSloFun( entRcdObj.eid ) ) } // What: On Toggle Edit Function. Why: The same control opens and closes this row's editor. How: This clears actEdiStr when it already points at this row, otherwise points it at this row.
 															onUncTutFun={ uncTutFun }
 														/>{ /* What: Entry Card Component. Why: This is the actual row: a real pick, a day-off/charging card, or a mini-tour launcher, depending on entRcdObj's own kind. How: This is passed entRcdObj/picRcdObj plus every shared handler/animation-state flag. */ }
 
 
 
 														<ColDisCom
-															open={ actEdiStr === `item:${ entRcdObj.eid }` && !!curIteObj }
-															trgEleFun={ trgMapObj.getFun( `edi:${ entRcdObj.eid }` ) } // What: Trigger Element Function. Why: A closing editor holding focus hands it to the button that opened it. How: This looks up this entry's "Edit" button in the trigger map.
+															open={ actEdiStr === iteSloFun( entRcdObj.eid ) && !!curIteObj }
+															trgEleFun={ trgMapObj.getFun( ediKeyFun( entRcdObj.eid ) ) } // What: Trigger Element Function. Why: A closing editor holding focus hands it to the button that opened it. How: This looks up this entry's "Edit" button in the trigger map.
 														>{ /* What: Collapse Disclosure Component. Why: This row's own inline editor should only mount while it is actually open and a real item still exists to edit. How: This wraps the editor wrapper div below. */ }
 
 
@@ -5120,14 +5227,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 																		picDatObj={ picRcdObj }
 																		picIteArr={ staAppObj.items }
 
-																		onCanEdiFun={ () => setActEdiStr( relEdiFun( `item:${ entRcdObj.eid }` ) ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
+																		onCanEdiFun={ () => setActEdiStr( relEdiFun( iteSloFun( entRcdObj.eid ) ) ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
 																		onDelIteFun={ () => { // What: On Delete Item Function. Why: A deleted item's row goes, and its editor's focused "Delete" goes with it, so focus must land on a control that stays. How: This asks for the next row's "Edit" button, else the previous row's, else the Edit Mode opener, then deletes the item.
 
 
-																			const entIndNum = curGroObj.entArr.findIndex( ( curRowObj ) => curRowObj.entRcdObj.eid === entRcdObj.eid ); // What: Entry Index Number. Why: The neighbors are counted from this row's place. How: This reads this entry's position in its group's own entries.
-
-
-																			reqFocFun( firTarFun( trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum + 1 ]?.entRcdObj.eid }` ), trgMapObj.getFun( `edi:${ curGroObj.entArr[ entIndNum - 1 ]?.entRcdObj.eid }` ), ediOpeFun ) ); // What: Focus Request Call. Why: Focus would fall to the page once the deleted row goes. How: This names the next row's "Edit" button first, the previous row's second, and the Edit Mode opener last.
+																			neiFocFun( curGroObj.entArr, entRcdObj.eid ); // What: Neighbor Focus Call. Why: Focus would fall to the page once the deleted row goes. How: This asks for a neighboring row's "Edit" button, else the Edit Mode opener.
 
 																			hanDelFun( entRcdObj.eid, curIteObj.id ); // What: Delete Call. Why: The item itself still has to go. How: This closes the editor and deletes the item, after the collapse unless motion is reduced.
 
@@ -5139,7 +5243,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 																			cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
 
-																			setActEdiStr( relEdiFun( `item:${ entRcdObj.eid }` ) ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This clears actEdiStr when it still points at this row.
+																			setActEdiStr( relEdiFun( iteSloFun( entRcdObj.eid ) ) ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This clears actEdiStr when it still points at this row.
 
 																			annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
