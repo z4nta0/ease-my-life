@@ -1182,6 +1182,9 @@
 
 }
 
+
+/* #region celAftSpa */
+
 .celAftSpa { /* What: Cell After Span. Why: The value after today's changes is the one that matters, starting at its column's left edge. How: This sets it in semibold tabular mono numerals, aligned to the start of its grid cell with its text right-aligned. */
 
 
@@ -1201,6 +1204,10 @@
 
 
 }
+
+/* What: Not Applicable Span Pointer. Why: A row with no value to show reads "N/A" in the same quiet text. How: Its rule sits in the celGenSpa region. */
+
+/* #endregion celAftSpa */
 
 
 

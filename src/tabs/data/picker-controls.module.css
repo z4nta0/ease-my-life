@@ -98,13 +98,6 @@
 
 }
 
-.conSubDiv + .setLinDiv { /* What: Setting Line Div After Controls Subhead Div. Why: The first row under a heading needs a divider above it. How: This draws a hairline on top of the row right after a subhead. */
-
-
-	border-top : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-
-
-}
 
 
 /* #region basRowDiv */
@@ -680,7 +673,7 @@
 
 }
 
-/* What: Controls Subhead Div And Legend Pointer. Why: The fieldset's heading is a legend, and the quiet mono type it shares with the other group headings is written once in the conSubDiv region of the first conGroDiv region. How: This marks where the shared conSubLeg rule applies, so the legend's own padding rule below sits under its parent. */
+/* What: Controls Subhead Div And Legend Pointer. Why: The fieldset's heading is a legend, and the quiet mono type it shares with the other group headings is written once in the first conGroDiv region. How: This marks where the shared conSubLeg rule applies, so the legend's own padding rule below sits under its parent. */
 .picConFie .conSubLeg { /* What: Controls Subhead Legend In Picker Controls Fieldset. Why: The group's heading sits inset over its full-bleed rows, centered between the hairline above and the first row's border below. How: This pads it base vertical spacing above and below and base horizontal spacing at the sides. */
 
 
@@ -963,7 +956,7 @@
 
 /* What: Controls Group Div Pointer. Why: The schedule and item groups are more controls groups, and their rule is written once in the first conGroDiv region. How: This marks where the shared conGroDiv rule applies, so their rows' rules below sit under their parent. */
 
-/* What: Controls Subhead Div Pointer. Why: The schedule and item groups' headings are conSubDiv elements, and their shared type rule and their own padding rule are written once in the conSubDiv region of the first conGroDiv region. How: This marks where those rules apply, so the groups' rows' rules below sit under their parent. */
+/* What: Controls Subhead Div Pointer. Why: The schedule and item groups' headings are conSubDiv elements, and their shared type rule and their own padding rule are written once in the first conGroDiv region. How: This marks where those rules apply, so the groups' rows' rules below sit under their parent. */
 
 
 
@@ -981,6 +974,13 @@
 	justify-content : space-between;
 	min-height      : calc( var( --ver-rhy-p05 ) * 1rem );             /* Vertical Rhythm Base Plus 5 ~= 59.447px */
 	padding         : var( --spa-ver-m03 ) var( --spa-hor-bas );       /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base ~= 14.572px */
+
+
+}
+.conSubDiv + .setLinDiv { /* What: Setting Line Div After Controls Subhead Div. Why: The first row under a heading needs a divider above it. How: This draws a hairline on top of the row right after a subhead. */
+
+
+	border-top : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 
 
 }

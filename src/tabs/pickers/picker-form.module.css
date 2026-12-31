@@ -802,6 +802,9 @@
 
 }
 
+
+/* #region togTexDiv */
+
 .conTogDiv .togTexDiv,
 .daiTogDiv .togTexDiv { /* What: Toggle Text Div In Conditional Toggle Div And Daily Toggle Div. Why: A toggle field's label and help stack together beside its switch. How: This stacks them in a spaced column, while the schedule's own toggles keep their plain block flow. */
 
@@ -819,6 +822,13 @@
 
 
 }
+
+/* What: Form Label Span Pointer. Why: The conditional toggle is named like every other field. How: Its rule sits in the forFieDiv region. */
+
+/* What: Form Help Paragraph Pointer. Why: The conditional toggle's help lines read like every other field's. How: Its rule sits in the forFieDiv region. */
+
+/* #endregion togTexDiv */
+
 
 
 /* #region togSwiBut */
@@ -1158,7 +1168,17 @@
 
 /* What: Daily Toggle Div Pointer. Why: The Daily Generator's toggle row is laid out and divided exactly as the conditional's toggle row is. How: Its rule sits in the conTogDiv region, in the multi-selector rule shared with conTogDiv. */
 
+
+/* #region togTexDiv */
+
 /* What: Toggle Text Div Pointer. Why: The Daily Generator's label and help stack in the same spaced column as the conditional's. How: Its rule sits in the conTogDiv region, in the multi-selector rule shared with conTogDiv. */
+
+/* What: Form Label Label Pointer. Why: The Daily Generator's toggle is named like every other field. How: Its rule sits in the forFieDiv region. */
+
+/* What: Form Help Paragraph Pointer. Why: The Daily Generator's help line reads like every other field's. How: Its rule sits in the forFieDiv region. */
+
+/* #endregion togTexDiv */
+
 
 
 /* #region togSwiBut */
@@ -1198,6 +1218,11 @@
 
 
 }
+
+/* What: Form Label Span Pointer. Why: Each schedule setting is named like every other field. How: Its rule sits in the forFieDiv region. */
+
+/* What: Form Help Paragraph Pointer. Why: Each schedule setting's help line reads like every other field's. How: Its rule sits in the forFieDiv region. */
+
 
 
 /* #region schRowDiv */
@@ -1288,6 +1313,10 @@
 
 
 }
+
+/* What: Form Label Label Pointer. Why: Each schedule toggle is named like every other field. How: Its rule sits in the forFieDiv region. */
+
+/* What: Form Help Paragraph Pointer. Why: Each schedule toggle's help line reads like every other field's. How: Its rule sits in the forFieDiv region. */
 
 
 /* #region togSwiBut */
@@ -1471,6 +1500,13 @@
 
 
 }
+:where( .pooRowDiv[data-row-return-active] ) > * { /* What: Returned Pool Row Div Children. Why: A row's content that comes back after "Cancel" should ease in rather than reappear at once. How: This fades each part in while rising, with :where keeping any part's own animation on top. */
+
+
+	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
 @container appRooDiv ( max-width : 440px ) { /* What: Narrow Pool Row Div. Why: A very narrow app needs tighter columns. How: This applies only when the app matches ( max-width : 440px ). */
 
 
@@ -1481,13 +1517,6 @@
 
 
 	}
-
-
-}
-:where( .pooRowDiv[data-row-return-active] ) > * { /* What: Returned Pool Row Div Children. Why: A row's content that comes back after "Cancel" should ease in rather than reappear at once. How: This fades each part in while rising, with :where keeping any part's own animation on top. */
-
-
-	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 
 
 }

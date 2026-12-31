@@ -451,9 +451,9 @@
 
 /* What: Row Confirm Div Pointer. Why: The reset confirm pair swaps in like the import one. How: Its rule sits in the impRowDiv region. */
 
-/* What: Disabled Tip Span Pointer. Why: A blocked reset explains itself like a blocked export. How: Its rule sits in the expRowDiv region. */
-
 /* What: Row Trigger Button Pointer. Why: The returning "Reset" button eases in like the returning "Import" one. How: Its rule sits in the impRowDiv region. */
+
+/* What: Disabled Tip Span Pointer. Why: A blocked reset explains itself like a blocked export. How: Its rule sits in the expRowDiv region. */
 
 /* #endregion resRowDiv */
 
