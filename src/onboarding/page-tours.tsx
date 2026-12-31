@@ -411,18 +411,10 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 					}
 
-					else if ( tarSteNum === 5 ) { // What: Manual Generation Reset Check. Why: Back from Manual Generation to Edit Picker (tarSteNum 5 is reached only by backing out of the step whose own target is mpgObj) needs any still-spinning pick animation cancelled, so it doesn't settle into a 'done' result behind the tour's back. How: This bumps the Pickers tour's own reset nonce on the shared bus.
+					else if ( tarSteNum === 5 || tarSteNum === 6 ) { // What: Generation Reset Check. Why: Back from Manual Generation to Edit Picker (tarSteNum 5 is reached only by backing out of the step whose own target is mpgObj) must cancel any still-spinning pick animation, so it doesn't settle into a 'done' result behind the tour's back, and Back from Add To Todo List to Manual Generation (tarSteNum 6) needs PicVieCom's own local phase reset to idle, else a leftover 'done'/'sent' phase would let "Re-Roll" or "Done" show on a step never written to expect them. How: This bumps the Pickers tour's own reset nonce on the shared bus.
 
 
-						emlTouObj.set( { resNonNum : ( emlTouObj.get().resNonNum || 0 ) + 1 } ); // What: Reset Nonce Publish. Why: picker-view.tsx renders PicStrCom only while its phase is 'running' or 'done', so bumping this unmounts it immediately, actually cancelling the in-flight animation instead of leaving it to finish on its own. How: This increments the bus's own current resNonNum by 1.
-
-
-					}
-
-					else if ( tarSteNum === 6 ) { // What: Add To Todo List Reset Check. Why: Back from Add To Todo List to Manual Generation needs PicVieCom's own local phase reset back to idle. Otherwise a leftover 'done'/'sent' phase would let "Re-Roll" or "Done" show on a step that was never written to expect them. How: This bumps the same reset nonce as the tarSteNum === 5 branch above.
-
-
-						emlTouObj.set( { resNonNum : ( emlTouObj.get().resNonNum || 0 ) + 1 } ); // What: Reset Nonce Publish. Why: This follows the same reasoning as the tarSteNum === 5 branch above: PicStrCom must unmount so only "Pick One" shows again. How: This increments the bus's own current resNonNum by 1.
+						emlTouObj.set( { resNonNum : ( emlTouObj.get().resNonNum || 0 ) + 1 } ); // What: Reset Nonce Publish. Why: picker-view.tsx renders PicStrCom only while its phase is 'running' or 'done', so bumping this unmounts it immediately, cancelling any in-flight animation so only "Pick One" shows again. How: This increments the bus's own current resNonNum by 1.
 
 
 					}
