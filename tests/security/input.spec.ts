@@ -16,6 +16,7 @@ import { opePicFun   } from '../support/app.ts';     // What: Open Picker Functi
 import { polSetFun   } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun   } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
+import { renGroFun   } from '../support/app.ts';     // What: Rename Group Function. Why: A group is renamed through its name field. How: This opens the field, types the name, and commits it.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Each field lives on its own tab. How: This switches to it through the navigation.
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test        } from '@playwright/test';      // What: Test. Why: Each field is its own test. How: This declares them.
@@ -436,11 +437,7 @@ test( 'a group name typed as markup in the Today header shows as text', async ( 
 
 
 	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
-	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click();                                        // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename. How: This presses it.
+	await renGroFun( curPagObj, curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first(), INJ_PAY_STR ); // What: Payload Rename Call. Why: The payload is typed where a name goes. How: This renames the first group through its name field.
 
 
 	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'group renamed' ); // What: Saved Name String. Why: The tidied name is what the header shows. How: This reads it from the saved state.

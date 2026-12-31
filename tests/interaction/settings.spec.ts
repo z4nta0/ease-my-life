@@ -11,6 +11,7 @@ import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations 
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
 import { seeAniFun   } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
+import { sidPlaFun   } from '../support/states.ts';  // What: Side Placement Function. Why: Picking the side placement is shared with the scan states. How: This chooses "Side" and waits for it to apply.
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { TIP_URL_STR } from '../support/app.ts';     // What: Tip URL String. Why: The tip button must open the test server's placeholder tip page. How: The new tab's address is checked against it.
@@ -44,10 +45,10 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The side place
 
 // #region Helpers
 
-// #region sidPlaFun
+// #region phoSidFun
 
 /**
- * sidPlaFun = Side Placement Function
+ * phoSidFun = Phone Side Function
  *
  * @summary
  * Sizes the page to a phone and chooses the "Side" tab bar placement in
@@ -58,26 +59,26 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The side place
  *
  * @param curPagObj - Current Page Object: The page to size and set.
  *
- * @returns A promise that settles once "Side" is chosen, with no value.
+ * @returns A promise that settles once the side layout applies, with no value.
  *
  * @example
  * ```ts
- * await sidPlaFun(curPagObj) // => Promise<void>
+ * await phoSidFun(curPagObj) // => Promise<void>
  * ```
  *
 */
 
-async function sidPlaFun ( curPagObj : Page ) : Promise< void > {
+async function phoSidFun ( curPagObj : Page ) : Promise< void > {
 
 
 	await curPagObj.setViewportSize( { height : 812, width : 375 } ); // What: Phone Viewport Call. Why: The drawer only exists at 720px wide and below. How: This resizes the page to a phone.
 
-	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: The drawer is the side placement at a phone width. How: This chooses "Side".
+	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This chooses "Side" and waits for it to apply.
 
 
 }
 
-// #endregion sidPlaFun
+// #endregion phoSidFun
 
 
 
@@ -107,7 +108,7 @@ async function sidPlaFun ( curPagObj : Page ) : Promise< void > {
 async function helDraFun ( curPagObj : Page ) : Promise< void > {
 
 
-	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+	await phoSidFun( curPagObj ); // What: Phone Side Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
 
 	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click Call. Why: The checks read the page with help mode on. How: This turns help mode on.
 	await curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first().click(); // What: Drawer Open Call. Why: The drawer is the layer under test. How: This presses the real bar's handle.
@@ -173,7 +174,7 @@ test( 'celebration and pick animation choices save', async ( { page : curPagObj 
 test( 'the tab bar moves to the side', async ( { page : curPagObj } ) => { // What: Placement Test. Why: The tab bar's placement must save and apply. How: This picks "Side" and checks the app root's placement and the saved setting.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: "Side" is a different placement. How: This clicks it.
+	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: "Side" is a different placement. How: This chooses it and waits for it to apply.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.appearance.tabPlacement === 'side', 'placement saved' ); // What: Placement Save Wait. Why: The placement must reach storage. How: This waits for it.
 
@@ -191,7 +192,7 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 	const appMaiLoc = curPagObj.locator( '[data-element-name-hook~="appConMai"]' );         // What: App Main Locator. Why: The main area is what the open drawer makes inert. How: This finds it.
 
 
-	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+	await phoSidFun( curPagObj ); // What: Phone Side Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
 
 
 
@@ -469,7 +470,7 @@ test( 'a closed rail drawer holds no Tab stops, and choosing a tab in it moves f
 	const staButLoc = curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first().locator( '[data-element-name-hook~="navTabBut"]' ).getByText( 'Stats' ); // What: Stats Button Locator. Why: A tab other than the open one is chosen. How: This finds the real bar's "Stats" label.
 
 
-	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
+	await phoSidFun( curPagObj ); // What: Phone Side Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
 
 
 

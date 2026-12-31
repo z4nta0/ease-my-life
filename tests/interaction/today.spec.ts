@@ -16,6 +16,7 @@ import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations 
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
 import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The reminder flows act on a real reminder card. How: This selects them, leaving out tutorials.
+import { renGroFun   } from '../support/app.ts';     // What: Rename Group Function. Why: A group is renamed through its name field. How: This opens the field, types the name, and commits it.
 import { seeAniFun   } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: The streak test pushes an item from the Pickers tab. How: This switches tabs.
 import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
@@ -544,11 +545,7 @@ test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Gro
 
 	// #region Rename Entry
 
-	await namButLoc.click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( 'Renamed Group' ); // What: Rename Fill Call. Why: The group takes a new name. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename. How: This presses it.
+	await renGroFun( curPagObj, namButLoc, 'Renamed Group' ); // What: Rename Call. Why: The group takes a new name. How: This renames it through the field.
 
 	// #endregion Rename Entry
 

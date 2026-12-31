@@ -5,6 +5,7 @@
 
 import { addIteFun   } from '../support/app.ts';     // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { colRenFun   } from '../support/app.ts';     // What: Collide Rename Function. Why: The merge prompt comes from a name that matches another group. How: This renames the first group to the second's name.
 import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
 import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
@@ -268,14 +269,7 @@ test( "a Today group header's merge status and name alert regions are in the pag
 	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
 
 
-	const othNamStr = ( await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).nth( 1 ).textContent() )!.trim(); // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name from its rename button. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
-
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename, which stages the merge prompt. How: This presses it.
+	await colRenFun( curPagObj ); // What: Colliding Rename Call. Why: A matching name stages the merge prompt. How: This renames the first group to the second's name.
 
 	await expect( staLoc ).toHaveAttribute( 'role', 'status' ); // What: Status Role Assertion. Why: The prompt has to be announced politely. How: This checks the region's role.
 	await expect( staLoc ).toContainText( 'already exists' );   // What: Merge Prompt Assertion. Why: The staged merge must reach the region that was in the page all along. How: This checks the region holds the prompt.
@@ -296,14 +290,7 @@ test( 'a confirmed Today group merge is announced and focus lands on the other g
 
 
 	const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ); // What: Name Button Locator. Why: Each group's rename button holds its name. How: This finds them.
-	const othNamStr = ( await namButLoc.nth( 1 ).textContent() )!.trim();           // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name from its rename button. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
-
-
-	await namButLoc.first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename, which stages the merge prompt. How: This presses it.
+	const othNamStr = await colRenFun( curPagObj ); // What: Other Name String. Why: A matching name stages the merge prompt, and focus lands on that group. How: This renames the first group to the second's name.
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Merge' } ).press( 'Enter' ); // What: Merge Press Call. Why: This is the confirmed merge under test. How: This presses Enter on "Merge".
 

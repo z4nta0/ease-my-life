@@ -5,6 +5,7 @@
 
 import { addRemFun   } from './app.ts';           // What: Add Reminder Function. Why: The reminder confirm and editor states need a reminder on Today. How: This adds one through the quick-add form.
 import { aniEndFun   } from './accessibility.ts'; // What: Animation End Function. Why: The legal page is read once its animations settle. How: This waits for them to finish.
+import { colRenFun   } from './app.ts';           // What: Collide Rename Function. Why: The merge prompt state needs two groups with one name. How: This renames the first group to the second's name.
 import { EDI_OPE_STR } from './app.ts';           // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from './today.ts';         // What: Entry Card String. Why: The item confirm state opens a real entry card's editor. How: This selects one.
 import { fakInsFun   } from './app.ts';           // What: Fake Install Function. Why: The install result state needs the browser's install offer. How: This fires a faked offer.
@@ -376,6 +377,43 @@ async function opeAddFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region opeDelFun
+
+/**
+ * opeDelFun = Open Delete Function
+ *
+ * @summary
+ * Opens a delete confirm in an editor's or card's footer: it presses the
+ * footer's "Delete" and waits for the confirm's "Cancel".
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param footLocObj - Foot Locator Object: The footer holding the "Delete"
+ *                     button.
+ *
+ * @returns A promise that settles once "Cancel" shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeDelFun(footLocObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeDelFun ( footLocObj : Locator ) : Promise< void > {
+
+
+	await footLocObj.getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the footer's "Delete".
+
+	await footLocObj.getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
+
+
+}
+
+// #endregion opeDelFun
+
+
+
 // #region opeEdiFun
 
 /**
@@ -697,43 +735,6 @@ async function opeCarGroFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion opeCarGroFun
-
-
-
-// #region opeDelFun
-
-/**
- * opeDelFun = Open Delete Function
- *
- * @summary
- * Opens a delete confirm in an editor's or card's footer: it presses the
- * footer's "Delete" and waits for the confirm's "Cancel".
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param footLocObj - Foot Locator Object: The footer holding the "Delete"
- *                     button.
- *
- * @returns A promise that settles once "Cancel" shows, with no value.
- *
- * @example
- * ```ts
- * await opeDelFun(footLocObj) // => Promise<void>
- * ```
- *
-*/
-
-async function opeDelFun ( footLocObj : Locator ) : Promise< void > {
-
-
-	await footLocObj.getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the footer's "Delete".
-
-	await footLocObj.getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
-
-
-}
-
-// #endregion opeDelFun
 
 
 
@@ -1775,15 +1776,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			await opeEdiFun( curPagObj ); // What: Edit Mode Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
 
 
-			const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ); // What: Name Button Locator. Why: A group is renamed into another. How: This finds the rename buttons.
-			const othNamStr = ( await namButLoc.nth( 1 ).textContent() )!.trim();           // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
-
-
-			await namButLoc.first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
-
-			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
-
-			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter stages the merge prompt. How: This presses it.
+			await colRenFun( curPagObj ); // What: Colliding Rename Call. Why: The state shows the merge prompt, which a matching name stages. How: This renames the first group to the second group's name.
 
 			await curPagObj.locator( '[data-element-name-hook~="merConDiv"]' ).waitFor(); // What: Prompt Wait. Why: The checks read the page once the prompt shows. How: This waits for it.
 
@@ -2203,7 +2196,7 @@ const ALL_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR ]; // What:
 
 // #region Exports
 
-export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeImpFun, opeLegFun, opeResFun, opeStaFun, opeSupFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the state lists, the legal pages' addresses, and the openers the specs share. How: This exports the state lists, the legal paths, and the openers by name.
+export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeImpFun, opeLegFun, opeResFun, opeStaFun, opeSupFun, REA_STA_ARR, REG_STA_ARR, sidPlaFun, STA_RCD_ARR }; // What: Named Exports. Why: These are the state lists, the legal pages' addresses, and the openers the specs share. How: This exports the state lists, the legal paths, and the openers by name.
 
 // #endregion Exports
 

@@ -6,6 +6,7 @@
 import { addIteFun   } from '../support/app.ts';                       // What: Add Items Function. Why: The deleted-under-editor check needs a pool row added through the real form. How: This adds it and saves it.
 import { addRemFun   } from '../support/app.ts';                       // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts';                    // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
+import { colRenFun   } from '../support/app.ts';                       // What: Collide Rename Function. Why: The merge prompt comes from a name that matches another group. How: This renames the first group to the second's name.
 import { conDelFun   } from '../support/app.ts';                       // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { EDI_OPE_STR } from '../support/app.ts';                       // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from '../support/today.ts';                     // What: Entry Card String. Why: The Today item checks open an editor from an entry card. How: This is the selector for an ordinary item's card.
@@ -879,9 +880,7 @@ test( 'a Data tab "Fill all" or "Refill all" hands focus on once it has nothing 
 	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: The first picker's card holds the button. How: This finds the first card.
 
 
-	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-	await picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ).click(); // What: Controls Open Call. Why: The fill row lives inside Controls. How: This presses its toggle.
+	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: The fill row lives inside Controls. How: This opens the card and its Controls.
 
 
 	const filButLoc = picCarLoc.getByRole( 'button', { name : /^(Fill|Refill) all$/ } ); // What: Fill Button Locator. Why: The press goes through this button. How: This finds the card's "Fill all" or "Refill all".
@@ -1506,20 +1505,12 @@ test( 'leaving Edit Mode with Escape drops a pending group merge and hands focus
 
 
 	const opeButLoc = curPagObj.locator( EDI_OPE_STR ).filter( { visible : true } ); // What: Opener Button Locator. Why: Focus must land on the opener drawn at this width. How: This finds the rail's toggle or the footer's button.
-	const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' );                                                                   // What: Name Button Locator. Why: A group is renamed into another. How: This finds the rename buttons.
 
 
 	await opeButLoc.click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
 
 
-	const othNamStr = ( await namButLoc.nth( 1 ).textContent() )!.trim(); // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name. // What: Non-Null Note. Why: A button's text content is never null. How: The ! tells TypeScript it is a string.
-
-
-	await namButLoc.first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches another group. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter stages the merge prompt. How: This presses it.
+	await colRenFun( curPagObj ); // What: Colliding Rename Call. Why: A matching name stages the merge prompt. How: This renames the first group to the second's name.
 
 
 	const canButLoc = curPagObj.locator( '[data-element-name-hook~="merConDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The prompt's button holds focus when Edit Mode closes. How: This finds it.
@@ -1623,10 +1614,7 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 
 	// #region Conditional Delete
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: The sole conditional sits in it. How: This finds the section.
-
-
-	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: The sole conditional sits in it. How: This opens the Conditionals card and finds it.
 
 	await expect( conSecLoc.locator( '[data-element-name-hook~="rowAddSpa"]' ) ).toBeVisible(); // What: Stand-In Assertion. Why: The check only means something while "Add" is disabled. How: This checks the stand-in shows.
 

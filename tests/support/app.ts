@@ -941,6 +941,93 @@ const remCarFun = async ( curPagObj : Page, labTexStr : string ) : Promise< Loca
 
 
 
+// #region renGroFun
+
+/**
+ * renGroFun = Rename Group Function
+ *
+ * @summary
+ * Renames a Today group through its name field: it presses the group's rename
+ * button, types the new name, and presses Enter to commit it. It expects Edit
+ * Mode open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param namButLoc - Name Button Locator: The rename button of the group.
+ * @param newNamStr - New Name String: The name to type.
+ *
+ * @returns A promise that settles once the name is committed, with no value.
+ *
+ * @example
+ * ```ts
+ * await renGroFun(curPagObj, namButLoc, 'Renamed Group') // => Promise<void>
+ * ```
+ *
+*/
+
+const renGroFun = async ( curPagObj : Page, namButLoc : Locator, newNamStr : string ) : Promise< void > => { // What: Rename Group Function. Why: Several suites rename a group in Edit Mode. How: This opens the name field, fills it, and commits.
+
+
+	const namInpLoc = curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ); // What: Name Input Locator. Why: The new name is typed here. How: This finds the field.
+
+
+	await namButLoc.click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+
+	await namInpLoc.fill( newNamStr ); // What: Name Fill Call. Why: The group takes a new name. How: This types it.
+
+	await namInpLoc.press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename. How: This presses it.
+
+
+};
+
+// #endregion renGroFun
+
+
+
+// #region colRenFun
+
+/**
+ * colRenFun = Collide Rename Function
+ *
+ * @summary
+ * Renames the first Today group to the second group's name, which stages the
+ * merge prompt rather than renaming. It expects Edit Mode open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ *
+ * @returns A promise that resolves with the second group's name.
+ * @see {@link othNamStr}
+ *
+ * @example
+ * ```ts
+ * await colRenFun(curPagObj) // => 'Chores'
+ * ```
+ *
+*/
+
+const colRenFun = async ( curPagObj : Page ) : Promise< string > => { // What: Collide Rename Function. Why: Several suites need a rename that collides with another group. How: This reads the second group's name and types it over the first's.
+
+
+	const namButLoc = curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ); // What: Name Button Locator. Why: A group is renamed into another. How: This finds the rename buttons.
+	const othNamStr = ( await namButLoc.nth( 1 ).textContent() )!.trim();           // What: Other Name String. Why: The rename has to collide with a group that already exists. How: This reads the second group's name. // What: Non-Null Note. Why: A button the locator found holds text. How: Its textContent is a string.
+
+
+	await renGroFun( curPagObj, namButLoc.first(), othNamStr ); // What: Colliding Rename Call. Why: The first group takes the second's name. How: This renames it through the field.
+
+
+
+	return othNamStr; // What: Other Name Return. Why: A caller checks the group by this name. How: This hands it back.
+
+
+};
+
+// #endregion colRenFun
+
+
+
 // #region selTabFun
 
 /**
@@ -1242,7 +1329,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, addRowFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, addRowFun, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, renGroFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 
