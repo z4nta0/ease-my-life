@@ -48,6 +48,10 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
 
 // #region Constants
 
+const ADD_INS_ELE = <>We’re all done creating this reminder item. Go ahead and click the “Add” button now to <b>add it to your todo list</b>.</>; // What: Add Instruction Element. Why: Both tours' closing step says the same thing about the "Add" button. How: This is the shared body buiSubFun renders, with a note after it for a recurring reminder.
+
+
+
 const FIR_PAR_ELE = <>Reminders can be thought of as <b>what a normal task would be in a typical todo list app</b>, since not all tasks can be randomly selected. Taking out the trash for pickup is one example, since it must be done on a set day every week.</>; // What: First Paragraph Element. Why: This is the intro modal's shared opening paragraph, identical for both tour variants. How: This is passed as the first entry of IntModCom's own parEleArr prop in the render below.
 
 
@@ -429,19 +433,9 @@ const buiSubFun = ( varKeyStr : string ) : TouSteTyp => ({ // What: Build Submit
 	tabStr : 'today',                                                                       // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Add your new Reminder',                                                       // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : varKeyStr === 'recurring' ? ( // What: Body Element. Why: The recurring varKeyStr needs an extra sentence about the recurrence date the one-time varKeyStr does not. How: This ternary picks between 2 JSX bodies based on varKeyStr.
-
-
-		<>We’re all done creating this reminder item. Go ahead and click the “Add” button now to <b>add it to your todo list</b>. Note: if you selected a day other than today as the recurrence date, this item won’t show up in your todo list until it is due.</> // What: Recurring Body Branch. Why: A recurring reminder dated later than today will not show up until it is due. How: This adds a note saying so after the shared instruction.
-
-
-	) : ( // What: One-Time Body Branch Wrapper. Why: A one-time reminder needs only the shared instruction. How: This renders the instruction alone while varKeyStr is not recurring.
-
-
-		<>We’re all done creating this reminder item. Go ahead and click the “Add” button now to <b>add it to your todo list</b>.</> // What: One-Time Body Branch. Why: A one-time reminder needs only the shared instruction. How: This renders the instruction alone.
-
-
-	)
+	bodEle : varKeyStr === 'recurring' // What: Body Element. Why: The recurring varKeyStr needs an extra sentence about the recurrence date the one-time varKeyStr does not. How: This ternary adds that note to the shared instruction for the recurring varKeyStr.
+		? <>{ ADD_INS_ELE } Note: if you selected a day other than today as the recurrence date, this item won’t show up in your todo list until it is due.</> // What: Recurring Body Branch. Why: A recurring reminder dated later than today will not show up until it is due. How: This adds a note saying so after the shared instruction.
+		: ADD_INS_ELE // What: One-Time Body Branch. Why: A one-time reminder needs only the shared instruction. How: This renders the instruction alone.
 
 
 });
