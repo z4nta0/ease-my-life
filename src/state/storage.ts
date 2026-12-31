@@ -345,6 +345,42 @@ async function reaDatFun () : Promise< RawSavTyp > {
 
 
 
+// #region stiMarFun
+
+/**
+ * stiMarFun = Strip Marker Function
+ *
+ * @summary
+ * Deletes the two markers that describe a localStorage copy's pick log,
+ * __logPartial and __mirrorNoLog, from a state object in place, so neither
+ * rides along into IndexedDB or the app's own state.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param marStaObj - Marker State Object: The state copy to strip.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * stiMarFun(copStaObj) // => void
+ * ```
+ *
+*/
+
+function stiMarFun ( marStaObj : { __logPartial? : unknown, __mirrorNoLog? : unknown } ) : void {
+
+
+	delete marStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The marker only describes a copy whose pick log may be incomplete. How: This deletes it from the object.
+	delete marStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: The marker only describes a warm mirror copy whose pick log was left out. How: This deletes it from the object.
+
+
+}
+
+// #endregion stiMarFun
+
+
+
 // #region wriDatFun
 
 /**
@@ -383,8 +419,8 @@ async function wriDatFun ( appStaObj : StaAppTyp ) : Promise< void > {
 	const copStaObj = JSON.parse( JSON.stringify( resStaObj ) ); // What: Copy State Object. Why: Structured clone cannot take proxies or functions, and although state is meant to be plain JSON, round-tripping it here defensively means a stray non-clonable value cannot kill the whole write. How: This serializes resStaObj to JSON text and immediately parses it back into a plain object.
 
 
-	delete copStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: The marker only describes one warm-mirror copy whose pickLog was left out, so IndexedDB must never keep it, not even when that copy is migrated in after a wipe. How: This deletes it from the clone before the write below.
-	delete copStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The marker only describes a localStorage copy whose pick log may be incomplete, so IndexedDB must never keep it. How: This deletes it from the clone before the write below.
+	stiMarFun( copStaObj ); // What: Marker Strip Call. Why: IndexedDB must never keep a localStorage copy's markers, not even when that copy is migrated in after a wipe. How: This deletes them from the clone before the write below.
+
 
 	copStaObj.__savedAt = Date.now(); // What: Saved At Stamp. Why: mirAdoFun compares this against the localStorage mirror's own stamp to boot from whichever copy was saved last. How: This stamps the clone with the current time in milliseconds.
 
@@ -826,8 +862,7 @@ function mirAdoFun ( idbStaObj : RawSavTyp, mirStaObj : RawSavTyp ) : RawSavTyp 
 	const adoStaObj = { ...mirStaObj, pickLog : adoLogArr }; // What: Adopted State Object. Why: This is the newer state the app boots from. How: This spreads the mirror and sets the chosen pick log.
 
 
-	delete adoStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The adopted pick log is now complete. How: This deletes the marker.
-	delete adoStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: The adopted pick log is now complete. How: This deletes the marker.
+	stiMarFun( adoStaObj ); // What: Marker Strip Call. Why: The adopted pick log is now complete. How: This deletes both markers.
 
 	// #endregion Adopted State Build
 
@@ -1051,9 +1086,10 @@ async function iniStoFun () : Promise< RawSavTyp > {
 	if ( cacStaObj ) { // What: Storage Marker Strip Check. Why: Once read, the storage layer's own markers have done their job and must not ride along into the app's own state. How: This deletes each of them from cacStaObj when there is one.
 
 
-		delete cacStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: logSusBoo now carries what it said. How: This deletes it.
-		delete cacStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: logSusBoo now carries what it said. How: This deletes it.
-		delete cacStaObj.__savedAt;     // What: Saved At Strip. Why: Each write stamps its own copy afresh. How: This deletes it.
+		stiMarFun( cacStaObj ); // What: Marker Strip Call. Why: logSusBoo now carries what the markers said. How: This deletes both.
+
+
+		delete cacStaObj.__savedAt; // What: Saved At Strip. Why: Each write stamps its own copy afresh. How: This deletes it.
 
 
 	}

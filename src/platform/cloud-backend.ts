@@ -66,6 +66,12 @@ const BAT_WRI_NUM = 400;     // What: Batch Writes Number. Why: This bounds how 
 
 // #region Helpers
 
+const manRefFun = ( uidValStr : string ) => doc( firStoObj, 'users', uidValStr );                         // What: Manifest Reference Function. Why: An account's manifest is named the same way everywhere. How: This builds the reference to the account's own document.
+const verColFun = ( uidValStr : string ) => collection( firStoObj, 'users', uidValStr, 'docs' );          // What: Version Collection Function. Why: An account's stored versions live in one collection. How: This builds its reference.
+const verRefFun = ( uidValStr : string, verKeyStr : string ) => doc( verColFun( uidValStr ), verKeyStr ); // What: Version Reference Function. Why: A version's document is named the same way everywhere. How: This builds the reference under the account's versions.
+
+
+
 // #region wriBatFun
 
 /**
@@ -122,7 +128,7 @@ async function wriBatFun ( uidValStr : string, verEntArr : [ string, string | nu
 
 
 
-		const verRefObj = doc( firStoObj, 'users', uidValStr, 'docs', verKeyStr ); // What: Version Reference Object. Why: The write names the version's document. How: This builds its reference.
+		const verRefObj = verRefFun( uidValStr, verKeyStr ); // What: Version Reference Object. Why: The write names the version's document. How: This builds its reference.
 
 
 		if ( verTexStr === null ) batCurObj.delete( verRefObj ); // What: Delete Branch. Why: A null text removes the version. How: This deletes it.
@@ -177,7 +183,7 @@ async function wriBatFun ( uidValStr : string, verEntArr : [ string, string | nu
 function cldBacFun ( uidValStr : string ) : SynBacTyp {
 
 
-	const manRefObj = doc( firStoObj, 'users', uidValStr ); // What: Manifest Reference Object. Why: The manifest is the account's own document. How: This builds its reference.
+	const manRefObj = manRefFun( uidValStr ); // What: Manifest Reference Object. Why: The manifest is the account's own document. How: This builds its reference.
 
 
 
@@ -215,7 +221,7 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 			const docEntArr = await Promise.all( Object.entries( docHasObj ).map( async ( [ docIdeStr, docHasStr ] ) => { // What: Document Entry Array. Why: Versions download at once rather than one by one. How: This reads each and pairs it with its ID.
 
 
-				const verSnaObj = await getDoc( doc( firStoObj, 'users', uidValStr, 'docs', verKeyFun( docIdeStr, docHasStr ) ) ); // What: Version Snapshot Object. Why: The version holds the document's text. How: This reads it.
+				const verSnaObj = await getDoc( verRefFun( uidValStr, verKeyFun( docIdeStr, docHasStr ) ) ); // What: Version Snapshot Object. Why: The version holds the document's text. How: This reads it.
 
 
 				if ( !verSnaObj.exists() ) throw new Error( `Cloud copy is missing ${ docIdeStr }` ); // What: Missing Version Guard. Why: A sync must never merge an incomplete copy. How: This fails the download, so the sync runs again later.
@@ -422,10 +428,10 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 async function delCldFun ( uidValStr : string ) : Promise< void > {
 
 
-	await deleteDoc( doc( firStoObj, 'users', uidValStr ) ); // What: Manifest Delete Call. Why: Without a manifest, no device reads the copy as present. How: This deletes it.
+	await deleteDoc( manRefFun( uidValStr ) ); // What: Manifest Delete Call. Why: Without a manifest, no device reads the copy as present. How: This deletes it.
 
 
-	const verSnaObj = await getDocs( collection( firStoObj, 'users', uidValStr, 'docs' ) ); // What: Version Snapshot Object. Why: Every stored version has to go. How: This lists them.
+	const verSnaObj = await getDocs( verColFun( uidValStr ) ); // What: Version Snapshot Object. Why: Every stored version has to go. How: This lists them.
 
 
 	await wriBatFun( uidValStr, verSnaObj.docs.map( ( verCurObj ) : [ string, null ] => [ verCurObj.id, null ] ) ); // What: Version Delete Call. Why: The copy's content goes with it. How: This deletes every version in batches.
