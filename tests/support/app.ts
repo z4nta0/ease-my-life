@@ -205,8 +205,9 @@ const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< voi
  * opens the form, types the name, picks the group, chooses "Truly Random",
  * moves to the Items step, adds the items, and presses "Create Picker". The
  * group is the first existing one, or a new group typed into its own field
- * when a name is given. It expects the Pickers tab open, and returns once
- * the click lands, without waiting for the picker to be saved.
+ * when a name is given. A check of the filled form can run just before the
+ * create click. It expects the Pickers tab open, and returns once the click
+ * lands, without waiting for the picker to be saved.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -216,6 +217,9 @@ const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< voi
  * @param newGroStr - New Group String: The name of a new group to create for
  *                    the picker, or undefined to use the first existing
  *                    group. Defaults to undefined.
+ * @param befCreFun - Before Create Function: Runs once the items are added,
+ *                    before "Create Picker" is pressed. Defaults to
+ *                    undefined.
  *
  * @returns A promise that settles once "Create Picker" is clicked, with no
  *          value.
@@ -227,7 +231,7 @@ const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< voi
  *
 */
 
-const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : string[], newGroStr? : string ) : Promise< void > => { // What: Create Picker Function. Why: Several suites build a picker through the real form. How: This fills each step of the form and creates the picker.
+const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : string[], newGroStr? : string, befCreFun? : () => Promise< void > ) : Promise< void > => { // What: Create Picker Function. Why: Several suites build a picker through the real form. How: This fills each step of the form and creates the picker.
 
 
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
@@ -256,6 +260,10 @@ const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : stri
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', iteNamArr ); // What: Item Add Call. Why: A new picker needs its items. How: This adds each in turn through the form's rows.
+
+	if ( befCreFun ) await befCreFun(); // What: Before Create Call. Why: A caller can check the filled form. How: This runs befCreFun when one is given.
+
+
 
 	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker and its items. How: This clicks it.
 

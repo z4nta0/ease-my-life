@@ -477,14 +477,20 @@ test( 'a group name typed as markup in the picker controls shows as text', async
 
 
 
-test( 'a picker name and a new group name typed as markup in the picker form show as text', async ( { page : curPagObj } ) => { // What: Form Name Test. Why: A new picker's own name and its group show again on the Pickers tab, the name in the picker's heading and the group in the group rail. How: This creates a picker through the form with the payload as both its name and a new group's name, and checks each shows as text.
+test( 'a picker name, a new group name, and an item name typed as markup in the picker form show as text', async ( { page : curPagObj } ) => { // What: Form Name Test. Why: A new item's name shows again in the form's own pool row, and the picker's name and group show again on the Pickers tab, the name in the picker's heading and the group in the group rail. How: This creates a picker through the form with the payload as its name, a new group's name, and an item's name, and checks each shows as text.
 
 
 	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: The form lives on the Pickers tab. How: This switches to it.
 
 
 
-	await crePicFun( curPagObj, INJ_PAY_STR, [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where the picker's name goes and where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as the picker's name and as a new group, adds two items, and creates the picker.
+	await crePicFun( curPagObj, INJ_PAY_STR, [ INJ_PAY_STR, 'Markup Item B' ], INJ_PAY_STR, async () => { // What: Picker Create Call. Why: The payload is typed where a picker's name, a new group's name, and an item's name go, and the item's pool row is gone once the picker is created. How: This fills the form, checks the pool row just before creating, and creates the picker.
+
+
+		await texCheFun( curPagObj, INJ_PAY_STR, curPagObj.locator( '[class*="pooNamDiv"]', { hasText : INJ_PAY_STR } ) ); // What: Pool Text Check Call. Why: The item's name shows again in the form's pool row. How: This checks a pool row reads the name as text and it ran nothing.
+
+
+	} );
 
 
 	const savGroStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'picker created' );   // What: Saved Group String. Why: The tidied group name is what the group rail shows. How: This reads it from the saved state.
