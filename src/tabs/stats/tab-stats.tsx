@@ -27,7 +27,7 @@ import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entr
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { PagHeaCom    } from '../../ui/page-header.tsx';      // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';        // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens. It also checks which kind a mode is.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
 import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every "Conditionals", "Reminders", and picker box below.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
@@ -2531,7 +2531,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                    // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for "Spent" and measures things differently below. How: This checks the scoped picker's own mode.
 	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                      // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
-	const useWeiBoo = isaPicBoo && !!scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
+	const useWeiBoo = isaPicBoo && !!scoPicObj && PIC_NAM_OBJ.isaWeiFun( scoPicObj.mode ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
 
 
 

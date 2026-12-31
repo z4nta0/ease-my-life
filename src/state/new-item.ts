@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { PIC_NAM_OBJ } from '../core/pickers.ts';    // What: Pickers Namespace Object. Why: An ease-mode item is stamped with its picker's average drift band, and an ease-down item starts at the shared full-charge ceiling when its picker has no threshold of its own. How: This supplies the ease modes' drift-band and charge-threshold defaults.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';    // What: Pickers Namespace Object. Why: An ease-mode item is stamped with its picker's average drift band, and an ease-down item starts at the shared full-charge ceiling when its picker has no threshold of its own. How: This supplies the ease modes' drift-band and charge-threshold defaults. It also checks which kind a mode is.
 import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier Function. Why: A new item with no ID of its own needs a fresh one. How: This mints an 'it_' ID.
 import { uniNamFun   } from '../utils/format.ts';    // What: Unique Name Function. Why: Two items in the same picker can't share a name. How: This de-duplicates the new item's name against its siblings.
 
@@ -74,7 +74,7 @@ function buiIteFun ( curPicObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >,
 
 
 	const isaDowBoo = curPicObj && curPicObj.mode === 'ease-down';                                     // What: Is-A Down Boolean. Why: Only Ease Down needs the special charged-value/fairness-weight treatment below. How: This is true only when curPicObj exists and its own mode is 'ease-down'.
-	const isaEasBoo = curPicObj && ( curPicObj.mode === 'ease-up' || curPicObj.mode === 'ease-down' ); // What: Is-An Ease Boolean. Why: Both ease modes need their own drift-band fields stamped below. How: This is true when curPicObj's own mode is either ease-up or ease-down.
+	const isaEasBoo = curPicObj && PIC_NAM_OBJ.isaEasFun( curPicObj.mode );     // What: Is-An Ease Boolean. Why: Both ease modes need their own drift-band fields stamped below. How: This is true when curPicObj's own mode is either ease-up or ease-down.
 
 	let weiValNum = 1; // What: Weight Value Number. Why: Every non-ease-down item just uses the plain default weight; only ease-down overrides it below. How: This starts at 1.
 	let iniValNum = 0; // What: Initial Value Number. Why: Every non-ease-down item just uses the plain default value; only ease-down overrides it below. How: This starts at 0.

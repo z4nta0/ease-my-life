@@ -29,7 +29,7 @@ import { norPicFun   } from '../core/pickers.ts';        // What: Normalize Pick
 import { ONB_CHE_OBJ } from './onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Resolving a checklist item can flip the closing Generate card's own readiness. How: This is called (reaGenFun) from setCarFun below.
 import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: A sample picker being (re)seeded must skip the normal name de-duplication so its canonical name stays intact. How: This is checked against inside addPicFun below.
 import { parDatFun   } from '../utils/date.ts';          // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
-import { PIC_NAM_OBJ } from '../core/pickers.ts';        // What: Pickers Namespace Object. Why: Pickers, items, and conditionals with no threshold or drift band of their own fall back to the shared defaults. How: This reads PIC_NAM_OBJ.THR_VAL_NUM and DEF_EAS_OBJ wherever one is resolved.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';        // What: Pickers Namespace Object. Why: Pickers, items, and conditionals with no threshold or drift band of their own fall back to the shared defaults. How: This reads PIC_NAM_OBJ.THR_VAL_NUM and DEF_EAS_OBJ wherever one is resolved. It also checks which kind a mode is.
 import { PWA_NAM_OBJ } from '../platform/pwa.ts';        // What: Progressive Web App Namespace Object. Why: The very first picker a user creates is the first data worth protecting from storage eviction. How: This is called (askFirFun) once, from inside addPicFun below.
 import { ranIdeFun   } from '../utils/random-id.ts';     // What: Random Identifier Function. Why: Each new record, such as a picker, needs a fresh ID. How: This mints one from each kind's own prefix.
 import { rebPenFun   } from './pending-mutations.ts';    // What: Rebase Pending Function. Why: A direct value edit to an Ease Down item must not leave its own entry decaying from the old value. How: This is called by updIteFun after spuDroFun.
@@ -3042,7 +3042,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			// #region Item Defaults
 
 			const iniValNum = picArgObj.mode === 'ease-down' ? PIC_NAM_OBJ.THR_VAL_NUM : 0;   // What: Initial Value Number. Why: Every new item's own starting drift value depends on the picker's own mode. How: This is the full-charge ceiling, PIC_NAM_OBJ.THR_VAL_NUM, for ease-down (starts "charged"), else 0.
-			const isaEasBoo = picArgObj.mode === 'ease-up' || picArgObj.mode === 'ease-down'; // What: Is-An Ease Boolean. Why: Only an ease-mode item carries its own per-item drift band. How: This is true when mode is either ease-up or ease-down.
+			const isaEasBoo = PIC_NAM_OBJ.isaEasFun( picArgObj.mode ); // What: Is-An Ease Boolean. Why: Only an ease-mode item carries its own per-item drift band. How: This is true when mode is either ease-up or ease-down.
 			const isaDowBoo = picArgObj.mode === 'ease-down';                                 // What: Is-A Down Boolean. Why: Only ease-down forces every item to a uniform starting weight of 1 regardless of any user-supplied weight. How: This is true only when mode is 'ease-down'.
 
 			// #endregion Item Defaults

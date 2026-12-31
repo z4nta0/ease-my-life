@@ -23,7 +23,7 @@ import { freEdiFun   } from './list-sorting.ts';         // What: Freeze Edited 
 import { IcoSvgCom   } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The vacation toggle needs a recognizable glyph. How: This is rendered inside the toggle.
 import { InfTipCom   } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A truncated mode or group label still needs to show its full text on demand. How: This wraps those two labels.
 import { iteKeyFun   } from '../../state/store.ts';      // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
-import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math the picking engine uses. How: This is called for the ease band and its day conversion.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math the picking engine uses. How: This is called for the ease band and its day conversion. It also checks which kind a mode is.
 import { PicConCom   } from './picker-controls.tsx';     // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks and when-it-runs body. How: This is rendered inside the Controls disclosure.
 import { RowAddCom   } from './section-parts.tsx';       // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the item list.
 import { RowHeaCom   } from './section-parts.tsx';       // What: Row Header Component. Why: Each item row's header swaps between a live name input and a toggle button. How: This is rendered once per item.
@@ -125,7 +125,7 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 	const sorOptArr = [ ...SOR_SHA_OBJ.namArr ]; // What: Sort Options Array. Why: Every mode shares at least the Name sort. How: This starts with the 2 Name entries every mode gets, then more are pushed below depending on picModStr.
 
 
-	if ( picModStr === 'ease-up' || picModStr === 'ease-down' ) { // What: Ease Modes Branch. Why: Ease modes sort by charge and by their own soonest/shortest band. How: This pushes the Charge and Range options.
+	if ( PIC_NAM_OBJ.isaEasFun( picModStr ) ) { // What: Ease Modes Branch. Why: Ease modes sort by charge and by their own soonest/shortest band. How: This pushes the Charge and Range options.
 
 
 		const ranLabStr = picModStr === 'ease-down' ? 'Shortest' : 'Soonest'; // What: Range Label String. Why: The Range sort's own label reads differently for ease-up vs ease-down, matching the item editor's own "Soonest"/"Shortest" wording. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
@@ -152,7 +152,7 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 
 	}
 
-	else if ( picModStr === 'weighted' || picModStr === 'dynamic' ) { // What: Weighted Modes Branch. Why: Weighted and dynamic modes sort by weight, and dynamic also by boost. How: This pushes the Weight options, plus Boost for dynamic.
+	else if ( PIC_NAM_OBJ.isaWeiFun( picModStr ) ) { // What: Weighted Modes Branch. Why: Weighted and dynamic modes sort by weight, and dynamic also by boost. How: This pushes the Weight options, plus Boost for dynamic.
 
 
 		sorOptArr.push( { keyStr : 'count-asc', labStr : 'Weight (Low to High)' }, { keyStr : 'count-desc', labStr : 'Weight (High to Low)' } ); // What: Weight Options Push. Why: Weighted/dynamic modes reuse the generic count field to mean weight. How: This appends both weight sort directions.
@@ -282,8 +282,8 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 	const eliCouNum = picIteArr.filter( ( iteCurObj ) => !iteCurObj.vacation ).length;                                        // What: Eligible Count Number. Why: The header's own count reads as "N of M", N being how many are actually eligible. How: This counts every item that isn't on vacation.
 	const allVacBoo = picIteArr.length > 0 && picIteArr.every( ( iteCurObj ) => iteCurObj.vacation );                         // What: All Vacation Boolean. Why: A card whose every item is on vacation gets its own visual "inactive" treatment. How: This is true only when there's at least one item and every one of them is on vacation.
 	const secOpeBoo = isaDraBoo || colMapObj[ picCurObj.id ] === false;                                                       // What: Section Open Boolean. Why: A draft is always expanded (its header toggle is disabled, see the header button's disabled prop below); an existing picker reads its own persisted state. How: This is true for a draft, or when the persisted entry is explicitly false.
-	const isaEasBoo = picCurObj.mode === 'ease-up' || picCurObj.mode === 'ease-down';                                         // What: Is-An Ease Boolean. Why: The item sort entries and the meta text per item both depend on this. How: This is true whenever picCurObj.mode is 'ease-up' or 'ease-down'.
-	const useWeiBoo = picCurObj.mode === 'weighted' || picCurObj.mode === 'dynamic';                                          // What: Use Weight Boolean. Why: Same reasoning as isaEasBoo, for the weighted/dynamic modes. How: This is true whenever picCurObj.mode is 'weighted' or 'dynamic'.
+	const isaEasBoo = PIC_NAM_OBJ.isaEasFun( picCurObj.mode );                                         // What: Is-An Ease Boolean. Why: The item sort entries and the meta text per item both depend on this. How: This is true whenever picCurObj.mode is 'ease-up' or 'ease-down'.
+	const useWeiBoo = PIC_NAM_OBJ.isaWeiFun( picCurObj.mode );                                          // What: Use Weight Boolean. Why: Same reasoning as isaEasBoo, for the weighted/dynamic modes. How: This is true whenever picCurObj.mode is 'weighted' or 'dynamic'.
 	const incDaiBoo = isaDraBoo ? picCurObj.includeInDaily! : staAppObj.daily.pickerIds.includes( picCurObj.id );             // What: Included Daily Boolean. Why: PicConCom needs to know this picker's own current Daily Generator membership. How: This reads the draft's own includeInDaily for the draft card, else checks staAppObj.daily.pickerIds for picCurObj.id. // What: Non-Null Note. Why: staNewFun always sets the draft's includeInDaily, and its edits only ever replace it with another boolean. How: The ! tells TypeScript it's set on a draft.
 	const conColBoo = !!colMapObj[ conKeyFun( picCurObj.id ) ];                                                               // What: Controls Collapsed Boolean. Why: The Controls disclosure's own persisted state is keyed separately from the card's own open/closed state. How: This reads colMapObj at the ':controls' suffix key.
 	const iteColBoo = isaDraBoo ? !draIteBoo : !!colMapObj[ iteKeyFun( picCurObj.id ) ];                                      // What: Items Collapsed Boolean. Why: A draft's own Items section tracks draIteBoo instead of the normal persisted map. How: This reads draIteBoo for a draft, otherwise the persisted entry at the ':items' suffix key.

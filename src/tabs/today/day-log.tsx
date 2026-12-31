@@ -16,7 +16,7 @@ import { isoDayFun    } from '../../utils/date.ts';        // What: ISO Day Func
 import { isoMidFun    } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { midDatFun    } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
 import { parDatFun    } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file converts a drift band to days against the shared full-charge ceiling, a conditional's own range falls back to the pickers' default band, and a picker with no group falls under the shared name for ungrouped pickers. How: This calls the pickers' drift-to-day conversion and reads their shared defaults, such as THR_VAL_NUM.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file converts a drift band to days against the shared full-charge ceiling, a conditional's own range falls back to the pickers' default band, and a picker with no group falls under the shared name for ungrouped pickers. How: This calls the pickers' drift-to-day conversion and reads their shared defaults, such as THR_VAL_NUM. It also checks which kind a mode is.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the check for which tasks are due today. How: These are called in RemLogCom below.
 import { useLeaMouFun } from '../../ui/leave-mount.ts';    // What: Use Leave Mount Function. Why: A status chip or done count that goes away fades out before it unmounts. How: This is called by StaIcoCom and DonChiCom to hold the chip through its leave.
@@ -283,7 +283,7 @@ const easRanFun = ( thrValNum : number, easMaxNum : number, easMinNum : number )
 function conSubFun ( conRcdObj : ConRcdTyp ) : string {
 
 
-	if ( conRcdObj.mode === 'ease-up' || conRcdObj.mode === 'ease-down' ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range. How: This computes that range from conRcdObj's own threshold/ease-min/ease-max.
+	if ( PIC_NAM_OBJ.isaEasFun( conRcdObj.mode ) ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range. How: This computes that range from conRcdObj's own threshold/ease-min/ease-max.
 
 
 		const thrValNum = PIC_NAM_OBJ.thrValFun( conRcdObj.threshold ); // What: Threshold Value Number. Why: This conditional's own range is relative to its own threshold, falling back to the shared default. How: This reads conRcdObj's own threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM.
@@ -486,7 +486,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 
 
 
-	if ( picModStr === 'ease-up' || picModStr === 'ease-down' ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range instead of a weight. How: This computes that range from iteRcdObj's own (or picRcdObj's own) ease-min/ease-max.
+	if ( PIC_NAM_OBJ.isaEasFun( picModStr ) ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range instead of a weight. How: This computes that range from iteRcdObj's own (or picRcdObj's own) ease-min/ease-max.
 
 
 		const easMinNum = iteRcdObj.easeMin ?? picRcdObj.easeMin ?? 1; // What: Ease Minimum Number. Why: The range below needs this item's own effective ease-min, falling back to its picker's own. How: This reads iteRcdObj's own easeMin, then picRcdObj's own, then 1.
@@ -511,34 +511,6 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 }
 
 // #endregion iteSubFun
-
-
-
-// #region neuModFun
-
-/**
- * neuModFun = Neutral Mode Function
- *
- * @summary
- * Says whether a mode reads neutral: the weighted and random modes get a
- * visually neutral pill instead of a tinted one.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param modKeyStr - Mode Key String: The mode key to check.
- *
- * @returns True for the weighted and random modes, false for any other.
- *
- * @example
- * ```ts
- * neuModFun('random') // => true
- * ```
- *
-*/
-
-const neuModFun = ( modKeyStr : string ) : boolean => modKeyStr === 'weighted' || modKeyStr === 'random'; // What: Neutral Mode Function. Why: See the doc comment just above. How: This checks modKeyStr against both literal keys.
-
-// #endregion neuModFun
 
 // #endregion Helpers
 
@@ -1654,7 +1626,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 					const trgFlaBoo = CON_NAM_OBJ.supGatFun( conRcdObj );      // What: Triggered Flag Boolean. Why: Both the pill and the affected-pickers wording below depend on whether this conditional actually fired today. How: This calls CON_NAM_OBJ.supGatFun, the shared active-and-triggered check.
 					const hasValBoo = CON_NAM_OBJ.modValFun( conRcdObj.mode ); // What: Has Value Boolean. Why: Some conditional modes track no value at all. How: This asks CON_NAM_OBJ.modValFun for conRcdObj's own mode.
 					const genSnaObj = genConObj[ conRcdObj.id ];               // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
-					const neuModBoo = neuModFun( conRcdObj.mode );             // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about conRcdObj's own mode.
+					const neuModBoo = PIC_NAM_OBJ.isaProFun( conRcdObj.mode );             // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks PIC_NAM_OBJ.isaProFun about conRcdObj's own mode.
 					const modLabStr = SED_NAM_OBJ.modLabFun( conRcdObj.mode ); // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for conRcdObj's own mode.
 					const attEleArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached Element Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
 
@@ -1826,7 +1798,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 	const genIteObj = ( staAppObj.today.genLog && staAppObj.today.genLog.items ) || {};               // What: Generation Item Object. Why: The value cells below need each item's own at-generation snapshot. How: This reads staAppObj's own today.genLog.items, or an empty object when there is none yet.
 	const hasRowBoo = iteFlaMap.size > 0;                                                             // What: Has Row Boolean. Why: A manual override on an otherwise-suppressed picker must still render its real table, not the static rested row. How: This is true once any item earned at least one flag today.
 	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode );                                        // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode.
-	const neuModBoo = neuModFun( picRcdObj.mode );                                                    // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about picRcdObj's own mode.
+	const neuModBoo = PIC_NAM_OBJ.isaProFun( picRcdObj.mode );                                                    // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks PIC_NAM_OBJ.isaProFun about picRcdObj's own mode.
 
 
 	if ( !hasRowBoo && isaSupBoo ) { // What: Suppressed Rest Guard. Why: A picker suppressed today with no pick-log rows of its own today renders as a single static rested row instead of its full table. How: This checks both conditions before returning the rested-row branch below.

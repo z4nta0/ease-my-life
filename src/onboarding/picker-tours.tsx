@@ -9,7 +9,7 @@ import { GuiTouCom    } from './tour-runner.tsx';                // What: Guided
 import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph identifying this as a picker tutorial. How: This is rendered inside the intro modal's icon prop below.
 import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each picker mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this picker's own icon/title/paragraphs/pills.
 import { ONB_ASP_ARR  } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set PIC_SAM_OBJ below indexes by ID. How: This is PIC_SAM_OBJ's own source array below.
-import { PIC_NAM_OBJ  } from '../core/pickers.ts';               // What: Pickers Namespace Object. Why: A sample's day overrides become the drift values the item editor stores. How: This is called via PIC_NAM_OBJ.dayDriFun.
+import { PIC_NAM_OBJ  } from '../core/pickers.ts';               // What: Pickers Namespace Object. Why: A sample's day overrides become the drift values the item editor stores. How: This is called via PIC_NAM_OBJ.dayDriFun. It also checks which kind a mode is.
 import { SED_NAM_OBJ  } from '../state/seed.ts';                 // What: Seed Namespace Object. Why: The intro modal's own pill needs this picker's own mode label, not its raw mode key. How: This is called as SED_NAM_OBJ.modLabFun with picRcdObj's own mode to resolve modLabStr below.
 import { useTouPhaFun } from './tour-phase.ts';                  // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
@@ -1021,8 +1021,8 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 	// #region Step List Build
 
-	const isaEasBoo = picRcdObj.mode === 'ease-up' || picRcdObj.mode === 'ease-down'; // What: Is-An Ease Boolean. Why: The Soonest/Latest steps only apply to Ease Up/Ease Down samples; every other mode's item editor does not have those rows at all. How: This checks picRcdObj's own mode against both ease mode keys.
-	const useWeiBoo = picRcdObj.mode === 'weighted' || picRcdObj.mode === 'dynamic';  // What: Use Weight Boolean. Why: The Weight step is the mirror image of isaEasBoo; only Weighted/Dynamic samples get it. How: This checks picRcdObj's own mode against both weight-using mode keys.
+	const isaEasBoo = PIC_NAM_OBJ.isaEasFun( picRcdObj.mode ); // What: Is-An Ease Boolean. Why: The Soonest/Latest steps only apply to Ease Up/Ease Down samples; every other mode's item editor does not have those rows at all. How: This checks picRcdObj's own mode against both ease mode keys.
+	const useWeiBoo = PIC_NAM_OBJ.isaWeiFun( picRcdObj.mode );  // What: Use Weight Boolean. Why: The Weight step is the mirror image of isaEasBoo; only Weighted/Dynamic samples get it. How: This checks picRcdObj's own mode against both weight-using mode keys.
 	const isaDynBoo = picRcdObj.mode === 'dynamic';                                   // What: Is-A Dynamic Boolean. Why: The Boost step is narrower still; only Dynamic samples (not plain Weighted) get that row at all. How: This checks picRcdObj's own mode against the dynamic mode key.
 
 	const steObjArr = [ // What: Step Object Array. Why: GuiTouCom needs this sample's own full ordered step list, varying in length by mode (isaEasBoo/useWeiBoo/isaDynBoo above decide which optional steps are included). How: This concatenates the shared steps with whichever mode-specific ones apply.

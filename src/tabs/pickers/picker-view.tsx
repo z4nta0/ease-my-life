@@ -23,7 +23,7 @@ import { IteCarCom    } from './item-card.tsx';              // What: Item Card 
 import { latFocFun    } from '../../ui/focus-handoff.ts';    // What: Later Focus Function. Why: A settled pick's buttons swap after a delay. How: This is called by the action buttons' handlers.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this file's own tag, class, and hook.
 import { penFacFun    } from './pending-edit.ts';            // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values. It also checks which kind a mode is.
 import { PicForCom    } from './picker-form.tsx';            // What: Picker Form Component. Why: Editing a picker's details reuses the create form's Details step. How: This is rendered in place of the view while ediOpeBoo is on.
 import { PicStrCom    } from '../../ui/picker-strip.tsx';    // What: Picker Strip Component. Why: "Pick One" plays the shared reel, spotlight, or dissolve reveal before showing its result. How: This is rendered in the run stage while a pick is cycling.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';        // What: Pill Tag Component. Why: Small status labels need a consistent pill styling. How: This wraps each label, the picker's mode name for one.
@@ -373,7 +373,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Pool Row State
 
-	const traDriBoo = picDatObj.mode !== 'random' && picDatObj.mode !== 'weighted'; // What: Tracks Drift Boolean. Why: Only a mode other than random or weighted keeps a drifting value per item. How: This is true for those modes, and gates both the drift toggle's starting state and its button.
+	const traDriBoo = !PIC_NAM_OBJ.isaProFun( picDatObj.mode ); // What: Tracks Drift Boolean. Why: Only a mode other than random or weighted keeps a drifting value per item. How: This is true for those modes, and gates both the drift toggle's starting state and its button.
 
 	const [ shoDriBoo, setShoDriBoo ]                       = React.useState( traDriBoo );                // What: Show Drift Boolean And Setter. Why: A non-random/weighted picker's pool rows can reveal each item's drift/readiness bar, which the pool header's own toggle shows or hides. How: This starts true whenever the picker's mode isn't 'random' or 'weighted', and is toggled by the pool header's own "Show drift" or "Hide drift" toggle.
 	const [ newDraObj, setNewDraObj ]                       = React.useState< IteRcdTyp | null >( null ); // What: New Draft Object And Setter. Why: Adding a new pool item is held as a local draft, not committed to the store, until "Save", so a reload or tab-switch discards an in-progress item, matching the new-picker create flow. How: This is the editing item; patNewFun (below) edits it locally, and cmtNewFun commits it via the real store actions on "Save".
@@ -504,8 +504,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ newCloStr, setNewCloStr ] = React.useState< false | 'cancel' | 'save' >( false ); // What: New Closing String And Setter. Why: The new-item draft's own editor needs to play a closing animation before it's actually torn down, distinguishing a "Save" close from a "Cancel" close. How: This holds 'save', 'cancel', or false, consumed by the new-item editor's onCloEndFun handler below.
 
 	const addWraRef = React.useRef< HTMLDivElement | null >( null );                  // What: Add Wrap Reference. Why: Both the new-item and edit-item flows render into this same below-the-list slot, which needs a stable handle so it can be scrolled into view. How: This is attached to the iteAddDiv div's own ref prop, below.
-	const useWeiBoo = picDatObj.mode === 'weighted' || picDatObj.mode === 'dynamic';  // What: Use Weight Boolean. Why: Only these two modes use a weight the user sets on an item. How: This gates whether weight fields are carried over/shown throughout this view.
-	const isaEasBoo = picDatObj.mode === 'ease-up' || picDatObj.mode === 'ease-down'; // What: Is-An Ease Boolean. Why: Only these two modes use the easeMin/easeMax drift band at all. How: This gates whether ease fields are carried over/shown throughout this view.
+	const useWeiBoo = PIC_NAM_OBJ.isaWeiFun( picDatObj.mode );  // What: Use Weight Boolean. Why: Only these two modes use a weight the user sets on an item. How: This gates whether weight fields are carried over/shown throughout this view.
+	const isaEasBoo = PIC_NAM_OBJ.isaEasFun( picDatObj.mode ); // What: Is-An Ease Boolean. Why: Only these two modes use the easeMin/easeMax drift band at all. How: This gates whether ease fields are carried over/shown throughout this view.
 
 
 

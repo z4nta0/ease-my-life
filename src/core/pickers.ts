@@ -496,6 +496,89 @@ function eliPooFun ( iteSouArr : IteRcdTyp[] ) : IteRcdTyp[] { return iteSouArr.
 
 
 
+// #region isaEasFun
+
+/**
+ * isaEasFun = Is-An Ease Function
+ *
+ * @summary
+ * Says whether a mode is one of the two ease modes, ease-up and ease-down,
+ * which plan an item's charge between a soonest and a latest day count.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modKeyStr - Mode Key String: A picker's or conditional's own mode.
+ *
+ * @returns Whether modKeyStr is an ease mode.
+ *
+ * @example
+ * ```ts
+ * isaEasFun('ease-up') // => true
+ * ```
+ *
+*/
+
+const isaEasFun = ( modKeyStr : string | undefined ) : boolean => modKeyStr === 'ease-up' || modKeyStr === 'ease-down'; // What: Is-An Ease Function. Why: The ease modes share fields and controls that no other mode has. How: This is true for ease-up and ease-down.
+
+// #endregion isaEasFun
+
+
+
+// #region isaProFun
+
+/**
+ * isaProFun = Is-A Probability Function
+ *
+ * @summary
+ * Says whether a mode keeps no drifting value: random and weighted, the
+ * probability family, rather than dynamic, ease-up, and ease-down.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modKeyStr - Mode Key String: A picker's or conditional's own mode.
+ *
+ * @returns Whether modKeyStr is a probability mode.
+ *
+ * @example
+ * ```ts
+ * isaProFun('random') // => true
+ * ```
+ *
+*/
+
+const isaProFun = ( modKeyStr : string | undefined ) : boolean => modKeyStr === 'random' || modKeyStr === 'weighted'; // What: Is-A Probability Function. Why: The probability modes have no drift to show or advance. How: This is true for random and weighted.
+
+// #endregion isaProFun
+
+
+
+// #region isaWeiFun
+
+/**
+ * isaWeiFun = Is-A Weight Function
+ *
+ * @summary
+ * Says whether a mode uses a weight the user sets: weighted and dynamic.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modKeyStr - Mode Key String: A picker's or conditional's own mode.
+ *
+ * @returns Whether modKeyStr is a weighted mode.
+ *
+ * @example
+ * ```ts
+ * isaWeiFun('dynamic') // => true
+ * ```
+ *
+*/
+
+const isaWeiFun = ( modKeyStr : string | undefined ) : boolean => modKeyStr === 'weighted' || modKeyStr === 'dynamic'; // What: Is-A Weight Function. Why: Only these two modes have weights to show and edit. How: This is true for weighted and dynamic.
+
+// #endregion isaWeiFun
+
+
+
 // #region iteEasFun
 
 /**
@@ -1436,6 +1519,9 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	driDayFun   : driDayFun,   // What: Drift Day Function. Why: This shows an ease band as soonest and latest days. How: This exports driDayFun under its own matching name.
 	easEliFun   : easEliFun,   // What: Ease Eligible Function. Why: This tells whether an ease-mode item is currently eligible to be picked. How: This exports easEliFun under its own matching name.
 	getSteFun   : getSteFun,   // What: Get Step Function. Why: This gives the step an ease item or conditional moves by, its own kept one or a fresh roll. How: This exports getSteFun under its own matching name.
+	isaEasFun   : isaEasFun,   // What: Is-An Ease Function. Why: Callers need to know whether a mode is an ease mode. How: This exports isaEasFun under its own matching name.
+	isaProFun   : isaProFun,   // What: Is-A Probability Function. Why: Callers need to know whether a mode is random or weighted. How: This exports isaProFun under its own matching name.
+	isaWeiFun   : isaWeiFun,   // What: Is-A Weight Function. Why: Callers need to know whether a mode uses user-set weights. How: This exports isaWeiFun under its own matching name.
 	iteEasFun   : iteEasFun,   // What: Item Ease Function. Why: This gives an item's own resolved ease band. How: This exports iteEasFun under its own matching name.
 	modEliFun   : modEliFun,   // What: Mode Eligible Function. Why: This gives a pool item's own mode-specific eligibility. How: This exports modEliFun under its own matching name.
 	OTH_GRO_STR : OTH_GRO_STR, // What: Other Group String. Why: The catch-all group name is shared outside this file. How: This exports OTH_GRO_STR under its own matching name.

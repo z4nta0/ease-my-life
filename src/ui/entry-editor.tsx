@@ -16,7 +16,7 @@ import { EdiFooCom   } from './editor-footer.tsx';  // What: Editor Footer Compo
 import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as the label of the InfTipCom built in eurTipEle.
 import { InfTipCom   } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
 import { NonRowCom   } from './ease-rows.tsx';      // What: None Row Component. Why: A random item's "No weight" row is shared with the conditional controls. How: This is rendered in place of the weight stepper when the item's picker is random.
-import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, the ease day range converts between drift values and days, and the Fill and Refill rows check the picker's threshold. How: This is called for the ease band, day conversion, and threshold helpers (PIC_NAM_OBJ.aveEasFun, for one).
+import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, the ease day range converts between drift values and days, and the Fill and Refill rows check the picker's threshold. How: This is called for the ease band, day conversion, and threshold helpers (PIC_NAM_OBJ.aveEasFun, for one). It also checks which kind a mode is.
 import { TogSwiCom   } from './toggle-switch.tsx';  // What: Toggle Switch Component. Why: The Active row's switch is shared with the conditional controls. How: This is rendered in EntEdiCom's Active row.
 import { WeiSteCom   } from './weight-stepper.tsx'; // What: Weight Stepper Component. Why: The weight row's minus, value, and plus control is shared with the conditional controls' odds row. How: This is rendered in EntEdiCom's weight row for weighted and dynamic items.
 
@@ -173,8 +173,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	// #region Mode-Derived Display Values
 
 	const picModStr = picDatObj ? picDatObj.mode : 'random';                // What: Picker Mode String. Why: Nearly every row below renders differently depending on the picker's own mode. How: This reads picker.mode, falling back to 'random' when no picker was passed at all.
-	const isaEasBoo = picModStr === 'ease-up' || picModStr === 'ease-down'; // What: Is-An Ease Boolean. Why: Ease-up/ease-down show a cadence range instead of a weight stepper, since weight is irrelevant to those modes. How: This is true for either ease mode.
-	const hasWeiBoo = picModStr === 'weighted' || picModStr === 'dynamic';  // What: Has Weight Boolean. Why: Weight is only a real lever for weighted/dynamic; random picks uniformly and ease modes ignore it entirely. How: This is true for either of those two modes.
+	const isaEasBoo = PIC_NAM_OBJ.isaEasFun( picModStr ); // What: Is-An Ease Boolean. Why: Ease-up/ease-down show a cadence range instead of a weight stepper, since weight is irrelevant to those modes. How: This is true for either ease mode.
+	const hasWeiBoo = PIC_NAM_OBJ.isaWeiFun( picModStr );  // What: Has Weight Boolean. Why: Weight is only a real lever for weighted/dynamic; random picks uniformly and ease modes ignore it entirely. How: This is true for either of those two modes.
 	const isaDynBoo = picModStr === 'dynamic';                              // What: Is-A Dynamic Boolean. Why: Only dynamic mode also shows the Boost row beneath its weight stepper. How: This is true only when picModStr is 'dynamic'.
 
 	// #endregion Mode-Derived Display Values
@@ -401,7 +401,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-						{ ( picModStr === 'ease-up' || isaDowBoo ) && ( // What: Charge Row Visibility Check. Why: Only the ease modes offer an instant-fill shortcut for their own charge. How: This renders the row only while picModStr is 'ease-up' or 'ease-down', with isaDowBoo choosing "Refill" over "Fill".
+						{ isaEasBoo && ( // What: Charge Row Visibility Check. Why: Only the ease modes offer an instant-fill shortcut for their own charge. How: This renders the row only while isaEasBoo is true, with isaDowBoo choosing "Refill" over "Fill".
 
 
 							<ChrRowCom

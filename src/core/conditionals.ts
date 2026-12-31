@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { PIC_NAM_OBJ } from './pickers.ts'; // What: Pickers Namespace Object. Why: A conditional reads the pickers' shared full-charge ceiling, default drift band, and charge step helpers. How: This reads those values and calls those helpers through the namespace object.
+import { PIC_NAM_OBJ } from './pickers.ts'; // What: Pickers Namespace Object. Why: A conditional reads the pickers' shared full-charge ceiling, default drift band, and charge step helpers. How: This reads those values and calls those helpers through the namespace object. It also checks which kind a mode is.
 
 
 import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Type. Why: The conditional functions here read a saved conditional or return a partial update to one. How: This types those parameters and patches.
@@ -100,12 +100,6 @@ const claValFun = ( curValNum : number, minValNum : number, maxValNum : number )
 
 
 
-// #region Mode Classification
-
-const modProFun = ( modKeyStr : string ) => modKeyStr === 'random' || modKeyStr === 'weighted'; // What: Mode Probability Function. Why: resDayFun below needs to tell the probability-family modes, which roll triggered fresh at generate time, from the others. How: This is true for exactly the two probability-family modes, random and weighted.
-
-
-
 // #region modValFun
 
 /**
@@ -133,8 +127,6 @@ const modProFun = ( modKeyStr : string ) => modKeyStr === 'random' || modKeyStr 
 const modValFun = ( modKeyStr : string | undefined ) : boolean => !!modKeyStr && [ 'dynamic', 'ease-down', 'ease-up' ].includes( modKeyStr ); // What: Mode Value Function. Why: Callers need to know whether a conditional's own mode is completion-driven instead of rolled. How: This is true for exactly the three value-family modes, ease-up, ease-down, and dynamic.
 
 // #endregion modValFun
-
-// #endregion Mode Classification
 
 
 
@@ -310,7 +302,7 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
 		let trgValBoo = conCurObj.triggered; // What: Triggered Value Boolean. Why: Ease-up and ease-down carry their own persisted triggered state forward unchanged, so this starts from it before the roll below may overwrite it. How: This reads conCurObj's own current triggered field.
 
 
-		if ( modProFun( conCurObj.mode ) || conCurObj.mode === 'dynamic' ) trgValBoo = Math.random() < truOddFun( conCurObj ); // What: Probability Roll Check. Why: These three modes resolve triggered fresh every day, rather than carrying yesterday's value forward. How: This rolls a fresh random draw against truOddFun's own odds for conCurObj, replacing trgValBoo when conCurObj's own mode calls for it.
+		if ( PIC_NAM_OBJ.isaProFun( conCurObj.mode ) || conCurObj.mode === 'dynamic' ) trgValBoo = Math.random() < truOddFun( conCurObj ); // What: Probability Roll Check. Why: These three modes resolve triggered fresh every day, rather than carrying yesterday's value forward. How: This rolls a fresh random draw against truOddFun's own odds for conCurObj, replacing trgValBoo when conCurObj's own mode calls for it.
 
 
 
