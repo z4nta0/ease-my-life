@@ -87,10 +87,14 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 
 
 
+		// #region Focus Handoff
+
 		const butCurEle = cliEveObj.currentTarget; // What: Button Current Element. Why: The focus check below needs the pressed button itself. How: This reads it from the click event.
 
 
 		if ( document.activeElement === butCurEle ) neaUsaFun( butCurEle )?.focus( { preventScroll : true } ); // What: Nearest Focus Branch. Why: The reset disables the button, which would drop its focus to the page. How: This moves focus to the usable control nearest the button, while the button still holds it.
+
+		// #endregion Focus Handoff
 
 
 

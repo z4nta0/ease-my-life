@@ -75,6 +75,10 @@ type IteFlaTyp = { anyBoo : boolean, autBoo : boolean, donBoo : boolean, pusBoo 
 
 // #region Constants
 
+const CHI_KEY_ARR : StaKeyTyp[] = [ 'auto', 'push', 'roll', 'skip', 'done' ]; // What: Chip Key Array. Why: A row's status chips read in this fixed order, and each keeps its own place so it can leave on its own. How: StaChiCom maps this into one StaIcoCom per key.
+
+
+
 // #region STA_TAB_OBJ
 
 /**
@@ -110,10 +114,6 @@ const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNu
 };
 
 // #endregion STA_TAB_OBJ
-
-
-
-const CHI_KEY_ARR : StaKeyTyp[] = [ 'auto', 'push', 'roll', 'skip', 'done' ]; // What: Chip Key Array. Why: A row's status chips read in this fixed order, and each keeps its own place so it can leave on its own. How: StaChiCom maps this into one StaIcoCom per key.
 
 // #endregion Constants
 
