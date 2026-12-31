@@ -331,6 +331,43 @@ const advSteFun = async ( curPagObj : Page ) : Promise< boolean > => { // What: 
 
 
 
+// #region modStaFun
+
+/**
+ * modStaFun = Modal Stays Function
+ *
+ * @summary
+ * Checks that the open intro modal is still up and not leaving, after giving
+ * a wrong close half a second to happen.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page showing the modal.
+ * @param actNamStr - Action Name String: Names the press in a failure.
+ *
+ * @returns A promise that settles once the modal is checked, with no value.
+ *
+ * @example
+ * ```ts
+ * await modStaFun(curPagObj, 'Escape') // => Promise<void>
+ * ```
+ *
+*/
+
+const modStaFun = async ( curPagObj : Page, actNamStr : string ) : Promise< void > => { // What: Modal Stays Function. Why: Some presses must leave the modal open. How: This waits, then checks the modal.
+
+
+	await curPagObj.waitForTimeout( 500 ); // What: Leave Wait. Why: A wrong close would take a moment to show. How: This gives it half a second.
+
+	await expect( curPagObj.locator( INT_MOD_STR ), `${ actNamStr } leaves the modal open` ).toBeVisible(); // What: Modal Open Assertion. Why: The press must not close the modal. How: This expects it showing.
+
+
+};
+
+// #endregion modStaFun
+
+
+
 // #region runTouFun
 
 /**
@@ -467,43 +504,6 @@ const lauRunFun = async ( curPagObj : Page, butSelStr : string ) : Promise< void
 };
 
 // #endregion lauRunFun
-
-
-
-// #region modStaFun
-
-/**
- * modStaFun = Modal Stays Function
- *
- * @summary
- * Checks that the open intro modal is still up and not leaving, after giving
- * a wrong close half a second to happen.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page showing the modal.
- * @param actNamStr - Action Name String: Names the press in a failure.
- *
- * @returns A promise that settles once the modal is checked, with no value.
- *
- * @example
- * ```ts
- * await modStaFun(curPagObj, 'Escape') // => Promise<void>
- * ```
- *
-*/
-
-const modStaFun = async ( curPagObj : Page, actNamStr : string ) : Promise< void > => { // What: Modal Stays Function. Why: Some presses must leave the modal open. How: This waits, then checks the modal.
-
-
-	await curPagObj.waitForTimeout( 500 ); // What: Leave Wait. Why: A wrong close would take a moment to show. How: This gives it half a second.
-
-	await expect( curPagObj.locator( INT_MOD_STR ), `${ actNamStr } leaves the modal open` ).toBeVisible(); // What: Modal Open Assertion. Why: The press must not close the modal. How: This expects it showing.
-
-
-};
-
-// #endregion modStaFun
 
 // #endregion Helpers
 

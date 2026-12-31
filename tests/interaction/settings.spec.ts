@@ -432,8 +432,6 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 
 } );
 
-// #endregion Module Init
-
 
 
 test( 'a closed rail drawer holds no Tab stops, and choosing a tab in it moves focus to its handle', async ( { page : curPagObj } ) => { // What: Closed Drawer Test. Why: A closed drawer is off screen, so its brand and tabs must leave the Tab order, and choosing a tab hides the focused button. How: This checks the closed drawer's tabs are hidden, opens it, presses a tab from the keyboard, and checks focus lands on the handle.
@@ -480,5 +478,7 @@ test( 'focus moving into an open help tip keeps it open', async ( { page : curPa
 
 
 } );
+
+// #endregion Module Init
 
 

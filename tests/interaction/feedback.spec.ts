@@ -81,8 +81,8 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
 
 const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]'; // What: Control Selector String. Why: The elements a person can press or focus are interactions, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
 const FEE_REA_ARR = [ 'checklist-desktop', 'conditional-name-row-desktop', 'data-card-conditional-desktop', 'data-card-group-desktop', 'data-card-group-phone', 'duplicate-form-conditional-phone', 'group-name-editor-desktop', 'picker-form-conditional-desktop', 'picker-form-group-desktop', 'picker-form-group-phone', 'picker-form-items-desktop', 'rail-drawer-phone', 'reminder-name-row-desktop', 'reminders-log-desktop', 'stats-picker-phone', 'tour-desktop' ]; // What: Feedback Reachable Array. Why: The toggled states of controls that show only once a visitor opens something, such as the picker form's step buttons, exist only in the states that open them. How: This names the reachable states the feedback probe adds.
-const FEE_TOG_ARR = [ 'group-name-editor-desktop' ];                                                                                                                                                                                                                                                                                                                                                                                    // What: Feedback Toggle Array. Why: Probing another control blurs an open group name field, which closes it and replaces what was found. How: This names the states probed for their toggles alone.
 const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];                                                                                                                                                                                                                                                                             // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration state.
+const FEE_TOG_ARR = [ 'group-name-editor-desktop' ];                                                                                                                                                                                                                                                                                                                                                                                    // What: Feedback Toggle Array. Why: Probing another control blurs an open group name field, which closes it and replaces what was found. How: This names the states probed for their toggles alone.
 const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]), select, textarea';                                                                                                                                                                                                                                                                                                                            // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
 const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"], [data-header-toggle-active]';                                                                                                                                                                                                                                                                                                                                        // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each card and row by its CSS module class, whose name Vite keeps inside the hashed class, and a Data section header whose click toggles it by its attribute.
 const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                                                                                                                                                                                                                                                                                               // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
@@ -2264,6 +2264,8 @@ for ( const redMotBoo of [ false, true ] ) for ( const legPatStr of LEG_PAT_ARR 
 	test( `${ legPatStr } gives each kind of link hover, press, and focus feedback${ redMotBoo ? ', without motion under reduced motion' : '' }`, async ( { page : curPagObj } ) => { // What: Legal Feedback Test. Why: Every interaction should visibly register on the static pages too, and still run without motion when asked. How: This opens the page and probes each kind of link on it.
 
 
+		// #region Probe Setup
+
 		test.setTimeout( 600000 ); // What: Test Timeout Call. Why: Probing each kind's hover, press, and focus waits out each look's motion. How: This gives the test ten minutes.
 
 
@@ -2275,16 +2277,23 @@ for ( const redMotBoo of [ false, true ] ) for ( const legPatStr of LEG_PAT_ARR 
 
 		await curPagObj.evaluate( cliBloFun ); // What: Click Block Call. Why: Pressing a link shouldn't navigate away mid-check. How: This cancels every click from here on.
 
+		// #endregion Probe Setup
+
 
 
 		const feeResObj = await feeProFun( curPagObj, legPatStr, redMotBoo ); // What: Feedback Result Object. Why: Every kind of link has to respond. How: This probes them, collecting problems and notes.
 
+
+
+		// #region Probe Reporting
 
 		for ( const notCurStr of feeResObj.notArr ) test.info().annotations.push( { description : notCurStr, type : 'unreached' } ); // What: Note Record Loop. Why: A kind the pointer couldn't reach should be visible in the report without failing the test. How: This adds each note as an annotation.
 
 
 
 		expect( feeResObj.proArr ).toEqual( [] ); // What: No Feedback Problems Assertion. Why: The page passes only when the probe finds nothing. How: This compares the problems with an empty list, so a failure prints each one.
+
+		// #endregion Probe Reporting
 
 
 	} );
