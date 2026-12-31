@@ -47,7 +47,7 @@ type VacCheTyp = { inaDayFun : ( iteIdeStr : string, dayIsoStr : string ) => boo
 
 // #region Helpers
 
-type ConStaTyp = { actBoo? : boolean, delBoo : boolean, firArr : string[], firNum : number, ideStr : string, intNum : number | null, lasStr : string | null, maxNum? : number, minNum? : number, modStr : string, namStr : string, oddNum? : number, ratNum : number | null, totNum : number }; // What: Conditional Stats Type. Why: Each conditional's summary row carries its totals, fire dates, and rate, and a deleted one lacks the settings only a live one has. How: This describes one row conStaFun returns, with the live-only fields optional.
+type FreGapTyp = { calNum : number | null, couNum : number, eliNum : number | null }; // What: Frequency Gap Type. Why: An item's average pick gap is kept in two units beside its distinct pick-day count. How: This describes one entry freGapFun returns, with each average null until two pick days exist.
 
 // #region freGapFun
 
@@ -190,6 +190,8 @@ const isaRanFun = ( dayIsoStr : string, cutIsoStr : string | null ) : boolean =>
 // #endregion isaRanFun
 
 
+
+type ConStaTyp = { actBoo? : boolean, delBoo : boolean, firArr : string[], firNum : number, ideStr : string, intNum : number | null, lasStr : string | null, maxNum? : number, minNum? : number, modStr : string, namStr : string, oddNum? : number, ratNum : number | null, totNum : number }; // What: Conditional Stats Type. Why: Each conditional's summary row carries its totals, fire dates, and rate, and a deleted one lacks the settings only a live one has. How: This describes one row conStaFun returns, with the live-only fields optional.
 
 // #region conStaFun
 
@@ -368,8 +370,6 @@ function conStaFun ( conDefArr : ConRcdTyp[], conLogArr : CdlRowTyp[], cutIsoStr
 // #endregion conStaFun
 
 
-
-type FreGapTyp = { calNum : number | null, couNum : number, eliNum : number | null }; // What: Frequency Gap Type. Why: An item's average pick gap is kept in two units beside its distinct pick-day count. How: This describes one entry freGapFun returns, with each average null until two pick days exist.
 
 type SpeGapTyp = { calNum : number, eliNum : number }; // What: Spent Gap Type. Why: An ease-down item's average cycle is kept in calendar days and in picks. How: This describes one entry speGapFun returns.
 

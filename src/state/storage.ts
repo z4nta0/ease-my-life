@@ -257,6 +257,42 @@ const reqProFun = < T >( idbReqObj : IDBRequest< T > ) : Promise< T > => new Pro
 
 
 
+// #region stiMarFun
+
+/**
+ * stiMarFun = Strip Marker Function
+ *
+ * @summary
+ * Deletes the two markers that describe a localStorage copy's pick log,
+ * __logPartial and __mirrorNoLog, from a state object in place, so neither
+ * rides along into IndexedDB or the app's own state.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param marStaObj - Marker State Object: The state copy to strip.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * stiMarFun(copStaObj) // => void
+ * ```
+ *
+*/
+
+function stiMarFun ( marStaObj : { __logPartial? : unknown, __mirrorNoLog? : unknown } ) : void {
+
+
+	delete marStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The marker only describes a copy whose pick log may be incomplete. How: This deletes it from the object.
+	delete marStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: The marker only describes a warm mirror copy whose pick log was left out. How: This deletes it from the object.
+
+
+}
+
+// #endregion stiMarFun
+
+
+
 // #region traStoFun
 
 /**
@@ -342,42 +378,6 @@ async function reaDatFun () : Promise< RawSavTyp > {
 }
 
 // #endregion reaDatFun
-
-
-
-// #region stiMarFun
-
-/**
- * stiMarFun = Strip Marker Function
- *
- * @summary
- * Deletes the two markers that describe a localStorage copy's pick log,
- * __logPartial and __mirrorNoLog, from a state object in place, so neither
- * rides along into IndexedDB or the app's own state.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param marStaObj - Marker State Object: The state copy to strip.
- *
- * @returns This function does not return anything.
- *
- * @example
- * ```ts
- * stiMarFun(copStaObj) // => void
- * ```
- *
-*/
-
-function stiMarFun ( marStaObj : { __logPartial? : unknown, __mirrorNoLog? : unknown } ) : void {
-
-
-	delete marStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The marker only describes a copy whose pick log may be incomplete. How: This deletes it from the object.
-	delete marStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: The marker only describes a warm mirror copy whose pick log was left out. How: This deletes it from the object.
-
-
-}
-
-// #endregion stiMarFun
 
 
 
