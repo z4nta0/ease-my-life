@@ -14,7 +14,9 @@ import { CAD_NAM_OBJ  } from '../../core/cadence.ts';             // What: Caden
 import { CadConCom    } from '../../ui/cadence-control.tsx';      // What: Cadence Control Component. Why: This is the shared editor for a picker's cadence settings. How: This is rendered inside PicForCom's daily-schedule block, wired to the local cadence state.
 import { CodConCom    } from '../../ui/conditional-controls.tsx'; // What: Conditional Control Component. Why: Attaching a brand-new inline conditional needs the same editor the Data tab uses. How: This is rendered inside PicForCom's conditional-attach block, wired to the local conDraObj state.
 import { ColDisCom    } from '../../ui/collapse.tsx';             // What: Collapse Disclosure Component. Why: Several optional sections need an animated expand/collapse instead of an abrupt show/hide. How: This wraps each optional section, such as the add-group input, gated on its own open condition.
+import { CON_NAM_OBJ  } from '../../core/conditionals.ts';        // What: Conditionals Namespace Object. Why: A new conditional's name must not already be taken. How: This is called for namTakFun.
 import { conDraFun    } from '../../ui/conditional-controls.tsx'; // What: Conditional Draft Function. Why: Starting a new inline conditional needs a sensible starting draft shape. How: This builds the initial draft at mount and again whenever the user opens the "Add New Conditional" pill, seeded from the picker's own name.
+import { ConPilCom    } from '../../ui/conditional-pills.tsx';    // What: Conditional Pill Component. Why: Each existing conditional can be attached from its pill. How: This is rendered at the start of the conditional rail.
 import { DAY_IND_ARR  } from '../../utils/date.ts';               // What: Day Index Array. Why: The schedule starts, and its "Every day" preset resets, to every weekday. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { durMilFun    } from '../../utils/rhythm.ts';             // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EdiDelCom    } from './pool-row-parts.tsx';              // What: Edit Delete Component. Why: A pool row's edit and delete buttons are the same markup in the picker view and in the create form. How: This renders the row's edit button and its delete control, passed this module's classes.
@@ -350,7 +352,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ conDraObj, setConDraObj ] = React.useState( () => conDraFun( '' ) );                            // What: Conditional Draft Object And Setter. Why: Creating a fresh inline conditional needs its own draft shape to edit. How: This starts from the shared default, seeded with an empty name until the user actually opens the "Add New Conditional" pill.
 
 	const conTidStr = norConFun( conDraObj.name ) || ''; // What: Conditional Tidy String. Why: Create-new requires a unique name; normalizing first, then comparing against existing conditionals (which are stored normalized), is what actually detects a real collision, not just a surface-level text match. How: This runs conDraObj's own name through the shared normalizer.
-	const conColBoo = conAttBoo && conSelStr === 'new' && conObjArr.some( ( conCurObj ) => ( conCurObj.name || '' ).toLowerCase() === conTidStr.toLowerCase() ); // What: Conditional Collides Boolean. Why: Reuse is the deliberate act of tapping an existing pill, not a silent name match, so only the create-new path can ever collide. How: This checks conTidStr against every existing conditional's own name, case-insensitively.
+	const conColBoo = conAttBoo && conSelStr === 'new' && CON_NAM_OBJ.namTakFun( conObjArr, conTidStr ); // What: Conditional Collides Boolean. Why: Reuse is the deliberate act of tapping an existing pill, not a silent name match, so only the create-new path can ever collide. How: This asks CON_NAM_OBJ.namTakFun whether conTidStr is taken.
 
 	const conErrStr = conColBoo // What: Conditional Error String. Why: The name field needs a concrete, actionable message once a collision is actually detected. How: This names the colliding conditional directly and suggests reusing it instead.
 		? `A conditional named “${ conTidStr }” already exists. Choose a different name, or select it from the list above to reuse it.` // What: Collision Message Branch. Why: A colliding name needs a concrete, actionable message. How: This names the colliding conditional and suggests reusing it.
@@ -563,6 +565,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	const effGroStr = addGroBoo ? norGroFun( newGroStr, exiGroArr ) : selGroStr; // What: Effective Group String. Why: The picker's own real group is whichever of the two group controls (existing chip or new-group input) is currently active. How: This normalizes newGroStr when addGroBoo is on, otherwise it's just selGroStr directly.
 	const detReaBoo = !!( newNamStr.trim() && effGroStr && selModStr );          // What: Details Ready Boolean. Why: Both steps' own footer buttons need to know whether Step 1's own required fields are actually complete. How: This requires a non-blank trimmed name, a real effective group, and a chosen mode.
+	const forDisBoo = !detReaBoo || conColBoo;                                   // What: Form Disabled Boolean. Why: "Save" and "Add Items" wait on Step 1's required fields and a conditional name that isn't taken. How: This is true while either is unmet.
 	const shoWeiBoo = selModStr === 'weighted' || selModStr === 'dynamic';       // What: Show Weight Boolean. Why: Weight is a lever for these two modes. How: This gates the weight column throughout Step 2.
 	const isaEasBoo = selModStr === 'ease-up' || selModStr === 'ease-down';      // What: Is-An Ease Boolean. Why: Only these two modes use the easeMin/easeMax drift band at all. How: This gates the ease controls throughout Step 2.
 
@@ -1454,49 +1457,16 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
 										data-scroll-end-active // What: Scroll End Active Attribute. Why: The rail starts with no edge fades until edge-fade.ts first measures it. How: This sets the presence-only attribute that togFadFun later toggles.
 										data-scroll-start-active // What: Scroll Start Active Attribute. Why: The rail starts with no edge fades until edge-fade.ts first measures it. How: This sets the presence-only attribute that togFadFun later toggles.
-									>{ /* What: Conditional Rail Div Element. Why: Every existing conditional plus the "Add New Conditional" pill need a horizontally-scrolling rail. How: This wraps one pill per sorted entry in conObjArr, then the fixed "Add New Conditional" pill. Its data-element-name-hook is read by help mode and the test suites. */ }
+									>{ /* What: Conditional Rail Div Element. Why: Every existing conditional plus the "Add New Conditional" pill need a horizontally-scrolling rail. How: This wraps ConPilCom's pills, then the fixed "Add New Conditional" pill. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										{ [ ...conObjArr ].sort( ( conOneObj, conTwoObj ) => { // What: Sorted Conditional List Render. Why: The rail needs a stable order with the active selection pinned to the front. How: This sorts alphabetically, except the conditional matching conSelStr is forced to the very front. // What: Conditional Sort Design Note. Why: The rail reads alphabetically, except the currently-selected conditional (once the user has picked one) pins to the front. How: This is the same "selected stays first" convention as the Data tab's own rail.
+										<ConPilCom
+											claModObj={ cssModObj }
+											conObjArr={ conObjArr }
+											pinIdeStr={ conSelStr }
 
-
-											if ( conOneObj.id === conSelStr ) return -1; // What: First Pinned Guard. Why: The currently-selected conditional must sort before everything else. How: This returns -1 whenever conOneObj is the selection.
-
-
-
-											if ( conTwoObj.id === conSelStr ) return 1; // What: Second Pinned Guard. Why: Same reasoning as above, for the other comparison side. How: This returns 1 whenever conTwoObj is the selection.
-
-
-
-											return conOneObj.name.localeCompare( conTwoObj.name ); // What: Alphabetical Fallback Return. Why: Every other pair sorts by plain alphabetical name. How: This delegates to String.localeCompare.
-
-
-										} ).map( ( curConObj ) => ( // What: Conditional Pill Map. Why: Every sorted conditional renders as one pill. How: This maps the sorted list to one pill per conditional.
-
-
-											<button
-												key={ curConObj.id }
-
-												className={ cssModObj.conPilBut }
-
-												data-flip-item-key={ curConObj.id } // What: Flip Item Key Attribute. Why: The shared reorder animation slides each pill from its old spot to its new one. How: This gives useFliRaiFun the pill's own conditional ID to track it by.
-												data-pill-select-active={ conSelStr === curConObj.id || undefined } // What: Pill Select Active Attribute. Why: The conditional to attach should stand out. How: This sets the presence-only attribute while this pill is chosen.
-
-												type='button'
-
-												onClick={ () => setConSelStr( curConObj.id ) }
-											>{ /* What: Conditional Pill Button Element. Why: Every existing conditional needs its own selectable pill showing its name and mode. How: This selects curConObj.id on click. */ }
-
-
-												<span className={ cssModObj.conNamSpa }>{ curConObj.name }</span>{ /* What: Conditional Name Span Element. Why: The pill needs its own readable name. How: This renders curConObj.name. */ }
-
-												<span className={ cssModObj.conModSpa }>{ SED_NAM_OBJ.modLabFun( curConObj.mode ) }</span>{ /* What: Conditional Mode Span Element. Why: The pill also needs to show which mode the conditional itself runs under. How: This looks up the mode's own label in SED_NAM_OBJ.MOD_DEF_OBJ, falling back to the raw mode string. */ }
-
-
-											</button>
-
-
-										))}
+											onPicConFun={ setConSelStr }
+										/>{ /* What: Conditional Pill Component. Why: Every existing conditional needs its own selectable pill. How: This draws them with conSelStr's pill pinned first and chosen, and writes a pressed pill's ID into conSelStr. */ }
 
 
 
@@ -1825,7 +1795,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								<ButBasCom
-									disabled={ !detReaBoo || conColBoo } // What: Disabled Save Condition. Why: Saving needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
+									disabled={ forDisBoo } // What: Disabled Save Condition. Why: Saving needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
 									icoNamStr='cheEle'
 									kinValStr='primary'
 
@@ -1839,7 +1809,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								<ButBasCom
 									data-element-name-hook='forNexBut'
 
-									disabled={ !detReaBoo || conColBoo } // What: Disabled Next Condition. Why: Moving on needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
+									disabled={ forDisBoo } // What: Disabled Next Condition. Why: Moving on needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
 									icoNamStr='chvEle'
 									kinValStr='primary'
 

@@ -498,7 +498,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 	const namErrStr = conDraObj && !tidNamStr // What: Name Error String. Why: The open row's own editor needs a specific validation message whenever its name is empty or collides with another conditional. How: This checks emptiness first, then a case-insensitive collision against every other conditional, null when the name is valid.
 		? 'Enter a name for this conditional.'                                            // What: Empty Name Message. Why: A blank name can't be saved. How: This asks for a name.
-		: conDraObj && conIteArr.some( ( conCurObj ) => conCurObj.id !== opeIdeStr && ( conCurObj.name || '' ).toLowerCase() === tidNamStr.toLowerCase() ) // What: Duplicate Name Check. Why: A name matching another conditional (ignoring case) can't be saved either. How: This compares tidNamStr against every other conditional's name.
+		: conDraObj && CON_NAM_OBJ.namTakFun( conIteArr, tidNamStr, opeIdeStr ) // What: Duplicate Name Check. Why: A name matching another conditional (ignoring case) can't be saved either. How: This asks CON_NAM_OBJ.namTakFun, skipping the open row's own conditional.
 		? `A conditional named “${ tidNamStr }” already exists. Choose a different name.` // What: Duplicate Name Message. Why: The user needs to know why the name was rejected. How: This names the colliding value.
 		: null;                                                                           // What: Valid Name Branch. Why: A unique, non-empty name has no error. How: This returns null.
 

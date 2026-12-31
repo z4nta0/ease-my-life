@@ -138,6 +138,37 @@ const modValFun = ( modKeyStr : string | undefined ) : boolean => !!modKeyStr &&
 
 
 
+// #region namTakFun
+
+/**
+ * namTakFun = Name Taken Function
+ *
+ * @summary
+ * Whether a conditional other than the skipped one already has the name,
+ * ignoring case.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param conObjArr - Conditional Object Array: The conditionals to search.
+ * @param namValStr - Name Value String: The name to look for.
+ * @param skiIdeStr - Skip Identifier String: The ID of a conditional to leave
+ *                    out, such as the one being renamed.
+ *
+ * @returns Whether the name is taken.
+ *
+ * @example
+ * ```ts
+ * namTakFun(conObjArr, 'Rest Day') // => true
+ * ```
+ *
+*/
+
+const namTakFun = ( conObjArr : ConRcdTyp[], namValStr : string, skiIdeStr? : string | null ) : boolean => conObjArr.some( ( conCurObj ) => conCurObj.id !== skiIdeStr && ( conCurObj.name || '' ).toLowerCase() === namValStr.toLowerCase() ); // What: Name Taken Function. Why: Conditional names have to stay unique wherever one is typed. How: This compares namValStr, ignoring case, against every conditional but skiIdeStr's.
+
+// #endregion namTakFun
+
+
+
 // #region Day Resolution
 
 // #region supGatFun
@@ -518,6 +549,7 @@ const CON_NAM_OBJ = { // What: Conditionals Namespace Object. Why: This is the s
 	carFulFun   : carFulFun,   // What: Card Full Function. Why: Callers get the patch for a completed day-off card by this exact name. How: This exports carFulFun under its own matching name.
 	DEF_ODD_NUM : DEF_ODD_NUM, // What: Default Odds Number. Why: Callers fall back to the same odds for a conditional saved without its own by this exact name. How: This exports DEF_ODD_NUM under its own matching name.
 	modValFun   : modValFun,   // What: Mode Value Function. Why: Callers classify a conditional's own mode by this exact name. How: This exports modValFun under its own matching name.
+	namTakFun   : namTakFun,   // What: Name Taken Function. Why: Callers check that a conditional's name is free. How: This exports namTakFun under its own matching name.
 	resDayFun   : resDayFun,   // What: Resolve Day Function. Why: Callers roll or carry each conditional's triggered state for the day by this exact name. How: This exports resDayFun under its own matching name.
 	supGatFun   : supGatFun    // What: Suppress Gate Function. Why: Callers decide whether a dependent picker's day-off card shows instead of a real pick by this exact name. How: This exports supGatFun under its own matching name.
 

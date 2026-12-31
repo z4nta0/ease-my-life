@@ -7,42 +7,43 @@ import cssModObj from './picker-controls.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: PicConCom is built directly on React's own APIs. How: This is used directly for hooks and fragments (React.useState and the like) instead of importing individual named hooks.
 
 
-import { ancDimFun    } from '../../utils/date.ts';          // What: Anchor Days-In-Month Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a 1-based month.
-import { annStaFun    } from '../../ui/announce.ts';         // What: Announce Status Function. Why: A saved Controls draft needs to tell screen reader users the result, since Controls closes and the focused button goes away. How: This is called once, from savCloFun.
-import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: PicConCom's own footer and inline actions need consistently-styled buttons. How: This is rendered throughout PicConCom.
-import { CAD_NAM_OBJ  } from '../../core/cadence.ts';        // What: Cadence Namespace Object. Why: PicConCom needs the shared cadence math and summary helpers to render its own "How often?" tip, schedule summary, and select value. How: This is called throughout PicConCom for its cadence tip, summary, and weekday tip text.
-import { CAD_OPT_ARR  } from '../../ui/cadence-control.tsx'; // What: Cadence Options Array. Why: PicConCom's own daily-cadence summary needs the daily cadence's sub-explanation. How: This is looked up by key 'daily' inside PicConCom's cadence-summary block.
-import { ColDisCom    } from '../../ui/collapse.tsx';        // What: Collapse Disclosure Component. Why: PicConCom's own sub-sections open and close with the collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
-import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The cadence summary names a weekday in full. How: This is indexed by a weekday number.
-import { DAY_IND_ARR  } from '../../utils/date.ts';          // What: Day Index Array. Why: The weekday chips show every weekday chosen for a picker with none saved. How: This holds every weekday number from 0 to 6, copied where it's stored.
-import { dayLisFun    } from '../../utils/date.ts';          // What: Day List Function. Why: The Days summary lists the chosen weekdays in short form. How: This joins the chosen weekday numbers into one ordered list of short names.
-import { DomSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Month Select Component. Why: The monthly and yearly date anchors offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
-import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
-import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside FilRowCom, the fill row that PicConCom's Item Controls group shows.
-import { firTarFun    } from '../../ui/focus-handoff.ts';    // What: First Target Function. Why: A saved card that leaves the list needs its fallbacks as one lookup. How: This is called by savCloFun.
-import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: PicConCom's own buttons and rows need recognizable glyphs. How: This is rendered throughout PicConCom.
-import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: A help tip or a disabled button still needs to explain itself on demand. How: This renders those tips in PicConCom.
-import { latFocFun    } from '../../ui/focus-handoff.ts';    // What: Later Focus Function. Why: A saved card can unmount along with Controls, leaving no hook to hand focus on. How: This is called by savCloFun.
-import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this editor's own tag, class, and hint text.
-import { MON_ABB_ARR  } from '../../utils/date.ts';          // What: Month Abbreviation Array. Why: The yearly month selects need a short label per month. How: This is mapped to one option per month.
-import { MON_FUL_ARR  } from '../../utils/date.ts';          // What: Month Full Array. Why: The yearly cadence summary names its month in full. How: This is indexed by anchorMonth minus 1.
-import { MonSelCom    } from '../../ui/date-selects.tsx';    // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and abbreviated month names.
-import { motEasFun    } from '../../utils/motion.ts';        // What: Motion Easing Function. Why: Element.animate curves should match the stylesheet. How: This reads a --mot-*-eas token as a CSS easing string.
-import { norGroFun    } from '../../core/pickers.ts';        // What: Normalize Group Function. Why: A newly-typed picker group needs the same tidy-casing rule picker names already use. How: This is called when committing PicConCom's own "New Group" inline input.
-import { NthSelCom    } from '../../ui/date-selects.tsx';    // What: Nth Select Component. Why: The monthly and yearly nth-weekday rules offer the shared occurrence and weekday selects. How: This is rendered once in each of those modes, with this editor's select class.
-import { ordSufFun    } from '../../utils/date.ts';          // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: The "Fill" and "Refill" summary counts items short of the shared full-charge ceiling when the picker has no threshold of its own. How: This calls PIC_NAM_OBJ.thrValFun with the picker's threshold, which falls back to the shared ceiling when none is set.
-import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
-import { scrStaFun    } from '../../utils/motion.ts';        // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the start of its row, which should be scrolled back into view. How: This is called with the rail or the group row once its pills have reordered.
-import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
-import { TogSwiCom    } from '../../ui/toggle-switch.tsx';   // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
-import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without "Save", "Cancel", or "Delete" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
-import { useEdgFadFun } from '../../ui/edge-fade.ts';        // What: Use Edge Fade Function. Why: The group pill row needs its edge fades wired for as long as it is mounted. How: This is called once in PicConCom's Group Picker section, with the group pill row's ref.
-import { useFliRaiFun } from '../../ui/flip-rail.ts';        // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
-import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
-import { WdyChiCom    } from '../../ui/weekday-chips.tsx';   // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
-import { wirEdgFun    } from '../../ui/edge-fade.ts';        // What: Wire Edge Function. Why: The conditional rail attaches and detaches, so its fades are wired from its callback ref. How: This is called with the attached rail and its cleanup stored for the next attach.
+import { ancDimFun    } from '../../utils/date.ts';            // What: Anchor Days-In-Month Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a 1-based month.
+import { annStaFun    } from '../../ui/announce.ts';           // What: Announce Status Function. Why: A saved Controls draft needs to tell screen reader users the result, since Controls closes and the focused button goes away. How: This is called once, from savCloFun.
+import { ButBasCom    } from '../../ui/button.tsx';            // What: Button Base Component. Why: PicConCom's own footer and inline actions need consistently-styled buttons. How: This is rendered throughout PicConCom.
+import { CAD_NAM_OBJ  } from '../../core/cadence.ts';          // What: Cadence Namespace Object. Why: PicConCom needs the shared cadence math and summary helpers to render its own "How often?" tip, schedule summary, and select value. How: This is called throughout PicConCom for its cadence tip, summary, and weekday tip text.
+import { CAD_OPT_ARR  } from '../../ui/cadence-control.tsx';   // What: Cadence Options Array. Why: PicConCom's own daily-cadence summary needs the daily cadence's sub-explanation. How: This is looked up by key 'daily' inside PicConCom's cadence-summary block.
+import { ColDisCom    } from '../../ui/collapse.tsx';          // What: Collapse Disclosure Component. Why: PicConCom's own sub-sections open and close with the collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
+import { ConPilCom    } from '../../ui/conditional-pills.tsx'; // What: Conditional Pill Component. Why: Each existing conditional can be attached from its pill. How: This is rendered inside the conditional rail.
+import { DAY_FUL_ARR  } from '../../utils/date.ts';            // What: Day Full Array. Why: The cadence summary names a weekday in full. How: This is indexed by a weekday number.
+import { DAY_IND_ARR  } from '../../utils/date.ts';            // What: Day Index Array. Why: The weekday chips show every weekday chosen for a picker with none saved. How: This holds every weekday number from 0 to 6, copied where it's stored.
+import { dayLisFun    } from '../../utils/date.ts';            // What: Day List Function. Why: The Days summary lists the chosen weekdays in short form. How: This joins the chosen weekday numbers into one ordered list of short names.
+import { DomSelCom    } from '../../ui/date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and yearly date anchors offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
+import { DowSelCom    } from '../../ui/date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day offers the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
+import { durMilFun    } from '../../utils/rhythm.ts';          // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { FilButCom    } from '../../ui/fill-button.tsx';       // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside FilRowCom, the fill row that PicConCom's Item Controls group shows.
+import { firTarFun    } from '../../ui/focus-handoff.ts';      // What: First Target Function. Why: A saved card that leaves the list needs its fallbacks as one lookup. How: This is called by savCloFun.
+import { IcoSvgCom    } from '../../ui/icon.tsx';              // What: Icon SVG Component. Why: PicConCom's own buttons and rows need recognizable glyphs. How: This is rendered throughout PicConCom.
+import { InfTipCom    } from '../../ui/info-tip.tsx';          // What: Info Tip Component. Why: A help tip or a disabled button still needs to explain itself on demand. How: This renders those tips in PicConCom.
+import { latFocFun    } from '../../ui/focus-handoff.ts';      // What: Later Focus Function. Why: A saved card can unmount along with Controls, leaving no hook to hand focus on. How: This is called by savCloFun.
+import { ModHinCom    } from '../../ui/mode-hint.tsx';         // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this editor's own tag, class, and hint text.
+import { MON_ABB_ARR  } from '../../utils/date.ts';            // What: Month Abbreviation Array. Why: The yearly month selects need a short label per month. How: This is mapped to one option per month.
+import { MON_FUL_ARR  } from '../../utils/date.ts';            // What: Month Full Array. Why: The yearly cadence summary names its month in full. How: This is indexed by anchorMonth minus 1.
+import { MonSelCom    } from '../../ui/date-selects.tsx';      // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and abbreviated month names.
+import { motEasFun    } from '../../utils/motion.ts';          // What: Motion Easing Function. Why: Element.animate curves should match the stylesheet. How: This reads a --mot-*-eas token as a CSS easing string.
+import { norGroFun    } from '../../core/pickers.ts';          // What: Normalize Group Function. Why: A newly-typed picker group needs the same tidy-casing rule picker names already use. How: This is called when committing PicConCom's own "New Group" inline input.
+import { NthSelCom    } from '../../ui/date-selects.tsx';      // What: Nth Select Component. Why: The monthly and yearly nth-weekday rules offer the shared occurrence and weekday selects. How: This is rendered once in each of those modes, with this editor's select class.
+import { ordSufFun    } from '../../utils/date.ts';            // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';          // What: Pickers Namespace Object. Why: The "Fill" and "Refill" summary counts items short of the shared full-charge ceiling when the picker has no threshold of its own. How: This calls PIC_NAM_OBJ.thrValFun with the picker's threshold, which falls back to the shared ceiling when none is set.
+import { redMotFun    } from '../../utils/motion.ts';          // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
+import { scrStaFun    } from '../../utils/motion.ts';          // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the start of its row, which should be scrolled back into view. How: This is called with the rail or the group row once its pills have reordered.
+import { SED_NAM_OBJ  } from '../../state/seed.ts';            // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
+import { TogSwiCom    } from '../../ui/toggle-switch.tsx';     // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
+import { UnmWatCom    } from './unmount-watcher.ts';           // What: Unmount Watcher Component. Why: Controls that close without "Save", "Cancel", or "Delete" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
+import { useEdgFadFun } from '../../ui/edge-fade.ts';          // What: Use Edge Fade Function. Why: The group pill row needs its edge fades wired for as long as it is mounted. How: This is called once in PicConCom's Group Picker section, with the group pill row's ref.
+import { useFliRaiFun } from '../../ui/flip-rail.ts';          // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';      // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
+import { WdyChiCom    } from '../../ui/weekday-chips.tsx';     // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
+import { wirEdgFun    } from '../../ui/edge-fade.ts';          // What: Wire Edge Function. Why: The conditional rail attaches and detaches, so its fades are wired from its callback ref. How: This is called with the attached rail and its cleanup stored for the next attach.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The Controls body changes the picker through the store's actions. How: This types PccProTyp's actStoObj.
@@ -1204,49 +1205,16 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 								data-element-name-hook='conRaiDiv'
 								data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
-							>{ /* What: Conditional Rail Div Element. Why: This is the actual scrollable pill rail, alphabetical except the attached conditional pins to the front. How: This maps every conditional (sorted with the attached one, draPicObj.conditionalId, first, then by name) to one pill each. Its data-element-name-hook is read by help mode and the test suites. */ }
+							>{ /* What: Conditional Rail Div Element. Why: This is the actual scrollable pill rail, alphabetical except the attached conditional pins to the front. How: This wraps ConPilCom, which lists the attached one first and the rest by name. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-								{ [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => { // What: Attached-First Sort Comparator. Why: The rail pins the attached conditional first, then lists the rest alphabetically. How: This sorts a copy of conIteArr with the rules below.
+								<ConPilCom
+									claModObj={ cssModObj }
+									conObjArr={ conIteArr }
+									pinIdeStr={ draPicObj.conditionalId }
 
-
-									if ( conOneObj.id === draPicObj.conditionalId ) return -1; // What: Attached First Guard. Why: The currently-attached conditional always pins to the front. How: This sorts conOneObj ahead whenever it's the attached one.
-
-
-
-									if ( conTwoObj.id === draPicObj.conditionalId ) return 1; // What: Attached First Guard. Why: Same reasoning as above, for the other comparison side. How: This sorts conTwoObj ahead whenever it's the attached one.
-
-
-
-									return conOneObj.name.localeCompare( conTwoObj.name ); // What: Alphabetical Fallback Return. Why: Every other pair sorts alphabetically by name. How: This compares conOneObj.name against conTwoObj.name.
-
-
-								} ).map( ( conCurObj ) => ( // What: Conditional Pill Map. Why: One pill is needed per existing conditional. How: This maps the sorted list to one button each, keyed by its own ID.
-
-
-									<button
-										key={ conCurObj.id }
-
-										className={ cssModObj.conPilBut }
-
-										data-flip-item-key={ conCurObj.id } // What: Flip Item Key Attribute. Why: The shared reorder animation slides each pill from its old spot to its new one. How: This gives useFliRaiFun the pill's own conditional ID to track it by.
-										data-pill-select-active={ draPicObj.conditionalId === conCurObj.id || undefined } // What: Pill Select Active Attribute. Why: The attached conditional's pill should stand out. How: This sets the presence-only attribute while this conditional is the picker's own.
-
-										type='button'
-
-										onClick={ () => patPicFun( { conditionalId : conCurObj.id } ) }
-									>{ /* What: Conditional Pill Button Element. Why: Clicking a pill attaches that conditional to this picker. How: This marks itself with data-pill-select-active when it matches draPicObj.conditionalId and commits conCurObj.id on click. Its data-flip-item-key is read by useFliRaiFun. */ }
-
-
-										<span className={ cssModObj.conNamSpa }>{ conCurObj.name }</span>{ /* What: Conditional Name Span Element. Why: Every conditional pill needs its own visible name. How: This renders conCurObj's own name. */ }
-
-										<span className={ cssModObj.conModSpa }>{ SED_NAM_OBJ.modLabFun( conCurObj.mode ) }</span>{ /* What: Conditional Mode Span Element. Why: Every conditional pill also shows its own mode label. How: This looks up conCurObj's own mode in SED_NAM_OBJ.MOD_DEF_OBJ, falling back to the raw mode key. */ }
-
-
-									</button>
-
-
-								))}
+									onPicConFun={ ( conIdeStr ) => patPicFun( { conditionalId : conIdeStr } ) }
+								/>{ /* What: Conditional Pill Component. Why: Every existing conditional needs its own pill to attach it. How: This draws them with the attached one pinned first and chosen, and attaches a pressed pill's conditional to the picker. */ }
 
 
 							</div>
