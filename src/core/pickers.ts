@@ -65,7 +65,7 @@ const DEF_EAS_OBJ = { easeMax : 14, easeMin : 7 }; // What: Default Ease Object.
 
 
 
-const EAS_TOL_NUM = 0.5; // What: Ease Tolerance Number. Why: A threshold/N charge step (100/3, say) can land a hair under thrValNum on the very cycle it was planned to become eligible, so eligibility allows this much slack. How: This is read directly by easEliFun below, the one place the eligibility tolerance is applied.
+const EAS_TOL_NUM = 0.5; // What: Ease Tolerance Number. Why: A threshold/N charge step (100/3, say) can land a hair under thrValNum on the very cycle it was planned to become eligible, so eligibility allows this much slack, and an Ease Down item within it of 0 counts as depleted. How: easEliFun below takes it off the threshold, and the depletion checks compare a remaining charge against it.
 
 
 
@@ -1366,7 +1366,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 				const decValNum = getSteFun( actIteObj, thrValNum, falEasObj ); // What: Decay Value Number. Why: An item already mid-plan must keep decaying by its own already-rolled step; only a legacy item with none rolls a fresh one. How: This returns actIteObj's own chargeStep when it's a real positive number, rolling one via rolSteFun otherwise.
 				const newValNum = Math.max( 0, actIteObj.value - decValNum );   // What: New Value Number. Why: The active item's own remaining charge must never go negative. How: This subtracts decValNum from actIteObj's own value, floored at 0.
-				const depEndBoo = newValNum <= 0.5;                             // What: Depleted End Boolean. Why: A half-unit tolerance matches easEliFun's own, so a step that lands a hair under 0 still counts as fully depleted this cycle. How: This checks newValNum against 0.5 rather than a strict 0.
+				const depEndBoo = newValNum <= EAS_TOL_NUM;                     // What: Depleted End Boolean. Why: A half-unit tolerance matches easEliFun's own, so a step that lands a hair under 0 still counts as fully depleted this cycle. How: This checks newValNum against EAS_TOL_NUM rather than a strict 0.
 
 
 				updIteArr.push({ // What: Continue Update Push. Why: A depleted item must auto-recharge to full rather than sit at (or below) 0 forever. How: This pushes newValNum normally, or thrValNum when depEndBoo, alongside the same decValNum for the next cycle's own plan.
@@ -1456,7 +1456,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			const basValNum = choIteObj.value > 0 ? choIteObj.value : thrValNum; // What: Base Value Number. Why: The freshly-chosen item decays from its own full charge, which may already be sitting at thrValNum or need defaulting there. How: This uses choIteObj's own value when positive, thrValNum otherwise.
 			const decValNum = rolSteFun( choIteObj, thrValNum, falEasObj );      // What: Decay Value Number. Why: A brand new streak always rolls a fresh decay plan, never reusing a stale chargeStep. How: This calls rolSteFun directly for choIteObj.
 			const newValNum = Math.max( 0, basValNum - decValNum );              // What: New Value Number. Why: The freshly-chosen item's own first decay step must never go negative. How: This subtracts decValNum from basValNum, floored at 0.
-			const depEndBoo = newValNum <= 0.5;                                  // What: Depleted End Boolean. Why: Same half-unit tolerance as the continue-branch above, in case a single-cycle plan empties immediately. How: This checks newValNum against 0.5 rather than a strict 0.
+			const depEndBoo = newValNum <= EAS_TOL_NUM;                          // What: Depleted End Boolean. Why: Same half-unit tolerance as the continue-branch above, in case a single-cycle plan empties immediately. How: This checks newValNum against EAS_TOL_NUM rather than a strict 0.
 
 
 			updIteArr.push({ // What: New Streak Update Push. Why: The chosen item's own weight resets to 0 (excluding it from the very next draw) alongside its first decay step. How: This pushes the resolved value, a weight of 0, and decValNum for next cycle's own plan.
@@ -1517,6 +1517,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	dayDriFun   : dayDriFun,   // What: Day Drift Function. Why: This converts a typed day count back into a drift value. How: This exports dayDriFun under its own matching name.
 	DEF_EAS_OBJ : DEF_EAS_OBJ, // What: Default Ease Object. Why: This is the default ease-band shape for a fresh item or a conditional with no band. How: This exports DEF_EAS_OBJ under its own matching name.
 	driDayFun   : driDayFun,   // What: Drift Day Function. Why: This shows an ease band as soonest and latest days. How: This exports driDayFun under its own matching name.
+	EAS_TOL_NUM : EAS_TOL_NUM, // What: Ease Tolerance Number. Why: The half-unit depletion checks outside this file use the same slack. How: This exports EAS_TOL_NUM under its own matching name.
 	easEliFun   : easEliFun,   // What: Ease Eligible Function. Why: This tells whether an ease-mode item is currently eligible to be picked. How: This exports easEliFun under its own matching name.
 	getSteFun   : getSteFun,   // What: Get Step Function. Why: This gives the step an ease item or conditional moves by, its own kept one or a fresh roll. How: This exports getSteFun under its own matching name.
 	isaEasFun   : isaEasFun,   // What: Is-An Ease Function. Why: Callers need to know whether a mode is an ease mode. How: This exports isaEasFun under its own matching name.
