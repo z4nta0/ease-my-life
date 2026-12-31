@@ -230,6 +230,34 @@ const eveNthFun = ( nthValNum : number, uniCouNum : number ) : boolean => { // W
 
 // #region Task State
 
+// #region ancIsoFun
+
+/**
+ * ancIsoFun = Anchor ISO Function
+ *
+ * @summary
+ * The date a reminder's "every N" schedule counts from: its own anchor, or
+ * the day it was created when it has none.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tasRcdObj - Task Record Object: The reminder to read.
+ *
+ * @returns The anchor date as an ISO date string.
+ *
+ * @example
+ * ```ts
+ * ancIsoFun(tasRcdObj) // => '2026-10-05'
+ * ```
+ *
+*/
+
+const ancIsoFun = ( tasRcdObj : TasRcdTyp ) : string => tasRcdObj.anchor || tasRcdObj.createdAt; // What: Anchor ISO Function. Why: An older reminder may have no anchor of its own, and every anchor read needs one date. How: This falls back to tasRcdObj's own createdAt when anchor is missing.
+
+// #endregion ancIsoFun
+
+
+
 // #region defTasFun
 
 /**
@@ -419,7 +447,7 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 
 
 
-			return eveNthFun( intCouNum, Math.floor( difDayFun( tasRcdObj.anchor || tasRcdObj.createdAt, cheDatObj ) / 7 ) ); // What: Weekly Case Return. Why: Weeks are counted as rolling 7-day blocks from the anchor, not calendar (Sun-Sat) weeks; every day within the same block counts as the same "week", the same non-calendar-aligned convention interval (days) already uses. How: This divides the anchor-to-cheDatObj day difference by 7 and checks it against intCouNum via eveNthFun.
+			return eveNthFun( intCouNum, Math.floor( difDayFun( ancIsoFun( tasRcdObj ), cheDatObj ) / 7 ) ); // What: Weekly Case Return. Why: Weeks are counted as rolling 7-day blocks from the anchor, not calendar (Sun-Sat) weeks; every day within the same block counts as the same "week", the same non-calendar-aligned convention interval (days) already uses. How: This divides the anchor-to-cheDatObj day difference by 7 and checks it against intCouNum via eveNthFun.
 
 
 		}
@@ -427,8 +455,8 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 		case 'interval': { // What: Interval Case Block. Why: An interval task is due every flat N days from its own anchor, with no weekday/month concept at all. How: This computes the day difference and checks it's both non-negative and evenly divisible by N.
 
 
-			const intCouNum = intCouFun( tasRcdObj );                                          // What: Interval Count Number. Why: The divisibility check below needs a real, floor-1 interval count. How: This reads tasRcdObj's own interval, floored at 1.
-			const delDayNum = difDayFun( tasRcdObj.anchor || tasRcdObj.createdAt, cheDatObj ); // What: Delta Day Number. Why: The divisibility check below needs the actual day count since the anchor. How: This calls difDayFun once and reuses the result.
+			const intCouNum = intCouFun( tasRcdObj );                         // What: Interval Count Number. Why: The divisibility check below needs a real, floor-1 interval count. How: This reads tasRcdObj's own interval, floored at 1.
+			const delDayNum = difDayFun( ancIsoFun( tasRcdObj ), cheDatObj ); // What: Delta Day Number. Why: The divisibility check below needs the actual day count since the anchor. How: This calls difDayFun once and reuses the result.
 
 
 
@@ -443,7 +471,7 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 			const intCouNum = intCouFun( tasRcdObj ); // What: Interval Count Number. Why: The every-N-months gate immediately below needs a real, floor-1 interval count. How: This reads tasRcdObj's own interval, floored at 1.
 
 
-			if ( !eveNthFun( intCouNum, difMonFun( tasRcdObj.anchor || tasRcdObj.createdAt, cheDatObj ) ) ) return false; // What: Every-N-Months Guard. Why: A monthly task on, say, an every-3-months cadence must skip the 2 months in between entirely. How: This returns false when the anchor-to-cheDatObj month difference doesn't satisfy eveNthFun.
+			if ( !eveNthFun( intCouNum, difMonFun( ancIsoFun( tasRcdObj ), cheDatObj ) ) ) return false; // What: Every-N-Months Guard. Why: A monthly task on, say, an every-3-months cadence must skip the 2 months in between entirely. How: This returns false when the anchor-to-cheDatObj month difference doesn't satisfy eveNthFun.
 
 
 
@@ -471,7 +499,7 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 			const intCouNum = intCouFun( tasRcdObj ); // What: Interval Count Number. Why: The every-N-years gate immediately below needs a real, floor-1 interval count. How: This reads tasRcdObj's own interval, floored at 1.
 
 
-			if ( !eveNthFun( intCouNum, difYeaFun( tasRcdObj.anchor || tasRcdObj.createdAt, cheDatObj ) ) ) return false; // What: Every-N-Years Guard. Why: An annual task on, say, an every-3-years cadence must skip the 2 years in between entirely. How: This returns false when the anchor-to-cheDatObj year difference doesn't satisfy eveNthFun.
+			if ( !eveNthFun( intCouNum, difYeaFun( ancIsoFun( tasRcdObj ), cheDatObj ) ) ) return false; // What: Every-N-Years Guard. Why: An annual task on, say, an every-3-years cadence must skip the 2 years in between entirely. How: This returns false when the anchor-to-cheDatObj year difference doesn't satisfy eveNthFun.
 
 
 
@@ -1418,6 +1446,7 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import this one namespace object rather than several individual named exports. How: This maps each of this file's public functions onto an external property name matching its internal name exactly, so each external name reads the same as its internal one.
 
 
+	ancIsoFun   : ancIsoFun,   // What: Anchor ISO Function. Why: Callers need the date a reminder counts from by this exact name. How: This exports ancIsoFun under its own matching name.
 	curIsoFun   : curIsoFun,   // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
 	defOptFun   : defOptFun,   // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun   : defTasFun,   // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.

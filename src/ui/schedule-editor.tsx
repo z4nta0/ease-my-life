@@ -961,8 +961,8 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 	const [ ancEdiBoo, setAncEdiBoo ] = React.useState( false ); // What: Anchor Editing Boolean And Setter. Why: Interval reminders count from a start date the user can amend if they got it wrong; this tracks whether that inline date picker is open. How: This toggles between the plain date link and a native date input in ancHinEle below.
 
-	const ancIsoStr = tasRcdObj.anchor || tasRcdObj.createdAt; // What: Anchor ISO String. Why: Every anchor-related read below needs a single resolved ISO date, since anchor itself may be unset on an older task. How: This falls back to tasRcdObj's own createdAt when anchor is missing.
-	const ancLabStr = datLabFun( ancIsoStr );                  // What: Anchor Label String. Why: The anchor link's own visible text needs a locale-formatted date, not the raw ISO string. How: This formats ancIsoStr with datLabFun.
+	const ancIsoStr = TAS_NAM_OBJ.ancIsoFun( tasRcdObj ); // What: Anchor ISO String. Why: Every anchor-related read below needs a single resolved ISO date, since anchor itself may be unset on an older task. How: This reads it through TAS_NAM_OBJ.ancIsoFun.
+	const ancLabStr = datLabFun( ancIsoStr );             // What: Anchor Label String. Why: The anchor link's own visible text needs a locale-formatted date, not the raw ISO string. How: This formats ancIsoStr with datLabFun.
 
 	// #endregion Anchor Date Link
 
