@@ -7,14 +7,15 @@ import cssModObj from './app-features.module.css'; // What: CSS Module Object. W
 import React     from 'react';                     // What: React. Why: FeaTouCom calls React's hooks directly. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
-import { buiTs1Fun    } from './page-steps.tsx';  // What: Build Tour-Step-1 Function. Why: Every App Feature tour but feat_highlights reuses this exact shared Step 1, the real nav-button highlight, as its own opening step. How: This is called inside FeaTouCom below, passed this feature's own page, an optional run side effect, and a primary button label.
-import { colMapFun    } from '../state/store.ts'; // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
-import { conKeyFun    } from '../state/store.ts'; // What: Controls Key Function. Why: The Controls disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Controls key.
-import { GuiTouCom    } from './tour-runner.tsx'; // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives each App Feature tutorial once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-feature step array.
-import { IcoSvgCom    } from '../ui/icon.tsx';    // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph matching the current feature's own page. How: This is rendered inside the intro modal's icon prop below.
-import { IntModCom    } from './intro-modal.tsx'; // What: Intro Modal Component. Why: Each App Feature tutorial opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this feature's own icon/title/paragraphs/pills.
-import { iteKeyFun    } from '../state/store.ts'; // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
-import { useTouPhaFun } from './tour-phase.ts';   // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
+import { buiTs1Fun    } from './page-steps.tsx';   // What: Build Tour-Step-1 Function. Why: Every App Feature tour but feat_highlights reuses this exact shared Step 1, the real nav-button highlight, as its own opening step. How: This is called inside FeaTouCom below, passed this feature's own page, an optional run side effect, and a primary button label.
+import { cliEleFun    } from './click-element.ts'; // What: Click Element Function. Why: A tour undoes a step through the real control only while it exists. How: This is called with the control's selector.
+import { colMapFun    } from '../state/store.ts';  // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
+import { conKeyFun    } from '../state/store.ts';  // What: Controls Key Function. Why: The Controls disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Controls key.
+import { GuiTouCom    } from './tour-runner.tsx';  // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives each App Feature tutorial once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-feature step array.
+import { IcoSvgCom    } from '../ui/icon.tsx';     // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph matching the current feature's own page. How: This is rendered inside the intro modal's icon prop below.
+import { IntModCom    } from './intro-modal.tsx';  // What: Intro Modal Component. Why: Each App Feature tutorial opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this feature's own icon/title/paragraphs/pills.
+import { iteKeyFun    } from '../state/store.ts';  // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
+import { useTouPhaFun } from './tour-phase.ts';    // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The tour changes state through the store's actions. How: This types its actStoObj.
@@ -328,44 +329,6 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
 }
 
 // #endregion bloReaFun
-
-
-
-// #region cliEleFun
-
-/**
- * cliEleFun = Click Element Function
- *
- * @summary
- * Clicks the first element a selector matches, and does nothing when none
- * does, so a tour can undo a step through the real control only while that
- * control exists.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param selStr - Selector String: The selector of the control to click.
- *
- * @returns This function does not return anything.
- *
- * @example
- * ```ts
- * cliEleFun(CON_HEA_STR) // => void
- * ```
- *
-*/
-
-const cliEleFun = ( selStr : string ) : void => { // What: Click Element Function. Why: Several tour steps click a control only when it exists. How: This looks it up fresh and clicks it.
-
-
-	const cliButEle = document.querySelector< HTMLElement >( selStr ); // What: Click Button Element. Why: The control only exists in some states. How: This looks it up fresh.
-
-
-	if ( cliButEle ) cliButEle.click(); // What: Element Click. Why: This must only fire when the control actually exists. How: This clicks cliButEle.
-
-
-};
-
-// #endregion cliEleFun
 
 
 

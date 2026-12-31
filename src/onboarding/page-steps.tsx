@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { cliEleFun   } from './click-element.ts';               // What: Click Element Function. Why: A tour undoes a step through the real control only while it exists. How: This is called with the control's selector.
 import { durMilFun   } from '../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: forNamFun must wait one duration step past another component's own delayed commit. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { NAV_TAR_OBJ } from './targets.tsx';                    // What: Nav Target Object. Why: Every page tour's own Step 1 points at the real nav button this shared catalog describes. How: This is looked up by a page key inside buiTs1Fun.
 import { ONB_EXA_OBJ } from '../state/onboarding-seed-data.ts'; // What: Onboarding Example Object. Why: Its own ID is the Stats tour's own preselected picker. How: This is read directly for PRE_PIC_STR.
@@ -765,10 +766,7 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
 const ediCanFun = () : void => { // What: Edit Cancel Function. Why: The Page Tours' "Done" and "Skip" paths both need Edit Mode's own "Cancel" clicked when it is there. How: This looks the control up fresh and clicks it only when it exists.
 
 
-	const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on.
-
-
-	if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.
+	cliEleFun( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Click Call. Why: This is the real control that discards any group reordering and closes the rename input. How: cliEleFun looks it up fresh and clicks it only while Edit Mode shows it.
 
 
 };
@@ -1075,10 +1073,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				runFun : () => { // What: Run Function. Why: The pbvObj step's own target only renders once a specific picker is the active scope, so this selects the real sample picker (unhidden for this whole tour, see unhHisFun) before that step ever mounts. How: This clicks the real scope tab matching PRE_PIC_STR.
 
 
-					const picTabEle = document.querySelector< HTMLElement >( `[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"][data-picker-row-identifier="${ PRE_PIC_STR }"]` ); // What: Picker Tab Element. Why: This must click the exact tab for the real, preselected sample picker. How: This looks it up fresh via its own data-picker-row-identifier attribute.
-
-
-					if ( picTabEle ) picTabEle.click(); // What: Picker Tab Click. Why: This must only fire when the control actually exists. How: This clicks picTabEle.
+					cliEleFun( `[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"][data-picker-row-identifier="${ PRE_PIC_STR }"]` ); // What: Picker Tab Click Call. Why: This must click the exact tab for the real, preselected sample picker. How: cliEleFun looks it up via its own data-picker-row-identifier attribute.
 
 
 				}

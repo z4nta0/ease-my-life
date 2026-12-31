@@ -8,6 +8,7 @@ import { buiTs1Fun    } from './page-steps.tsx';                 // What: Build 
 import { canRenFun    } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A "Back" out of the rename step must discard whatever was typed. How: This is called from the tour's own "Back" handler.
 import { clePicFun    } from './page-samples.ts';                // What: Clear Picker Function. Why: A page tour's disposable picker copies must never linger past the tour. How: This is called when a tour closes.
 import { cleTasFun    } from './page-samples.ts';                // What: Clear Task Function. Why: A page tour's disposable reminder copies must never linger past the tour. How: This is called when a tour closes.
+import { cliEleFun    } from './click-element.ts';               // What: Click Element Function. Why: A tour undoes a step through the real control only while it exists. How: This is called with the control's selector.
 import { ediCanFun    } from './page-steps.tsx';                 // What: Edit Cancel Function. Why: A tour that closes mid-Edit-Mode has to discard the group reordering. How: This is called once from the skip handler.
 import { emlTouObj    } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes/reads bus nonces the Pickers-page onBacTouFun handler uses to reset or redo an in-flight pick animation. How: This is read via .get() and written via .set() inside PagTouCom's own onBacTouFun below.
 import { forNamFun    } from './page-steps.tsx';                 // What: Force Name Function. Why: A click racing an open rename input's delayed commit must not lose the tour's group name. How: This is called with the shared app actions object from the "Back" and "Skip" handlers, after a click may have blurred an open rename input.
@@ -450,10 +451,10 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 				if ( tarSteNum === 3 ) { // What: Edit Mode Toggle Check. Why: Back from Group Grip to Edit Mode must toggle Edit Mode back off via its own real control, since the fooEdiBut target only exists while it's off. How: This clicks whichever real "Edit Mode" toggle or "Cancel" control is currently visible.
 
 
-					const butEdmEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediRaiBut"][data-edit-mode-active]' ) || document.querySelector< HTMLElement >( '[data-element-name-hook~="fooActDiv"] [data-element-name-hook~="ediCanBut"]' ); // What: Button Edit-Mode Element. Why: The desktop rail's toggle is the control to click only while Edit Mode is on (it carries data-edit-mode-active), and the phone footer swaps fooEdiBut for "Cancel" and "Done" buttons. How: This looks up whichever control is currently present.
+					const edmSelStr = '[data-element-name-hook~="ediRaiBut"][data-edit-mode-active]'; // What: Edit-Mode Selector String. Why: The desktop rail's toggle is the control to click only while Edit Mode is on (it carries data-edit-mode-active). How: This is the rail toggle's own selector.
 
 
-					if ( butEdmEle ) butEdmEle.click(); // What: Edit Mode Button Click. Why: This must only fire when a control actually exists. How: This clicks butEdmEle.
+					cliEleFun( document.querySelector( edmSelStr ) ? edmSelStr : '[data-element-name-hook~="fooActDiv"] [data-element-name-hook~="ediCanBut"]' ); // What: Edit Mode Button Click Call. Why: The phone footer swaps fooEdiBut for "Cancel" and "Done" buttons, so it's the fallback when the rail toggle isn't there. How: This clicks whichever of the two controls is present, the rail toggle first.
 
 
 				}

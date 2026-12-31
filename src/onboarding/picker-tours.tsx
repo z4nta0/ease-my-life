@@ -4,6 +4,7 @@
 // #region Imports
 
 import { buiTs1Fun    } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every picker tutorial opens on the Pickers nav-button step the page tours share. How: This is called in PicTouCom's steObjArr with the Pickers key and button label.
+import { cliEleFun    } from './click-element.ts';               // What: Click Element Function. Why: A tour undoes a step through the real control only while it exists. How: This is called with the control's selector.
 import { emlTouObj    } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes the running tour's prefill data for the real create-picker form and clears it again on every exit path. How: This is written to via .set() in the steps' run functions and the exit paths below, such as cloTouFun, and read via .get() in PicTouCom's Back handler.
 import { GuiTouCom    } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives this picker mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-picker step array.
 import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph identifying this as a picker tutorial. How: This is rendered inside the intro modal's icon prop below.
@@ -1067,10 +1068,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 				if ( tarSteNum === 5 ) { // What: Details Step Back Check. Why: Reversing buiAddFun's own step needs the form pushed back to Details. How: This clicks the form's own "Details" step-indicator tab, the only way to reverse this from outside the form, which owns that step state locally.
 
 
-					const detTabEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="detSteBut"]' ); // What: Details Tab Element. Why: This is the real control that reverses the form's own Details/Items step. How: This looks it up fresh, since it may not exist outside the create-picker form.
-
-
-					if ( detTabEle ) detTabEle.click(); // What: Details Tab Click. Why: This must only fire when the control actually exists. How: This clicks detTabEle.
+					cliEleFun( '[data-element-name-hook~="detSteBut"]' ); // What: Details Tab Click Call. Why: This must click the real control that reverses the form's own Details/Items step. How: cliEleFun looks it up fresh and clicks it only while it exists.
 
 
 				}
@@ -1078,10 +1076,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 				else if ( tarSteNum === 6 ) { // What: Item Editor Cancel Check. Why: Backing from buiNamFun's own step to buiAddFun's own step must close the inline item editor that buiAddFun's click opened, which is also a one-way transition (no toggle); "Cancel" is the only real-DOM way to close it back to the bare "Add Item" button from outside. How: This clicks the item editor's own "Cancel" button, same reasoning as the tarSteNum === 5 branch above.
 
 
-					const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="iteCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that closes the inline item editor back to buiAddFun's own step. How: This looks it up fresh, since it may not exist outside an open item editor.
-
-
-					if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.
+					cliEleFun( '[data-element-name-hook~="iteCanBut"]' ); // What: Cancel Button Click Call. Why: This closes the inline item editor back to buiAddFun's own step. How: cliEleFun looks it up fresh and clicks it only while it exists.
 
 
 				}
