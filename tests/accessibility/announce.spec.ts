@@ -470,8 +470,12 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 
 
 
+	// #region Draft Create Checks
+
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' );                                                     // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="catHeaBut"]' ).filter( { hasText : 'Announced Draft' } ) ).toBeFocused(); // What: Card Focus Assertion. Why: Focus never falls to the page as the draft closes. How: This checks the new card's header button holds it.
+
+	// #endregion Draft Create Checks
 
 
 } );
