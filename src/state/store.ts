@@ -17,6 +17,7 @@ import { enpAplFun   } from './pending-mutations.ts';    // What: Entry-Pending 
 import { enpRevFun   } from './pending-mutations.ts';    // What: Entry-Pending Revert Function. Why: Unchecking a done entry must restore exactly what completing it changed. How: This is called when an entry is unchecked.
 import { HOL_NAM_OBJ } from '../core/holidays.ts';       // What: Holidays Namespace Object. Why: The holiday-editing actions need a holidays state even on an old save without one. How: This is called (resStaFun) from the holiday actions below.
 import { invColFun   } from '../utils/color.ts';         // What: Invert Color Function. Why: A custom theme's other half is derived from whichever color the user edited. How: This is called in setCusFun with the edited hex color.
+import { isaLivFun   } from './pick-log.ts';             // What: Is-A Live Function. Why: Only an entry's live log row is read or changed by a re-roll or a check-off. How: This tests each row against the entry's ID.
 import { isoDayFun   } from '../utils/date.ts';          // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { logRowFun   } from './pick-log.ts';             // What: Log Row Function. Why: A pick that lands on Today appends a pick-log row. How: This is called with the state and the pick's own fields.
 import { migStaFun   } from './migrate.ts';              // What: Migrate State Function. Why: Every loaded or imported state must be brought up to the current shape. How: This is called on load and on import.
@@ -3975,14 +3976,14 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const { nexIteArr, nexLogArr, nexPicArr } = undEntFun( curStaObj, entIdeStr ); // What: Next Item Array. Why: A re-roll always lands not-done, so an already-completed entry's own staged mutation must be undone first. How: This reads the restored (or unchanged) items from undEntFun. // What: Next Log Array. Why: The undo may drop the entry's log row. How: This reads the restored (or unchanged) pick log. // What: Next Picker Array. Why: The undo may restore pickers. How: This reads the restored (or unchanged) pickers.
 
-			const curRowObj = nexLogArr.find( ( logFinObj ) => logFinObj.eid === entIdeStr && !logFinObj.outcome ); // What: Current Row Object And Guard. Why: The live log row (if any) is where this entry's own current pickerId can still be read from. How: This finds the one row sharing entIdeStr with no outcome yet.
+			const curRowObj = nexLogArr.find( ( logFinObj ) => isaLivFun( logFinObj, entIdeStr ) ); // What: Current Row Object And Guard. Why: The live log row (if any) is where this entry's own current pickerId can still be read from. How: This finds the live row for entIdeStr through isaLivFun.
 
 			const picIdeStr = curRowObj // What: Picker Identifier String. Why: The fresh reroll log row below needs a pickerId, preferring the live log row's own, falling back to the live entry's own. How: This reads curRowObj's own pickerId, else the matching today.entries row's own pickerId.
 				? curRowObj.pickerId                                                                               // What: Live Row Branch. Why: A live log row already knows its own picker. How: This reads the live row's pickerId.
 				: ( curStaObj.today.entries.find( ( entFinObj ) => entFinObj.eid === entIdeStr ) || {} ).pickerId; // What: Entry Picker Fallback. Why: With no live row, the entry itself still knows its picker. How: This reads the matching entry's own pickerId.
 
 			const rejLogArr : PclRowTyp[] = nexLogArr.map( ( logMapObj ) => // What: Rejected Log Array. Why: The rolled-away row must be marked rejected, keeping its own itemId, before the fresh reroll row is appended. How: This flags the live row sharing entIdeStr as outcome:'rejected'.
-				( logMapObj.eid === entIdeStr && !logMapObj.outcome ) ? { ...logMapObj, outcome : 'rejected' } : logMapObj ); // What: Reject Row Patch. Why: Only this entry's live row is rolled away. How: This marks it rejected and passes every other row through.
+				isaLivFun( logMapObj, entIdeStr ) ? { ...logMapObj, outcome : 'rejected' } : logMapObj ); // What: Reject Row Patch. Why: Only this entry's live row is rolled away. How: This marks it rejected and passes every other row through.
 
 
 			if ( picIdeStr ) rejLogArr.push( logRowFun( { ...curStaObj, items : nexIteArr }, { eid : entIdeStr, itemId : iteIdeStr, pickerId : picIdeStr, source : 'reroll' } ) ); // What: Reroll Row Append. Why: Only when a picker ID could actually be resolved does a fresh reroll row make sense to log. How: This pushes a new logRowFun row with source:'reroll' onto rejLogArr.
@@ -4107,7 +4108,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			nexLogArr = nexLogArr.map( ( curRowObj ) => ( curRowObj.eid === entIdeStr && !curRowObj.outcome ) // What: Live Log Row Toggle. Why: Only the live (active, non-rejected/non-skipped) row for this entry ever toggles its own done/completedAt. How: This stamps done/completedAt on the one matching row, leaving every other row untouched.
+			nexLogArr = nexLogArr.map( ( curRowObj ) => isaLivFun( curRowObj, entIdeStr ) // What: Live Log Row Toggle. Why: Only the live (active, non-rejected/non-skipped) row for this entry ever toggles its own done/completedAt. How: This stamps done/completedAt on the one matching row, leaving every other row untouched.
 				? { ...curRowObj, completedAt : nowDonBoo ? new Date().toISOString() : null, done : nowDonBoo } // What: Toggled Row Branch. Why: The live row mirrors the entry's new done state. How: This sets done and stamps or clears completedAt.
 				: curRowObj );                                                                                  // What: Other Row Branch. Why: Every other row is untouched. How: This passes curRowObj through.
 

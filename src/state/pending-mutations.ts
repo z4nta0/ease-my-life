@@ -5,6 +5,7 @@
 
 import { CON_NAM_OBJ } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: A day-off card's completion advances or reverts its conditional through this module's own logic. How: This is aliased to conModObj inside cotAplFun.
 import { ideMakFun   } from '../utils/sequence-id.ts'; // What: Identifier Make Function. Why: Each conditional-log row ID joins a timestamp and a counter of this file's own. How: This makes nclIdeFun once, in Module State.
+import { isaLivFun   } from './pick-log.ts';           // What: Is-A Live Function. Why: Only an entry's live log row carries the depletion flag. How: This tests each row against the entry's ID.
 import { isaTruFun   } from '../utils/guard.ts';       // What: Is-A Truthy Function. Why: The touched-ID set drops a missing picked ID. How: This filters the IDs through the shared truthy guard, so TypeScript sees only real IDs.
 import { isoDayFun   } from '../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: A reworked decay starts from the shared full-charge ceiling when its picker has no threshold of its own. How: This calls PIC_NAM_OBJ.thrValFun in rebPenFun to read the picker's threshold, falling back to that ceiling.
@@ -651,7 +652,7 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 
 	const nexLogArr = curPenObj.depletedEnd // What: Next Log Array. Why: depletedEnd is a value consequence, so it's only recorded on the live log row once the pending payload is actually applied. How: This flags the live (no outcome) row sharing curEntObj's own eid, else passes pickLog through unchanged.
-		? ( curStaObj.pickLog || [] ).map( ( curRowObj ) => ( curRowObj.eid === curEntObj.eid && !curRowObj.outcome ) ? { ...curRowObj, depletedEnd : true } : curRowObj ) // What: Depleted Flag Branch. Why: The live log row records that this pick ended a depletion streak. How: This flags only the entry's own live row.
+		? ( curStaObj.pickLog || [] ).map( ( curRowObj ) => isaLivFun( curRowObj, curEntObj.eid ) ? { ...curRowObj, depletedEnd : true } : curRowObj ) // What: Depleted Flag Branch. Why: The live log row records that this pick ended a depletion streak. How: This flags only the entry's own live row.
 		: ( curStaObj.pickLog || [] ); // What: Unchanged Log Branch. Why: Without depletedEnd the log stays as it is. How: This passes the pick log through, defaulting to an empty array.
 
 
@@ -778,7 +779,7 @@ function enpRevFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 	const nexLogArr = ( curStaObj.pickLog || [] ).map( ( curRowObj ) => ( // What: Next Log Array. Why: A reverted day no longer counts as ending an Ease Down depletion streak. How: This strips depletedEnd back to false on the live (no outcome) row sharing curEntObj's own eid.
 
 
-		( curRowObj.eid === curEntObj.eid && !curRowObj.outcome ) ? { ...curRowObj, depletedEnd : false } : curRowObj // What: Depleted Flag Clear. Why: Only the entry's own live row carried the flag. How: This sets depletedEnd back to false on that row and passes every other row through.
+		isaLivFun( curRowObj, curEntObj.eid ) ? { ...curRowObj, depletedEnd : false } : curRowObj // What: Depleted Flag Clear. Why: Only the entry's own live row carried the flag. How: This sets depletedEnd back to false on that row and passes every other row through.
 
 
 	) );

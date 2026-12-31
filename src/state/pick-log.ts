@@ -79,6 +79,35 @@ const newLogFun = ideMakFun( 'pl_' ); // What: New Log Function. Why: The caller
 
 // #region Helpers
 
+// #region isaLivFun
+
+/**
+ * isaLivFun = Is-A Live Function
+ *
+ * @summary
+ * Whether a pick-log row is an entry's live one: it carries the entry's own ID
+ * and has no outcome, so it wasn't rolled away or skipped.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param logRowObj - Log Row Object: The pick-log row to check.
+ * @param entIdeStr - Entry Identifier String: The entry's own ID.
+ *
+ * @returns Whether the row is the entry's live log row, as a boolean.
+ *
+ * @example
+ * ```ts
+ * isaLivFun(logRowObj, entIdeStr) // => true
+ * ```
+ *
+*/
+
+const isaLivFun = ( logRowObj : PclRowTyp, entIdeStr : string | null ) : boolean => logRowObj.eid === entIdeStr && !logRowObj.outcome; // What: Is-A Live Function. Why: Which row counts as an entry's live one is one decision. How: This matches the entry's ID on a row with no outcome.
+
+// #endregion isaLivFun
+
+
+
 // #region logRowFun
 
 /**
@@ -156,7 +185,7 @@ function logRowFun ( curStaObj : StaAppTyp, logFieObj : { date? : string, deplet
 
 // #region Exports
 
-export { logRowFun }; // What: Named Export. Why: Pick-log rows are built through this one helper. How: This exports logRowFun by name; the ID generator and its counter stay private to this file.
+export { isaLivFun, logRowFun }; // What: Named Exports. Why: Pick-log rows are built and matched through these helpers. How: This exports both by name; the ID generator and its counter stay private to this file.
 
 // #endregion Exports
 
