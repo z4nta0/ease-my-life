@@ -578,6 +578,42 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 
 
 
+// #region opeAttFun
+
+/**
+ * opeAttFun = Open Attach Function
+ *
+ * @summary
+ * Opens the Pickers tab's new picker form and turns its first conditional
+ * switch on, so the conditional rail shows.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to work on.
+ *
+ * @returns A promise that settles once the switch is on, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeAttFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeAttFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
+
+	await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
+
+
+}
+
+// #endregion opeAttFun
+
+
+
 // #region opeCarGroFun
 
 /**
@@ -1070,6 +1106,42 @@ async function opeTouFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region sidPlaFun
+
+/**
+ * sidPlaFun = Side Placement Function
+ *
+ * @summary
+ * Picks the side tab bar placement on the Settings tab and waits for the app
+ * root's placement to read it, so the handle shows.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to work on.
+ *
+ * @returns A promise that settles once the side layout applies, with no value.
+ *
+ * @example
+ * ```ts
+ * await sidPlaFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function sidPlaFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Placement Click. Why: The drawer only exists with the side placement. How: This picks "Side".
+
+	await curPagObj.locator( '[data-placement="side"]' ).waitFor(); // What: Placement Wait. Why: The handle only shows once the side layout has applied. How: This waits for the app root's placement attribute.
+
+
+}
+
+// #endregion sidPlaFun
+
+
+
 // #region REA_STA_ARR
 
 /**
@@ -1259,9 +1331,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Rail Closed Action Function. Why: The state shows the side placement with the drawer closed. How: This picks the side placement and waits for the drawer's tabs to hide.
 
 
-			await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Placement Click. Why: The drawer only exists in the side placement. How: This presses "Side" in the placement control.
-
-			await curPagObj.locator( '[data-placement="side"]' ).waitFor(); // What: Placement Wait. Why: The handle only shows once the side layout has applied. How: This waits for the app root's placement attribute.
+			await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The state uses the side placement. How: This picks it and waits for it to apply.
 
 			await curPagObj.locator( '[data-element-name-hook~="navTabBut"]' ).first().waitFor( { state : 'hidden' } ); // What: Drawer Hidden Wait. Why: The checks read the page once the closed drawer's slide has ended. How: This waits for the first tab button to hide.
 
@@ -1283,9 +1353,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Rail Drawer Action Function. Why: The state shows the drawer open over a tab. How: This picks the side placement, waits for it to apply, and presses the handle.
 
 
-			await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Placement Click. Why: The drawer only exists in the side placement. How: This presses "Side" in the placement control.
-
-			await curPagObj.locator( '[data-placement="side"]' ).waitFor(); // What: Placement Wait. Why: The handle only shows once the side layout has applied. How: This waits for the app root's placement attribute.
+			await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The state uses the side placement. How: This picks it and waits for it to apply.
 
 			await curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first().click(); // What: Handle Click. Why: The handle opens the drawer. How: This presses the first handle, the real bar's.
 
@@ -1387,9 +1455,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Picker Form Conditional Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, turns the switch on, and waits for the rail.
 
 
-			await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
-
-			await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
+			await opeAttFun( curPagObj ); // What: Attach Form Open Call. Why: The state works in the form's conditional rail. How: This opens the form and turns its first conditional switch on.
 
 			await curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).waitFor(); // What: Rail Wait. Why: The checks read the page once the rail shows. How: This waits for the conditional rail.
 
@@ -1563,9 +1629,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Duplicate Form Name Action Function. Why: The state shows the form's name error. How: This opens the form, attaches a new conditional, types a taken name, and waits for the error.
 
 
-			await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
-
-			await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
+			await opeAttFun( curPagObj ); // What: Attach Form Open Call. Why: The state works in the form's conditional rail. How: This opens the form and turns its first conditional switch on.
 
 			await curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).getByRole( 'button', { name : /New Conditional/ } ).click(); // What: New Conditional Click. Why: The name field belongs to a new conditional. How: This presses the rail's last pill.
 
