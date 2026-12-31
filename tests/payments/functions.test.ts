@@ -46,7 +46,9 @@ import { test        } from 'node:test';                     // What: Test. Why:
 
 // #region Constants
 
+const CHE_URL_STR = 'https://polar.sh/checkout/test';                          // What: Checkout URL String. Why: The stubbed Polar answers with this address and the function must pass it on. How: This is it.
 const LIV_COT_OBJ = { deploy : { context : 'production' } };                   // What: Live Context Object. Why: Most cases run as the production site. How: This stands in for Netlify's context there.
+const POL_TOK_STR = 'test-polar-token';                                        // What: Polar Token String. Why: The checkout needs a token to call Polar. How: This is the fake one the stub is given.
 const PRE_COT_OBJ = { deploy : { context : 'deploy-preview' } };               // What: Preview Context Object. Why: A preview deploy sells from the sandbox and needs its own Polar token. How: This stands in for Netlify's context there.
 const WEB_SEC_STR = 'test-webhook-secret';                                     // What: Webhook Secret String. Why: Test webhooks are signed with a known secret. How: This is it.
 const WEB_URL_STR = 'https://easemylife.app/.netlify/functions/polar-webhook'; // What: Webhook URL String. Why: The webhook handler is called with a Request for this address. How: This is the address both webhook requests are built for.
@@ -298,9 +300,9 @@ function webReqFun ( webEveObj : object, sigSecAny : string | Buffer = WEB_SEC_S
 before( () => { // What: Setup Hook. Why: The handlers read their setup from the environment. How: This points Firebase at the emulator and sets test secrets.
 
 
-	process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';   // What: Emulator Host Setting. Why: The admin SDK must reach the emulator, never the real project. How: This names its host.
-	process.env.POLAR_ACCESS_TOKEN          = 'test-polar-token'; // What: Polar Token Setting. Why: The checkout needs a token to call Polar. How: This sets a fake one for the stub.
-	process.env.POLAR_WEBHOOK_SECRET        = WEB_SEC_STR;        // What: Webhook Secret Setting. Why: The webhook checks signatures against it. How: This sets the test secret.
+	process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099'; // What: Emulator Host Setting. Why: The admin SDK must reach the emulator, never the real project. How: This names its host.
+	process.env.POLAR_ACCESS_TOKEN          = POL_TOK_STR;      // What: Polar Token Setting. Why: The checkout needs a token to call Polar. How: This sets a fake one for the stub.
+	process.env.POLAR_WEBHOOK_SECRET        = WEB_SEC_STR;      // What: Webhook Secret Setting. Why: The webhook checks signatures against it. How: This sets the test secret.
 
 
 } );
@@ -528,7 +530,7 @@ test( 'the checkout refuses a missing or unverified sign-in and a deploy without
 	cheModObj.equal( ( await cheSerFun( cheReqFun( verAccObj.tokStr ), PRE_COT_OBJ ) ).status, 503 ); // What: Missing Token Assertion. Why: A deploy without its token can't sell. How: This expects 503.
 
 
-	process.env.POLAR_ACCESS_TOKEN = 'test-polar-token'; // What: Token Restore. Why: Later cases need it. How: This puts the fake token back.
+	process.env.POLAR_ACCESS_TOKEN = POL_TOK_STR; // What: Token Restore. Why: Later cases need it. How: This puts the fake token back.
 
 	// #endregion Missing Token Refusal
 
@@ -564,7 +566,7 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 
 
-		return Response.json( { url : 'https://polar.sh/checkout/test' } ); // What: Stub Reply. Why: The function expects a checkout back. How: This returns a fake one.
+		return Response.json( { url : CHE_URL_STR } ); // What: Stub Reply. Why: The function expects a checkout back. How: This returns a fake one.
 
 
 	};
@@ -577,8 +579,8 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 		const cheResObj = await cheSerFun( cheReqFun( accNewObj.tokStr ), LIV_COT_OBJ ); // What: Checkout Response Object. Why: The checkout is started. How: This calls the handler.
 
 
-		cheModObj.deepEqual( await cheResObj.json(), { url : 'https://polar.sh/checkout/test' } ); // What: Address Assertion. Why: The app sends the buyer to Polar's address. How: This expects it returned.
-		cheModObj.equal( polReqObj!.urlStr, 'https://api.polar.sh/v1/checkouts/' );                // What: Endpoint Assertion. Why: Production uses live Polar. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
+		cheModObj.deepEqual( await cheResObj.json(), { url : CHE_URL_STR } );       // What: Address Assertion. Why: The app sends the buyer to Polar's address. How: This expects it returned.
+		cheModObj.equal( polReqObj!.urlStr, 'https://api.polar.sh/v1/checkouts/' ); // What: Endpoint Assertion. Why: Production uses live Polar. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 		cheModObj.deepEqual( JSON.parse( polReqObj!.bodStr ), { customer_email : accNewObj.emaStr, external_customer_id : accNewObj.uidStr, metadata : { firebaseUid : accNewObj.uidStr }, products : [ PRO_LIV_STR ], success_url : 'https://easemylife.app/?purchase=sync' } ); // What: Body Assertion. Why: The webhook finds the account from these tags. How: This checks every field. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 
 		await cheSerFun( cheReqFun( accNewObj.tokStr, 'https://paid-sync-accounts--ease-my-life.netlify.app/.netlify/functions/checkout' ), PRE_COT_OBJ ); // What: Preview Checkout Call. Why: A preview must never reach live Polar. How: This starts a checkout as a preview.

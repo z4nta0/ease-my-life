@@ -535,7 +535,10 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 
 
-		if ( aftIteObj.picks !== ( isaPicBoo ? ( preIteObj.picks || 0 ) + 1 : preIteObj.picks ) ) issAddFun( `item ${ preIteObj.name } picks ${ aftIteObj.picks }, expected ${ isaPicBoo ? ( preIteObj.picks || 0 ) + 1 : preIteObj.picks }` ); // What: Pick Count Check. Why: Only the picked item counts one more pick. How: This compares the count.
+		const expPicNum = isaPicBoo ? ( preIteObj.picks || 0 ) + 1 : preIteObj.picks; // What: Expected Pick Number. Why: A picked item counts one more pick, any other keeps its count. How: This is the count the check and its report both read.
+
+
+		if ( aftIteObj.picks !== expPicNum ) issAddFun( `item ${ preIteObj.name } picks ${ aftIteObj.picks }, expected ${ expPicNum }` ); // What: Pick Count Check. Why: Only the picked item counts one more pick. How: This compares the count.
 
 
 
@@ -598,7 +601,10 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	const addRowBoo = !!conRcdObj && conRcdObj.active !== false && notHadBoo && cofEntBoo; // What: Add Row Boolean. Why: A row is added for a card or the first dependent, once a day. How: This combines the conditions.
 
 
-	if ( aftStaObj.conditionalLog.length !== preStaObj.conditionalLog.length + ( addRowBoo ? 1 : 0 ) ) issAddFun( `conditional log has ${ aftStaObj.conditionalLog.length.toLocaleString( 'en-US' ) } rows, expected ${ ( preStaObj.conditionalLog.length + ( addRowBoo ? 1 : 0 ) ).toLocaleString( 'en-US' ) }` ); // What: Log Count Check. Why: Exactly the expected rows are added. How: This compares counts.
+	const expLenNum = preStaObj.conditionalLog.length + ( addRowBoo ? 1 : 0 ); // What: Expected Length Number. Why: A new row is added only when one is due. How: This is the count the check and its report both read.
+
+
+	if ( aftStaObj.conditionalLog.length !== expLenNum ) issAddFun( `conditional log has ${ aftStaObj.conditionalLog.length.toLocaleString( 'en-US' ) } rows, expected ${ expLenNum.toLocaleString( 'en-US' ) }` ); // What: Log Count Check. Why: Exactly the expected rows are added. How: This compares counts.
 
 	else if ( addRowBoo ) { // What: New Row Branch. Why: The added row must describe the day. How: This checks the last row.
 
