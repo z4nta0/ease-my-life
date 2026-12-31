@@ -552,6 +552,49 @@ const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: O
 
 // #region Helpers
 
+// #region dayTimFun
+
+/**
+ * dayTimFun = Day Time Function
+ *
+ * @summary
+ * Builds the Date for a sample row's recorded moment: the calendar day that
+ * many days ago, at the given hour and minute.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dayNum - Day Number: How many days before today the row happened.
+ * @param houNum - Hour Number: The row's hour of day.
+ * @param minNum - Minute Number: The row's minute.
+ *
+ * @returns The row's Date.
+ * @see {@link timDatObj}
+ *
+ * @example
+ * ```ts
+ * dayTimFun(3, 9, 30) // => timDatObj
+ * ```
+ *
+*/
+
+function dayTimFun ( dayNum : number, houNum : number, minNum : number ) : Date {
+
+
+	const timDatObj = dayAgoFun( dayNum ); // What: Time Date Object. Why: The row needs a real calendar day first. How: This resolves dayNum via dayAgoFun.
+
+
+	timDatObj.setHours( houNum, minNum, 0, 0 ); // What: Time Set Call. Why: The recorded hour and minute make the timestamp realistic rather than midnight. How: This writes them, zeroing seconds and milliseconds.
+
+
+	return timDatObj; // What: Time Date Return. Why: The caller stamps the row with it. How: This returns timDatObj.
+
+
+}
+
+// #endregion dayTimFun
+
+
+
 // #region hydStaFun
 
 /**
@@ -638,10 +681,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 	const remLogArr = ( staRawObj.reminderLog || [] ).map( ( remRowObj ) => { // What: Reminder Log Array. Why: Every precomputed reminder-log row must become a real, dated reminderLog row matching state.reminderLog's own shape. How: This maps staRawObj's own reminderLog array (or an empty array if missing) through the per-row logic below.
 
 
-		const rowTimObj = dayAgoFun( remRowObj.dayNum ); // What: Row Timestamp Object. Why: This row's own real completion timestamp needs both a resolved calendar date and, below, a specific time of day. How: This resolves remRowObj's own dayNum offset via dayAgoFun.
-
-
-		rowTimObj.setHours( remRowObj.houNum, remRowObj.minNum, 0, 0 ); // What: Row Timestamp Hours Set. Why: The source data's own recorded hour/minute is what makes this timestamp realistic rather than always midnight. How: This writes remRowObj's own houNum/minNum onto rowTimObj, zeroing seconds/milliseconds.
+		const rowTimObj = dayTimFun( remRowObj.dayNum, remRowObj.houNum, remRowObj.minNum ); // What: Row Timestamp Object. Why: This row needs a real completion timestamp. How: This resolves its day, hour, and minute through dayTimFun.
 
 
 
@@ -665,10 +705,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 	const rslRowArr = ( staRawObj.reminderSkipLog || [] ).map( ( skiRowObj ) => { // What: Reminder-Skip-Log Row Array. Why: Every precomputed reminder-skip-log row must become a real, dated reminderSkipLog row matching state.reminderSkipLog's own shape. How: This maps staRawObj's own reminderSkipLog array (or an empty array if missing) through the per-row logic below.
 
 
-		const rowTimObj = dayAgoFun( skiRowObj.dayNum ); // What: Row Timestamp Object. Why: This row's own real skip timestamp needs both a resolved calendar date and, below, a specific time of day. How: This resolves skiRowObj's own dayNum offset via dayAgoFun.
-
-
-		rowTimObj.setHours( skiRowObj.houNum, skiRowObj.minNum, 0, 0 ); // What: Row Timestamp Hours Set. Why: The source data's own recorded hour/minute is what makes this timestamp realistic rather than always midnight. How: This writes skiRowObj's own houNum/minNum onto rowTimObj, zeroing seconds/milliseconds.
+		const rowTimObj = dayTimFun( skiRowObj.dayNum, skiRowObj.houNum, skiRowObj.minNum ); // What: Row Timestamp Object. Why: This row needs a real skip timestamp. How: This resolves its day, hour, and minute through dayTimFun.
 
 
 
