@@ -21,7 +21,8 @@ import { senFilFun   } from './app.ts';           // What: Send Filled Function.
 import { tabTopFun   } from './scripted.ts';      // What: Tab Top Function. Why: Switching tabs moves the Tab starting point into the tab bar. How: This puts it back at the top of the page.
 
 
-import type { Page } from '@playwright/test'; // What: Page. Why: Opening a state drives a Playwright page. How: This types opeStaFun's page parameter.
+import type { Locator } from '@playwright/test'; // What: Locator. Why: The delete confirm opens inside a footer. How: This types opeDelFun's locator parameter.
+import type { Page    } from '@playwright/test'; // What: Page. Why: Opening a state drives a Playwright page. How: This types opeStaFun's page parameter.
 
 // #endregion Imports
 
@@ -294,6 +295,46 @@ async function addConFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion addConFun
+
+
+
+// #region insAppFun
+
+/**
+ * insAppFun = Install App Function
+ *
+ * @summary
+ * Takes the install offer on the Settings tab: it fakes the browser's offer,
+ * whose prompt choice resolves to the given outcome, and presses "Install
+ * app". It expects the Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to drive.
+ * @param outStr    - Outcome String: What the prompt's choice resolves to,
+ *                     'accepted' or 'dismissed'.
+ *
+ * @returns A promise that settles once "Install app" is pressed, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await insAppFun(curPagObj, 'accepted') // => Promise<void>
+ * ```
+ *
+*/
+
+async function insAppFun ( curPagObj : Page, outStr : string ) : Promise< void > {
+
+
+	await fakInsFun( curPagObj, outStr ); // What: Install Offer Call. Why: The browser offers an install only on its own cue. How: This fires a faked offer that resolves with outStr.
+
+	await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click. Why: The press runs the offer. How: This presses "Install app".
+
+
+}
+
+// #endregion insAppFun
 
 
 
@@ -655,6 +696,43 @@ async function opeCarGroFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion opeCarGroFun
+
+
+
+// #region opeDelFun
+
+/**
+ * opeDelFun = Open Delete Function
+ *
+ * @summary
+ * Opens a delete confirm in an editor's or card's footer: it presses the
+ * footer's "Delete" and waits for the confirm's "Cancel".
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param footLocObj - Foot Locator Object: The footer holding the "Delete"
+ *                     button.
+ *
+ * @returns A promise that settles once "Cancel" shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeDelFun(footLocObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeDelFun ( footLocObj : Locator ) : Promise< void > {
+
+
+	await footLocObj.getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the footer's "Delete".
+
+	await footLocObj.getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
+
+
+}
+
+// #endregion opeDelFun
 
 
 
@@ -1103,6 +1181,44 @@ async function opeTouFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion opeTouFun
+
+
+
+// #region preRemFun
+
+/**
+ * preRemFun = Press Reminder Function
+ *
+ * @summary
+ * Adds a reminder named "Check Reminder" through the quick-add form and
+ * presses one of its card's buttons. It expects the Today tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to drive.
+ * @param butNamStr - Button Name String: The accessible name of the card's
+ *                     button to press.
+ *
+ * @returns A promise that settles once the button is pressed, with no value.
+ *
+ * @example
+ * ```ts
+ * await preRemFun(curPagObj, 'Skip reminder') // => Promise<void>
+ * ```
+ *
+*/
+
+async function preRemFun ( curPagObj : Page, butNamStr : string ) : Promise< void > {
+
+
+	await addRemFun( curPagObj, 'Check Reminder' ); // What: Reminder Add Call. Why: The button belongs to a reminder card. How: This adds one.
+
+	await curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Check Reminder' } ).getByRole( 'button', { name : butNamStr } ).click(); // What: Card Button Click. Why: The press is what each state shows. How: This presses the card's named button.
+
+
+}
+
+// #endregion preRemFun
 
 
 
@@ -1714,9 +1830,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Install Result Action Function. Why: The state shows the result note. How: This fires the faked offer, presses "Install app", and waits for the note.
 
 
-			await fakInsFun( curPagObj, 'accepted' ); // What: Install Offer Call. Why: The browser offers an install only on its own cue. How: This fires a faked offer that resolves accepted.
-
-			await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click. Why: The press runs the offer. How: This presses "Install app".
+			await insAppFun( curPagObj, 'accepted' ); // What: Install Call. Why: The browser offers an install only on its own cue. How: This fires a faked offer that resolves accepted and presses "Install app".
 
 			await curPagObj.getByText( 'Installed. Your data is now protected from browser cleanup.' ).first().waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
 
@@ -1738,9 +1852,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Install Dismissed Desktop Action Function. Why: The state shows the dismissed note. How: This fires the faked offer, presses "Install app", and waits for the note.
 
 
-			await fakInsFun( curPagObj, 'dismissed' ); // What: Install Offer Call. Why: The browser offers an install only on its own cue. How: This fires a faked offer that resolves dismissed.
-
-			await curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ).click(); // What: Install Click. Why: The press runs the offer. How: This presses "Install app".
+			await insAppFun( curPagObj, 'dismissed' ); // What: Install Call. Why: The browser offers an install only on its own cue. How: This fires a faked offer that resolves dismissed and presses "Install app".
 
 			await curPagObj.getByText( 'Install dismissed.' ).first().waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
 
@@ -1978,9 +2090,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 			await curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ).click(); // What: Editor Open Click. Why: The confirm lives in the editor's footer. How: This presses the first card's "Edit".
 
-			await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the footer's "Delete".
-
-			await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
+			await opeDelFun( curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ) ); // What: Delete Confirm Call. Why: The state shows the confirm open. How: This presses the footer's "Delete" and waits for "Cancel".
 
 
 		}
@@ -2003,9 +2113,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			const picCarLoc = await opePicFun( curPagObj ); // What: Picker Card Locator. Why: The footer sits in the first card's "Controls". How: This opens both.
 
 
-			await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Click. Why: The press opens the confirm. How: This presses the footer's "Delete".
-
-			await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for its "Cancel".
+			await opeDelFun( picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ) ); // What: Delete Confirm Call. Why: The state shows the confirm open. How: This presses the footer's "Delete" and waits for "Cancel".
 
 
 		}
@@ -2047,9 +2155,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Skip Confirm Action Function. Why: The state shows the confirm open. How: This adds a reminder, presses its "Skip reminder", and waits for "Confirm".
 
 
-			await addRemFun( curPagObj, 'Check Reminder' ); // What: Reminder Add Call. Why: The confirm belongs to a reminder card. How: This adds one.
-
-			await curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Check Reminder' } ).getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Click. Why: The press opens the confirm. How: This presses the card's "Skip reminder".
+			await preRemFun( curPagObj, 'Skip reminder' ); // What: Reminder Button Call. Why: The confirm belongs to a reminder card. How: This adds one and presses its "Skip reminder".
 
 			await curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ).waitFor(); // What: Confirm Wait. Why: The checks read the page once the confirm shows. How: This waits for "Confirm".
 
@@ -2071,9 +2177,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Reminder Editor Action Function. Why: The state shows the editor open. How: This adds a reminder, presses its "Edit reminder", and waits for the footer.
 
 
-			await addRemFun( curPagObj, 'Check Reminder' ); // What: Reminder Add Call. Why: The editor belongs to a reminder card. How: This adds one.
-
-			await curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Check Reminder' } ).getByRole( 'button', { name : 'Edit reminder' } ).click(); // What: Edit Click. Why: The press opens the editor. How: This presses the card's "Edit reminder".
+			await preRemFun( curPagObj, 'Edit reminder' ); // What: Reminder Button Call. Why: The editor belongs to a reminder card. How: This adds one and presses its "Edit reminder".
 
 			await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).waitFor(); // What: Editor Wait. Why: The checks read the page once the editor shows. How: This waits for its footer.
 
