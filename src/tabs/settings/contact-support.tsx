@@ -275,6 +275,30 @@ function ConSupCom () : React.JSX.Element {
 
 	// #region Form Actions
 
+	const cleDraFun = () => { // What: Clear Drafts Function. Why: Cancelling and sending both empty the two fields. How: This clears the subject and message drafts.
+
+
+		setDraSubStr( '' ); // What: Draft Subject Clear. Why: A finished message must not linger. How: This clears the subject draft.
+
+		setDraMesStr( '' ); // What: Draft Message Clear. Why: A finished message must not linger. How: This clears the message draft.
+
+
+	};
+
+
+
+	const cleErrFun = () => { // What: Clear Errors Function. Why: Cancelling and sending both drop the last attempt's messages. How: This clears the validation and send-failure flags.
+
+
+		setShoErrBoo( false ); // What: Show Error Reset. Why: A stale validation message must not carry over. How: This clears the validation-error flag.
+
+		setSenFaiBoo( false ); // What: Send Failed Reset. Why: A stale failure state must not carry over. How: This clears the send-failed flag.
+
+
+	};
+
+
+
 	// #region opeForFun
 
 	/**
@@ -351,13 +375,9 @@ function ConSupCom () : React.JSX.Element {
 	const canForFun = () => { // What: Cancel Form Function. Why: Cancelling the form should discard the draft and the notes tied to it. How: This clears both drafts and the error, failure, and copied flags, then closes the form.
 
 
-		setDraSubStr( '' ); // What: Draft Subject Reset. Why: A cancelled form must not leave stale text behind for next time. How: This clears the subject draft.
+		cleDraFun(); // What: Draft Clear Call. Why: A cancelled form must not leave stale text behind for next time. How: This calls cleDraFun.
 
-		setDraMesStr( '' ); // What: Draft Message Reset. Why: A cancelled form must not leave stale text behind for next time. How: This clears the message draft.
-
-		setShoErrBoo( false ); // What: Show Error Reset. Why: A cancelled form must not leave a stale validation message behind for next time. How: This clears the validation-error flag.
-
-		setSenFaiBoo( false ); // What: Send Failed Reset. Why: A cancelled form must not leave a stale fallback state behind for next time. How: This clears the send-failed flag.
+		cleErrFun(); // What: Error Clear Call. Why: A cancelled form must not leave a stale error state behind for next time. How: This calls cleErrFun.
 
 		setAdrCopBoo( false ); // What: Address Copied Reset. Why: A cancelled form must not leave a stale copy confirmation behind for next time. How: This clears the address-copied flag.
 
@@ -449,9 +469,7 @@ function ConSupCom () : React.JSX.Element {
 
 		// #region Send State Start
 
-		setShoErrBoo( false ); // What: Show Error Reset. Why: A fresh send attempt must not carry over a stale validation message. How: This clears the validation-error flag.
-
-		setSenFaiBoo( false ); // What: Send Failed Reset. Why: A fresh send attempt must not carry over a stale failure state. How: This clears the send-failed flag.
+		cleErrFun(); // What: Error Clear Call. Why: A fresh send attempt must not carry over a stale error state. How: This calls cleErrFun.
 
 		setIsaSenBoo( true ); // What: Sending Flag Set. Why: The request is now in flight. How: This marks isaSenBoo true until the request settles.
 
@@ -490,9 +508,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 
-			setDraSubStr( '' ); // What: Draft Subject Clear. Why: A successfully sent message should not linger in the form. How: This clears the subject draft.
-
-			setDraMesStr( '' ); // What: Draft Message Clear. Why: A successfully sent message should not linger in the form. How: This clears the message draft.
+			cleDraFun(); // What: Draft Clear Call. Why: A successfully sent message should not linger in the form. How: This calls cleDraFun.
 
 			setSenTimNum( Date.now() ); // What: Sent Timestamp. Why: The user needs to see a confirmation, replayed on every successful send. How: This stamps senTimNum with the current time.
 
@@ -543,6 +559,10 @@ function ConSupCom () : React.JSX.Element {
 	}, [ isaSenBoo ] ); // What: Effect Dependency Array. Why: The refocus waits for the send to finish. How: isaSenBoo turning false is when the "Send" button re-enables.
 
 	// #endregion Form Actions
+
+
+
+	const faiShoBoo = senFaiBoo && !shoErrBoo; // What: Failure Show Boolean. Why: The fallback message and its copy button show only after a failed send with no validation message up. How: This checks both flags.
 
 
 
@@ -752,7 +772,7 @@ function ConSupCom () : React.JSX.Element {
 
 								) }
 
-								{ senFaiBoo && !shoErrBoo && ( // What: Failure Message Check. Why: The fallback address should only show after an actual failed send, and not alongside an unrelated validation message. How: This renders the fallback message only while both conditions hold.
+								{ faiShoBoo && ( // What: Failure Message Check. Why: The fallback address should only show after an actual failed send, and not alongside an unrelated validation message. How: This renders the fallback message only while both conditions hold.
 
 
 									<span
@@ -769,7 +789,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 
-							{ senFaiBoo && !shoErrBoo && ( // What: Copy Address Button Check. Why: The copy-address shortcut should only show alongside the fallback message above. How: This renders the button only while both conditions hold, same as the message above.
+							{ faiShoBoo && ( // What: Copy Address Button Check. Why: The copy-address shortcut should only show alongside the fallback message above. How: This renders the button only while both conditions hold, same as the message above.
 
 
 								<ButBasCom
