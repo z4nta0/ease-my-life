@@ -59,12 +59,30 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  * into, built from the shared schedule editor and editor footer.
  *
  * Sections:
+ *  - Constants
+ *  - Helpers
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const REM_PRE_STR = 'reminder:'; // What: Reminder Prefix String. Why: A saved reminder's editor slot is told apart from the other editors' slots by this prefix. How: This leads every reminder slot key.
+
+// #endregion Constants
+
+
+
+// #region Helpers
+
+const remSloFun = ( tasIdeStr : string ) => REM_PRE_STR + tasIdeStr; // What: Reminder Slot Function. Why: Each saved reminder's editor claims the shared slot under its own key. How: This joins the prefix and the reminder's ID.
+
+// #endregion Helpers
 
 
 
@@ -533,13 +551,16 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	const addOpeBoo = actEdiStr === 'reminder-add'; // What: Add Open Boolean. Why: This decides whether the quick-add form's own actEdiStr slot is currently claimed. How: This compares actEdiStr against the literal 'reminder-add' sentinel.
 
-	const opeTasStr = ( typeof actEdiStr === 'string' && actEdiStr.startsWith( 'reminder:' ) ) // What: Open Task String. Why: This is the ID of whichever saved reminder's own inline editor is currently open, distinct from the quick-add form. How: This strips the 'reminder:' prefix off actEdiStr when it has one, otherwise null.
-		? actEdiStr.slice( 'reminder:'.length ) // What: Prefixed ID Branch. Why: A saved reminder's editor slot is 'reminder:' plus its ID. How: This strips the prefix to leave the ID.
+	const opeTasStr = ( typeof actEdiStr === 'string' && actEdiStr.startsWith( REM_PRE_STR ) ) // What: Open Task String. Why: This is the ID of whichever saved reminder's own inline editor is currently open, distinct from the quick-add form. How: This strips the 'reminder:' prefix off actEdiStr when it has one, otherwise null.
+		? actEdiStr.slice( REM_PRE_STR.length ) // What: Prefixed ID Branch. Why: A saved reminder's editor slot is 'reminder:' plus its ID. How: This strips the prefix to leave the ID.
 		: null;                                 // What: No Open Task Branch. Why: Any other slot value means no saved reminder's editor is open. How: This is null.
 
 	const opeTasObj = opeTasStr ? staAppObj.tasks.find( ( curTasObj ) => curTasObj.id === opeTasStr ) || null : null; // What: Open Task Object. Why: The open editor's draft is a copy of this reminder. How: This looks the open ID up among the tasks, or null when no saved reminder's editor is open.
 
 	const { cmtDraFun, draTasObj : opeDraObj, patDraFun } = useTasDraFun( actStoObj, opeTasObj ); // What: Commit Draft Function. Why: The open card's name input and its schedule editor both edit one local draft, committed only on "Save". How: This calls useTasDraFun with the open reminder and keeps its commit. // What: Open Draft Object. Why: The card's controls show the draft. How: This keeps the hook's draTasObj as opeDraObj. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
+
+
+	const carDraFun = ( tasIdeStr : string ) => opeDraObj && opeDraObj.id === tasIdeStr ? opeDraObj : null; // What: Card Draft Function. Why: Only the open reminder's own card reads the draft. How: This returns the draft when it belongs to the ID, else null.
 
 	// #endregion Editor Slots
 
@@ -1280,7 +1301,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							actStoObj={ actStoObj }
 							cheCalRef={ trgMapObj.setFun( 'che:' + curTasObj.id ) } // What: Check Callback Reference. Why: A leaving card hands focus to the next or previous card's check button. How: This files the card's check button under its check key in the trigger map.
 							cheDatObj={ ancDatObj }
-							draNamStr={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
+							draNamStr={ carDraFun( curTasObj.id )?.name } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
 							ediCalRef={ trgMapObj.setFun( 'edi:' + curTasObj.id ) } // What: Edit Callback Reference. Why: The card's inline editor hands focus back to this button when it closes. How: This files the card's "Edit" button under its edit key in the trigger map.
 							extClaStr={ insIdeStr === curTasObj.id // What: Extra Class String. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
 								? cssModObj.todCarArtInserting                   // What: Just Added Class. Why: A newly added card plays its entrance animation. How: This applies while insIdeStr matches this card.
@@ -1327,7 +1348,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							onEdiTasFun={ () => { // What: On Edit Task Function. Why: Tapping "Edit" toggles this card's own inline editor and closes its skip confirm. How: This flips the shared editor slot for this card, then clears skiIdeStr.
 
 
-								setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : `reminder:${ curTasObj.id }` ); // What: Editor Slot Toggle Call. Why: The same tap opens or closes this card's editor. How: This clears the slot when it already holds this card, otherwise claims it.
+								setActEdiStr( ( curEdiStr ) => curEdiStr === remSloFun( curTasObj.id ) ? null : remSloFun( curTasObj.id ) ); // What: Editor Slot Toggle Call. Why: The same tap opens or closes this card's editor. How: This clears the slot when it already holds this card, otherwise claims it.
 
 								setSkiIdeStr( null ); // What: Skip Confirm Close Call. Why: Opening the editor closes this card's skip confirm. How: This clears skiIdeStr.
 
@@ -1339,7 +1360,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 								setSkiIdeStr( ( curSkiStr ) => curSkiStr === curTasObj.id ? null : curTasObj.id ); // What: Skip Confirm Toggle Call. Why: This is the actual open/close toggle for this card's own skip confirm prompt. How: This flips skiIdeStr between null and curTasObj's own ID.
 
-								setActEdiStr( ( curEdiStr ) => ( typeof curEdiStr === 'string' && curEdiStr.startsWith( 'reminder:' ) ) ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Opening the skip confirm should close any open inline schedule editor, but must not clobber some unrelated other editor. How: This clears actEdiStr only while it's currently any 'reminder:' editor sentinel.
+								setActEdiStr( ( curEdiStr ) => ( typeof curEdiStr === 'string' && curEdiStr.startsWith( REM_PRE_STR ) ) ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Opening the skip confirm should close any open inline schedule editor, but must not clobber some unrelated other editor. How: This clears actEdiStr only while it's currently any 'reminder:' editor sentinel.
 
 
 							} }
@@ -1355,14 +1376,14 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 							<InlEdiCom
-								draTasObj={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj : curTasObj } // What: Draft Task Object. Why: The open editor shows its draft, while one still collapsing after a close shows the reminder itself. How: This picks the draft only when it belongs to this card's own reminder.
+								draTasObj={ carDraFun( curTasObj.id ) ?? curTasObj } // What: Draft Task Object. Why: The open editor shows its draft, while one still collapsing after a close shows the reminder itself. How: This picks the draft only when it belongs to this card's own reminder.
 								staAppObj={ staAppObj }
 
-								onCloEdiFun={ () => setActEdiStr( relEdiFun( `reminder:${ curTasObj.id }` ) ) } // What: On Close Edit Function. Why: Another editor may already hold the shared slot, which must not be cleared. How: This clears the slot only while it still holds this card's own sentinel.
+								onCloEdiFun={ () => setActEdiStr( relEdiFun( remSloFun( curTasObj.id ) ) ) } // What: On Close Edit Function. Why: Another editor may already hold the shared slot, which must not be cleared. How: This clears the slot only while it still holds this card's own sentinel.
 								onDelTasFun={ () => { // What: On Delete Task Function. Why: Deleting this reminder needs to close its own inline editor and play the card's collapse-then-remove sequence. How: This closes actEdiStr, then either removes immediately (reduced motion) or defers it behind the collapse-out animation.
 
 
-									setActEdiStr( relEdiFun( `reminder:${ curTasObj.id }` ) ); // What: Reminder Editor Close Call. Why: Deleting this reminder must also close its own now-stale inline editor. How: This clears actEdiStr only while it still equals this exact card's own sentinel.
+									setActEdiStr( relEdiFun( remSloFun( curTasObj.id ) ) ); // What: Reminder Editor Close Call. Why: Deleting this reminder must also close its own now-stale inline editor. How: This clears actEdiStr only while it still equals this exact card's own sentinel.
 
 									leaRmvFun( curTasObj, 'Reminder deleted.', () => actStoObj.delTasFun( curTasObj.id ) ); // What: Leave And Remove Call. Why: Deleting this reminder hands focus on, announces it, and plays the card's collapse-then-remove sequence, or removes at once under reduced motion. How: This calls leaRmvFun with the delete announcement and a thunk that calls actStoObj.delTasFun.
 
@@ -1372,7 +1393,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 								onSavTasFun={ () => { // What: On Save Task Function. Why: "Save" applies the draft, name included, to the real reminder before the editor closes. How: This commits the draft, then releases the editor slot when it still belongs to this card.
 
 
-									const draTasObj = opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj : null;                                                             // What: Draft Task Object. Why: Only this card's own draft says where its reminder will sit. How: This picks it, or null.
+									const draTasObj = carDraFun( curTasObj.id );                                                                                            // What: Draft Task Object. Why: Only this card's own draft says where its reminder will sit. How: This picks it, or null.
 									const leaDayBoo = !!draTasObj && !TAS_NAM_OBJ.visTodFun( [ draTasObj ], staAppObj.reminderOpts, staAppObj.holidays, ancDatObj ).length; // What: Leaves Day Boolean. Why: A save that takes the reminder off today unmounts its card with the focused "Save". How: This asks the due list about the draft alone.
 
 
@@ -1381,7 +1402,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 									cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the reminder on "Save". How: This calls cmtDraFun.
 
-									setActEdiStr( relEdiFun( `reminder:${ curTasObj.id }` ) ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This releases the shared slot only while it still belongs to this card.
+									setActEdiStr( relEdiFun( remSloFun( curTasObj.id ) ) ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This releases the shared slot only while it still belongs to this card.
 
 									annStaFun( 'Reminder saved.' ); // What: Reminder Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
