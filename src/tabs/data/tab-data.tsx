@@ -84,6 +84,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  *
  * Sections:
  *  - Constants
+ *  - Helpers
  *  - Components
  *  - Exports
  *
@@ -151,6 +152,39 @@ const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditiona
 // #endregion SEC_SOR_ARR
 
 // #endregion Constants
+
+
+
+// #region Helpers
+
+// #region neaFocFun
+
+/**
+ * neaFocFun = Nearest Focus Function
+ *
+ * @summary
+ * The usable control nearest the one holding focus, for a last-resort focus
+ * target when the focused control is about to go away.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The nearest usable control, or null when nothing holds focus or
+ *          none is found.
+ *
+ * @example
+ * ```ts
+ * neaFocFun() // => HTMLElement or null
+ * ```
+ *
+*/
+
+const neaFocFun = () : HTMLElement | null => document.activeElement instanceof HTMLElement ? neaUsaFun( document.activeElement ) : null; // What: Nearest Focus Function. Why: A closing draft's "Save" or "Cancel" goes away while it holds focus. How: This hands neaUsaFun the focused element, or returns null when there's none.
+
+// #endregion neaFocFun
+
+// #endregion Helpers
 
 
 
@@ -805,7 +839,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-		falFocRef.current = document.activeElement instanceof HTMLElement ? neaUsaFun( document.activeElement ) : null; // What: Fallback Focus Set. Why: "Create Picker" can be hidden by the Type filter, so focus needs a last choice found while "Cancel" still holds it. How: This finds the usable control nearest the focused element.
+		falFocRef.current = neaFocFun(); // What: Fallback Focus Set. Why: "Create Picker" can be hidden by the Type filter, so focus needs a last choice found while "Cancel" still holds it. How: This finds it with neaFocFun.
 
 		canFocRef.current = true; // What: Cancel Flag Set. Why: The focus effect should move focus back to "Create Picker" only after a cancel. How: This sets the flag the effect reads once the draft has gone.
 
@@ -911,7 +945,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		setOpeIteStr( null ); // What: Open Item Clear. Why: No draft row stays open. How: This resets opeIteStr to null.
 
 
-		falFocRef.current = document.activeElement instanceof HTMLElement ? neaUsaFun( document.activeElement ) : null; // What: Fallback Focus Set. Why: The new card or "Create Picker" can be hidden by a filter, so focus needs a last choice found while "Save" still holds it. How: This finds the usable control nearest the focused element.
+		falFocRef.current = neaFocFun(); // What: Fallback Focus Set. Why: The new card or "Create Picker" can be hidden by a filter, so focus needs a last choice found while "Save" still holds it. How: This finds it with neaFocFun.
 
 		savFocRef.current = newDraStr; // What: Save Flag Set. Why: The focus effect should move focus to the new card only after a save. How: This records the saved picker's ID for the effect to read once the draft has gone.
 
