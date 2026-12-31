@@ -168,8 +168,6 @@ test( "the drift toggle fades its label and each row's bar", async ( { page : cu
 test( "the daily cadence's help bubble fades out and back with the cadence", async ( { page : curPagObj } ) => { // What: Daily Help Fade Test. Why: The bubble belongs to the daily cadence alone, and should ease away and back rather than blink. How: This opens the new picker form, picks "Weekly" and then "Daily", and checks the bubble leaves and returns with its animations.
 
 
-	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
-
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: The cadence control sits in the new picker form. How: This opens the form.
 
 
@@ -198,10 +196,6 @@ test( "the daily cadence's help bubble fades out and back with the cadence", asy
 test( 'a click on the chosen "Add New Conditional" pill keeps the typed name', async ( { page : curPagObj } ) => { // What: Chosen Conditional Pill Test. Why: A second tap on the chosen pill used to throw away what was typed into the new conditional. How: This types a name into a new conditional, clicks its pill again, and checks the name stays.
 
 
-	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
-
-
-
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click();       // What: Form Open Call. Why: The conditional rail sits in the new picker form. How: This opens the form.
 	await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns it on.
 
@@ -225,8 +219,6 @@ test( 'a click on the chosen "Add New Conditional" pill keeps the typed name', a
 
 test( 'the empty pool note and "Add Item" fade back in once the new item card closes', async ( { page : curPagObj } ) => { // What: Empty Note Arrival Test. Why: The note returns after "Cancel" and should ease in rather than reappear at once. How: This opens the new picker form's items step, opens and cancels a new item, and checks that the note and "Add Item" play a fade, which the button doesn't on first showing.
 
-
-	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form opens from there. How: This loads the backup, opens the app, and switches to the Pickers tab.
 
 	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: The pool sits in the new picker form. How: This opens the form.
 
@@ -334,7 +326,7 @@ test( "a row's delete control fades in as it swaps with its tip", async ( { page
 
 	await delButLoc.click(); // What: Delete Click Call. Why: The delete starts from the row. How: This opens the confirm.
 
-	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Confirm Click Call. Why: The confirm removes the item. How: This presses its "Delete".
+	await curPagObj.locator( POO_DIV_STR ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Confirm Click Call. Why: The confirm removes the item. How: This presses its "Delete".
 
 
 	await expect( swaConLoc ).toHaveCount( 2 ); // What: Tips Marked Assertion. Why: Both remaining rows swap to the tip. How: This waits for two marked controls.
