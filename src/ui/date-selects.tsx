@@ -16,15 +16,27 @@ import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function
  * @summary
  * The day-of-month, weekday, month, and nth-weekday selects that the cadence
  * and schedule editors share, each taking the class and the callback its
- * editor needs, so the editors draw them the same way.
+ * editor needs, so the editors draw them the same way, along with the clamp
+ * hints both editors show beside them.
  *
  * Sections:
+ *  - Constants
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const MON_FIF_STR = 'In months without a 5th, this falls on the 4th instead.';              // What: Month Fifth String. Why: Both editors name the same fallback for a monthly 5th occurrence. How: This is the hint shown while that rule is chosen.
+const MON_SHO_STR = 'In shorter months, this falls on the last day.';                       // What: Month Short String. Why: Both editors name the same clamp for a monthly day past 28. How: This is the hint shown for such a day.
+const YEA_FIF_STR = 'In years where that month has no 5th, this falls on the 4th instead.'; // What: Year Fifth String. Why: Both editors name the same fallback for a yearly 5th occurrence. How: This is the hint shown while that rule is chosen.
+
+// #endregion Constants
 
 
 
@@ -418,7 +430,7 @@ function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum }
 
 // #region Exports
 
-export { DomSelCom, DowSelCom, MonSelCom, NthSelCom }; // What: Named Exports. Why: This makes the four selects available to the editors that draw them. How: This exports each component by name.
+export { DomSelCom, DowSelCom, MON_FIF_STR, MON_SHO_STR, MonSelCom, NthSelCom, YEA_FIF_STR }; // What: Named Exports. Why: This makes the selects and their clamp hints available to the editors. How: This exports each by name at the end of the file.
 
 // #endregion Exports
 
