@@ -4,6 +4,7 @@
 // #region Imports
 
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder name is typed through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { addRowFun   } from '../support/app.ts';     // What: Add Row Function. Why: New conditionals and reminders start as a named row. How: This presses the add button and types the name.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The new group's name is typed through the picker form. How: This fills the form and creates the picker.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The saved day-off card is shown by reloading the app on the fixed day. How: This is that Chicago date.
@@ -102,9 +103,7 @@ async function addConFun ( curPagObj : Page, conNamStr : string, carTexStr? : st
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
 
 
-	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
-
-	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( conNamStr ); // What: Name Fill Call. Why: A conditional needs a name to be saved. How: This types conNamStr.
+	await addRowFun( conSecLoc, conNamStr ); // What: Add Row Call. Why: A conditional needs a name to be saved. How: This opens a new row and types conNamStr.
 
 
 	if ( carTexStr !== undefined ) await conSecLoc.locator( 'input[id^="carTexInp--"]' ).last().fill( carTexStr ); // What: Card Text Fill Call. Why: A test can type its own text where the day-off card's text goes. How: This fills the replacement card text field when a text is given.

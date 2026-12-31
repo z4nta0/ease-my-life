@@ -153,6 +153,45 @@ const addRemFun = async ( curPagObj : Page, remNamStr : string ) : Promise< void
 
 
 
+// #region addRowFun
+
+/**
+ * addRowFun = Add Row Function
+ *
+ * @summary
+ * Starts a new row in a Data card the way a person does: it presses the add
+ * button and types the name into the new row. It expects the card's rows
+ * open, and leaves saving the row to the caller.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param scoLocObj - Scope Locator Object: The card or section that holds the
+ *                    add button and the rows.
+ * @param rowNamStr - Row Name String: The name to type.
+ *
+ * @returns A promise that settles once the name is typed, with no value.
+ *
+ * @example
+ * ```ts
+ * await addRowFun(conSecLoc, 'Data Conditional') // => Promise<void>
+ * ```
+ *
+*/
+
+const addRowFun = async ( scoLocObj : Locator, rowNamStr : string ) : Promise< void > => { // What: Add Row Function. Why: Several flows start a new conditional or reminder in a Data card. How: This opens a new row and types its name.
+
+
+	await scoLocObj.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: A new row starts from the add button. How: This opens it.
+
+	await scoLocObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( rowNamStr ); // What: Name Fill Call. Why: A row needs a name to be saved. How: This types rowNamStr.
+
+
+};
+
+// #endregion addRowFun
+
+
+
 // #region conDelFun
 
 /**
@@ -1162,7 +1201,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, addRowFun, conDelFun, crePicFun, fakInsFun, fakPerFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 

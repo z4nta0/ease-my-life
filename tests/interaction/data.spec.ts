@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { addRowFun } from '../support/app.ts';     // What: Add Row Function. Why: New conditionals and reminders start as a named row. How: This presses the add button and types the name.
 import { expect    } from '@playwright/test';      // What: Expect. Why: The chevron check asserts on the turns counted. How: This makes the assertions.
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
 import { opeCasFun } from '../support/app.ts';     // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
@@ -67,9 +68,6 @@ test( 'picker controls save a rename on "Save"', async ( { page : curPagObj } ) 
 
 
 test( "a closed section's summary fades out as it opens and back in as it closes", async ( { page : curPagObj } ) => { // What: Summary Fade Test. Why: The count beside a closed "Items" toggle should ease away and back rather than blink. How: This opens the first picker card, opens and closes its Items section, and checks the summary leaves and returns.
-
-
-	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The toggles live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
 	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The toggles sit in a picker's card. How: This finds the first one.
@@ -182,9 +180,7 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 
 	// #region Conditional Add
 
-	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
-
-	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Data Conditional' ); // What: Name Fill Call. Why: A conditional needs a name. How: This types one.
+	await addRowFun( conSecLoc, 'Data Conditional' ); // What: Add Row Call. Why: The new row needs a name before it saves. How: This opens a new row and types one.
 
 	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
 
@@ -209,9 +205,7 @@ test( 'under reduced motion, saving a new conditional or reminder keeps focus on
 
 	// #region Conditional Save
 
-	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
-
-	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Focus Conditional' ); // What: Name Fill Call. Why: A conditional needs a name. How: This types one.
+	await addRowFun( conSecLoc, 'Focus Conditional' ); // What: Add Row Call. Why: The new row needs a name before it saves. How: This opens a new row and types one.
 
 	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).press( 'Enter' ); // What: Save Press Call. Why: A keyboard user saves. How: This presses Enter on "Save".
 
@@ -227,9 +221,7 @@ test( 'under reduced motion, saving a new conditional or reminder keeps focus on
 
 
 
-	await remSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Reminder Add Click Call. Why: New reminders start from the add button. How: This opens a new row.
-
-	await remSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Focus Reminder' ); // What: Reminder Name Fill Call. Why: A named row is easy to find. How: This types one.
+	await addRowFun( remSecLoc, 'Focus Reminder' ); // What: Add Row Call. Why: The new row needs a name before it saves. How: This opens a new row and types one.
 
 	await remSecLoc.locator( '[data-element-name-hook~="inlEdiDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).press( 'Enter' ); // What: Reminder Save Press Call. Why: A keyboard user saves. How: This presses Enter on "Save".
 
