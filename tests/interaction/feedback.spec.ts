@@ -2080,6 +2080,45 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
 
 
 
+// #region togSetFun
+
+/**
+ * togSetFun = Toggle Settle Function
+ *
+ * @summary
+ * Sets or removes a state attribute on an element the test holds a handle to,
+ * then waits for the change's animations to finish, so the next read sees the
+ * settled look.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param hanCurObj - Handle Current Object: {@link togCurObj}
+ * @param attNamStr - Attribute Name String: The attribute to set.
+ * @param attValStr - Attribute Value String: Its value, or null to remove it.
+ *
+ * @returns A promise that settles once the look has settled, with no value.
+ *
+ * @example
+ * ```ts
+ * await togSetFun(togCurObj, 'aria-pressed', 'true') // => Promise<void>
+ * ```
+ *
+*/
+
+async function togSetFun ( hanCurObj : ElementHandle< Element >, attNamStr : string, attValStr : string | null ) : Promise< void > {
+
+
+	await attSetFun( hanCurObj, attNamStr, attValStr ); // What: Attribute Set Call. Why: The state is marked the way the app marks it. How: This writes or removes the attribute.
+
+	await hanCurObj.evaluate( aniFinFun ); // What: Settle Call. Why: Any earlier look has to finish fading. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+
+
+}
+
+// #endregion togSetFun
+
+
+
 // #region togProFun
 
 /**
@@ -2149,33 +2188,25 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 		await parMovFun( curPagObj ); // What: Pointer Park Call. Why: The state's look is read with nothing hovered. How: This moves the pointer to a clear spot.
 
-		await attSetFun( togCurObj, togTarObj.attStr, togTarObj.inaStr ); // What: Off Set Call. Why: The state is read switching on from off. How: This marks it off.
-
-		await togCurObj.evaluate( aniFinFun ); // What: Off Settle Call. Why: Any earlier look has to finish fading. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+		await togSetFun( togCurObj, togTarObj.attStr, togTarObj.inaStr ); // What: Off Set Call. Why: The state is read switching on from off. How: This marks it off and waits for the look to settle.
 
 
 		const inaSnaArr = await togCurObj.evaluate( snaEleFun, proNamArr ); // What: Inactive Snapshot Array. Why: The off look is what the on look is compared with. How: This records the element and everything inside it.
 
 
-		await attSetFun( togCurObj, togTarObj.attStr, togTarObj.actStr ); // What: On Set Call. Why: Switching the state on is the change checked first. How: This marks it on.
-
-		await togCurObj.evaluate( aniFinFun ); // What: On Settle Call. Why: The on look is read once it has eased in. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+		await togSetFun( togCurObj, togTarObj.attStr, togTarObj.actStr ); // What: On Set Call. Why: Switching the state on is the change checked first. How: This marks it on and waits for the look to ease in.
 
 
 		const actSnaArr = await togCurObj.evaluate( snaEleFun, proNamArr ); // What: Active Snapshot Array. Why: The on look is compared with off both ways. How: This records it.
 
 
-		await attSetFun( togCurObj, togTarObj.attStr, togTarObj.inaStr ); // What: Off Again Set Call. Why: Switching the state off has to ease too. How: This marks it off again.
-
-		await togCurObj.evaluate( aniFinFun ); // What: Off Again Settle Call. Why: The off look is read once it has eased out. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+		await togSetFun( togCurObj, togTarObj.attStr, togTarObj.inaStr ); // What: Off Again Set Call. Why: Switching the state off has to ease too. How: This marks it off again and waits for the look to ease out.
 
 
 		const retSnaArr = await togCurObj.evaluate( snaEleFun, proNamArr ); // What: Return Snapshot Array. Why: The look switched back off is compared with on. How: This records it.
 
 
-		await attSetFun( togCurObj, togTarObj.attStr, oriValStr ); // What: Original Set Call. Why: The next element is read on the page as it was. How: This puts the attribute back as the page had it.
-
-		await togCurObj.evaluate( aniFinFun ); // What: Original Settle Call. Why: The next kind's resting look shouldn't catch this one mid-fade. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+		await togSetFun( togCurObj, togTarObj.attStr, oriValStr ); // What: Original Set Call. Why: The next element is read on the page as it was, so nothing should be caught mid-fade. How: This puts the attribute back as the page had it and waits.
 
 
 
