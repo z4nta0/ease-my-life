@@ -46,11 +46,20 @@ service cloud.firestore { // What: Firestore Service. Why: These rules cover the
 		function isaManFun ( revNexNum ) { // What: Is-A Manifest Function. Why: A manifest must keep the shape the sync engine reads. How: This checks its fields and its next revision.
 
 
-			let manNewObj = request.resource.data; // What: Manifest New Object. Why: The check reads the incoming manifest. How: This names it.
+			let manNewObj = request.resource.data; // What: Manifest New Object. Why: The checks read the incoming manifest. How: This names it.
+
+			let docMapBoo = manNewObj.docs is map;                                                  // What: Docs Map Boolean. Why: The sync engine reads docs as its list of current versions. How: This checks its type.
+			let keyLisBoo = manNewObj.keys().hasOnly( [ 'docs', 'prior', 'rev', 'savedAt', 'v' ] ); // What: Key List Boolean. Why: An unexpected field would break the next sync. How: This allows only the fields the engine writes.
+			let priMapBoo = manNewObj.prior is map;                                                 // What: Prior Map Boolean. Why: The cleanup reads prior as the previous revision's versions. How: This checks its type.
+			let revNexBoo = manNewObj.rev == revNexNum;                                             // What: Revision Next Boolean. Why: A skipped or repeated revision would break the next sync. How: This compares rev with revNexNum.
+			let savNumBoo = manNewObj.savedAt is number;                                            // What: Saved Number Boolean. Why: The merge compares save times. How: This checks savedAt's type.
+			let verIntBoo = manNewObj.v is int;                                                     // What: Version Integer Boolean. Why: The schema version has to be a whole number. How: This checks v's type.
+
+			let manValBoo = docMapBoo && keyLisBoo && priMapBoo && revNexBoo && savNumBoo && verIntBoo; // What: Manifest Valid Boolean. Why: A manifest must pass every check. How: This joins them.
 
 
 
-			return manNewObj.keys().hasOnly( [ 'docs', 'prior', 'rev', 'savedAt', 'v' ] ) && manNewObj.docs is map && manNewObj.prior is map && manNewObj.rev == revNexNum && manNewObj.savedAt is number && manNewObj.v is int; // What: Manifest Return. Why: An unexpected field or revision would break the next sync. How: This checks each field's type and the revision.
+			return manValBoo; // What: Manifest Return. Why: The write rules decide on this answer. How: This hands back manValBoo.
 
 
 		}
@@ -87,6 +96,29 @@ service cloud.firestore { // What: Firestore Service. Why: These rules cover the
 
 
 
+		// #region isaVerFun
+
+		function isaVerFun () { // What: Is-A Version Function. Why: A version is only ever its JSON text. How: This checks the incoming document holds one text string.
+
+
+			let verNewObj = request.resource.data; // What: Version New Object. Why: The checks read the incoming version. How: This names it.
+
+			let keyLisBoo = verNewObj.keys().hasOnly( [ 'text' ] ); // What: Key List Boolean. Why: A version holds no other field. How: This allows only text.
+			let texStrBoo = verNewObj.text is string;               // What: Text String Boolean. Why: The engine parses the field as JSON text. How: This checks its type.
+
+			let verValBoo = keyLisBoo && texStrBoo; // What: Version Valid Boolean. Why: A version must pass both checks. How: This joins them.
+
+
+
+			return verValBoo; // What: Version Return. Why: The write rule decides on this answer. How: This hands back verValBoo.
+
+
+		}
+
+		// #endregion isaVerFun
+
+
+
 		match /users/{uidValStr} { // What: Manifest Match. Why: Each account's manifest is its own document. How: This matches users/{uid}.
 
 
@@ -100,9 +132,9 @@ service cloud.firestore { // What: Firestore Service. Why: These rules cover the
 			match /docs/{verKeyStr} { // What: Version Match. Why: Each document version is stored under its account. How: This matches users/{uid}/docs/{id}~{hash}.
 
 
-				allow read : if isaOwnFun( uidValStr );   // What: Version Read Rule. Why: An owner can always see their own copy, and deleting it means listing it first. How: This allows reads for the owner.
-				allow create, update : if isaPaiFun( uidValStr ) && request.resource.data.keys().hasOnly( [ 'text' ] ) && request.resource.data.text is string; // What: Version Write Rule. Why: A version is only ever its JSON text. How: This allows a paid owner to write that one field.
-				allow delete : if isaOwnFun( uidValStr ); // What: Version Delete Rule. Why: A verified owner can delete their own copy, paid or not, and sync cleans up old versions. How: This allows it for the owner.
+				allow read : if isaOwnFun( uidValStr );                          // What: Version Read Rule. Why: An owner can always see their own copy, and deleting it means listing it first. How: This allows reads for the owner.
+				allow create, update : if isaPaiFun( uidValStr ) && isaVerFun(); // What: Version Write Rule. Why: A version is only ever its JSON text. How: This allows a paid owner to write that one field.
+				allow delete : if isaOwnFun( uidValStr );                        // What: Version Delete Rule. Why: A verified owner can delete their own copy, paid or not, and sync cleans up old versions. How: This allows it for the owner.
 
 
 			}
