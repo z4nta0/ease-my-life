@@ -716,6 +716,42 @@ const cacStaFun = () : RawSavTyp => cacStaObj; // What: Cached State Function. W
 
 
 
+// #region demEngFun
+
+/**
+ * demEngFun = Demote Engine Function
+ *
+ * @summary
+ * Gives up on IndexedDB for the rest of the session: drops the connection
+ * reference, so it can't be reused, and makes localStorage the engine of
+ * record. It doesn't close the connection itself.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * demEngFun() // => void
+ * ```
+ *
+*/
+
+function demEngFun () : void {
+
+
+	datConObj = null;           // What: Database Connection Object Clear. Why: A failed or abandoned connection must not be reused by any later call. How: This clears datConObj back to null.
+	curEngStr = 'localStorage'; // What: Current Engine String Demotion. Why: IndexedDB can't be trusted for the rest of this session. How: This sets curEngStr to 'localStorage'.
+
+
+}
+
+// #endregion demEngFun
+
+
+
 // #region fluSynFun
 
 /**
@@ -1065,9 +1101,8 @@ async function iniStoFun () : Promise< RawSavTyp > {
 
 
 
-		datConObj = null; // What: Database Connection Object Clear. Why: Whatever partial connection state the failed boot sequence above may have left behind must not be reused. How: This clears datConObj back to null.
+		demEngFun(); // What: Engine Demotion Call. Why: IndexedDB has failed outright, so this whole session must use localStorage, and no partial connection may be reused. How: This calls demEngFun.
 
-		curEngStr = 'localStorage'; // What: Current Engine String Fallback. Why: IndexedDB has failed outright, so this whole session must use localStorage as the engine of record instead. How: This sets curEngStr to 'localStorage'.
 
 		cacStaObj = reaLocFun(); // What: Cached State Object Fallback Read. Why: The app still needs whatever state it can get, and localStorage is the only remaining place to read it from. How: This calls reaLocFun and adopts its own result (or null) as cacStaObj.
 
@@ -1181,10 +1216,7 @@ function savStaFun ( appStaObj : StaAppTyp ) : void {
 		wriDatFun( appStaObj ).catch( () => { // What: State Write Catch. Why: A failed IDB write must not silently lose data. How: This falls back to a full localStorage write, and also demotes curEngStr so every later call goes straight to localStorage instead of retrying a broken IDB connection.
 
 
-			curEngStr = 'localStorage'; // What: Current Engine String Demotion. Why: A failed IDB write means this session must stop trusting the broken connection. How: This demotes curEngStr to 'localStorage'.
-
-			datConObj = null; // What: Database Connection Object Clear. Why: A connection that just failed to write must not be reused by any later call. How: This clears datConObj back to null.
-
+			demEngFun(); // What: Engine Demotion Call. Why: A failed IDB write means this session must stop trusting the broken connection. How: This calls demEngFun.
 
 			wriLocFun( appStaObj, true ); // What: Full Local Write Call. Why: A failed IDB write must not silently lose data. How: This calls wriLocFun with fulWriBoo true, writing pickLog along with everything else.
 
