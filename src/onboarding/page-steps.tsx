@@ -6,6 +6,7 @@
 import { durMilFun   } from '../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: forNamFun must wait one duration step past another component's own delayed commit. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { NAV_TAR_OBJ } from './targets.tsx';                    // What: Nav Target Object. Why: Every page tour's own Step 1 points at the real nav button this shared catalog describes. How: This is looked up by a page key inside buiTs1Fun.
 import { ONB_EXA_OBJ } from '../state/onboarding-seed-data.ts'; // What: Onboarding Example Object. Why: Its own ID is the Stats tour's own preselected picker. How: This is read directly for PRE_PIC_STR.
+import { SED_NAM_OBJ } from '../state/seed.ts';                 // What: Seed Namespace Object. Why: The Page Tours group's default name is read from one place. How: This is read via PAG_NAM_STR.
 
 
 import type { ActStoTyp } from '../state/store.ts'; // What: Action Store Type. Why: The tour changes state through the store's actions. How: This types its actStoObj.
@@ -657,7 +658,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
  *
 */
 
-let pgtNamStr = 'Page Tours'; // What: Page-Tours Name String. Why: canRenFun and forNamFun need this group's own real, pre-rename name to revert to. How: This starts as the group's own default name, then is overwritten by the gghObj step's own runFun (see buiTesFun below) the instant it opens the rename input.
+let pgtNamStr = SED_NAM_OBJ.PAG_NAM_STR; // What: Page-Tours Name String. Why: canRenFun and forNamFun need this group's own real, pre-rename name to revert to. How: This starts as the group's own default name, then is overwritten by the gghObj step's own runFun (see buiTesFun below) the instant it opens the rename input.
 
 // #endregion Module State
 
@@ -1348,7 +1349,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				if ( renButEle ) { // What: Rename Button Existence Check. Why: This must only act on a real, currently-rendered button. How: This branches on whether renButEle was found.
 
 
-					pgtNamStr = ( renButEle.getAttribute( 'aria-label' ) || '' ).replace( /^Rename group /, '' ) || 'Page Tours'; // What: Page-Tours Name Capture. Why: canRenFun/forNamFun both need this group's own real name to revert to later. How: This strips the "Rename group " prefix off the button's own aria-label, falling back to the default name.
+					pgtNamStr = ( renButEle.getAttribute( 'aria-label' ) || '' ).replace( /^Rename group /, '' ) || SED_NAM_OBJ.PAG_NAM_STR; // What: Page-Tours Name Capture. Why: canRenFun/forNamFun both need this group's own real name to revert to later. How: This strips the "Rename group " prefix off the button's own aria-label, falling back to the default name.
 
 
 					renButEle.click(); // What: Rename Button Click. Why: This is the real click that opens the rename input, mirroring what a user clicking the button themselves would do. How: This clicks renButEle.

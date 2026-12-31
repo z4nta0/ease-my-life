@@ -74,9 +74,11 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 
 // #region Constants
 
-const DEF_MOD_STR = 'auto';  // What: Default Mode String. Why: The Daily Generator's mode needs one default, automatic, wherever a mode isn't set. How: This is the mode key read as that fallback.
-const DEF_RUN_STR = '04:00'; // What: Default Run String. Why: The Daily Generator's auto-run time needs one default, 4:00am, wherever a run time isn't set. How: This is that time as a 24-hour "HH:MM" string.
-
+const DEF_ANI_STR = 'reel';     // What: Default Animation String. Why: The pick reveal needs one default style wherever none is saved. How: This is the pickAnim value read as that fallback.
+const DEF_CEL_STR = 'confetti'; // What: Default Celebration String. Why: The completion celebration needs one default style for a new user and wherever none is saved. How: This is the completionStyle value read as that fallback.
+const DEF_MOD_STR = 'auto';     // What: Default Mode String. Why: The Daily Generator's mode needs one default, automatic, wherever a mode isn't set. How: This is the mode key read as that fallback.
+const DEF_PLA_STR = 'bottom';   // What: Default Placement String. Why: The tab bar needs one default placement wherever none is saved. How: This is the tabPlacement value read as that fallback.
+const DEF_RUN_STR = '04:00';    // What: Default Run String. Why: The Daily Generator's auto-run time needs one default, 4:00am, wherever a run time isn't set. How: This is that time as a 24-hour "HH:MM" string.
 
 
 // #region MOD_DEF_OBJ
@@ -201,6 +203,12 @@ const MOD_DEF_OBJ : Record< string, { hinArr : string[], labStr : string } > = {
 
 // #endregion MOD_DEF_OBJ
 
+
+
+const PAG_NAM_STR = 'Page Tours';  // What: Page-Tours Name String. Why: The Page Tours block shows this name until the user renames it. How: This is read wherever that default name is needed.
+const PAG_SEN_STR = '__pageTours'; // What: Page-Tours Sentinel String. Why: The Page Tours block takes a slot in the saved group order under a key no real group can have. How: This is that persisted key.
+const REM_SEN_STR = '__reminders'; // What: Reminders Sentinel String. Why: The Reminders block takes a slot in the saved group order under a key no real group can have. How: This is that persisted key.
+
 // #endregion Constants
 
 
@@ -254,7 +262,7 @@ function buiCleFun () : CleStaTyp {
 		today           : { entries : [], generatedAt : null, streakClaimed : false }, // What: Today. Why: A brand-new user still needs a valid Today, just an entirely empty one. How: This is an empty entry list with no generation yet.
 		vacationLog     : [],                                                          // What: Vacation Log. Why: A brand-new user has no inactive-state history at all. How: This is an empty array.
 
-		appearance : { autoSystem : false, completionStyle : 'confetti', customDark : null, customLight : null, pickAnim : 'reel', tabPlacement : 'bottom', theme : 'ink' } // What: Appearance. Why: A brand-new user still needs a full, valid appearance settings object. How: This is the app's own default theme/animation/placement settings.
+		appearance : { autoSystem : false, completionStyle : DEF_CEL_STR, customDark : null, customLight : null, pickAnim : DEF_ANI_STR, tabPlacement : DEF_PLA_STR, theme : 'ink' } // What: Appearance. Why: A brand-new user still needs a full, valid appearance settings object. How: This is the app's own default theme/animation/placement settings.
 
 
 	};
@@ -749,11 +757,17 @@ const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the one names
 
 
 	buiCleFun   : buiCleFun,   // What: Build Clean Function. Why: A brand-new install, and a hard reset, both need this fresh empty-state shape rather than any sample data. How: This exports buiCleFun under its own matching name.
+	DEF_ANI_STR : DEF_ANI_STR, // What: Default Animation String. Why: Code that needs a reveal style when none is saved reads this one default. How: This exports DEF_ANI_STR under its own matching name.
+	DEF_CEL_STR : DEF_CEL_STR, // What: Default Celebration String. Why: Code that needs a celebration style when none is saved reads this one default. How: This exports DEF_CEL_STR under its own matching name.
 	DEF_MOD_STR : DEF_MOD_STR, // What: Default Mode String. Why: Code that needs a generator mode when none is set reads this one default. How: This exports DEF_MOD_STR under its own matching name.
+	DEF_PLA_STR : DEF_PLA_STR, // What: Default Placement String. Why: Code that needs a tab placement when none is saved reads this one default. How: This exports DEF_PLA_STR under its own matching name.
 	DEF_RUN_STR : DEF_RUN_STR, // What: Default Run String. Why: Code that needs a run time when none is set reads this one default. How: This exports DEF_RUN_STR under its own matching name.
 	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: A mode's display label and explanatory hint text are read from this one shared table. How: This exports MOD_DEF_OBJ under its own matching name.
 	modLabFun   : modLabFun,   // What: Mode Label Function. Why: A mode label lookup needs one fallback to the raw key for an unknown mode. How: This exports modLabFun under its own matching name.
-	picLogFun   : picLogFun    // What: Pick Log Function. Why: The pick-history simulation is shared so sample history can be built outside the app's own screens. How: This exports picLogFun under its own matching name.
+	PAG_NAM_STR : PAG_NAM_STR, // What: Page-Tours Name String. Why: The Page Tours block's default name is read from one place. How: This exports PAG_NAM_STR under its own matching name.
+	PAG_SEN_STR : PAG_SEN_STR, // What: Page-Tours Sentinel String. Why: The saved group order's Page Tours key is read from one place. How: This exports PAG_SEN_STR under its own matching name.
+	picLogFun   : picLogFun,   // What: Pick Log Function. Why: The pick-history simulation is shared so sample history can be built outside the app's own screens. How: This exports picLogFun under its own matching name.
+	REM_SEN_STR : REM_SEN_STR  // What: Reminders Sentinel String. Why: The saved group order's Reminders key is read from one place. How: This exports REM_SEN_STR under its own matching name.
 
 
 };

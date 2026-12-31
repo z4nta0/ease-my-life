@@ -210,7 +210,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 	// #region Appearance Backfills
 
-	if ( curStaObj && !curStaObj.appearance ) curStaObj.appearance = { autoSystem : false, completionStyle : 'ripple', customDark : null, customLight : null, pickAnim : 'reel', tabPlacement : 'bottom', theme : 'ink' }; // What: Appearance Backfill. Why: The Settings tab's real persisted theme choice was added later, replacing a design-time-only palette default. How: This backfills curStaObj.appearance to a full default object when it's entirely missing.
+	if ( curStaObj && !curStaObj.appearance ) curStaObj.appearance = { autoSystem : false, completionStyle : 'ripple', customDark : null, customLight : null, pickAnim : SED_NAM_OBJ.DEF_ANI_STR, tabPlacement : SED_NAM_OBJ.DEF_PLA_STR, theme : 'ink' }; // What: Appearance Backfill. Why: The Settings tab's real persisted theme choice was added later, replacing a design-time-only palette default. How: This backfills curStaObj.appearance to a full default object when it's entirely missing.
 
 
 
@@ -218,7 +218,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.appearance && !curStaObj.appearance.pickAnim ) curStaObj.appearance.pickAnim = 'reel'; // What: Appearance Pick-Anim Backfill. Why: The pick-reveal animation style was added after appearance itself existed for some users. How: This backfills pickAnim to 'reel' when curStaObj.appearance exists but lacks it.
+	if ( curStaObj && curStaObj.appearance && !curStaObj.appearance.pickAnim ) curStaObj.appearance.pickAnim = SED_NAM_OBJ.DEF_ANI_STR; // What: Appearance Pick-Anim Backfill. Why: The pick-reveal animation style was added after appearance itself existed for some users. How: This backfills pickAnim to the default style when curStaObj.appearance exists but lacks it.
 
 
 
@@ -226,7 +226,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.appearance && !curStaObj.appearance.tabPlacement ) curStaObj.appearance.tabPlacement = 'bottom'; // What: Appearance Tab-Placement Backfill. Why: The tab bar placement option was added after appearance itself existed for some users. How: This backfills tabPlacement to 'bottom' when curStaObj.appearance exists but lacks it.
+	if ( curStaObj && curStaObj.appearance && !curStaObj.appearance.tabPlacement ) curStaObj.appearance.tabPlacement = SED_NAM_OBJ.DEF_PLA_STR; // What: Appearance Tab-Placement Backfill. Why: The tab bar placement option was added after appearance itself existed for some users. How: This backfills tabPlacement to the default placement when curStaObj.appearance exists but lacks it.
 
 	// #endregion Appearance Backfills
 
@@ -549,7 +549,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	if ( curStaObj && curStaObj.onboarding && typeof curStaObj.onboarding.pageToursName !== 'string' ) { // What: Page-Tours Name Backfill. Why: The Edit Mode-rename-able display name for the Page Tours group was added later; unlike a real group's name this doesn't double as the group's own identity (still the fixed '__pageTours' sentinel everywhere else), so renaming it is a plain label swap. How: This backfills pageToursName to 'Page Tours' when it isn't already a string.
 
 
-		curStaObj.onboarding.pageToursName = 'Page Tours'; // What: Page-Tours Name Set. Why: An account predating this field needs the same default display name the group itself already ships with. How: This sets curStaObj.onboarding.pageToursName to 'Page Tours'.
+		curStaObj.onboarding.pageToursName = SED_NAM_OBJ.PAG_NAM_STR; // What: Page-Tours Name Set. Why: An account predating this field needs the same default display name the group itself already ships with. How: This sets curStaObj.onboarding.pageToursName to the default name.
 
 
 	}
@@ -873,7 +873,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 			curStaObj.groupOrder = curStaObj.groupOrder.map( ( curGroStr : string ) => ( // What: Group-Order Normalize Map. Why: Every stored group name must match the normalized form the tidy pass above just wrote onto each picker, or ordering lookups would miss. How: This passes the '__reminders'/'__pageTours' sentinels through untouched, else normalizes curGroStr via norGroFun, falling back to itself.
 
 
-				( curGroStr === '__reminders' || curGroStr === '__pageTours' ) ? curGroStr : ( norGroFun( curGroStr ) || curGroStr ) // What: Group Name Pick. Why: The two built-in pseudo-groups must keep their exact keys. How: This passes '__reminders' and '__pageTours' through and normalizes every other group name.
+				( curGroStr === SED_NAM_OBJ.REM_SEN_STR || curGroStr === SED_NAM_OBJ.PAG_SEN_STR ) ? curGroStr : ( norGroFun( curGroStr ) || curGroStr ) // What: Group Name Pick. Why: The two built-in pseudo-groups must keep their exact keys. How: This passes '__reminders' and '__pageTours' through and normalizes every other group name.
 
 
 			) );
@@ -936,7 +936,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-		if ( !curStaObj.groupOrder.includes( '__reminders' ) ) curStaObj.groupOrder.unshift( '__reminders' ); // What: Reminders-Sentinel Backfill. Why: The Reminders block participates in the same Edit Mode ordering (via the '__reminders' sentinel) and defaults to the front for anyone who hasn't reordered it. How: This unshifts '__reminders' onto groupOrder when it isn't already present.
+		if ( !curStaObj.groupOrder.includes( SED_NAM_OBJ.REM_SEN_STR ) ) curStaObj.groupOrder.unshift( SED_NAM_OBJ.REM_SEN_STR ); // What: Reminders-Sentinel Backfill. Why: The Reminders block participates in the same Edit Mode ordering (via the '__reminders' sentinel) and defaults to the front for anyone who hasn't reordered it. How: This unshifts '__reminders' onto groupOrder when it isn't already present.
 
 
 

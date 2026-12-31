@@ -762,14 +762,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		// #region Order Passes
 
-		if ( !savOrdArr.includes( '__reminders' ) ) pusIdeFun( '__reminders' ); // What: Reminders Default Guard. Why: A saved order predating the Reminders sentinel still needs Reminders to lead. How: This pushes '__reminders' up front only when savOrdArr doesn't already mention it.
+		if ( !savOrdArr.includes( SED_NAM_OBJ.REM_SEN_STR ) ) pusIdeFun( SED_NAM_OBJ.REM_SEN_STR ); // What: Reminders Default Guard. Why: A saved order predating the Reminders sentinel still needs Reminders to lead. How: This pushes '__reminders' up front only when savOrdArr doesn't already mention it.
 
 
 
 		for ( const curOrdStr of savOrdArr ) { // What: Saved Order Pass. Why: Whatever the user has already positioned (Reminders, Page Tours, or a real group) keeps that position. How: This pushes each saved entry that is either a recognized sentinel or a currently-real group name.
 
 
-			if ( curOrdStr === '__reminders' || curOrdStr === '__pageTours' ) pusIdeFun( curOrdStr ); // What: Sentinel Branch. Why: The Reminders and Page Tours blocks are always valid saved-order entries. How: This pushes the sentinel ID as-is.
+			if ( curOrdStr === SED_NAM_OBJ.REM_SEN_STR || curOrdStr === SED_NAM_OBJ.PAG_SEN_STR ) pusIdeFun( curOrdStr ); // What: Sentinel Branch. Why: The Reminders and Page Tours blocks are always valid saved-order entries. How: This pushes the sentinel ID as-is.
 
 			else if ( groNamArr.includes( curOrdStr ) ) pusIdeFun( curOrdStr ); // What: Live Group Branch. Why: A saved group name only belongs in the order while that group still exists today. How: This pushes curOrdStr only when groNamArr still holds it.
 
@@ -782,10 +782,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		pusIdeFun( '__reminders' ); // What: Reminders Trailing Guard. Why: The front guard or the saved pass has already collected '__reminders' by this point, so this call is a safety net that guarantees Reminders is in the order. How: This pushes '__reminders' again, which pusIdeFun's own dedupe turns into a no-op when it was already collected.
+		pusIdeFun( SED_NAM_OBJ.REM_SEN_STR ); // What: Reminders Trailing Guard. Why: The front guard or the saved pass has already collected '__reminders' by this point, so this call is a safety net that guarantees Reminders is in the order. How: This pushes '__reminders' again, which pusIdeFun's own dedupe turns into a no-op when it was already collected.
 
 
-		if ( !seeNamSet.has( '__pageTours' ) ) ideOrdArr.splice( ideOrdArr.indexOf( '__reminders' ) + 1, 0, '__pageTours' ); // What: Page Tours Default Splice. Why: Page Tours defaults to right after Reminders the first time it shows up (e.g. a saved order predating Page Tours entirely), so it needs no backfill in migStaFun(); once the user drags it in Edit Mode, its own saved position takes over like any other group. How: This splices '__pageTours' in right after '__reminders' only when it wasn't already collected above.
+		if ( !seeNamSet.has( SED_NAM_OBJ.PAG_SEN_STR ) ) ideOrdArr.splice( ideOrdArr.indexOf( SED_NAM_OBJ.REM_SEN_STR ) + 1, 0, SED_NAM_OBJ.PAG_SEN_STR ); // What: Page Tours Default Splice. Why: Page Tours defaults to right after Reminders the first time it shows up (e.g. a saved order predating Page Tours entirely), so it needs no backfill in migStaFun(); once the user drags it in Edit Mode, its own saved position takes over like any other group. How: This splices '__pageTours' in right after '__reminders' only when it wasn't already collected above.
 
 		// #endregion Order Passes
 
@@ -988,7 +988,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	// #region Page Tours Naming
 
-	const pagNamStr = staAppObj.onboarding.pageToursName || 'Page Tours'; // What: Page Name String. Why: The Page Tours section header needs its own, possibly user-renamed, display name. How: This reads staAppObj.onboarding.pageToursName, falling back to the fixed default.
+	const pagNamStr = staAppObj.onboarding.pageToursName || SED_NAM_OBJ.PAG_NAM_STR; // What: Page Name String. Why: The Page Tours section header needs its own, possibly user-renamed, display name. How: This reads staAppObj.onboarding.pageToursName, falling back to the fixed default.
 
 
 
@@ -2105,7 +2105,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const [ actGroStr, setActGroStr ] = React.useState( '__reminders' ); // What: Active Group String And Setter. Why: This is the single source of truth for which rail button is highlighted. How: This starts on the Reminders sentinel and is updated by the scroll-spy effect below.
+	const [ actGroStr, setActGroStr ] = React.useState( SED_NAM_OBJ.REM_SEN_STR ); // What: Active Group String And Setter. Why: This is the single source of truth for which rail button is highlighted. How: This starts on the Reminders sentinel and is updated by the scroll-spy effect below.
 
 	const secEleRef = React.useRef< Record< string, HTMLElement | null > >( {} ); // What: Section Element Reference. Why: The scroll-spy effect below needs a live handle on every rendered section element, whether a picker group, Reminders, Page Tours, or App Features. How: This is populated by each section's own ref callback further down and read here.
 	const skiSpyRef = React.useRef( false );                                      // What: Skip Spy Reference. Why: A programmatic scroll (jumGroFun, or generate's own scroll-to-top) must not have the scroll-spy effect immediately fight back and reassign actGroStr mid-animation. How: This is set true right before such a scroll starts and cleared shortly after it settles.
@@ -3801,7 +3801,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		return pagVisBoo ? padOrdArr : padOrdArr.filter( ( curIdeStr ) => curIdeStr !== '__pageTours' ); // What: Generate Block Order Return. Why: The content column and every group drop both need the blocks actually rendered, in order. How: This returns padOrdArr as is while Page Tours is showing, else without its own '__pageTours' sentinel.
+		return pagVisBoo ? padOrdArr : padOrdArr.filter( ( curIdeStr ) => curIdeStr !== SED_NAM_OBJ.PAG_SEN_STR ); // What: Generate Block Order Return. Why: The content column and every group drop both need the blocks actually rendered, in order. How: This returns padOrdArr as is while Page Tours is showing, else without its own '__pageTours' sentinel.
 
 
 	}, [ bloOrdArr, pagVisBoo, sloGroObj ] ); // What: Memo Dependency Array. Why: The rendered order changes when the base order, the placeholder groups, or the Page Tours block's own visibility changes. How: bloOrdArr is the base, sloGroObj supplies the extra groups, and pagVisBoo decides whether Page Tours keeps its slot.
@@ -4691,21 +4691,21 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							{ bloOrdArr.map( ( curIdeStr ) => { // What: Rail Button Map. Why: One rail button is needed per block, dispatched by whichever sentinel or real group ID curIdeStr holds. How: This returns the "Reminders" button, the Page Tours button (when relevant), or a real group's own button.
 
 
-								if ( curIdeStr === '__reminders' ) { // What: Reminders Rail Branch. Why: The Reminders block always gets its own rail entry. How: This returns its rail item, counting done reminders plus tutorial task cards.
+								if ( curIdeStr === SED_NAM_OBJ.REM_SEN_STR ) { // What: Reminders Rail Branch. Why: The Reminders block always gets its own rail entry. How: This returns its rail item, counting done reminders plus tutorial task cards.
 
 
 									return (
 
 
 										<RaiGroCom
-											key='__reminders'
+											key={ SED_NAM_OBJ.REM_SEN_STR }
 
 											donCouNum={ visDonNum + tasDonNum }
 											groNamStr='Reminders'
-											isaActBoo={ actGroStr === '__reminders' }
+											isaActBoo={ actGroStr === SED_NAM_OBJ.REM_SEN_STR }
 											totCouNum={ dueTasArr.length + tasCarNum }
 
-											onJumGroFun={ () => jumGroFun( '__reminders' ) }
+											onJumGroFun={ () => jumGroFun( SED_NAM_OBJ.REM_SEN_STR ) }
 										/> // What: Rail Group Component. Why: The Reminders block always gets its own rail entry. How: This renders one rail entry through the shared component.
 
 
@@ -4716,7 +4716,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-								if ( curIdeStr === '__pageTours' ) { // What: Page Tours Rail Branch. Why: Page Tours only ever gets a rail entry while it is actually meant to be showing. How: This returns null unless either shoCheBoo or rptVisBoo holds, otherwise the Page Tours rail button.
+								if ( curIdeStr === SED_NAM_OBJ.PAG_SEN_STR ) { // What: Page Tours Rail Branch. Why: Page Tours only ever gets a rail entry while it is actually meant to be showing. How: This returns null unless either shoCheBoo or rptVisBoo holds, otherwise the Page Tours rail button.
 
 
 									if ( !pagVisBoo ) return null; // What: Page Tours Hidden Guard. Why: The Page Tours block only renders while the checklist is up or a replay still has unresolved tours. How: This returns null otherwise.
@@ -4731,14 +4731,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 										<RaiGroCom
-											key='__pageTours'
+											key={ SED_NAM_OBJ.PAG_SEN_STR }
 
 											donCouNum={ touDonNum }
 											groNamStr={ pagNamStr }
-											isaActBoo={ actGroStr === '__pageTours' }
+											isaActBoo={ actGroStr === SED_NAM_OBJ.PAG_SEN_STR }
 											totCouNum={ ONB_EPT_ARR.length }
 
-											onJumGroFun={ () => jumGroFun( '__pageTours' ) }
+											onJumGroFun={ () => jumGroFun( SED_NAM_OBJ.PAG_SEN_STR ) }
 										/> // What: Rail Group Component. Why: Page Tours gets its own rail entry whenever it is visible at all. How: This renders one rail entry through the shared component.
 
 
@@ -4949,14 +4949,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							{ genOrdArr.map( ( curIdeStr ) => { // What: Content Column Map. Why: One section is needed per block, dispatched by whichever sentinel or real group ID curIdeStr holds. How: This returns the Reminders section, the Page Tours section (when relevant), or a real group's own section.
 
 
-								if ( curIdeStr === '__reminders' ) { // What: Reminders Section Branch. Why: The Reminders block renders through RemSecCom rather than a plain group. How: This returns RemSecCom wired to the shared state, Edit Mode, and tutorial handlers.
+								if ( curIdeStr === SED_NAM_OBJ.REM_SEN_STR ) { // What: Reminders Section Branch. Why: The Reminders block renders through RemSecCom rather than a plain group. How: This returns RemSecCom wired to the shared state, Edit Mode, and tutorial handlers.
 
 
 									return (
 
 
 										<RemSecCom
-											key='__reminders'
+											key={ SED_NAM_OBJ.REM_SEN_STR }
 
 											actEdiStr={ actEdiStr }
 											actStoObj={ actStoObj }
@@ -4964,14 +4964,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											cheExiBoo={ cheExiBoo }
 											ediModBoo={ ediModBoo }
 											leaTasSet={ leaTasSet }
-											logOpeBoo={ opeLogStr === '__reminders' }
-											secCalRef={ ( secCurEle ) => { secEleRef.current[ '__reminders' ] = secCurEle; } } // What: Section Callback Reference. Why: The scroll-spy and jump code need the Reminders section's DOM node. How: This stores the node in secEleRef under '__reminders'.
+											logOpeBoo={ opeLogStr === SED_NAM_OBJ.REM_SEN_STR }
+											secCalRef={ ( secCurEle ) => { secEleRef.current[ SED_NAM_OBJ.REM_SEN_STR ] = secCurEle; } } // What: Section Callback Reference. Why: The scroll-spy and jump code need the Reminders section's DOM node. How: This stores the node in secEleRef under '__reminders'.
 											setActEdiStr={ setActEdiStr }
 											staAppObj={ staAppObj }
 
 											onGriDowFun={ groDraFun }
 											onPlaTutFun={ staTouFun }
-											onTogLogFun={ () => togLogFun( '__reminders' ) }
+											onTogLogFun={ () => togLogFun( SED_NAM_OBJ.REM_SEN_STR ) }
 											onUncTutFun={ uncTutFun }
 										/> // What: Reminder Section Component. Why: This is the whole Reminders block, sharing every reorder/editor/mini-tour mechanism the rest of Today uses. How: This is passed every relevant piece of local state/handlers, keyed by the '__reminders' sentinel.
 
@@ -4983,7 +4983,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-								if ( curIdeStr === '__pageTours' ) { // What: Page Tours Section Branch. Why: Page Tours only ever gets a section while it is actually meant to be showing. How: This returns null unless either shoCheBoo or rptVisBoo holds, otherwise the full Page Tours section.
+								if ( curIdeStr === SED_NAM_OBJ.PAG_SEN_STR ) { // What: Page Tours Section Branch. Why: Page Tours only ever gets a section while it is actually meant to be showing. How: This returns null unless either shoCheBoo or rptVisBoo holds, otherwise the full Page Tours section.
 
 
 									if ( !pagVisBoo ) return null; // What: Page Tours Hidden Guard. Why: The Page Tours block only renders while the checklist is up or a replay still has unresolved tours. How: This returns null otherwise.
@@ -4999,8 +4999,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 										<section
-											key='__pageTours'
-											ref={ ( secCurEle ) => { secEleRef.current[ '__pageTours' ] = secCurEle; } } // What: Section Reference Callback. Why: The scroll-spy and jump code need the Page Tours section's DOM node. How: This stores the node in secEleRef under '__pageTours'.
+											key={ SED_NAM_OBJ.PAG_SEN_STR }
+											ref={ ( secCurEle ) => { secEleRef.current[ SED_NAM_OBJ.PAG_SEN_STR ] = secCurEle; } } // What: Section Reference Callback. Why: The scroll-spy and jump code need the Page Tours section's DOM node. How: This stores the node in secEleRef under '__pageTours'.
 
 											className={ cssModObj.todGroSec }
 

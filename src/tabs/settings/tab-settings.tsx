@@ -537,7 +537,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	// #region Style Previews
 
 	const [ celTokNum, setCelTokNum ] = React.useState( 0 );                     // What: Celebration Token Number And Setter. Why: CelPreCom needs a bump-to-replay signal distinct from which style is selected. How: This is incremented by plaCelFun and passed straight through as CelPreCom's own repTokNum prop. // Appearance preview stages: bumping a token replays; celStyStr and picPreStr hold the style being previewed (picPreStr null means the selected style shows).
-	const [ celStyStr, setCelStyStr ] = React.useState( 'confetti' );            // What: Celebration Style String And Setter. Why: The preview stage needs to know which specific style to actually play. How: This is set by plaCelFun and passed straight through as CelPreCom's own styKeyStr prop.
+	const [ celStyStr, setCelStyStr ] = React.useState( SED_NAM_OBJ.DEF_CEL_STR );            // What: Celebration Style String And Setter. Why: The preview stage needs to know which specific style to actually play. How: This is set by plaCelFun and passed straight through as CelPreCom's own styKeyStr prop.
 	const [ picTokNum, setPicTokNum ] = React.useState( 0 );                     // What: Picker Token Number And Setter. Why: PicAniCom needs a bump-to-replay signal distinct from which style is selected. How: This is incremented by plaPicFun and passed straight through as PicAniCom's own repTokNum prop.
 	const [ picPreStr, setPicPreStr ] = React.useState< string | null >( null ); // What: Picker Preview String And Setter. Why: The picker-animation stage should keep showing whichever style was last previewed, not the selected style, once its own cycle finishes. How: This is set by plaPicFun and, while non-null, overrides the selected pickAnim value passed to PicAniCom.
 
@@ -1097,9 +1097,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	const daiModStr = ( staAppObj.daily && staAppObj.daily.mode ) || SED_NAM_OBJ.DEF_MOD_STR;    // What: Daily Mode String. Why: The Daily Generator section's own copy and controls all branch on whether the generator runs automatically or manually. How: This reads staAppObj.daily's own mode, falling back to the seed's default mode.
-	const picAniStr = ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel';       // What: Pick Animation String. Why: The reveal style is read in several places and needs one fallback. How: This reads the saved pickAnim, defaulting to 'reel' when appearance or the style is missing.
+	const picAniStr = ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || SED_NAM_OBJ.DEF_ANI_STR;       // What: Pick Animation String. Why: The reveal style is read in several places and needs one fallback. How: This reads the saved pickAnim, defaulting to 'reel' when appearance or the style is missing.
 	const runTimStr = ( staAppObj.daily && staAppObj.daily.runTime ) || SED_NAM_OBJ.DEF_RUN_STR; // What: Run Time String. Why: The run time is read in several places and needs one fallback. How: This reads the saved runTime, defaulting to the seed's default run time when daily or the time is missing.
-	const tabPlaStr = ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom'; // What: Tab Placement String. Why: The tab-bar placement is read in several places and needs one fallback. How: This reads the saved tabPlacement, defaulting to 'bottom' when appearance or the placement is missing.
+	const tabPlaStr = ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || SED_NAM_OBJ.DEF_PLA_STR; // What: Tab Placement String. Why: The tab-bar placement is read in several places and needs one fallback. How: This reads the saved tabPlacement, defaulting to 'bottom' when appearance or the placement is missing.
 
 
 
@@ -1348,7 +1348,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							] }
-							value={ ( staAppObj.appearance && staAppObj.appearance.completionStyle ) || 'confetti' } // What: Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved completionStyle, or 'confetti' when appearance or the style is missing.
+							value={ ( staAppObj.appearance && staAppObj.appearance.completionStyle ) || SED_NAM_OBJ.DEF_CEL_STR } // What: Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved completionStyle, or 'confetti' when appearance or the style is missing.
 
 							onChange={ actStoObj.setCelFun }
 							onPreStyFun={ plaCelFun }
