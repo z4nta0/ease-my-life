@@ -116,6 +116,47 @@ const SYN_FRE_NUM = 15000;  // What: Sync Fresh Number. Why: A sync that just fi
 
 // #region Helpers
 
+// #region cleIdlFun
+
+/**
+ * cleIdlFun = Clear Idle Function
+ *
+ * @summary
+ * Cancels the pending idle wait and empties its reference, so nothing counts
+ * as waiting afterwards.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param idlTimRef - Idle Timer Reference: The reference holding the pending
+ *                    wait's ID, or null when none is waiting.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * cleIdlFun(idlTimRef) // => void
+ * ```
+ *
+*/
+
+function cleIdlFun ( idlTimRef : React.RefObject< number | null > ) : void {
+
+
+	window.clearTimeout( idlTimRef.current ?? undefined ); // What: Timeout Clear Call. Why: A wait left running would still fire. How: This cancels the pending wait, doing nothing when none is set.
+
+	idlTimRef.current = null; // What: Wait Clear. Why: Nothing waits anymore. How: This clears it.
+
+
+}
+
+// #endregion cleIdlFun
+
+
+
+const empRcdFun = () : SynRcdTyp => ( { changedAt : 0 } ); // What: Empty Record Function. Why: A missing, foreign, or unreadable record all read as an empty one. How: This builds a new record each call.
+
+
+
 // #region hasDatFun
 
 /**
@@ -180,16 +221,16 @@ function reaMetFun ( uidValStr : string ) : SynRcdTyp {
 	try { // What: Record Read Try. Why: Blocked storage or a damaged record must not stop sync. How: This parses the record, falling back to none.
 
 
-		const synRcdObj : SynRcdTyp = JSON.parse( stoGetFun( STG_NAM_OBJ.SYN_MET_STR ) || 'null' ) || { changedAt : 0 }; // What: Sync Record Object. Why: The record is stored as JSON. How: This parses it, or starts an empty one.
+		const synRcdObj : SynRcdTyp = JSON.parse( stoGetFun( STG_NAM_OBJ.SYN_MET_STR ) || 'null' ) || empRcdFun(); // What: Sync Record Object. Why: The record is stored as JSON. How: This parses it, or starts an empty one.
 
 
 
-		return synRcdObj.uid && synRcdObj.uid !== uidValStr ? { changedAt : 0 } : synRcdObj; // What: Record Return. Why: Another account's record says nothing about this one. How: This returns an empty record for a different account.
+		return synRcdObj.uid && synRcdObj.uid !== uidValStr ? empRcdFun() : synRcdObj; // What: Record Return. Why: Another account's record says nothing about this one. How: This returns an empty record for a different account.
 
 
 	}
 
-	catch { return { changedAt : 0 }; } // What: Record Read Catch. Why: An unreadable record is the same as none. How: This returns an empty one.
+	catch { return empRcdFun(); } // What: Record Read Catch. Why: An unreadable record is the same as none. How: This returns an empty one.
 
 
 }
@@ -736,10 +777,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		const idlWasBoo = idlTimRef.current !== null; // What: Idle Was Boolean. Why: A sync that fails, or finds the cloud busy, has to leave a waiting change waiting. How: This is true when a change was waiting as this sync began.
 
 
-		window.clearTimeout( idlTimRef.current ?? undefined ); // What: Wait End Call. Why: This sync uploads every change made before it, so a wait left running would hold an app update back with nothing left to upload. How: This cancels any pending wait.
-
-
-		idlTimRef.current = null; // What: Wait Clear. Why: Nothing waits once this sync has the changes. How: This clears it.
+		cleIdlFun( idlTimRef ); // What: Wait End Call. Why: This sync uploads every change made before it, so a wait left running would hold an app update back with nothing to send. How: This calls cleIdlFun.
 
 
 		busRepFun(); // What: Busy Report Call. Why: A reload would cut off this sync. How: This reports it running.
@@ -1043,10 +1081,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-			window.clearTimeout( idlTimRef.current ); // What: Wait Cancel. Why: The app may never come back, so the change goes up now. How: This cancels the wait.
-
-
-			idlTimRef.current = null; // What: Wait Clear. Why: Nothing waits anymore. How: This clears it.
+			cleIdlFun( idlTimRef ); // What: Wait Cancel Call. Why: The app may never come back, so the change goes up now. How: This calls cleIdlFun.
 
 
 			synNowFun(); // What: Hidden Sync Call. Why: The waiting change has to reach the cloud. How: This syncs now and reports the result to the update handling.
