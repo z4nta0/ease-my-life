@@ -331,6 +331,44 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
 
 
 
+// #region cliEleFun
+
+/**
+ * cliEleFun = Click Element Function
+ *
+ * @summary
+ * Clicks the first element a selector matches, and does nothing when none
+ * does, so a tour can undo a step through the real control only while that
+ * control exists.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param selStr - Selector String: The selector of the control to click.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * cliEleFun(CON_HEA_STR) // => void
+ * ```
+ *
+*/
+
+const cliEleFun = ( selStr : string ) : void => { // What: Click Element Function. Why: Several tour steps click a control only when it exists. How: This looks it up fresh and clicks it.
+
+
+	const cliButEle = document.querySelector< HTMLElement >( selStr ); // What: Click Button Element. Why: The control only exists in some states. How: This looks it up fresh.
+
+
+	if ( cliButEle ) cliButEle.click(); // What: Element Click. Why: This must only fire when the control actually exists. How: This clicks cliButEle.
+
+
+};
+
+// #endregion cliEleFun
+
+
+
 // #region cliHelFun
 
 /**
@@ -356,16 +394,7 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
  *
 */
 
-const cliHelFun = () : void => { // What: Click Help Function. Why: "Back" and "Skip" must leave help mode off. How: This looks up the pressed help toggle and clicks it when it exists.
-
-
-	const helButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Help Button Element. Why: This is the real control that must be clicked back off. How: This looks it up fresh, since it only exists while help mode is on.
-
-
-	if ( helButEle ) helButEle.click(); // What: Help Button Click. Why: This must only fire when the control actually exists. How: This clicks helButEle.
-
-
-};
+const cliHelFun = () : void => cliEleFun( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Click Help Function. Why: "Back" and "Skip" must leave help mode off. How: This clicks the help toggle only while it is pressed.
 
 // #endregion cliHelFun
 
@@ -985,6 +1014,10 @@ type FtcProTyp = { actStoObj : ActStoTyp }; // What: Feature-Tip-Component Props
 function FeaTipCom ( { actStoObj } : FtcProTyp ) : React.JSX.Element {
 
 
+	const seeTipFun = () => actStoObj.setOnbFun( { appFeaturesIntroSeen : true } ); // What: Seen Tip Function. Why: Finishing and skipping the tip both retire it. How: This marks the App Features intro seen.
+
+
+
 	return (
 
 
@@ -996,8 +1029,8 @@ function FeaTipCom ( { actStoObj } : FtcProTyp ) : React.JSX.Element {
 			steObjArr={ [ TIP_STE_OBJ ] }
 			touIdeStr='appfeatures-intro'
 
-			onFinTouFun={ () => actStoObj.setOnbFun( { appFeaturesIntroSeen : true } ) }
-			onSkiTouFun={ () => actStoObj.setOnbFun( { appFeaturesIntroSeen : true } ) }
+			onFinTouFun={ seeTipFun }
+			onSkiTouFun={ seeTipFun }
 		/> // What: Guided Tour Component. Why: This is the single, solo spotlight step described above. How: This is passed a fixed touIdeStr, the single step above, and the actIdeStr='today'/no-op selTabFun stand-ins described in this function's own doc comment.
 
 
@@ -1217,10 +1250,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					else if ( tarSteNum === 2 ) { // What: Controls Re-Collapse Check. Why: Back from Edit Picker Settings to Controls Section must re-collapse Controls, undoing that step's own real click that expanded it. How: This clicks the real, currently-expanded Controls header.
 
 
-						const conHeaEle = document.querySelector< HTMLElement >( `${ CON_HEA_STR }[aria-expanded="true"]` ); // What: Controls Header Element. Why: This is the real control that must be clicked shut. How: This looks it up fresh, since it only exists while a picker is expanded.
-
-
-						if ( conHeaEle ) conHeaEle.click(); // What: Controls Header Click. Why: This must only fire when the control actually exists. How: This clicks conHeaEle.
+						cliEleFun( `${ CON_HEA_STR }[aria-expanded="true"]` ); // What: Controls Header Click Call. Why: The real control undoes the step, and only exists in that state. How: This calls cliEleFun.
 
 
 					}
@@ -1228,10 +1258,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					else if ( tarSteNum === 3 ) { // What: Controls Re-Expand Check. Why: Back from Items Section to Edit Picker Settings must re-expand Controls, undoing Edit Picker Settings' own outgoing runFun (which collapses it on the way to Items Section). How: This clicks the real, currently-collapsed Controls header.
 
 
-						const conHeaEle = document.querySelector< HTMLElement >( `${ CON_HEA_STR }[aria-expanded="false"]` ); // What: Controls Header Element. Why: This is the real control that must be clicked back open. How: This looks it up fresh, since it only exists while a picker is expanded.
-
-
-						if ( conHeaEle ) conHeaEle.click(); // What: Controls Header Click. Why: This must only fire when the control actually exists. How: This clicks conHeaEle.
+						cliEleFun( `${ CON_HEA_STR }[aria-expanded="false"]` ); // What: Controls Header Click Call. Why: The real control undoes the step, and only exists in that state. How: This calls cliEleFun.
 
 
 					}
@@ -1252,10 +1279,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					else if ( tarSteNum === 5 ) { // What: Item Re-Collapse Check. Why: Back from Edit Item Settings to Picker Items must re-collapse whichever item got expanded, either by that step's own click or by the user opening a different one while freely exploring. How: This clicks the real, currently-expanded item row.
 
 
-						const iteRowEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="lisIteDiv"] > [data-element-name-hook~="lisRowBut"][aria-expanded="true"]' ); // What: Item Row Element. Why: This is the real control that must be clicked shut. How: This looks it up fresh, since it only exists while an item is expanded.
-
-
-						if ( iteRowEle ) iteRowEle.click(); // What: Item Row Click. Why: This must only fire when the control actually exists. How: This clicks iteRowEle.
+						cliEleFun( '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="lisIteDiv"] > [data-element-name-hook~="lisRowBut"][aria-expanded="true"]' ); // What: Item Row Click Call. Why: The expanded row, if any, must be clicked shut. How: This calls cliEleFun.
 
 
 					}
