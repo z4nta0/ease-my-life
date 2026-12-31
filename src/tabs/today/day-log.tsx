@@ -386,24 +386,6 @@ const genTimFun = ( isoTimStr : string | null ) => { // What: Generated Time Fun
 
 
 
-const hasValFun = ( picModStr : string ) => { // What: Has Value Function. Why: PicBloCom needs to know whether a picker's own mode tracks a numeric value at all, since random/weighted modes have nothing to show in the "At generation" and "After" columns. How: This is called with a picker's own mode string.
-
-
-	const dynModBoo = picModStr === 'dynamic';   // What: Dynamic Mode Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'dynamic' mode key.
-	const easDowBoo = picModStr === 'ease-down'; // What: Ease Down Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'ease-down' mode key.
-	const easUpwBoo = picModStr === 'ease-up';   // What: Ease Upward Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'ease-up' mode key.
-
-	const hasValBoo = easUpwBoo || easDowBoo || dynModBoo; // What: Has Value Boolean. Why: The caller only needs one combined answer, not the 3 individual mode checks. How: This is true whenever any one of the 3 value-tracking modes matched.
-
-
-
-	return hasValBoo; // What: Has Value Return. Why: The caller needs the combined answer back. How: This returns hasValBoo directly.
-
-
-};
-
-
-
 // #region iteSubFun
 
 /**
@@ -1956,7 +1938,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 						const iteFlaObj = iteFlaMap.get( iteRcdObj.id );                      // What: Item Flags Object. Why: This row's own status chips and done state both read from the same flags object. How: This reads iteFlaMap's own entry for iteRcdObj's own ID.
 						const iteDonBoo = Boolean( iteFlaObj && iteFlaObj.donBoo );           // What: Item Done Boolean. Why: A completed item gets its own done row styling. How: This is true only when iteFlaObj exists and its own donBoo flag is set.
-						const hasValBoo = hasValFun( picRcdObj.mode ) && !iteRcdObj.vacation; // What: Has Value Boolean. Why: An item on vacation never shows a value, even under a value-tracking mode. How: This combines hasValFun's own mode check with iteRcdObj's own vacation flag.
+						const hasValBoo = CON_NAM_OBJ.modValFun( picRcdObj.mode ) && !iteRcdObj.vacation; // What: Has Value Boolean. Why: An item on vacation never shows a value, even under a value-tracking mode. How: This combines CON_NAM_OBJ.modValFun's mode check with iteRcdObj's own vacation flag.
 
 
 
