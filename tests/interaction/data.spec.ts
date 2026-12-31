@@ -5,13 +5,14 @@
 
 import { expect    } from '@playwright/test';      // What: Expect. Why: The chevron check asserts on the turns counted. How: This makes the assertions.
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
+import { opeCasFun } from '../support/app.ts';     // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeConFun } from '../support/app.ts';     // What: Open Conditional Function. Why: The Conditionals card must be open for its add button. How: This finds the card and opens it when it reads closed.
-import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the editor a flow needs. How: This presses the button when it reads closed.
 import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: The rename flow edits the first picker through its controls. How: This opens its card and controls.
 import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun } from '../support/app.ts';     // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
+import { remCarFun } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder flows work inside the Reminders card. How: This opens the card and a named section, and hands the card back.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
 
@@ -112,9 +113,7 @@ test( 'closing the controls commits a toggle', async ( { page : curPagObj } ) =>
 
 	// #region Toggle Commit
 
-	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The toggle lives in the controls. How: This opens them.
+	await opeCasFun( carSecLoc, 'Controls' ); // What: Controls Open Call. Why: The toggle lives in the controls, inside the card. How: This opens the card, then its Controls.
 
 
 
@@ -152,9 +151,7 @@ test( 'an item row renames through its editor', async ( { page : curPagObj } ) =
 	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's first item is renamed. How: This finds its card.
 
 
-	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 1 ) ); // What: Items Open Call. Why: Items live in their own section. How: This opens it.
+	await opeCasFun( carSecLoc, 'Items' ); // What: Items Open Call. Why: Items live in their own section, inside the card. How: This opens the card, then its Items.
 
 
 
@@ -226,12 +223,9 @@ test( 'under reduced motion, saving a new conditional or reminder keeps focus on
 
 	// #region Reminder Save
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Reminders have their own card. How: This finds it.
+	const remSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Reminder Section Locator. Why: Reminders have their own card, and the reminder rows sit in its Items section. How: This opens the card and the section, and hands the card back.
 
 
-	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-	await opeDisFun( remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).last() ); // What: Items Open Call. Why: The reminder rows sit in the last section. How: This opens it.
 
 	await remSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Reminder Add Click Call. Why: New reminders start from the add button. How: This opens a new row.
 
@@ -253,7 +247,7 @@ test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { /
 
 	// #region Matrix Lookup
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' );     // What: Reminder Section Locator. Why: The matrix lives in the Reminders card. How: This finds it.
+	const remSecLoc = await remCarFun( curPagObj, 'Controls' );                         // What: Reminder Section Locator. Why: The matrix lives in the Reminders card's Controls section. How: This opens the card and the section, and hands the card back.
 	const preOptStr = JSON.stringify( ( await reaStaFun( curPagObj ) )!.reminderOpts ); // What: Previous Options String. Why: The save changes the options. How: This records them first. // What: Non-Null Note. Why: The state was already saved when the tab opened. How: The ! tells TypeScript a state exists.
 
 	// #endregion Matrix Lookup
@@ -261,12 +255,6 @@ test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { /
 
 
 	// #region Matrix Save
-
-	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-	await opeDisFun( remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Matrix Open Call. Why: The matrix is the first section. How: This opens it.
-
-
 
 	await remSecLoc.locator( '[data-element-name-hook~="remMatDiv"] [data-element-name-hook~="togSwiBut"]' ).first().click();          // What: Option Flip Call. Why: One option changes. How: This clicks the first switch.
 	await remSecLoc.locator( '[data-element-name-hook~="matFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The matrix saves on "Save". How: This clicks it.
@@ -315,9 +303,7 @@ test( 'a list row chevron turns as the row opens and closes', async ( { page : c
 	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's first item row is toggled. How: This finds its card.
 
 
-	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 1 ) ); // What: Items Open Call. Why: Items live in their own section. How: This opens it.
+	await opeCasFun( carSecLoc, 'Items' ); // What: Items Open Call. Why: Items live in their own section, inside the card. How: This opens the card, then its Items.
 
 	await curPagObj.evaluate( () => { // What: Turn Listener Add. Why: A turn is over too quickly to catch by reading the style. How: This counts each transform transition that starts on a toggled chevron.
 

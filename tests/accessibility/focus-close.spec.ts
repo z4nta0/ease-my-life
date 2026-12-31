@@ -25,6 +25,7 @@ import { opeTabFun   } from '../support/app.ts';                       // What: 
 import { picCarFun   } from '../support/app.ts';                       // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
 import { reaFixFun   } from '../support/fixture.ts';                   // What: Read Fixture Function. Why: The year arrow check writes an earlier year into the backup. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';                   // What: Read State Function. Why: A kept row is counted in the saved state. How: This reads it.
+import { remCarFun   } from '../support/app.ts';                       // What: Reminder Card Function. Why: A check works inside the Reminders card. How: This opens the card and a named section, and hands the card back.
 import { SCA_WID_ARR } from '../support/app.ts';                       // What: Scan Width Array. Why: Edit Mode's buttons are checked at a phone and a desktop width, where a different opener shows. How: This lists the two widths.
 import { selTabFun   } from '../support/app.ts';                       // What: Select Tab Function. Why: The year arrow check switches tabs on its own state. How: This switches to it.
 import { sizPagFun   } from '../support/app.ts';                       // What: Size Page Function. Why: Each width is set before the app loads. How: This sizes the viewport.
@@ -1558,10 +1559,7 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 	await expect( conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first() ).toBeFocused(); // What: Header Focus Assertion. Why: With no row and no add button left, the section's toggle takes focus. How: This checks it holds focus.
 
 
-	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: The reminders sit in it. How: This finds the section.
-
-
-	await opeCasFun( remSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows. How: This opens them when closed.
+	const remSecLoc = await remCarFun( curPagObj, 'Items' ); // What: Reminder Section Locator. Why: The reminders sit in it. How: This opens the card and its Items, and hands the card back.
 
 
 	const remRowLoc = remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Reminder Row Locator. Why: The last row is the one deleted. How: This finds the row buttons.
