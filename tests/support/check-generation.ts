@@ -173,6 +173,37 @@ const issFacFun = ( prfTexStr : string ) : { issAddFun : IssAddTyp, issMesArr : 
 
 
 
+// #region namAddFun
+
+/**
+ * namAddFun = Name Add Function
+ *
+ * @summary
+ * Adds one item's name, lowercased, to the set of names the day has picked,
+ * or an empty name when no item has the given ID.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picNamSet - Picked Name Set: The day's picked names, added to.
+ * @param preIteArr - Previous Item Array: The items as they were before the
+ *                    day.
+ * @param iteIdeStr - Item Identifier String: The picked item's ID.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * namAddFun(picNamSet, preStaObj.items, curEntObj.itemId) // => void
+ * ```
+ *
+*/
+
+const namAddFun = ( picNamSet : Set< string >, preIteArr : IteRcdTyp[], iteIdeStr : string ) : void => { picNamSet.add( ( preIteArr.find( ( curIteObj ) => curIteObj.id === iteIdeStr )?.name || '' ).toLowerCase() ); }; // What: Name Add Function. Why: Carried and fresh picks count their names the same way. How: This looks up the item and adds its lowercased name.
+
+// #endregion namAddFun
+
+
+
 // #region neaEquFun
 
 /**
@@ -805,7 +836,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 
-					if ( carEntObj.itemId ) picNamSet.add( ( preStaObj.items.find( ( curIteObj ) => curIteObj.id === carEntObj.itemId )?.name || '' ).toLowerCase() ); // What: Carried Name Add. Why: A carried pick's item name counts toward duplicates. How: This lowercases the name and adds it to picNamSet.
+					if ( carEntObj.itemId ) namAddFun( picNamSet, preStaObj.items, carEntObj.itemId ); // What: Carried Name Add. Why: A carried pick's item name counts toward duplicates. How: This lowercases the name and adds it to picNamSet.
 
 
 				}
@@ -889,7 +920,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 				freIdeSet.add( curEntObj.eid );                                                                                            // What: Fresh Identifier Add. Why: The fresh entry's own ID counts toward the day's fresh picks. How: This adds the entry's eid to freIdeSet.
-				picNamSet.add( ( preStaObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || '' ).toLowerCase() ); // What: Fresh Name Add. Why: The item's name counts toward duplicates. How: This lowercases the name and adds it to picNamSet.
+				namAddFun( picNamSet, preStaObj.items, curEntObj.itemId ); // What: Fresh Name Add. Why: The item's name counts toward duplicates. How: This lowercases the name and adds it to picNamSet.
 
 
 			}
