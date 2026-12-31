@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { hydStaFun   } from './onboarding-seed-data.ts'; // What: Hydrate Stats Function. Why: The borrowed sample history needs converting from its static template shape into real pickLog rows. How: This is called on the lazily imported ONB_STA_OBJ inside unhHisFun.
+import { hydStaFun   } from './onboarding-seed-data.ts'; // What: Hydrate Stats Function. Why: The borrowed sample history needs converting from its static template shape into real pickLog rows. How: This is called on the lazily imported ONB_STA_OBJ inside impHisFun.
 import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Every real sample picker (not a disposable copy) is unhidden and rehidden by ID. How: This is iterated by both functions in this file.
 
 
@@ -69,6 +69,50 @@ const hidHisFun = ( actStoObj : ActStoTyp ) : void => { // What: Hide History Fu
 
 
 
+// #region impHisFun
+
+/**
+ * impHisFun = Import History Function
+ *
+ * @summary
+ * Lazily imports the precomputed sample history template, converts its
+ * day-offsets into real dates through hydStaFun, and seeds it. The template is
+ * large, so it stays out of the main bundle until it's needed. A failed import
+ * is logged rather than thrown, and a later run with no sample history tries
+ * it again.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param actStoObj - Action Store Object: The shared app actions object.
+ *
+ * @returns A promise that settles once the history is seeded or the failure is
+ *          logged, with no value.
+ *
+ * @example
+ * ```ts
+ * impHisFun(actStoObj) // => Promise<void>
+ * ```
+ *
+*/
+
+const impHisFun = ( actStoObj : ActStoTyp ) : Promise< void > => { // What: Import History Function. Why: The sample pickers' history is seeded from one place. How: This imports the stats data, hydrates it, and seeds it.
+
+
+	return import( './onboarding-stats-data.ts' ).then( ( { ONB_STA_OBJ } ) => { // What: Stats Data Import. Why: The precomputed sample history template is large enough to warrant a lazy, on-demand import instead of a static one. How: This dynamically imports onboarding-stats-data.ts, then seeds its own ONB_STA_OBJ export.
+
+
+		actStoObj.sedHisFun( hydStaFun( ONB_STA_OBJ ) ); // What: Seed History Call. Why: The static template needs converting into real pickLog rows before it means anything to the Stats tab. How: This calls actStoObj.sedHisFun with hydStaFun's own converted result.
+
+
+	} ).catch( ( errCatObj ) => console.warn( errCatObj ) ); // What: Import Failure Catch. Why: The dynamic import can reject, and a failed backfill must not surface as an unhandled rejection. How: This logs the error with console.warn.
+
+
+};
+
+// #endregion impHisFun
+
+
+
 // #region unhHisFun
 
 /**
@@ -113,13 +157,7 @@ const unhHisFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 	if ( !( staAppObj.pickLog || [] ).some( ( curRowObj ) => ONB_SPI_ARR.includes( curRowObj.pickerId ) ) ) { // What: Missing History Check. Why: The Stats page needs the sample pickers' precomputed history, which can be missing, such as when the Welcome Tour's import of it was cut short. How: This checks whether any existing pickLog row already belongs to a sample picker.
 
 
-		import( './onboarding-stats-data.ts' ).then( ( { ONB_STA_OBJ } ) => { // What: Stats Data Import. Why: The precomputed sample history template is large enough to warrant a lazy, on-demand import instead of a static one. How: This dynamically imports onboarding-stats-data.ts, then seeds its own ONB_STA_OBJ export.
-
-
-			actStoObj.sedHisFun( hydStaFun( ONB_STA_OBJ ) ); // What: Seed History Call. Why: The static template needs converting into real pickLog rows before it means anything to the Stats tab. How: This calls actStoObj.sedHisFun with hydStaFun's own converted result.
-
-
-		} ).catch( ( errCatObj ) => console.warn( errCatObj ) ); // What: Import Failure Catch. Why: The dynamic import can reject, and a failed backfill must not surface as an unhandled rejection. How: This logs the error with console.warn, and the next unhHisFun run with no sample history tries the import again.
+		impHisFun( actStoObj ); // What: History Import Call. Why: The missing sample history has to be seeded. How: This calls impHisFun, so the next unhHisFun run with no sample history tries again after a failure.
 
 
 	}
@@ -135,7 +173,7 @@ const unhHisFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 // #region Exports
 
-export { hidHisFun, unhHisFun }; // What: Named Exports. Why: The sample pickers' history is hidden and unhidden through these. How: This exports both functions by name.
+export { hidHisFun, impHisFun, unhHisFun }; // What: Named Exports. Why: The sample pickers' history is hidden, seeded, and unhidden through these. How: This exports all three functions by name.
 
 // #endregion Exports
 
