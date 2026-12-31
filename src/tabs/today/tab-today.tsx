@@ -879,11 +879,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const cheDonBoo = !!staAppObj.onboarding.checklistDone;                                                                // What: Checklist Done Boolean. Why: This decides whether the mini-tour checklist phase should still be showing at all. How: This reads staAppObj.onboarding.checklistDone.
-	const picHidBoo = staAppObj.pickers.some( ( curPicObj ) => curPicObj.hidden && ONB_SPI_ARR.includes( curPicObj.id ) ); // What: Picker Hidden Boolean. Why: A sample picker is flagged hidden once the main tour ends. How: This is true once any sample picker is hidden.
-	const tasHidBoo = staAppObj.tasks.some( ( curTasObj ) => curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id ) );   // What: Task Hidden Boolean. Why: A sample reminder is flagged hidden at the same point. How: This is true once any sample task is hidden.
-	const maiEndBoo = picHidBoo || tasHidBoo;                                                                              // What: Main Ended Boolean. Why: Whether the main Welcome Tour has concluded decides whether the checklist phase should be considered at all, independent of cheDonBoo. How: This is true once either kind of sample has flipped hidden.
-	const shoCheBoo = maiEndBoo && !cheDonBoo;                                                                             // What: Show Checklist Boolean. Why: The whole checklist phase (launcher cards, Page Tours, the closing Generate card) should only show between the main tour ending and the checklist actually concluding. How: This combines maiEndBoo with the negation of cheDonBoo.
+	const cheDonBoo = !!staAppObj.onboarding.checklistDone; // What: Checklist Done Boolean. Why: This decides whether the mini-tour checklist phase should still be showing at all. How: This reads staAppObj.onboarding.checklistDone.
+	const maiEndBoo = ONB_CHE_OBJ.samHidFun( staAppObj );   // What: Main Ended Boolean. Why: Whether the main Welcome Tour has concluded decides whether the checklist phase should be considered at all, independent of cheDonBoo. How: This is true once ONB_CHE_OBJ.samHidFun finds a hidden sample.
+	const shoCheBoo = maiEndBoo && !cheDonBoo;              // What: Show Checklist Boolean. Why: The whole checklist phase (launcher cards, Page Tours, the closing Generate card) should only show between the main tour ending and the checklist actually concluding. How: This combines maiEndBoo with the negation of cheDonBoo.
 
 	// #endregion Checklist Visibility
 

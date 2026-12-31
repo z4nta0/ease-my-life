@@ -303,6 +303,45 @@ function reaGenFun ( appStaObj : StaAppTyp ) : boolean { return othRmnFun( appSt
 
 
 
+// #region samHidFun
+
+/**
+ * samHidFun = Sample Hidden Function
+ *
+ * @summary
+ * Whether the Welcome Tour has hidden at least one sample picker or sample
+ * reminder, which marks the main tour as concluded.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param appStaObj - App State Object: {@link useAppStaFun}
+ *
+ * @returns Whether any seeded sample is flagged hidden, as a boolean.
+ *
+ * @example
+ * ```ts
+ * samHidFun(appStaObj) // => true
+ * ```
+ *
+*/
+
+function samHidFun ( appStaObj : StaAppTyp ) : boolean {
+
+
+	const picHidBoo = appStaObj.pickers.some( ( curPicObj ) => curPicObj.hidden && ONB_SPI_ARR.includes( curPicObj.id ) );         // What: Picker Hidden Boolean. Why: A sample picker is flagged hidden once the main tour ends. How: This checks appStaObj.pickers for any picker that's both hidden and one of the seeded sample IDs.
+	const tasHidBoo = ( appStaObj.tasks || [] ).some( ( curTasObj ) => curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id ) ); // What: Task Hidden Boolean. Why: A hidden sample task counts exactly the same as a hidden sample picker for this check. How: This checks appStaObj.tasks (falling back to an empty array, since old saves may be missing it) for any task that's both hidden and one of the seeded sample IDs.
+
+
+
+	return picHidBoo || tasHidBoo; // What: Sample Hidden Return. Why: Either kind of hidden sample is enough. How: This is true whenever either picHidBoo or tasHidBoo is true.
+
+
+}
+
+// #endregion samHidFun
+
+
+
 // #region tutProFun
 
 /**
@@ -348,10 +387,7 @@ function tutProFun ( appStaObj : StaAppTyp ) : boolean {
 
 
 
-	const picHidBoo = appStaObj.pickers.some( ( curPicObj ) => curPicObj.hidden && ONB_SPI_ARR.includes( curPicObj.id ) );         // What: Picker Hidden Boolean. Why: The mini-tour checklist phase only starts once the Welcome Tour has actually hidden at least one sample picker. How: This checks appStaObj.pickers for any picker that's both hidden and one of the seeded sample IDs.
-	const tasHidBoo = ( appStaObj.tasks || [] ).some( ( curTasObj ) => curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id ) ); // What: Task Hidden Boolean. Why: A hidden sample task counts exactly the same as a hidden sample picker for this check. How: This checks appStaObj.tasks (falling back to an empty array, since old saves may be missing it) for any task that's both hidden and one of the seeded sample IDs.
-
-	const maiTouBoo = picHidBoo || tasHidBoo; // What: Main Tour Boolean. Why: The mini-tour checklist phase only starts once the Welcome Tour has actually hidden at least one sample, either kind being enough. How: This is true whenever either picHidBoo or tasHidBoo is true.
+	const maiTouBoo = samHidFun( appStaObj ); // What: Main Tour Boolean. Why: The mini-tour checklist phase only starts once the Welcome Tour has actually hidden at least one sample. How: This reads samHidFun for the current state.
 
 
 
@@ -376,6 +412,7 @@ const ONB_CHE_OBJ = { // What: Onboarding Checklist Object. Why: This gathers th
 	othRmnFun : othRmnFun, // What: Others Remaining Function. Why: This counts the open items other than the Generate card. How: This exports othRmnFun under its own matching name.
 	reaGenFun : reaGenFun, // What: Ready Generate Function. Why: This says whether the Generate card is actionable. How: This exports reaGenFun under its own matching name.
 	reaPicFun : reaPicFun, // What: Real Picker Function. Why: This counts the real, non-sample pickers. How: This exports reaPicFun under its own matching name.
+	samHidFun : samHidFun, // What: Sample Hidden Function. Why: This says whether the Welcome Tour has hidden a sample. How: This exports samHidFun under its own matching name.
 	tutProFun : tutProFun  // What: Tutorial Progress Function. Why: This says whether the tutorials are in progress. How: This exports tutProFun under its own matching name.
 
 
