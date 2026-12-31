@@ -1439,62 +1439,64 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
-						{ tasRcdObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The annual detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while tasRcdObj.dateMode is 'nthWeekday', the plain month-plus-day selects otherwise.
+						<div
+							key={ tasRcdObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+							className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+						>{ /* What: Field Row Div Element. Why: Each date mode reads its selects together as one sentence. How: This wraps the selects the current date mode calls for. */ }
 
 
-							<div
-								key={ tasRcdObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
-
-								className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
-							>{ /* What: Field Row Div Element. Why: This mode needs 3 selects (ordinal, weekday, month) read together as one sentence. How: This wraps the ordinal and weekday selects, the "of" word, and the month select below. */ }
+							{ tasRcdObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The annual detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while tasRcdObj.dateMode is 'nthWeekday', otherwise the month-plus-day selects.
 
 
-								{ nthSelEle }
+								<>
 
 
-
-								<span>of</span>{ /* What: Of Span Element. Why: This joins the weekday selects to the month select below as one sentence. How: This renders the literal text "of". */ }
-
-
-
-								{ monSelEle }
-
-
-							</div>
-
-
-						) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while tasRcdObj.dateMode isn't 'nthWeekday'.
-
-
-							<div
-								key={ tasRcdObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
-
-								className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
-							>{ /* What: Field Row Div Element. Why: The default mode needs a month select and a day select read together. How: This wraps both selects below. */ }
-
-
-								{ monSelEle }
+									{ nthSelEle }
 
 
 
-								<DomSelCom
-									className={` ${ cssModObj.ancPicSel } `}
-
-									dayCouNum={ 31 }
-									ordLabBoo={ false }
-									value={ tasRcdObj.day || 1 } // What: Value. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or the shared fallback when it's missing or 0.
-
-									ariLabStr='Day'
-									desIdeStr={ schNotStr }
-
-									onChange={ ( dayValNum ) => onPatTasFun( { day : dayValNum } ) }
-								/>{ /* What: Day-Of-Month Select Component. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen day as tasRcdObj's new day. */ }
+									<span>of</span>{ /* What: Of Span Element. Why: This joins the weekday selects to the month select below as one sentence. How: This renders the literal text "of". */ }
 
 
-							</div>
+
+									{ monSelEle }
 
 
-						) }
+								</> // What: Nth-Weekday Selects Fragment. Why: This mode needs 3 selects (ordinal, weekday, month). How: This groups the ordinal and weekday selects, the "of" word, and the month select.
+
+
+							) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while tasRcdObj.dateMode isn't 'nthWeekday'.
+
+
+								<>
+
+
+									{ monSelEle }
+
+
+
+									<DomSelCom
+										className={` ${ cssModObj.ancPicSel } `}
+
+										dayCouNum={ 31 }
+										ordLabBoo={ false }
+										value={ tasRcdObj.day || 1 } // What: Value. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or the shared fallback when it's missing or 0.
+
+										ariLabStr='Day'
+										desIdeStr={ schNotStr }
+
+										onChange={ ( dayValNum ) => onPatTasFun( { day : dayValNum } ) }
+									/>{ /* What: Day-Of-Month Select Component. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen day as tasRcdObj's new day. */ }
+
+
+								</> // What: Plain Date Selects Fragment. Why: The default mode needs a month select and a day select. How: This groups both selects.
+
+
+							) }
+
+
+						</div>
 
 
 
