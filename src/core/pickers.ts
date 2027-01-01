@@ -9,6 +9,7 @@ import { CAD_NAM_OBJ } from './cadence.ts'; // What: Cadence Namespace Object. W
 import type { CadFieTyp } from './cadence.ts';    // What: Cadence Fields Type. Why: A range label reads a picker's cadence fields. How: This types ranLabFun's picker.
 import type { IteRcdTyp } from './data-model.ts'; // What: Item Record Type. Why: Every picking function reads saved items. How: This types each item parameter and the picked result.
 import type { PicRcdTyp } from './data-model.ts'; // What: Picker Record Type. Why: A pick runs against one saved picker's mode and settings. How: This types the picker parameter and its patch.
+import type { TodEntTyp } from './data-model.ts'; // What: Today Entry Type. Why: The visible-entry filter reads Today's entries. How: This types its parameter and result.
 
 // #endregion Imports
 
@@ -1305,6 +1306,10 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
+	const thrValNum = thrValFun( picRcdObj.threshold );     // What: Threshold Value Number. Why: Every ease-mode charge, decay, and eligibility calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
+	const falEasObj = aveEasFun( updPooArr, picRcdObj.id ); // What: Fallback Ease Object. Why: An ease-mode item with no easeMin/easeMax of its own still needs a drift band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
+
+
 	switch ( picRcdObj.mode ) { // What: Mode Switch. Why: Each mode below implements a completely different selection algorithm over the same itePooArr. How: This branches on picRcdObj's own mode field.
 
 
@@ -1398,12 +1403,6 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			 *
 			*/
 
-			// #region Charge Plan Setup
-
-			const thrValNum = thrValFun( picRcdObj.threshold );     // What: Threshold Value Number. Why: Every charge/eligibility calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
-			const falEasObj = aveEasFun( updPooArr, picRcdObj.id ); // What: Fallback Ease Object. Why: An item with no easeMin/easeMax of its own still needs a drift band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
-
-
 			const chrUpdFun = ( curIteObj : IteRcdTyp ) => { // What: Charge Update Function. Why: A waiting item needs its own resolved step both applied to its value and persisted for next cycle. How: This resolves the step once via getSteFun, then returns an update carrying both the new value and that same step.
 
 
@@ -1423,8 +1422,6 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 			};
-
-			// #endregion Charge Plan Setup
 
 
 
@@ -1578,8 +1575,6 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			// #region Streak Setup
 
-			const thrValNum = thrValFun( picRcdObj.threshold );                                                                  // What: Threshold Value Number. Why: Every charge/decay calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
-			const falEasObj = aveEasFun( updPooArr, picRcdObj.id );                                                              // What: Fallback Ease Object. Why: An item with no easeMin/easeMax of its own still needs a decay band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
 			const forIdeStr = optConObj && optConObj.forIdeStr;                                                                  // What: Force Identifier String. Why: A manual send may target a specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
 			const forNewBoo = !!( optConObj && optConObj.forNewBoo ) || !!( forIdeStr && forIdeStr !== picRcdObj.activeItemId ); // What: Force New Boolean. Why: A manual send of a different item than the current active one must start a fresh streak, same as an explicit re-roll. How: This is true when optConObj.forNewBoo was given directly, or when forIdeStr names an item other than picRcdObj's own current activeItemId.
 			const updIteArr = [];                                                                                                // What: Update Item Array. Why: Both branches below (continue vs. start new) need a shared place to collect their own item-state changes. How: This starts empty and is pushed to by whichever branch below actually runs.
@@ -1747,6 +1742,46 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 // #endregion Pick Draw
 
+
+
+// #region visEntFun
+
+/**
+ * visEntFun = Visible Entry Function
+ *
+ * @summary
+ * Keeps the Today entries that count toward totals and the streak: every entry
+ * with no picker (a day-off card) and every entry whose picker isn't hidden.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picRcdArr - Picker Record Array: The pickers, read for their hidden
+ *                    flags.
+ * @param entArgArr - Entry Argument Array: The Today entries to filter.
+ *
+ * @returns The entries that don't belong to a hidden picker.
+ *
+ * @example
+ * ```ts
+ * visEntFun(pickers, entries) // => TodEntTyp[]
+ * ```
+ *
+*/
+
+function visEntFun ( picRcdArr : PicRcdTyp[], entArgArr : TodEntTyp[] ) : TodEntTyp[] {
+
+
+	const hidPicSet = new Set( picRcdArr.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: The filter below needs fast membership checks against every hidden picker's own ID. How: This collects the ID of every picker whose own hidden flag is true.
+
+
+
+	return entArgArr.filter( ( curEntObj ) => !curEntObj.pickerId || !hidPicSet.has( curEntObj.pickerId ) ); // What: Visible Entry Return. Why: An entry belonging to a hidden picker must not count. How: This keeps every entry with no pickerId at all, or whose pickerId isn't in hidPicSet.
+
+
+}
+
+// #endregion visEntFun
+
 // #endregion Helpers
 
 
@@ -1781,6 +1816,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	sufEasFun   : sufEasFun,   // What: Suffix Ease Function. Why: A range suffix resolves its ease values the same way everywhere. How: This exports sufEasFun under its own matching name.
 	THR_VAL_NUM : THR_VAL_NUM, // What: Threshold Value Number. Why: The full-charge ceiling is shared outside this file. How: This exports THR_VAL_NUM under its own matching name.
 	thrValFun   : thrValFun,   // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
+	visEntFun   : visEntFun,   // What: Visible Entry Function. Why: Today's counts and the streak skip a hidden picker's entries the same way. How: This exports visEntFun under its own matching name.
 	weiLabFun   : weiLabFun    // What: Weight Label Function. Why: The Stats tab and the Day Log word a weight the same way. How: This exports weiLabFun under its own matching name.
 
 

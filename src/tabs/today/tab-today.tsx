@@ -822,14 +822,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const todEntArr = React.useMemo( () => { // What: Today Entry Array. Why: Every count below needs today's own entries with hidden-picker rows already excluded, matching groEntFun's own hidden-picker exclusion so the counts follow the rendered rows. How: This filters staAppObj.today.entries against the current hidden-picker ID set.
 
 
-		const hidPicSet = new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: An entry belonging to a still-hidden picker (see the hidden flag in migrate.ts's migStaFun()) must be excluded from every count here. How: This collects every currently-hidden picker's own ID.
+		return PIC_NAM_OBJ.visEntFun( staAppObj.pickers, staAppObj.today.entries ); // What: Entry Filter Return. Why: This is the actual filtered list every count below reads from. How: This calls visEntFun with the pickers and today's entries.
 
 
-
-		return staAppObj.today.entries.filter( ( curEntObj ) => !curEntObj.pickerId || !hidPicSet.has( curEntObj.pickerId ) ); // What: Entry Filter Return. Why: This is the actual filtered list every count below reads from. How: This keeps a day-off entry (no pickerId) and any entry whose own pickerId isn't in hidPicSet.
-
-
-	}, [ staAppObj.today.entries, staAppObj.pickers ] ); // What: Memo Dependency Array. Why: The filtered list only changes when today's entries or the pickers' hidden flags change. How: staAppObj.today.entries is the list being filtered, and staAppObj.pickers supplies hidPicSet.
+	}, [ staAppObj.today.entries, staAppObj.pickers ] ); // What: Memo Dependency Array. Why: The filtered list only changes when today's entries or the pickers' hidden flags change. How: staAppObj.today.entries is the list being filtered, and staAppObj.pickers supplies the hidden flags.
 
 	// #endregion Group Display Data
 
@@ -4338,11 +4334,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
+	// #region Celebration Overlay Visibility
+
 	const parAnyBoo = parIteArr.length > 0;     // What: Particle Any Boolean. Why: With no particles there is nothing to draw. How: This checks parIteArr.
 	const styConBoo = celStyStr === 'confetti'; // What: Style Confetti Boolean. Why: The confetti style draws particles. How: This checks the celebration style.
 	const stySpaBoo = celStyStr === 'sparkle';  // What: Style Sparkle Boolean. Why: The sparkle style draws particles. How: This checks the celebration style.
 
 	const celShoBoo = celRecObj && parAnyBoo && ( styConBoo || stySpaBoo ); // What: Celebration Show Boolean. Why: The overlay needs a measured rect and particles in a particle style. How: This combines the rect with the three checks.
+
+	// #endregion Celebration Overlay Visibility
 
 
 

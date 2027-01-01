@@ -121,11 +121,11 @@ const buiIteFun = () : Partial< IteRcdTyp >[] => ONB_ASP_ARR.flatMap( ( curPicOb
 	return { // What: Item Record Return. Why: This is one item in the record shape addPicFun builds. How: This sets its IDs, name, weight, and value, then the drift fields for an ease item.
 
 
-		id       : curIteObj.id,                                                                            // What: ID. Why: Each item keeps its own ID. How: This copies it from the definition.
-		name     : curIteObj.name,                                                                          // What: Name. Why: Each item keeps its own name. How: This copies it from the definition.
-		pickerId : curPicObj.id,                                                                            // What: Picker ID. Why: Each item points at its picker. How: This copies the picker's ID.
-		value    : curIteObj.value != null ? curIteObj.value : ( isaDowBoo ? PIC_NAM_OBJ.THR_VAL_NUM : 0 ), // What: Value. Why: An item without a set value starts full for ease-down and empty otherwise. How: This keeps the definition's value or falls back by mode.
-		weight   : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),                                               // What: Weight. Why: Ease-down items all weigh the same, and others default to 1. How: This forces 1 for ease-down and otherwise keeps the definition's weight.
+		id       : curIteObj.id,                                                                        // What: ID. Why: Each item keeps its own ID. How: This copies it from the definition.
+		name     : curIteObj.name,                                                                      // What: Name. Why: Each item keeps its own name. How: This copies it from the definition.
+		pickerId : curPicObj.id,                                                                        // What: Picker ID. Why: Each item points at its picker. How: This copies the picker's ID.
+		value    : curIteObj.value ?? PIC_NAM_OBJ.staValFun( curPicObj.mode, PIC_NAM_OBJ.THR_VAL_NUM ), // What: Value. Why: An item without a set value starts full for ease-down and empty otherwise. How: This keeps the definition's value or falls back to the app's own start value for the mode.
+		weight   : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),                                           // What: Weight. Why: Ease-down items all weigh the same, and others default to 1. How: This forces 1 for ease-down and otherwise keeps the definition's weight.
 
 		...( isaEasBoo ? { // What: Ease Drift Spread. Why: Only an ease item carries its own drift band. How: This adds both bounds, with the app's defaults, for an ease item only.
 

@@ -5,6 +5,7 @@
 
 import { dimCouFun } from '../utils/date.ts'; // What: Days-In-Month Count Function. Why: A custom holiday's day can run past its month's end in some years. How: This gives the month's last day for clamping it.
 import { isoDayFun } from '../utils/date.ts'; // What: ISO Day Function. Why: Holiday dates are matched against local-calendar YYYY-MM-DD keys. How: This formats each computed holiday date as that key.
+import { nwmDayFun } from '../utils/date.ts'; // What: Nth-Weekday-Month Day Function. Why: A holiday on a month's Nth given weekday needs the day it falls on. How: This is called with a year, month, nth, and weekday.
 
 
 import type { HolStaTyp } from './data-model.ts'; // What: Holiday State Type. Why: The functions that read the saved holiday settings need their shape. How: This types each holStaObj parameter.
@@ -183,51 +184,6 @@ function lasDayFun ( yeaValNum : number, monOneNum : number, dayIndNum : number 
 
 
 
-// #region nthDayFun
-
-/**
- * nthDayFun = Nth Day Function
- *
- * @summary
- * Resolves the actual calendar date of the Nth occurrence of a given
- * weekday within a month, e.g. the 2nd Monday of November.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param yeaValNum - Year Value Number: The calendar year to resolve the date
- *                    within.
- * @param monOneNum - Month One Number: The 1-based month number (1 = January).
- * @param dayIndNum - Day Index Number: The target weekday, matching
- *                    Date.getDay()'s own encoding (Sun = 0 ... Sat = 6).
- * @param nthCouNum - Nth Count Number: Which occurrence of that weekday to
- *                    resolve, 1-based (e.g. 2 for the 2nd Monday).
- *
- * @returns The resolved Date for the Nth occurrence of that weekday.
- *
- * @example
- * ```ts
- * nthDayFun(2026, 10, MON_DAY_NUM, 2) // => 2nd Monday of Oct. 2026
- * ```
- *
-*/
-
-function nthDayFun ( yeaValNum : number, monOneNum : number, dayIndNum : number, nthCouNum : number ) : Date {
-
-
-	const firDatObj = new Date( yeaValNum, monOneNum - 1, 1 );    // What: First Date Object. Why: The month's own first day is the anchor every weekday-offset calculation below is computed from. How: This constructs a Date for day 1 of the given month/year.
-	const shiDayNum = ( dayIndNum - firDatObj.getDay() + 7 ) % 7; // What: Shift Day Number. Why: The number of days to add to the 1st of the month to reach the first occurrence of the target weekday must always be a non-negative offset. How: This computes ( target - actual + 7 ) % 7, wrapping a negative difference back into 0-6.
-
-
-
-	return new Date( yeaValNum, monOneNum - 1, 1 + shiDayNum + ( nthCouNum - 1 ) * 7 ); // What: Nth Weekday Date Return. Why: The caller needs the actual resolved calendar date for the requested occurrence. How: This adds shiDayNum (to reach the first occurrence) plus 7 more days per additional occurrence requested.
-
-
-}
-
-// #endregion nthDayFun
-
-
-
 // #region obsDatFun
 
 /**
@@ -315,7 +271,7 @@ function datDefFun ( holDefObj : HolDefTyp, yeaValNum : number ) : Date | null {
 
 
 
-	if ( holDefObj.nthArr ) return nthDayFun( yeaValNum, holDefObj.nthArr[ 0 ], holDefObj.nthArr[ 1 ], holDefObj.nthArr[ 2 ] ); // What: Nth Rule Branch. Why: An Nth-weekday holiday's actual calendar date depends on which weekday the month starts on. How: This delegates to nthDayFun with the definition's own [month, weekday, n] triple.
+	if ( holDefObj.nthArr ) return new Date( yeaValNum, holDefObj.nthArr[ 0 ] - 1, nwmDayFun( yeaValNum, holDefObj.nthArr[ 0 ], holDefObj.nthArr[ 2 ], holDefObj.nthArr[ 1 ] ) ); // What: Nth Rule Branch. Why: An Nth-weekday holiday's actual calendar date depends on which weekday the month starts on. How: This builds the date from nwmDayFun's day for the definition's own [month, weekday, n] triple.
 
 
 

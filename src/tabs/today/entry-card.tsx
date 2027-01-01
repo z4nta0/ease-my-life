@@ -8,6 +8,7 @@ import React     from 'react';                   // What: React. Why: The pick c
 
 
 import { CheButCom   } from './check-button.tsx';                  // What: Check Button Component. Why: The card's done-toggle checkbox is drawn by the shared check button. How: This is rendered with this module's classes.
+import { CON_NAM_OBJ } from '../../core/conditionals.ts';          // What: Conditionals Namespace Object. Why: The day-off card's fallback title is a shared default. How: This is read for DEF_CAR_STR.
 import { froActFun   } from './actions-strip.ts';                  // What: From Actions Function. Why: A click inside the card's actions strip is left to its own buttons. How: This reports whether a click landed in that strip, so the row click handler can return early.
 import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip, and action buttons show small glyphs. How: This is rendered inside those controls.
 import { InfTipCom   } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
@@ -596,7 +597,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 
 		const daoFreBoo = isaFreFun( jusCheStr, entRcdObj );                                                                    // What: Day-Off Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This calls isaFreFun with jusCheStr and entRcdObj.
-		const daoTitStr = entRcdObj.pickerName ? `${ entRcdObj.pickerName }, ${ entRcdObj.condName || 'Day off' }` : 'Day off'; // What: Day-Off Title String. Why: The truncatable title's tooltip and its screen-reader name need the full "{picker}, {conditional}" text even when the visible row itself wraps or truncates it. How: This combines entRcdObj's own pickerName and condName with a comma rather than the visible middle dot, falling back to a plain "Day off" when no picker name is recorded.
+		const daoTitStr = entRcdObj.pickerName ? `${ entRcdObj.pickerName }, ${ entRcdObj.condName || CON_NAM_OBJ.DEF_CAR_STR }` : CON_NAM_OBJ.DEF_CAR_STR; // What: Day-Off Title String. Why: The truncatable title's tooltip and its screen-reader name need the full "{picker}, {conditional}" text even when the visible row itself wraps or truncates it. How: This combines entRcdObj's own pickerName and condName with a comma rather than the visible middle dot, falling back to a plain "Day off" when no picker name is recorded.
 
 
 
@@ -623,7 +624,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 					>{ /* What: Info Tip Component. Why: A visually-truncated title still needs its own full text reachable on hover/tap. How: This wraps the visible title text, only ever showing its own tooltip when the text is actually truncated (trnOnlBoo). */ }
 
 
-						{ entRcdObj.pickerName ? <>{ entRcdObj.pickerName } · <strong className={ cssModObj.daoConStr }>{ entRcdObj.condName || 'Day off' }</strong></> : 'Day off' }{ /* What: Day-Off Title Expression. Why: The title names both the suppressed picker and its conditional when the entry carries them. How: This renders the picker name and bold conditional name, or a plain "Day off". */ }
+						{ entRcdObj.pickerName ? <>{ entRcdObj.pickerName } · <strong className={ cssModObj.daoConStr }>{ entRcdObj.condName || CON_NAM_OBJ.DEF_CAR_STR }</strong></> : CON_NAM_OBJ.DEF_CAR_STR }{ /* What: Day-Off Title Expression. Why: The title names both the suppressed picker and its conditional when the entry carries them. How: This renders the picker name and bold conditional name, or a plain "Day off". */ }
 
 
 					</InfTipCom>
