@@ -1357,8 +1357,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		// #region Full Completion Check
-
 		if ( isaFulBoo && !preFulRef.current && rinEleRef.current ) { // What: Fresh Completion Branch. Why: The richer "all done" celebration only plays on a genuine false-to-true transition, never on a re-render that was already complete. How: This checks isaFulBoo against preFulRef's own prior value.
 
 
@@ -1515,11 +1513,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		}
 
-		// #endregion Full Completion Check
 
-
-
-		// #region Tick Pulse
 
 		const donRisBoo = donCouNum > preDonRef.current; // What: Done Rise Boolean. Why: A pulse only plays when the done count actually went up. How: This compares donCouNum against preDonRef's own prior value.
 		const notFulBoo = !isaFulBoo;                    // What: Not Full Boolean. Why: A rise that completes the whole day already got the full celebration above. How: This negates isaFulBoo.
@@ -1544,15 +1538,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		}
 
-		// #endregion Tick Pulse
 
-
-
-		// #region Previous Value Tracking
 
 		updPreFun(); // What: Previous Values Update Call. Why: The next run of this effect must compare against the values that are current now. How: This calls updPreFun.
-
-		// #endregion Previous Value Tracking
 
 
 	}, [ celStyStr, donCouNum, isaFulBoo, totCouNum ] ); // What: Effect Dependency Array. Why: This effect re-runs when the ring's numerator or denominator changes, or when the celebration style does. How: donCouNum, totCouNum, and isaFulBoo are what preDonRef/preFulRef are compared against, and a re-run from a celebration style change finds no rise and only refreshes the refs.
