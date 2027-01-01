@@ -14,10 +14,12 @@ import { exiGroFun    } from '../../state/filter-values.ts';        // What: Exi
 import { exiModFun    } from '../../state/filter-values.ts';        // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: The create form's cancel names the control that opened it, then the selected picker's tab, then the picker heading, as the places focus may land. How: This is called once in the cancel step to combine those three lookups.
+import { groEntFun    } from '../../ui/filter-rail.tsx';            // What: Group Entry Function. Why: The Group rail's entries are built by one shared helper. How: This builds one entry per group.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This page needs its own toggle for entering/exiting help mode. How: This is rendered in the page header, wired to the local helOpeBoo boolean.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own highlighted-tooltip overlay layered above the page. How: This is rendered once, fed this page's own PIC_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The add tab shows a plus glyph. How: This is rendered inside AddLabCom for the plus icon.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: The "Add New Picker" button is disabled until the tutorials are complete and must say so. How: This wraps that button with the reason as its tip.
+import { modEntFun    } from '../../ui/filter-rail.tsx';            // What: Mode Entry Function. Why: The Type rail's entries are built by one shared helper. How: This builds one entry per mode in use.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The "Add New Picker" button must stay disabled while the guided-tour checklist is still in progress. How: This is checked via ONB_CHE_OBJ.tutProFun against the shared state.
 import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
@@ -129,7 +131,7 @@ function AddLabCom () : React.JSX.Element {
 
 
 
-type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-name-hook' : string, entNamFun : ( entValStr : string ) => string, entStrArr : string[], fieKeyStr : 'group' | 'mode', labTexStr : string, onAllFilFun : () => void, onSelFilFun : ( entValStr : string ) => void, ref : React.Ref< HTMLDivElement >, selFilStr : string }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ only in the field they filter on, their entries, their labels, and what a pill does. How: This types PifRaiCom's props.
+type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-name-hook' : string, entIteArr : ReturnType< typeof groEntFun >, labTexStr : string, onAllFilFun : () => void, ref : React.Ref< HTMLDivElement >, selFilStr : string }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ only in the field they filter on, their entries, their labels, and what a pill does. How: This types PifRaiCom's props.
 
 // #region PifRaiCom
 
@@ -137,10 +139,9 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  * PifRaiCom = Picker-Filter Rail Component
  *
  * @summary
- * Renders one of the Pickers tab's filter rails, an "All" pill and one pill
- * per entry, each counting the visible pickers whose chosen field matches
- * it. The Group rail and the Type rail both render through it, handing in
- * the field they filter on, their entries, and what each pill does.
+ * Renders one of the Pickers tab's filter rails, an "All" pill counting every
+ * visible picker and one pill per entry. The Group rail and the Type rail both
+ * render through it, handing in their entries and what the "All" pill does.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -150,19 +151,13 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  *                                       accessible name.
  * @param props.data-element-name-hook - Data Element Name Hook: The rail's
  *                                       identity hook, forwarded onto it.
- * @param props.entNamFun              - Entry Name Function: Turns an entry
- *                                       into its pill's label.
- * @param props.entStrArr              - Entry String Array: The values the
- *                                       rail has a pill for.
- * @param props.fieKeyStr              - Field Key String: The picker field
- *                                       the pills filter on, `group` or
- *                                       `mode`.
+ * @param props.entIteArr              - Entry Item Array: The rail's pill
+ *                                       entries, built by groEntFun or
+ *                                       modEntFun.
  * @param props.labTexStr              - Label Text String: The rail's visible
  *                                       label.
  * @param props.onAllFilFun            - On All Filter Function: Called when
  *                                       the "All" pill is pressed.
- * @param props.onSelFilFun            - On Select Filter Function: Called with
- *                                       an entry when its pill is pressed.
  * @param props.ref                    - Reference: Attached to the rail.
  * @param props.selFilStr              - Selected Filter String: The chosen
  *                                       value, or `all`.
@@ -171,12 +166,12 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  *
  * @example
  * ```tsx
- * PifRaiCom({ ariLabStr, entStrArr, ... }) // => <PifRaiCom />
+ * PifRaiCom({ allPicArr, entIteArr, ... }) // => <PifRaiCom />
  * ```
  *
 */
 
-function PifRaiCom ( { allPicArr, ariLabStr, 'data-element-name-hook' : hooNamStr, entNamFun, entStrArr, fieKeyStr, labTexStr, onAllFilFun, onSelFilFun, ref, selFilStr } : PfrProTyp ) : React.JSX.Element {
+function PifRaiCom ( { allPicArr, ariLabStr, 'data-element-name-hook' : hooNamStr, entIteArr, labTexStr, onAllFilFun, ref, selFilStr } : PfrProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -189,23 +184,13 @@ function PifRaiCom ( { allPicArr, ariLabStr, 'data-element-name-hook' : hooNamSt
 
 			allCouNum={ visCouFun( allPicArr ) } // What: All Count Number. Why: The "All" pill needs its own total count. How: This counts every visible picker regardless of its field through visCouFun.
 			allSelBoo={ selFilStr === 'all' }
-			entIteArr={ entStrArr.map( ( curEntStr ) => ( { // What: Entry Item Array. Why: Every entry needs its own selectable filter pill with its own count. How: This maps entStrArr to one entry per curEntStr.
-
-
-				cliFun : () => onSelFilFun( curEntStr ),                                                                        // What: Click Function. Why: Tapping a pill should narrow the Show row down to just that entry. How: This hands curEntStr to onSelFilFun.
-				couNum : allPicArr.filter( ( picCurObj ) => picCurObj[ fieKeyStr ] === curEntStr && !picCurObj.hidden ).length, // What: Count Number. Why: Each pill needs to show how many visible pickers actually match it. How: This counts allPicArr matching both curEntStr and visibility.
-				keyStr : curEntStr,                                                                                             // What: Key String. Why: React needs a stable key per pill. How: This is the entry itself.
-				namStr : entNamFun( curEntStr ),                                                                                // What: Name String. Why: Every pill needs its own visible label. How: This is entNamFun's label for the entry.
-				selBoo : selFilStr === curEntStr                                                                                // What: Selected Boolean. Why: The active pill is highlighted. How: This checks selFilStr against the entry.
-
-
-			} ) ) }
+			entIteArr={ entIteArr }
 			labTexStr={ labTexStr }
 
 			ariLabStr={ ariLabStr }
 
 			onAllPilFun={ onAllFilFun }
-		/> // What: Filter Rail Component. Why: The label and its own pill rail filter the Show row by one picker field. How: This renders the shared rail with an "All" pill and one pill per entry in entStrArr.
+		/> // What: Filter Rail Component. Why: The label and its own pill rail filter the Show row by one picker field. How: This renders the shared rail with an "All" pill and one pill per entry in entIteArr.
 
 
 	);
@@ -634,16 +619,13 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='groFilDiv'
 
 							allPicArr={ staAppObj.pickers }
-							entNamFun={ ( curGroStr ) => curGroStr } // What: Entry Name Function. Why: A group's pill is labelled with the group's own name. How: This returns the group unchanged.
-							entStrArr={ exiGroArr }
-							fieKeyStr='group'
+							entIteArr={ groEntFun( exiGroArr, groFilStr, staAppObj.pickers, setGroFilStr ) } // What: Entry Item Array. Why: Every group in use gets a pill with its count. How: This builds them with the shared groEntFun, writing a pressed one into groFilStr.
 							labTexStr='Group'
 							selFilStr={ groFilStr }
 
 							ariLabStr='Filter pickers by group'
 
 							onAllFilFun={ () => cleFilFun( setGroFilStr ) }
-							onSelFilFun={ setGroFilStr } // What: On Select Filter Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes the pressed group into groFilStr.
 						/> // What: Picker-Filter Rail Component. Why: The Group label and its own pill rail filter the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
 
 
@@ -660,16 +642,13 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='typFilDiv'
 
 							allPicArr={ staAppObj.pickers }
-							entNamFun={ ( curModStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr } // What: Entry Name Function. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
-							entStrArr={ exiModArr }
-							fieKeyStr='mode'
+							entIteArr={ modEntFun( exiModArr, typFilStr, staAppObj.pickers, setTypFilStr ) } // What: Entry Item Array. Why: Every mode in use gets a pill with its count. How: This builds them with the shared modEntFun, writing a pressed one into typFilStr.
 							labTexStr='Type'
 							selFilStr={ typFilStr }
 
 							ariLabStr='Filter pickers by type'
 
 							onAllFilFun={ () => cleFilFun( setTypFilStr ) }
-							onSelFilFun={ setTypFilStr } // What: On Select Filter Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes the pressed mode into typFilStr.
 						/> // What: Picker-Filter Rail Component. Why: The Type label and its own pill rail filter the Show row by type. How: This renders the shared rail with an "All" pill and one pill per entry in exiModArr. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
