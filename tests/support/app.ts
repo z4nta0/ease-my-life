@@ -372,10 +372,11 @@ const fakPerFun = async ( curPagObj : Page, graBoo : boolean ) : Promise< void >
  * filDetFun = Fill Details Function
  *
  * @summary
- * Fills the new picker form's Details step the way a person does: it types
- * the name, picks the group, chooses "Truly Random", and presses "Next". The
- * group is the first existing one, or a new group typed into its own field
- * when a name is given. It expects the form open on the Details step.
+ * Opens the new picker form and fills its Details step the way a person does:
+ * it presses "Add New Picker", types the name, picks the group, chooses
+ * "Truly Random", and presses "Next". The group is the first existing one,
+ * or a new group typed into its own field when a name is given. It expects
+ * the Pickers tab open with the form closed.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -394,8 +395,10 @@ const fakPerFun = async ( curPagObj : Page, graBoo : boolean ) : Promise< void >
  *
 */
 
-const filDetFun = async ( curPagObj : Page, picNamStr : string, newGroStr? : string ) : Promise< void > => { // What: Fill Details Function. Why: Several suites fill the new picker form's first step. How: This fills the name, group, and mode and moves to the Items step.
+const filDetFun = async ( curPagObj : Page, picNamStr : string, newGroStr? : string ) : Promise< void > => { // What: Fill Details Function. Why: Several suites fill the new picker form's first step. How: This opens the form, fills the name, group, and mode, and moves to the Items step.
 
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
 
 	await curPagObj.locator( '#picNamInp' ).fill( picNamStr ); // What: Name Fill Call. Why: A picker needs a name. How: This types picNamStr.
 
@@ -466,9 +469,7 @@ const filDetFun = async ( curPagObj : Page, picNamStr : string, newGroStr? : str
 const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : string[], newGroStr? : string, befCreFun? : () => Promise< void > ) : Promise< void > => { // What: Create Picker Function. Why: Several suites build a picker through the real form. How: This fills each step of the form and creates the picker.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-
-	await filDetFun( curPagObj, picNamStr, newGroStr ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
+	await filDetFun( curPagObj, picNamStr, newGroStr ); // What: Details Fill Call. Why: Items come after the Details step. How: This opens the form, fills the name, group, and mode, and moves on.
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', iteNamArr ); // What: Item Add Call. Why: A new picker needs its items. How: This adds each in turn through the form's rows.
 

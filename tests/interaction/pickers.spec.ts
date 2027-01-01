@@ -6,7 +6,7 @@
 import { addIteFun } from '../support/app.ts';     // What: Add Items Function. Why: One flow adds an item to a built picker. How: This adds it through its own row.
 import { crePicFun } from '../support/app.ts';     // What: Create Picker Function. Why: The form flow builds a picker. How: This fills the form and creates the picker.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Flows assert on what they changed, such as the sent flash. How: This makes the assertions.
-import { filDetFun } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This fills the name, group, and mode and presses "Next".
+import { filDetFun } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This opens the form, fills the name, group, and mode, and presses "Next".
 import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picOneFun } from '../support/today.ts';   // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
 import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
@@ -222,9 +222,7 @@ test( 'a click on the chosen "Add New Conditional" pill keeps the typed name', a
 test( 'the empty pool note and "Add Item" fade back in once the new item card closes', async ( { page : curPagObj } ) => { // What: Empty Note Arrival Test. Why: The note returns after "Cancel" and should ease in rather than reappear at once. How: This opens the new picker form's items step, opens and cancels a new item, and checks that the note and "Add Item" play a fade, which the button doesn't on first showing.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: The pool sits in the new picker form. How: This opens the form.
-
-	await filDetFun( curPagObj, 'Empty Note Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
+	await filDetFun( curPagObj, 'Empty Note Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This opens the form, fills the name, group, and mode, and moves on.
 
 
 	const addButLoc = curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ); // What: Add Button Locator. Why: The button returns too. How: This finds it by its hook.

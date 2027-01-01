@@ -13,7 +13,7 @@ import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String.
 import { expect      } from '@playwright/test';      // What: Expect. Why: The checks assert what each result announces, and many also assert where focus lands. How: This asserts on what each check reads.
 import { fakInsFun   } from '../support/app.ts';     // What: Fake Install Function. Why: The install results need the browser's install offer faked. How: This fires the install event with an outcome.
 import { fakPerFun   } from '../support/app.ts';     // What: Fake Persistence Function. Why: The protect results need the browser's persistence request faked. How: This registers a fake that answers the request.
-import { filDetFun   } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This fills the name, group, and mode and presses "Next".
+import { filDetFun   } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This opens the form, fills the name, group, and mode, and presses "Next".
 import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { LIV_LOC_STR } from '../support/app.ts';     // What: Live Locator String. Why: Results are announced through the app's shared live region. How: This matches it.
 import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: A conditional check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
@@ -772,9 +772,7 @@ test( "a saved new item in the picker form's pool is announced through the share
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-
-	await filDetFun( curPagObj, 'Announced Form Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
+	await filDetFun( curPagObj, 'Announced Form Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This opens the form, fills the name, group, and mode, and moves on.
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Announced Form Item' ] ); // What: Item Add Call. Why: The saved item is what gets announced. How: This adds it through the form's row and presses its "Save".
 
@@ -817,9 +815,7 @@ test( "a deleted item in the picker form's pool is announced through the shared 
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-
-	await filDetFun( curPagObj, 'Announced Form Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This fills the name, group, and mode and moves on.
+	await filDetFun( curPagObj, 'Announced Form Picker' ); // What: Details Fill Call. Why: Items come after the Details step. How: This opens the form, fills the name, group, and mode, and moves on.
 
 	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Gone Item', 'Next Item', 'Last Item' ] ); // What: Items Add Call. Why: A delete is offered only above the two item floor. How: This adds each through the form's row and presses its "Save".
 
