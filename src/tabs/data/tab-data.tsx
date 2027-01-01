@@ -30,6 +30,7 @@ import { modDefFun    } from '../../state/new-item.ts';             // What: Mod
 import { modEntFun    } from '../../ui/filter-rail.tsx';            // What: Mode Entry Function. Why: The Type rail's mode entries are built by one shared helper rather than by this tab. How: This builds one entry per mode in use for the rail's entry list.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
 import { NEW_ITE_STR  } from '../../state/new-item.ts';             // What: New Item String. Why: A new item's default name is declared once. How: This is read wherever one is needed.
+import { nexCarFun    } from './next-card.ts';                      // What: Next Card Function. Why: Focus needs the card after the one going away. How: This returns its picker ID and element.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
 import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
@@ -610,11 +611,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus off the card, to the next card where it can take focus, again if the list remounts, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd in picker-card.tsx).
 
 
-		const secEleArr = [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ) ];                   // What: Section Element Array. Why: The next card is the one after the deleted picker's own card in the list. How: This lists the tab's cards in page order, the Conditionals and Reminders cards included.
-		const nexSecEle = secEleArr[ secEleArr.findIndex( ( secCurEle ) => secCurEle.dataset.pickerRowIdentifier === picIdeStr ) + 1 ]; // What: Next Section Element. Why: Focus should land on the card that takes the deleted one's place. How: This reads the card after the deleted picker's own, undefined for the last card.
-
-
-		const nexIdeStr = nexSecEle?.dataset.pickerRowIdentifier; // What: Next Identifier String. Why: A list the delete remounts holds a new element for the same card. How: This reads the next card's picker ID, absent for the Conditionals and Reminders cards.
+		const { nexIdeStr, nexSecEle } = nexCarFun( picIdeStr ); // What: Next Identifier String. Why: A remounted list holds a new element for the same card. How: This reads the next card's picker ID from nexCarFun. // What: Next Section Element. Why: Focus should land near where the card was. How: This reads the following card, undefined after the last one.
 
 		const delFocFun = firTarFun( // What: Delete Focus Lookup. Why: The "Delete" that holds focus goes with its card, and each control that could take focus may be absent or disabled. How: This tries the next card's header button, "Create Picker", then the chosen Show tab, looking each up afresh.
 

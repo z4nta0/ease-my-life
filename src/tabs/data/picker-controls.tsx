@@ -31,6 +31,7 @@ import { MON_ABB_ARR  } from '../../utils/date.ts';            // What: Month Ab
 import { MON_FUL_ARR  } from '../../utils/date.ts';            // What: Month Full Array. Why: The yearly cadence summary names its month in full. How: This is indexed by anchorMonth minus 1.
 import { MonSelCom    } from '../../ui/date-selects.tsx';      // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and abbreviated month names.
 import { motEasFun    } from '../../utils/motion.ts';          // What: Motion Easing Function. Why: Element.animate curves should match the stylesheet. How: This reads a --mot-*-eas token as a CSS easing string.
+import { nexCarFun    } from './next-card.ts';                 // What: Next Card Function. Why: Focus needs the card after the one going away. How: This returns its picker ID and element.
 import { norGroFun    } from '../../core/pickers.ts';          // What: Normalize Group Function. Why: A newly-typed picker group needs the same tidy-casing rule picker names already use. How: This is called when committing PicConCom's own "New Group" inline input.
 import { NthSelCom    } from '../../ui/date-selects.tsx';      // What: Nth Select Component. Why: The monthly and yearly nth-weekday rules offer the shared occurrence and weekday selects. How: This is rendered once in each of those modes, with this editor's select class.
 import { ordSufFun    } from '../../utils/date.ts';            // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
@@ -764,9 +765,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 		const carSelStr = `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ picDatObj.id }"]`; // What: Card Selector String. Why: The save can take this picker out of the chosen filters, card and all. How: This finds the picker's own card.
 
-		const secEleArr = [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ) ];                  // What: Section Element Array. Why: The next card is read before the save moves anything. How: This lists the tab's cards in page order.
-		const nexSecEle = secEleArr[ secEleArr.findIndex( ( secCurEle ) => secCurEle.dataset.pickerRowIdentifier === picDatObj.id ) + 1 ]; // What: Next Section Element. Why: Focus should land near where the card was. How: This reads the card after this one, undefined for the last card.
-		const nexIdeStr = nexSecEle?.dataset.pickerRowIdentifier;                                                                       // What: Next Identifier String. Why: A remounted list holds a new element for the same card. How: This reads the next card's picker ID.
+		const { nexIdeStr } = nexCarFun( picDatObj.id ); // What: Next Identifier String. Why: Focus should land near where the card was, and a remounted list holds a new element for it. How: This reads the next card's picker ID from nexCarFun.
 
 
 		cmtPicFun(); // What: Commit Picker Call. Why: "Save" keeps every change. How: This calls cmtPicFun.
