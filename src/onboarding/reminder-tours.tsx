@@ -562,6 +562,44 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 
 
 
+	// #region endStaFun
+
+	/**
+	 * endStaFun = End Status Function
+	 *
+	 * @summary
+	 * Records how this mini-tour ended in the sample's own checklist entry,
+	 * then calls onCloTouFun so tab-today.tsx unmounts the tour. It never
+	 * touches the sample task itself.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param staValStr - Status Value String: How the tour ended, 'skipped',
+	 *                    'finished', or 'cancelled'.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * endStaFun('cancelled') // => void
+	 * ```
+	 *
+	*/
+
+	const endStaFun = ( staValStr : CheStaTyp ) : void => { // What: End Status Function. Why: Every way of ending this tour records a status and closes the tour. How: This writes the checklist status, then calls onCloTouFun.
+
+
+		actStoObj.setCarFun( varCopObj.ideStr, { status : staValStr } ); // What: Checklist Status Update Call. Why: The launcher card on Today reads this to know whether to keep showing itself. How: This updates this varKeyStr's own sample task's checklist entry to staValStr.
+
+		onCloTouFun(); // What: On Close Call. Why: tab-today.tsx's own minTouObj must be cleared however this tour ends. How: This calls the onCloTouFun prop passed down from tab-today.tsx.
+
+
+	};
+
+	// #endregion endStaFun
+
+
+
 	// #region cloTouFun
 
 	/**
@@ -589,14 +627,12 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 	 *
 	*/
 
-	const cloTouFun = ( staValStr : CheStaTyp ) : void => { // What: Close Tour Function. Why: This ends the tour by clearing the shared bus's prefill and recording how it ended in the checklist. How: This clears the bus prefill, records staValStr in the checklist, and calls onCloTouFun, never touching the sample task itself.
+	const cloTouFun = ( staValStr : CheStaTyp ) : void => { // What: Close Tour Function. Why: This ends the tour by clearing the shared bus's prefill and recording how it ended in the checklist. How: This clears the bus prefill, then records staValStr and closes the tour through endStaFun.
 
 
 		emlTouObj.set( { prePayObj : null } ); // What: Prefill Clear Call. Why: A stale prefill left over from Step 1 must not leak into whatever the add-reminder form shows next. How: This clears the shared bus's own prePayObj field.
 
-		actStoObj.setCarFun( varCopObj.ideStr, { status : staValStr } ); // What: Checklist Status Update Call. Why: The launcher card on Today reads this to know whether to keep showing itself. How: This updates this varKeyStr's own sample task's checklist entry to staValStr.
-
-		onCloTouFun(); // What: On Close Call. Why: tab-today.tsx's own minTouObj must be cleared however this tour ends. How: This calls the onCloTouFun prop passed down from tab-today.tsx.
+		endStaFun( staValStr ); // What: End Status Call. Why: The checklist and the tour's unmounting follow how the tour ended. How: This records staValStr and closes the tour.
 
 
 	};
@@ -634,9 +670,7 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 				onSkiTouFun={ () => { // What: On Skip Tour Function. Why: This mirrors the launcher card's own X button, marking the card cancelled without touching the underlying sample reminder. How: This never sets the prefill at this point, so there is nothing to clear.
 
 
-					actStoObj.setCarFun( varCopObj.ideStr, { status : 'cancelled' } ); // What: Checklist Status Cancel Call. Why: Skipping the intro modal still needs the launcher card to stop showing itself. How: This updates this varKeyStr's own sample task's checklist entry to 'cancelled'.
-
-					onCloTouFun(); // What: On Close Call. Why: tab-today.tsx's own minTouObj must be cleared however this tour ends. How: This calls the onCloTouFun prop passed down from tab-today.tsx.
+					endStaFun( 'cancelled' ); // What: Cancel Status Call. Why: Skipping the intro modal still needs the launcher card to stop showing itself. How: This records 'cancelled' and closes the tour.
 
 
 				} }
