@@ -1851,7 +1851,8 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	THR_VAL_NUM : THR_VAL_NUM, // What: Threshold Value Number. Why: The full-charge ceiling is shared outside this file. How: This exports THR_VAL_NUM under its own matching name.
 	thrValFun   : thrValFun,   // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
 	visEntFun   : visEntFun,   // What: Visible Entry Function. Why: Today's counts and the streak skip a hidden picker's entries the same way. How: This exports visEntFun under its own matching name.
-	weiLabFun   : weiLabFun    // What: Weight Label Function. Why: The Stats tab and the Day Log word a weight the same way. How: This exports weiLabFun under its own matching name.
+	weiLabFun   : weiLabFun,   // What: Weight Label Function. Why: The Stats tab and the Day Log word a weight the same way. How: This exports weiLabFun under its own matching name.
+	weiPicFun   : weiPicFun    // What: Weighted Pick Function. Why: The history simulation draws items the same weighted way the engine does. How: This exports weiPicFun under its own matching name.
 
 
 };

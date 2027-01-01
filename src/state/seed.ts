@@ -7,7 +7,7 @@ import { CAD_NAM_OBJ } from '../core/cadence.ts';  // What: Cadence Namespace Ob
 import { dayAgoFun   } from '../utils/date.ts';    // What: Day Ago Function. Why: Each simulated day needs its own real date counted back from today. How: This is called with the simulated day's offset.
 import { HOL_NAM_OBJ } from '../core/holidays.ts'; // What: Holidays Namespace Object. Why: The clean state needs the canonical empty holidays shape. How: This is called (defStaFun) by buiCleFun below.
 import { isoDayFun   } from '../utils/date.ts';    // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
-import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The Ease Down history simulation starts each item at the shared full-charge ceiling when its picker has no threshold of its own. How: This calls PIC_NAM_OBJ.thrValFun, which falls back to the shared full-charge ceiling.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The history simulation draws its picks through the engine, and its Ease Down part starts each item at the shared full-charge ceiling when its picker has no threshold of its own. How: This calls PIC_NAM_OBJ.weiPicFun for each draw and PIC_NAM_OBJ.thrValFun, which falls back to the shared full-charge ceiling.
 import { TAS_NAM_OBJ } from '../core/tasks.ts';    // What: Tasks Namespace Object. Why: The clean state needs the reminders engine's own default options shape. How: This is called (defOptFun) by buiCleFun below.
 
 
@@ -305,59 +305,6 @@ const modLabFun = ( modKeyStr : string ) : string => ( MOD_DEF_OBJ[ modKeyStr ] 
 
 
 
-// #region picWeiFun
-
-/**
- * picWeiFun = Pick Weighted Function
- *
- * @summary
- * Picks one random item from a pool, weighted by each item's own
- * weight field (falling back to 1 for an item with no weight at all).
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param itePooArr - Item Pool Array: The pool of items to pick from.
- *
- * @returns The chosen item.
- *
- * @example
- * ```ts
- * picWeiFun(itePooArr) // => chosen item object
- * ```
- *
-*/
-
-function picWeiFun ( itePooArr : IteRcdTyp[] ) : IteRcdTyp {
-
-
-	const totWeiNum = itePooArr.reduce( ( sumWeiNum, curIteObj ) => sumWeiNum + ( curIteObj.weight || 1 ), 0 ); // What: Total Weight Number. Why: The random draw below needs the combined weight of the whole pool to scale against. How: This sums every item's own weight, defaulting a missing weight to 1.
-
-	let rmnWeiNum = Math.random() * totWeiNum; // What: Remaining Weight Number. Why: The loop below needs a running countdown to know which item the random draw landed on. How: This starts at a random point somewhere within the total weight.
-
-
-	for ( const curIteObj of itePooArr ) { // What: Weighted Draw Loop. Why: The pool's items must be walked in order, subtracting each one's weight, until the running countdown crosses zero. How: This iterates itePooArr, returning the first item whose own weight subtraction brings rmnWeiNum to zero or below.
-
-
-		rmnWeiNum -= ( curIteObj.weight || 1 ); // What: Remaining Weight Subtraction. Why: This item's own share of the total must be removed from the running countdown before checking whether it was the one drawn. How: This subtracts curIteObj's own weight (or 1, if missing) from rmnWeiNum.
-
-
-
-		if ( rmnWeiNum <= 0 ) return curIteObj; // What: Draw Hit Guard. Why: Once the countdown crosses zero, this is the item the weighted draw landed on. How: This returns curIteObj immediately once rmnWeiNum is zero or below.
-
-
-	}
-
-
-
-	return itePooArr[ itePooArr.length - 1 ]; // What: Fallback Last Item Return. Why: Floating-point rounding could in rare cases leave the loop above without ever triggering its own return. How: This returns the pool's own last item as a safe fallback.
-
-
-}
-
-// #endregion picWeiFun
-
-
-
 type EasStaTyp = Record< string, { activeItemId : string | null, charge : number } >; // What: Ease State Type. Why: The simulation ends with each Ease Down picker's live item and charge, which the sample data carries into the real state. How: This maps each picker ID to its active item ID (or null) and charge.
 
 // #region picLogFun
@@ -605,7 +552,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-			const curIteObj = picWeiFun( itePooArr ); // What: Current Item Object. Why: This is the item this simulated day's own pick actually lands on. How: This draws one item from itePooArr, weighted by each item's own weight.
+			const curIteObj = PIC_NAM_OBJ.weiPicFun( itePooArr, ( weiIteObj ) => weiIteObj.weight || 1 )!; // What: Current Item Object. Why: This is the item this simulated day's own pick actually lands on. How: This draws one item from itePooArr through weiPicFun, weighted by each item's own weight. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already skipped this picker, so the draw always lands on an item.
 
 
 			if ( itePooArr.length > 1 && Math.random() < 0.2 ) { // What: Reroll Simulation Guard. Why: The simulation gives each pick a 20% chance that the user rerolled once or twice before settling, so that history shows too. How: This only simulates a reroll when there is more than one eligible item and a 20% roll succeeds.
@@ -706,7 +653,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 			if ( !actIteObj ) { // What: New Active Item Guard. Why: This is the guard gating the whole block below: with no item currently active, one must be drawn and started at full charge. How: This checks actIteObj for falsiness before running the 2 statements below.
 
 
-				actIteObj = picWeiFun( itePooArr ); // What: New Active Item Assignment. Why: With no item currently active, a fresh one must be drawn from this picker's own pool. How: This assigns a weighted pick from itePooArr to actIteObj.
+				actIteObj = PIC_NAM_OBJ.weiPicFun( itePooArr, ( weiIteObj ) => weiIteObj.weight || 1 )!; // What: New Active Item Assignment. Why: With no item currently active, a fresh one must be drawn from this picker's own pool. How: This assigns a weighted pick from itePooArr to actIteObj. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already skipped the day, so the draw always lands on an item.
 
 				chrValNum = thrValNum; // What: Charge Value Full Reset. Why: A freshly-activated item must start at full charge, matching a real Ease Down pick. How: This sets chrValNum to thrValNum, resolved above.
 
