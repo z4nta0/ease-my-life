@@ -559,6 +559,8 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 
 
+	// #region New Group Close
+
 	const newPilLoc = picCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).last(); // What: New Pill Locator. Why: The dashed pill ends the group row. How: This finds the last pill.
 
 
@@ -568,12 +570,18 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 	await expect( newPilLoc ).toBeFocused(); // What: Pill Focus Assertion. Why: The input left the page, so focus returns to the pill that takes its place. How: This checks the pill holds it.
 
+	// #endregion New Group Close
 
+
+
+	// #region Controls Cancel
 
 	await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Cancel Press Call. Why: "Cancel" closes Controls. How: This presses Enter on it.
 
 	await expect( conTogLoc ).toBeFocused(); // What: Toggle Focus Assertion. Why: The footer left the page, so focus returns to the toggle that opened Controls. How: This checks the toggle holds it.
+
+	// #endregion Controls Cancel
 
 
 } );
@@ -2048,18 +2056,28 @@ test( "a header's page link and logo hand focus to the new tab", async ( { page 
 	const maiLoc = curPagObj.locator( '#main' ); // What: Main Locator. Why: Focus should land on the open tab's area. How: This finds the main area.
 
 
+
+	// #region Page Link Switch
+
 	await maiLoc.getByRole( 'button', { exact : true, name : 'Data page' } ).press( 'Enter' ); // What: Page Link Press Call. Why: A keyboard user follows the header's link. How: This presses Enter on "Data page".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ) ).toBeVisible(); // What: Data Tab Shown Assertion. Why: The focus check only means something once the tab has switched. How: This checks "Create Picker" shows.
 
 	await expect( maiLoc ).toBeFocused(); // What: Link Focus Assertion. Why: The link left the page with its tab. How: This checks the main area holds focus.
 
+	// #endregion Page Link Switch
+
+
+
+	// #region Logo Switch
 
 	await maiLoc.locator( '[data-element-name-hook~="braMarBut"]' ).press( 'Enter' ); // What: Logo Press Call. Why: A keyboard user goes home by the logo. How: This presses Enter on it.
 
 	await expect( curPagObj.locator( '[data-tab-today-active]' ) ).toHaveCount( 1 ); // What: Today Tab Shown Assertion. Why: The focus check only means something once the tab has switched. How: This checks the main area marks Today as open.
 
 	await expect( maiLoc ).toBeFocused(); // What: Logo Focus Assertion. Why: The logo left the page with its tab. How: This checks the main area holds focus.
+
+	// #endregion Logo Switch
 
 
 } );
