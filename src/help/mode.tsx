@@ -31,7 +31,6 @@ import { useLeaMouFun } from '../ui/leave-mount.ts';  // What: Use Leave Mount F
 
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: The overlay renders its page's catalog items plus the shared nav and rail handle items. How: This types those items and HocProTyp's catalog.
 import type { HelRecTyp } from './geometry.ts';     // What: Help Rect Type. Why: Every measured item is stored as one help rect. How: This types the rect map and resBoxFun's rect.
-import type { PadSidTyp } from './geometry.ts';     // What: Pad Sides Type. Why: resBoxFun resolves each side's pad. How: This types those four pads in its return.
 import type { ShaRadTyp } from './geometry.ts';     // What: Shape Radius Type. Why: resBoxFun resolves the corner radii. How: This types the radius pair in its return.
 
 // #endregion Imports
@@ -257,8 +256,8 @@ const RAI_HAN_OBJ : HelIteTyp = { // What: Rail Handle Object. Why: The side rai
  * resBoxFun = Resolve Box Function
  *
  * @summary
- * Resolves the corner radii and the four side paddings one measured
- * highlight is drawn with. A rect with no measured shape (a multi-element
+ * Resolves the corner radii and the padded box one measured highlight is
+ * drawn with. A rect with no measured shape (a multi-element
  * union) takes the app's default radius, and a side with no surviving pad
  * takes the flat pad margin, so the mask cutout and the rendered spot
  * always draw the same box.
@@ -267,33 +266,38 @@ const RAI_HAN_OBJ : HelIteTyp = { // What: Rail Handle Object. Why: The side rai
  *
  * @param curRecObj - Current Rect Object: The measured help rect to draw.
  *
- * @returns { padBotNum, padLefNum, padRigNum, padTopNum, radXcoNum, radYcoNum
+ * @returns { boxHeiNum, boxLefNum, boxTopNum, boxWidNum, radXcoNum, radYcoNum
  *          }, each in pixels.
  *
  * @example
  * ```ts
- * resBoxFun(curRecObj) // => { padBotNum : 8.304, ..., radYcoNum : 11 }
+ * resBoxFun(curRecObj) // => { boxHeiNum : 40.6, ..., radYcoNum : 11 }
  * ```
  *
 */
 
-const resBoxFun = ( curRecObj : HelRecTyp ) : PadSidTyp & ShaRadTyp => { // What: Resolve Box Function. Why: The mask cutout and the highlight spot must draw each target with the same radii and padding. How: This reads the rect's own shape and pads, falling back to the default radius and the flat pad margin.
+const resBoxFun = ( curRecObj : HelRecTyp ) : ShaRadTyp & { boxHeiNum : number, boxLefNum : number, boxTopNum : number, boxWidNum : number } => { // What: Resolve Box Function. Why: The mask cutout and the highlight spot must draw each target with the same radii and padding. How: This reads the rect's own shape and pads, falling back to the default radius and the flat pad margin.
 
 
 	const { radXcoNum, radYcoNum } = curRecObj.shaObj || defRadFun(); // What: Radius X-Coordinate Number. Why: A multi-element union with no single shape falls back to the app's own default radius. How: This reads curRecObj's own shape's horizontal radius, or the default's. // What: Radius Y-Coordinate Number. Why: The vertical radius follows the same fallback. How: This reads the shape's vertical radius, or the default's.
 
+	const padBotNum = curRecObj.padBotNum ?? defPadFun(); // What: Pad Bottom Number. Why: The box extends below the target by this pad. How: This reads curRecObj's own padBotNum, falling back to the flat default.
+	const padLefNum = curRecObj.padLefNum ?? defPadFun(); // What: Pad Left Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padLefNum, falling back to the flat default.
+	const padRigNum = curRecObj.padRigNum ?? defPadFun(); // What: Pad Right Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padRigNum, falling back to the flat default.
+	const padTopNum = curRecObj.padTopNum ?? defPadFun(); // What: Pad Top Number. Why: The box extends above the target by this pad. How: This reads curRecObj's own padTopNum, falling back to the flat default.
 
 
-	return { // What: Resolved Box Return. Why: The mask cutout and the highlight spot take their radii and pads from this one result. How: This returns the radii above and each side's own pad, falling back to the flat default.
+
+	return { // What: Resolved Box Return. Why: The mask cutout and the highlight spot take their radii and padded box from this one result. How: This returns the radii above and the target's box grown by each side's pad.
 
 
 		radXcoNum, // What: Radius X-Coordinate Number. Why: The cutout and spot round their horizontal corners by this. How: This is the shape's own value or the default.
 		radYcoNum, // What: Radius Y-Coordinate Number. Why: The cutout and spot round their vertical corners by this. How: This is the shape's own value or the default.
 
-		padBotNum : curRecObj.padBotNum ?? defPadFun(), // What: Pad Bottom Number. Why: The cutout and spot extend below the target by this pad. How: This reads curRecObj's own padBotNum, falling back to the flat default.
-		padLefNum : curRecObj.padLefNum ?? defPadFun(), // What: Pad Left Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padLefNum, falling back to the flat default.
-		padRigNum : curRecObj.padRigNum ?? defPadFun(), // What: Pad Right Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padRigNum, falling back to the flat default.
-		padTopNum : curRecObj.padTopNum ?? defPadFun()  // What: Pad Top Number. Why: The cutout and spot extend above the target by this pad. How: This reads curRecObj's own padTopNum, falling back to the flat default.
+		boxHeiNum : curRecObj.height + padTopNum + padBotNum, // What: Box Height Number. Why: The box spans the target plus its top and bottom pads. How: This adds both onto curRecObj's own height.
+		boxLefNum : curRecObj.left - padLefNum,               // What: Box Left Number. Why: The box starts left of the target by its left pad. How: This subtracts padLefNum from curRecObj's own left.
+		boxTopNum : curRecObj.top - padTopNum,                // What: Box Top Number. Why: The box starts above the target by its top pad. How: This subtracts padTopNum from curRecObj's own top.
+		boxWidNum : curRecObj.width + padLefNum + padRigNum   // What: Box Width Number. Why: The box spans the target plus its left and right pads. How: This adds both onto curRecObj's own width.
 
 
 	};
@@ -432,6 +436,11 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
+			const padHorNum = curIteObj.padXcoNum ?? defPadFun(); // What: Pad Horizontal Number. Why: Both branches below pad this item by its own horizontal override. How: This reads curIteObj's own padXcoNum override, or the flat default.
+			const padVerNum = curIteObj.padYcoNum ?? defPadFun(); // What: Pad Vertical Number. Why: Both branches below pad this item by its own vertical override. How: This reads curIteObj's own padYcoNum override, or the flat default.
+
+
+
 			if ( curIteObj.mulBoo ) { // What: Per Element Branch. Why: Some items (every group's own "Log" button, say) need one badge per matched element instead of unioning them into one. How: This gives each matched element its own synthesized sub-ID and its own independently-clipped rect.
 
 
@@ -479,7 +488,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 						? ( curTarEle.querySelector( curIteObj.labStr )?.textContent || curTarEle.querySelector< HTMLInputElement >( curIteObj.labStr )?.value ) // What: Live Label Read. Why: A row's own name is its text, or an input's value while it is being edited. How: This queries labStr inside curTarEle and reads either.
 						: undefined; // What: No Label Fallback. Why: An item without labStr has no per-row name. How: This leaves the label undefined.
 
-					const padSurObj = claPadFun( tarRecObj, curIteObj.padXcoNum ?? defPadFun(), curIteObj.padYcoNum ?? defPadFun(), chrIteArr, [ curTarEle ] ); // What: Pad Surviving Object. Why: This element's own surviving per-side padding must be computed the same way as the ordinary single-union case below. How: This calls claPadFun with curIteObj's own padXcoNum/padYcoNum override, or the flat default.
+					const padSurObj = claPadFun( tarRecObj, padHorNum, padVerNum, chrIteArr, [ curTarEle ] ); // What: Pad Surviving Object. Why: This element's own surviving per-side padding must be computed the same way as the ordinary single-union case below. How: This calls claPadFun with padHorNum and padVerNum, resolved above.
 
 
 					nexMapObj[ `${ curIteObj.ideStr }::${ curIndNum }` ] = { // What: Sub Identifier Map Write. Why: Each mulBoo instance is stored under its own synthesized sub-ID, all sharing the parent item's own titStr/bodEle when opened. How: This writes the merged rect/shape/pad/label into nexMapObj.
@@ -547,9 +556,6 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 			// #region Highlight Sizing
-
-			const padHorNum = curIteObj.padXcoNum ?? defPadFun(); // What: Pad Horizontal Number. Why: The shape function branch below needs this item's own resolved horizontal pad, not just the flat default. How: This reads curIteObj's own padXcoNum override, or the flat default.
-			const padVerNum = curIteObj.padYcoNum ?? defPadFun(); // What: Pad Vertical Number. Why: The shape function branch below needs this item's own resolved vertical pad, not just the flat default. How: This reads curIteObj's own padYcoNum override, or the flat default.
 
 			const shaRadObj = typeof curIteObj.shaStr === 'function' // What: Shape Radius Object. Why: A multi-element union like the nav bar has no single source element's own border-radius to read, so its own shape function (passed the box's own padded dimensions) computes a radius directly instead. How: This calls curIteObj.shaStr when it is a function; otherwise a single-element union still reads a real border-radius via shaRadFun, and anything wider falls back to no shape at all.
 				? curIteObj.shaStr( tarRecObj.width + padHorNum * 2, tarRecObj.height + padVerNum * 2 )                                // What: Shape Function Call. Why: A multi-element union computes its own radius from the padded box size. How: This calls curIteObj.shaStr with the padded width and height.
@@ -999,7 +1005,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 					{ recEntArr.map( ( [ curIdeStr, curRecObj ] ) => { // What: Mask Cutout Map. Why: Every currently-highlighted target needs its own black cutout rect, shaped and padded to match how it is actually rendered on top. How: This maps recEntArr, reading each rect's own shape/pad fields.
 
 
-						const { padBotNum, padLefNum, padRigNum, padTopNum, radXcoNum, radYcoNum } = resBoxFun( curRecObj ); // What: Pad Bottom Number. Why: The cutout is drawn with the target's own radii and pads. How: This reads the bottom pad from resBoxFun. // What: Pad Left Number. Why: The cutout grows by the left pad. How: This reads it from resBoxFun. // What: Pad Right Number. Why: The cutout grows by the right pad. How: This reads it from resBoxFun. // What: Pad Top Number. Why: The cutout grows by the top pad. How: This reads it from resBoxFun. // What: Radius X-Coordinate Number. Why: The cutout's corners follow the target's horizontal radius. How: This reads it from resBoxFun. // What: Radius Y-Coordinate Number. Why: The cutout's corners follow the target's vertical radius. How: This reads it from resBoxFun.
+						const { boxHeiNum, boxLefNum, boxTopNum, boxWidNum, radXcoNum, radYcoNum } = resBoxFun( curRecObj ); // What: Box Height Number. Why: The cutout is drawn over the target's padded box. How: This reads its height from resBoxFun. // What: Box Left Number. Why: The cutout starts at the box's left edge. How: This reads it from resBoxFun. // What: Box Top Number. Why: The cutout starts at the box's top edge. How: This reads it from resBoxFun. // What: Box Width Number. Why: The cutout spans the box's width. How: This reads it from resBoxFun. // What: Radius X-Coordinate Number. Why: The cutout's corners follow the target's horizontal radius. How: This reads it from resBoxFun. // What: Radius Y-Coordinate Number. Why: The cutout's corners follow the target's vertical radius. How: This reads it from resBoxFun.
 
 
 
@@ -1010,12 +1016,12 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 								key={ curIdeStr }
 
 								fill='#000'
-								height={ curRecObj.height + padTopNum + padBotNum }
+								height={ boxHeiNum }
 								rx={ radXcoNum }
 								ry={ radYcoNum }
-								width={ curRecObj.width + padLefNum + padRigNum }
-								x={ curRecObj.left - padLefNum }
-								y={ curRecObj.top - padTopNum }
+								width={ boxWidNum }
+								x={ boxLefNum }
+								y={ boxTopNum }
 							/> // What: Mask Cutout Rect Element. Why: Every currently-highlighted target needs its own black cutout, shaped and padded to match how it is actually rendered on top. How: This is punched at curRecObj's own padded position/size, using radXcoNum/radYcoNum from its own shape (or the default).
 
 
@@ -1060,16 +1066,16 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			{ recEntArr.map( ( [ curIdeStr, curRecObj ] ) => { // What: Highlight Spot Map. Why: Alongside the mask's own dim-layer cutout, each target also gets a rendered help spot div, e.g. for its own visible border styling. How: This maps recEntArr the same way the mask cutouts above do.
 
 
-				const { padBotNum, padLefNum, padRigNum, padTopNum, radXcoNum, radYcoNum } = resBoxFun( curRecObj ); // What: Pad Bottom Number. Why: The spot must draw the same box as its mask cutout. How: This reads the bottom pad from resBoxFun. // What: Pad Left Number. Why: The spot grows by the same left pad. How: This reads it from resBoxFun. // What: Pad Right Number. Why: The spot grows by the same right pad. How: This reads it from resBoxFun. // What: Pad Top Number. Why: The spot grows by the same top pad. How: This reads it from resBoxFun. // What: Radius X-Coordinate Number. Why: The spot's corners match the cutout's horizontal radius. How: This reads it from resBoxFun. // What: Radius Y-Coordinate Number. Why: The spot's corners match the cutout's vertical radius. How: This reads it from resBoxFun.
+				const { boxHeiNum, boxLefNum, boxTopNum, boxWidNum, radXcoNum, radYcoNum } = resBoxFun( curRecObj ); // What: Box Height Number. Why: The spot must draw the same box as its mask cutout. How: This reads its height from resBoxFun. // What: Box Left Number. Why: The spot starts at the same left edge. How: This reads it from resBoxFun. // What: Box Top Number. Why: The spot starts at the same top edge. How: This reads it from resBoxFun. // What: Box Width Number. Why: The spot spans the same width. How: This reads it from resBoxFun. // What: Radius X-Coordinate Number. Why: The spot's corners match the cutout's horizontal radius. How: This reads it from resBoxFun. // What: Radius Y-Coordinate Number. Why: The spot's corners match the cutout's vertical radius. How: This reads it from resBoxFun.
 
 				const spoStyObj = { // What: Spot Style Object. Why: The rendered highlight spot needs its own absolute position/size plus a border-radius matching radXcoNum/radYcoNum exactly. How: This is applied directly as this div's own inline style below.
 
 
-					borderRadius : `${ radXcoNum }px / ${ radYcoNum }px`,    // What: Spot Border Radius. Why: The rendered spot's own rounding must exactly match the mask cutout's own radXcoNum/radYcoNum, or the two would visibly mismatch. How: This builds the 2-value CSS border-radius shorthand from radXcoNum/radYcoNum.
-					height       : curRecObj.height + padTopNum + padBotNum, // What: Spot Height. Why: The rendered spot must span the padded target's own full height, matching the mask cutout above. How: This adds padTopNum and padBotNum onto curRecObj's own height.
-					left         : curRecObj.left - padLefNum,               // What: Left Position. Why: The rendered spot must sit at the padded target's own left edge, matching the mask cutout above. How: This subtracts padLefNum from curRecObj's own left.
-					top          : curRecObj.top - padTopNum,                // What: Top Position. Why: The rendered spot must sit at the padded target's own top edge, matching the mask cutout above. How: This subtracts padTopNum from curRecObj's own top.
-					width        : curRecObj.width + padLefNum + padRigNum   // What: Spot Width. Why: The rendered spot must span the padded target's own full width, matching the mask cutout above. How: This adds padLefNum and padRigNum onto curRecObj's own width.
+					borderRadius : `${ radXcoNum }px / ${ radYcoNum }px`, // What: Spot Border Radius. Why: The rendered spot's own rounding must exactly match the mask cutout's own radXcoNum/radYcoNum, or the two would visibly mismatch. How: This builds the 2-value CSS border-radius shorthand from radXcoNum/radYcoNum.
+					height       : boxHeiNum,                             // What: Spot Height. Why: The rendered spot must span the padded box's height, matching the mask cutout above. How: This is resBoxFun's own height.
+					left         : boxLefNum,                             // What: Left Position. Why: The rendered spot must sit at the padded box's left edge, matching the mask cutout above. How: This is resBoxFun's own left.
+					top          : boxTopNum,                             // What: Top Position. Why: The rendered spot must sit at the padded box's top edge, matching the mask cutout above. How: This is resBoxFun's own top.
+					width        : boxWidNum                              // What: Spot Width. Why: The rendered spot must span the padded box's width, matching the mask cutout above. How: This is resBoxFun's own width.
 
 
 				};
