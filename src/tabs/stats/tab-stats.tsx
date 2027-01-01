@@ -98,6 +98,7 @@ const PER_DAY_OBJ : Record< string, number > = { monthly : 30, weekly : 7, yearl
 
 
 
+const RAN_SIZ_NUM = 5;  // What: Ranking Size Number. Why: Each item ranking list shows only its few leading rows. How: The top and rare rankings are sliced to this many.
 const REM_SIZ_NUM = 10; // What: Reminder Size Number. Why: The Reminders breakdown card pages its list 10 rows at a time. How: This is passed straight through to PagNavCom as its own pagSizNum.
 
 
@@ -213,6 +214,10 @@ const STA_RAN_ARR = [ // What: Stat Range Array. Why: This defines the fixed set
 ];
 
 // #endregion STA_RAN_ARR
+
+
+
+const SUM_SIZ_NUM = 8; // What: Summary Size Number. Why: Each summary card shows only its first few rows. How: The conditional and reminder summaries are sliced to this many.
 
 
 
@@ -2501,7 +2506,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const topPicArr = React.useMemo( () => ( // What: Top Pick Array Memo. Why: The "Most picked" card needs the 5 highest-count items, in descending order. How: This filters out zero-count entries, sorts descending by count, and takes the first 5.
 
 
-		[ ...picCouMap.values() ].filter( ( iteEntObj ) => iteEntObj.couNum > 0 ).sort( ( iteOneObj, iteTwoObj ) => iteTwoObj.couNum - iteOneObj.couNum ).slice( 0, 5 ) // What: Top Five Chain. Why: Only picked items belong in the ranking, highest first. How: This drops zero-count entries, sorts descending by couNum, and keeps the first 5.
+		[ ...picCouMap.values() ].filter( ( iteEntObj ) => iteEntObj.couNum > 0 ).sort( ( iteOneObj, iteTwoObj ) => iteTwoObj.couNum - iteOneObj.couNum ).slice( 0, RAN_SIZ_NUM ) // What: Top Five Chain. Why: Only picked items belong in the ranking, highest first. How: This drops zero-count entries, sorts descending by couNum, and keeps the first RAN_SIZ_NUM.
 
 
 	), [ picCouMap ] ); // What: Memo Dependency Array. Why: This top-5 list only ever needs resorting when the underlying count map changes. How: picCouMap is the sole source the filter/sort above reads from.
@@ -2539,7 +2544,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 			} ) )
 			.sort( ( iteOneObj, iteTwoObj ) => iteOneObj.couNum - iteTwoObj.couNum || iteOneObj.namStr.localeCompare( iteTwoObj.namStr ) ) // What: Rare Sort. Why: The coldest (least-picked) items should list first, tied items breaking alphabetically for a stable order. How: This sorts ascending by count, falling back to a name comparison.
-			.slice( 0, 5 ); // What: Rare Slice. Why: Only the 5 coldest items are shown. How: This takes the first 5 entries of the sorted array.
+			.slice( 0, RAN_SIZ_NUM ); // What: Rare Slice. Why: Only the coldest few items are shown. How: This takes the first RAN_SIZ_NUM entries of the sorted array.
 
 
 	}, [ staAppObj.items, scoValStr, picCouMap, hidPicSet ] ); // What: Memo Dependency Array. Why: This ranking only ever needs recomputing when the live item list, the active scope, the pick counts, or the hidden-picker set changes. How: Each dependency feeds one part of the filter/map/sort above.
@@ -3881,7 +3886,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<ul className={ cssModObj.sumLisUno }>{ /* What: Summary List Unordered Element. Why: This is the actual summary list, capped to the first 8 conditionals. How: This maps the first 8 entries of conStaArr to one list item per conditional. */ }
 
 
-									{ conStaArr.slice( 0, 8 ).map( ( conRowObj ) => ( // What: Conditional Summary Row Render. Why: Every summarized conditional needs its own compact row showing its name, tags, mode, and fraction/rate. How: This maps up to 8 conStaArr entries to one list item per conditional.
+									{ conStaArr.slice( 0, SUM_SIZ_NUM ).map( ( conRowObj ) => ( // What: Conditional Summary Row Render. Why: Every summarized conditional needs its own compact row showing its name, tags, mode, and fraction/rate. How: This maps up to SUM_SIZ_NUM conStaArr entries to one list item per conditional.
 
 
 										<li
@@ -4101,7 +4106,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<ul className={ cssModObj.remLogUno }>{ /* What: Reminder Log Unordered Element. Why: This is the actual summary list, capped to the first 8 completions. How: This maps the first 8 entries of remLogArr to one list item per completion. */ }
 
 
-									{ remLogArr.slice( 0, 8 ).map( ( remRowObj ) => ( // What: Reminder Summary Row Render. Why: Every summarized completion needs its own compact row showing its name, type, and dated completion label. How: This maps up to 8 remLogArr entries to one list item per row.
+									{ remLogArr.slice( 0, SUM_SIZ_NUM ).map( ( remRowObj ) => ( // What: Reminder Summary Row Render. Why: Every summarized completion needs its own compact row showing its name, type, and dated completion label. How: This maps up to SUM_SIZ_NUM remLogArr entries to one list item per row.
 
 
 										<LogIteCom
