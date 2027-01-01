@@ -55,6 +55,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The driver ste
 
 // #region Constants
 
+const BAC_POS_OBJ = { x : 4, y : 4 };                                                                                        // What: Backdrop Position Object. Why: Backdrop taps and drags need a spot outside every intro card. How: This is the scrim's top left corner.
 const CLI_SEL_STR = 'button, [role="button"], a[href], summary';                                                             // What: Clickable Selector String. Why: A click step's target is one of the page's clickable elements. How: This matches each kind.
 const COA_CAR_STR = '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])';                                       // What: Coach Card String. Why: A hidden measuring copy shares the hook. How: This selects the visible card.
 const FEA_BUT_STR = '[data-element-name-hook~="appFeaSec"] [data-element-name-hook~="carCheBut"][aria-label^="Start the "]'; // What: Feature Button String. Why: Each unplayed App Features card offers Start. How: This selects those buttons.
@@ -102,6 +103,46 @@ const begModFun = async ( curPagObj : Page ) : Promise< void > => { // What: Beg
 };
 
 // #endregion begModFun
+
+
+
+// #region canCheFun
+
+/**
+ * canCheFun = Cancel Check Function
+ *
+ * @summary
+ * Checks that a declined tutorial's intro modal has closed, then waits until
+ * the saved checklist holds a given number of cancelled entries.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page that showed the modal.
+ * @param canCouNum - Cancel Count Number: How many entries must be
+ *                    cancelled.
+ * @param waiLabStr - Wait Label String: Names the wait in a failure.
+ *
+ * @returns A promise that settles once the entries are saved, with no value.
+ *
+ * @example
+ * ```ts
+ * await canCheFun(curPagObj, 1, 'tap cancelled the tutorial')
+ * // => Promise<void>
+ * ```
+ *
+*/
+
+const canCheFun = async ( curPagObj : Page, canCouNum : number, waiLabStr : string ) : Promise< void > => { // What: Cancel Check Function. Why: A backdrop tap and Escape must each record what the skip button does. How: This checks the modal is gone and waits for the saved count.
+
+
+	await expect( curPagObj.locator( INT_MOD_STR ) ).toHaveCount( 0 ); // What: Closed Assertion. Why: The press closes the card. How: This expects it gone.
+
+	await waiStaFun( curPagObj, ( staAppObj ) => Object.values( staAppObj.onboarding.checklist ).filter( ( cheEntObj ) => cheEntObj.status === 'cancelled' ).length === canCouNum, waiLabStr ); // What: Cancel Saved Wait. Why: The decline must reach storage. How: This waits for the count of cancelled entries.
+
+
+};
+
+// #endregion canCheFun
 
 
 
@@ -368,6 +409,45 @@ const modStaFun = async ( curPagObj : Page, actNamStr : string ) : Promise< void
 
 
 
+// #region opeEmpFun
+
+/**
+ * opeEmpFun = Open Empty Function
+ *
+ * @summary
+ * Opens the app as an empty install on the suites' fixed day: sizes the page
+ * to a width, installs the fake clock, and loads the app.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the app in.
+ * @param vieWidNum - Viewport Width Number: The width to size the page to.
+ *
+ * @returns A promise that settles once the app has loaded, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeEmpFun(curPagObj, 375) // => Promise<void>
+ * ```
+ *
+*/
+
+const opeEmpFun = async ( curPagObj : Page, vieWidNum : number ) : Promise< void > => { // What: Open Empty Function. Why: Each test starts from an empty install. How: This sizes the page, installs the clock, and loads the app.
+
+
+	await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: Each test runs at one width. How: This sizes the page, phone-tall below tablet width.
+
+	await insClcFun( curPagObj, FIX_DAY_STR, 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
+
+	await curPagObj.goto( '/' ); // What: App Load Call. Why: An empty install shows the Welcome modal. How: This opens the app.
+
+
+};
+
+// #endregion opeEmpFun
+
+
+
 // #region runTouFun
 
 /**
@@ -505,6 +585,63 @@ const lauRunFun = async ( curPagObj : Page, butSelStr : string ) : Promise< void
 
 // #endregion lauRunFun
 
+
+
+// #region lauAllFun
+
+/**
+ * lauAllFun = Launcher All Function
+ *
+ * @summary
+ * Plays unplayed launcher cards matching a selector, one at a time, until none
+ * remain, and counts them. Throws once more than a given number have been
+ * played, since a card that stays unplayed after its tour would loop forever.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page showing the launchers.
+ * @param butSelStr - Button Selector String: Matches the unplayed
+ *                    launchers' Start buttons.
+ * @param maxCouNum - Maximum Count Number: The most launchers expected.
+ * @param endMesStr - Endless Message String: The error thrown past that
+ *                    number.
+ *
+ * @returns A promise that resolves with the number of launchers played.
+ *
+ * @example
+ * ```ts
+ * await lauAllFun(curPagObj, LAU_BUT_STR, 20, 'never ran out') // => 6
+ * ```
+ *
+*/
+
+const lauAllFun = async ( curPagObj : Page, butSelStr : string, maxCouNum : number, endMesStr : string ) : Promise< number > => { // What: Launcher All Function. Why: The checklist and App Features cards are each run through the same way. How: This plays the next unplayed card until none remain.
+
+
+	let runCouNum = 0; // What: Run Count Number. Why: The caller checks a record for every card played. How: This counts the cards played.
+
+
+	while ( await curPagObj.locator( butSelStr ).count() ) { // What: Launcher Loop. Why: Every matching card runs its tour. How: This plays the next unplayed one until none remain.
+
+
+		if ( ++runCouNum > maxCouNum ) throw new Error( endMesStr ); // What: Endless Guard. Why: A card that stays unplayed after its tour would loop forever. How: This throws past the limit.
+
+
+
+		await lauRunFun( curPagObj, butSelStr ); // What: Launcher Run Call. Why: Each card's tour must finish. How: This plays it.
+
+
+	}
+
+
+
+	return runCouNum; // What: Run Count Return. Why: The caller compares it with the saved records. How: This returns the count.
+
+
+};
+
+// #endregion lauAllFun
+
 // #endregion Helpers
 
 
@@ -521,15 +658,7 @@ for ( const vieWidNum of SCA_WID_ARR ) test( `the whole onboarding at ${ vieWidN
 
 
 
-	// #region Page Setup
-
-	await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: Each test runs at one width. How: This sizes the page, phone-tall below tablet width.
-
-	await insClcFun( curPagObj, FIX_DAY_STR, 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
-
-	await curPagObj.goto( '/' ); // What: App Load Call. Why: An empty install shows the Welcome modal. How: This opens the app.
-
-	// #endregion Page Setup
+	await opeEmpFun( curPagObj, vieWidNum ); // What: Empty Open Call. Why: The onboarding starts from an empty install. How: This opens the app at the test's width.
 
 
 
@@ -542,22 +671,7 @@ for ( const vieWidNum of SCA_WID_ARR ) test( `the whole onboarding at ${ vieWidN
 	await curPagObj.locator( LAU_BUT_STR ).first().waitFor( { state : 'attached', timeout : 15000 } ); // What: Launchers Wait. Why: The Welcome tour's end puts the checklist's launchers on Today. How: This waits for the first to be rendered, since a card can still be collapsed or entering while it lands.
 
 
-
-	let lauCouNum = 0; // What: Launcher Count Number. Why: Every launcher must leave a finished checklist entry. How: This counts the launchers played.
-
-
-	while ( await curPagObj.locator( LAU_BUT_STR ).count() ) { // What: Launcher Loop. Why: Every checklist launcher runs its tour. How: This plays the next unplayed launcher until none remain.
-
-
-		if ( ++lauCouNum > 20 ) throw new Error( 'the checklist launchers never ran out' ); // What: Endless Guard. Why: A launcher that stays unplayed after its tour would loop forever. How: This throws past 20.
-
-
-
-		await lauRunFun( curPagObj, LAU_BUT_STR ); // What: Launcher Run Call. Why: Each launcher's tour must finish. How: This plays it.
-
-
-	}
-
+	const lauCouNum = await lauAllFun( curPagObj, LAU_BUT_STR, 20, 'the checklist launchers never ran out' ); // What: Launcher Count Number. Why: Every launcher must leave a finished checklist entry. How: This plays them all and counts them.
 
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Generate your list' } ).click(); // What: Generate Click Call. Why: The Generate card closes the checklist once every launcher has run. How: This clicks it.
@@ -575,24 +689,7 @@ for ( const vieWidNum of SCA_WID_ARR ) test( `the whole onboarding at ${ vieWidN
 	await curPagObj.locator( FEA_BUT_STR ).first().waitFor( { state : 'attached', timeout : 15000 } ); // What: Features Wait. Why: The App Features cards follow the tip. How: This waits for the first to be rendered, since a card can still be collapsed or entering while it lands.
 
 
-
-	let feaCouNum = 0; // What: Feature Count Number. Why: Every App Features card must leave a finished record. How: This counts the cards played.
-
-
-	while ( await curPagObj.locator( FEA_BUT_STR ).count() ) { // What: Feature Loop. Why: Every App Features card runs its tour. How: This plays the next unplayed card until none remain.
-
-
-		if ( ++feaCouNum > 12 ) throw new Error( 'the App Features cards never ran out' ); // What: Endless Guard. Why: A card that stays unplayed after its tour would loop forever. How: This throws past 12.
-
-
-
-		await lauRunFun( curPagObj, FEA_BUT_STR ); // What: Feature Run Call. Why: Each feature's tour must finish. How: This plays it.
-
-
-	}
-
-
-
+	const feaCouNum = await lauAllFun( curPagObj, FEA_BUT_STR, 12, 'the App Features cards never ran out' ); // What: Feature Count Number. Why: Every App Features card must leave a finished record. How: This plays them all and counts them.
 	const onbStaObj = ( await waiStaFun( curPagObj, ( staAppObj ) => Object.keys( staAppObj.onboarding.appFeatures ).length === feaCouNum && !staAppObj.onboarding.activeTour, 'every App Features tour saved' ) ).onboarding; // What: Onboarding State Object. Why: Each tour's outcome is saved a moment after it ends. How: This waits until every feature has a record and no tour is active.
 
 
@@ -637,11 +734,8 @@ test( 'an intro modal closes on Escape and a backdrop tap, but the welcome one d
 
 	// #region Page Setup
 
-	await sizPagFun( curPagObj, SCA_WID_ARR[ 0 ] ); // What: Page Size Call. Why: The backdrop beside the card is narrowest on a phone. How: This sizes the page to the first scan width.
+	await opeEmpFun( curPagObj, SCA_WID_ARR[ 0 ] ); // What: Empty Open Call. Why: The backdrop beside the card is narrowest on a phone. How: This opens the app at the first scan width.
 
-	await insClcFun( curPagObj, FIX_DAY_STR, 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
-
-	await curPagObj.goto( '/' ); // What: App Load Call. Why: An empty install shows the Welcome modal. How: This opens the app.
 
 	const intModLoc = curPagObj.locator( INT_MOD_STR ); // What: Intro Modal Locator. Why: Each check reads the open modal. How: This finds it.
 
@@ -657,7 +751,7 @@ test( 'an intro modal closes on Escape and a backdrop tap, but the welcome one d
 
 	await modStaFun( curPagObj, 'Escape on the welcome card' ); // What: Welcome Escape Check. Why: The card must stay. How: This checks it.
 
-	await intModLoc.click( { position : { x : 4, y : 4 } } ); // What: Backdrop Click Call. Why: The welcome card must ignore a backdrop tap. How: This clicks the backdrop's corner.
+	await intModLoc.click( { position : BAC_POS_OBJ } ); // What: Backdrop Click Call. Why: The welcome card must ignore a backdrop tap. How: This clicks the backdrop's corner.
 
 	await modStaFun( curPagObj, 'a backdrop tap on the welcome card' ); // What: Welcome Tap Check. Why: The card must stay. How: This checks it.
 
@@ -687,17 +781,15 @@ test( 'an intro modal closes on Escape and a backdrop tap, but the welcome one d
 
 	await curPagObj.mouse.down(); // What: Drag Press Call. Why: The press lands on the card. How: This presses the button.
 
-	await curPagObj.mouse.move( 4, 4 ); // What: Drag End Move. Why: The release lands on the backdrop. How: This moves to its corner.
+	await curPagObj.mouse.move( BAC_POS_OBJ.x, BAC_POS_OBJ.y ); // What: Drag End Move. Why: The release lands on the backdrop. How: This moves to its corner.
 
 	await curPagObj.mouse.up(); // What: Drag Release Call. Why: A drag off the card isn't a tap on the backdrop. How: This releases there.
 
 	await modStaFun( curPagObj, 'a drag from the card to the backdrop' ); // What: Drag Check. Why: The card must stay. How: This checks it.
 
-	await intModLoc.click( { position : { x : 4, y : 4 } } ); // What: Backdrop Click Call. Why: A backdrop tap declines the tour. How: This clicks the backdrop's corner.
+	await intModLoc.click( { position : BAC_POS_OBJ } ); // What: Backdrop Click Call. Why: A backdrop tap declines the tour. How: This clicks the backdrop's corner.
 
-	await expect( intModLoc ).toHaveCount( 0 ); // What: Tap Closed Assertion. Why: The tap closes the card. How: This expects it gone.
-
-	await waiStaFun( curPagObj, ( staAppObj ) => Object.values( staAppObj.onboarding.checklist ).filter( ( cheEntObj ) => cheEntObj.status === 'cancelled' ).length === 1, 'tap cancelled the tutorial' ); // What: Tap Saved Wait. Why: A backdrop tap records what the skip button does. How: This waits for one cancelled entry.
+	await canCheFun( curPagObj, 1, 'tap cancelled the tutorial' ); // What: Tap Cancel Check. Why: A backdrop tap records what the skip button does. How: This checks the card closed and one entry was saved.
 
 
 
@@ -707,9 +799,7 @@ test( 'an intro modal closes on Escape and a backdrop tap, but the welcome one d
 
 	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Skip Call. Why: Escape declines the tour. How: This presses it.
 
-	await expect( intModLoc ).toHaveCount( 0 ); // What: Escape Closed Assertion. Why: Escape closes the card. How: This expects it gone.
-
-	await waiStaFun( curPagObj, ( staAppObj ) => Object.values( staAppObj.onboarding.checklist ).filter( ( cheEntObj ) => cheEntObj.status === 'cancelled' ).length === 2, 'Escape cancelled the tutorial' ); // What: Escape Saved Wait. Why: Escape records what the skip button does. How: This waits for two cancelled entries.
+	await canCheFun( curPagObj, 2, 'Escape cancelled the tutorial' ); // What: Escape Cancel Check. Why: Escape records what the skip button does. How: This checks the card closed and a second entry was saved.
 
 	await expect( curPagObj.locator( 'body' ) ).not.toBeFocused(); // What: Focus Kept Assertion. Why: A skipped card hands focus on. How: This expects focus off the page body.
 

@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { addIteFun } from '../support/app.ts';     // What: Add Items Function. Why: One flow adds an item to a built picker. How: This adds it through its own row.
 import { crePicFun } from '../support/app.ts';     // What: Create Picker Function. Why: The form flow builds a picker. How: This fills the form and creates the picker.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Flows assert on what they changed, such as the sent flash. How: This makes the assertions.
 import { filDetFun } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This fills the name, group, and mode and presses "Next".
@@ -291,16 +292,12 @@ test( 'the form creates a new picker with items', async ( { page : curPagObj } )
 
 
 
-	// #region Picker Creation Check
-
 	const creStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => curPicObj.name === 'Form Picker' ), 'picker created' ); // What: Created State Object. Why: The picker must reach storage. How: This waits for it.
 	const newPicObj = creStaObj.pickers.find( ( curPicObj ) => curPicObj.name === 'Form Picker' )!;                                                                 // What: New Picker Object. Why: Its items and mode are checked. How: This looks it up. // What: Non-Null Note. Why: The wait above just found it. How: The ! tells TypeScript it exists.
 
 
 	expect( newPicObj.mode, 'mode saved' ).toBe( 'random' ); // What: Mode Assertion. Why: The chosen mode is saved. How: This checks it.
 	expect( creStaObj.items.filter( ( curIteObj ) => curIteObj.pickerId === newPicObj.id ).map( ( curIteObj ) => curIteObj.name ).sort(), 'items saved' ).toEqual( [ 'Form Item A', 'Form Item B' ] ); // What: Items Assertion. Why: Both items are saved with the picker. How: This compares their names.
-
-	// #endregion Picker Creation Check
 
 
 } );
@@ -331,11 +328,7 @@ test( "a row's delete control fades in as it swaps with its tip", async ( { page
 	await expect( swaConLoc.first() ).toHaveCSS( 'animation-name', /pooDelSwapFadeIn/ ); // What: Tip Fade Assertion. Why: The tip eases in. How: This checks its animation.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Add Click Call. Why: A third item brings "Delete" back. How: This opens a new row.
-
-	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Swap Item D' ); // What: Name Fill Call. Why: The new item needs a name. How: This types it.
-
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The third item joins the pool. How: This saves it.
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Swap Item D' ] ); // What: Item Add Call. Why: A third item brings "Delete" back. How: This adds it through a new row.
 
 
 	await expect( curPagObj.getByRole( 'button', { name : 'Delete Swap Item B' } ) ).toHaveCSS( 'animation-name', /pooDelSwapFadeIn/ ); // What: Button Fade Assertion. Why: The returning button eases in. How: This checks its animation.
