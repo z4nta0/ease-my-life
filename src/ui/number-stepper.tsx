@@ -69,10 +69,18 @@ type NscProTyp = { ariLabStr : string, maxValNum? : number, minValNum? : number,
 function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, value } : NscProTyp ) : React.JSX.Element {
 
 
+	// #region Focus Handoff
+
 	const fewButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Fewer Button Reference. Why: The "More days" button disables itself at the ceiling, so focus needs this other button to move to. How: This is attached to the "Fewer days" button below.
 	const morButRef = React.useRef< HTMLButtonElement | null >( null ); // What: More Button Reference. Why: The "Fewer days" button disables itself at the floor, so focus needs this other button to move to. How: This is attached to the "More days" button below.
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The other button only becomes usable after the render the press causes. How: This focuses the requested button once it is ready.
+
+	// #endregion Focus Handoff
+
+
+
+	// #region Typed Value
 
 	const [ texValStr, setTexValStr ] = React.useState( String( value ) ); // What: Text Value String And Setter. Why: The value must be typeable as free text, not just steppable, so a separate string buffer is needed alongside the real numeric value. How: This starts mirroring the initial value and is kept in sync by the effect below and overwritten locally while the user types.
 
@@ -99,6 +107,8 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 
 
 	};
+
+	// #endregion Typed Value
 
 
 

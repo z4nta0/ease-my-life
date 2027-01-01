@@ -436,8 +436,12 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
+			// #region Item Padding
+
 			const padHorNum = curIteObj.padXcoNum ?? defPadFun(); // What: Pad Horizontal Number. Why: Both branches below pad this item by its own horizontal override. How: This reads curIteObj's own padXcoNum override, or the flat default.
 			const padVerNum = curIteObj.padYcoNum ?? defPadFun(); // What: Pad Vertical Number. Why: Both branches below pad this item by its own vertical override. How: This reads curIteObj's own padYcoNum override, or the flat default.
+
+			// #endregion Item Padding
 
 
 
