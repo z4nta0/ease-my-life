@@ -88,8 +88,9 @@ const WEB_URL_STR = 'https://easemylife.app/.netlify/functions/polar-webhook'; /
 async function accNewFun ( verEmaBoo : boolean, staClaObj : object = {} ) : Promise< { emaStr : string, tokStr : string, uidStr : string } > {
 
 
-	const emaAdrStr = `pay-${ Date.now() }-${ Math.random().toString( 36 ).slice( 2 ) }@example.com`;                                                                                          // What: Email Address String. Why: Each case needs its own account. How: This builds a unique address.
-	const sigNewObj = await admPosFun( '/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake-api-key', { email : emaAdrStr, password : 'unused-password', returnSecureToken : true } ); // What: Sign New Object. Why: The account has to exist. How: This creates it.
+	const emaAdrStr = `pay-${ Date.now() }-${ Math.random().toString( 36 ).slice( 2 ) }@example.com`;                      // What: Email Address String. Why: Each case needs its own account. How: This builds a unique address.
+	const creBodObj = { email : emaAdrStr, password : 'unused-password', returnSecureToken : true };                       // What: Credentials Body Object. Why: The sign-up and the sign-in have to send the same values. How: Both calls post this one body. // What: Email Value. Why: The account is found by its address. How: This sends emaAdrStr. // What: Password Value. Why: The emulator's password accounts need one, and nothing reads it. How: This sends a fixed placeholder. // What: Return Secure Token Value. Why: The replies have to carry the account's token and ID. How: This asks for them.
+	const sigNewObj = await admPosFun( '/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake-api-key', creBodObj ); // What: Sign New Object. Why: The account has to exist. How: This creates it.
 
 
 	await admPosFun( `/identitytoolkit.googleapis.com/v1/projects/${ EMU_PRO_STR }/accounts:update`, { // What: Account Setup Call. Why: Cases need a chosen verification and starting claims. How: This sets both.
@@ -103,7 +104,7 @@ async function accNewFun ( verEmaBoo : boolean, staClaObj : object = {} ) : Prom
 	} );
 
 
-	const sigExiObj = await admPosFun( '/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=fake-api-key', { email : emaAdrStr, password : 'unused-password', returnSecureToken : true } ); // What: Sign Existing Object. Why: A fresh token carries the new verification. How: This signs in again.
+	const sigExiObj = await admPosFun( '/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=fake-api-key', creBodObj ); // What: Sign Existing Object. Why: A fresh token carries the new verification. How: This signs in again.
 
 
 
