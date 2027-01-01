@@ -467,17 +467,6 @@
 
 }
 
-.staIcoSvg { /* What: Stat Icon SVG. Why: Each headline card carries a small icon in its corner. How: This pins it to the top right in the warm color. */
-
-
-	color    : var( --acc-sec-col ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ) */
-	position : absolute;
-	right    : var( --spa-hor-bas ); /* Spacing Horizontal Base ~= 14.572px */
-	top      : var( --spa-ver-bas ); /* Spacing Vertical Base ~= 14.572px */
-
-
-}
-
 .staNumDiv { /* What: Stat Number Div. Why: The headline number is the card's point. How: This sets it large in tight tabular mono. */
 
 
@@ -500,6 +489,17 @@
 	letter-spacing : 0.03em;
 	margin-top     : var( --spa-ver-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px */
 	text-transform : uppercase;
+
+
+}
+
+.staIcoSvg { /* What: Stat Icon SVG. Why: Each headline card carries a small icon in its corner. How: This pins it to the top right in the warm color. */
+
+
+	color    : var( --acc-sec-col ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ) */
+	position : absolute;
+	right    : var( --spa-hor-bas ); /* Spacing Horizontal Base ~= 14.572px */
+	top      : var( --spa-ver-bas ); /* Spacing Vertical Base ~= 14.572px */
 
 
 }
