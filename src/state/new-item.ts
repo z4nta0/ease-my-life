@@ -95,7 +95,7 @@ function buiIteFun ( curPicObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >,
 		iniValNum = PIC_NAM_OBJ.thrValFun( curPicObj.threshold ); // What: Charged Value Set. Why: A new ease-down item starts fully charged, same as every other item in that mode. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 
 
-		const peeWeiArr = sibIteArr.map( ( curIteObj ) => curIteObj.weight ?? 1 ).filter( ( curWeiNum ) => curWeiNum > 0 ); // What: Peer Weight Array. Why: The average below must exclude the weight-0 active item, so a fresh streak's own zero can't drag the newcomer down. How: This maps sibIteArr to its own weights (defaulting 1), then drops any that are 0 or below.
+		const peeWeiArr = sibIteArr.map( ( curIteObj ) => curIteObj.weight ?? PIC_NAM_OBJ.DEF_WEI_NUM ).filter( ( curWeiNum ) => curWeiNum > 0 ); // What: Peer Weight Array. Why: The average below must exclude the weight-0 active item, so a fresh streak's own zero can't drag the newcomer down. How: This maps sibIteArr to its own weights (defaulting to DEF_WEI_NUM), then drops any that are 0 or below.
 
 
 		weiValNum = peeWeiArr.length // What: Fairness Weight Average. Why: A brand-new item should join the rotation at roughly its peers' own average standing, not always at 1. How: This averages peeWeiArr, rounds, and floors at 1, else falls back to 1 when there are no peers yet.

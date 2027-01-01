@@ -162,6 +162,34 @@ const namTakFun = ( conObjArr : ConRcdTyp[], namValStr : string, skiIdeStr? : st
 
 
 
+// #region staTrgFun
+
+/**
+ * staTrgFun = Start Triggered Function
+ *
+ * @summary
+ * Whether a brand new conditional starts triggered: only Ease Down does,
+ * since it starts charged.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modKeyStr - Mode Key String: The conditional's mode.
+ *
+ * @returns Whether it starts triggered.
+ *
+ * @example
+ * ```ts
+ * staTrgFun('ease-down') // => true
+ * ```
+ *
+*/
+
+const staTrgFun = ( modKeyStr : string | undefined ) : boolean => modKeyStr === 'ease-down'; // What: Start Triggered Function. Why: A new conditional's starting state depends on its mode in one way everywhere. How: This is true only for ease-down.
+
+// #endregion staTrgFun
+
+
+
 // #region Day Resolution
 
 // #region supGatFun
@@ -545,6 +573,7 @@ const CON_NAM_OBJ = { // What: Conditionals Namespace Object. Why: This is the s
 	modValFun   : modValFun,   // What: Mode Value Function. Why: Callers classify a conditional's own mode by this exact name. How: This exports modValFun under its own matching name.
 	namTakFun   : namTakFun,   // What: Name Taken Function. Why: Callers check that a conditional's name is free. How: This exports namTakFun under its own matching name.
 	resDayFun   : resDayFun,   // What: Resolve Day Function. Why: Callers roll or carry each conditional's triggered state for the day by this exact name. How: This exports resDayFun under its own matching name.
+	staTrgFun   : staTrgFun,   // What: Start Triggered Function. Why: Callers give a new conditional its starting state by this exact name. How: This exports staTrgFun under its own matching name.
 	supGatFun   : supGatFun    // What: Suppress Gate Function. Why: Callers decide whether a dependent picker's day-off card shows instead of a real pick by this exact name. How: This exports supGatFun under its own matching name.
 
 

@@ -7,7 +7,6 @@ import cssModObj from './day-log.module.css'; // What: CSS Module Object. Why: T
 import React     from 'react';                // What: React. Why: This is the UI library every component in this file is built on. How: This is used directly (React.useState, for one) throughout, instead of importing individual named hooks.
 
 
-import { CAD_NAM_OBJ  } from '../../core/cadence.ts';      // What: Cadence Namespace Object. Why: An ease-mode item's subline needs CAD_NAM_OBJ.uniWorFun to phrase its range in the picker's own cadence unit (days/weeks/months/years) instead of always "days". How: This is called once inside iteSubFun below.
 import { ColDisCom    } from '../../ui/collapse.tsx';      // What: Collapse Disclosure Component. Why: PicBloCom's own item table only needs to exist in the DOM while its block is actually expanded. How: This wraps that table, driven by PicBloCom's own open/closed state.
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The conditional rows and the picker suppression check read the conditionals engine's own helpers, such as the mode check, and the odds labels fall back to its shared default odds. How: This calls CON_NAM_OBJ helpers (modValFun, for one) and reads DEF_ODD_NUM.
 import { dayGapFun    } from '../../utils/date.ts';        // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
@@ -441,7 +440,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 			<React.Fragment>{ /* What: Dynamic Subline Fragment. Why: This item's own subline needs both a plain weight string and an optional boost span, without an extra wrapping DOM element. How: This renders the weight text, then booRouNum's own boost span when it isn't null. */ }
 
 
-				{ `weight ${ iteRcdObj.weight ?? 1 }` }{ /* What: Weight Text. Why: Every dynamic item still shows its own base weight first. How: This renders iteRcdObj's own weight, defaulting to 1 for an older item with none set. */ }
+				{ PIC_NAM_OBJ.weiLabFun( iteRcdObj.weight ) }{ /* What: Weight Text. Why: Every dynamic item still shows its own base weight first. How: This words it through weiLabFun, which counts an older item with none set as weight 1. */ }
 
 				{ booRouNum == null ? null : ( // What: Boost Span Visibility Check. Why: A boost is only ever known at generation time, not for a manually-added item with no snapshot. How: This renders the "(+N)" boost span, muted via data-boost-zero-active when booRouNum is exactly 0.
 
@@ -466,23 +465,19 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 
 
 
-	if ( picModStr === 'weighted' ) return `weight ${ iteRcdObj.weight ?? 1 }`; // What: Weighted Mode Return. Why: A weighted item's subline is just its own plain weight. How: This reads iteRcdObj's own weight, defaulting to 1 for an older item with none set.
+	if ( picModStr === 'weighted' ) return PIC_NAM_OBJ.weiLabFun( iteRcdObj.weight ); // What: Weighted Mode Return. Why: A weighted item's subline is just its own plain weight. How: This words it through weiLabFun, which counts an older item with none set as weight 1.
 
 
 
 	if ( PIC_NAM_OBJ.isaEasFun( picModStr ) ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range instead of a weight. How: This computes that range from iteRcdObj's own (or picRcdObj's own) ease-min/ease-max.
 
 
-		const easMinNum = iteRcdObj.easeMin ?? picRcdObj.easeMin ?? 1; // What: Ease Minimum Number. Why: The range below needs this item's own effective ease-min, falling back to its picker's own. How: This reads iteRcdObj's own easeMin, then picRcdObj's own, then 1.
-		const easMaxNum = iteRcdObj.easeMax ?? picRcdObj.easeMax ?? 1; // What: Ease Maximum Number. Why: The range below needs this item's own effective ease-max, falling back to its picker's own. How: This reads iteRcdObj's own easeMax, then picRcdObj's own, then 1.
-
+		const { easMaxNum, easMinNum } = PIC_NAM_OBJ.sufEasFun( iteRcdObj, picRcdObj ); // What: Ease Maximum Number. Why: The range below needs this item's own effective ease-max. How: This takes it from sufEasFun. // What: Ease Minimum Number. Why: The range below needs this item's own effective ease-min. How: This takes it from sufEasFun.
 		const { latDayNum, sooDayNum } = easRanFun( PIC_NAM_OBJ.THR_VAL_NUM, easMaxNum, easMinNum ); // What: Latest Day Number. Why: The range needs its latest day count. How: This takes it from easRanFun, using this item's own ease values. // What: Soonest Day Number. Why: The range needs its earliest day count. How: This takes it from easRanFun, using this item's own ease values.
 
-		const uniWorStr = ( picRcdObj.cadence && picRcdObj.cadence !== 'daily' ) ? CAD_NAM_OBJ.uniWorFun( picRcdObj.cadence, latDayNum ) : 'days'; // What: Unit Word String. Why: A non-daily cadence needs its own scaled unit word (e.g. "weeks") instead of always "days". How: This calls CAD_NAM_OBJ.uniWorFun for a real non-daily cadence, otherwise falls back to the literal word "days".
 
 
-
-		return `range ${ sooDayNum }–${ latDayNum } ${ uniWorStr }`; // What: Ease Range Return. Why: The caller needs the final range string back. How: This joins sooDayNum, latDayNum, and uniWorStr with an en dash between the two numbers.
+		return PIC_NAM_OBJ.ranLabFun( sooDayNum, latDayNum, picRcdObj ); // What: Ease Range Return. Why: The caller needs the final range string back. How: This words the two day counts through ranLabFun.
 
 
 	}
@@ -1983,7 +1978,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 									aftValNum={ iteRcdObj.value }
 									genValNum={ genIteObj[ iteRcdObj.id ] }
 									hasValBoo={ hasValBoo }
-									offValNum={ picRcdObj.mode === 'dynamic' ? ( iteRcdObj.weight ?? 1 ) : 0 } // What: Offset Value Number. Why: Dynamic value cells show effective weight, which is base weight plus boost. How: This passes the item's own weight under dynamic mode and 0 otherwise.
+									offValNum={ picRcdObj.mode === 'dynamic' ? ( iteRcdObj.weight ?? PIC_NAM_OBJ.DEF_WEI_NUM ) : 0 } // What: Offset Value Number. Why: Dynamic value cells show effective weight, which is base weight plus boost. How: This passes the item's own weight under dynamic mode and 0 otherwise.
 								/>{ /* What: Value Cells Component. Why: Every item shows its own at-generation/delta/after cells. How: This passes hasValBoo plus the raw generation/current values, offset by this item's own base weight under dynamic mode. */ }
 
 

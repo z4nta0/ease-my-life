@@ -654,7 +654,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 			if ( !( 'oddsPct' in nexConObj ) ) { // What: Odds-Percentage Migrate Guard. Why: Only a conditional still missing oddsPct needs its old weight-ratio odds converted. How: This derives oddsPct from nexConObj's own weight, clamped to the 10-90 range in steps of 10.
 
 
-				const weiValNum = nexConObj.weight ?? 1; // What: Weight Value Number. Why: The odds formula below needs this conditional's own old weight, defaulting to 1 when absent. How: This reads nexConObj.weight, defaulting via ??.
+				const weiValNum = nexConObj.weight ?? PIC_NAM_OBJ.DEF_WEI_NUM; // What: Weight Value Number. Why: The odds formula below needs this conditional's own old weight, defaulting to the default weight when absent. How: This reads nexConObj.weight, defaulting via ??.
 
 
 				nexConObj = { // What: Odds-Percentage Set. Why: This conditional needs a direct percentage replacing the old ratio-weight scheme. How: This converts weiValNum via w/(w+1), rounds to the nearest 10, then clamps to [10,90].

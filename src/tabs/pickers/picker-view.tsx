@@ -703,9 +703,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 			easeMax  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                       // What: Ease Maximum. Why: Ease items start with a default upper drift, their soonest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
 			easeMin  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                       // What: Ease Minimum. Why: Ease items start with a default lower drift, their latest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
 			id       : newIdeStr,                                                                             // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
-			name     : NEW_ITE_STR,                                                                            // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
+			name     : NEW_ITE_STR,                                                                           // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
 			vacation : false,                                                                                 // What: Vacation. Why: A new item starts active. How: This is false.
-			value    : picDatObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ) : 0, // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
+			value    : PIC_NAM_OBJ.staValFun( picDatObj.mode, PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ), // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This calls PIC_NAM_OBJ.staValFun with the picker's threshold.
 			weight   : 1                                                                                      // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
 
 

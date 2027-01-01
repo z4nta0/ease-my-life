@@ -3,6 +3,10 @@
 
 // #region Imports
 
+import { CAD_NAM_OBJ } from './cadence.ts'; // What: Cadence Namespace Object. Why: A day range reads in its picker's own cadence unit. How: This resolves the cadence and words the unit.
+
+
+import type { CadFieTyp } from './cadence.ts';    // What: Cadence Fields Type. Why: A range label reads a picker's cadence fields. How: This types ranLabFun's picker.
 import type { IteRcdTyp } from './data-model.ts'; // What: Item Record Type. Why: Every picking function reads saved items. How: This types each item parameter and the picked result.
 import type { PicRcdTyp } from './data-model.ts'; // What: Picker Record Type. Why: A pick runs against one saved picker's mode and settings. How: This types the picker parameter and its patch.
 
@@ -65,6 +69,10 @@ const DEF_EAS_OBJ = { easeMax : 14, easeMin : 7 }; // What: Default Ease Object.
 
 
 
+const DEF_WEI_NUM = 1; // What: Default Weight Number. Why: A record with no weight of its own counts as weight 1 everywhere. How: Each weight read falls back to this.
+
+
+
 const EAS_TOL_NUM = 0.5; // What: Ease Tolerance Number. Why: A threshold/N charge step (100/3, say) can land a hair under thrValNum on the very cycle it was planned to become eligible, so eligibility allows this much slack, and an Ease Down item within it of 0 counts as depleted. How: easEliFun below takes it off the threshold, and the depletion checks compare a remaining charge against it.
 
 
@@ -78,6 +86,10 @@ const PIC_EAS_OBJ = { easeMax : 20, easeMin : 10 }; // What: Picker Ease Object.
 
 
 const THR_VAL_NUM = 100; // What: Threshold Value Number. Why: The ease drift/day conversions and full-charge checks share this one fixed ceiling value. How: This is divided by an item's own easeMin/easeMax to get a day count, and compared against an item's own charge value.
+
+
+
+const WEI_FLO_NUM = 0.0001; // What: Weight Floor Number. Why: A literal 0 weight still needs a sliver of a chance in a weighted draw. How: The weighted and dynamic draws raise each weight to at least this.
 
 // #endregion Constants
 
@@ -478,39 +490,6 @@ const driDayFun = ( driValNum : number | undefined, thrValNum : number = THR_VAL
 
 
 
-// #region easEliFun
-
-/**
- * easEliFun = Ease Eligible Function
- *
- * @summary
- * Whether an ease-mode item has charged up to its picker's threshold, within
- * EAS_TOL_NUM's tolerance, so a fixed threshold/N step that lands a hair under
- * the threshold still counts. This is the one tolerance-aware eligibility
- * check for ease-up items.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param iteRcdObj - Item Record Object: The item to check; a missing value
- *                    counts as 0.
- * @param thrValNum - Threshold Value Number: The picker's own threshold,
- *                    treated as THR_VAL_NUM when missing.
- *
- * @returns Whether the item is eligible to be picked.
- *
- * @example
- * ```ts
- * easEliFun(iteRcdObj, thrValNum) // => true or false
- * ```
- *
-*/
-
-const easEliFun = ( iteRcdObj : IteRcdTyp, thrValNum : number ) : boolean => ( iteRcdObj.value ?? 0 ) >= ( ( thrValNum ?? THR_VAL_NUM ) - EAS_TOL_NUM ); // What: Ease Eligible Function. Why: Comparing an item's own value against its threshold directly (with no tolerance) would miss an item sitting a hair under it, such as one at 99.7. How: This treats iteRcdObj as eligible once its own value reaches thrValNum minus EAS_TOL_NUM, with thrValNum defaulting to THR_VAL_NUM when missing.
-
-// #endregion easEliFun
-
-
-
 // #region eliPooFun
 
 /**
@@ -670,52 +649,47 @@ function iteEasFun ( iteDatObj : Partial< Pick< IteRcdTyp, 'easeMax' | 'easeMin'
 
 
 
-// #region modEliFun
+// #region ranLabFun
 
 /**
- * modEliFun = Mode Eligible Function
+ * ranLabFun = Range Label Function
  *
  * @summary
- * Whether an item could be picked right now under its own picker's mode,
- * independent of whether the item is active. Ease-up defers to
- * easEliFun's threshold check, ease-down needs any charge left, and every
- * other mode (or a missing picker) is always eligible.
+ * Words an ease item's day range, such as "range 7–14 days", in the picker's
+ * own cadence unit.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param iteRcdObj - Item Record Object: The item to check.
- * @param picRcdObj - Picker Record Object: The picker the item belongs to.
+ * @param sooDayNum - Soonest Day Number: The range's earliest count.
+ * @param latDayNum - Latest Day Number: The range's latest count, which also
+ *                    picks the unit word's plural.
+ * @param picCadObj - Picker Cadence Object: The picker whose cadence names the
+ *                    unit.
  *
- * @returns Whether the item is eligible under its picker's mode.
+ * @returns The range wording.
  *
  * @example
  * ```ts
- * modEliFun(iteRcdObj, picRcdObj) // => true or false
+ * ranLabFun(2, 10, picCadObj) // => 'range 2–10 weeks'
  * ```
  *
 */
 
-const modEliFun = ( iteRcdObj : IteRcdTyp, picRcdObj : PicRcdTyp | null | undefined ) : boolean => { // What: Mode Eligible Function. Why: Some callers need to know whether an item could be picked right now under its own picker's mode, independent of whether the item is active/inactive. How: This branches on picRcdObj's own mode, delegating Ease Up to easEliFun, checking Ease Down for any charge left, and treating every other mode as eligible.
+function ranLabFun ( sooDayNum : number, latDayNum : number, picCadObj : CadFieTyp ) : string {
 
 
-	if ( !picRcdObj ) return true; // What: No Picker Guard. Why: With no picker to check a mode against, nothing can be ruled ineligible. How: This returns true early when picRcdObj is missing.
-
-
-
-	if ( picRcdObj.mode === 'ease-up' ) return easEliFun( iteRcdObj, picRcdObj.threshold ); // What: Ease Up Mode Check. Why: Ease Up's own eligibility is exactly easEliFun's own tolerance-aware threshold check. How: This delegates straight to easEliFun.
-
-
-
-	if ( picRcdObj.mode === 'ease-down' ) return ( iteRcdObj.value ?? 0 ) > 0; // What: Ease Down Mode Check. Why: Ease Down's own eligibility is simply having any charge left at all. How: This checks iteRcdObj's own value against 0 directly.
+	const uniWorStr = CAD_NAM_OBJ.resCadFun( picCadObj ) !== 'daily' // What: Unit Word String. Why: A cadenced picker's band is counted in its own period unit rather than days. How: This asks CAD_NAM_OBJ.uniWorFun for latDayNum's own word, or falls back to the literal "days".
+		? CAD_NAM_OBJ.uniWorFun( picCadObj.cadence, latDayNum ) // What: Cadenced Branch. Why: A cadenced picker's band is counted in its own period unit. How: This asks CAD_NAM_OBJ.uniWorFun for latDayNum's own word.
+		: 'days';                                                // What: Daily Branch. Why: A daily picker's band is counted in plain days. How: This returns the literal "days".
 
 
 
-	return true; // What: Default Mode Return. Why: Random, weighted, and dynamic modes have no additional eligibility rule beyond already being in the pool. How: This returns true for every mode not already handled above.
+	return `range ${ sooDayNum }–${ latDayNum } ${ uniWorStr }`; // What: Range Label Return. Why: The caller shows the finished range string. How: This joins the two counts with an en dash and the unit word.
 
 
-};
+}
 
-// #endregion modEliFun
+// #endregion ranLabFun
 
 
 
@@ -853,6 +827,81 @@ const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'eas
 
 
 
+// #region staValFun
+
+/**
+ * staValFun = Start Value Function
+ *
+ * @summary
+ * The value a brand new item or conditional starts from: Ease Down starts
+ * fully charged at its threshold, and every other mode starts at the given
+ * value.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modKeyStr - Mode Key String: The picker's or conditional's mode.
+ * @param thrValNum - Threshold Value Number: The full charge.
+ * @param othValNum - Other Value Number: The start for every other mode,
+ *                    0 by default.
+ *
+ * @returns The starting value.
+ *
+ * @example
+ * ```ts
+ * staValFun('ease-down', 100) // => 100
+ * ```
+ *
+*/
+
+const staValFun = ( modKeyStr : string | undefined, thrValNum : number, othValNum : number = 0 ) : number => modKeyStr === 'ease-down' ? thrValNum : othValNum; // What: Start Value Function. Why: A new record's starting charge depends on its mode in one way everywhere. How: This returns thrValNum for ease-down, else othValNum.
+
+// #endregion staValFun
+
+
+
+// #region sufEasFun
+
+/**
+ * sufEasFun = Suffix Ease Function
+ *
+ * @summary
+ * The ease values an item's range suffix reads: the item's own, else its
+ * picker's, else 1.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param iteRcdObj - Item Record Object: The item whose own values win.
+ * @param picRcdObj - Picker Record Object: The item's picker, or a draft of
+ *                    one.
+ *
+ * @returns { easMaxNum, easMinNum }, the resolved values.
+ *
+ * @example
+ * ```ts
+ * sufEasFun(iteRcdObj, picRcdObj) // => { easMaxNum : 20, easMinNum : 10 }
+ * ```
+ *
+*/
+
+function sufEasFun ( iteRcdObj : Partial< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > >, picRcdObj : Partial< Pick< PicRcdTyp, 'easeMax' | 'easeMin' > > ) : { easMaxNum : number, easMinNum : number } {
+
+
+	return { // What: Suffix Ease Return. Why: The range needs both ends resolved the same way. How: This takes each end from the item, then the picker, then 1.
+
+
+		easMaxNum : iteRcdObj.easeMax ?? picRcdObj.easeMax ?? 1, // What: Ease Maximum Number. Why: This end gives the soonest day. How: This reads the item's easeMax, then the picker's, then 1.
+		easMinNum : iteRcdObj.easeMin ?? picRcdObj.easeMin ?? 1  // What: Ease Minimum Number. Why: This end gives the latest day. How: This reads the item's easeMin, then the picker's, then 1.
+
+
+	};
+
+
+}
+
+// #endregion sufEasFun
+
+
+
 // #region thrValFun
 
 /**
@@ -881,11 +930,164 @@ const thrValFun = ( thrValNum : number | null | undefined ) : number => thrValNu
 
 // #endregion thrValFun
 
+
+
+// #region easEliFun
+
+/**
+ * easEliFun = Ease Eligible Function
+ *
+ * @summary
+ * Whether an ease-mode item has charged up to its picker's threshold, within
+ * EAS_TOL_NUM's tolerance, so a fixed threshold/N step that lands a hair under
+ * the threshold still counts. This is the one tolerance-aware eligibility
+ * check for ease-up items.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param iteRcdObj - Item Record Object: The item to check; a missing value
+ *                    counts as 0.
+ * @param thrValNum - Threshold Value Number: The picker's own threshold,
+ *                    treated as THR_VAL_NUM when missing.
+ *
+ * @returns Whether the item is eligible to be picked.
+ *
+ * @example
+ * ```ts
+ * easEliFun(iteRcdObj, thrValNum) // => true or false
+ * ```
+ *
+*/
+
+const easEliFun = ( iteRcdObj : IteRcdTyp, thrValNum : number ) : boolean => ( iteRcdObj.value ?? 0 ) >= ( thrValFun( thrValNum ) - EAS_TOL_NUM ); // What: Ease Eligible Function. Why: Comparing an item's own value against its threshold directly (with no tolerance) would miss an item sitting a hair under it, such as one at 99.7. How: This treats iteRcdObj as eligible once its own value reaches thrValNum minus EAS_TOL_NUM, with thrValNum defaulted by thrValFun when missing.
+
+// #endregion easEliFun
+
+
+
+// #region modEliFun
+
+/**
+ * modEliFun = Mode Eligible Function
+ *
+ * @summary
+ * Whether an item could be picked right now under its own picker's mode,
+ * independent of whether the item is active. Ease-up defers to
+ * easEliFun's threshold check, ease-down needs any charge left, and every
+ * other mode (or a missing picker) is always eligible.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param iteRcdObj - Item Record Object: The item to check.
+ * @param picRcdObj - Picker Record Object: The picker the item belongs to.
+ *
+ * @returns Whether the item is eligible under its picker's mode.
+ *
+ * @example
+ * ```ts
+ * modEliFun(iteRcdObj, picRcdObj) // => true or false
+ * ```
+ *
+*/
+
+const modEliFun = ( iteRcdObj : IteRcdTyp, picRcdObj : PicRcdTyp | null | undefined ) : boolean => { // What: Mode Eligible Function. Why: Some callers need to know whether an item could be picked right now under its own picker's mode, independent of whether the item is active/inactive. How: This branches on picRcdObj's own mode, delegating Ease Up to easEliFun, checking Ease Down for any charge left, and treating every other mode as eligible.
+
+
+	if ( !picRcdObj ) return true; // What: No Picker Guard. Why: With no picker to check a mode against, nothing can be ruled ineligible. How: This returns true early when picRcdObj is missing.
+
+
+
+	if ( picRcdObj.mode === 'ease-up' ) return easEliFun( iteRcdObj, picRcdObj.threshold ); // What: Ease Up Mode Check. Why: Ease Up's own eligibility is exactly easEliFun's own tolerance-aware threshold check. How: This delegates straight to easEliFun.
+
+
+
+	if ( picRcdObj.mode === 'ease-down' ) return ( iteRcdObj.value ?? 0 ) > 0; // What: Ease Down Mode Check. Why: Ease Down's own eligibility is simply having any charge left at all. How: This checks iteRcdObj's own value against 0 directly.
+
+
+
+	return true; // What: Default Mode Return. Why: Random, weighted, and dynamic modes have no additional eligibility rule beyond already being in the pool. How: This returns true for every mode not already handled above.
+
+
+};
+
+// #endregion modEliFun
+
+
+
+// #region weiLabFun
+
+/**
+ * weiLabFun = Weight Label Function
+ *
+ * @summary
+ * Words an item's own weight, such as "weight 3", counting a missing one as
+ * DEF_WEI_NUM.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param weiValNum - Weight Value Number: The item's weight, if it has one.
+ *
+ * @returns The weight wording.
+ *
+ * @example
+ * ```ts
+ * weiLabFun(undefined) // => 'weight 1'
+ * ```
+ *
+*/
+
+const weiLabFun = ( weiValNum : number | undefined ) : string => `weight ${ weiValNum ?? DEF_WEI_NUM }`; // What: Weight Label Function. Why: The Stats tab and the Day Log word an item's weight the same way. How: This prefixes "weight" to the weight, or to DEF_WEI_NUM when it has none.
+
+// #endregion weiLabFun
+
 // #endregion Item State
 
 
 
 // #region Pick Draw
+
+// #region decStrFun
+
+/**
+ * decStrFun = Decay Streak Function
+ *
+ * @summary
+ * Decays an Ease Down streak item by one step, never below 0. An item within
+ * EAS_TOL_NUM of 0 counts as depleted and recharges to the threshold.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param basValNum - Base Value Number: The charge the step is taken from.
+ * @param decValNum - Decay Value Number: The step to take off.
+ * @param thrValNum - Threshold Value Number: The full charge a depleted item
+ *                    recharges to.
+ *
+ * @returns { depEndBoo, stoValNum }, whether the item is depleted and the
+ *          charge to store.
+ *
+ * @example
+ * ```ts
+ * decStrFun(25, 25, 100) // => { depEndBoo : true, stoValNum : 100 }
+ * ```
+ *
+*/
+
+function decStrFun ( basValNum : number, decValNum : number, thrValNum : number ) : { depEndBoo : boolean, stoValNum : number } {
+
+
+	const newValNum = Math.max( 0, basValNum - decValNum ); // What: New Value Number. Why: A remaining charge must never go negative. How: This subtracts decValNum from basValNum, floored at 0.
+	const depEndBoo = newValNum <= EAS_TOL_NUM;             // What: Depleted End Boolean. Why: A half-unit tolerance matches easEliFun's own, so a step that lands a hair under 0 still counts as fully depleted this cycle. How: This checks newValNum against EAS_TOL_NUM rather than a strict 0.
+
+
+
+	return { depEndBoo, stoValNum : depEndBoo ? thrValNum : newValNum }; // What: Decay Streak Return. Why: A depleted item recharges to full instead of sitting at 0. How: This returns the flag and the charge to store.
+
+
+}
+
+// #endregion decStrFun
+
+
 
 // #region forIteFun
 
@@ -1123,7 +1325,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 			const forIdeStr = optConObj && optConObj.forIdeStr;                                                                                   // What: Force Identifier String. Why: A manual send targets one specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
-			const picResObj = forIteFun( itePooArr, forIdeStr ) || weiPicFun( itePooArr, ( curIteObj ) => Math.max( 0.0001, curIteObj.weight ) ); // What: Picked Result Object. Why: The forced item wins outright when given and actually found; otherwise the weighted draw picks proportionally to weight. How: This tries the forced lookup first, falling back to weiPicFun with a floored weight so a literal 0 weight still has a sliver of a chance.
+			const picResObj = forIteFun( itePooArr, forIdeStr ) || weiPicFun( itePooArr, ( curIteObj ) => Math.max( WEI_FLO_NUM, curIteObj.weight ) ); // What: Picked Result Object. Why: The forced item wins outright when given and actually found; otherwise the weighted draw picks proportionally to weight. How: This tries the forced lookup first, falling back to weiPicFun with a floored weight so a literal 0 weight still has a sliver of a chance.
 
 
 
@@ -1136,7 +1338,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 			const forIdeStr = optConObj && optConObj.forIdeStr; // What: Force Identifier String. Why: A manual send targets one specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
-			const picResObj = ( forIteFun( itePooArr, forIdeStr ) || weiPicFun( itePooArr, ( curIteObj ) => Math.max( 0.0001, curIteObj.weight + curIteObj.value ) ) )!; // What: Picked Result Object. Why: The forced item wins outright when given and actually found; otherwise the weighted draw picks proportionally to weight plus drift. How: This tries the forced lookup first, falling back to weiPicFun with a floored weight-plus-drift value. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already returned, so the weighted draw always lands on an item.
+			const picResObj = ( forIteFun( itePooArr, forIdeStr ) || weiPicFun( itePooArr, ( curIteObj ) => Math.max( WEI_FLO_NUM, curIteObj.weight + curIteObj.value ) ) )!; // What: Picked Result Object. Why: The forced item wins outright when given and actually found; otherwise the weighted draw picks proportionally to weight plus drift. How: This tries the forced lookup first, falling back to weiPicFun with a floored weight-plus-drift value. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already returned, so the weighted draw always lands on an item.
 			const updIteArr = [];                               // What: Update Item Array. Why: Every eligible item's own drift value changes as a side effect of this one pick, whether picked or not. How: This starts empty and is pushed to once per item in the loop below.
 
 
@@ -1409,16 +1611,15 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 				const decValNum = getSteFun( actIteObj, thrValNum, falEasObj ); // What: Decay Value Number. Why: An item already mid-plan must keep decaying by its own already-rolled step; only a legacy item with none rolls a fresh one. How: This returns actIteObj's own chargeStep when it's a real positive number, rolling one via rolSteFun otherwise.
-				const newValNum = Math.max( 0, actIteObj.value - decValNum );   // What: New Value Number. Why: The active item's own remaining charge must never go negative. How: This subtracts decValNum from actIteObj's own value, floored at 0.
-				const depEndBoo = newValNum <= EAS_TOL_NUM;                     // What: Depleted End Boolean. Why: A half-unit tolerance matches easEliFun's own, so a step that lands a hair under 0 still counts as fully depleted this cycle. How: This checks newValNum against EAS_TOL_NUM rather than a strict 0.
+				const { depEndBoo, stoValNum } = decStrFun( actIteObj.value, decValNum, thrValNum ); // What: Depleted End Boolean. Why: The streak ends once the item's charge runs out. How: This takes it from decStrFun. // What: Stored Value Number. Why: The item keeps this charge, refilled when depleted. How: This takes it from decStrFun.
 
 
-				updIteArr.push({ // What: Continue Update Push. Why: A depleted item must auto-recharge to full rather than sit at (or below) 0 forever. How: This pushes newValNum normally, or thrValNum when depEndBoo, alongside the same decValNum for the next cycle's own plan.
+				updIteArr.push({ // What: Continue Update Push. Why: A depleted item must auto-recharge to full rather than sit at (or below) 0 forever. How: This pushes stoValNum alongside the same decValNum for the next cycle's own plan.
 
 
 					chargeStep : decValNum,                        // What: Charge Step. Why: Next cycle must keep decaying by this exact same step, not roll a new one. How: This carries decValNum through unchanged for the next pass to find.
 					id         : actIteObj.id,                     // What: ID. Why: The caller needs to know which item this update applies to. How: This carries actIteObj's own ID through unchanged.
-					value      : depEndBoo ? thrValNum : newValNum // What: Value. Why: A depleted item auto-recharges to full instead of sitting at (or below) 0. How: This is thrValNum when depEndBoo, otherwise the freshly-decayed newValNum.
+					value      : stoValNum // What: Value. Why: A depleted item auto-recharges to full instead of sitting at (or below) 0. How: This is stoValNum, from decStrFun.
 
 
 				});
@@ -1462,7 +1663,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
-			let canIteArr = itePooArr.filter( ( curIteObj ) => ( curIteObj.weight ?? 1 ) > 0 && curIteObj.id !== abaIdeStr ); // What: Candidate Item Array. Why: The new streak's draw excludes the single most-recently-picked item (weight 0) and the just-abandoned one. How: This keeps items with a positive (or defaulted) weight whose ID doesn't match abaIdeStr.
+			let canIteArr = itePooArr.filter( ( curIteObj ) => ( curIteObj.weight ?? DEF_WEI_NUM ) > 0 && curIteObj.id !== abaIdeStr ); // What: Candidate Item Array. Why: The new streak's draw excludes the single most-recently-picked item (weight 0) and the just-abandoned one. How: This keeps items with a positive (or defaulted) weight whose ID doesn't match abaIdeStr.
 
 
 			if ( !canIteArr.length ) canIteArr = itePooArr.filter( ( curIteObj ) => curIteObj.id !== abaIdeStr ); // What: No Weighted Candidate Fallback. Why: An all-zero-weight pool would otherwise leave nothing to draw from. How: This falls back to every item except the abandoned one, ignoring weight entirely.
@@ -1473,7 +1674,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
-			const choIteObj = ( forIteFun( itePooArr, forIdeStr ) || weiPicFun( canIteArr, ( curIteObj ) => Math.max( 0, curIteObj.weight ?? 1 ) ) )!; // What: Chosen Item Object. Why: A forced target wins outright when given and actually found; otherwise the new streak draws weighted by fairness weight. How: This tries the forced lookup first, falling back to weiPicFun against canIteArr. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: canIteArr falls back to the whole non-empty pool, so the weighted draw always lands on an item.
+			const choIteObj = ( forIteFun( itePooArr, forIdeStr ) || weiPicFun( canIteArr, ( curIteObj ) => Math.max( 0, curIteObj.weight ?? DEF_WEI_NUM ) ) )!; // What: Chosen Item Object. Why: A forced target wins outright when given and actually found; otherwise the new streak draws weighted by fairness weight. How: This tries the forced lookup first, falling back to weiPicFun against canIteArr. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: canIteArr falls back to the whole non-empty pool, so the weighted draw always lands on an item.
 
 
 			for ( const curIteObj of updPooArr ) { // What: Fairness Bookkeeping Loop. Why: Every other item's own fairness weight must climb by 1, including one skipped only for its name, and this happens only here, on a new-streak draw. How: This walks updPooArr, skipping the chosen item and pushing a weight+1 update for every other one.
@@ -1487,7 +1688,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 					id     : curIteObj.id,                 // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own ID through unchanged.
-					weight : ( curIteObj.weight ?? 1 ) + 1 // What: Weight. Why: Every item not chosen this draw should become steadily more likely on a future one. How: This adds 1 onto curIteObj's own (or defaulted) weight.
+					weight : ( curIteObj.weight ?? DEF_WEI_NUM ) + 1 // What: Weight. Why: Every item not chosen this draw should become steadily more likely on a future one. How: This adds 1 onto curIteObj's own (or defaulted) weight.
 
 
 				});
@@ -1499,16 +1700,15 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			const basValNum = choIteObj.value > 0 ? choIteObj.value : thrValNum; // What: Base Value Number. Why: The freshly-chosen item decays from its own full charge, which may already be sitting at thrValNum or need defaulting there. How: This uses choIteObj's own value when positive, thrValNum otherwise.
 			const decValNum = rolSteFun( choIteObj, thrValNum, falEasObj );      // What: Decay Value Number. Why: A brand new streak always rolls a fresh decay plan, never reusing a stale chargeStep. How: This calls rolSteFun directly for choIteObj.
-			const newValNum = Math.max( 0, basValNum - decValNum );              // What: New Value Number. Why: The freshly-chosen item's own first decay step must never go negative. How: This subtracts decValNum from basValNum, floored at 0.
-			const depEndBoo = newValNum <= EAS_TOL_NUM;                          // What: Depleted End Boolean. Why: Same half-unit tolerance as the continue-branch above, in case a single-cycle plan empties immediately. How: This checks newValNum against EAS_TOL_NUM rather than a strict 0.
+			const { depEndBoo, stoValNum } = decStrFun( basValNum, decValNum, thrValNum ); // What: Depleted End Boolean. Why: A single-cycle plan can empty at once. How: This takes it from decStrFun. // What: Stored Value Number. Why: The item keeps this charge, refilled when depleted. How: This takes it from decStrFun.
 
 
-			updIteArr.push({ // What: New Streak Update Push. Why: The chosen item's own weight resets to 0 (excluding it from the very next draw) alongside its first decay step. How: This pushes the resolved value, a weight of 0, and decValNum for next cycle's own plan.
+			updIteArr.push({ // What: New Streak Update Push. Why: The chosen item's own weight resets to 0 (excluding it from the very next draw) alongside its first decay step. How: This pushes stoValNum, a weight of 0, and decValNum for next cycle's own plan.
 
 
 				chargeStep : decValNum,                         // What: Charge Step. Why: Next cycle must keep decaying by this exact same step, not roll a new one. How: This carries decValNum through unchanged for the next pass to find.
 				id         : choIteObj.id,                      // What: ID. Why: The caller needs to know which item this update applies to. How: This carries choIteObj's own ID through unchanged.
-				value      : depEndBoo ? thrValNum : newValNum, // What: Value. Why: A single-cycle plan could in rare cases empty immediately, so the chosen item still needs the same auto-recharge as the continue branch. How: This is thrValNum when depEndBoo, otherwise the freshly-decayed newValNum.
+				value      : stoValNum,                         // What: Value. Why: A single-cycle plan could in rare cases empty immediately, so the chosen item still needs the same auto-recharge as the continue branch. How: This is stoValNum, from decStrFun.
 				weight     : 0                                  // What: Weight. Why: The just-chosen item must be excluded from the very next draw, the same fairness rule the loop above relies on. How: This is a fixed literal 0.
 
 
@@ -1560,6 +1760,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	claDriFun   : claDriFun,   // What: Clamp Drift Function. Why: This converts a typed day count into a drift value after clamping it to a stepper's own range. How: This exports claDriFun under its own matching name.
 	dayDriFun   : dayDriFun,   // What: Day Drift Function. Why: This converts a typed day count back into a drift value. How: This exports dayDriFun under its own matching name.
 	DEF_EAS_OBJ : DEF_EAS_OBJ, // What: Default Ease Object. Why: This is the default ease-band shape for a fresh item or a conditional with no band. How: This exports DEF_EAS_OBJ under its own matching name.
+	DEF_WEI_NUM : DEF_WEI_NUM, // What: Default Weight Number. Why: Weight reads outside this file fall back to the same value. How: This exports DEF_WEI_NUM under its own matching name.
 	driDayFun   : driDayFun,   // What: Drift Day Function. Why: This shows an ease band as soonest and latest days. How: This exports driDayFun under its own matching name.
 	EAS_TOL_NUM : EAS_TOL_NUM, // What: Ease Tolerance Number. Why: The half-unit depletion checks outside this file use the same slack. How: This exports EAS_TOL_NUM under its own matching name.
 	easEliFun   : easEliFun,   // What: Ease Eligible Function. Why: This tells whether an ease-mode item is currently eligible to be picked. How: This exports easEliFun under its own matching name.
@@ -1573,10 +1774,14 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	OTH_GRO_STR : OTH_GRO_STR, // What: Other Group String. Why: The catch-all group name is shared outside this file. How: This exports OTH_GRO_STR under its own matching name.
 	PIC_EAS_OBJ : PIC_EAS_OBJ, // What: Picker Ease Object. Why: A new picker's default drift band is shared outside this file. How: This exports PIC_EAS_OBJ under its own matching name.
 	picIteFun   : picIteFun,   // What: Pick Item Function. Why: This picks a new item from a picker's own pool. How: This exports picIteFun under its own matching name.
+	ranLabFun   : ranLabFun,   // What: Range Label Function. Why: The Stats tab and the Day Log word an ease range the same way. How: This exports ranLabFun under its own matching name.
 	reaValFun   : reaValFun,   // What: Readiness Value Function. Why: This gives a pool item's own readiness value. How: This exports reaValFun under its own matching name.
 	rolSteFun   : rolSteFun,   // What: Roll Step Function. Why: This plans a fresh fixed step for an ease item or conditional. How: This exports rolSteFun under its own matching name.
+	staValFun   : staValFun,   // What: Start Value Function. Why: New records outside this file start from the same charge. How: This exports staValFun under its own matching name.
+	sufEasFun   : sufEasFun,   // What: Suffix Ease Function. Why: A range suffix resolves its ease values the same way everywhere. How: This exports sufEasFun under its own matching name.
 	THR_VAL_NUM : THR_VAL_NUM, // What: Threshold Value Number. Why: The full-charge ceiling is shared outside this file. How: This exports THR_VAL_NUM under its own matching name.
-	thrValFun   : thrValFun    // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
+	thrValFun   : thrValFun,   // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
+	weiLabFun   : weiLabFun    // What: Weight Label Function. Why: The Stats tab and the Day Log word a weight the same way. How: This exports weiLabFun under its own matching name.
 
 
 };

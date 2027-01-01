@@ -19,6 +19,7 @@ import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier 
 import { wkdDayFun   } from '../utils/date.ts';      // What: Weekend Day Function. Why: The weekend exclusions need one rule for which days count as the weekend. How: This is called with the date being checked.
 
 
+import type { DatModTyp } from './data-model.ts'; // What: Date Mode Type. Why: datModFun hands back one of the two date modes. How: This types its return.
 import type { HolStaTyp } from './data-model.ts'; // What: Holiday State Type. Why: Holiday exclusions read the saved holiday settings. How: This types every holStaObj parameter.
 import type { RemClaTyp } from './data-model.ts'; // What: Reminder Class Type. Why: optForFun hands back one class's switches. How: This types its return.
 import type { RemKinTyp } from './data-model.ts'; // What: Reminder Kind Type. Why: The kind list holds the two reminder classes. How: This types TAS_KIN_ARR.
@@ -261,6 +262,34 @@ const ancIsoFun = ( tasRcdObj : TasRcdTyp ) : string => tasRcdObj.anchor || tasR
 
 
 
+// #region datModFun
+
+/**
+ * datModFun = Date Mode Function
+ *
+ * @summary
+ * A schedule's date mode, with anything but 'nthWeekday', a missing one
+ * included, read as the plain date mode.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param datModStr - Date Mode String: The saved date mode, if any.
+ *
+ * @returns 'nthWeekday' or 'date'.
+ *
+ * @example
+ * ```ts
+ * datModFun(undefined) // => 'date'
+ * ```
+ *
+*/
+
+const datModFun = ( datModStr : string | undefined ) : DatModTyp => datModStr === 'nthWeekday' ? 'nthWeekday' : 'date'; // What: Date Mode Function. Why: An older schedule may carry no dateMode at all, which should read as the plain date mode. How: This maps anything other than 'nthWeekday' to 'date'.
+
+// #endregion datModFun
+
+
+
 // #region defTasFun
 
 /**
@@ -305,7 +334,7 @@ function defTasFun ( tasInpObj : Partial< TasRcdTyp > = {} ) : TasRcdTyp {
 
 		anchor     : tasInpObj.anchor || curIsoFun(),                                                       // What: Anchor. Why: Weekly/interval/monthly/annual all count their own "every N" cadence from this date. How: This keeps tasInpObj's own anchor when given, otherwise defaults to today via curIsoFun.
 		createdAt  : tasInpObj.createdAt || curIsoFun(),                                                    // What: Created At. Why: Weekly, interval, monthly, and annual schedules fall back to this as their own anchor when none is set, and dueTodFun's own sort uses it to put the newest-added day first. How: This keeps tasInpObj's own createdAt when given, otherwise defaults to today via curIsoFun.
-		dateMode   : tasInpObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date',                           // What: Date Mode. Why: Monthly/annual need to know whether a plain date or an Nth-weekday rule decides the due day. How: This keeps 'nthWeekday' only when tasInpObj already says so, 'date' otherwise.
+		dateMode   : datModFun( tasInpObj.dateMode ),                                                       // What: Date Mode. Why: Monthly/annual need to know whether a plain date or an Nth-weekday rule decides the due day. How: This reads tasInpObj's own dateMode through datModFun.
 		day        : tasInpObj.day || curDatObj.getDate(),                                                  // What: Day. Why: An annual task in plain-date mode needs a target day within its own month. How: This keeps tasInpObj's own day when given, otherwise defaults to today's own date.
 		dayOfMonth : tasInpObj.dayOfMonth || curDatObj.getDate(),                                           // What: Day Of Month. Why: A monthly task in plain-date mode needs a target day-of-month. How: This keeps tasInpObj's own dayOfMonth when given, otherwise defaults to today's own date.
 		daysOfWeek : Array.isArray( tasInpObj.daysOfWeek ) ? tasInpObj.daysOfWeek : [ curDatObj.getDay() ], // What: Days Of Week. Why: A weekly task needs at least one selected weekday to start from. How: This keeps tasInpObj's own daysOfWeek only when it's a real array, defaulting to today's own weekday otherwise.
@@ -1451,6 +1480,7 @@ const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import thi
 
 	ancIsoFun   : ancIsoFun,   // What: Anchor ISO Function. Why: Callers need the date a reminder counts from by this exact name. How: This exports ancIsoFun under its own matching name.
 	curIsoFun   : curIsoFun,   // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
+	datModFun   : datModFun,   // What: Date Mode Function. Why: Callers read a schedule's date mode, with a missing one read as the date mode, by this exact name. How: This exports datModFun under its own matching name.
 	defOptFun   : defOptFun,   // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun   : defTasFun,   // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.
 	dueTodFun   : dueTodFun,   // What: Due Today Function. Why: Callers need the due, non-hidden, sorted task list by this exact name. How: This exports dueTodFun under its own matching name.

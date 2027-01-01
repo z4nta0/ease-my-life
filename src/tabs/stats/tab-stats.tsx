@@ -263,6 +263,34 @@ const dirLabFun = ( dirStr : string ) : string => dirStr === 'desc' ? 'High → 
 
 
 
+// #region earDayFun
+
+/**
+ * earDayFun = Earliest Day Function
+ *
+ * @summary
+ * The earliest day key in a day-keyed map, or null when the map is empty.
+ * Day keys are YYYY-MM-DD strings, so the earliest sorts first.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dayMapObj - Day Map Object: The map whose keys are day keys.
+ *
+ * @returns The earliest key, or null.
+ *
+ * @example
+ * ```ts
+ * earDayFun(dayAggMap) // => '2026-01-05'
+ * ```
+ *
+*/
+
+const earDayFun = ( dayMapObj : Map< string, unknown > ) : string | null => [ ...dayMapObj.keys() ].reduce< string | null >( ( earKeyStr, dayKeyStr ) => ( earKeyStr === null || dayKeyStr < earKeyStr ? dayKeyStr : earKeyStr ), null ); // What: Earliest Day Function. Why: The year pager and the heatmap both start from the earliest logged day. How: This reduces the map's keys to the one that sorts first.
+
+// #endregion earDayFun
+
+
+
 const empDayFun = () : DayEntTyp => ( { donNum : 0, iteArr : [], totNum : 0 } ); // What: Empty Day Function. Why: A day with nothing logged yet starts from one zeroed entry. How: This returns a fresh one each call.
 
 
@@ -397,6 +425,10 @@ function outCouFun ( outValStr : PclOutTyp, picLogArr : PclRowTyp[], hidPicSet :
 
 
 const pagCouFun = ( totIteNum : number, pagSizNum : number ) : number => Math.max( 1, Math.ceil( totIteNum / pagSizNum ) ); // What: Page Count Function. Why: A pager and its list must agree on how many pages exist. How: This divides the item count by the page size, rounding up, floored at 1 even for an empty list.
+
+
+
+const ratTexFun = ( ratValNum : number | null ) : string => ratValNum == null ? '—' : ratValNum + '%'; // What: Rate Text Function. Why: A rate row and its summary show the same percentage or placeholder glyph. How: This adds a percent sign, or returns the em-dash placeholder when there's no rate.
 
 
 
@@ -2275,14 +2307,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const datYeaArr = React.useMemo( () => { // What: Data Year Array Memo. Why: The year pager needs every calendar year from the earliest logged day through the current one. How: This derives the earliest year with data and every year up through the current one. // Distinct calendar years from the earliest logged day through the current one, for the year pager that clamps an "All time" grid to one year at a time.
 
 
-		const dayKeyArr = [ ...dayAggMap.keys() ]; // What: Day Key Array. Why: The earliest year present needs to be found from the actual logged days, not assumed. How: This spreads dayAggMap's own keys into a plain array.
+		const earKeyStr = earDayFun( dayAggMap ); // What: Earliest Key String. Why: The earliest year present needs to be found from the actual logged days, not assumed. How: This reads it from earDayFun.
 
 
-		if ( !dayKeyArr.length ) return [ todDatObj.getFullYear() ]; // What: No Data Guard. Why: With nothing logged yet, the grid still needs exactly the current year to render against. How: This returns a single-entry array holding today's own year.
+		if ( !earKeyStr ) return [ todDatObj.getFullYear() ]; // What: No Data Guard. Why: With nothing logged yet, the grid still needs exactly the current year to render against. How: This returns a single-entry array holding today's own year.
 
 
 
-		const minYeaNum = +dayKeyArr.reduce( ( earKeyStr, dayKeyStr ) => ( dayKeyStr < earKeyStr ? dayKeyStr : earKeyStr ), dayKeyArr[ 0 ] ).slice( 0, 4 ); // What: Minimum Year Number. Why: The year list must start from the earliest logged day, not an arbitrary default. How: This reduces to the lexicographically earliest day key, then reads its own leading 4-digit year.
+		const minYeaNum = +earKeyStr.slice( 0, 4 ); // What: Minimum Year Number. Why: The year list must start from the earliest logged day, not an arbitrary default. How: This reads the earliest day key's own leading 4-digit year.
 		const maxYeaNum = todDatObj.getFullYear(); // What: Maximum Year Number. Why: The year list must always reach through the current year, even with no activity logged yet this year. How: This reads today's own year.
 		const outYeaArr = [];                      // What: Output Year Array. Why: The final list needs building up one year at a time between the bounds computed above. How: This starts empty and is filled by the loop below.
 
@@ -2315,10 +2347,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		if ( !staIsoStr ) { // What: No Cutoff Check. Why: "All Time" has no cutIsoStr to start from, so the earliest logged day must be found instead. How: This falls back to the earliest key in dayAggMap, or today when nothing has been logged at all.
 
 
-			const dayKeyArr = [ ...dayAggMap.keys() ]; // What: Day Key Array. Why: The earliest logged day needs to be found from the actual keys present. How: This spreads dayAggMap's own keys into a plain array.
-
-
-			staIsoStr = dayKeyArr.length ? dayKeyArr.reduce( ( earKeyStr, dayKeyStr ) => ( dayKeyStr < earKeyStr ? dayKeyStr : earKeyStr ), dayKeyArr[ 0 ] ) : todIsoStr; // What: Start ISO Fallback. Why: A truly empty history still needs some concrete starting day for the loop below. How: This reduces to the earliest key, or falls back to todIsoStr when there are none at all.
+			staIsoStr = earDayFun( dayAggMap ) ?? todIsoStr; // What: Start ISO Fallback. Why: A truly empty history still needs some concrete starting day for the loop below. How: This takes the earliest logged day from earDayFun, or todIsoStr when there are none at all.
 
 
 		}
@@ -2883,7 +2912,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return `weight ${ iteCurObj.weight ?? 1 }`; // What: Weight Suffix Return. Why: This is the finished suffix under the item's name. How: This reads the item's own weight, defaulting to 1.
+		return PIC_NAM_OBJ.weiLabFun( iteCurObj.weight ); // What: Weight Suffix Return. Why: This is the finished suffix under the item's name. How: This words the item's own weight through weiLabFun.
 
 
 	}, [ useWeiBoo ] ); // What: Callback Dependency Array. Why: This callback's own identity only needs to change when the weighted/dynamic flag itself changes. How: useWeiBoo is the sole external value the function body reads.
@@ -2897,18 +2926,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		const easMinNum = iteCurObj.easeMin ?? scoPicObj.easeMin ?? 1; // What: Ease Minimum Number. Why: The band's own upper bound (latest) is derived from the smaller drift value. How: This reads the item's own easeMin, falling back to the picker's own default, then 1.
-		const easMaxNum = iteCurObj.easeMax ?? scoPicObj.easeMax ?? 1; // What: Ease Maximum Number. Why: The band's own lower bound (soonest) is derived from the larger drift value. How: This reads the item's own easeMax, falling back to the picker's own default, then 1.
+		const { easMaxNum, easMinNum } = PIC_NAM_OBJ.sufEasFun( iteCurObj, scoPicObj ); // What: Ease Maximum Number. Why: The band's own lower bound (soonest) is derived from the larger drift value. How: This takes it from sufEasFun. // What: Ease Minimum Number. Why: The band's own upper bound (latest) is derived from the smaller drift value. How: This takes it from sufEasFun.
+
 		const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );          // What: Soonest Day Number. Why: The fastest a full drift cycle can complete is governed by the larger (max) drift value. How: This divides the threshold by easMaxNum, floored at 1 day.
 		const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );          // What: Latest Day Number. Why: The slowest a full drift cycle can complete is governed by the smaller (min) drift value. How: This divides the threshold by easMinNum, floored at 1 day.
 
-		const uniWorStr = CAD_NAM_OBJ.resCadFun( scoPicObj ) !== 'daily' // What: Unit Word String. Why: A cadenced picker's own band suffix must relabel from raw days into its own period word. How: This asks CAD_NAM_OBJ.uniWorFun for latDayNum's own word, or falls back to the literal "days". // sooDayNum/latDayNum are period counts; relabel in the picker's own cadence unit.
-			? CAD_NAM_OBJ.uniWorFun( scoPicObj.cadence, latDayNum ) // What: Cadenced Branch. Why: A cadenced picker's band is counted in its own period unit. How: This asks CAD_NAM_OBJ.uniWorFun for latDayNum's own word.
-			: 'days';                                               // What: Daily Branch. Why: A daily picker's band is counted in plain days. How: This returns the literal "days".
 
 
-
-		return `range ${ sooDayNum }–${ latDayNum } ${ uniWorStr }`; // What: Range Suffix Return. Why: This is the finished "range X–Y unit" string rendered under the item's own name. How: This joins the two computed bounds with an en dash and the resolved unit word.
+		return PIC_NAM_OBJ.ranLabFun( sooDayNum, latDayNum, scoPicObj ); // What: Range Suffix Return. Why: This is the finished "range X–Y unit" string rendered under the item's own name. How: This words the two computed bounds through ranLabFun.
 
 
 	}, [ easUpwBoo, easDowBoo, scoPicObj ] ); // What: Callback Dependency Array. Why: This callback's own identity only needs to change when either ease-mode flag or the scoped picker itself changes. How: Each is read directly inside the function body above.
@@ -3577,7 +3602,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 																<ShaValCom
 																	ranFraStr={ conRowObj.firNum.toLocaleString( 'en-US' ) + ' / ' + conRowObj.totNum.toLocaleString( 'en-US' ) } // What: Rank Fraction String. Why: The rate metric's own supporting detail is the raw fired/total fraction. How: This joins conRowObj.firNum and conRowObj.totNum with a slash.
-																	ranPerStr={ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' } // What: Rank Percent String. Why: The rate metric's own headline value is a percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null.
+																	ranPerStr={ ratTexFun( conRowObj.ratNum ) } // What: Rank Percent String. Why: The rate metric's own headline value is a percentage, or a placeholder glyph when there's no rate at all. How: This words conRowObj.ratNum through ratTexFun.
 																/> // What: Share Value Component. Why: The rate metric shows both a percentage and a raw fraction together. How: This renders the percent and the fraction as one share block.
 
 
@@ -3867,7 +3892,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 												<span className={ cssModObj.sumFraSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) } / { conRowObj.totNum.toLocaleString( 'en-US' ) }</span>{ /* What: Summary Fraction Span Element. Why: The summary needs its own raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
 
-												<span className={ cssModObj.sumRatSpa }>{ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' }</span>{ /* What: Summary Rate Span Element. Why: The summary needs its own rate percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null. */ }
+												<span className={ cssModObj.sumRatSpa }>{ ratTexFun( conRowObj.ratNum ) }</span>{ /* What: Summary Rate Span Element. Why: The summary needs its own rate percentage, or a placeholder glyph when there's no rate at all. How: This words conRowObj.ratNum through ratTexFun. */ }
 
 
 											</span>

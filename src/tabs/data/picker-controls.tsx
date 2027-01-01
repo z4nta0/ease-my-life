@@ -15,7 +15,6 @@ import { CAD_NAM_OBJ  } from '../../core/cadence.ts';          // What: Cadence 
 import { CAD_OPT_ARR  } from '../../ui/cadence-control.tsx';   // What: Cadence Options Array. Why: PicConCom's own daily-cadence summary needs the daily cadence's sub-explanation. How: This is looked up by key 'daily' inside PicConCom's cadence-summary block.
 import { ColDisCom    } from '../../ui/collapse.tsx';          // What: Collapse Disclosure Component. Why: PicConCom's own sub-sections open and close with the collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
 import { ConPilCom    } from '../../ui/conditional-pills.tsx'; // What: Conditional Pill Component. Why: Each existing conditional can be attached from its pill. How: This is rendered inside the conditional rail.
-import { datModFun    } from '../../ui/date-mode.tsx';         // What: Date Mode Function. Why: The select shows a missing date mode as the date mode. How: This maps the draft's dateMode.
 import { DAY_FUL_ARR  } from '../../utils/date.ts';            // What: Day Full Array. Why: The cadence summary names a weekday in full. How: This is indexed by a weekday number.
 import { DAY_IND_ARR  } from '../../utils/date.ts';            // What: Day Index Array. Why: The weekday chips show every weekday chosen for a picker with none saved. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { dayLisFun    } from '../../utils/date.ts';            // What: Day List Function. Why: The Days summary lists the chosen weekdays in short form. How: This joins the chosen weekday numbers into one ordered list of short names.
@@ -1387,7 +1386,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									<select
 										className={ cssModObj.cadOptSel }
 
-										value={ datModFun( draPicObj.dateMode ) } // What: Date Mode Select Value. Why: The select offers only 'date' and 'nthWeekday', so an unset dateMode must show as the fixed date. How: This shows 'nthWeekday' only when draPicObj.dateMode is that, otherwise 'date'.
+										value={ TAS_NAM_OBJ.datModFun( draPicObj.dateMode ) } // What: Date Mode Select Value. Why: The select offers only 'date' and 'nthWeekday', so an unset dateMode must show as the fixed date. How: This shows 'nthWeekday' only when draPicObj.dateMode is that, otherwise 'date'.
 
 										aria-label='Day selection'
 

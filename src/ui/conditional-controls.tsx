@@ -10,7 +10,7 @@ import React     from 'react';                             // What: React. Why: 
 import { BooResCom    } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode Boost row below.
 import { ChrRowCom    } from './ease-rows.tsx';         // What: Charge Row Component. Why: The ease modes' full-charge row, "Fill" or "Refill", is shared with the item editor. How: This is rendered once in the ease-mode settings below, with its words picked by direction.
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
-import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
+import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM and calls its staTrgFun.
 import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' Soonest/Latest bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
 import { LAT_LAB_OBJ  } from './ease-rows.tsx';         // What: Latest Label Object. Why: An ease conditional's later bound row is named by its direction. How: This is read for that row's heading.
 import { NonRowCom    } from './ease-rows.tsx';         // What: None Row Component. Why: Random mode's "No weight" row is shared with the item editor. How: This is rendered inside the random mode's row wrapper.
@@ -484,9 +484,9 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 											onChange={ () => patSetFun({ // What: On Change. Why: Switching mode must also reset the fields whose meaning depends on the mode. How: This patches the new mode plus a matching triggered/value starting point.
 
 
-												mode      : modKeyStr as ModNamTyp,                   // What: Mode. Why: This is the newly selected mode. How: This is modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
-												triggered : modKeyStr === 'ease-down',                // What: Triggered. Why: Ease-down starts charged and so triggered, every other mode starts untriggered. How: This is true only for 'ease-down'.
-												value     : modKeyStr === 'ease-down' ? thrValNum : 0 // What: Value. Why: Ease-down starts fully charged at its threshold, every other mode starts empty. How: This is thrValNum for 'ease-down', else 0.
+												mode      : modKeyStr as ModNamTyp,                       // What: Mode. Why: This is the newly selected mode. How: This is modKeyStr. // What: Type Assertion Note. Why: Object.entries types its keys as plain strings. How: modKeyStr is read as a mode name, since it comes from the mode table's own keys.
+												triggered : CON_NAM_OBJ.staTrgFun( modKeyStr ),           // What: Triggered. Why: Ease-down starts charged and so triggered, every other mode starts untriggered. How: This reads CON_NAM_OBJ.staTrgFun.
+												value     : PIC_NAM_OBJ.staValFun( modKeyStr, thrValNum ) // What: Value. Why: Ease-down starts fully charged at its threshold, every other mode starts empty. How: This calls PIC_NAM_OBJ.staValFun with thrValNum.
 
 
 											}) }
