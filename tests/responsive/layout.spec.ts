@@ -27,13 +27,14 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * Measures the layout of each page state (a tab as it opens, or an expanded
  * state such as an open editor) on real data at phone, tablet, and desktop
  * widths, from 375 pixels up. Each state is loaded at each width and checked
- * three ways: the page or the main area scrolling sideways; visible content
- * reaching past the screen's edges, or text spilling out of its own box,
- * outside any container that scrolls sideways; and controls (buttons, inputs,
- * tabs) and group progress dashes overlapping one another. Each problem about
- * an element names it by its hook, label, or tag, followed by its opening
- * text. A full-page screenshot of every state lands in tests/output/responsive
- * for a look by eye, since no measurement catches everything that looks wrong.
+ * three ways: the page scrolling sideways, or the main area holding content
+ * wider than itself, which a script could scroll; visible content reaching
+ * past the screen's edges, or text spilling out of its own box, outside any
+ * container that scrolls sideways; and controls (buttons, inputs, tabs) and
+ * group progress dashes overlapping one another. Each problem about an element
+ * names it by its hook, label, or tag, followed by its opening text. A
+ * full-page screenshot of every state lands in tests/output/responsive for a
+ * look by eye, since no measurement catches everything that looks wrong.
  * Each state is also checked for overlaps alone at 320 pixels, the narrowest
  * width the reflow checks use.
  *
@@ -330,11 +331,10 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 
 
-	const maiConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' );                       // What: Main Container Element. Why: The main area scrolls on its own. How: This finds it.
-	const maiCliBoo = !!maiConEle && [ 'clip', 'hidden' ].includes( getComputedStyle( maiConEle ).overflowX ); // What: Main Clip Boolean. Why: A main area that clips sideways can't be scrolled sideways, whatever its content's width. How: This reads its horizontal overflow.
+	const maiConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' ); // What: Main Container Element. Why: The main area scrolls on its own. How: This finds it.
 
 
-	if ( maiConEle && !maiCliBoo && maiConEle.scrollWidth > maiConEle.clientWidth + 1 ) issMesArr.push( `main area scrolls sideways: ${ maiConEle.scrollWidth.toLocaleString( 'en-US' ) } wide in ${ maiConEle.clientWidth.toLocaleString( 'en-US' ) }` ); // What: Main Scroll Check. Why: The main area must not scroll sideways either. How: This compares its widths.
+	if ( maiConEle && maiConEle.scrollWidth > maiConEle.clientWidth + 1 ) issMesArr.push( `main area holds sideways overflow: ${ maiConEle.scrollWidth.toLocaleString( 'en-US' ) } wide in ${ maiConEle.clientWidth.toLocaleString( 'en-US' ) }` ); // What: Main Overflow Check. Why: A script can scroll the main area sideways even where its overflow is hidden, leaving the content shifted. How: This compares its content width with its own.
 
 	// #endregion Sideways Scroll Checks
 

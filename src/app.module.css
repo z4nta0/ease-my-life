@@ -1108,13 +1108,13 @@
 
 /* #region appConMai */
 
-.appConMai { /* What: App Content Main. Why: The active tab scrolls in its own area, with side padding each layout can change, clipped horizontally so the background flourish's edge glyphs never scroll it sideways. How: This fills the remaining space, pads it from --mai-hor-pad, scrolls vertically, and eases padding changes between layouts. */
+.appConMai { /* What: App Content Main. Why: The active tab scrolls in its own area, with side padding each layout can change and no sideways scroll. How: This fills the remaining space, pads it from --mai-hor-pad, scrolls vertically, and eases padding changes between layouts. */
 
 
 	flex                  : 1;
 	min-height            : 0;
 	min-width             : 0;
-	overflow-x            : hidden;                                            /* What: Explicit Horizontal Clip. Why: Setting overflow-y alone makes overflow-x compute to auto, giving main its own sideways scroll that the flourish's edge glyphs would push. How: This sets it to hidden explicitly. */
+	overflow-x            : hidden;                                            /* What: Explicit Horizontal Clip. Why: Setting overflow-y alone makes overflow-x compute to auto, which would give main a sideways scrollbar for anything that ever ran wide. How: This sets it to hidden explicitly. */
 	overflow-y            : auto;
 	padding-bottom        : var( --spa-ver-p07 );                              /* Spacing Vertical Base Plus 7 ~= 104.323px */
 	padding-left          : var( --mai-hor-pad, var( --spa-hor-p01 ) );        /* Main Horizontal Padding, set by its layout rules, falling back to Spacing Horizontal Base Plus 1 ~= 19.304px */
@@ -1143,7 +1143,7 @@
 .appConMai[data-tab-today-active] { /* What: Today App Content Main. Why: The Today tab runs edge to edge. How: This drops the side padding while Today shows, though the side placement's and the widest bottom layout's own padding rules still override it. */
 
 
-	--mai-hor-pad : 0;
+	--mai-hor-pad : 0rem; /* What: Zero Length. Why: The tab wrapper negates this value in a calc, which needs a length. How: The unit makes it one. */
 
 
 }
@@ -1217,10 +1217,15 @@
 
 }
 
-.tabFadDiv { /* What: Tab Fade Div. Why: Switching tabs should fade and lift the new tab in rather than snap. How: This plays the shared fade each time the keyed wrapper remounts. */
+/* #region tabFadDiv */
+
+.tabFadDiv { /* What: Tab Fade Div. Why: Switching tabs should fade and lift the new tab in rather than snap, and the flourish's edge glyphs must not widen the main area, which a script could then scroll sideways. How: This plays the shared fade each time the keyed wrapper remounts, and clips sideways at the main area's own edges. */
 
 
-	animation : global( tabOpenFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global tabOpenFadeIn Keyframes. Why: The tabOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	animation  : global( tabOpenFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global tabOpenFadeIn Keyframes. Why: The tabOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	margin     : 0 calc( var( --mai-hor-pad, var( --spa-hor-p01 ) ) * -1 );              /* Main Horizontal Padding, set by its layout rules, falling back to Spacing Horizontal Base Plus 1 ~= 19.304px */ /* What: Edge Reach. Why: The glyphs show in the main area's side padding too. How: This widens the wrapper over that padding, which its own padding then gives back to the content. */
+	overflow-x : clip;                                                                   /* What: Sideways Clip. Why: A hidden overflow can still be scrolled by a script, leaving the content shifted. How: clip leaves nothing to scroll, and keeps the vertical overflow visible. */
+	padding    : 0 var( --mai-hor-pad, var( --spa-hor-p01 ) );                           /* Main Horizontal Padding, set by its layout rules, falling back to Spacing Horizontal Base Plus 1 ~= 19.304px */
 
 
 }
@@ -1251,6 +1256,8 @@
 
 
 }
+
+/* #endregion tabFadDiv */
 
 /* #endregion appConMai */
 

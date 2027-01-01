@@ -513,8 +513,8 @@ function plaGriFun ( colCouNum : number, rowCouNum : number ) : { colIndNum : nu
  * COL_WID_NUM) would usually end up short of the true gutter edge and leave a
  * strip of dead space beyond it, defeating the bleed entirely. Anchoring flush
  * against the real edge instead means a glyph's own rendered width can exceed
- * that leftover band and does the bleeding on its own; .appConMai's own
- * overflow-x: hidden clips whatever crosses its edge.
+ * that leftover band and does the bleeding on its own; app.tsx's tabFadDiv
+ * wrapper clips whatever crosses the main area's edge.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

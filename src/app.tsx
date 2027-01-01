@@ -902,87 +902,96 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-				{ actIdeStr !== 'today' && ( // What: Other Tabs Visibility Check. Why: Every tab except Today shares one maiInnDiv wrapper for its background flourish and fade transition. How: This renders the shared wrapper, and inside it whichever specific tab matches actIdeStr, only while actIdeStr isn't 'today'.
+				{ actIdeStr !== 'today' && ( // What: Other Tabs Visibility Check. Why: Every tab except Today shares one fade wrapper and one maiInnDiv column for its background flourish. How: This renders the two, and inside them whichever specific tab matches actIdeStr, only while actIdeStr isn't 'today'.
 
 
 					<div
 						key={ actIdeStr }
-						ref={ maiInnRef }
 
-						className={` ${ cssModObj.maiInnDiv }   ${ cssModObj.tabFadDiv } `}
-					>{ /* What: Main Inner Div Element. Why: Every non-Today tab needs the same centered column with a fade transition (tabFadDiv), a stable per-tab key so React remounts it on switch, and a shared ref for the background flourish to measure. How: This wraps whichever tab matches actIdeStr below, remounting (and replaying the fade) every time the active tab changes. */ }
-
-
-						<BacFloCom
-							meaEleRef={ maiInnRef }
-							tabIdeStr={ actIdeStr }
-						/>{ /* What: Background Flourish Component. Why: The decorative background glyphs need to know which tab they're behind and where to measure their bounds. How: This is passed the shared maiInnDiv ref and the current tab ID. */ }
+						className={ cssModObj.tabFadDiv }
+					>{ /* What: Tab Fade Div Element. Why: Each tab should fade in as it opens, and its flourish has to be clipped before it widens the main area. How: The per-tab key remounts this on every switch, replaying the fade, and its full width clips whatever its column's glyphs push past the edges. */ }
 
 
+						<div
+							ref={ maiInnRef }
 
-						{ actIdeStr === 'picker' && ( // What: Picker Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabPicCom only while actIdeStr is 'picker'.
-
-
-							<TabPicCom
-								actStoObj={ actStoObj }
-								aniStyStr={ staAppObj.appearance.pickAnim }
-								staAppObj={ staAppObj }
-
-								onNavHomFun={ () => selTabFun( 'today' ) }
-								onNavTabFun={ selTabFun }
-							/> // What: Tab Picker Component. Why: This is the actual Pickers tab content. How: This is passed the shared state/actions plus the persisted pick-animation style.
+							className={ cssModObj.maiInnDiv }
+						>{ /* What: Main Inner Div Element. Why: Every non-Today tab needs the same centered column and a shared ref for the background flourish to measure. How: This holds whichever tab matches actIdeStr below, beside its flourish. */ }
 
 
-						) }
+							<BacFloCom
+								meaEleRef={ maiInnRef }
+								tabIdeStr={ actIdeStr }
+							/>{ /* What: Background Flourish Component. Why: The decorative background glyphs need to know which tab they're behind and where to measure their bounds. How: This is passed the shared maiInnDiv ref and the current tab ID. */ }
 
 
 
-						{ actIdeStr === 'stats' && ( // What: Stats Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabStaCom only while actIdeStr is 'stats'.
+							{ actIdeStr === 'picker' && ( // What: Picker Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabPicCom only while actIdeStr is 'picker'.
 
 
-							<TabStaCom
-								actStoObj={ actStoObj }
-								staAppObj={ staAppObj }
+								<TabPicCom
+									actStoObj={ actStoObj }
+									aniStyStr={ staAppObj.appearance.pickAnim }
+									staAppObj={ staAppObj }
 
-								onNavHomFun={ () => selTabFun( 'today' ) }
-								onNavTabFun={ selTabFun }
-							/> // What: Tab Stats Component. Why: This is the actual Stats tab content. How: This is passed the shared state/actions.
-
-
-						) }
+									onNavHomFun={ () => selTabFun( 'today' ) }
+									onNavTabFun={ selTabFun }
+								/> // What: Tab Picker Component. Why: This is the actual Pickers tab content. How: This is passed the shared state/actions plus the persisted pick-animation style.
 
 
-
-						{ actIdeStr === 'data' && ( // What: Data Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabDatCom only while actIdeStr is 'data'.
-
-
-							<TabDatCom
-								actStoObj={ actStoObj }
-								staAppObj={ staAppObj }
-
-								onNavHomFun={ () => selTabFun( 'today' ) }
-								onNavTabFun={ selTabFun }
-							/> // What: Tab Data Component. Why: This is the actual Data tab content. How: This is passed the shared state/actions.
-
-
-						) }
+							) }
 
 
 
-						{ actIdeStr === 'settings' && ( // What: Settings Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabSetCom only while actIdeStr is 'settings'.
+							{ actIdeStr === 'stats' && ( // What: Stats Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabStaCom only while actIdeStr is 'stats'.
 
 
-							<TabSetCom
-								accSynObj={ accSynObj }
-								actStoObj={ actStoObj }
-								staAppObj={ staAppObj }
+								<TabStaCom
+									actStoObj={ actStoObj }
+									staAppObj={ staAppObj }
 
-								onNavHomFun={ () => selTabFun( 'today' ) }
-								onNavTabFun={ selTabFun }
-							/> // What: Tab Settings Component. Why: This is the actual Settings tab content. How: This is passed the shared state/actions.
+									onNavHomFun={ () => selTabFun( 'today' ) }
+									onNavTabFun={ selTabFun }
+								/> // What: Tab Stats Component. Why: This is the actual Stats tab content. How: This is passed the shared state/actions.
 
 
-						) }
+							) }
+
+
+
+							{ actIdeStr === 'data' && ( // What: Data Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabDatCom only while actIdeStr is 'data'.
+
+
+								<TabDatCom
+									actStoObj={ actStoObj }
+									staAppObj={ staAppObj }
+
+									onNavHomFun={ () => selTabFun( 'today' ) }
+									onNavTabFun={ selTabFun }
+								/> // What: Tab Data Component. Why: This is the actual Data tab content. How: This is passed the shared state/actions.
+
+
+							) }
+
+
+
+							{ actIdeStr === 'settings' && ( // What: Settings Tab Visibility Check. Why: Only one tab's content should render at a time. How: This renders TabSetCom only while actIdeStr is 'settings'.
+
+
+								<TabSetCom
+									accSynObj={ accSynObj }
+									actStoObj={ actStoObj }
+									staAppObj={ staAppObj }
+
+									onNavHomFun={ () => selTabFun( 'today' ) }
+									onNavTabFun={ selTabFun }
+								/> // What: Tab Settings Component. Why: This is the actual Settings tab content. How: This is passed the shared state/actions.
+
+
+							) }
+
+
+						</div>
 
 
 					</div>
