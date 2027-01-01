@@ -651,11 +651,13 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 	// #region Finish Form Visibility
 
-	const accReaBoo = !accSynObj.accLoaBoo; // What: Account Ready Boolean. Why: The finish form waits until the account is known. How: This negates the loading flag.
+	const accReaBoo = !accSynObj.accLoaBoo; // What: Account Ready Boolean. Why: The finish form and the signed-out rows wait until the account is known. How: This negates the loading flag.
 	const linWaiBoo = accSynObj.linNeeBoo;  // What: Link Waiting Boolean. Why: An opened link may still need its address. How: This reads that flag.
 	const usrMisBoo = !accUsrObj;           // What: User Missing Boolean. Why: Only a signed-out visitor finishes a sign-in. How: This is true without a user.
 
-	const finShoBoo = accReaBoo && usrMisBoo && linWaiBoo; // What: Finish Show Boolean. Why: The finish form shows for a link still waiting on its address. How: This combines the three checks.
+	const sigOutBoo = accReaBoo && usrMisBoo; // What: Signed Out Boolean. Why: The finish form and the signed-out rows both need a known account with nobody signed in. How: This combines the two checks.
+
+	const finShoBoo = sigOutBoo && linWaiBoo; // What: Finish Show Boolean. Why: The finish form shows for a link still waiting on its address. How: This adds the waiting check to sigOutBoo.
 
 	// #endregion Finish Form Visibility
 
@@ -719,7 +721,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-				{ !accSynObj.accLoaBoo && !accUsrObj && ( // What: Signed Out Check. Why: Nobody is signed in. How: This shows the Google row, the email form unless a link is waiting for its address, and the paste form once a link was sent.
+				{ sigOutBoo && ( // What: Signed Out Check. Why: Nobody is signed in. How: This shows the Google row, the email form unless a link is waiting for its address, and the paste form once a link was sent.
 
 
 					<>{ /* What: Signed Out Fragment. Why: The sign-in rows for a signed-out visitor belong together. How: This groups them. */ }
