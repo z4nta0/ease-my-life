@@ -698,7 +698,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 				id     : newIdeStr,                               // What: ID. Why: The pool item needs its own ID. How: This uses newIdeStr.
 				name   : newNamStr,                               // What: Name. Why: The item starts with its de-duplicated name. How: This uses newNamStr.
 				value  : fulChrBoo ? PIC_NAM_OBJ.THR_VAL_NUM : 0, // What: Value. Why: An item that should start full begins at the threshold, otherwise at 0. How: This uses THR_VAL_NUM when fulChrBoo, otherwise 0.
-				weight : 1,                                       // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
+				weight : PIC_NAM_OBJ.DEF_WEI_NUM,                 // What: Weight. Why: Every item starts at the baseline weight. How: This is PIC_NAM_OBJ.DEF_WEI_NUM.
 
 				...easBanObj // What: Ease Band Spread. Why: The item carries the tour's or the default drift band. How: This spreads in easeMin and easeMax.
 

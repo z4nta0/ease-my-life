@@ -710,7 +710,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 			name     : NEW_ITE_STR,                                                                           // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
 			vacation : false,                                                                                 // What: Vacation. Why: A new item starts active. How: This is false.
 			value    : PIC_NAM_OBJ.staValFun( picDatObj.mode, PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ), // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This calls PIC_NAM_OBJ.staValFun with the picker's threshold.
-			weight   : 1                                                                                      // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
+			weight   : PIC_NAM_OBJ.DEF_WEI_NUM                                                                // What: Weight. Why: Every item starts at the baseline weight. How: This is PIC_NAM_OBJ.DEF_WEI_NUM.
 
 
 		} as IteRcdTyp );

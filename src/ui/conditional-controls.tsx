@@ -147,7 +147,7 @@ const conDraFun = ( picNamStr : string, exiNamArr : string[] = [] ) : Partial< C
 		threshold : PIC_NAM_OBJ.THR_VAL_NUM,         // What: Threshold. Why: This matches the same fallback thrValNum resolves to in CodConCom. How: This starts at the shared full-charge value, THR_VAL_NUM.
 		triggered : false,                           // What: Triggered. Why: A brand-new conditional has not yet resolved a triggered state for any day. How: This is a fixed starting value of false.
 		value     : 0,                               // What: Value. Why: A brand-new value-family-mode conditional starts fully uncharged. How: This is a fixed starting value of 0.
-		weight    : 1                                // What: Weight. Why: This mirrors the picker item default weight, kept for parity even though conditionals do not currently expose their own weight control. How: This is a fixed starting value of 1.
+		weight    : PIC_NAM_OBJ.DEF_WEI_NUM          // What: Weight. Why: This mirrors the picker item default weight, kept for parity even though conditionals do not currently expose their own weight control. How: This starts at PIC_NAM_OBJ.DEF_WEI_NUM.
 
 
 	};

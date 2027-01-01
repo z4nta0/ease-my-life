@@ -82,25 +82,23 @@ const NEW_ITE_STR = 'New item'; // What: New Item String. Why: Every new item, h
 function buiIteFun ( curPicObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >, sibIteArr : IteRcdTyp[], newNamStr : string, optIdeStr? : string ) : IteRcdTyp {
 
 
-	const isaDowBoo = curPicObj && curPicObj.mode === 'ease-down';                                     // What: Is-A Down Boolean. Why: Only Ease Down needs the special charged-value/fairness-weight treatment below. How: This is true only when curPicObj exists and its own mode is 'ease-down'.
-	const isaEasBoo = curPicObj && PIC_NAM_OBJ.isaEasFun( curPicObj.mode );     // What: Is-An Ease Boolean. Why: Both ease modes need their own drift-band fields stamped below. How: This is true when curPicObj's own mode is either ease-up or ease-down.
-
-	let weiValNum = 1; // What: Weight Value Number. Why: Every non-ease-down item just uses the plain default weight; only ease-down overrides it below. How: This starts at 1.
-	let iniValNum = 0; // What: Initial Value Number. Why: Every non-ease-down item just uses the plain default value; only ease-down overrides it below. How: This starts at 0.
+	const isaDowBoo = curPicObj && curPicObj.mode === 'ease-down';                                           // What: Is-A Down Boolean. Why: Only Ease Down needs the special fairness-weight treatment below. How: This is true only when curPicObj exists and its own mode is 'ease-down'.
+	const isaEasBoo = curPicObj && PIC_NAM_OBJ.isaEasFun( curPicObj.mode );                                  // What: Is-An Ease Boolean. Why: Both ease modes need their own drift-band fields stamped below. How: This is true when curPicObj's own mode is either ease-up or ease-down.
+	const iniValNum = PIC_NAM_OBJ.staValFun( curPicObj.mode, PIC_NAM_OBJ.thrValFun( curPicObj.threshold ) ); // What: Initial Value Number. Why: A new ease-down item starts fully charged, and every other mode starts empty. How: This calls PIC_NAM_OBJ.staValFun with curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 
 
-	if ( isaDowBoo ) { // What: Ease-Down Defaults Guard. Why: Only ease-down needs its own charged value and fairness-averaged weight computed. How: This overwrites iniValNum/weiValNum with the ease-down-specific computation below.
+	let weiValNum = PIC_NAM_OBJ.DEF_WEI_NUM; // What: Weight Value Number. Why: Every non-ease-down item just uses the plain default weight; only ease-down overrides it below. How: This starts at PIC_NAM_OBJ.DEF_WEI_NUM.
 
 
-		iniValNum = PIC_NAM_OBJ.thrValFun( curPicObj.threshold ); // What: Charged Value Set. Why: A new ease-down item starts fully charged, same as every other item in that mode. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
+	if ( isaDowBoo ) { // What: Ease-Down Weight Guard. Why: Only ease-down needs a fairness-averaged weight. How: This overwrites weiValNum with the average computed below.
 
 
 		const peeWeiArr = sibIteArr.map( ( curIteObj ) => curIteObj.weight ?? PIC_NAM_OBJ.DEF_WEI_NUM ).filter( ( curWeiNum ) => curWeiNum > 0 ); // What: Peer Weight Array. Why: The average below must exclude the weight-0 active item, so a fresh streak's own zero can't drag the newcomer down. How: This maps sibIteArr to its own weights (defaulting to DEF_WEI_NUM), then drops any that are 0 or below.
 
 
-		weiValNum = peeWeiArr.length // What: Fairness Weight Average. Why: A brand-new item should join the rotation at roughly its peers' own average standing, not always at 1. How: This averages peeWeiArr, rounds, and floors at 1, else falls back to 1 when there are no peers yet.
+		weiValNum = peeWeiArr.length // What: Fairness Weight Average. Why: A brand-new item should join the rotation at roughly its peers' own average standing, not always at 1. How: This averages peeWeiArr, rounds, and floors at 1, else falls back to PIC_NAM_OBJ.DEF_WEI_NUM when there are no peers yet.
 			? Math.max( 1, Math.round( peeWeiArr.reduce( ( sumValNum, curValNum ) => sumValNum + curValNum, 0 ) / peeWeiArr.length ) ) // What: Peer Average Branch. Why: Existing peers give a fair starting weight. How: This averages the peers' weights, rounded and floored at 1.
-			: 1; // What: No Peers Branch. Why: A first item has no peers to average. How: This starts it at weight 1.
+			: PIC_NAM_OBJ.DEF_WEI_NUM; // What: No Peers Branch. Why: A first item has no peers to average. How: This starts it at the default weight.
 
 
 	}
@@ -117,7 +115,7 @@ function buiIteFun ( curPicObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >,
 		picks      : 0,                                                                        // What: Picks. Why: A brand-new item has never been picked. How: This is 0.
 		vacation   : false,                                                                    // What: Vacation. Why: A brand-new item starts active. How: This is false.
 		value      : iniValNum,                                                                // What: Value. Why: Ease Down items start fully charged while every other mode starts empty. How: This is iniValNum, resolved above.
-		weight     : weiValNum,                                                                // What: Weight. Why: Ease Down items join at their peers' average weight while every other mode starts at 1. How: This is weiValNum, resolved above.
+		weight     : weiValNum,                                                                // What: Weight. Why: Ease Down items join at their peers' average weight while every other mode starts at the default. How: This is weiValNum, resolved above.
 
 		...( isaEasBoo ? PIC_NAM_OBJ.aveEasFun( sibIteArr, curPicObj.id ) : {} ) // What: Drift Band Spread. Why: An ease-mode item needs its own drift band stamped at creation, matching this picker's current average. How: This spreads PIC_NAM_OBJ.aveEasFun's easeMin/easeMax only when isaEasBoo is true.
 
@@ -167,15 +165,11 @@ function buiIteFun ( curPicObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >,
 function modDefFun ( newModStr : string, thrValNum : number ) : Partial< IteRcdTyp > {
 
 
-	if ( newModStr === 'ease-down' ) return { easeMax : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, easeMin : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin, value : thrValNum, weight : 1 }; // What: Ease Down Defaults Guard. Why: Ease Down items start fully charged. How: This returns the default drift band with value at the threshold.
+	if ( PIC_NAM_OBJ.isaEasFun( newModStr ) ) return { easeMax : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, easeMin : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin, value : PIC_NAM_OBJ.staValFun( newModStr, thrValNum ), weight : PIC_NAM_OBJ.DEF_WEI_NUM }; // What: Ease Defaults Guard. Why: Ease items need a drift band, and only Ease Down items start charged. How: This returns the default drift band, with value from PIC_NAM_OBJ.staValFun.
 
 
 
-	if ( newModStr === 'ease-up' ) return { easeMax : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, easeMin : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin, value : 0, weight : 1 }; // What: Ease Up Defaults Guard. Why: Ease Up items start uncharged. How: This returns the default drift band with value 0.
-
-
-
-	return { value : 0, weight : 1 }; // What: Plain Defaults Return. Why: Every other type only uses weight and value. How: This resets both to their starting values.
+	return { value : 0, weight : PIC_NAM_OBJ.DEF_WEI_NUM }; // What: Plain Defaults Return. Why: Every other type only uses weight and value. How: This resets both to their starting values.
 
 
 }
