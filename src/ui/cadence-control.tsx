@@ -144,6 +144,53 @@ const CAD_OPT_ARR : { keyStr : CadNamTyp, labStr : string, subEle : React.JSX.El
 
 // #region Components
 
+type DtcProTyp = { cadNamStr : CadNamTyp }; // What: Day-Tip-Component Props Type. Why: The bubble's copy depends on the cadence it explains. How: This types DayTipCom's props.
+
+// #region DayTipCom
+
+/**
+ * DayTipCom = Day Tip Component
+ *
+ * @summary
+ * Draws the inline "?" help bubble whose copy explains how a cadence
+ * interacts with a picker's own "Which days?" control.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.cadNamStr - Cadence Name String: The cadence whose tip copy
+ *                          the bubble shows.
+ *
+ * @returns The help bubble.
+ *
+ * @example
+ * ```tsx
+ * DayTipCom({ cadNamStr }) // => <DayTipCom />
+ * ```
+ *
+*/
+
+function DayTipCom ( { cadNamStr } : DtcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<InfTipCom
+			className={ cssModObj.helBubSpa }
+
+			labTexStr={ CAD_NAM_OBJ.tipMesFun( cadNamStr, 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the cadence.
+		>?</InfTipCom> // What: Info Tip Component. Why: A cadence's anchor day interacts with a picker's own Days control, which needs explaining. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy.
+
+
+	);
+
+
+}
+
+// #endregion DayTipCom
+
+
+
 type AlcProTyp = { cadNamStr : CadNamTyp, labTexStr : string }; // What: Anchor-Label-Component Props Type. Why: Each anchor subsection's label names its own question and its own cadence's tip. How: This types AncLabCom's props.
 
 // #region AncLabCom
@@ -177,18 +224,14 @@ function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : React.JSX.Element 
 	return (
 
 
-		<span className={ cssModObj.fieLabSpa }>{ /* What: Field Label Span Element. Why: This is an anchor subsection's own plain label, with an inline "?" help bubble. How: This renders labTexStr followed by the InfTipCom below. */ }
+		<span className={ cssModObj.fieLabSpa }>{ /* What: Field Label Span Element. Why: This is an anchor subsection's own plain label, with an inline "?" help bubble. How: This renders labTexStr followed by the DayTipCom below. */ }
 
 
 			{ labTexStr }
 
 
 
-			<InfTipCom
-				className={ cssModObj.helBubSpa }
-
-				labTexStr={ CAD_NAM_OBJ.tipMesFun( cadNamStr, 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the subsection's cadence.
-			>?</InfTipCom>{ /* What: Info Tip Component. Why: The cadence's own anchor day interacts with a picker's own Days control, which needs explaining. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy. */ }
+			<DayTipCom cadNamStr={ cadNamStr } />{ /* What: Day Tip Component. Why: The cadence's own anchor day interacts with a picker's own Days control, which needs explaining. How: This renders the shared help bubble for cadNamStr. */ }
 
 
 		</span>
@@ -352,7 +395,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 	const cadLabEle = ( // What: Cadence Label Element. Why: The top field's label asks how often and, on the daily cadence, explains it with an inline "?" help bubble, so it's built once here. How: This renders the plain label span holding the literal text "How often?" and, while norCadObj.cadence is 'daily', the help bubble.
 
 
-		<span className={ cssModObj.fieLabSpa }>{ /* What: Field Label Span Element. Why: This is the cadence field's own plain label, with an inline "?" help bubble on the daily mode. How: This renders the literal text "How often?" followed by the conditional InfTipCom below. */ }
+		<span className={ cssModObj.fieLabSpa }>{ /* What: Field Label Span Element. Why: This is the cadence field's own plain label, with an inline "?" help bubble on the daily mode. How: This renders the literal text "How often?" followed by the conditional help bubble below. */ }
 
 
 			How often?
@@ -369,14 +412,10 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 					data-help-return-active={ ( !dayLeaObj.cloBoo && hasLefRef.current ) || undefined } // What: Help Return Active Attribute. Why: The bubble fades in only when it comes back, not when the editor first opens. How: This sets the presence-only attribute on daily once another cadence has shown.
 
 					onAnimationEnd={ dayLeaObj.onLeaEndFun } // What: On Animation End. Why: The bubble unmounts once its own leave has ended. How: This hands the end event to the leave, which acts only on the wrapper's own.
-				>{ /* What: Daily Help Span Element. Why: The bubble needs a wrapper that fades and reports its leave's end. How: This holds the InfTipCom below. */ }
+				>{ /* What: Daily Help Span Element. Why: The bubble needs a wrapper that fades and reports its leave's end. How: This holds the DayTipCom below. */ }
 
 
-					<InfTipCom
-						className={ cssModObj.helBubSpa }
-
-						labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
-					>?</InfTipCom>{ /* What: Info Tip Component. Why: The daily cadence has no anchor label of its own, so its explanation of how it interacts with a picker's own Days control sits beside this label. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy. */ }
+					<DayTipCom cadNamStr='daily' />{ /* What: Day Tip Component. Why: The daily cadence has no anchor label of its own, so its explanation sits beside this label. How: This renders the shared help bubble for 'daily'. */ }
 
 
 				</span>
@@ -587,38 +626,24 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-							{ norCadObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The monthly detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday selects while norCadObj.dateMode is 'nthWeekday', the plain day-of-month select otherwise.
+							<div
+								key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+								className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+							>{ /* What: Field Row Div Element. Why: The monthly anchor selects read best inline with their own leading word. How: This wraps the "On the" span and whichever selects the date mode calls for. */ }
 
 
-								<div
-									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
-
-									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
-								>{ /* What: Field Row Div Element. Why: The ordinal and weekday selects read best inline with their own leading word. How: This wraps the "On the" span and the 2 selects below. */ }
-
-
-									<span>On the</span>{ /* What: On The Span Element. Why: This is the inline control's own leading words. How: This renders the literal text "On the". */ }
+								<span>On the</span>{ /* What: On The Span Element. Why: This is the inline control's own leading words. How: This renders the literal text "On the". */ }
 
 
 
-									{ nthSelEle }
+								{ norCadObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The monthly detail row's own contents depend on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday selects while norCadObj.dateMode is 'nthWeekday', the plain day-of-month select otherwise.
 
 
-								</div>
+									nthSelEle
 
 
-							) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain day-of-month select instead. How: This renders the else branch, taken while norCadObj.dateMode isn't 'nthWeekday'.
-
-
-								<div
-									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
-
-									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
-								>{ /* What: Field Row Div Element. Why: The anchor-day-of-month select reads best inline with its own leading word. How: This wraps the "On the" span and the day-of-month select below. */ }
-
-
-									<span>On the</span>{ /* What: On The Span Element. Why: This is the inline control's own leading words. How: This renders the literal text "On the". */ }
-
+								) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain day-of-month select instead. How: This renders the else branch, taken while norCadObj.dateMode isn't 'nthWeekday'.
 
 
 									<DomSelCom
@@ -631,13 +656,13 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 										ariLabStr='Anchor day of month'
 
 										onChange={ ( dayValNum ) => setPatFun( { anchorDom : dayValNum } ) }
-									/>{ /* What: Day-Of-Month Select Component. Why: This is the actual control for choosing the monthly anchor day. How: This offers the 1st through the 31st and commits the chosen day straight through setPatFun. */ }
+									/> // What: Day-Of-Month Select Component. Why: This is the actual control for choosing the monthly anchor day. How: This offers the 1st through the 31st and commits the chosen day straight through setPatFun.}
 
 
-								</div>
+								) }
 
 
-							) }
+							</div>
 
 
 
@@ -673,65 +698,67 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
-							{ norCadObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The yearly detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while norCadObj.dateMode is 'nthWeekday', the plain month-plus-day selects otherwise.
+							<div
+								key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
+
+								className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
+							>{ /* What: Field Row Div Element. Why: The yearly selects read best inline together. How: This wraps whichever selects and words the date mode calls for. */ }
 
 
-								<div
-									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
-
-									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
-								>{ /* What: Field Row Div Element. Why: The ordinal, weekday, and month selects read best inline together. How: This wraps all 3 selects below. */ }
+								{ norCadObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The yearly detail row's own contents depend on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while norCadObj.dateMode is 'nthWeekday', the plain month-plus-day selects otherwise.
 
 
-									{ nthSelEle }
+									<>
 
 
-
-									<span>of</span>{ /* What: Of Span Element. Why: This is the inline control's own connecting word between the weekday and month selects. How: This renders the literal text "of". */ }
-
-
-
-									{ monSelEle }
-
-
-								</div>
-
-
-							) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while norCadObj.dateMode isn't 'nthWeekday'.
-
-
-								<div
-									key={ norCadObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
-
-									className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
-								>{ /* What: Field Row Div Element. Why: The anchor-month and anchor-day selects read best inline with their own leading word. How: This wraps the "Every" span and the 2 selects below. */ }
-
-
-									<span>Every</span>{ /* What: Every Span Element. Why: This is the inline control's own leading word. How: This renders the literal text "Every". */ }
+										{ nthSelEle }
 
 
 
-									{ monSelEle }
+										<span>of</span>{ /* What: Of Span Element. Why: This is the inline control's own connecting word between the weekday and month selects. How: This renders the literal text "of". */ }
 
 
 
-									<DomSelCom
-										className={ cssModObj.ancPicSel }
-
-										dayCouNum={ ancDimFun( norCadObj.anchorMonth ) } // What: Day Count Number. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as ancDimFun gives the anchor month.
-										ordLabBoo={ true }
-										value={ ancClaFun( norCadObj.anchorDay, norCadObj.anchorMonth ) } // What: Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped by ancClaFun at the anchor month's own day count.
-
-										ariLabStr='Anchor day'
-
-										onChange={ ( dayValNum ) => setPatFun( { anchorDay : dayValNum } ) }
-									/>{ /* What: Day-Of-Month Select Component. Why: This is the actual control for choosing the yearly anchor day, clamped to whatever the anchor month's own real length allows. How: This commits the chosen day straight through setPatFun. */ }
+										{ monSelEle }
 
 
-								</div>
+									</> // What: Nth-Weekday Selects Fragment. Why: The ordinal, weekday, and month selects share the row. How: This groups them with the connecting word.
 
 
-							) }
+								) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while norCadObj.dateMode isn't 'nthWeekday'.
+
+
+									<>
+
+
+										<span>Every</span>{ /* What: Every Span Element. Why: This is the inline control's own leading word. How: This renders the literal text "Every". */ }
+
+
+
+										{ monSelEle }
+
+
+
+										<DomSelCom
+											className={ cssModObj.ancPicSel }
+
+											dayCouNum={ ancDimFun( norCadObj.anchorMonth ) } // What: Day Count Number. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as ancDimFun gives the anchor month.
+											ordLabBoo={ true }
+											value={ ancClaFun( norCadObj.anchorDay, norCadObj.anchorMonth ) } // What: Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped by ancClaFun at the anchor month's own day count.
+
+											ariLabStr='Anchor day'
+
+											onChange={ ( dayValNum ) => setPatFun( { anchorDay : dayValNum } ) }
+										/>{ /* What: Day-Of-Month Select Component. Why: This is the actual control for choosing the yearly anchor day, clamped to whatever the anchor month's own real length allows. How: This commits the chosen day straight through setPatFun. */ }
+
+
+									</> // What: Plain Date Selects Fragment. Why: The month and day selects share the row. How: This groups them with the leading word.
+
+
+								) }
+
+
+							</div>
 
 
 
