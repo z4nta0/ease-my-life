@@ -631,6 +631,41 @@ function segTalFun< T extends { keyStr : string }, U > ( segMetArr : readonly T[
 
 
 
+// #region shaPerFun
+
+/**
+ * shaPerFun = Share Percent Function
+ *
+ * @summary
+ * Gives a part's share of a total as a whole percentage, or 0 when the total
+ * is zero, so an empty total never divides.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param parValNum - Part Value Number: The amount whose share is wanted.
+ * @param totValNum - Total Value Number: The amount the part is a share of.
+ *
+ * @returns The rounded percentage, or 0 for a zero total.
+ *
+ * @example
+ * ```ts
+ * shaPerFun(1, 3) // => 33
+ * ```
+ *
+*/
+
+function shaPerFun ( parValNum : number, totValNum : number ) : number {
+
+
+	return totValNum ? Math.round( ( parValNum / totValNum ) * 100 ) : 0; // What: Share Percent Return. Why: A zero total has no shares to give. How: This rounds the part's fraction of the total to a whole percentage, or returns 0.
+
+
+}
+
+// #endregion shaPerFun
+
+
+
 const togDirFun = ( dirStr : string ) : string => dirStr === 'desc' ? 'asc' : 'desc'; // What: Toggle Direction Function. Why: Each sort toggle flips its list's direction the same way. How: This turns 'desc' into 'asc', and anything else into 'desc'.
 
 // #endregion Helpers
@@ -748,7 +783,7 @@ function BreBarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 								<span className={ cssModObj.legValSpa }>{ segCurObj.couNum.toLocaleString( 'en-US' ) }</span>{ /* What: Legend Value Span Element. Why: The legend row needs the segment's own raw count. How: This renders segCurObj.couNum. */ }
 
-								<span className={ cssModObj.legPerSpa }>{ totCouNum ? Math.round( ( segCurObj.couNum / totCouNum ) * 100 ) : 0 }%</span>{ /* What: Legend Percent Span Element. Why: The legend row needs the segment's own share of the total. How: This computes segCurObj.couNum as a percentage of totCouNum, guarding against a zero totCouNum. */ }
+								<span className={ cssModObj.legPerSpa }>{ shaPerFun( segCurObj.couNum, totCouNum ) }%</span>{ /* What: Legend Percent Span Element. Why: The legend row needs the segment's own share of the total. How: This computes segCurObj.couNum as a percentage of totCouNum through shaPerFun. */ }
 
 
 							</li>
@@ -1878,7 +1913,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 			firNum : firCouNum,                                                     // What: Fired Number. Why: The "triggered" card shows this. How: This passes the combined fired count.
 			lasStr : lasFirStr,                                                     // What: Last String. Why: The "last fired" card shows this. How: This passes the latest fire date.
-			ratNum : totCouNum ? Math.round( ( firCouNum / totCouNum ) * 100 ) : 0, // What: Rate Number. Why: The "fire rate" card shows this. How: This divides fired by total, guarding against zero.
+			ratNum : shaPerFun( firCouNum, totCouNum ), // What: Rate Number. Why: The "fire rate" card shows this. How: This takes fired's share of the total through shaPerFun.
 			totNum : totCouNum                                                      // What: Total Number. Why: The "cycles" card shows this. How: This passes the combined cycle count.
 
 
@@ -4417,7 +4452,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 														<ShaValCom
 															ranFraStr={ iteCurObj.couNum.toLocaleString( 'en-US' ) + ' / ' + denValNum.toLocaleString( 'en-US' ) } // What: Rank Fraction String. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This joins iteCurObj.couNum and denValNum with a slash.
-															ranPerStr={ ( denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 ) + '%' } // What: Rank Percent String. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator.
+															ranPerStr={ shaPerFun( iteCurObj.couNum, denValNum ) + '%' } // What: Rank Percent String. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This takes iteCurObj.couNum's share of denValNum through shaPerFun.
 														/> // What: Share Value Component. Why: The "Count" metric shows both a percentage and a raw fraction together. How: This renders the percent and the fraction as one share block.
 
 
