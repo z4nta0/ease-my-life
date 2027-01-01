@@ -1228,6 +1228,37 @@ function weiPicFun ( itePooArr : IteRcdTyp[], weiGetFun : ( iteRcdObj : IteRcdTy
 
 
 
+// #region weiValFun
+
+/**
+ * weiValFun = Weight Value Function
+ *
+ * @summary
+ * The weight an item's record counts as where a record with none set, or one
+ * set to 0, takes the default: new records built from a form or a sample
+ * definition, and the history simulation's draws. The weighting draws of the
+ * engine itself keep a set 0.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param weiIteObj - Weight Item Object: The record holding the weight, if it
+ *                    has one.
+ *
+ * @returns The record's weight, or the default weight.
+ *
+ * @example
+ * ```ts
+ * weiValFun({ weight : 3 }) // => 3
+ * ```
+ *
+*/
+
+const weiValFun = ( weiIteObj : { weight? : number } ) : number => weiIteObj.weight || DEF_WEI_NUM; // What: Weight Value Function. Why: See the doc comment just above. How: This falls back to DEF_WEI_NUM when the weight is unset or 0.
+
+// #endregion weiValFun
+
+
+
 type PicOptTyp = { // What: Pick Option Type. Why: A single pick can be steered by the caller. How: This describes picIteFun's options, every one optional.
 
 
@@ -1852,7 +1883,8 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	thrValFun   : thrValFun,   // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
 	visEntFun   : visEntFun,   // What: Visible Entry Function. Why: Today's counts and the streak skip a hidden picker's entries the same way. How: This exports visEntFun under its own matching name.
 	weiLabFun   : weiLabFun,   // What: Weight Label Function. Why: The Stats tab and the Day Log word a weight the same way. How: This exports weiLabFun under its own matching name.
-	weiPicFun   : weiPicFun    // What: Weighted Pick Function. Why: The history simulation draws items the same weighted way the engine does. How: This exports weiPicFun under its own matching name.
+	weiPicFun   : weiPicFun,   // What: Weighted Pick Function. Why: The history simulation draws items the same weighted way the engine does. How: This exports weiPicFun under its own matching name.
+	weiValFun   : weiValFun   // What: Weight Value Function. Why: The seed, the store, and the stats generator build records whose unset weight takes the default. How: This exports weiValFun under its own matching name.
 
 
 };

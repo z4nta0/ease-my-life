@@ -552,7 +552,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-			const curIteObj = PIC_NAM_OBJ.weiPicFun( itePooArr, ( weiIteObj ) => weiIteObj.weight || 1 )!; // What: Current Item Object. Why: This is the item this simulated day's own pick actually lands on. How: This draws one item from itePooArr through weiPicFun, weighted by each item's own weight. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already skipped this picker, so the draw always lands on an item.
+			const curIteObj = PIC_NAM_OBJ.weiPicFun( itePooArr, PIC_NAM_OBJ.weiValFun )!; // What: Current Item Object. Why: This is the item this simulated day's own pick actually lands on. How: This draws one item from itePooArr through weiPicFun, weighted by each item's own weight through weiValFun. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already skipped this picker, so the draw always lands on an item.
 
 
 			if ( itePooArr.length > 1 && Math.random() < 0.2 ) { // What: Reroll Simulation Guard. Why: The simulation gives each pick a 20% chance that the user rerolled once or twice before settling, so that history shows too. How: This only simulates a reroll when there is more than one eligible item and a 20% roll succeeds.
@@ -653,7 +653,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 			if ( !actIteObj ) { // What: New Active Item Guard. Why: This is the guard gating the whole block below: with no item currently active, one must be drawn and started at full charge. How: This checks actIteObj for falsiness before running the 2 statements below.
 
 
-				actIteObj = PIC_NAM_OBJ.weiPicFun( itePooArr, ( weiIteObj ) => weiIteObj.weight || 1 )!; // What: New Active Item Assignment. Why: With no item currently active, a fresh one must be drawn from this picker's own pool. How: This assigns a weighted pick from itePooArr to actIteObj. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already skipped the day, so the draw always lands on an item.
+				actIteObj = PIC_NAM_OBJ.weiPicFun( itePooArr, PIC_NAM_OBJ.weiValFun )!; // What: New Active Item Assignment. Why: With no item currently active, a fresh one must be drawn from this picker's own pool. How: This assigns a pick from itePooArr, weighted through weiValFun, to actIteObj. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: The empty-pool guard above already skipped the day, so the draw always lands on an item.
 
 				chrValNum = thrValNum; // What: Charge Value Full Reset. Why: A freshly-activated item must start at full charge, matching a real Ease Down pick. How: This sets chrValNum to thrValNum, resolved above.
 

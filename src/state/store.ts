@@ -3117,7 +3117,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				picks      : 0,                                                     // What: Picks. Why: A brand-new item has never been picked. How: This is 0.
 				vacation   : !!curIteObj.vacation,                                  // What: Vacation. Why: A form-set vacation flag must be honored. How: This coerces curIteObj.vacation to a real boolean.
 				value      : curIteObj.value != null ? curIteObj.value : iniValNum, // What: Value Honor-Or-Default. Why: A value the create form already set (e.g. "Fill all"/"Refill all" charging an ease item to threshold) must be honored; otherwise the mode's own default applies. How: This uses curIteObj.value when it isn't null/undefined, else iniValNum.
-				weight     : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),             // What: Weight. Why: Ease Down forces every item to a uniform starting weight while other modes honor a form-set one. How: This is 1 for ease-down, else curIteObj.weight defaulting to 1.
+				weight     : isaDowBoo ? 1 : PIC_NAM_OBJ.weiValFun( curIteObj ),    // What: Weight. Why: Ease Down forces every item to a uniform starting weight while other modes honor a form-set one. How: This is 1 for ease-down, else curIteObj's weight through weiValFun.
 
 				...( isaEasBoo ? { // What: Drift Band Spread. Why: Only an ease-mode item carries its own per-item drift band. How: This adds easeMin/easeMax (defaulting to the pickers' default band, DEF_EAS_OBJ) only when isaEasBoo is true.
 
