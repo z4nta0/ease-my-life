@@ -1143,11 +1143,10 @@ async function iniStoFun () : Promise< RawSavTyp > {
 			localStorage.setItem( BOO_KEY_STR, String( booCouNum ) ); // What: Boot Count Set Call. Why: The freshly-incremented count must actually be persisted for the next boot to read. How: This writes booCouNum back under BOO_KEY_STR as a string.
 
 
-			if ( booCouNum >= SNA_KEE_NUM ) localStorage.removeItem( MIG_SNA_STR ); // What: Snapshot Retirement Check. Why: The migration snapshot only exists to roll back a bad migration, not to live forever as a permanent plaintext copy. How: This removes it once booCouNum reaches SNA_KEE_NUM.
+			if ( booCouNum >= SNA_KEE_NUM ) { // What: Retirement Check. Why: The migration snapshot and each dead pre-IDB localStorage generation are plaintext copies of user data that only matter until IDB is proven. How: This removes the snapshot, then sweeps the dead generations, once booCouNum reaches SNA_KEE_NUM.
 
 
-
-			if ( booCouNum >= SNA_KEE_NUM ) { // What: Dead Generation Sweep Check. Why: Each dead pre-IDB localStorage generation is a full plaintext copy of user data that the current layer never reads again once IDB is proven. How: This sweeps them, gated on the same booCouNum threshold as the snapshot retirement above.
+				localStorage.removeItem( MIG_SNA_STR ); // What: Snapshot Retirement Call. Why: The migration snapshot only exists to roll back a bad migration, not to live forever. How: This removes it.
 
 
 				for ( const curKeyStr of ownKeyFun() ) { // What: Owned Key Sweep Loop. Why: Every owned key must be checked individually, since some (the keys in LIV_KEY_ARR) must survive this sweep. How: This iterates every key ownKeyFun finds.
