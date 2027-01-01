@@ -191,8 +191,9 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 
 
 
-	const steResNum = ( preConObj.chargeStep ?? 0 ) > 0 ? preConObj.chargeStep! : aftConObj.chargeStep; // What: Step Result Number. Why: A set step is kept, an unset one is rolled. How: This uses the set step or the rolled result. // What: Non-Null Note. Why: The branch only reads chargeStep after checking it's above 0. How: The ! tells TypeScript it's set here.
-	const valFamBoo = [ 'dynamic', 'ease-down', 'ease-up' ].includes( preConObj.mode );                 // What: Value Family Boolean. Why: Only value modes charge and resolve. How: This checks the mode.
+	const hasSteBoo = ( preConObj.chargeStep ?? 0 ) > 0;                                // What: Has Step Boolean. Why: A set step is kept and only an unset one is rolled, which the card and charge checks also ask. How: This is true when chargeStep is above 0.
+	const steResNum = hasSteBoo ? preConObj.chargeStep! : aftConObj.chargeStep;         // What: Step Result Number. Why: A set step is kept, an unset one is rolled. How: This uses the set step or the rolled result. // What: Non-Null Note. Why: The branch only reads chargeStep after checking it's above 0. How: The ! tells TypeScript it's set here.
+	const valFamBoo = [ 'dynamic', 'ease-down', 'ease-up' ].includes( preConObj.mode ); // What: Value Family Boolean. Why: Only value modes charge and resolve. How: This checks the mode.
 
 	// #endregion Step Constants
 
@@ -225,7 +226,7 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 		if ( preConObj.mode === 'ease-down' ) { // What: Ease Down Card Branch. Why: Each card drains the conditional by its step. How: This expects the drained value, triggered while any remains.
 
 
-			if ( !( ( preConObj.chargeStep ?? 0 ) > 0 ) && !rolOkaFun( steResNum ) ) issAddFun( `conditional ${ preConObj.name } card rolled an illegal step ${ steResNum }` ); // What: Drain Roll Check. Why: An unset step is rolled and must be legal. How: This reports an illegal one.
+			if ( !hasSteBoo && !rolOkaFun( steResNum ) ) issAddFun( `conditional ${ preConObj.name } card rolled an illegal step ${ steResNum }` ); // What: Drain Roll Check. Why: An unset step is rolled and must be legal. How: This reports an illegal one.
 
 
 
@@ -284,7 +285,7 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 	if ( preConObj.mode === 'ease-up' ) { // What: Ease Up Charge Branch. Why: The day's first dependent charges by the step. How: This expects the charged value, triggered at the threshold.
 
 
-		if ( !( ( preConObj.chargeStep ?? 0 ) > 0 ) && !rolOkaFun( steResNum ) ) issAddFun( `conditional ${ preConObj.name } charge rolled an illegal step ${ steResNum }` ); // What: Charge Roll Check. Why: An unset step is rolled and must be legal. How: This reports an illegal one.
+		if ( !hasSteBoo && !rolOkaFun( steResNum ) ) issAddFun( `conditional ${ preConObj.name } charge rolled an illegal step ${ steResNum }` ); // What: Charge Roll Check. Why: An unset step is rolled and must be legal. How: This reports an illegal one.
 
 
 
