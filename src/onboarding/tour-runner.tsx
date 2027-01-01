@@ -276,6 +276,34 @@ const isaDocFun = ( curScrEle : Element ) : boolean => curScrEle === document.sc
 
 
 
+// #region isaFinFun
+
+/**
+ * isaFinFun = Is-A Finish Function
+ *
+ * @summary
+ * Whether a step's primary button ends the tour: a step labeled 'Done', or a
+ * solo step, whose one button ends it whatever it says.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param steObj - Step Object: The tour step.
+ *
+ * @returns Whether the step finishes the tour.
+ *
+ * @example
+ * ```ts
+ * isaFinFun({ priStr : 'Done' }) // => true
+ * ```
+ *
+*/
+
+const isaFinFun = ( steObj : TouSteTyp ) : boolean => steObj.priStr === 'Done' || !!steObj.solBoo; // What: Is-A Finish Function. Why: The advance and the button label must agree on which step finishes. How: This is true for a 'Done' or solo step.
+
+// #endregion isaFinFun
+
+
+
 // #region resAmoFun
 
 /**
@@ -558,6 +586,72 @@ const desTopFun = ( coaHeiNum : number ) : number => safTopFun( { forCoaBoo : tr
 const fitAboFun = ( topEdgNum : number, coaHeiNum : number ) : boolean => topEdgNum - rhyPixFun( 'bas' ) - coaHeiNum >= safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ); // What: Fits Above Function. Why: Every above-placement check must measure the same gap. How: This compares topEdgNum minus a base step and coaHeiNum against the coach's own safe floor plus a small-step margin. // Vertical Rhythm Base ~= 14.572px, Vertical Rhythm Base Minus 1 = 11px
 
 // #endregion fitAboFun
+
+
+
+// #region scrHeiFun
+
+/**
+ * scrHeiFun = Scroll Height Function
+ *
+ * @summary
+ * A scroller's full content height, read through documentElement for the
+ * document's own scroller.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curScrEle - Current Scroll Element: The scroller to measure.
+ *
+ * @returns The content height in pixels.
+ *
+ * @example
+ * ```ts
+ * scrHeiFun(curScrEle) // => 2400
+ * ```
+ *
+*/
+
+const scrHeiFun = ( curScrEle : Element ) : number => ( isaDocFun( curScrEle ) ? document.documentElement : curScrEle ).scrollHeight; // What: Scroll Height Function. Why: A bottom scroll and the content-grew check measure the scroller the same way. How: This reads the scroll height of the document or the scroller.
+
+// #endregion scrHeiFun
+
+
+
+// #region spoBoxFun
+
+/**
+ * spoBoxFun = Spotlight Box Function
+ *
+ * @summary
+ * The spotlight's box: a target rect grown by the step's padding on every
+ * side.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curRecObj - Current Rect Object: The clamped target rect.
+ * @param spoPadNum - Spotlight Pad Number: The padding on each side.
+ *
+ * @returns The box, keyed by CSS property name.
+ *
+ * @example
+ * ```ts
+ * spoBoxFun(curRecObj, 8) // => { height, left, top, width }
+ * ```
+ *
+*/
+
+const spoBoxFun = ( curRecObj : Pick< BoxRecTyp, 'height' | 'left' | 'top' | 'width' >, spoPadNum : number ) : { height : number, left : number, top : number, width : number } => ( { // What: Spotlight Box Function. Why: The imperative placement and the render draw the same padded box. How: This grows the rect by spoPadNum on every side.
+
+
+	height : curRecObj.height + spoPadNum * 2, // What: Height. Why: The spot grows on the top and bottom. How: This adds spoPadNum twice.
+	left   : curRecObj.left - spoPadNum,       // What: Left. Why: The spot sits spoPadNum outside the left edge. How: This subtracts spoPadNum.
+	top    : curRecObj.top - spoPadNum,        // What: Top. Why: The spot sits spoPadNum outside the top edge. How: This subtracts spoPadNum.
+	width  : curRecObj.width + spoPadNum * 2   // What: Width. Why: The spot grows on the left and right. How: This adds spoPadNum twice.
+
+
+} );
+
+// #endregion spoBoxFun
 
 
 
@@ -1863,7 +1957,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		const advSteFun = () => { // What: Advance Step Function. Why: Solo steps (see their own doc comment in GuiTouCom's own JSDoc above) always finish on their one button regardless of its label, since a solo step's one button ends the tour whatever it says, so relying on priStr === 'Done' (every other step's own signal) would send it past the end of the array on a step whose button reads something else, like "Dismiss". How: This calls finTouFun for a 'Done' or solo step, otherwise moves to the next step index.
 
 
-			if ( curSteObj.priStr === 'Done' || curSteObj.solBoo ) finTouFun(); // What: Finish Branch. Why: A 'Done'-labeled or solo step ends the tour instead of advancing further. How: This calls finTouFun with no arguments.
+			if ( isaFinFun( curSteObj ) ) finTouFun(); // What: Finish Branch. Why: A 'Done'-labeled or solo step ends the tour instead of advancing further. How: This calls finTouFun with no arguments.
 
 			else navSteFun( curSteNum + 1 ); // What: Advance Branch. Why: Every other step just moves to the next index in sequence. How: This calls navSteFun with curSteNum + 1.
 
@@ -2131,9 +2225,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			const topCurNum = { // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for `bottom`, delYcoNum for `by`, and 0 for `top`.
 
 
-				bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, // What: Bottom Height Number. Why: A move to the bottom scrolls to the full height. How: This reads the scroll height of the document or the scroller.
-				by     : delYcoNum,                                                         // What: By Offset Number. Why: A relative move scrolls by the given amount. How: This reads delYcoNum.
-				top    : 0                                                                  // What: Top Zero Number. Why: A move to the top scrolls to zero. How: This is 0.
+				bottom : scrHeiFun( curScrEle ), // What: Bottom Height Number. Why: A move to the bottom scrolls to the full height. How: This reads it from scrHeiFun.
+				by     : delYcoNum,              // What: By Offset Number. Why: A relative move scrolls by the given amount. How: This reads delYcoNum.
+				top    : 0                       // What: Top Zero Number. Why: A move to the top scrolls to zero. How: This is 0.
 
 
 			}[ movModStr ];
@@ -2494,11 +2588,13 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				const spoStyObj = spoEleRef.current.style; // What: Spotlight Style Object. Why: The values below must actually be written onto the real DOM element. How: This reads spoEleRef.current's own live CSSStyleDeclaration.
 
 
-				spoStyObj.height = ( tarRecObj.height + spoPadNum * 2 ) + 'px'; // What: Spotlight Height Write. Why: The spot must grow by spoPadNum on both the top and bottom. How: This writes the inline height directly.
-				spoStyObj.left   = ( tarRecObj.left - spoPadNum ) + 'px';       // What: Spotlight Left Write. Why: The spot must sit spoPadNum outside the target's own left edge. How: This writes the inline left directly.
-				spoStyObj.top    = ( tarRecObj.top - spoPadNum ) + 'px';        // What: Spotlight Top Write. Why: The spot must sit spoPadNum outside the target's own top edge. How: This writes the inline top directly.
-				spoStyObj.width  = ( tarRecObj.width + spoPadNum * 2 ) + 'px';  // What: Spotlight Width Write. Why: The spot must grow by spoPadNum on both the left and right. How: This writes the inline width directly.
+				const boxStyObj = spoBoxFun( tarRecObj, spoPadNum ); // What: Box Style Object. Why: The spot is the target grown by the step's padding. How: This calls spoBoxFun.
 
+
+				spoStyObj.height = boxStyObj.height + 'px'; // What: Spotlight Height Write. Why: The spot takes the padded box's height. How: This writes the inline height directly.
+				spoStyObj.left   = boxStyObj.left + 'px';   // What: Spotlight Left Write. Why: The spot takes the padded box's left edge. How: This writes the inline left directly.
+				spoStyObj.top    = boxStyObj.top + 'px';    // What: Spotlight Top Write. Why: The spot takes the padded box's top edge. How: This writes the inline top directly.
+				spoStyObj.width  = boxStyObj.width + 'px';  // What: Spotlight Width Write. Why: The spot takes the padded box's width. How: This writes the inline width directly.
 
 			}
 
@@ -2768,10 +2864,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				notFouNum = null; // What: Not-Found Reset. Why: The watchdog must reset the instant the target reappears. How: This clears notFouNum back to null.
 
 
-				const curScrEle = getScrFun( curEleArr[ 0 ] );                                                // What: Current Scroll Element. Why: The content-grew check below needs to know which element actually scrolls. How: This resolves the first matched element's own scroller.
-				const isaDocBoo = isaDocFun( curScrEle );                                                     // What: Is-A Document Boolean. Why: The document's own scroller reports its height through documentElement rather than itself. How: This compares curScrEle against both document.scrollingElement and document.documentElement.
-				const rawHeiNum = isaDocBoo ? document.documentElement.scrollHeight : curScrEle.scrollHeight; // What: Raw Height Number. Why: The content-grew check needs the scrollable content's own total height. How: This reads documentElement's own scrollHeight for the document scroller, otherwise the scroller's own.
-				const scrHeiNum = rawHeiNum - resAmoNum;                                                      // What: Scroll Height Number. Why: The scroll stable check compares this against preScrNum, and the content-grew check against broScrNum. How: This subtracts resAmoNum from rawHeiNum (see preScrNum's own doc comment above for why).
+				const curScrEle = getScrFun( curEleArr[ 0 ] ); // What: Current Scroll Element. Why: The content-grew check below needs to know which element actually scrolls. How: This resolves the first matched element's own scroller.
+				const rawHeiNum = scrHeiFun( curScrEle );      // What: Raw Height Number. Why: The content-grew check needs the scrollable content's own total height. How: This reads it from scrHeiFun.
+				const scrHeiNum = rawHeiNum - resAmoNum;       // What: Scroll Height Number. Why: The scroll stable check compares this against preScrNum, and the content-grew check against broScrNum. How: This subtracts resAmoNum from rawHeiNum (see preScrNum's own doc comment above for why).
 
 
 				if ( preScrNum != null && Math.abs( scrHeiNum - preScrNum ) < 1 ) scrStaNum++; // What: Scroll Stable Increment. Why: The content-grew re-bring must wait until the page has stopped changing size. How: This adds a stable frame whenever the scroll height matches the previous frame's.
@@ -2954,7 +3049,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const vieWidNum = window.innerWidth;                                                                                          // What: Viewport Width Number. Why: The coach's own sizing below needs the current viewport width. How: This is read fresh from window on every render.
 	const vieHeiNum = window.innerHeight;                                                                                         // What: Viewport Height Number. Why: The coach's own sizing below needs the current viewport height. How: This is read fresh from window on every render.
 	const coaWidNum = coaWidFun( vieWidNum );                                                                                     // What: Coach Width Number. Why: The coach card should fit its body text like help mode's tip, within a narrow viewport. How: This asks coaWidFun for the text-based width, capped to the viewport.
-	const priLabStr = curSteObj.priStr + ( ( curSteObj.priStr !== 'Done' && !curSteObj.solBoo ) ? ' ›' : '' );                    // What: Primary Label String. Why: The measurer and both real "Next" buttons render the same label. How: This appends a trailing arrow glyph to curSteObj.priStr unless the step is 'Done' or solo.
+	const priLabStr = curSteObj.priStr + ( isaFinFun( curSteObj ) ? '' : ' ›' );                                                  // What: Primary Label String. Why: The measurer and both real "Next" buttons render the same label. How: This appends a trailing arrow glyph to curSteObj.priStr unless the step is 'Done' or solo.
 	const shoPulBoo = Boolean( curSteObj.cirBoo && ( !curSteObj.pulSelStr || !!document.querySelector( curSteObj.pulSelStr ) ) ); // What: Should Pulse Boolean. Why: See pulSelStr's own doc comment in GuiTouCom's own JSDoc above, this defaults to matching cirBoo exactly when unset, so every other cirBoo step pulses for its whole duration same as before. How: This is true whenever the step requires a click and either names no pulSelStr at all, or its own pulSelStr currently matches something.
 
 	const meaCoaEle = ( // What: Measure Coach Element. Why: This is a hidden clone of the coach, rendered off-screen the moment a step's content is known, before its target (and so curRecObj) resolves, unlike the real coach below; its only job is to give meaCoaRef's own layout effect something to measure early enough for decResFun (which runs inside the position-tracking effect, as soon as the target is first found, before the real coach exists in the DOM at all) to see this step's real height instead of a stale one measured off whatever the previous, possibly shorter, step happened to be. How: This renders a coach card holding the step's content fixed off-screen, so its measured height is ready before the real coach appears.
@@ -3038,11 +3133,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				className={` ${ cssModObj.touSpoDiv }   ${ shoPulBoo ? cssModObj.touSpoDivPulse : '' } `}
 
 				style={{
-					height     : curRecObj.height + spoPadNum * 2,
-					left       : curRecObj.left - spoPadNum,
-					top        : curRecObj.top - spoPadNum,
-					transition : 'none',
-					width      : curRecObj.width + spoPadNum * 2
+					...spoBoxFun( curRecObj, spoPadNum ), // What: Spotlight Box Spread. Why: The render draws the same padded box plaTarFun writes. How: This spreads spoBoxFun's box into the style.
+
+					transition : 'none'
 				}}
 
 				data-spot-drag-active={ draActBoo || undefined } // What: Spot Drag Active Attribute. Why: The spotlight drops its dimming shadow while a group or item is dragged, so the page underneath stays visible. How: This sets the presence-only attribute while draActBoo is true and removes it otherwise, since undefined leaves it off.
