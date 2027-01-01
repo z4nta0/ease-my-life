@@ -46,10 +46,10 @@ import { useEmlTouFun } from '../../state/tour-bus.ts';           // What: Use E
 import { useFliRaiFun } from '../../ui/flip-rail.ts';             // What: Use Flip Rail Function. Why: The conditional rail's selected pill should glide to the front instead of snapping, matching the Data tab. How: This is called once with the rail ref and a trigger key.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';         // What: Use Focus Handoff Function. Why: A step change or a delete confirm must not drop focus to the page. How: This is called once inside PicForCom.
 import { useIteDraFun } from '../../ui/record-draft.ts';          // What: Use Item Draft Function. Why: An added pool item's editor edits a local draft, committed into the pool only on "Save". How: This is called once with whichever pool item's editor is open.
+import { useRaiEdgFun } from '../../ui/edge-fade.ts';             // What: Use Rail Edge Function. Why: The conditional rail needs its edge fades wired from a callback ref. How: This is called once for the rail.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';         // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicForCom.
 import { WDY_IND_ARR  } from '../../utils/date.ts';               // What: Weekday Index Array. Why: The "Weekdays" preset picks Monday through Friday. How: A copy is handed to the day filter.
 import { WdyChiCom    } from '../../ui/weekday-chips.tsx';        // What: Weekday Chip Component. Why: The daily-schedule block needs a 7-day picker for which weekdays a picker may run on. How: This is rendered in PicForCom's schedule block, wired to the runDowArr state.
-import { wirEdgFun    } from '../../ui/edge-fade.ts';             // What: Wire Edge Function. Why: The create form's conditional rail needs its edge fades wired from a callback ref. How: This is called with the rail's element and returns the teardown stored in raiCleRef.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The new picker's local pool mirrors the store's item actions. How: This types draActObj's methods.
@@ -362,69 +362,11 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The edge-fade cue on the conditional rail (matching the app's other horizontal rails) needs its own teardown function remembered across callback-ref re-invocations. How: This holds whatever cleanup function raiCalRef most recently registered, run and cleared at the top of every subsequent call.
 	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The scroll-to-start effect and the reorder animation below both need to read back the same DOM node raiCalRef most recently attached to. How: This mirrors whatever element is currently mounted, or null while the rail itself isn't rendered.
 
 
 
-	// #region raiCalRef
-
-	/**
-	 * raiCalRef = Rail Callback Reference
-	 *
-	 * @summary
-	 * The callback ref for the create form's conditional pill rail. ColDisCom
-	 * mounts the rail a render after the conditional toggle turns on, so a
-	 * plain effect would run while the ref is still empty; this ref runs as
-	 * the node attaches and again with null as it detaches. Every call first
-	 * tears down the previous attachment's listeners, records the new node in
-	 * raiNodRef, and wires the rail's edge-fade attributes to its own scroll
-	 * and a ResizeObserver.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param raiCurEle - Rail Current Element: The rail's DOM node on attach,
-	 *                    or null on detach.
-	 *
-	 * @returns This function does not return anything.
-	 *
-	 * @example
-	 * ```ts
-	 * raiCalRef(raiCurEle) // => void
-	 * ```
-	 *
-	*/
-
-	const raiCalRef = React.useCallback( ( raiCurEle : HTMLElement | null ) => { // What: Rail Callback Reference. Why: ColDisCom (below) mounts this rail one render after conAttBoo flips true (it mounts its children from an effect once open flips), so a plain useEffect keyed on conAttBoo would fire while the ref is still null and never get another chance to run once the rail actually appears; a callback ref, which fires as the DOM node attaches (and with null when it detaches), plus a ResizeObserver, which re-fires whenever conditionals are added/removed and the rail's content width changes, sidesteps that race entirely. How: This registers a scroll listener and a ResizeObserver on whatever element the rail's own ref prop attaches to below, tearing down the previous ones first.
-
-
-		if ( raiCleRef.current ) { // What: Previous Cleanup Guard. Why: A remount (or unmount) must not leave the prior element's own listeners dangling. How: This runs and clears whatever teardown function was registered for the previous element, if any.
-
-
-			raiCleRef.current(); // What: Previous Cleanup Call. Why: The old rail's listeners must not outlive it. How: This runs the stored cleanup.
-
-
-			raiCleRef.current = null; // What: Cleanup Clear. Why: The stored cleanup has run and must not run again. How: This resets raiCleRef to null.
-
-
-		}
-
-
-
-		raiNodRef.current = raiCurEle; // What: Node Mirror Write. Why: The scroll-to-start effect and the reorder animation below need to read back the current node outside of this callback's own closure. How: This mirrors raiCurEle into raiNodRef.current.
-
-
-
-		if ( !raiCurEle ) return; // What: Unmount Guard. Why: A null element means the rail just unmounted, with nothing left to observe. How: This bails out before registering anything.
-
-
-
-		raiCleRef.current = wirEdgFun( raiCurEle ); // What: Cleanup Registration. Why: The next callback-ref invocation (a remount or unmount) needs a teardown function ready to run. How: This wires the rail's edge fades through wirEdgFun, which updates once, follows its scroll and size, and returns the teardown stored here.
-
-
-	}, [] ); // What: Callback Dependency Array. Why: This callback ref never needs to change identity; the element it receives is a normal parameter, not a dependency. How: An empty array means React never has to detach and reattach it across renders.
-
-	// #endregion raiCalRef
+	const raiCalRef = useRaiEdgFun( raiNodRef ); // What: Rail Callback Reference. Why: The conditional rail mounts a render after the toggle turns on, so its edge fades are wired as the node attaches. How: This passes the rail's node ref to useRaiEdgFun, whose callback ref goes on the rail element below.
 
 
 

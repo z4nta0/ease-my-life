@@ -21,7 +21,8 @@ import { isaTruFun } from '../utils/guard.ts'; // What: Is-A Truthy Function. Wh
  * data-scroll-end-active attributes say that edge is already reached.
  * togFadFun computes both attributes from the rail's current scroll
  * position, wirEdgFun keeps them current as the rail scrolls and resizes, and
- * useEdgFadFun wires every mounted rail of a component through an effect.
+ * useEdgFadFun wires every mounted rail of a component through an effect,
+ * and useRaiEdgFun is a callback ref for a rail that mounts late.
  *
  * Sections:
  *  - Helpers
@@ -210,13 +211,83 @@ const useEdgFadFun = ( scrRefArr : readonly React.RefObject< HTMLElement | null 
 
 // #endregion useEdgFadFun
 
+
+
+// #region useRaiEdgFun
+
+/**
+ * useRaiEdgFun = Use Rail Edge Function
+ *
+ * @summary
+ * The callback ref for a conditional pill rail, which mounts a render after
+ * its toggle turns on, so a plain effect would run while the ref is still
+ * empty; this ref runs as the node attaches and again with null as it
+ * detaches. Every call first tears down the previous attachment's wiring,
+ * records the new node in the caller's node ref, and wires the rail's
+ * edge-fade attributes to its own scroll and size.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param raiNodRef - Rail Node Reference: The caller's ref that takes the
+ *                    rail's node.
+ *
+ * @returns The callback ref to pass to the rail element.
+ *
+ * @example
+ * ```ts
+ * useRaiEdgFun(raiNodRef) // => (raiCurEle) => void
+ * ```
+ *
+*/
+
+const useRaiEdgFun = ( raiNodRef : React.RefObject< HTMLElement | null > ) : ( ( raiCurEle : HTMLElement | null ) => void ) => { // What: Use Rail Edge Function. Why: The create form and the Data tab's picker controls wire their conditional rails the same way. How: This returns a stable callback ref that tears down, records, and rewires on each attach.
+
+
+	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The rail's scroll and resize wiring has to be torn down on every reattach. How: This holds the teardown wirEdgFun returned.
+
+
+
+	return React.useCallback( ( raiCurEle : HTMLElement | null ) => { // What: Rail Callback Reference Return. Why: The rail needs its wiring set up on attach and torn down on every reattach or detach. How: This returns a callback ref that runs the steps below.
+
+
+		if ( raiCleRef.current ) { // What: Previous Cleanup Guard. Why: A remount (or unmount) must not leave the prior element's listeners dangling. How: This runs and clears the stored teardown, if any.
+
+
+			raiCleRef.current(); // What: Previous Cleanup Call. Why: The old rail's listeners must not outlive it. How: This runs the stored cleanup.
+
+
+			raiCleRef.current = null; // What: Cleanup Clear. Why: The stored cleanup has run and must not run again. How: This resets raiCleRef to null.
+
+
+		}
+
+
+
+		raiNodRef.current = raiCurEle; // What: Node Mirror Write. Why: The caller reads the current node outside this callback. How: This mirrors raiCurEle into raiNodRef.
+
+
+
+		if ( !raiCurEle ) return; // What: Unmount Guard. Why: A null element means the rail just unmounted, with nothing left to observe. How: This bails out before registering anything.
+
+
+
+		raiCleRef.current = wirEdgFun( raiCurEle ); // What: Cleanup Registration. Why: The next attach or detach needs a teardown ready to run. How: This wires the rail's edge fades through wirEdgFun and stores its teardown.
+
+
+	}, [ raiNodRef ] ); // What: Callback Dependency Array. Why: The caller's ref never changes, so the callback ref keeps one identity and React never reattaches it. How: This lists raiNodRef, which stays the same object for the component's life.
+
+
+};
+
+// #endregion useRaiEdgFun
+
 // #endregion Hooks
 
 
 
 // #region Exports
 
-export { togFadFun, useEdgFadFun, wirEdgFun }; // What: Named Exports. Why: Scrolling rails share this fade logic. How: This exports each function by name.
+export { togFadFun, useEdgFadFun, useRaiEdgFun }; // What: Named Exports. Why: Scrolling rails share this fade logic. How: This exports each function by name.
 
 // #endregion Exports
 

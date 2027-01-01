@@ -44,8 +44,8 @@ import { UnmWatCom    } from './unmount-watcher.ts';           // What: Unmount 
 import { useEdgFadFun } from '../../ui/edge-fade.ts';          // What: Use Edge Fade Function. Why: The group pill row needs its edge fades wired for as long as it is mounted. How: This is called once in PicConCom's Group Picker section, with the group pill row's ref.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';          // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';      // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
+import { useRaiEdgFun } from '../../ui/edge-fade.ts';          // What: Use Rail Edge Function. Why: The conditional rail needs its edge fades wired from a callback ref. How: This is called once for the rail.
 import { WdyChiCom    } from '../../ui/weekday-chips.tsx';     // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
-import { wirEdgFun    } from '../../ui/edge-fade.ts';          // What: Wire Edge Function. Why: The conditional rail attaches and detaches, so its fades are wired from its callback ref. How: This is called with the attached rail and its cleanup stored for the next attach.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The Controls body changes the picker through the store's actions. How: This types PccProTyp's actStoObj.
@@ -459,68 +459,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	const [ conAttBoo, setConAttBoo ] = React.useState( !!draPicObj.conditionalId ); // What: Conditional Attached Boolean And Setter. Why: The "Attach a conditional" toggle needs its own on/off state, seeded from whether this picker already has one attached. How: This starts true when draPicObj.conditionalId is already set, and is flipped by the switch button below.
 
-	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The rail's own scroll/resize wiring needs to be torn down and rebuilt on every reattach. How: This holds whichever cleanup function the last attachment registered.
 	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The shared reorder animation and the scroll reset effect below need a stable handle on the rail's own live DOM node. How: This is written by raiCalRef below and read by useFliRaiFun and the scroll reset effect.
 
 
 
-	// #region raiCalRef
-
-	/**
-	 * raiCalRef = Rail Callback Reference
-	 *
-	 * @summary
-	 * The callback ref for the conditional pill rail. Every attach first tears
-	 * down whatever the previous attachment wired up, then records the new
-	 * node in raiNodRef for the FLIP effect and wires the rail's edge-fade
-	 * attributes to its own scroll and a ResizeObserver, storing the teardown
-	 * in raiCleRef. A detach (null) only runs that teardown and clears the
-	 * node.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param raiCurEle - Rail Current Element: The rail's DOM node on attach,
-	 *                    or null on detach.
-	 *
-	 * @returns This function does not return anything.
-	 *
-	 * @example
-	 * ```ts
-	 * raiCalRef(raiCurEle) // => void
-	 * ```
-	 *
-	*/
-
-	const raiCalRef = React.useCallback( ( raiCurEle : HTMLElement | null ) => { // What: Rail Callback Reference. Why: The conditional pill rail needs its own scroll/resize wiring set up on attach and torn down on every reattach or detach. How: This is passed directly as the rail div's own ref prop.
-
-
-		if ( raiCleRef.current ) { // What: Previous Cleanup Guard. Why: A prior attachment's own listeners must not leak past this new attach/detach. How: This calls and clears whatever cleanup function the last attachment registered, if any.
-
-
-			raiCleRef.current(); // What: Previous Cleanup Call. Why: The last attachment's observer and listeners must be torn down first. How: This invokes the stored cleanup function.
-
-
-			raiCleRef.current = null; // What: Cleanup Reference Clear. Why: The same cleanup must never run twice. How: This nulls raiCleRef once it has run.
-
-
-		}
-
-
-
-		raiNodRef.current = raiCurEle; // What: Rail Node Update. Why: The FLIP effect below needs the freshly-attached (or newly-null, on detach) node. How: This writes the callback's own argument into raiNodRef.
-
-
-
-		if ( !raiCurEle ) return; // What: No Element Guard. Why: A detach (raiCurEle is null) has nothing left to wire up. How: This bails out before touching any DOM APIs.
-
-
-
-		raiCleRef.current = wirEdgFun( raiCurEle ); // What: Rail Fade Wiring. Why: The rail's own edge-fade attributes must follow its scrolling and its width for as long as it stays attached, and the next attach or detach must be able to tear that wiring down. How: This stores the cleanup wirEdgFun returns, which updates once, listens for scroll, and observes size.
-
-
-	}, [] ); // What: Callback Dependency Array. Why: raiCalRef only closes over two refs and the module-level wirEdgFun, none of which ever change identity. How: An empty array means React never needs to recreate this callback.
-
-	// #endregion raiCalRef
+	const raiCalRef = useRaiEdgFun( raiNodRef ); // What: Rail Callback Reference. Why: The conditional rail mounts a render after the toggle turns on, so its edge fades are wired as the node attaches. How: This passes the rail's node ref to useRaiEdgFun, whose callback ref goes on the rail element below.
 
 
 
