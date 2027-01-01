@@ -16,6 +16,7 @@ import { watErrFun     } from '../support/watch.ts';   // What: Watch Errors Fun
 
 import type { APIRequestContext } from '@playwright/test'; // What: API Request Context. Why: The preview check fetches raw pages through the test's request context. How: This types its request parameter.
 import type { APIResponse       } from '@playwright/test'; // What: API Response. Why: The icon check hands back the response it fetched. How: This types icoSerFun's return.
+import type { Page              } from '@playwright/test'; // What: Page. Why: The head check reads a loaded page. How: This types its page parameter.
 
 // #endregion Imports
 
@@ -176,6 +177,44 @@ const SYN_PRI_STR = readFileSync( CON_PAT_STR, 'utf8' ).match( /SYN_PRI_STR = '\
 
 
 // #region Helpers
+
+// #region cheHeaFun
+
+/**
+ * cheHeaFun = Check Head Function
+ *
+ * @summary
+ * Checks a loaded page's head in the browser against one row: its title, its
+ * one description holding the row's text, and its canonical link.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The loaded page.
+ * @param heaRowObj - Head Row Object: {@link PAG_HEA_ARR}
+ *
+ * @returns A promise that settles once every check passed, with no value.
+ *
+ * @example
+ * ```ts
+ * await cheHeaFun(curPagObj, PAG_HEA_ARR[ 0 ]) // => Promise<void>
+ * ```
+ *
+*/
+
+async function cheHeaFun ( curPagObj : Page, heaRowObj : ( typeof PAG_HEA_ARR )[ number ] ) : Promise< void > {
+
+
+	await expect( curPagObj ).toHaveTitle( heaRowObj.titStr );                                                      // What: Title Assertion. Why: The tab and listings name the page by its title. How: This checks the page's title.
+	await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveCount( 1 );                               // What: Single Description Assertion. Why: Two descriptions leave search engines to guess. How: This checks there's exactly one.
+	await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveAttribute( 'content', heaRowObj.desStr ); // What: Row Description Assertion. Why: Each page should describe itself. How: This checks the one description holds the row's text.
+	await expect( curPagObj.locator( 'link[rel="canonical"]' ) ).toHaveAttribute( 'href', heaRowObj.canStr );       // What: Canonical Assertion. Why: Every address the page is served at should count as its live one. How: This checks the one canonical link names it, which also fails on a second link.
+
+
+}
+
+// #endregion cheHeaFun
+
+
 
 // #region icoSerFun
 
@@ -408,25 +447,12 @@ for ( const staRcdObj of STA_RCD_ARR ) { // What: State Head Loop. Why: The app 
 	test( `${ staRcdObj.ideStr } keeps the one title, description, and canonical link`, async ( { page : curPagObj } ) => { // What: State Head Test. Why: React adds a rendered description beside index.html's rather than replacing it, which would leave two. How: This opens the state in a browser and checks its title and that it has exactly one description and one canonical link, index.html's.
 
 
-		// #region State Load
-
 		const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The state fails on any page error. How: This starts watching.
 
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The state's screens have to render before the head is read. How: This opens the state the way the accessibility suite does.
 
-		// #endregion State Load
-
-
-
-		// #region Head Checks
-
-		await expect( curPagObj ).toHaveTitle( HOM_TIT_STR );                                                      // What: Title Assertion. Why: The app keeps its home title on every screen. How: This checks the document's title.
-		await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveCount( 1 );                          // What: Single Description Assertion. Why: Two descriptions leave search engines to guess. How: This checks there's exactly one.
-		await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveAttribute( 'content', HOM_DES_STR ); // What: Home Description Assertion. Why: Every screen sits at the home address, so it keeps the home description. How: This checks the one description holds it.
-		await expect( curPagObj.locator( 'link[rel="canonical"]' ) ).toHaveAttribute( 'href', LIV_URL_STR );       // What: Canonical Assertion. Why: Every screen counts as the app's one address. How: This checks the one canonical link names it, which also fails on a second link.
-
-		// #endregion Head Checks
+		await cheHeaFun( curPagObj, PAG_HEA_ARR[ 0 ] ); // What: Head Check Call. Why: Every screen sits at the home address, so it keeps the home page's head. How: This checks the title, description, and canonical link against the home row.
 
 
 
@@ -459,11 +485,9 @@ for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Head Loop. Wh
 
 		// #region Head Checks
 
-		await expect( curPagObj ).toHaveTitle( heaRowObj.titStr );                                                      // What: Title Assertion. Why: The tab and listings name the page by its title. How: This checks the page's own title.
-		await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveCount( 1 );                               // What: Single Description Assertion. Why: Two descriptions leave search engines to guess. How: This checks there's exactly one.
-		await expect( curPagObj.locator( 'meta[name="description"]' ) ).toHaveAttribute( 'content', heaRowObj.desStr ); // What: Own Description Assertion. Why: Each page should describe itself. How: This checks the one description holds the row's text.
-		await expect( curPagObj.locator( 'link[rel="canonical"]' ) ).toHaveAttribute( 'href', heaRowObj.canStr );       // What: Canonical Assertion. Why: Every address the page is served at should count as its live one. How: This checks the one canonical link names it.
-		await expect( curPagObj.getByRole( 'heading', { level : 1 } ) ).toHaveCount( 1 );                               // What: Single Heading Assertion. Why: One h1 tells search engines and screen readers what the page is about. How: This checks there's exactly one.
+		await cheHeaFun( curPagObj, heaRowObj ); // What: Head Check Call. Why: The browser's head has to match the page's row. How: This checks the title, description, and canonical link.
+
+		await expect( curPagObj.getByRole( 'heading', { level : 1 } ) ).toHaveCount( 1 ); // What: Single Heading Assertion. Why: One h1 tells search engines and screen readers what the page is about. How: This checks there's exactly one.
 
 		// #endregion Head Checks
 
