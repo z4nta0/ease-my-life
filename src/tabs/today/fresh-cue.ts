@@ -56,7 +56,7 @@ import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond
  *
 */
 
-const staFreFun = ( jusSetFun : React.Dispatch< React.SetStateAction< string | null > >, freIdeStr : string, freSteStr : string ) => { // What: Stage Fresh Function. Why: A just-checked row needs a brief fresh cue that clears itself once its check ripple ends. How: This publishes freIdeStr through jusSetFun, then schedules the guarded clear.
+const staFreFun = ( jusSetFun : React.Dispatch< React.SetStateAction< string | null > >, freIdeStr : string, freSteStr : string ) : void => { // What: Stage Fresh Function. Why: A just-checked row needs a brief fresh cue that clears itself once its check ripple ends. How: This publishes freIdeStr through jusSetFun, then schedules the guarded clear.
 
 
 	jusSetFun( freIdeStr ); // What: Just-Checked Stage Call. Why: The row's own fresh-cue check needs this exact ID to compare against. How: This publishes freIdeStr into the setter's state.

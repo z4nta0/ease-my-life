@@ -613,6 +613,8 @@ function AppRooCom () : React.JSX.Element {
 
 
 
+	// #region Tab Selection
+
 	const actIdeRef = React.useRef( actIdeStr ); // What: Active Identifier Reference. Why: selTabFun is created once, so it needs the shown tab's current ID to tell a real switch from a press on the same tab. How: This starts at the first tab and is written by selTabFun.
 
 
@@ -636,6 +638,8 @@ function AppRooCom () : React.JSX.Element {
 
 
 	}, [] ); // What: Callback Dependency Array. Why: selTabFun only closes over stable setters and refs, none of which ever change identity. How: An empty array means this callback is created once and never recreated.
+
+	// #endregion Tab Selection
 
 
 

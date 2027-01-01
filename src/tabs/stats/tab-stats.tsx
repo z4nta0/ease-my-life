@@ -2665,13 +2665,27 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const couEntObj = picCouMap.get( iteCurObj.id ) || { autNum : 0, couNum : 0, manNum : 0, rerNum : 0 };                                            // What: Count Entry Object. Why: An item with no picks at all still needs a zeroed count entry to read from. How: This looks iteCurObj's own ID up in picCouMap, falling back to zeros.
 			const freEntObj = freGapMap.get( iteCurObj.id ) || { calNum : null, couNum : 0, eliNum : null };                                                  // What: Frequency Entry Object. Why: An item with no frequency data at all still needs a null-filled entry to read from. How: This looks iteCurObj's own ID up in freGapMap, falling back to nulls.
 			const aveGapNum = freModStr === 'calendar' ? freEntObj.calNum : freEntObj.eliNum;                                                                 // What: Average Gap Number. Why: The row's own displayed gap depends on which unit mode is currently active. How: This picks whichever of freEntObj's two fields matches freModStr.
+
+
+
+			// #region Last Picked Value
+
 			const lasDatStr = lasPicMap.get( iteCurObj.id ) || null;                                                                                          // What: Last Date String. Why: The row needs this item's own most recent pick date, or null if it's never been picked. How: This looks iteCurObj's own ID up in lasPicMap.
 			const lasCalNum = lasDatStr ? Math.round( dayGapFun( new Date( todIsoStr ), new Date( lasDatStr ) ) ) : null;                                     // What: Last Calendar Number. Why: The calendar-mode "days ago" reading needs a literal wall-clock day count. How: This rounds the days between today and lasDatStr. // Calendar days ago vs. eligible days ago; eligible excludes days the picker itself didn't run and days this item was inactive.
 			const eliDatArr = actDatArr.filter( ( dayIsoStr ) => !vacCheObj.inaDayFun( iteCurObj.id, dayIsoStr ) );                                           // What: Eligible Date Array. Why: The eligible-mode reading needs this item's own subset of run days, excluding its inactive stretches. How: This filters actDatArr down to days vacCheObj.inaDayFun reports as active for this item.
 			const eliIndNum = eliDatArr.indexOf( lasDatStr );                                                                                                 // What: Eligible Index Number. Why: The eligible-mode reading needs to know this pick's own position among eligible days. How: This finds lasDatStr's own position in eliDatArr, or -1 if it isn't present at all.
 			const lasEliNum = ( lasDatStr != null && eliIndNum >= 0 ) ? ( eliDatArr.length - 1 - eliIndNum ) : null;                                          // What: Last Eligible Number. Why: The eligible-mode reading needs "how many eligible days ago", not the raw index. How: This subtracts the pick's own position from the last eligible index.
 			const lasDayNum = lasModStr === 'eligible' ? lasEliNum : lasCalNum;                                                                               // What: Last Day Number. Why: The row's own displayed "Last Picked" value depends on which unit mode is currently active. How: This picks whichever of lasEliNum/lasCalNum matches lasModStr.
+
+			// #endregion Last Picked Value
+
+
+
 			const eliDenNum = picRowArr.reduce( ( sumRunNum, rowCurObj ) => sumRunNum + ( vacCheObj.inaDayFun( iteCurObj.id, rowCurObj.date ) ? 0 : 1 ), 0 ); // What: Eligible Denominator Number. Why: The eligible-mode "Count" percentage needs a denominator of only the picks made while this item was actually active. How: This sums picRowArr, adding 1 per row unless this item was inactive on that row's own date. // "Count" denominator: total picks vs. picks made while this item was eligible.
+
+
+
+			// #region Was Inactive Flag
 
 			const notDelBoo = !iteCurObj.delBoo;                                    // What: Not Deleted Boolean. Why: A deleted item's ghost row never gets the "was inactive" label. How: This negates the ghost's own delBoo marker.
 			const notVacBoo = !iteCurObj.vacation;                                  // What: Not Vacation Boolean. Why: A currently-inactive item shows its own "inactive" tag instead of the "was inactive" label. How: This negates the item's own vacation flag.
@@ -2679,9 +2693,16 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 			const wasVacBoo = notDelBoo && notVacBoo && retAftBoo; // What: Was Vacation Boolean. Why: This flags an item that went inactive after its own last pick and hasn't been picked again since returning. How: This checks vacCheObj.retAftFun against lasDatStr, only for a live, currently-active item. // Label: not currently inactive, but went inactive after its last pick and hasn't been picked since returning. Never shown for a deleted item.
 
+			// #endregion Was Inactive Flag
+
+
+
+			// #region Spent Value
 
 			const speEntObj = speGapMap.get( iteCurObj.id );                                                          // What: Spent Entry Object. Why: The "Spent" field reads this item's own completed-cycle averages, when it has any. How: This looks iteCurObj's own ID up in speGapMap.
 			const speValNum = !speEntObj ? null : ( speModStr === 'calendar' ? speEntObj.calNum : speEntObj.eliNum ); // What: Spent Value Number. Why: The "Spent" field needs the same calendar/eligible unit switch as the gap above, sourced from speGapMap instead. How: This returns null when the item has no completed cycle, otherwise the mode-selected average.
+
+			// #endregion Spent Value
 
 
 
@@ -4312,10 +4333,19 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									{ breLisArr.map( ( iteCurObj ) => { // What: Breakdown Row Render. Why: Every item in the breakdown needs its own list item showing its name, suffix, tags, and the active metric's own value. How: This looks up the item's own suffix, then returns the list item.
 
 
+										// #region Value Displays
+
 										const sufValStr = actSufFun( iteObjMap.get( iteCurObj.ideStr ) );                                                             // What: Suffix Value String. Why: The row's own name-suffix depends on both the active metric and the item's own raw weight/ease fields, resolved via the shared suffix helper. How: This calls actSufFun with the raw item looked up from iteObjMap.
 										const denValNum = couModStr === 'eligible' ? iteCurObj.denNum : totPosNum;                                                    // What: Denominator Value Number. Why: The "Count" percentage needs a single resolved denominator, chosen by couModStr. How: This picks iteCurObj.denNum in eligible mode, otherwise the picker's own totPosNum.
 										const freDisObj = iteCurObj.gapNum != null ? cadDisFun( iteCurObj.gapNum, freModStr, gapForFun( iteCurObj.gapNum ) ) : null;  // What: Frequency Display Object. Why: The "Frequency" value column needs a cadence-aware number and unit word. How: This formats gapNum via cadDisFun, or stays null for a never-gapped item.
 										const speDisObj = iteCurObj.speNum != null ? cadDisFun( iteCurObj.speNum, speModStr, Math.round( iteCurObj.speNum ) ) : null; // What: Spent Display Object. Why: The "Spent" value column needs a cadence-aware number and unit word. How: This formats speNum via cadDisFun, or stays null when no cycle completed.
+
+										// #endregion Value Displays
+
+
+
+										// #region Was Inactive Tag Condition
+
 										const metLasBoo = effMetStr === 'last';                                                                                       // What: Metric Last Boolean. Why: The "was inactive" tag only belongs to the "Last Picked" metric. How: This compares effMetStr against 'last'.
 										const notDelBoo = !iteCurObj.delBoo;                                                                                          // What: Not Deleted Boolean. Why: A deleted item's ghost row never shows the "was inactive" tag. How: This negates the row's own delBoo flag.
 										const notVacBoo = !iteCurObj.vacBoo;                                                                                          // What: Not Vacation Boolean. Why: A currently-inactive item already shows its own "inactive" tag instead. How: This negates the row's own vacBoo flag.
@@ -4323,6 +4353,11 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 										const wasTagBoo = notDelBoo && metLasBoo && notVacBoo && wasInaBoo; // What: Was Tag Boolean. Why: The "was inactive" tag below renders only under this exact combination of conditions. How: This combines the four checks above.
 
+										// #endregion Was Inactive Tag Condition
+
+
+
+										// #region Plain Count Condition
 
 										const metAutBoo = effMetStr === 'auto';     // What: Metric Auto Boolean. Why: The "Auto" metric shows a plain raw count. How: This compares effMetStr against 'auto'.
 										const metManBoo = effMetStr === 'manual';   // What: Metric Manual Boolean. Why: The "Hand Picked" metric shows a plain raw count. How: This compares effMetStr against 'manual'.
@@ -4330,6 +4365,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										const metSkiBoo = effMetStr === 'skipped';  // What: Metric Skipped Boolean. Why: The "Skipped" metric shows a plain raw count. How: This compares effMetStr against 'skipped'.
 
 										const metPlaBoo = metAutBoo || metManBoo || metRejBoo || metSkiBoo; // What: Metric Plain Boolean. Why: These four metrics all show the same plain raw-count shape, just reading a different field. How: This is true when effMetStr matches any one of them.
+
+										// #endregion Plain Count Condition
 
 
 

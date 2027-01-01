@@ -40,6 +40,69 @@ type BoxRecTyp = EdgRecTyp & { height : number, width : number };               
 
 // #region Helpers
 
+// #region finTarFun
+
+/**
+ * finTarFun = Find Targets Function
+ *
+ * @summary
+ * Finds a selector list's visible targets: it tries each comma-separated
+ * alternative in order (split by splSelFun) and returns the first
+ * alternative's elements that have a real size. Help mode and the guided
+ * tours both resolve selectors through it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param selLisStr - Selector List String: A comma-separated CSS selector
+ *                    list, tried left to right until one alternative
+ *                    actually matches a visible element.
+ *
+ * @returns The first alternative's matched, currently-visible elements.
+ * @see {@link tarEleArr}
+ *
+ * @example
+ * ```ts
+ * finTarFun(selLisStr) // => matched elements, or []
+ * ```
+ *
+*/
+
+function finTarFun ( selLisStr : string ) : HTMLElement[] {
+
+
+	for ( const oneSelStr of splSelFun( selLisStr ) ) { // What: Selector Alternative Loop. Why: Each comma-separated alternative must be tried in order until one actually matches something visible. How: This walks selLisStr's own alternatives left to right.
+
+
+		const tarEleArr = [ ...document.querySelectorAll< HTMLElement >( oneSelStr ) ] // What: Target Element Array. Why: Every element matching this one alternative needs collecting before it can be filtered down to visible ones. How: This spreads the NodeList from querySelectorAll into a plain array.
+			.filter( ( curTarEle ) => { // What: Visibility Filter. Why: A matched element that is display:none or otherwise zero-sized should never count as a real, clickable target. How: This keeps only elements whose own bounding rect has a real width or height.
+
+
+				const curRecObj = curTarEle.getBoundingClientRect(); // What: Current Rect Object. Why: The visibility check reads this element's own size. How: This reads curTarEle's own bounding rect.
+
+
+
+				return curRecObj.width > 0 || curRecObj.height > 0; // What: Visible Size Return. Why: A zero-sized element is not a real target. How: This keeps the element once either dimension is positive.
+
+
+			} );
+
+
+		if ( tarEleArr.length ) return tarEleArr; // What: First Match Return. Why: An earlier alternative that actually matched something wins over a later one. How: This returns as soon as this alternative's own filtered array is non-empty.
+
+
+	}
+
+
+
+	return []; // What: No Match Return. Why: The caller always needs an array back, even when nothing matched at all. How: This returns an empty array once every alternative has been tried.
+
+
+}
+
+// #endregion finTarFun
+
+
+
 // #region isaCliFun
 
 /**
@@ -197,69 +260,6 @@ function cliHorFun ( tarRecObj : EdgRecTyp, tarDomEle : HTMLElement ) : EdgRecTy
 }
 
 // #endregion cliHorFun
-
-
-
-// #region finTarFun
-
-/**
- * finTarFun = Find Targets Function
- *
- * @summary
- * Finds a selector list's visible targets: it tries each comma-separated
- * alternative in order (split by splSelFun) and returns the first
- * alternative's elements that have a real size. Help mode and the guided
- * tours both resolve selectors through it.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param selLisStr - Selector List String: A comma-separated CSS selector
- *                    list, tried left to right until one alternative
- *                    actually matches a visible element.
- *
- * @returns The first alternative's matched, currently-visible elements.
- * @see {@link tarEleArr}
- *
- * @example
- * ```ts
- * finTarFun(selLisStr) // => matched elements, or []
- * ```
- *
-*/
-
-function finTarFun ( selLisStr : string ) : HTMLElement[] {
-
-
-	for ( const oneSelStr of splSelFun( selLisStr ) ) { // What: Selector Alternative Loop. Why: Each comma-separated alternative must be tried in order until one actually matches something visible. How: This walks selLisStr's own alternatives left to right.
-
-
-		const tarEleArr = [ ...document.querySelectorAll< HTMLElement >( oneSelStr ) ] // What: Target Element Array. Why: Every element matching this one alternative needs collecting before it can be filtered down to visible ones. How: This spreads the NodeList from querySelectorAll into a plain array.
-			.filter( ( curTarEle ) => { // What: Visibility Filter. Why: A matched element that is display:none or otherwise zero-sized should never count as a real, clickable target. How: This keeps only elements whose own bounding rect has a real width or height.
-
-
-				const curRecObj = curTarEle.getBoundingClientRect(); // What: Current Rect Object. Why: The visibility check reads this element's own size. How: This reads curTarEle's own bounding rect.
-
-
-
-				return curRecObj.width > 0 || curRecObj.height > 0; // What: Visible Size Return. Why: A zero-sized element is not a real target. How: This keeps the element once either dimension is positive.
-
-
-			} );
-
-
-		if ( tarEleArr.length ) return tarEleArr; // What: First Match Return. Why: An earlier alternative that actually matched something wins over a later one. How: This returns as soon as this alternative's own filtered array is non-empty.
-
-
-	}
-
-
-
-	return []; // What: No Match Return. Why: The caller always needs an array back, even when nothing matched at all. How: This returns an empty array once every alternative has been tried.
-
-
-}
-
-// #endregion finTarFun
 
 
 

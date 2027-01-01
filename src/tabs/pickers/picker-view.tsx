@@ -354,7 +354,11 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #endregion aftExiFun
 
+	// #endregion Button Exit Animation
 
+
+
+	// #region Action Focus Handoff
 
 	const actDivRef = React.useRef< HTMLDivElement | null >( null ); // What: Action Div Reference. Why: The action row swaps its buttons, and focus must find the one that takes their place. How: This is attached to the picActDiv element below.
 
@@ -370,7 +374,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	};
 
-	// #endregion Button Exit Animation
+	// #endregion Action Focus Handoff
 
 
 
