@@ -517,10 +517,6 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-	const capStrFun = ( souTexStr : string ) => souTexStr.length ? souTexStr[ 0 ].toUpperCase() + souTexStr.slice( 1 ) : souTexStr; // What: Capitalize String Function. Why: A picker name this form commits should read with a capitalized first letter, however the user typed it. How: This upper-cases just the first character and leaves the rest untouched.
-
-
-
 	// #region Draft Item Editing
 
 	const [ actNewStr, setActNewStr ]                       = React.useState< string | null >( null );              // What: Active New String And Setter. Why: This holds the ID of whichever draft item is currently being newly added (as opposed to an already-committed row being edited). How: This is set by addDraFun and cleared once its own closing animation finishes. // What: Reused Item Editor Design Note. Why: This is the same UI as the live Pickers-tab add flow; draft items carry a stable ID so the shared EntEdiCom plus a synthetic actions object (backed by the draft array, not the store) can key off it. How: Adding opens the editor inline at the bottom; "Save"/"Cancel" play the same fade animations as the live flow.
@@ -863,6 +859,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	};
 
 	// #endregion bacSteFun
+
+
+
+	const capStrFun = ( souTexStr : string ) => souTexStr.length ? souTexStr[ 0 ].toUpperCase() + souTexStr.slice( 1 ) : souTexStr; // What: Capitalize String Function. Why: A picker name this form commits should read with a capitalized first letter, however the user typed it. How: This upper-cases just the first character and leaves the rest untouched.
 
 
 
