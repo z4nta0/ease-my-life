@@ -104,7 +104,7 @@ test( 'the real backup splits into documents under the size limit and joins back
 
 
 	expect( Math.max( ...docSizArr ) ).toBeLessThan( DOC_MAX_NUM );                            // What: Size Assertion. Why: The largest document must fit. How: This compares it with the limit.
-	expect( canJsoFun( splStaFun( joiDocFun( fixDocObj ) ) ) ).toBe( canJsoFun( fixDocObj ) ); // What: Round Trip Assertion. Why: Joining must keep every field and row, each month's rows in their order. How: This splits the joined state again and compares its documents with the originals.
+	expect( docKeyFun( joiDocFun( fixDocObj ) ) ).toBe( canJsoFun( fixDocObj ) );              // What: Round Trip Assertion. Why: Joining must keep every field and row, each month's rows in their order. How: This splits the joined state again and compares its documents with the originals.
 
 
 } );

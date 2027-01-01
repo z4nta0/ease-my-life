@@ -41,7 +41,8 @@ type AdmRepTyp = { idToken : string, localId : string, users : { customAttribute
 
 // #region Constants
 
-const AUT_EMU_STR = 'http://127.0.0.1:9099';                                                   // What: Authentication Emulator String. Why: The admin calls reach the auth emulator. How: This is its default address.
+const AUT_HOS_STR = '127.0.0.1:9099';                                                          // What: Authentication Host String. Why: The admin SDK and the admin calls reach the auth emulator at one address. How: This is its default host and port.
+const AUT_EMU_STR = `http://${ AUT_HOS_STR }`;                                                 // What: Authentication Emulator String. Why: The admin calls reach the auth emulator. How: This is its host as a web address.
 const FIR_EMU_STR = 'http://127.0.0.1:8080';                                                   // What: Firestore Emulator String. Why: The cloud copy in tests lives in the Firestore emulator. How: This is its default address.
 const OWN_HEA_OBJ = { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }; // What: Owner Headers Object. Why: The emulator treats the owner token as admin, and the admin and cloud copy requests send it with a JSON type. How: This holds the owner bearer token and the JSON content type.
 
@@ -158,7 +159,7 @@ const ownFetFun = ( fetAdrStr : string, inpOptObj : RequestInit = {} ) : Promise
 
 // #region Exports
 
-export { admPosFun, type AdmRepTyp, AUT_EMU_STR, FIR_EMU_STR, manUrlFun, ownFetFun }; // What: Named Exports. Why: The emulator is reached through these. How: This exports them by name.
+export { admPosFun, type AdmRepTyp, AUT_EMU_STR, AUT_HOS_STR, FIR_EMU_STR, manUrlFun, ownFetFun }; // What: Named Exports. Why: The emulator is reached through these. How: This exports them by name.
 
 // #endregion Exports
 

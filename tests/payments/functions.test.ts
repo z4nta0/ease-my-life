@@ -9,6 +9,7 @@ import webSerFun from '../../netlify/handlers/polar-webhook.mts'; // What: Webho
 
 
 import { admPosFun   } from '../support/emulator.ts';        // What: Admin Post Function. Why: The emulator's admin API creates and reads test accounts. How: This posts JSON as the emulator's owner and parses the reply.
+import { AUT_HOS_STR } from '../support/emulator.ts';        // What: Authentication Host String. Why: The admin SDK is pointed at the auth emulator. How: This is its host and port.
 import { before      } from 'node:test';                     // What: Before. Why: The handlers' setup is set once for every case. How: This runs it first.
 import { createHmac  } from 'node:crypto';                   // What: Create HMAC. Why: Test webhooks are signed the way Polar signs them. How: This computes their signatures.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: Admin calls name the project. How: This is the demo project.
@@ -300,7 +301,7 @@ function webReqFun ( webEveObj : object, sigSecAny : string | Buffer = WEB_SEC_S
 before( () => { // What: Setup Hook. Why: The handlers read their setup from the environment. How: This points Firebase at the emulator and sets test secrets.
 
 
-	process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099'; // What: Emulator Host Setting. Why: The admin SDK must reach the emulator, never the real project. How: This names its host.
+	process.env.FIREBASE_AUTH_EMULATOR_HOST = AUT_HOS_STR;      // What: Emulator Host Setting. Why: The admin SDK must reach the emulator, never the real project. How: This names its host.
 	process.env.POLAR_ACCESS_TOKEN          = POL_TOK_STR;      // What: Polar Token Setting. Why: The checkout needs a token to call Polar. How: This sets a fake one for the stub.
 	process.env.POLAR_WEBHOOK_SECRET        = WEB_SEC_STR;      // What: Webhook Secret Setting. Why: The webhook checks signatures against it. How: This sets the test secret.
 

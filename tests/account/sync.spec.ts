@@ -452,6 +452,8 @@ test( 'an unpaid account buys sync, and the app picks up the paid claim on its o
 test( 'a checkout that fails to start explains itself and hands focus back to "Unlock sync"', async ( { page : curPagObj } ) => { // What: Failed Checkout Test. Why: "Unlock sync" disables while the checkout opens, so a failure must be told and focus must not fall to the page. How: This stubs a checkout reply with no address, presses the button from the keyboard, and checks the message and focus.
 
 
+	// #region Unpaid Account Setup
+
 	const emaAdrStr = uniEmaFun( 'buy-fail' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );  // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
@@ -462,7 +464,11 @@ test( 'a checkout that fails to start explains itself and hands focus back to "U
 
 	await freSigFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: Only a signed-in account can buy. How: This opens the app, skips the welcome tour, and signs in.
 
+	// #endregion Unpaid Account Setup
 
+
+
+	// #region Failed Checkout
 
 	const buyButLoc = curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ); // What: Buy Button Locator. Why: The press and the focus check use the same button. How: This finds "Unlock sync".
 
@@ -471,6 +477,8 @@ test( 'a checkout that fails to start explains itself and hands focus back to "U
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accErrPar"]' ) ).toHaveText( 'The checkout couldn’t be started. Try again in a moment.' ); // What: Failure Message Assertion. Why: The person has to be told. How: This checks the alert region's sentence.
 	await expect( buyButLoc ).toBeFocused();                                                                                                                // What: Focus Return Assertion. Why: The button re-enabled and the person was on it. How: This checks it holds focus again.
+
+	// #endregion Failed Checkout
 
 
 
@@ -645,6 +653,8 @@ test( "the Account section's error alert and status regions are in the page and 
 test( 'a failure that repeats is shown anew', async ( { page : curPagObj } ) => { // What: Repeat Failure Test. Why: The same message staying on screen would say nothing to a screen reader user on a second failure. How: This fails the same way twice and checks the second message is a new element.
 
 
+	// #region Link Sent Setup
+
 	const emaAdrStr = uniEmaFun( 'repeat-fail' ); // What: Email Address String. Why: The link needs an address the emulator can record it for. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );     // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
@@ -653,7 +663,11 @@ test( 'a failure that repeats is shown anew', async ( { page : curPagObj } ) => 
 
 	await linReqFun( curPagObj, emaAdrStr ); // What: Link Request Call. Why: Sending a link shows the paste form. How: This sends one and leaves the page on that state.
 
+	// #endregion Link Sent Setup
 
+
+
+	// #region First Failure
 
 	const pasInpLoc = curPagObj.locator( '[data-element-name-hook~="accPasInp"]' );     // What: Paste Input Locator. Why: Both failures are typed here. How: This finds the field.
 	const errSpaLoc = curPagObj.locator( '[data-element-name-hook~="accErrPar"] span' ); // What: Error Span Locator. Why: Each failure is its own span. How: This finds the alert region's span.
@@ -664,11 +678,19 @@ test( 'a failure that repeats is shown anew', async ( { page : curPagObj } ) => 
 
 	await expect( errSpaLoc ).toHaveText( 'That isn’t a sign-in link from Ease My Life.' ); // What: First Error Assertion. Why: The first failure must show. How: This checks the sentence.
 
+	// #endregion First Failure
+
+
+
+	// #region Repeat Failure
+
 	await errSpaLoc.evaluate( ( spaCurEle ) => spaCurEle.setAttribute( 'data-test-seen', '' ) ); // What: First Span Mark Call. Why: A new element is told apart from the old by this mark. How: This marks the first span.
 
 	await pasInpLoc.press( 'Enter' ); // What: Second Submit Call. Why: The same failure happens again. How: This presses Enter.
 
 	await expect( errSpaLoc.and( curPagObj.locator( ':not([data-test-seen])' ) ) ).toHaveText( 'That isn’t a sign-in link from Ease My Life.' ); // What: New Error Assertion. Why: A screen reader only announces content added anew. How: This checks an unmarked span holds the sentence.
+
+	// #endregion Repeat Failure
 
 
 
@@ -682,6 +704,8 @@ test( 'a failure that repeats is shown anew', async ( { page : curPagObj } ) => 
 test( 'signing out after a pasted link clears the link-sent sentence', async ( { page : curPagObj } ) => { // What: Sent Sentence Clear Test. Why: A link sent before signing in belongs to the session that was left, so signing out mustn't say it was sent again. How: This sends a link, signs in by pasting it without a reload, signs out, and checks the status paragraph no longer names a sent link.
 
 
+	// #region Link Request Setup
+
 	const emaAdrStr = uniEmaFun( 'pastesignout' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );      // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
@@ -693,6 +717,11 @@ test( 'signing out after a pasted link clears the link-sent sentence', async ( {
 
 	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The paste field takes the emailed link. How: This requests a link and reads it back.
 
+	// #endregion Link Request Setup
+
+
+
+	// #region Paste Sign-Out Check
 
 	await pasLinFun( curPagObj, linAdrStr ); // What: Link Sign-In Call. Why: Pasting the link signs in without a reload. How: This pastes it and submits.
 
@@ -700,6 +729,10 @@ test( 'signing out after a pasted link clears the link-sent sentence', async ( {
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible();                       // What: Signed Out Assertion. Why: The check reads the signed-out screen. How: This expects the sign-in button back.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accStaPar"]' ) ).not.toContainText( 'Sign-in link' ); // What: Sentence Gone Assertion. Why: The sent link was used up by the session that ended. How: This checks the status says nothing of it.
+
+	// #endregion Paste Sign-Out Check
+
+
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
