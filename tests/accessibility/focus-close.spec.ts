@@ -6,6 +6,7 @@
 import { addIteFun   } from '../support/app.ts';                       // What: Add Items Function. Why: The deleted-under-editor check needs a pool row added through the real form. How: This adds it and saves it.
 import { addRemFun   } from '../support/app.ts';                       // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts';                    // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
+import { COA_CAR_STR } from '../support/app.ts';                       // What: Coach Card String. Why: A tour's focus and buttons are checked on its coach card. How: This selects the visible card.
 import { colRenFun   } from '../support/app.ts';                       // What: Collide Rename Function. Why: The merge prompt comes from a name that matches another group. How: This renames the first group to the second's name.
 import { conDelFun   } from '../support/app.ts';                       // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { DAY_MIL_NUM } from '../../src/utils/date.ts';                 // What: Day Milliseconds Number. Why: A later start date is worked out in days. How: This is a day's length.
@@ -1917,7 +1918,7 @@ test( 'starting the tour from the welcome card hands focus to the coach card', a
 
 	await curPagObj.getByRole( 'button', { name : 'Take the quick tour' } ).press( 'Enter' ); // What: Start Press Call. Why: A keyboard user takes the tour. How: This presses Enter on it.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"]) :focus' ) ).toHaveCount( 1 ); // What: Coach Focus Assertion. Why: Focus moves into the tour's card. How: This checks one of its controls holds focus.
+	await expect( curPagObj.locator( `${ COA_CAR_STR } :focus` ) ).toHaveCount( 1 ); // What: Coach Focus Assertion. Why: Focus moves into the tour's card. How: This checks one of its controls holds focus.
 
 
 } );
@@ -1953,7 +1954,7 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 
 	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: Intro Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"]) :focus' ) ).toHaveCount( 1 ); // What: Coach Focus Assertion. Why: Focus moves into the tour's card. How: This checks one of its controls holds focus.
+	await expect( curPagObj.locator( `${ COA_CAR_STR } :focus` ) ).toHaveCount( 1 ); // What: Coach Focus Assertion. Why: Focus moves into the tour's card. How: This checks one of its controls holds focus.
 
 	// #endregion Intro Start
 
@@ -1969,11 +1970,11 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 
 
 
-	const staButLoc = curPagObj.getByRole( 'button', { name : /^Start the / } );                                 // What: Start Button Locator. Why: A card's start control opens its intro card. How: This finds them.
-	const diaLoc    = curPagObj.locator( '[data-element-name-hook~="intScrDiv"]' );                              // What: Dialog Locator. Why: The intro card is read by its hook. How: This finds it.
-	const coaLoc    = curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ); // What: Coach Locator. Why: The tour's buttons sit on the visible card. How: This leaves out the hidden measurer.
-	const focLoc    = curPagObj.locator( ':focus' );                                                             // What: Focused Locator. Why: Each end is checked by what holds focus. How: This finds the focused element.
-	const touActLoc = curPagObj.locator( 'body[data-tour-active]' );                                             // What: Tour Active Locator. Why: The body carries this mark while a tour runs. How: This finds it.
+	const staButLoc = curPagObj.getByRole( 'button', { name : /^Start the / } );    // What: Start Button Locator. Why: A card's start control opens its intro card. How: This finds them.
+	const diaLoc    = curPagObj.locator( '[data-element-name-hook~="intScrDiv"]' ); // What: Dialog Locator. Why: The intro card is read by its hook. How: This finds it.
+	const coaLoc    = curPagObj.locator( COA_CAR_STR );                             // What: Coach Locator. Why: The tour's buttons sit on the visible card. How: This leaves out the hidden measurer.
+	const focLoc    = curPagObj.locator( ':focus' );                                // What: Focused Locator. Why: Each end is checked by what holds focus. How: This finds the focused element.
+	const touActLoc = curPagObj.locator( 'body[data-tour-active]' );                // What: Tour Active Locator. Why: The body carries this mark while a tour runs. How: This finds it.
 
 
 	// #region Skip End

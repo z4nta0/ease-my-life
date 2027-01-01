@@ -3,9 +3,11 @@
 
 // #region Imports
 
+import { COA_CAR_STR } from '../support/app.ts';     // What: Coach Card String. Why: Most steps are read and advanced through the coach card. How: This selects the visible card.
 import { expect      } from '@playwright/test';      // What: Expect. Why: The run asserts how the launcher and App Features tours ended and that no page errors were logged. How: This makes the assertions.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: Tours run on the suites' fixed day. How: This is that Chicago date.
 import { insClcFun   } from '../support/clock.ts';   // What: Install Clock Function. Why: Tours run on a fixed day. How: This installs the fake clock.
+import { INT_MOD_STR } from '../support/app.ts';     // What: Intro Modal String. Why: The Welcome tour and each launcher's tour open from an intro modal. How: This selects it.
 import { SCA_WID_ARR } from '../support/app.ts';     // What: Scan Width Array. Why: The whole onboarding runs at a phone and a desktop width. How: This lists the two viewport widths.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Replay starts from Settings. How: This switches tabs.
 import { sizPagFun   } from '../support/app.ts';     // What: Size Page Function. Why: Each test runs at one width with a height that suits it. How: This sizes the viewport.
@@ -57,9 +59,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The driver ste
 
 const BAC_POS_OBJ = { x : 4, y : 4 };                                                                                        // What: Backdrop Position Object. Why: Backdrop taps and drags need a spot outside every intro card. How: This is the scrim's top left corner.
 const CLI_SEL_STR = 'button, [role="button"], a[href], summary';                                                             // What: Clickable Selector String. Why: A click step's target is one of the page's clickable elements. How: This matches each kind.
-const COA_CAR_STR = '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])';                                       // What: Coach Card String. Why: A hidden measuring copy shares the hook. How: This selects the visible card.
 const FEA_BUT_STR = '[data-element-name-hook~="appFeaSec"] [data-element-name-hook~="carCheBut"][aria-label^="Start the "]'; // What: Feature Button String. Why: Each unplayed App Features card offers Start. How: This selects those buttons.
-const INT_MOD_STR = '[data-element-name-hook~="intScrDiv"][role="dialog"]';                                                  // What: Intro Modal String. Why: The Welcome tour and each launcher's tour open from an intro modal. How: This selects it.
 const LAU_BUT_STR = '[data-element-name-hook~="tutCarArt"] [data-element-name-hook~="carCheBut"][aria-label^="Start the "]'; // What: Launcher Button String. Why: Each unplayed checklist launcher offers Start. How: This selects those buttons.
 const TOD_TAB_STR = '[data-element-name-hook~="todTabDiv"]';                                                                 // What: Today Tab String. Why: Every launcher's tour returns to Today when it ends. How: This selects the Today tab's root.
 

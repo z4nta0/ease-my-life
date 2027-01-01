@@ -46,9 +46,11 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
+const COA_CAR_STR = '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])';              // What: Coach Card String. Why: A hidden measuring copy shares the hook. How: This selects the visible card.
 const EDI_OPE_STR = '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]'; // What: Edit Opener String. Why: Edit Mode opens from the rail's toggle or the footer's button, whichever the width shows. How: This selects both.
 const FIX_DAY_STR = '2026-10-05';                                                                   // What: Fixture Day String. Why: The suites open the backup on one Chicago day, after its daily run time, so every list is built the same way. How: This is that date, the fixture's first day.
 const HOL_NAM_STR = '[aria-label="Name of the day off to add"]';                                    // What: Holiday Name String. Why: The add form's name field is found by its label wherever a holiday is added or focus returns to it. How: This selects it.
+const INT_MOD_STR = '[data-element-name-hook~="intScrDiv"][role="dialog"]';                         // What: Intro Modal String. Why: The Welcome tour and each launcher's tour open from an intro modal. How: This selects it.
 const LIV_LOC_STR = '.livRegDiv';                                                                   // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
 const POO_EDI_STR = '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]';                  // What: Pool Edit String. Why: A pool row's edit button carries only an accessible name starting with "Edit". How: This matches the pool's "Edit" buttons by that name.
 const SCA_WID_ARR = [ 375, 1280 ];                                                                  // What: Scan Width Array. Why: Pages are scanned and walked at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
@@ -1377,7 +1379,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, addRowFun, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, LIV_LOC_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, picCasFun, remCarFun, renGroFun, POO_EDI_STR, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, addRowFun, COA_CAR_STR, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, INT_MOD_STR, LIV_LOC_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, picCasFun, remCarFun, renGroFun, POO_EDI_STR, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 

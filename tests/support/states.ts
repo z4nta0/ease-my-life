@@ -5,12 +5,14 @@
 
 import { addRemFun   } from './app.ts';           // What: Add Reminder Function. Why: The reminder confirm and editor states need a reminder on Today. How: This adds one through the quick-add form.
 import { aniEndFun   } from './accessibility.ts'; // What: Animation End Function. Why: The legal page is read once its animations settle. How: This waits for them to finish.
+import { COA_CAR_STR } from './app.ts';           // What: Coach Card String. Why: A tour state is read once its card shows. How: This selects the visible card.
 import { colRenFun   } from './app.ts';           // What: Collide Rename Function. Why: The merge prompt state needs two groups with one name. How: This renames the first group to the second's name.
 import { EDI_OPE_STR } from './app.ts';           // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from './today.ts';         // What: Entry Card String. Why: The item confirm state opens a real entry card's editor. How: This selects one.
 import { fakInsFun   } from './app.ts';           // What: Fake Install Function. Why: The install result state needs the browser's install offer. How: This fires a faked offer.
 import { FIX_DAY_STR } from './app.ts';           // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
 import { insClcFun   } from './clock.ts';         // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
+import { INT_MOD_STR } from './app.ts';           // What: Intro Modal String. Why: The tour state begins from its intro modal. How: This selects it.
 import { opeCarFun   } from './app.ts';           // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
 import { opeConFun   } from './app.ts';           // What: Open Conditional Function. Why: The Conditionals card must be open before a row is added. How: This finds the card and opens it when it reads closed.
 import { opeDisFun   } from './app.ts';           // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
@@ -1196,9 +1198,9 @@ async function opeTouFun ( curPagObj : Page ) : Promise< void > {
 
 
 	await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This presses "Replay Tour" in Settings.
-	await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click();    // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
+	await curPagObj.locator( INT_MOD_STR ).getByRole( 'button' ).first().click();                                               // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
 
-	await curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
+	await curPagObj.locator( COA_CAR_STR ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
 
 
 }
