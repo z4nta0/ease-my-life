@@ -15,16 +15,16 @@ import { fakInsFun   } from '../support/app.ts';     // What: Fake Install Funct
 import { fakPerFun   } from '../support/app.ts';     // What: Fake Persistence Function. Why: The protect results need the browser's persistence request faked. How: This registers a fake that answers the request.
 import { filDetFun   } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This fills the name, group, and mode and presses "Next".
 import { HOL_NAM_STR } from '../support/app.ts';     // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
+import { LIV_LOC_STR } from '../support/app.ts';     // What: Live Locator String. Why: Results are announced through the app's shared live region. How: This matches it.
 import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: A conditional check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
-import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the rows a result needs. How: This opens the card's header when it reads closed.
-import { opeCasFun   } from '../support/app.ts';     // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
-import { opeDisFun   } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the rows a result needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: A check that starts on the Today tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts';  // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
+import { opePicFun   } from '../support/app.ts';     // What: Open Picker Function. Why: The picker checks start inside the first picker's Controls. How: This opens its card and controls and hands the card back.
 import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
 import { opeSupFun   } from '../support/states.ts';  // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
 import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: A check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
-import { picCarFun   } from '../support/app.ts';     // What: Picker Card Function. Why: A picker check works in the first picker's card. How: This finds the card.
+import { picCasFun   } from '../support/app.ts';     // What: Picker Card-Section Function. Why: A check works inside one section of the first picker's card. How: This opens the card and the section and hands the card back.
+import { POO_EDI_STR } from '../support/app.ts';     // What: Pool Edit String. Why: Pool rows are edited through their "Edit" buttons. How: This matches them.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: The duplicate-name checks type a conditional's name that is already saved. How: This reads the saved state out of IndexedDB.
 import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
 import { remCarFun   } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder results work inside the Reminders card. How: This opens the card and its section and hands the card back.
@@ -67,8 +67,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 const ADD_LOC_STR = '[class*="todLisDiv"] > [role="status"]';                      // What: Added Locator String. Why: The reminder form's note sits in its own classless region at the top of the Reminders list. How: This matches that status region by its place in the list.
 const ALE_LOC_STR = '[class*="supAleSpa"]';                                        // What: Alert Locator String. Why: The tab holds other alert and status regions, so the form's own is found by its class. How: This matches the alert region's module class, which the dev server keeps in the hashed name.
-const LIV_LOC_STR = '.livRegDiv';                                                  // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
-const POO_EDI_STR = '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]'; // What: Pool Edit String. Why: A pool row's edit button carries only an accessible name starting with "Edit". How: This matches the pool's "Edit" buttons by that name.
 const STA_LOC_STR = '[class*="senStaSpa"]';                                        // What: Status Locator String. Why: The sent note's region sits in the support row, beside the tab's other status regions. How: This matches its module class.
 const VIS_LOC_STR = '[class*="visLivDiv"][role="status"]';                         // What: Visibility Locator String. Why: The schedule editor's visibility note sits in its own status region, and every instance of it shares this module class. How: This matches the regions by that class and their role.
 
@@ -597,12 +595,7 @@ test( "a saved Data tab picker's Controls section is announced through the share
 
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
-
-
-	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-	await opeDisFun( picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The "Save" lives in Controls. How: This opens the first disclosure, Controls, when it reads closed.
+	const picCarLoc = await opePicFun( curPagObj ); // What: Picker Card Locator. Why: The "Save" lives in the first picker card's Controls. How: This opens that card and its Controls.
 
 
 
@@ -623,10 +616,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
-
-
-	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const picCarLoc = await picCasFun( curPagObj, 'Items' ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This opens the first picker card and its Items.
 
 
 
@@ -648,10 +638,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This finds the first picker card.
-
-
-	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const picCarLoc = await picCasFun( curPagObj, 'Items' ); // What: Picker Card Locator. Why: The steps that act on a row work inside one picker's own card. How: This opens the first picker card and its Items.
 
 
 

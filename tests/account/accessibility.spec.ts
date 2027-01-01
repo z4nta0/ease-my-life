@@ -9,6 +9,7 @@ import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Pro
 import { linNeeFun   } from '../support/account.ts';       // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
 import { linReqFun   } from '../support/account.ts';       // What: Link Request Function. Why: The link-sent state is reached by requesting a link. How: This sends one and leaves the page showing the state.
 import { linSenFun   } from '../support/account.ts';       // What: Link Sent Function. Why: The link-sent screen is checked on a fresh install. How: This reaches it.
+import { LIV_LOC_STR } from '../support/app.ts';           // What: Live Locator String. Why: Results are announced through the app's shared live region. How: This matches it.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: A flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
 import { opeUnpFun   } from '../support/account.ts';       // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
@@ -68,6 +69,46 @@ const LIS_PAT_REG = /Firestore\/Listen\//; // What: Listen Pattern Regular-Expre
 
 
 // #region Helpers
+
+// #region opeChoFun
+
+/**
+ * opeChoFun = Open Choice Function
+ *
+ * @summary
+ * Reaches the first-sync choice: creates a paid account whose cloud copy
+ * already exists, loads the real-data backup on the device, signs in, and
+ * waits for the choice button to show.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ *
+ * @returns A promise that settles once the choice shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeChoFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeChoFun ( curPagObj : Page ) : Promise< void > {
+
+
+	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
+
+
+	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeVisible(); // What: Choice Wait. Why: The screen is ready once the choice shows. How: This waits for it.
+
+
+}
+
+// #endregion opeChoFun
+
+
 
 // #region setWidFun
 
@@ -178,46 +219,6 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 // #endregion chePagFun
 
-
-
-// #region opeChoFun
-
-/**
- * opeChoFun = Open Choice Function
- *
- * @summary
- * Reaches the first-sync choice: creates a paid account whose cloud copy
- * already exists, loads the real-data backup on the device, signs in, and
- * waits for the choice button to show.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The device's page.
- *
- * @returns A promise that settles once the choice shows, with no value.
- *
- * @example
- * ```ts
- * await opeChoFun(curPagObj) // => Promise<void>
- * ```
- *
-*/
-
-async function opeChoFun ( curPagObj : Page ) : Promise< void > {
-
-
-	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
-
-
-	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeVisible(); // What: Choice Wait. Why: The screen is ready once the choice shows. How: This waits for it.
-
-
-}
-
-// #endregion opeChoFun
-
 // #endregion Helpers
 
 
@@ -312,7 +313,7 @@ test( 'the first-sync choice hands focus on and announces the result', async ( {
 	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).focus(); // What: Choice Focus Call. Why: A keyboard user presses the choice with focus on it. How: This focuses the choice button.
 	await curPagObj.keyboard.press( 'Enter' );                                  // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
 
-	await expect( curPagObj.locator( '.livRegDiv' ), 'the first sync’s result is announced' ).toHaveText( /^Synced at / ); // What: Result Announcement Assertion. Why: The choice starts a sync whose result a screen reader user has to hear. How: This checks the live region holds the synced sentence.
+	await expect( curPagObj.locator( LIV_LOC_STR ), 'the first sync’s result is announced' ).toHaveText( /^Synced at / );                                // What: Result Announcement Assertion. Why: The choice starts a sync whose result a screen reader user has to hear. How: This checks the live region holds the synced sentence.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.
 
 
@@ -340,7 +341,7 @@ test( 'the first-sync choice announces its question when it appears', async ( { 
 
 	await pasLinFun( curPagObj, linAdrStr ); // What: Link Sign-In Call. Why: Pasting the link signs in without a reload. How: This pastes it and submits.
 
-	await expect( curPagObj.locator( '.livRegDiv' ), 'the choice’s question is announced' ).toHaveText( 'Which data should this account keep?', { timeout : 30000 } ); // What: Question Announcement Assertion. Why: The sign-in and the first sync both have to finish first. How: This checks the live region holds the question.
+	await expect( curPagObj.locator( LIV_LOC_STR ), 'the choice’s question is announced' ).toHaveText( 'Which data should this account keep?', { timeout : 30000 } ); // What: Question Announcement Assertion. Why: The sign-in and the first sync both have to finish first. How: This checks the live region holds the question.
 
 
 
@@ -422,8 +423,8 @@ test( 'a first-sync choice made while a run is in flight still settles', async (
 	for ( const relCurFun of relFunArr ) relCurFun(); // What: Release Loop. Why: The held run can now finish. How: This lets each held request through.
 
 
-	await expect( curPagObj.locator( '.livRegDiv' ), 'the first sync’s result is announced' ).toHaveText( /^Synced at /, { timeout : 30000 } ); // What: Result Announcement Assertion. Why: The kept choice has to run. How: This checks the live region holds the synced sentence.
-	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ), 'the choice row is gone' ).toHaveCount( 0 );                    // What: Row Gone Assertion. Why: The question is answered. How: This checks the choice button left.
+	await expect( curPagObj.locator( LIV_LOC_STR ), 'the first sync’s result is announced' ).toHaveText( /^Synced at /, { timeout : 30000 } ); // What: Result Announcement Assertion. Why: The kept choice has to run. How: This checks the live region holds the synced sentence.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ), 'the choice row is gone' ).toHaveCount( 0 );                   // What: Row Gone Assertion. Why: The question is answered. How: This checks the choice button left.
 
 	// #endregion Choice Press
 
@@ -461,8 +462,8 @@ test( 'a retried first sync that stops to ask announces the question and focuses
 
 	await curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).press( 'Enter' ); // What: Sync Now Press Call. Why: A keyboard user retries. How: This presses Enter on "Sync now".
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeFocused( { timeout : 30000 } );                                   // What: Choice Focus Assertion. Why: "Sync now" unmounted while it held focus. How: This checks the first choice holds focus.
-	await expect( curPagObj.locator( '.livRegDiv' ), 'the question is what stays announced' ).toHaveText( 'Which data should this account keep?' ); // What: Question Announcement Assertion. Why: The status sentence must not replace the question. How: This checks the shared region.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeFocused( { timeout : 30000 } );                               // What: Choice Focus Assertion. Why: "Sync now" unmounted while it held focus. How: This checks the first choice holds focus.
+	await expect( curPagObj.locator( LIV_LOC_STR ), 'the question is what stays announced' ).toHaveText( 'Which data should this account keep?' ); // What: Question Announcement Assertion. Why: The status sentence must not replace the question. How: This checks the shared region.
 
 
 
@@ -523,8 +524,7 @@ test( "the Account section's error state passes the accessibility checks", async
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).fill( 'https://example.com/' ); // What: Wrong Link Fill Call. Why: An address that isn't a sign-in link fails without a request. How: This types it into the paste field.
-	await curPagObj.locator( '[data-element-name-hook~="accPasInp"]' ).press( 'Enter' );               // What: Wrong Link Submit Call. Why: The submit is what fails. How: This presses Enter in the field.
+	await pasLinFun( curPagObj, 'https://example.com/' ); // What: Wrong Link Paste Call. Why: An address that isn't a sign-in link fails without a request. How: This types it into the paste field and presses Enter.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accErrPar"]' ) ).toHaveText( 'That isn’t a sign-in link from Ease My Life.' ); // What: Error Wait. Why: The screen is ready once the message shows. How: This waits for the alert region's sentence.
 

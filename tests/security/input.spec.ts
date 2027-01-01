@@ -15,6 +15,7 @@ import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Funct
 import { opePicFun   } from '../support/app.ts';     // What: Open Picker Function. Why: The first picker's card and controls hold its name and group fields. How: This opens them.
 import { polSetFun   } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun   } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
+import { POO_EDI_STR } from '../support/app.ts';     // What: Pool Edit String. Why: A pool item is renamed through its "Edit" button. How: This matches the buttons.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
 import { renGroFun   } from '../support/app.ts';     // What: Rename Group Function. Why: A group is renamed through its name field. How: This opens the field, types the name, and commits it.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Each field lives on its own tab. How: This switches to it through the navigation.
@@ -509,7 +510,7 @@ test( 'an item name typed as markup on the Pickers item card shows as text', asy
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]' ).first().click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
+	await curPagObj.locator( POO_EDI_STR ).first().click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
 
 	await curPagObj.locator( '[data-element-name-hook~="lisIteDiv"] [data-element-name-hook~="rowNamInp"]' ).first().fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
 

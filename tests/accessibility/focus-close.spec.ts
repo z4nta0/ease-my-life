@@ -8,6 +8,7 @@ import { addRemFun   } from '../support/app.ts';                       // What: 
 import { ALL_STA_ARR } from '../support/states.ts';                    // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { colRenFun   } from '../support/app.ts';                       // What: Collide Rename Function. Why: The merge prompt comes from a name that matches another group. How: This renames the first group to the second's name.
 import { conDelFun   } from '../support/app.ts';                       // What: Confirm Delete Function. Why: A confirmed delete is pressed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { DAY_MIL_NUM } from '../../src/utils/date.ts';                 // What: Day Milliseconds Number. Why: A later start date is worked out in days. How: This is a day's length.
 import { EDI_OPE_STR } from '../support/app.ts';                       // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from '../support/today.ts';                     // What: Entry Card String. Why: The Today item checks open an editor from an entry card. How: This is the selector for an ordinary item's card.
 import { expect      } from '@playwright/test';                        // What: Expect. Why: Each check asserts on where focus lands and on what the page shows. How: This asserts on what each check reads.
@@ -15,6 +16,7 @@ import { fakInsFun   } from '../support/app.ts';                       // What: 
 import { fakPerFun   } from '../support/app.ts';                       // What: Fake Persistence Function. Why: The protect check needs the browser's persistence request faked. How: This registers a fake that answers the request.
 import { filDetFun   } from '../support/app.ts';                       // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This fills the name, group, and mode and presses "Next".
 import { HOL_NAM_STR } from '../support/app.ts';                       // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
+import { LIV_LOC_STR } from '../support/app.ts';                       // What: Live Locator String. Why: Results are announced through the app's shared live region. How: This matches it.
 import { neiRemFun   } from '../support/app.ts';                       // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
 import { odcCarFun   } from '../support/app.ts';                       // What: Open-Data-Conditional Card Function. Why: The conditional checks work inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { ONB_STI_ARR } from '../../src/state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: The tutorial check needs a sample task ID. How: This reads it.
@@ -27,6 +29,7 @@ import { opeStaFun   } from '../support/states.ts';                    // What: 
 import { opeTabFun   } from '../support/app.ts';                       // What: Open Tab Function. Why: The checks that start on one tab need real data. How: This loads the backup, opens the app, and switches to the tab.
 import { opeWriFun   } from '../support/app.ts';                       // What: Open Written State Function. Why: Some checks start on a state of their own. How: This writes it, opens the app, and switches tabs.
 import { picCarFun   } from '../support/app.ts';                       // What: Picker Card Function. Why: The shared first-card helper works in the first picker's card. How: This finds the card.
+import { picCasFun   } from '../support/app.ts';                       // What: Picker Card-Section Function. Why: A check works inside one section of the first picker's card. How: This opens the card and the section and hands the card back.
 import { reaFixFun   } from '../support/fixture.ts';                   // What: Read Fixture Function. Why: The year arrow check writes an earlier year into the backup. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';                   // What: Read State Function. Why: A kept row is counted in the saved state. How: This reads it.
 import { remCarFun   } from '../support/app.ts';                       // What: Reminder Card Function. Why: A check works inside the Reminders card. How: This opens the card and a named section, and hands the card back.
@@ -66,6 +69,47 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 
 // #region Helpers
+
+// #region conPicFun
+
+/**
+ * conPicFun = Confirm Picker Delete Function
+ *
+ * @summary
+ * Opens a picker card's Controls and confirms its delete from the keyboard,
+ * through the footer's "Delete" and the confirm's own. It expects the Data
+ * tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose keyboard is used.
+ * @param picCarLoc - Picker Card Locator: The card of the picker to delete.
+ *
+ * @returns A promise that settles once both buttons are pressed, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await conPicFun(curPagObj, picCarLoc) // => Promise<void>
+ * ```
+ *
+*/
+
+async function conPicFun ( curPagObj : Page, picCarLoc : Locator ) : Promise< void > {
+
+
+	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+
+	await conDelFun( curPagObj, picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This focuses and presses each of the two buttons from the keyboard.
+
+
+}
+
+// #endregion conPicFun
+
+
 
 // #region conPooFun
 
@@ -225,10 +269,7 @@ async function opeFirFun ( curPagObj : Page ) : Promise< Locator > {
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
-
-
-	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const picCarLoc = await picCasFun( curPagObj, 'Items' ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This opens the first picker card and its Items.
 
 
 
@@ -534,16 +575,9 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 	const posIndNum = ( await allCarLoc.evaluateAll( ( carEleArr ) => carEleArr.map( ( curRefEle ) => curRefEle.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
 
 
-	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	await conPicFun( curPagObj, picCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
 
-
-
-	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
-
-
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
-
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Picker deleted.' );                           // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker deleted.' );                            // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
 	await expect( allCarLoc.nth( posIndNum ).locator( '[data-element-name-hook~="catHeaBut"]' ) ).toBeFocused(); // What: Next Card Focus Assertion. Why: The deleted card left the page, so focus lands on the next card's header button. How: This checks that button holds it.
 
 
@@ -565,11 +599,7 @@ test( 'deleting the picker the Show row is narrowed to keeps focus on a control'
 
 	await scoTabLoc.click(); // What: Narrow Call. Why: The list has to show only this picker. How: This presses its Show tab.
 
-	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
-
-
-
-	await conDelFun( curPagObj, picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This focuses and presses both delete buttons from the keyboard.
+	await conPicFun( curPagObj, picCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
 
 	await expect( scoTabLoc ).toHaveCount( 0 ); // What: Reset Wait. Why: The remount comes with the removal. How: This waits for the deleted picker's tab to go.
 
@@ -625,10 +655,7 @@ test( 'pressing "Add Items" on a draft with another new row open keeps that row 
 
 
 
-	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: The steps work on the first picker card. How: This finds it.
-
-
-	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: The "Add to X" button lives under Items. How: This opens the card and its Items.
+	const picCarLoc = await picCasFun( curPagObj, 'Items' ); // What: Picker Card Locator. Why: The "Add to X" button lives under Items. How: This opens the first picker card and its Items.
 
 
 
@@ -708,7 +735,7 @@ test( 'a Today reminder "Save" that takes it off today hands focus on', async ( 
 	await curPagObj.locator( 'p', { hasText : 'Starting on' } ).getByRole( 'button' ).press( 'Enter' ); // What: Date Link Press Call. Why: The start date is edited in place. How: This opens its input.
 
 
-	const futIsoStr = await curPagObj.evaluate( () => new Date( Date.now() + 10 * 86400000 ).toLocaleDateString( 'en-CA' ) ); // What: Future ISO String. Why: A later start takes the reminder off today. How: This reads ten days from now, as YYYY-MM-DD.
+	const futIsoStr = await curPagObj.evaluate( ( dayMilNum ) => new Date( Date.now() + 10 * dayMilNum ).toLocaleDateString( 'en-CA' ), DAY_MIL_NUM ); // What: Future ISO String. Why: A later start takes the reminder off today. How: This reads ten days from now, as YYYY-MM-DD.
 
 
 	await curPagObj.locator( 'input[aria-label="Start date"]' ).fill( futIsoStr ); // What: Date Fill Call. Why: The draft takes the later date. How: This types it.
@@ -806,11 +833,7 @@ test( 'deleting the Data tab picker above an open draft keeps focus on a control
 
 	await expect( prvCarLoc, 'picker above the draft' ).toHaveAttribute( 'data-picker-row-identifier', /./ ); // What: Picker Card Assertion. Why: Only a picker card can be deleted this way. How: This checks the card carries a picker ID.
 
-	await opeCasFun( prvCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
-
-
-
-	await conDelFun( curPagObj, prvCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This focuses and presses each of the two buttons from the keyboard.
+	await conPicFun( curPagObj, prvCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ) ).toBeFocused(); // What: Show Tab Focus Assertion. Why: Focus must not fall to the page. How: This checks the chosen Show tab holds it.
 
@@ -981,7 +1004,7 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Reminder deleted.' );               // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder deleted.' );                // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : neiLabStr } ) ).toBeFocused(); // What: Neighbor Focus Assertion. Why: The deleted card left the page, so focus lands on a neighboring card's check button. How: This checks that button holds focus.
 
 
@@ -1006,8 +1029,8 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
-	await expect( lisRowLoc.first() ).toBeFocused();                                 // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
+	await expect( lisRowLoc.first() ).toBeFocused();                                // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
 
 
 } );
@@ -1107,8 +1130,8 @@ test( 'deleting a Data tab conditional announces it and focuses the next row', a
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Conditional deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
-	await expect( lisRowLoc.first() ).toBeFocused();                                        // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
+	await expect( lisRowLoc.first() ).toBeFocused();                                       // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
 
 
 } );
@@ -1133,7 +1156,7 @@ test( 'skipping a Today reminder announces it and focuses a neighboring check bu
 	await conButLoc.focus();                   // What: Confirm Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed skip. How: This presses Enter on it.
 
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Reminder skipped.' );               // What: Skipped Announcement Assertion. Why: A screen-reader user must hear the skip worked. How: This checks the shared live region.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder skipped.' );                // What: Skipped Announcement Assertion. Why: A screen-reader user must hear the skip worked. How: This checks the shared live region.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : neiLabStr } ) ).toBeFocused(); // What: Neighbor Focus Assertion. Why: The skipped card left the page, so focus lands on a neighboring card's check button. How: This checks that button holds focus.
 
 
@@ -1355,7 +1378,7 @@ test( 'the import confirm hands focus back to "Import" after confirming, cancell
 
 	});
 
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'That file couldn’t be read as a backup.' ); // What: Failure Announcement Assertion. Why: The file is read in the background, so focus is only checked once the failure is known. How: This waits for the live region's message.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'That file couldn’t be read as a backup.' ); // What: Failure Announcement Assertion. Why: The file is read in the background, so focus is only checked once the failure is known. How: This waits for the live region's message.
 
 	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Failure Focus Assertion. Why: A failed read has no pair, so focus must stay on a real control. How: This checks the row's own "Import" button holds focus.
 

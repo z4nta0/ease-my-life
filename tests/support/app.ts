@@ -49,6 +49,8 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 const EDI_OPE_STR = '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]'; // What: Edit Opener String. Why: Edit Mode opens from the rail's toggle or the footer's button, whichever the width shows. How: This selects both.
 const FIX_DAY_STR = '2026-10-05';                                                                   // What: Fixture Day String. Why: The suites open the backup on one Chicago day, after its daily run time, so every list is built the same way. How: This is that date, the fixture's first day.
 const HOL_NAM_STR = '[aria-label="Name of the day off to add"]';                                    // What: Holiday Name String. Why: The add form's name field is found by its label wherever a holiday is added or focus returns to it. How: This selects it.
+const LIV_LOC_STR = '.livRegDiv';                                                                   // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
+const POO_EDI_STR = '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]';                  // What: Pool Edit String. Why: A pool row's edit button carries only an accessible name starting with "Edit". How: This matches the pool's "Edit" buttons by that name.
 const SCA_WID_ARR = [ 375, 1280 ];                                                                  // What: Scan Width Array. Why: Pages are scanned and walked at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
 const TIP_URL_STR = '/robots.txt?tip-page';                                                         // What: Tip URL String. Why: The "Buy Me a Coffee" button needs a tip page address in tests, and a real one would leave the test server. How: This same-origin placeholder is the test server's VITE_TIP_URL.
 
@@ -896,6 +898,51 @@ const opePicFun = async ( curPagObj : Page ) : Promise< Locator > => { // What: 
 
 
 
+// #region picCasFun
+
+/**
+ * picCasFun = Picker Card-Section Function
+ *
+ * @summary
+ * Finds the first picker's card on the Data tab and opens it and one named
+ * section inside it, each only when it reads closed, handing back the card so
+ * a check can work inside it. It expects the Data tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param labTexStr - Label Text String: The text of the section's toggle, such
+ *                    as "Items".
+ *
+ * @returns A promise that resolves with the opened card's locator.
+ * @see {@link carSecLoc}
+ *
+ * @example
+ * ```ts
+ * await picCasFun(curPagObj, 'Items') // => the first picker's card locator
+ * ```
+ *
+*/
+
+const picCasFun = async ( curPagObj : Page, labTexStr : string ) : Promise< Locator > => { // What: Picker Card-Section Function. Why: Several checks work inside one named section of the first picker's card. How: This finds the card and opens it and the section.
+
+
+	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's card is the scope the rest of the work needs. How: This finds it.
+
+
+	await opeCasFun( carSecLoc, labTexStr ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+
+	return carSecLoc; // What: Card Section Locator Return. Why: The checks work inside the card. How: This returns it.
+
+
+};
+
+// #endregion picCasFun
+
+
+
 // #region remCarFun
 
 /**
@@ -1329,7 +1376,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, addRowFun, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, remCarFun, renGroFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, addRowFun, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, LIV_LOC_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, picCasFun, remCarFun, renGroFun, POO_EDI_STR, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 

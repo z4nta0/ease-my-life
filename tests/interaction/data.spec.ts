@@ -11,6 +11,7 @@ import { opeConFun } from '../support/app.ts';     // What: Open Conditional Fun
 import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: The rename flow edits the first picker through its controls. How: This opens its card and controls.
 import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun } from '../support/app.ts';     // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
+import { picCasFun } from '../support/app.ts';     // What: Picker Card-Section Function. Why: A check works inside one section of the first picker's card. How: This opens the card and the section and hands the card back.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
 import { remCarFun } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder flows work inside the Reminders card. How: This opens the card and a named section, and hands the card back.
@@ -146,10 +147,7 @@ test( 'the vacation button switches a whole picker off', async ( { page : curPag
 test( 'an item row renames through its editor', async ( { page : curPagObj } ) => { // What: Item Row Test. Why: Item rows edit as drafts. How: This renames an item, saves, and waits for IndexedDB to hold the new name.
 
 
-	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's first item is renamed. How: This finds its card.
-
-
-	await opeCasFun( carSecLoc, 'Items' ); // What: Items Open Call. Why: Items live in their own section, inside the card. How: This opens the card, then its Items.
+	const carSecLoc = await picCasFun( curPagObj, 'Items' ); // What: Card Section Locator. Why: The first picker's first item is renamed, and items live in their own section. How: This opens the card and its Items.
 
 
 
@@ -292,10 +290,7 @@ test( 'a list row chevron turns as the row opens and closes', async ( { page : c
 
 	// #region Turn Watch Setup
 
-	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's first item row is toggled. How: This finds its card.
-
-
-	await opeCasFun( carSecLoc, 'Items' ); // What: Items Open Call. Why: Items live in their own section, inside the card. How: This opens the card, then its Items.
+	const carSecLoc = await picCasFun( curPagObj, 'Items' ); // What: Card Section Locator. Why: The first picker's first item row is toggled, and items live in their own section. How: This opens the card and its Items.
 
 	await curPagObj.evaluate( () => { // What: Turn Listener Add. Why: A turn is over too quickly to catch by reading the style. How: This counts each transform transition that starts on a toggled chevron.
 

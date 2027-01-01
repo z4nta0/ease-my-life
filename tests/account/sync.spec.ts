@@ -15,6 +15,7 @@ import { freSigFun   } from '../support/account.ts';         // What: Fresh Sign
 import { holSavFun   } from '../support/account.ts';         // What: Holiday Save Function. Why: The change to sync is a holiday saved through the real form. How: This adds it and waits for it in storage.
 import { insClcFun   } from '../support/clock.ts';           // What: Install Clock Function. Why: The new-day flow runs both devices on chosen days. How: This fakes a page's clock before it loads.
 import { linReqFun   } from '../support/account.ts';         // What: Link Request Function. Why: The announcement test asks for a sign-in link and reads the emulator's copy back. How: This types the address, sends the link, and builds the link's address.
+import { LIV_LOC_STR } from '../support/app.ts';             // What: Live Locator String. Why: Results are announced through the app's shared live region. How: This matches it.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
 import { opeAppFun   } from '../support/account.ts';         // What: Open App Function. Why: A flow that starts on a fresh install opens the app with the welcome tour skipped. How: This opens the app and skips the tour.
@@ -269,7 +270,7 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 	// #region Sync Result Handoff
 
-	await expect( onePagObj.locator( '.livRegDiv' ) ).toHaveText( /^Synced at / );              // What: Result Announcement Assertion. Why: The sentence after "Sync now" has to reach screen readers through the live region. How: This checks the shared region holds the "Synced at" sentence.
+	await expect( onePagObj.locator( LIV_LOC_STR ) ).toHaveText( /^Synced at / );               // What: Result Announcement Assertion. Why: The sentence after "Sync now" has to reach screen readers through the live region. How: This checks the shared region holds the "Synced at" sentence.
 	await expect( onePagObj.locator( '[data-element-name-hook~="accNowBut"]' ) ).toBeFocused(); // What: Button Focus Assertion. Why: The button disabled while syncing, and the press held focus, so focus must be back on it. How: This checks "Sync now" holds focus.
 
 	// #endregion Sync Result Handoff
@@ -549,7 +550,7 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button', { exact : true, name : 'Send another link' } ).click(); // What: Resend Click. Why: This is the repeat send under test. How: This clicks "Send another link".
 
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( `Sign-in link sent to ${ emaAdrStr }.` ); // What: Resend Announcement Assertion. Why: The status paragraph reads the same after a repeat send, so only the live region tells a screen reader user. How: This expects the region's message.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( `Sign-in link sent to ${ emaAdrStr }.` ); // What: Resend Announcement Assertion. Why: The status paragraph reads the same after a repeat send, so only the live region tells a screen reader user. How: This expects the region's message.
 
 	// #endregion Resend Announcement
 
@@ -572,7 +573,7 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 	await finForLoc.getByRole( 'button', { exact : true, name : 'Finish sign-in' } ).click(); // What: Finish Click Call. Why: This is the in-page sign-in under test. How: This clicks "Finish sign-in".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toBeVisible( { timeout : 30000 } ); // What: Signed-In Assertion. Why: The link must have signed the device in. How: This waits for the sign-out button.
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Signed in.' );                                    // What: Sign-In Announcement Assertion. Why: The account rows were replaced, and a screen reader user has to hear it. How: This expects the region's message.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Signed in.' );                                     // What: Sign-In Announcement Assertion. Why: The account rows were replaced, and a screen reader user has to hear it. How: This expects the region's message.
 
 	// #endregion Link Sign-In Announcement
 
@@ -774,7 +775,7 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Signed Out Assertion. Why: The account screen has to offer sign-in again. How: This expects the sign-in button back.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeFocused(); // What: Focus Assertion. Why: The "Sign out" button left the page, and focus must land on the row that replaced it, not on the page. How: This expects the sign-in button focused.
-	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Signed out.' );              // What: Announcement Assertion. Why: A screen-reader user has to hear the account changed. How: This expects the live region's message.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Signed out.' );               // What: Announcement Assertion. Why: A screen-reader user has to hear the account changed. How: This expects the live region's message.
 
 
 	const outKeyArr = await curPagObj.evaluate( () => Object.keys( localStorage ) ); // What: Out Key Array. Why: The app's account flags must go with the session. How: This reads local storage's keys.
