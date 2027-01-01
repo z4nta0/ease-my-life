@@ -14,12 +14,21 @@
  * plays itself.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const RED_MOT_STR = '(prefers-reduced-motion: reduce)'; // What: Reduced Motion String. Why: Every script check and listener must ask the same media query. How: This is passed to window.matchMedia.
+
+// #endregion Constants
 
 
 
@@ -82,7 +91,7 @@ const motEasFun = ( easFamStr : string ) : string => getComputedStyle( document.
  *
 */
 
-const redMotFun = () : boolean => !!( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ); // What: Reduced Motion Function. Why: JS-driven animations (an Element.animate call, say) must check this since the CSS media query alone does not reach them. How: This reports whether the OS's prefers-reduced-motion media query currently matches reduce.
+const redMotFun = () : boolean => !!( window.matchMedia && window.matchMedia( RED_MOT_STR ).matches ); // What: Reduced Motion Function. Why: JS-driven animations (an Element.animate call, say) must check this since the CSS media query alone does not reach them. How: This reports whether the OS's prefers-reduced-motion media query currently matches reduce.
 
 // #endregion redMotFun
 
@@ -163,7 +172,7 @@ const scrStaFun = ( scrCurEle : HTMLElement ) : void => { // What: Scroll Start 
 
 // #region Exports
 
-export { motEasFun, redMotFun, scrBehFun, scrStaFun }; // What: Named Exports. Why: The reduced-motion check, the scroll behavior, the scroll back to start, and the stylesheet's easing curves are read from one module. How: This exports motEasFun, redMotFun, scrBehFun, and scrStaFun by name.
+export { motEasFun, RED_MOT_STR, redMotFun, scrBehFun, scrStaFun }; // What: Named Exports. Why: The reduced-motion query and check, the scroll behavior, the scroll back to start, and the stylesheet's easing curves are read from one module. How: This exports each by name.
 
 // #endregion Exports
 

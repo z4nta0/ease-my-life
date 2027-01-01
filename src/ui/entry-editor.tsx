@@ -291,6 +291,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 	const uniWorFun = ( valCouNum : number ) => CAD_NAM_OBJ.uniWorFun( picDatObj && picDatObj.cadence, valCouNum ); // What: Unit Word Function. Why: Every day count below needs a correctly-pluralized cadence unit word next to it. How: This calls CAD_NAM_OBJ.uniWorFun with the picker's own cadence and valCouNum.
+	const subKeyFun = ( dayValNum : number ) => `${ isaDowBoo }-${ dayValNum }-${ uniWorFun( dayValNum ) }`;        // What: Subtitle Key Function. Why: Both range rows re-fade their subtitle by the same rule. How: This joins the direction, day count, and unit word.
 
 
 	const sooStrEle = <strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong>; // What: Soonest Strong Element. Why: Both directions bold the same lower bound. How: This pairs the day count with its unit word.
@@ -374,7 +375,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							labTexStr={ sooLabStr }
 							maxValNum={ 60 }
 							rowTipEle={ eurTipEle }
-							subKeyStr={ `${ isaDowBoo }-${ sooDayNum }-${ uniWorFun( sooDayNum ) }` } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
+							subKeyStr={ subKeyFun( sooDayNum ) } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ sooSubEle }
 							uniWorStr={ uniWorFun( sooDayNum ) }
 
@@ -392,7 +393,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							labTexStr={ latLabStr }
 							maxValNum={ 90 }
 							rowTipEle={ eurTipEle }
-							subKeyStr={ `${ isaDowBoo }-${ latDayNum }-${ uniWorFun( latDayNum ) }` } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
+							subKeyStr={ subKeyFun( latDayNum ) } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ latSubEle }
 							uniWorStr={ uniWorFun( latDayNum ) }
 

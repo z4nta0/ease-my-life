@@ -24,6 +24,7 @@ import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onb
 import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PicAniCom    } from './previews.tsx';                      // What: Picker Animation Component. Why: The picker-animation style picker needs a live preview the user can play. How: This is rendered inside the "Picker animation" card, driven by picPreStr/picTokNum.
+import { RED_MOT_STR  } from '../../utils/motion.ts';               // What: Reduced Motion String. Why: The listener must watch the same query the check reads. How: This is passed to window.matchMedia.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: The reduced-motion note needs to know whether the user prefers reduced motion. How: This is checked to start redMotBoo.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
@@ -919,7 +920,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		const medQueObj = window.matchMedia( '(prefers-reduced-motion: reduce)' ); // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList the change listener below attaches to.
+		const medQueObj = window.matchMedia( RED_MOT_STR ); // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList the change listener below attaches to.
 
 
 		const onMotChaFun = () => setRedMotBoo( medQueObj.matches ); // What: On Motion Change Function. Why: The OS's own reduced-motion setting can change at any time while the app is open. How: This updates redMotBoo to the media query's current match state whenever it fires a change event.
@@ -1096,10 +1097,14 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
+	// #region Saved Preference Values
+
 	const daiModStr = ( staAppObj.daily && staAppObj.daily.mode ) || SED_NAM_OBJ.DEF_MOD_STR;    // What: Daily Mode String. Why: The Daily Generator section's own copy and controls all branch on whether the generator runs automatically or manually. How: This reads staAppObj.daily's own mode, falling back to the seed's default mode.
 	const picAniStr = ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || SED_NAM_OBJ.DEF_ANI_STR;       // What: Pick Animation String. Why: The reveal style is read in several places and needs one fallback. How: This reads the saved pickAnim, defaulting to 'reel' when appearance or the style is missing.
 	const runTimStr = ( staAppObj.daily && staAppObj.daily.runTime ) || SED_NAM_OBJ.DEF_RUN_STR; // What: Run Time String. Why: The run time is read in several places and needs one fallback. How: This reads the saved runTime, defaulting to the seed's default run time when daily or the time is missing.
 	const tabPlaStr = ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || SED_NAM_OBJ.DEF_PLA_STR; // What: Tab Placement String. Why: The tab-bar placement is read in several places and needs one fallback. How: This reads the saved tabPlacement, defaulting to 'bottom' when appearance or the placement is missing.
+
+	// #endregion Saved Preference Values
 
 
 
