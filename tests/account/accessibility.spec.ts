@@ -443,6 +443,9 @@ test( 'a retried first sync that stops to ask announces the question and focuses
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
+
+	// #region Failed First Sync
+
 	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
 
 
@@ -452,7 +455,11 @@ test( 'a retried first sync that stops to ask announces the question and focuses
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accStaSpa"]' ) ).toHaveText( /^The last sync didn’t finish/, { timeout : 30000 } ); // What: Failed Sync Wait. Why: The retry starts from the error status. How: This waits for the error sentence.
 
+	// #endregion Failed First Sync
 
+
+
+	// #region Retried Sync
 
 	await curPagObj.unroute( LIS_PAT_REG ); // What: Route Removal. Why: The retry has to reach the cloud. How: This removes the abort.
 
@@ -464,6 +471,8 @@ test( 'a retried first sync that stops to ask announces the question and focuses
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeFocused( { timeout : 30000 } );                               // What: Choice Focus Assertion. Why: "Sync now" unmounted while it held focus. How: This checks the first choice holds focus.
 	await expect( curPagObj.locator( LIV_LOC_STR ), 'the question is what stays announced' ).toHaveText( 'Which data should this account keep?' ); // What: Question Announcement Assertion. Why: The status sentence must not replace the question. How: This checks the shared region.
+
+	// #endregion Retried Sync
 
 
 
