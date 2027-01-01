@@ -10,7 +10,7 @@ import { newIdeFun   } from './ids.ts';            // What: New Identifier Funct
 import { norGroFun   } from '../core/pickers.ts';  // What: Normalize Group Function. Why: A saved picker's group label is Title Cased on load. How: This is called from migStaFun without an existing-group list.
 import { norPicFun   } from '../core/pickers.ts';  // What: Normalize Picker Function. Why: A saved picker's display name is tidied on load. How: This is called from migStaFun.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The catch-all group name for a picker with no group is read from the pickers module. How: This is read as PIC_NAM_OBJ.OTH_GRO_STR where a missing group falls back.
-import { SED_NAM_OBJ } from './seed.ts';           // What: Seed Namespace Object. Why: The run-time backfill uses the one default run time the seed owns. How: This reads DEF_RUN_STR from it.
+import { SED_NAM_OBJ } from './seed.ts';           // What: Seed Namespace Object. Why: The run-time backfill uses the one default run time the seed owns. How: This reads the shared defaults and prefixes from it.
 import { TAS_NAM_OBJ } from '../core/tasks.ts';    // What: Tasks Namespace Object. Why: Stale one-time reminders are identified, and reminder options normalized, by the reminders engine rather than this file. How: This is called (isaStaFun/norOptFun) from migStaFun.
 
 
@@ -210,7 +210,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 	// #region Appearance Backfills
 
-	if ( curStaObj && !curStaObj.appearance ) curStaObj.appearance = { autoSystem : false, completionStyle : 'ripple', customDark : null, customLight : null, pickAnim : SED_NAM_OBJ.DEF_ANI_STR, tabPlacement : SED_NAM_OBJ.DEF_PLA_STR, theme : 'ink' }; // What: Appearance Backfill. Why: The Settings tab's real persisted theme choice was added later, replacing a design-time-only palette default. How: This backfills curStaObj.appearance to a full default object when it's entirely missing.
+	if ( curStaObj && !curStaObj.appearance ) curStaObj.appearance = { autoSystem : false, completionStyle : 'ripple', customDark : null, customLight : null, pickAnim : SED_NAM_OBJ.DEF_ANI_STR, tabPlacement : SED_NAM_OBJ.DEF_PLA_STR, theme : SED_NAM_OBJ.DEF_THE_STR }; // What: Appearance Backfill. Why: The Settings tab's real persisted theme choice was added later, replacing a design-time-only palette default. How: This backfills curStaObj.appearance to a full default object when it's entirely missing.
 
 
 
@@ -951,7 +951,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 			const seeIdeSet = new Set();                         // What: Seen Identifier Set. Why: The filter below must defensively dedupe, self-healing any older corrupted order. How: This starts empty and is filled as the filter below runs.
 
 			const exiOrdArr = ( Array.isArray( curStaObj.pickerOrder[ curGroStr ] ) ? curStaObj.pickerOrder[ curGroStr ] : [] ) // What: Existing Order Array. Why: A saved order must be kept when present, dropping anything no longer valid and any duplicate. How: This keeps IDs that are either a real current picker or a surviving synthetic 'dayoff_' ID, each only once.
-				.filter( ( curIdeStr ) => ( valIdeSet.has( curIdeStr ) || String( curIdeStr ).startsWith( 'dayoff_' ) ) && !seeIdeSet.has( curIdeStr ) && seeIdeSet.add( curIdeStr ) ); // What: Valid Unique Filter. Why: A saved order may hold IDs that no longer exist or repeat. How: This keeps valid IDs (and day-off cards) the first time each one appears.
+				.filter( ( curIdeStr ) => ( valIdeSet.has( curIdeStr ) || String( curIdeStr ).startsWith( SED_NAM_OBJ.DAY_PRE_STR ) ) && !seeIdeSet.has( curIdeStr ) && seeIdeSet.add( curIdeStr ) ); // What: Valid Unique Filter. Why: A saved order may hold IDs that no longer exist or repeat. How: This keeps valid IDs (and day-off cards) the first time each one appears.
 
 
 			for ( const curIdeStr of groIdeObj[ curGroStr ] ) if ( !exiOrdArr.includes( curIdeStr ) ) exiOrdArr.push( curIdeStr ); // What: Newly-Seen Append. Why: A picker not yet present in the saved order (new since last save) must still be appended at the end. How: This pushes curIdeStr onto exiOrdArr only when it isn't already present.

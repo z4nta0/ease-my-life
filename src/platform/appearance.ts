@@ -3,8 +3,9 @@
 
 // #region Imports
 
-import { durMilFun } from '../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function. Why: The palette cross-fade should be skipped for a user who prefers reduced motion. How: This is called inside appPalFun to gate the theme fade attribute toggle.
+import { durMilFun   } from '../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { redMotFun   } from '../utils/motion.ts'; // What: Reduced Motion Function. Why: The palette cross-fade should be skipped for a user who prefers reduced motion. How: This is called inside appPalFun to gate the theme fade attribute toggle.
+import { SED_NAM_OBJ } from '../state/seed.ts';   // What: Seed Namespace Object. Why: The theme fallback reads the one default theme the seed owns. How: This reads DEF_THE_STR from it.
 
 
 import type { AppSetTyp } from '../core/data-model.ts'; // What: Appearance Settings Type. Why: Picking the active theme reads the saved appearance settings. How: This types resTheFun's appSetObj.
@@ -402,7 +403,7 @@ function resCusFun ( modKeyStr : string, usrColObj : Pick< CusPalTyp, 'accent' |
 function resTheFun ( appSetObj : AppSetTyp, sysDarBoo : boolean ) : string {
 
 
-	const theKeyStr = appSetObj.theme || 'ink'; // What: Theme Key String. Why: Very old/incomplete persisted states might not have a theme field at all. How: This falls back to 'ink' when appSetObj.theme is missing.
+	const theKeyStr = appSetObj.theme || SED_NAM_OBJ.DEF_THE_STR; // What: Theme Key String. Why: Very old/incomplete persisted states might not have a theme field at all. How: This falls back to the seed's default theme when appSetObj.theme is missing.
 
 
 

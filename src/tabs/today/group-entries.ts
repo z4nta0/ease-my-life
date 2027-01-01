@@ -6,6 +6,7 @@
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Once the first checklist is done, a sample picker's launcher card goes when its tutorial is done. How: This is called via ONB_CHE_OBJ.entLooFun.
 import { ONB_SPI_ARR } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Sample pickers get launcher cards instead of picked entries. How: This is passed to samVisFun, which checks each picker's ID against it.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: The catch-all group name for a picker with no group is read from the pickers module. How: This is read as PIC_NAM_OBJ.OTH_GRO_STR where a missing group falls back.
+import { SED_NAM_OBJ } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: The day-off stand-in ID takes the prefix the seed owns. How: This reads DAY_PRE_STR from it.
 
 
 import type { EntKinTyp } from '../../core/data-model.ts'; // What: Entry Kind Type. Why: A row's entry kind extends the saved kinds with a tutorial launcher. How: This types TodRowTyp's kind.
@@ -323,9 +324,9 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 				picRcdObj : { // What: Picker Record Object. Why: Sorting and rendering expect a picker beside every entry, and a day-off card has no real one. How: This builds a picker-shaped stand-in from the entry's own fields.
 
 
-					group : groNamStr,                           // What: Group. Why: The stand-in sorts into the same group as the card. How: This passes groNamStr.
-					id    : 'dayoff_' + curEntObj.conditionalId, // What: ID. Why: The stand-in needs a stable ID that can't collide with a real picker's. How: This prefixes the conditional's own ID with dayoff_.
-					name  : curEntObj.cardText                   // What: Name. Why: The stand-in sorts and labels by the card's own text. How: This passes the entry's own cardText.
+					group : groNamStr,                                         // What: Group. Why: The stand-in sorts into the same group as the card. How: This passes groNamStr.
+					id    : SED_NAM_OBJ.DAY_PRE_STR + curEntObj.conditionalId, // What: ID. Why: The stand-in needs a stable ID that can't collide with a real picker's. How: This prefixes the conditional's own ID with DAY_PRE_STR.
+					name  : curEntObj.cardText                                 // What: Name. Why: The stand-in sorts and labels by the card's own text. How: This passes the entry's own cardText.
 
 
 				}
