@@ -10,12 +10,21 @@
  * claimed.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const ADD_REM_STR = 'reminder-add'; // What: Add Reminder String. Why: The reminders section and the reminder tour must claim and release the quick-add form under one slot value. How: This is the value the active-editor slot holds while the form is open.
+
+// #endregion Constants
 
 
 
@@ -56,7 +65,7 @@ const relEdiFun = ( relSloStr : string ) => ( curEdiStr : string | null ) => cur
 
 // #region Exports
 
-export { relEdiFun }; // What: Named Export. Why: The slot release helper is this file's one public binding. How: This exports relEdiFun by name.
+export { ADD_REM_STR, relEdiFun }; // What: Named Exports. Why: The quick-add slot value and the slot release helper are this file's public bindings. How: This exports both by name.
 
 // #endregion Exports
 

@@ -7,6 +7,7 @@ import cssModObj from './tab-today.module.css'; // What: CSS Module Object. Why:
 import React     from 'react';                  // What: React. Why: This is the UI library every component in this file is built on. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
+import { ADD_REM_STR  } from './editor-slot.ts';                    // What: Add Reminder String. Why: The quick-add form claims the editor slot under this value. How: This is compared against, claimed, and released.
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A saved item's editor closes with the focused button, so the result must be announced to screen reader users. How: This is called once the item saves.
 import { APP_FEA_ARR  } from '../../onboarding/app-features.tsx';   // What: App Feature Array. Why: This is the fixed catalog of App Features tutorial cards rendered once the checklist concludes. How: This is mapped over to render one AppFeaCom per entry and to compute the section's own done/total counts.
 import { AppFeaCom    } from './app-feature-card.tsx';              // What: App Feature Component. Why: Each app feature gets a launcher card in the App Features group. How: This is rendered once per feature.
@@ -51,6 +52,7 @@ import { parDatFun    } from '../../utils/date.ts';                 // What: Par
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: Picking, re-rolling, and ease eligibility all funnel through this shared namespace. How: This is called for its picking and eligibility helpers, such as picIteFun.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: Nearly every animated sequence in this file (such as the reel cascade) needs to skip or shorten itself for a user who prefers reduced motion. How: This is checked throughout as a plain function call.
 import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
+import { REM_TOU_STR  } from '../../state/tour-bus.ts';             // What: Reminder Tour String. Why: A reminder mini-tour ID opens with this prefix. How: This is joined or matched against a tour ID.
 import { RemSecCom    } from './reminders-section.tsx';             // What: Reminder Section Component. Why: The Reminders block is one whole section rendered alongside the picker groups. How: This is rendered once per the '__reminders' sentinel in genOrdArr.
 import { RemTouCom    } from '../../onboarding/reminder-tours.tsx'; // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it is rendered directly here rather than lifted to app.tsx. How: This is rendered while minTouObj holds a 'reminder' kind entry.
 import { REO_NAM_OBJ  } from './reorder.ts';                        // What: Reorder Namespace Object. Why: Edit Mode's group and item drag-to-reorder both need the shared pointer-drag mechanism. How: This is called via REO_NAM_OBJ.staDraFun inside staReoFun, which groDraFun and iteDraFun both call.
@@ -3947,11 +3949,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const savTouObj = staAppObj.onboarding.activeTour; // What: Saved Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This reads staAppObj.onboarding.activeTour.
 
 
-		if ( !savTouObj || typeof savTouObj.id !== 'string' || !savTouObj.id.startsWith( 'reminder-' ) ) return null; // What: Non-Reminder Guard. Why: Only a `reminder-` prefixed activeTour ID belongs to this state. How: This returns null early unless savTouObj holds a real, `reminder-`-prefixed ID.
+		if ( !savTouObj || typeof savTouObj.id !== 'string' || !savTouObj.id.startsWith( REM_TOU_STR ) ) return null; // What: Non-Reminder Guard. Why: Only a `reminder-` prefixed activeTour ID belongs to this state. How: This returns null early unless savTouObj holds a real, `reminder-`-prefixed ID.
 
 
 
-		const varKeyStr = savTouObj.id.slice( 'reminder-'.length ); // What: Variant Key String. Why: The specific reminder variant (once/recurring) still needs mapping back to a concrete sample task ID below. How: This strips the 'reminder-' prefix off savTouObj's own ID.
+		const varKeyStr = savTouObj.id.slice( REM_TOU_STR.length ); // What: Variant Key String. Why: The specific reminder variant (once/recurring) still needs mapping back to a concrete sample task ID below. How: This strips the 'reminder-' prefix off savTouObj's own ID.
 
 
 
@@ -5648,7 +5650,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					staAppObj={ staAppObj }
 					varKeyStr={ varKeyFun( minTouObj.ideStr ) } // What: Variant Key String. Why: The tour runs the variant matching its sample reminder. How: This reads the variant paired with the sample through varKeyFun.
 
-					onCloForFun={ () => setActEdiStr( relEdiFun( 'reminder-add' ) ) } // What: On Close Form Function. Why: The tour's close should only shut the reminder add form, never another editor opened since. How: This clears actEdiStr while it holds 'reminder-add' and keeps it otherwise.
+					onCloForFun={ () => setActEdiStr( relEdiFun( ADD_REM_STR ) ) } // What: On Close Form Function. Why: The tour's close should only shut the reminder add form, never another editor opened since. How: This clears actEdiStr while it holds ADD_REM_STR and keeps it otherwise.
 					onCloTouFun={ () => setMinTouObj( null ) }
 				/> // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it renders directly here. How: This is passed which variant to run plus a close handler that clears minTouObj.
 

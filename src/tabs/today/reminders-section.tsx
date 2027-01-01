@@ -7,6 +7,7 @@ import cssModObj from './reminders-section.module.css'; // What: CSS Module Obje
 import React     from 'react';                          // What: React. Why: The components use React's own APIs directly (hooks, Fragment, and types). How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
+import { ADD_REM_STR  } from './editor-slot.ts';                    // What: Add Reminder String. Why: The quick-add form claims the editor slot under this value. How: This is compared against, claimed, and released.
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete or skip removes its card, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete or skip is chosen.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The quick-add form and each reminder card's own actions need consistently-styled buttons. How: This is rendered by RemSecCom for its buttons, such as the quick-add form's "Add".
 import { CheButCom    } from './check-button.tsx';                  // What: Check Button Component. Why: The reminder card's done-toggle checkbox is drawn by the shared check button. How: This is rendered with this module's classes.
@@ -29,6 +30,7 @@ import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onb
 import { parDatFun    } from '../../utils/date.ts';                 // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should get an instant close, skip, or remove instead of a timed animation. How: This is checked before each staged close, skip, or remove in RemSecCom.
 import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
+import { REM_TOU_STR  } from '../../state/tour-bus.ts';             // What: Reminder Tour String. Why: A reminder mini-tour ID opens with this prefix. How: This is joined or matched against a tour ID.
 import { RemLogCom    } from './day-log.tsx';                       // What: Reminders Log Component. Why: The Reminders section's own header chip opens this exact audit panel. How: This is rendered inside RemSecCom, gated on logOpeBoo.
 import { samVisFun    } from './group-entries.ts';                  // What: Sample Visible Function. Why: Whether a sample reminder keeps its launcher card is one decision shared with the picker cards. How: This filters the sample reminders into tutTasArr.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered for the add form and each open reminder.
@@ -538,7 +540,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 	const actTouStr = staAppObj.onboarding.activeTour && staAppObj.onboarding.activeTour.id; // What: Active Tour String. Why: This decides whether a reminder mini-tour specifically (not just any tour) is currently running. How: This reads staAppObj's own onboarding.activeTour.id, or a falsy value when no tour is active.
-	const remTouBoo = typeof actTouStr === 'string' && actTouStr.startsWith( 'reminder-' );  // What: Reminder Tour Boolean. Why: The add button below must stay clickable during a reminder mini-tour's own Step 1, which needs the user to click it themselves rather than a simulated click. How: This checks actTouStr's own prefix.
+	const remTouBoo = typeof actTouStr === 'string' && actTouStr.startsWith( REM_TOU_STR );  // What: Reminder Tour Boolean. Why: The add button below must stay clickable during a reminder mini-tour's own Step 1, which needs the user to click it themselves rather than a simulated click. How: This checks actTouStr's own prefix.
 	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj ) && !remTouBoo;                      // What: Tutorial Progress Boolean. Why: Every other tutorial still disables the add button as normal; only a reminder tour itself is exempted. How: This combines ONB_CHE_OBJ's own check with the negation of remTouBoo.
 
 
@@ -550,7 +552,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	// #region Editor Slots
 
-	const addOpeBoo = actEdiStr === 'reminder-add'; // What: Add Open Boolean. Why: This decides whether the quick-add form's own actEdiStr slot is currently claimed. How: This compares actEdiStr against the literal 'reminder-add' sentinel.
+	const addOpeBoo = actEdiStr === ADD_REM_STR; // What: Add Open Boolean. Why: This decides whether the quick-add form's own actEdiStr slot is currently claimed. How: This compares actEdiStr against ADD_REM_STR.
 
 	const opeTasStr = ( typeof actEdiStr === 'string' && actEdiStr.startsWith( REM_PRE_STR ) ) // What: Open Task String. Why: This is the ID of whichever saved reminder's own inline editor is currently open, distinct from the quick-add form. How: This strips the 'reminder:' prefix off actEdiStr when it has one, otherwise null.
 		? actEdiStr.slice( REM_PRE_STR.length ) // What: Prefixed ID Branch. Why: A saved reminder's editor slot is 'reminder:' plus its ID. How: This strips the prefix to leave the ID.
@@ -853,14 +855,14 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 		setAddCloBoo( false ); // What: Add Closing Flag Reset. Why: A freshly-opened form must not start out mid-close, in case a previous close was still in flight. How: This clears addCloBoo back to false.
 
-		setActEdiStr( 'reminder-add' ); // What: Active Editor Claim. Why: The quick-add form needs to claim the shared actEdiStr slot, which closes a different open editor. How: This sets actEdiStr to the 'reminder-add' sentinel.
+		setActEdiStr( ADD_REM_STR ); // What: Active Editor Claim. Why: The quick-add form needs to claim the shared actEdiStr slot, which closes a different open editor. How: This sets actEdiStr to ADD_REM_STR.
 
 
 	};
 
 
 
-	const cloAddFun = () => setActEdiStr( relEdiFun( 'reminder-add' ) ); // What: Close Add Function. Why: The shared actEdiStr slot may have already moved on to a different editor by the time a scheduled close finishes; only clear it if it's still ours. How: This clears actEdiStr only while it still equals the 'reminder-add' sentinel.
+	const cloAddFun = () => setActEdiStr( relEdiFun( ADD_REM_STR ) ); // What: Close Add Function. Why: The shared actEdiStr slot may have already moved on to a different editor by the time a scheduled close finishes; only clear it if it's still ours. How: This clears actEdiStr only while it still equals ADD_REM_STR.
 
 
 

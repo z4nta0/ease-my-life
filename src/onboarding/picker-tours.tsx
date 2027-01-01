@@ -11,6 +11,7 @@ import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon S
 import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each picker mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this picker's own icon/title/paragraphs/pills.
 import { ONB_ASP_ARR  } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set PIC_SAM_OBJ below indexes by ID. How: This is PIC_SAM_OBJ's own source array below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';               // What: Pickers Namespace Object. Why: A sample's day overrides become the drift values the item editor stores. How: This is called via PIC_NAM_OBJ.dayDriFun. It also checks which kind a mode is.
+import { PIC_TOU_STR  } from '../state/tour-bus.ts';             // What: Picker Tour String. Why: A picker mini-tour ID opens with this prefix. How: This is joined or matched against a tour ID.
 import { SED_NAM_OBJ  } from '../state/seed.ts';                 // What: Seed Namespace Object. Why: The intro modal's own pill needs this picker's own mode label, not its raw mode key. How: This is called as SED_NAM_OBJ.modLabFun with picRcdObj's own mode to resolve modLabStr below.
 import { useTouPhaFun } from './tour-phase.ts';                  // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
@@ -930,7 +931,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 	const picRcdObj = ( staAppObj.pickers || [] ).find( ( curPicObj ) => curPicObj.id === picIdeStr )!; // What: Picker Record Object. Why: The intro modal and every mode-gating check below need this sample's own live picker record. How: This searches staAppObj.pickers for the entry whose own ID matches picIdeStr. // What: Non-Null Note. Why: A picker tour only opens from a sample picker's card, so that picker exists. How: The ! tells TypeScript the find returns its record.
 	const picCopObj = PIC_COP_OBJ[ picIdeStr ];                                                         // What: Picker Copy Object. Why: The intro modal's own second paragraph needs this sample's own copy. How: This looks up PIC_COP_OBJ by picIdeStr.
 	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode ).toLowerCase();                            // What: Mode Label String. Why: The intro modal's own pill needs a human-readable mode label, not the raw mode key. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode, which falls back to the raw mode key, then lower-cases the result.
-	const touIdeStr = `picker-${ picIdeStr }`;                                                          // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'picker-' prefix and picIdeStr.
+	const touIdeStr = `${ PIC_TOU_STR }${ picIdeStr }`;                                                 // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'picker-' prefix and picIdeStr.
 
 
 

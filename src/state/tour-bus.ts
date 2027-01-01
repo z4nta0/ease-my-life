@@ -29,6 +29,7 @@ import type { TasRcdTyp } from '../core/data-model.ts'; // What: Task Record Typ
  *
  * Sections:
  *  - Types
+ *  - Constants
  *  - Module State
  *  - Hooks
  *  - Exports
@@ -70,6 +71,17 @@ type TouBusTyp = { // What: Tour Bus Type. Why: The tours, the tour runner, and 
 };
 
 // #endregion Types
+
+
+
+// #region Constants
+
+const FEA_TOU_STR = 'appfeature-'; // What: Feature Tour String. Why: An App Features tutorial's tour ID must be minted and recognized the same way. How: This opens every App Features tour ID.
+const PAG_TOU_STR = 'page-';       // What: Page Tour String. Why: A page tour's ID must be minted and recognized the same way. How: This opens every page tour ID.
+const PIC_TOU_STR = 'picker-';     // What: Picker Tour String. Why: A picker mini-tour's ID must be minted and recognized the same way. How: This opens every picker mini-tour ID.
+const REM_TOU_STR = 'reminder-';   // What: Reminder Tour String. Why: A reminder mini-tour's ID must be minted and recognized the same way. How: This opens every reminder mini-tour ID.
+
+// #endregion Constants
 
 
 
@@ -175,7 +187,7 @@ function useEmlTouFun () : TouBusTyp {
 
 // #region Exports
 
-export { emlTouObj, useEmlTouFun }; // What: Named Exports. Why: The bus object and its subscribing hook are this module's public surface. How: This exports both by name.
+export { emlTouObj, FEA_TOU_STR, PAG_TOU_STR, PIC_TOU_STR, REM_TOU_STR, useEmlTouFun }; // What: Named Exports. Why: The bus object, the tour ID prefixes, and the subscribing hook are this module's public surface. How: This exports each by name.
 
 // #endregion Exports
 

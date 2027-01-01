@@ -339,6 +339,10 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	},
 
+	// #endregion Headline Numbers
+
+
+
 	{ // What: Activity Heatmap Help Item. Why: This is the on-demand help tip for the Activity Heatmap element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -350,8 +354,6 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 
 	},
-
-	// #endregion Headline Numbers
 
 
 

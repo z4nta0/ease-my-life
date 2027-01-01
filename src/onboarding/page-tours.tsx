@@ -19,6 +19,7 @@ import { IntModCom    } from './intro-modal.tsx';                // What: Intro 
 import { NAV_TAR_OBJ  } from './targets.tsx';                    // What: Nav Target Object. Why: A page's own intro modal falls back to this shared nav-button catalog's copy. How: This is looked up by a page key inside PagTouCom.
 import { neeCopFun    } from './page-samples.ts';                // What: Needs Copies Function. Why: Only the Pickers and Data tours work on disposable copies. How: This is called with the page ID to decide whether to seed or clear them.
 import { ONB_EPT_ARR  } from '../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: PagTouCom below needs this page tour's own ID/page/label manifest entry. How: This is searched by pagIdeStr inside PagTouCom below.
+import { PAG_TOU_STR  } from '../state/tour-bus.ts';             // What: Page Tour String. Why: A page tour ID opens with this prefix. How: This is joined or matched against a tour ID.
 import { renInpFun    } from './page-steps.tsx';                 // What: Rename Input Function. Why: The skip handler must know whether a rename input is open. How: This is called once from the skip handler.
 import { sedPicFun    } from './page-samples.ts';                // What: Seed Picker Function. Why: The Pickers and Data tours need real, disposable picker copies to demonstrate on. How: This is called when one of those tours opens.
 import { sedTasFun    } from './page-samples.ts';                // What: Seed Task Function. Why: The Data tour needs real, disposable reminder copies to demonstrate on. How: This is called when that tour opens.
@@ -221,7 +222,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 	const touRcdObj = ONB_EPT_ARR.find( ( curTouObj ) => curTouObj.ideStr === pagIdeStr )!; // What: Tour Record Object. Why: This page's own real page key/label are read off its own ONB_EPT_ARR manifest entry. How: This searches ONB_EPT_ARR for the entry whose own ID matches pagIdeStr. // What: Non-Null Note. Why: A page tour is only opened with an ID taken from ONB_EPT_ARR. How: The ! tells TypeScript the find returns its record.
 	const navTarObj = NAV_TAR_OBJ[ touRcdObj.pagStr ];                                      // What: Nav Target Object. Why: The intro modal's own fallback titStr/bodEle come from the shared nav-button catalog. How: This looks up NAV_TAR_OBJ by touRcdObj's own page.
 	const pagCopObj = PAG_COP_OBJ[ pagIdeStr ];                                             // What: Page Copy Object. Why: The intro modal's own title/body/pills prefer this page's own dedicated copy when it has one. How: This looks up PAG_COP_OBJ by pagIdeStr.
-	const touIdeStr = `page-${ pagIdeStr }`;                                                // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'page-' prefix and pagIdeStr.
+	const touIdeStr = `${ PAG_TOU_STR }${ pagIdeStr }`;                                     // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'page-' prefix and pagIdeStr.
 
 
 
