@@ -4,7 +4,7 @@
 // #region Imports
 
 import { hydStaFun   } from './onboarding-seed-data.ts'; // What: Hydrate Stats Function. Why: The borrowed sample history needs converting from its static template shape into real pickLog rows. How: This is called on the lazily imported ONB_STA_OBJ inside impHisFun.
-import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Every real sample picker (not a disposable copy) is unhidden and rehidden by ID. How: This is iterated by both functions in this file.
+import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Every real sample picker (not a disposable copy) is unhidden and rehidden by ID. How: This is iterated and matched against in this file.
 
 
 import type { ActStoTyp } from './store.ts';            // What: Action Store Type. Why: Both helpers change state through the shared actions. How: This types each actStoObj parameter.
@@ -35,6 +35,40 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 
 // #region Helpers
 
+// #region samHidFun
+
+/**
+ * samHidFun = Sample Hidden Function
+ *
+ * @summary
+ * Hides or unhides every real onboarding sample picker.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param actStoObj - Action Store Object: The shared app actions object.
+ * @param isaHidBoo - Is-A Hidden Boolean: Whether the samples become hidden.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * samHidFun(actStoObj, true) // => void
+ * ```
+ *
+*/
+
+const samHidFun = ( actStoObj : ActStoTyp, isaHidBoo : boolean ) : void => { // What: Sample Hidden Function. Why: The tours and help mode hide and unhide the same sample pickers. How: This updates every ONB_SPI_ARR entry's hidden field.
+
+
+	ONB_SPI_ARR.forEach( ( samIdeStr ) => actStoObj.updPicFun( samIdeStr, { hidden : isaHidBoo } ) ); // What: Sample Hidden Call. Why: Every real sample picker has to change together. How: This updates each one's hidden field to isaHidBoo.
+
+
+};
+
+// #endregion samHidFun
+
+
+
 // #region hidHisFun
 
 /**
@@ -57,10 +91,10 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
 */
 
-const hidHisFun = ( actStoObj : ActStoTyp ) : void => { // What: Hide History Function. Why: The real sample pickers borrowed for the Stats page must go back to hidden once that is over. How: This updates every ONB_SPI_ARR entry's own hidden field back to true.
+const hidHisFun = ( actStoObj : ActStoTyp ) : void => { // What: Hide History Function. Why: The real sample pickers borrowed for the Stats page must go back to hidden once that is over. How: This hides every sample picker through samHidFun.
 
 
-	ONB_SPI_ARR.forEach( ( samIdeStr ) => actStoObj.updPicFun( samIdeStr, { hidden : true } ) ); // What: Hide Sample Picker Call. Why: This must run for every sample picker unhHisFun could have unhidden. How: This updates every ONB_SPI_ARR entry's own hidden field to true.
+	samHidFun( actStoObj, true ); // What: Hide Sample Picker Call. Why: Every sample picker unhHisFun could have unhidden must go back to hidden. How: This calls samHidFun with true.
 
 
 };
@@ -151,7 +185,7 @@ const impHisFun = ( actStoObj : ActStoTyp ) : Promise< void > => { // What: Impo
 const unhHisFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { // What: Unhide History Function. Why: The Stats page's own heatmap/breakdown need real sample history to demonstrate, not an empty disposable copy. How: This unhides every real sample picker, backfilling its own pickLog history if none exists yet.
 
 
-	ONB_SPI_ARR.forEach( ( samIdeStr ) => actStoObj.updPicFun( samIdeStr, { hidden : false } ) ); // What: Unhide Sample Picker Call. Why: The Stats tour's own steps need every real sample picker visible for its own duration. How: This updates every ONB_SPI_ARR entry's own hidden field to false.
+	samHidFun( actStoObj, false ); // What: Unhide Sample Picker Call. Why: The Stats tour's own steps need every sample picker visible. How: This calls samHidFun with false.
 
 
 	if ( !( staAppObj.pickLog || [] ).some( ( curRowObj ) => ONB_SPI_ARR.includes( curRowObj.pickerId ) ) ) { // What: Missing History Check. Why: The Stats page needs the sample pickers' precomputed history, which can be missing, such as when the Welcome Tour's import of it was cut short. How: This checks whether any existing pickLog row already belongs to a sample picker.
@@ -173,7 +207,7 @@ const unhHisFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 // #region Exports
 
-export { hidHisFun, impHisFun, unhHisFun }; // What: Named Exports. Why: The sample pickers' history is hidden, seeded, and unhidden through these. How: This exports all three functions by name.
+export { hidHisFun, impHisFun, samHidFun, unhHisFun }; // What: Named Exports. Why: The sample pickers' history is hidden, seeded, and unhidden through these. How: This exports all three functions by name.
 
 // #endregion Exports
 

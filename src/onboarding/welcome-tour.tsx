@@ -16,6 +16,7 @@ import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboard
 import { ONB_SPI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: The tour needs to recognize its own sample pickers by ID, to hide/unhide them without touching a user's real ones. How: This is read where the tour checks for, hides, and unhides its sample pickers below.
 import { ONB_STI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: The tour needs to recognize its own sample reminders by ID, so a Replay never seeds duplicates. How: This is checked before ever calling actStoObj.addTasFun below.
 import { ONB_TAS_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: This is the sample-reminder pool seeded alongside the sample pickers. How: This is spread into actStoObj.addTasFun by sedTasFun, and its IDs are read where the samples are hidden, unhidden, or removed below.
+import { samHidFun   } from '../state/sample-history.ts';       // What: Sample Hidden Function. Why: The tour hides and unhides the sample pickers. How: This is called with true or false.
 import { scrBehFun   } from '../utils/motion.ts';               // What: Scroll Behavior Function. Why: The Account section scroll here should jump instead of glide for a user who prefers reduced motion. How: This is called for that scroll's behavior in onRetUsrFun below.
 import { todTopFun   } from './tour-runner.tsx';                // What: Today Top Function. Why: Skipping the Welcome Tour should always land back on a pristine, top-scrolled Today, same as the guided tour's own "Skip" and "Done" paths. How: This is called from the intro modal's own onSkiTouFun handler below.
 import { weeDayFun   } from '../state/sample-copies.ts';        // What: Weekly Day Function. Why: A weekly sample reminder is pinned to today's weekday. How: This is spread into each seeded reminder.
@@ -281,7 +282,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	const hidSamFun = () => { // What: Hide Samples Function. Why: The tour's Settings step and a Skip both end with the samples hidden. How: This hides every sample picker and every sample task.
 
 
-		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : true } ) );    // What: Sample Picker Hide Call. Why: A hidden sample still exists for a later mini-tour to reuse, it just should not clutter Today anymore. How: This updates every sample picker ID to hidden:true.
+		samHidFun( actStoObj, true ); // What: Sample Picker Hide Call. Why: A hidden sample still exists for the tour but stays off the list. How: This calls samHidFun with true.
 		ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.updTasFun( curTasObj.id, { hidden : true } ) ); // What: Sample Task Hide Call. Why: A hidden sample reminder still exists for its own mini-tour launcher card to read later. How: This updates every ONB_TAS_ARR entry's own ID to hidden:true.
 
 
@@ -565,7 +566,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 
-		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : false } ) ); // What: Sample Picker Unhide Call. Why: Every earlier step's own review of the sample pickers should look exactly as it did the first time through. How: This updates every sample picker ID back to hidden:false.
+		samHidFun( actStoObj, false ); // What: Sample Picker Unhide Call. Why: Every earlier step's own review shows the samples. How: This calls samHidFun with false.
 
 
 
