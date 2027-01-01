@@ -106,6 +106,7 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
  * card's inline item editor is the shared EntEdiCom from ui/entry-editor.tsx.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Components
  *  - Exports
@@ -113,6 +114,14 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const APP_SEN_STR = '__appFeatures'; // What: App-Features Sentinel String. Why: The App Features block is keyed apart from every real group, like its sibling block sentinels. How: This is its rail key, its active and jump ID, and its section ref key.
+
+// #endregion Constants
 
 
 
@@ -176,6 +185,10 @@ const ediOpeFun = () : HTMLElement | null => [ ...document.querySelectorAll< HTM
 const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : number => APP_FEA_ARR.filter( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ).length; // What: Feature Done Function. Why: The rail entry and the section header count the same resolved features. How: This counts the APP_FEA_ARR entries the status map holds a truthy entry for.
 
 // #endregion feaDonFun
+
+
+
+const groDonFun = ( entArr : TodRowTyp[] ) : number => entArr.filter( ( curRowObj ) => curRowObj.entRcdObj.done ).length; // What: Group Done Function. Why: The rail entry and the section header count the same done rows of a group, where a mini-tour launcher card counts the whole time it's on screen, resolved (any of the 3 ways) counting as done, same as any other card. How: This counts the rows whose record is done.
 
 
 
@@ -370,6 +383,46 @@ const stiHeiFun = ( tabCurEle : Element | null | undefined ) : number => tabCurE
 const tarOffFun = ( tarScrEle : HTMLElement, tabCurEle : Element ) : number => tarScrEle.offsetTop - stiHeiFun( tabCurEle ) - rhyPixFun( 'bas' ); // What: Target Offset Function. Why: Both scrolls must land their target at the same distance beneath the sticky offset. How: This subtracts the sticky height and the base step from the element's own offsetTop. // Vertical Rhythm Base ~= 14.572px
 
 // #endregion tarOffFun
+
+
+
+// #region todGatFun
+
+/**
+ * todGatFun = Today Gate Function
+ *
+ * @summary
+ * What the pickers' schedule gates check today against: one fresh clock
+ * reading, with that moment's weekday and holiday name worked out from it, so
+ * all three always describe the same instant.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param holStaObj - Holiday State Object: The state's own holiday settings.
+ *
+ * @returns The weekday (0 to 6), the holiday name or null, and the clock
+ *          reading itself.
+ *
+ * @example
+ * ```ts
+ * todGatFun(holStaObj) // => { dowTodNum, holTodStr, todNowObj }
+ * ```
+ *
+*/
+
+const todGatFun = ( holStaObj : StaAppTyp[ 'holidays' ] ) : { dowTodNum : number, holTodStr : string | null, todNowObj : Date } => { // What: Today Gate Function. Why: See the doc comment just above. How: This reads the clock once and works the weekday and holiday out from it.
+
+
+	const todNowObj = new Date(); // What: Today Now Object. Why: The weekday and holiday must describe one consistent "now". How: This is a fresh Date, read once.
+
+
+
+	return { dowTodNum : todNowObj.getDay(), holTodStr : HOL_NAM_OBJ.holDatFun( holStaObj, todNowObj ), todNowObj }; // What: Day-Of-Week Today Number. Why: A picker's daysOfWeek gate is checked against this. How: This reads todNowObj.getDay(). // What: Holiday Today String. Why: A picker's skipHolidays gate is checked against this. How: This calls HOL_NAM_OBJ.holDatFun. // What: Today Now Object. Why: A caller's period math needs the same instant. How: This hands back the Date itself.
+
+
+};
+
+// #endregion todGatFun
 
 
 
@@ -2994,9 +3047,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 *
 		*/
 
-		const genNowObj = new Date();                                                               // What: Generate Now Object. Why: Every schedule/cadence/holiday check below needs one single, consistent "now" for this whole generation pass. How: This is a fresh Date, read once.
-		const dowTodNum = genNowObj.getDay();                                                       // What: Day-Of-Week Today Number. Why: A picker's own daysOfWeek gate is checked against this. How: This reads genNowObj.getDay().
-		const holTodBoo = HOL_NAM_OBJ.holDatFun( staAppObj.holidays, genNowObj );                   // What: Holiday Today Boolean. Why: A picker's own skipHolidays gate is checked against this. How: This calls HOL_NAM_OBJ.holDatFun with staAppObj.holidays and genNowObj.
+		const { dowTodNum, holTodStr, todNowObj } = todGatFun( staAppObj.holidays ); // What: Day-Of-Week Today Number. Why: A picker's own daysOfWeek gate is checked against this. How: This reads todGatFun's weekday. // What: Holiday Today String. Why: A picker's own skipHolidays gate is checked against this. How: This reads todGatFun's holiday name. // What: Today Now Object. Why: Every schedule/cadence/holiday check below needs one single, consistent "now" for this whole generation pass. How: This reads the one Date todGatFun worked the other two out from.
 		const conAllArr = actStoObj.resConFun() || staAppObj.conditionals;                          // What: Conditional All Array. Why: Phase A resolves every conditional's own `triggered` for today up front, before the per-picker loop below needs to read it. How: This calls actStoObj.resConFun, falling back to staAppObj.conditionals.
 		const conIdeMap = new Map( conAllArr.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Conditional Identifier Map. Why: The per-picker loop below needs a fast lookup from a picker's own conditionalId to its resolved conditional. How: This maps conAllArr down to an ID-keyed Map.
 		const exiPicMap = new Map();                                                                // What: Existing Picker Map. Why: Existing live pick/charging entries are the source of truth for cadence carry/suppress decisions, since they persist across days until a regenerate. How: This is populated by the loop just below.
@@ -3032,7 +3083,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			if ( !isaRunFun( picRcdObj, dowTodNum, holTodBoo ) ) continue; // What: Run Gate. Why: A picker scoped to other weekdays, or opted into skipping an active holiday, must not run today. How: This skips picIdeStr when isaRunFun says the picker doesn't run.
+			if ( !isaRunFun( picRcdObj, dowTodNum, holTodStr ) ) continue; // What: Run Gate. Why: A picker scoped to other weekdays, or opted into skipping an active holiday, must not run today. How: This skips picIdeStr when isaRunFun says the picker doesn't run.
 
 
 
@@ -3054,7 +3105,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			*/
 
 			const picCadStr = CAD_NAM_OBJ.resCadFun( picRcdObj );                                           // What: Picker Cadence String. Why: Every branch in this region reads this same resolved cadence. How: This reads picRcdObj.cadence, falling back to 'daily'.
-			const perKeyStr = picCadStr !== 'daily' ? CAD_NAM_OBJ.perKeyFun( picRcdObj, genNowObj ) : null; // What: Period Key String. Why: A non-daily picker's card belongs to one specific period, named the same way everywhere below. How: This computes the period key only for a non-daily picker, otherwise null.
+			const perKeyStr = picCadStr !== 'daily' ? CAD_NAM_OBJ.perKeyFun( picRcdObj, todNowObj ) : null; // What: Period Key String. Why: A non-daily picker's card belongs to one specific period, named the same way everywhere below. How: This computes the period key only for a non-daily picker, otherwise null.
 
 
 			if ( picCadStr !== 'daily' ) { // What: Non-Daily Branch. Why: See the doc comment just above. How: This runs the carry/completed checks and, when none of them apply, falls through to the fresh-surface path below.
@@ -3087,7 +3138,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-				if ( CAD_NAM_OBJ.fulPerFun( picRcdObj, staAppObj.pickLog, genNowObj ) ) continue; // What: Completed This Period Skip. Why: A completed pick logged this period, even with the entry itself wiped, still satisfies the cadence. How: This skips picIdeStr when CAD_NAM_OBJ.fulPerFun reports true.
+				if ( CAD_NAM_OBJ.fulPerFun( picRcdObj, staAppObj.pickLog, todNowObj ) ) continue; // What: Completed This Period Skip. Why: A completed pick logged this period, even with the entry itself wiped, still satisfies the cadence. How: This skips picIdeStr when CAD_NAM_OBJ.fulPerFun reports true.
 
 
 			}
@@ -3463,7 +3514,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const oldDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj );              // What: Old Due Array. Why: This is exactly what RemSecCom is showing right now, before this generation's own anchor shift. How: This calls TAS_NAM_OBJ.visTodFun with the pre-generate remAncObj.
 		const depTasArr = oldDueArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaFulFun( curTasObj ) ).map( ( curTasObj ) => curTasObj.id ); // What: Departing Task Array. Why: A completed one-time reminder is about to be purged and needs its own exit animation first. How: This filters oldDueArr down to completed-once entries, then maps to just their IDs.
 		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                    // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the pre-generate visible set. How: This collects every oldDueArr entry's own ID.
-		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, genNowObj );              // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with genNowObj as the anchor.
+		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, todNowObj );              // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with todNowObj as the anchor.
 		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id );     // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to IDs absent from oldDueSet.
 
 		const entDepBoo = depIdeArr.length > 0; // What: Entry Departing Boolean. Why: A departing row has an exit animation to play. How: This checks depIdeArr holds any ID.
@@ -3865,9 +3916,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		const cheNowObj = new Date();                                             // What: Check Now Object. Why: The weekday/holiday gates below both need a single consistent "now". How: This is a fresh Date, read once.
-		const dowTodNum = cheNowObj.getDay();                                     // What: Day-Of-Week Today Number. Why: The weekday gate below is checked against this. How: This reads cheNowObj.getDay().
-		const holNowBoo = HOL_NAM_OBJ.holDatFun( staAppObj.holidays, cheNowObj ); // What: Holiday Now Boolean. Why: The holiday gate below is checked against this. How: This calls HOL_NAM_OBJ.holDatFun with staAppObj.holidays and cheNowObj.
+		const { dowTodNum, holTodStr } = todGatFun( staAppObj.holidays ); // What: Day-Of-Week Today Number. Why: The weekday gate below is checked against this. How: This reads todGatFun's weekday, from a fresh clock. // What: Holiday Today String. Why: The holiday gate below is checked against this. How: This reads todGatFun's holiday name for the same instant.
 
 
 
@@ -3876,7 +3925,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 			const isaDaiBoo = staAppObj.daily.pickerIds.includes( curPicObj.id ); // What: Is-A Daily Boolean. Why: Only pickers in the Daily Generator run on their own. How: This checks the daily picker list.
 			const isaVisBoo = !curPicObj.hidden;                                  // What: Is-A Visible Boolean. Why: A still-hidden sample picker never runs. How: This negates the hidden flag.
-			const runTodBoo = isaRunFun( curPicObj, dowTodNum, holNowBoo );       // What: Run Today Boolean. Why: A picker limited to certain weekdays skips the others, and one set to skip holidays doesn't run on one. How: This asks isaRunFun for the weekday and holiday gates.
+			const runTodBoo = isaRunFun( curPicObj, dowTodNum, holTodStr );       // What: Run Today Boolean. Why: A picker limited to certain weekdays skips the others, and one set to skip holidays doesn't run on one. How: This asks isaRunFun for the weekday and holiday gates.
 
 
 
@@ -4744,7 +4793,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-								const curDonNum = curGroObj.entArr.filter( ( curRowObj ) => curRowObj.entRcdObj.done ).length; // What: Current Done Number. Why: The rail entry needs this group's own live done count; mini-tour launcher cards count toward this the whole time they're on screen, resolved (any of the 3 ways) counting as done, same as any other card. How: This counts curGroObj's own done rows.
+								const curDonNum = groDonFun( curGroObj.entArr ); // What: Current Done Number. Why: The rail entry needs this group's own live done count. How: This counts curGroObj's own done rows with groDonFun.
 
 
 
@@ -4774,14 +4823,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 								<RaiGroCom
-									key='__appFeatures'
+									key={ APP_SEN_STR }
 
 									donCouNum={ feaDonFun( feaStaObj ) }
 									groNamStr='App Features'
-									isaActBoo={ actGroStr === '__appFeatures' }
+									isaActBoo={ actGroStr === APP_SEN_STR }
 									totCouNum={ APP_FEA_ARR.length }
 
-									onJumGroFun={ () => jumGroFun( '__appFeatures' ) }
+									onJumGroFun={ () => jumGroFun( APP_SEN_STR ) }
 								/> // What: Rail Group Component. Why: App Features gets its own pinned-last rail entry whenever it is visible. How: This renders one rail entry through the shared component.
 
 
@@ -5055,7 +5104,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-								const curDonNum = curGroObj.entArr.filter( ( curRowObj ) => curRowObj.entRcdObj.done ).length; // What: Current Done Number. Why: The section's own header needs this same live done count; mini-tour launcher cards count toward this the whole time they're on screen, resolved (any of the 3 ways) counting as done, same as any other card. How: This counts curGroObj's own done rows.
+								const curDonNum = groDonFun( curGroObj.entArr ); // What: Current Done Number. Why: The section's own header needs this same live done count. How: This counts curGroObj's own done rows with groDonFun.
 
 
 
@@ -5299,7 +5348,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 							<section
-								ref={ ( secCurEle ) => { secEleRef.current[ '__appFeatures' ] = secCurEle; } } // What: Section Reference Callback. Why: The scroll-spy and jump code need the App Features section's DOM node. How: This stores the node in secEleRef under '__appFeatures'.
+								ref={ ( secCurEle ) => { secEleRef.current[ APP_SEN_STR ] = secCurEle; } } // What: Section Reference Callback. Why: The scroll-spy and jump code need the App Features section's DOM node. How: This stores the node in secEleRef under APP_SEN_STR.
 
 								className={ cssModObj.todGroSec }
 
