@@ -169,7 +169,7 @@
 }
 
 
-/* #region picTabBut */
+/* #region picAddBut */
 
 .picTabBut,
 .picAddBut,
@@ -189,21 +189,6 @@
 	scroll-snap-align : start;
 	text-align        : left;
 	transition        : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), background var( --dur-tra-m01 ) var( --mot-sta-eas ), color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-
-
-}
-.picTabBut:hover:not( [data-tab-select-active] ) { /* What: Hovered Picker Tab Button. Why: The tab should respond to the pointer, except the selected one, which a click leaves as it is. How: This darkens the border of every tab but the selected one. */
-
-
-	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-
-
-}
-.picTabBut[data-tab-select-active] { /* What: Selected Picker Tab Button. Why: The picker showing below should stand out in the strip. How: This fills the tab in the soft accent. */
-
-
-	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
-	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 
 
 }
@@ -250,13 +235,6 @@
 
 }
 .picAddBut:active { /* What: Pressed Picker Add Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
-
-
-}
-.picTabBut:active { /* What: Pressed Picker Tab Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
@@ -328,6 +306,38 @@
 
 
 }
+
+/* #endregion picAddBut */
+
+
+
+/* #region picTabBut */
+
+/* What: Picker Tab Button Pointer. Why: Each picker's tab draws as the same card as the add tab. How: Its rule is shared with the add tab and sits in the picAddBut region. */
+.picTabBut:hover:not( [data-tab-select-active] ) { /* What: Hovered Picker Tab Button. Why: The tab should respond to the pointer, except the selected one, which a click leaves as it is. How: This darkens the border of every tab but the selected one. */
+
+
+	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
+.picTabBut[data-tab-select-active] { /* What: Selected Picker Tab Button. Why: The picker showing below should stand out in the strip. How: This fills the tab in the soft accent. */
+
+
+	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.picTabBut:active { /* What: Pressed Picker Tab Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+
+/* What: Tab Name Span Pointer. Why: A picker tab's name reads the same as the add tab's label. How: Its rules sit in the picAddBut region. */
 
 .tabModSpa { /* What: Tab Mode Span. Why: Each tab names its picker's mode as quiet metadata. How: This sets it in small uppercase muted mono type. */
 

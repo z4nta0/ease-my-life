@@ -816,6 +816,13 @@
 
 
 }
+:where( .pooRowDiv[data-row-return-active] ) > * { /* What: Returned Pool Row Div Children. Why: A row's content that comes back after "Cancel" should ease in rather than reappear at once. How: This fades each part in while rising, with :where keeping any part's own animation on top. */
+
+
+	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
 @container appRooDiv ( max-width : 440px ) { /* What: Narrow Pool Row Div. Why: A very narrow app needs tighter columns. How: This applies only when the app matches ( max-width : 440px ). */
 
 
@@ -826,13 +833,6 @@
 
 
 	}
-
-
-}
-:where( .pooRowDiv[data-row-return-active] ) > * { /* What: Returned Pool Row Div Children. Why: A row's content that comes back after "Cancel" should ease in rather than reappear at once. How: This fades each part in while rising, with :where keeping any part's own animation on top. */
-
-
-	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 
 
 }
