@@ -8,6 +8,7 @@ import { addRowFun   } from '../support/app.ts';     // What: Add Row Function. 
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The new group's name is typed through the picker form. How: This fills the form and creates the picker.
 import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ediNamFun   } from '../support/today.ts';   // What: Edit Name Function. Why: A card is renamed through its editor. How: This opens the editor and types the name.
+import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: An item's name is also renamed from its Today card. How: This selects the day's entry cards.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The saved day-off card is shown by reloading the app on the fixed day. How: This is that Chicago date.
 import { opeConFun   } from '../support/app.ts';     // What: Open Conditional Function. Why: A conditional is added inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
@@ -531,7 +532,7 @@ test( 'an item name typed as markup on the Pickers item card shows as text', asy
 test( 'an item name typed as markup on the Today entry card shows as text', async ( { page : curPagObj } ) => { // What: Entry Item Name Test. Why: An item's name shows again on its Today card. How: This renames the first editable card's item in its editor and checks the name shows as text.
 
 
-	const ediCarLoc = curPagObj.locator( '[data-element-name-hook~="todCarArt"]:not([data-element-name-hook~="remCarArt"]):not([data-element-name-hook~="tutCarArt"])' ).filter( { has : curPagObj.locator( '[aria-label="Edit"]' ) } ).first(); // What: Edit Card Locator. Why: The first editable card is used. How: This finds a picker entry card with an "Edit" button.
+	const ediCarLoc = curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( '[aria-label="Edit"]' ) } ).first(); // What: Edit Card Locator. Why: The first editable card is used. How: This finds a picker entry card with an "Edit" button.
 
 
 	await ediNamFun( ediCarLoc, INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This opens the editor and fills the name field.
