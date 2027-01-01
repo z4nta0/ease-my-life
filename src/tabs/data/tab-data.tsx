@@ -1094,21 +1094,23 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
+	const conTypBoo = filTypStr === 'all' || filTypStr === 'conditionals'; // What: Conditionals Type Boolean. Why: The Type filter must allow conditionals. How: This passes 'all' and 'conditionals'.
+	const remTypBoo = filTypStr === 'all' || filTypStr === 'reminders';    // What: Reminders Type Boolean. Why: The Type filter must allow reminders. How: This passes 'all' and 'reminders'.
+
+
 	const shoEntArr = React.useMemo( () => { // What: Show Entry Array. Why: The Show row's own actual rendered order (and "jump to the first card" logic below) both need one shared source of truth. How: This builds Conditionals/Reminders/every visible picker, sorted together, then optionally pins an "All" entry first.
 
 
-		const allTypBoo = filTypStr === 'all';          // What: All Type Boolean. Why: An unfiltered Type row allows every box. How: This checks the filter.
-		const anyConBoo = conIteArr.length > 0;         // What: Any Conditional Boolean. Why: With no conditionals there is nothing to jump to. How: This checks conIteArr.
-		const onlConBoo = filTypStr === 'conditionals'; // What: Only Conditional Boolean. Why: The Conditionals type filter asks for this box. How: This checks the filter.
+		const anyConBoo = conIteArr.length > 0; // What: Any Conditional Boolean. Why: With no conditionals there is nothing to jump to. How: This checks conIteArr.
 
-		const conBoxBoo = ( allTypBoo || onlConBoo ) && anyConBoo; // What: Conditional Box Boolean. Why: The "Conditionals" box shows when the Type filter allows it and one exists. How: This combines the three checks.
+		const conBoxBoo = conTypBoo && anyConBoo; // What: Conditional Box Boolean. Why: The "Conditionals" box shows when the Type filter allows it and one exists. How: This combines the two checks.
 
 
 		const resEntArr = [ // What: Rest Entry Array. Why: Conditionals/Reminders/every visible picker all sort together alphabetically, after any pinned "All" entry. How: This spreads in a Conditionals entry, a Reminders entry, and every visPicArr entry, each only when applicable, then sorts the combined list.
 
 
 			...( conBoxBoo ? [ { namStr : 'Conditionals', scoStr : 'conditionals' } ] : [] ),                                  // What: Conditionals Entry Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
-			...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { namStr : 'Reminders', scoStr : 'reminders' } ] : [] ), // What: Reminders Entry Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
+			...( remTypBoo ? [ { namStr : 'Reminders', scoStr : 'reminders' } ] : [] ),                                        // What: Reminders Entry Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
 			...visPicArr.map( ( picCurObj ) => ( { namStr : picCurObj.name, scoStr : picCurObj.id } ) )                        // What: Picker Entries Spread. Why: Every visible picker gets its own box. How: This maps visPicArr to one name/scope entry each.
 
 
@@ -1121,7 +1123,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		return ( defFilBoo || resEntArr.length >= 2 ) ? [ { namStr : 'All', scoStr : 'all' }, ...resEntArr ] : resEntArr; // What: Show Entry Return. Why: A lone remaining entry would make "All" a redundant duplicate of that one card. How: This pins "All" first whenever defFilBoo holds or resEntArr still has 2+ entries, otherwise returns resEntArr as-is.
 
 
-	}, [ filGroStr, filTypStr, conIteArr.length, visPicArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the Group or Type filter, the conditionals count, or the visible pickers change. How: filGroStr and filTypStr decide whether "All" is pinned, filTypStr and conIteArr.length decide the Conditionals and Reminders entries, and visPicArr supplies the picker entries.
+	}, [ filGroStr, filTypStr, conIteArr.length, visPicArr, conTypBoo, remTypBoo ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the Group or Type filter, the conditionals count, or the visible pickers change. How: filGroStr and filTypStr decide whether "All" is pinned, conTypBoo, remTypBoo, and conIteArr.length decide the Conditionals and Reminders entries, and visPicArr supplies the picker entries.
 
 
 	const shoAllBoo = shoEntArr.some( ( entCurObj ) => entCurObj.scoStr === 'all' ); // What: Show All Boolean. Why: The Show row's own render needs to know whether an "All" card is actually present this render. How: This checks shoEntArr for an 'all' scope entry.
@@ -1199,13 +1201,11 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	const allConBoo = filConStr === 'all';                              // What: All Conditionals Boolean. Why: Reminders and the Conditionals manager both hide while a single conditional is filtered. How: This checks the Conditionals filter is at its default.
 	const remScoBoo = curScoStr === 'all' || curScoStr === 'reminders'; // What: Reminders Scope Boolean. Why: The Show row's scope must include reminders. How: This passes 'all' and 'reminders'.
-	const remTypBoo = filTypStr === 'all' || filTypStr === 'reminders'; // What: Reminders Type Boolean. Why: The Type filter must allow reminders. How: This passes 'all' and 'reminders'.
 
 	const shoRemBoo = remTypBoo && allConBoo && remScoBoo; // What: Show Reminders Boolean. Why: Reminders is its own scope and isn't part of any picker group/mode, so it only appears when the type filter is "All" (or itself), unfiltered by conditional, at the matching scope. How: This combines all 3 conditions with &&.
 
 
 	const conScoBoo = curScoStr === 'all' || curScoStr === 'conditionals'; // What: Conditionals Scope Boolean. Why: The Show row's scope must include conditionals. How: This passes 'all' and 'conditionals'.
-	const conTypBoo = filTypStr === 'all' || filTypStr === 'conditionals'; // What: Conditionals Type Boolean. Why: The Type filter must allow conditionals. How: This passes 'all' and 'conditionals'.
 
 	const shoConBoo = conTypBoo && allConBoo && conScoBoo; // What: Show Conditionals Boolean. Why: The Conditionals manager is shown even with none created, since it's the only place to create one; gating on existence would make it unreachable from a clean state. How: This combines the same 3-condition shape as shoRemBoo.
 
