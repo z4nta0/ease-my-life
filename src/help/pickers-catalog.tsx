@@ -6,7 +6,7 @@
 import cssModObj from './pickers-catalog.module.css'; // What: CSS Module Object. Why: The item pool tip drops small inline icons into its prose. How: This maps each class name in pickers-catalog.module.css to its hashed module class.
 
 
-import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with every other catalog that shows the editor. How: Several editor items below spread their entry from this object, and two read only its selector.
+import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with every other catalog that shows the editor. How: Several editor items below spread their entry from this object, and three read only its selector.
 import { IcoSvgCom   } from '../ui/icon.tsx';     // What: Icon SVG Component. Why: The item pool tip's body names each row button beside a small inline icon, so a reader can match the tip back to the real control. How: This is rendered inside that tip's body JSX, wrapped in an inline icon span.
 import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
 
@@ -323,7 +323,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 		ideStr    : 'itemWeight',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
+		selStr    : EDI_HEL_OBJ.itemWeight.selStr, // What: Item Weight Selector. Why: The badge targets the item editor's weight row, whose selector is shared. How: This reads EDI_HEL_OBJ.itemWeight's own selector.
 		titStr    : 'Item Weight',
 
 		bodEle : <>This adjusts the item’s pick chance relative to the picker’s other items. For example, an item with a weight of w2 is twice as likely to be picked as an item with a weight of w1.</>
