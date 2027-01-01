@@ -8,6 +8,7 @@ import React     from 'react';                 // What: React. Why: TabDatCom is
 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A created picker needs to tell screen reader users the draft's result. How: This is called once the draft saves.
+import { attPicFun    } from '../../state/filter-values.ts';        // What: Attached Picker Function. Why: The Conditionals filter counts the pickers each conditional is attached to. How: This is called by conCouFun.
 import { buiIteFun    } from '../../state/new-item.ts';             // What: Build Item Function. Why: A new item's local draft starts from the same defaults the store would give it. How: This is called when a row adds a new item.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: A draft picker's cadence defaults come from the shared cadence helpers. How: This is called through norCadFun when a draft picker starts.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
@@ -771,8 +772,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 			avoidDuplicates : false,                                         // What: Avoid Duplicates. Why: A new picker allows duplicates until told otherwise. How: This is false.
 			conditionalId   : filConStr !== 'all' ? filConStr : null,        // What: Conditional ID. Why: An active Conditionals filter pre-attaches that conditional. How: This uses filConStr unless it's 'all'.
 			daysOfWeek      : [ ...DAY_IND_ARR ],                            // What: Days Of Week. Why: A new picker runs every day until narrowed. How: This lists all 7 weekdays.
-			easeMax         : 20,                                            // What: Ease Maximum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, 20.
-			easeMin         : 10,                                            // What: Ease Minimum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, 10.
+			easeMax         : PIC_NAM_OBJ.PIC_EAS_OBJ.easeMax,               // What: Ease Maximum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, read from PIC_NAM_OBJ.PIC_EAS_OBJ.
+			easeMin         : PIC_NAM_OBJ.PIC_EAS_OBJ.easeMin,               // What: Ease Minimum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, read from PIC_NAM_OBJ.PIC_EAS_OBJ.
 			group           : filGroStr !== 'all' ? filGroStr : '',          // What: Group. Why: An active Group filter pre-fills the group. How: This uses filGroStr unless it's 'all'.
 			id              : ranIdeFun( 'pkr_' ),                           // What: ID. Why: The draft's card and its items need a stable ID, kept when the picker is created. How: This mints a random 'pkr_' ID.
 			includeInDaily  : true,                                          // What: Include In Daily. Why: A new picker joins the Daily Generator unless told otherwise. How: This is true.
@@ -1089,7 +1090,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const conCouFun = ( conIdeStr : string ) => allPicArr.filter( ( picCurObj ) => picCurObj.conditionalId === conIdeStr && !picCurObj.hidden ).length; // What: Conditional Count Function. Why: The Conditionals filter row's own per-pill count needs how many (non-hidden) pickers use each one. How: This counts the non-hidden pickers whose own conditionalId matches conIdeStr.
+	const conCouFun = ( conIdeStr : string ) => attPicFun( allPicArr, conIdeStr ).length; // What: Conditional Count Function. Why: The Conditionals filter row's own per-pill count needs how many (non-hidden) pickers use each one. How: This counts what attPicFun returns for conIdeStr.
 
 
 
@@ -1240,8 +1241,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 			picMetMap.set( picCurObj.id, { // What: Map Set Call. Why: This picker's own computed metadata needs to be recorded under its own ID. How: This sets couNum to the item count, and actBoo false only when every item (and there's at least one) is on vacation.
 
 
-				actBoo : !( ownIteArr.length > 0 && ownIteArr.every( ( iteCurObj ) => iteCurObj.vacation ) ), // What: Active Boolean. Why: The Active sort treats a picker whose every item is on vacation as inactive. How: This is false only when there are items and all of them are on vacation.
-				couNum : ownIteArr.length                                                                     // What: Count Number. Why: The Count sort needs this picker's item total. How: This is ownIteArr's length.
+				actBoo : !PIC_NAM_OBJ.allVacFun( ownIteArr ), // What: Active Boolean. Why: The Active sort treats a picker whose every item is on vacation as inactive. How: This is false only when there are items and all of them are on vacation.
+				couNum : ownIteArr.length                     // What: Count Number. Why: The Count sort needs this picker's item total. How: This is ownIteArr's length.
 
 
 			} );

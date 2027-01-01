@@ -8,6 +8,7 @@ import React     from 'react';                             // What: React. Why: 
 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
+import { attPicFun    } from '../../state/filter-values.ts';        // What: Attached Picker Function. Why: Each row counts the pickers its conditional is attached to. How: This is called by picCouFun.
 import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
 import { CodConCom    } from '../../ui/conditional-controls.tsx';   // What: Conditional Control Component. Why: ConEdiCom reuses the exact same "type + settings" editor the Pickers create-flow uses, so both stay in sync. How: This is rendered directly inside ConEdiCom below.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Each conditional row opens and closes with the same collapse-height animation the app's other disclosures use. How: This wraps each row's editor body, driven by that row's open state.
@@ -367,7 +368,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 	// #region Row Values And Sorting
 
-	const picCouFun = ( conIdeStr : string ) => allPicArr.filter( ( picCurObj ) => picCurObj.conditionalId === conIdeStr && !picCurObj.hidden ).length; // What: Picker Count Function. Why: Every conditional's own row needs to show how many (non-hidden) pickers currently use it. How: This counts the non-hidden pickers whose own conditionalId matches conIdeStr.
+	const picCouFun = ( conIdeStr : string ) => attPicFun( allPicArr, conIdeStr ).length; // What: Picker Count Function. Why: Every conditional's own row needs to show how many (non-hidden) pickers currently use it. How: This counts what attPicFun returns for conIdeStr.
 
 
 

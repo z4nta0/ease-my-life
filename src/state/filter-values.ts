@@ -17,8 +17,9 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * filter-values.ts = Filter Values
  *
  * @summary
- * The distinct groups and modes a list of pickers actually uses, and how
- * many of those pickers are visible. A hidden picker adds to none of them.
+ * The distinct groups and modes a list of pickers actually uses, how many of
+ * those pickers are visible, and which a conditional is attached to. A hidden
+ * picker adds to none of them.
  *
  * Sections:
  *  - Helpers
@@ -31,6 +32,35 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
 
 
 // #region Helpers
+
+// #region attPicFun
+
+/**
+ * attPicFun = Attached Picker Function
+ *
+ * @summary
+ * The visible pickers a conditional is attached to, in the order given. A
+ * hidden picker is left out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picLisArr - Picker List Array: The pickers to search.
+ * @param conIdeStr - Conditional Identifier String: The conditional's ID.
+ *
+ * @returns The non-hidden pickers whose conditionalId matches.
+ *
+ * @example
+ * ```ts
+ * attPicFun(picLisArr, conIdeStr) // => [ picRcdObj ]
+ * ```
+ *
+*/
+
+const attPicFun = ( picLisArr : PicRcdTyp[], conIdeStr : string ) : PicRcdTyp[] => picLisArr.filter( ( picCurObj ) => picCurObj.conditionalId === conIdeStr && !picCurObj.hidden ); // What: Attached Picker Function. Why: Each conditional's picker list and count are worked out the same way. How: This keeps the non-hidden pickers whose conditionalId matches conIdeStr.
+
+// #endregion attPicFun
+
+
 
 // #region exiGroFun
 
@@ -164,7 +194,7 @@ const visCouFun = ( picLisArr : PicRcdTyp[] ) : number => picLisArr.filter( ( pi
 
 // #region Exports
 
-export { exiGroFun, exiModFun, visCouFun }; // What: Named Exports. Why: These are the module's group and mode collectors and its visible count. How: This exports each by name.
+export { attPicFun, exiGroFun, exiModFun, visCouFun }; // What: Named Exports. Why: These are the module's collectors, its visible count, and its attached picker list. How: This exports each by name.
 
 // #endregion Exports
 

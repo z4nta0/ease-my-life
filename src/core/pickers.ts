@@ -329,6 +329,34 @@ function norPicFun ( rawNamStr : string | undefined ) : string { return titCasFu
 
 // #region Item State
 
+// #region allVacFun
+
+/**
+ * allVacFun = All Vacation Function
+ *
+ * @summary
+ * Whether a list of items holds at least one item and every one of them is on
+ * vacation, so an empty list doesn't count.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param iteLisArr - Item List Array: The items to check.
+ *
+ * @returns Whether every item of a non-empty list is on vacation.
+ *
+ * @example
+ * ```ts
+ * allVacFun(iteLisArr) // => true or false
+ * ```
+ *
+*/
+
+const allVacFun = ( iteLisArr : IteRcdTyp[] ) : boolean => iteLisArr.length > 0 && iteLisArr.every( ( curIteObj ) => curIteObj.vacation ); // What: All Vacation Function. Why: A picker counts as inactive only when it has items and each one is on vacation. How: This checks the length, then every item's vacation flag.
+
+// #endregion allVacFun
+
+
+
 // #region aveEasFun
 
 /**
@@ -1795,6 +1823,7 @@ function visEntFun ( picRcdArr : PicRcdTyp[], entArgArr : TodEntTyp[] ) : TodEnt
 const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one namespace object through which the rest of the app reaches this file's picking helpers. How: This maps each of this file's own internal implementations used elsewhere onto a matching external property name.
 
 
+	allVacFun   : allVacFun,   // What: All Vacation Function. Why: Callers need to know whether a whole picker is inactive. How: This exports allVacFun under its own matching name.
 	aveEasFun   : aveEasFun,   // What: Average Ease Function. Why: This gives a picker's own average ease-band value. How: This exports aveEasFun under its own matching name.
 	claDriFun   : claDriFun,   // What: Clamp Drift Function. Why: This converts a typed day count into a drift value after clamping it to a stepper's own range. How: This exports claDriFun under its own matching name.
 	dayDriFun   : dayDriFun,   // What: Day Drift Function. Why: This converts a typed day count back into a drift value. How: This exports dayDriFun under its own matching name.
