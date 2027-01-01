@@ -6,6 +6,7 @@
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder flow adds a reminder through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { donCouFun   } from '../support/today.ts';   // What: Done Count Function. Why: Check-offs are recognized by the done count. How: This counts done entries.
 import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
+import { ediNamFun   } from '../support/today.ts';   // What: Edit Name Function. Why: A card is renamed through its editor. How: This opens the editor and types the name.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: Most flows act on a real entry card. How: This selects them, leaving out reminders and tutorials.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Every flow asserts what it changed. How: This makes the assertions.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The refill flow reopens the day it started on. How: This is that Chicago date.
@@ -369,9 +370,7 @@ test( 'the item editor saves only on "Save"', async ( { page : curPagObj } ) => 
 
 	// #region Cancelled Rename
 
-	await ediCarLoc.locator( '[aria-label="Edit"]' ).click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
-
-	await ediCarLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( 'Cancelled Name' ); // What: Draft Rename Call. Why: The draft changes the name on screen only. How: This types a name.
+	await ediNamFun( ediCarLoc, 'Cancelled Name' ); // What: Draft Rename Call. Why: The draft changes the name on screen only. How: This opens the editor and types a name.
 
 	await curPagObj.locator( '[data-element-name-hook~="iteCanBut"]' ).first().click(); // What: Cancel Click Call. Why: "Cancel" must drop the draft. How: This clicks "Cancel".
 
@@ -385,9 +384,7 @@ test( 'the item editor saves only on "Save"', async ( { page : curPagObj } ) => 
 
 	// #region Saved Rename
 
-	await ediCarLoc.locator( '[aria-label="Edit"]' ).click(); // What: Editor Reopen Call. Why: The saved rename is tried next. How: This reopens the editor.
-
-	await ediCarLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( 'Saved Name' ); // What: Saved Rename Call. Why: This rename should land. How: This types a name.
+	await ediNamFun( ediCarLoc, 'Saved Name' ); // What: Saved Rename Call. Why: This rename should land. How: This reopens the editor and types a name.
 
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks "Save".
 

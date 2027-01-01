@@ -74,6 +74,43 @@ const donCouFun = ( staAppObj : StaAppTyp ) : number => staAppObj.today.entries.
 
 
 
+// #region ediNamFun
+
+/**
+ * ediNamFun = Edit Name Function
+ *
+ * @summary
+ * Opens a Today card's editor with its "Edit" button and types a name into the
+ * editor's name field, leaving the draft for the caller to save or cancel.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param carDivLoc - Card Division Locator: The card whose editor to open.
+ * @param namTexStr - Name Text String: The name to type.
+ *
+ * @returns A promise that settles once the name is typed, with no value.
+ *
+ * @example
+ * ```ts
+ * await ediNamFun(ediCarLoc, 'New Name') // => Promise<void>
+ * ```
+ *
+*/
+
+const ediNamFun = async ( carDivLoc : Locator, namTexStr : string ) : Promise< void > => { // What: Edit Name Function. Why: Several flows rename a card through its editor. How: This opens the editor and fills the name field.
+
+
+	await carDivLoc.locator( '[aria-label="Edit"]' ).click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
+
+	await carDivLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( namTexStr ); // What: Name Fill Call. Why: The draft takes the typed name. How: This fills the name field.
+
+
+};
+
+// #endregion ediNamFun
+
+
+
 // #region namLabFun
 
 /**
@@ -223,7 +260,7 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 
 // #region Exports
 
-export { CHE_BUT_STR, donCouFun, ENT_CAR_STR, namLabFun, picOneFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and helpers. How: This exports them by name.
+export { CHE_BUT_STR, donCouFun, ediNamFun, ENT_CAR_STR, namLabFun, picOneFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and helpers. How: This exports them by name.
 
 // #endregion Exports
 
