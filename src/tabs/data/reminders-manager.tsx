@@ -1064,8 +1064,9 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 									{ disTasArr.map( ( curTasObj ) => { // What: Task Row List Render. Why: One full-bleed row (plus its own expanding editor) is needed per visible reminder. How: This maps disTasArr to one row div per entry, keyed by its own ID.
 
 
-										const carOpeBoo = opeIdeStr === curTasObj.id;  // What: Card Open Boolean. Why: Whether this row is the open one drives several of its parts at once. How: This compares opeIdeStr against curTasObj's own ID.
-										const isaOncBoo = curTasObj.repeat === 'once'; // What: Is-A Once Boolean. Why: The row's own type icon depends on whether this is a one-time or recurring reminder. How: This checks curTasObj's own repeat.
+										const carOpeBoo = opeIdeStr === curTasObj.id;                                         // What: Card Open Boolean. Why: Whether this row is the open one drives several of its parts at once. How: This compares opeIdeStr against curTasObj's own ID.
+										const isaOncBoo = curTasObj.repeat === 'once';                                        // What: Is-A Once Boolean. Why: The row's own type icon depends on whether this is a one-time or recurring reminder. How: This checks curTasObj's own repeat.
+										const rowTasObj = draTasObj && draTasObj.id === curTasObj.id ? draTasObj : curTasObj; // What: Row Task Object. Why: The open row's fields live in its draft until the row is kept. How: This picks the draft for its own row, else the saved reminder.
 
 
 
@@ -1091,7 +1092,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 													focInpRef={ focInpRef }
 													inpMaxNum={ 60 }
 													inpPlaStr='Take out the trash'
-													inpValStr={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj.name : curTasObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this reminder, else the reminder's own.
+													inpValStr={ rowTasObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this reminder, else the reminder's own.
 													isaEdiBoo={ carOpeBoo }
 													rowButRef={ trgMapObj.setFun( curTasObj.id ) } // What: Row Button Reference. Why: A closing row editor and a deleted neighbor hand focus to this row's button. How: This files the button under the reminder's ID in the trigger map.
 													rowNamStr={ curTasObj.name }
@@ -1144,7 +1145,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 															<SchEdiCom
 																layVarStr='rows' // What: Layout Variant String. Why: The Data tab lays each field out as its own full-bleed row, matching the picker item editor. How: SchEdiCom's own module applies its rows layout class.
 																staAppObj={ staAppObj }
-																tasRcdObj={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj : curTasObj } // What: Task Record Object. Why: The open row's editor shows its draft, while one still collapsing after a close shows the reminder itself. How: This picks the draft only when it belongs to this row's own reminder.
+																tasRcdObj={ rowTasObj } // What: Task Record Object. Why: The open row's editor shows its draft, while one still collapsing after a close shows the reminder itself. How: This picks the draft only when it belongs to this row's own reminder.
 
 																onPatTasFun={ patDraFun }
 															/>{ /* What: Schedule Editor Component. Why: This is the row's own schedule editor, editing its draft like Today's InlEdiCom does. How: This is passed the draft and patDraFun, so nothing reaches the store until the row is kept. */ }
