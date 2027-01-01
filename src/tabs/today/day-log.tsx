@@ -14,6 +14,7 @@ import { dayGapFun    } from '../../utils/date.ts';          // What: Day Gap Fu
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: The item, conditional, reminder, and mode labels in this file can truncate and need the shared reveal-on-truncation tooltip. How: This wraps those labels in the panel components below.
 import { isoDayFun    } from '../../utils/date.ts';          // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { isoMidFun    } from '../../utils/date.ts';          // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
+import { locTimFun    } from '../../utils/date.ts';          // What: Locale Time Function. Why: A time of day reads the same everywhere it's shown. How: This formats the Date shown.
 import { midDatFun    } from '../../utils/date.ts';          // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
 import { monDatFun    } from '../../utils/date.ts';          // What: Month Date Function. Why: A far due date reads as a plain calendar date. How: This formats that date.
 import { parDatFun    } from '../../utils/date.ts';          // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
@@ -371,14 +372,14 @@ function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
 
-const genTimFun = ( isoTimStr : string | null ) => { // What: Generated Time Function. Why: GroLogCom's kicker needs a plain "3:42 PM" style time for when the day was generated, and a day not yet generated must show no time, where utils/date.ts's forTimFun would format now. How: This builds a Date from isoTimStr and formats it via toLocaleTimeString, returning an empty string when isoTimStr is missing.
+const genTimFun = ( isoTimStr : string | null ) => { // What: Generated Time Function. Why: GroLogCom's kicker needs a plain "3:42 PM" style time for when the day was generated, and a day not yet generated must show no time, where utils/date.ts's forTimFun would format now. How: This builds a Date from isoTimStr and formats it through locTimFun, returning an empty string when isoTimStr is missing.
 
 
 	if ( !isoTimStr ) return ''; // What: Missing Time Guard. Why: A day that hasn't been generated yet has no time to show, and new Date( null ) would read as the epoch. How: This returns an empty string when isoTimStr is missing.
 
 
 
-	try { return new Date( isoTimStr ).toLocaleTimeString( [], { hour : 'numeric', minute : '2-digit' } ); } // What: Format Attempt. Why: An otherwise-valid isoTimStr should render as a plain local time. How: This builds a Date from isoTimStr and formats it with no seconds.
+	try { return locTimFun( new Date( isoTimStr ) ); } // What: Format Attempt. Why: An otherwise-valid isoTimStr should render as a plain local time. How: This builds a Date from isoTimStr and passes it to locTimFun.
 
 	catch { return ''; } // What: Format Error Guard. Why: A formatting error must not crash the caller. How: This returns an empty string instead of letting the error propagate.
 

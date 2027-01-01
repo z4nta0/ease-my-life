@@ -273,6 +273,33 @@ const isoMidFun = ( isoValStr : string ) : Date => { // What: ISO Midnight Funct
 
 
 
+// #region locTimFun
+
+/**
+ * locTimFun = Locale Time Function
+ *
+ * @summary
+ * A date's time of day in the visitor's own locale, with no seconds.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param datValObj - Date Value Object: The date to format.
+ *
+ * @returns The time of day, such as "3:42 PM".
+ *
+ * @example
+ * ```ts
+ * locTimFun(datValObj) // => '3:42 PM'
+ * ```
+ *
+*/
+
+const locTimFun = ( datValObj : Date ) : string => datValObj.toLocaleTimeString( [], { hour : 'numeric', minute : '2-digit' } ); // What: Locale Time Function. Why: Several views show a time of day in the visitor's own locale. How: This formats datValObj with no seconds.
+
+// #endregion locTimFun
+
+
+
 // #region lonDatFun
 
 /**
@@ -754,7 +781,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { ancClaFun, ancDimFun, DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dayLisFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, lonDatFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, monDatFun, nexDatFun, nwmDayFun, ordSufFun, parDatFun, shoDatFun, WDY_IND_ARR, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { ancClaFun, ancDimFun, DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dayLisFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, locTimFun, lonDatFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, monDatFun, nexDatFun, nwmDayFun, ordSufFun, parDatFun, shoDatFun, WDY_IND_ARR, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 

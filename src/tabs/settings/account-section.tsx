@@ -11,6 +11,7 @@ import { annStaFun   } from '../../ui/announce.ts';      // What: Announce Statu
 import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Component. Why: Every action here is a shared button. How: This renders them.
 import { CarSurCom   } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The section's rows sit on a card like every other section's. How: This wraps them.
 import { FadLabCom   } from '../../ui/fade-label.tsx';   // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
+import { locTimFun   } from '../../utils/date.ts';       // What: Locale Time Function. Why: A time of day reads the same everywhere it's shown. How: This formats the Date shown.
 import { neaUsaFun   } from '../../ui/focus-handoff.ts'; // What: Nearest Usable Function. Why: A choice button that unmounts must hand focus to a control that still works. How: This finds the control nearest the choice row.
 import { SYN_PRI_STR } from '../../constants.ts';        // What: Sync Price String. Why: The upgrade row names its price. How: This is the one-time price.
 
@@ -75,7 +76,7 @@ import type { AccSynTyp } from '../../state/sync-run.ts'; // What: Account Sync 
 function synTexFun ( accSynObj : AccSynTyp ) : string {
 
 
-	const lasTimStr = accSynObj.synLasNum ? new Date( accSynObj.synLasNum ).toLocaleTimeString( [], { hour : 'numeric', minute : '2-digit' } ) : ''; // What: Last Time String. Why: A finished sync says when. How: This formats the last sync's time of day.
+	const lasTimStr = accSynObj.synLasNum ? locTimFun( new Date( accSynObj.synLasNum ) ) : ''; // What: Last Time String. Why: A finished sync says when. How: This formats the last sync's time of day.
 
 
 
