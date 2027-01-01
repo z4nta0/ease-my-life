@@ -4,6 +4,7 @@
 // #region Imports
 
 import { CAN_EDI_ELE } from './shared-items.tsx'; // What: Cancel Editor Element. Why: An editor footer tip's "Cancel" line is shared. How: This is placed in each such body.
+import { DEL_REM_ELE } from './shared-items.tsx'; // What: Delete Reminder Element. Why: A reminder editor footer tip's "Delete" line is shared. How: This is placed in that body.
 import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with every other catalog that shows the editor. How: The editor items below spread their entries from this object.
 import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: The shared items below spread or read their entries from this object.
 
@@ -484,7 +485,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p><b>Delete:</b> This button permanently deletes this reminder, after asking you to confirm.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				{ DEL_REM_ELE }
 
 				{ CAN_EDI_ELE }
 
