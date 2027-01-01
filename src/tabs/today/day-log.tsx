@@ -1448,6 +1448,9 @@ function ValCelCom ( { aftValNum, genValNum, hasValBoo, offValNum = 0 } : VccPro
 
 	if ( !hasValBoo || genValNum == null ) { // What: No Value Guard. Why: A row whose mode tracks no value or one with no generation snapshot at all has nothing real to show in any of the 3 cells. How: This renders all 3 as "N/A" or flat placeholders before computing anything below.
 
+		const notAppEle = <span className={ cssModObj.notAppSpa }>N/A</span>; // What: Not Applicable Element. Why: The generation and after cells show the same faint placeholder. How: This renders the literal text "N/A".
+
+
 
 		return (
 
@@ -1459,7 +1462,7 @@ function ValCelCom ( { aftValNum, genValNum, hasValBoo, offValNum = 0 } : VccPro
 					className={ cssModObj.celGenSpa }
 
 					data-element-name-hook='logGenSpa'
-				><span className={ cssModObj.notAppSpa }>N/A</span>{ /* What: Not Applicable Span Element. Why: A value that doesn't apply reads faint. How: This renders the literal text "N/A". */ }</span>{ /* What: Cell Generation Span Element. Why: There is no generation-time value to show. How: This renders the shared notAppSpa "N/A" placeholder. Its data-element-name-hook is read by help mode. */ }
+				>{ notAppEle }{ /* What: Not Applicable Element Render. Why: A value that doesn't apply reads faint. How: This renders notAppEle unchanged. */ }</span>{ /* What: Cell Generation Span Element. Why: There is no generation-time value to show. How: This renders the shared notAppSpa "N/A" placeholder. Its data-element-name-hook is read by help mode. */ }
 
 				<span
 					className={` ${ cssModObj.celDelSpa }   ${ cssModObj.celDelSpaFlat } `}
@@ -1471,7 +1474,7 @@ function ValCelCom ( { aftValNum, genValNum, hasValBoo, offValNum = 0 } : VccPro
 					className={` ${ cssModObj.celAftSpa }   ${ cssModObj.celAftSpaEmpty } `}
 
 					data-element-name-hook='logAftSpa'
-				><span className={ cssModObj.notAppSpa }>N/A</span>{ /* What: Not Applicable Span Element. Why: A value that doesn't apply reads faint. How: This renders the literal text "N/A". */ }</span>{ /* What: Cell After Span Element. Why: There is no current value to show either. How: This renders the shared notAppSpa "N/A" placeholder. Its empty modifier keeps the placeholder at its row's own weight. Its data-element-name-hook is read by help mode. */ }
+				>{ notAppEle }{ /* What: Not Applicable Element Render. Why: A value that doesn't apply reads faint. How: This renders notAppEle unchanged. */ }</span>{ /* What: Cell After Span Element. Why: There is no current value to show either. How: This renders the shared notAppSpa "N/A" placeholder. Its empty modifier keeps the placeholder at its row's own weight. Its data-element-name-hook is read by help mode. */ }
 
 
 			</React.Fragment>

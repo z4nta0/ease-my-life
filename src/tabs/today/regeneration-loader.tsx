@@ -7,7 +7,8 @@ import cssModObj from './regeneration-loader.module.css'; // What: CSS Module Ob
 import React     from 'react';                            // What: React. Why: LoaReeCom keeps its current index in React state and advances it from an effect. How: This is used directly (React.useState and React.useEffect) instead of importing individual named hooks.
 
 
-import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The reel's interval must pace the tick fade it drives. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { durMilFun   } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The reel's interval must pace the tick fade it drives. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { NON_ELI_STR } from './entry-card.tsx';      // What: None Eligible String. Why: A settled charging slot shows the same words as a real charging card. How: This is read as finNamStr for a charging slot.
 
 
 import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Record Type. Why: A loader card belongs to one picker, or a day-off stand-in for one. How: This types LacProTyp's picRcdObj.
@@ -165,10 +166,11 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 	const finNamStr = sloKinStr === 'dayoff' // What: Final Name String. Why: The settled state needs one final display name, computed differently per kind. How: This resolves a day-off's own card text (or the picker's own name), a fixed charging message, or the actually-picked candidate's own name.
 		? ( infRcdObj!.texStr || picRcdObj.name )                                            // What: Day-Off Name Branch. Why: A day-off slot settles on its own card text. How: This falls back to the picker's own name when the card has no text. // What: Non-Null Note. Why: sloKinStr is only 'dayoff' when infRcdObj gave it that kind. How: The ! tells TypeScript the slot is set here.
 		: sloKinStr === 'charging'                                                           // What: Charging Check. Why: A charging slot has no candidate to settle on. How: This tests for the charging kind next.
-		? 'No eligible items for today'                                                      // What: Charging Name Branch. Why: A charging slot settles on a fixed explanation instead of an item. How: This returns the same text a real charging card shows.
+		? NON_ELI_STR                                                                        // What: Charging Name Branch. Why: A charging slot settles on a fixed explanation instead of an item. How: This returns the same text a real charging card shows.
 		: canIteArr.find( ( canCurObj ) => canCurObj.id === infRcdObj!.ideStr )?.name ?? ''; // What: Picked Name Branch. Why: A pick slot settles on whichever candidate the generator actually chose. How: This finds that candidate by infRcdObj's own ideStr, falling back to an empty string. // What: Non-Null Note. Why: The find callback only runs when canIteArr has candidates, which only a real slot supplies. How: The ! tells TypeScript the slot is set inside it.
 
 	const hasReeBoo = sloKinStr === 'pick' && canIteArr.length > 0; // What: Has Reel Boolean. Why: Only an actual pick slot with real candidates gets the cycling reel; day-off/charging slots just show dots while active. How: This is true only when this is a pick slot with at least one candidate.
+	const waiDotEle = <span className={ cssModObj.waiDotSpa }>·  ·  ·</span>;  // What: Waiting Dots Element. Why: A waiting slot and an active slot with no reel show the same dots. How: This is the faded dot run, rendered by each of those states below.
 
 
 
@@ -209,7 +211,7 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 				<div className={ cssModObj.carNamDiv }>{ /* What: Card Name Div Element. Why: This is where the slot's own pending/active/settled visual actually renders. How: This renders the waiting dots, the reel, or the settled name below, depending on sloStaStr. */ }
 
 
-					{ sloStaStr === 'pending' && <span className={ cssModObj.waiDotSpa }>·  ·  ·</span> }{ /* What: Waiting Dots Span Element. Why: A slot not yet reached by the cascade shows plain waiting dots. How: This renders only while sloStaStr is 'pending'. */ }
+					{ sloStaStr === 'pending' && waiDotEle }{ /* What: Waiting Dots Span Element. Why: A slot not yet reached by the cascade shows plain waiting dots. How: This renders only while sloStaStr is 'pending'. */ }
 
 
 
@@ -217,7 +219,7 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 
 
 
-					{ sloStaStr === 'active' && !hasReeBoo && <span className={ cssModObj.waiDotSpa }>·  ·  ·</span> }{ /* What: Waiting Dots Span Element. Why: Any other active slot (day-off/charging, or a pick with no candidates) just shows the same waiting dots. How: This renders only while sloStaStr is 'active' and hasReeBoo is false. */ }
+					{ sloStaStr === 'active' && !hasReeBoo && waiDotEle }{ /* What: Waiting Dots Span Element. Why: Any other active slot (day-off/charging, or a pick with no candidates) just shows the same waiting dots. How: This renders only while sloStaStr is 'active' and hasReeBoo is false. */ }
 
 					{ sloStaStr === 'settled' && ( // What: Settled State Check. Why: Once this slot's own cascade step finishes, it shows the final resolved name instead of any dots/reel. How: This renders finNamStr only while sloStaStr is 'settled'.
 

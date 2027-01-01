@@ -37,6 +37,7 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * kinds carry only the parts that apply to them.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Components
  *  - Exports
@@ -44,6 +45,14 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const NON_ELI_STR = 'No eligible items for today'; // What: None Eligible String. Why: A charging card and a settled charging loader slot must read the same. How: This is the words both show.
+
+// #endregion Constants
 
 
 
@@ -692,7 +701,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 				hooNamStr='todCarArt chrCarArt'
 				metClaStr={ cssModObj.carMetDiv }
 				metRowEle={ <span>{ picRcdObj.name }</span> } // What: Meta Row Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name.
-				namTexStr='No eligible items for today'
+				namTexStr={ NON_ELI_STR }
 
 				onGriDowFun={ onGriDowFun }
 				onPlaCliFun={ onPlaCliFun }
@@ -1023,7 +1032,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 // #region Exports
 
-export { EntCarCom }; // What: Named Export. Why: The entry card is this file's one public binding. How: This exports EntCarCom by name.
+export { EntCarCom, NON_ELI_STR }; // What: Named Exports. Why: The entry card and its charging words are this file's public bindings. How: This exports EntCarCom and NON_ELI_STR by name.
 
 // #endregion Exports
 
