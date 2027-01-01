@@ -1574,7 +1574,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 						onPatTasFun({ // What: Repeat Patch Call. Why: Switching kind commits both the new kind and its own default interval. How: This passes the patch object below to onPatTasFun.
 
 
-							interval : modKeyStr === 'interval' ? 2 : 1, // What: Interval. Why: Every N days defaults to every 2, since every 1 day would just be daily. How: This picks 2 for the interval kind and 1 for every other kind.
+							interval : TAS_NAM_OBJ.defIntFun( modKeyStr ), // What: Interval. Why: Every N days defaults to every 2, since every 1 day would just be daily. How: This reads TAS_NAM_OBJ.defIntFun for the newly selected kind.
 							repeat   : modKeyStr                         // What: Repeat. Why: This is the newly selected repeat kind. How: This is modKeyStr.
 
 

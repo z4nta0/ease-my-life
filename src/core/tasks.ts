@@ -113,6 +113,7 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
 const DUE_DAY_NUM = 1; // What: Due Day Number. Why: An annual plain-date target with no saved day needs one. How: This is the 1st, read as that fallback.
 const DUE_DOM_NUM = 1; // What: Due Day-Of-Month Number. Why: A monthly plain-date target with no saved day needs one. How: This is the 1st, read as that fallback.
 const DUE_MON_NUM = 1; // What: Due Month Number. Why: An annual target with no saved month needs one. How: This is January, read as that fallback.
+const MIN_HOR_NUM = 1100; // What: Minimum Horizon Number. Why: The search for a task's next day always covers at least this many days, about 3 years. How: nexEliFun reads it as its default and its floor.
 const NTH_ORD_NUM = 1; // What: Nth Ordinal Number. Why: An nth-weekday rule with no saved occurrence needs one, and every reader must agree. How: This is the 1st occurrence, read as that fallback.
 const NTH_WDY_NUM = 0; // What: Nth Weekday Number. Why: An nth-weekday rule with no saved weekday needs one, and its readers must agree. How: This is Sunday's day number, read as that fallback.
 const TAS_KIN_ARR : readonly RemKinTyp[] = [ 'once', 'recurring' ]; // What: Task Kind Array. Why: The one-time and recurring reminder classes are walked together wherever both are read. How: This lists the two kinds in the order the screens show them.
@@ -294,6 +295,34 @@ const datModFun = ( datModStr : string | undefined ) : DatModTyp => datModStr ==
 
 
 
+// #region defIntFun
+
+/**
+ * defIntFun = Default Interval Function
+ *
+ * @summary
+ * Gives the "every N" count a schedule starts with: every 2 for the interval
+ * kind, since every 1 day would just be daily, and every 1 for any other.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param repKinStr - Repeat Kind String: The schedule's repeat kind.
+ *
+ * @returns 2 for the interval kind, otherwise 1.
+ *
+ * @example
+ * ```ts
+ * defIntFun('interval') // => 2
+ * ```
+ *
+*/
+
+const defIntFun = ( repKinStr : string | undefined ) : number => repKinStr === 'interval' ? 2 : 1; // What: Default Interval Function. Why: A new task and a switched repeat kind start at the same count. How: This gives 2 for 'interval' and 1 otherwise.
+
+// #endregion defIntFun
+
+
+
 // #region defTasFun
 
 /**
@@ -344,7 +373,7 @@ function defTasFun ( tasInpObj : Partial< TasRcdTyp > = {} ) : TasRcdTyp {
 		daysOfWeek : Array.isArray( tasInpObj.daysOfWeek ) ? tasInpObj.daysOfWeek : [ curDatObj.getDay() ], // What: Days Of Week. Why: A weekly task needs at least one selected weekday to start from. How: This keeps tasInpObj's own daysOfWeek only when it's a real array, defaulting to today's own weekday otherwise.
 		hidden     : !!tasInpObj.hidden,                                                                    // What: Hidden. Why: A task created mid-mini-tour-checklist needs to stay out of dueTodFun's own list until the checklist's own closing Generate step. How: This coerces tasInpObj's own hidden to a real boolean.
 		id         : tasInpObj.id || ranIdeFun( 'tk_' ),                                                    // What: ID. Why: Every task needs a stable identifier, generated fresh when tasInpObj carries none of its own. How: This keeps tasInpObj's own ID when given, otherwise mints a random 'tk_' prefixed one.
-		interval   : tasInpObj.interval || ( tasInpObj.repeat === 'interval' ? 2 : 1 ),                     // What: Interval. Why: Shared by interval/weekly/monthly/annual, each its own "every N ___"; only 'interval' itself defaults to 2, every other kind to 1 (see this function's own @summary above). How: This keeps tasInpObj's own interval when given, otherwise picks 2 or 1 based on tasInpObj's own repeat.
+		interval   : tasInpObj.interval || defIntFun( tasInpObj.repeat ),                                        // What: Interval. Why: Shared by interval/weekly/monthly/annual, each its own "every N ___"; only 'interval' itself defaults to 2, every other kind to 1 (see this function's own @summary above). How: This keeps tasInpObj's own interval when given, otherwise reads defIntFun for tasInpObj's own repeat.
 		lastDone   : tasInpObj.lastDone ?? null,                                                            // What: Last Done. Why: Every task needs a defined (if empty) completion marker for isaDueFun/isaDonFun to read. How: This keeps tasInpObj's own lastDone when given, otherwise defaults to null.
 		month      : tasInpObj.month || curDatObj.getMonth() + 1,                                           // What: Month. Why: An annual task needs its own target month. How: This keeps tasInpObj's own month when given, otherwise defaults to today's own 1-indexed month.
 		name       : tasInpObj.name || '',                                                                  // What: Name. Why: A brand new draft still needs a defined (if empty) name field to bind an input to. How: This keeps tasInpObj's own name when given, otherwise falls back to an empty string.
@@ -1291,9 +1320,9 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 		? intCouNum * 7 + 7                                                          // What: Weekly Horizon Branch. Why: A weekly task needs at least one full interval of weeks plus a week of slack. How: This scales 7 days by intCouNum and adds one more week.
 		: ( tasRcdObj.repeat === 'once' && tasRcdObj.onceDate )                      // What: Dated Once Check. Why: A one-time task's own onceDate can sit arbitrarily far in the future. How: This tests for a once task with a set onceDate next.
 		? Math.round( dayGapFun( isoMidFun( tasRcdObj.onceDate ), basDatObj ) ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
-		: 1100;                                                                      // What: Default Horizon Branch. Why: Interval tasks and undated one-time tasks use the original ~3 year horizon. How: This returns 1,100 days.
+		: MIN_HOR_NUM;                                                               // What: Default Horizon Branch. Why: Interval tasks and undated one-time tasks use the original ~3 year horizon. How: This returns MIN_HOR_NUM.
 
-	const horValNum = Math.max( 1100, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1,100 day count to actually iterate up to. How: This floors horDayNum at 1,100.
+	const horValNum = Math.max( MIN_HOR_NUM, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1,100 day count to actually iterate up to. How: This floors horDayNum at MIN_HOR_NUM.
 
 
 	for ( let dayOffNum = 1; dayOffNum <= horValNum; dayOffNum++ ) { // What: Search Loop. Why: Every candidate day from tomorrow through the horizon must be checked in order, so the first one that qualifies is genuinely the next eligible one. How: This walks basDatObj forward one day at a time via dayOffNum.
@@ -1518,6 +1547,7 @@ const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import thi
 	ancIsoFun   : ancIsoFun,   // What: Anchor ISO Function. Why: Callers need the date a reminder counts from by this exact name. How: This exports ancIsoFun under its own matching name.
 	curIsoFun   : curIsoFun,   // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
 	datModFun   : datModFun,   // What: Date Mode Function. Why: Callers read a schedule's date mode, with a missing one read as the date mode, by this exact name. How: This exports datModFun under its own matching name.
+	defIntFun   : defIntFun,   // What: Default Interval Function. Why: The schedule editor starts a newly chosen repeat kind at the same count as a new task. How: This exports defIntFun under its own matching name.
 	defOptFun   : defOptFun,   // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun   : defTasFun,   // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.
 	DUE_DAY_NUM : DUE_DAY_NUM, // What: Due Day Number. Why: An unsaved annual day reads as this one fallback everywhere. How: This exports DUE_DAY_NUM under its own matching name.
