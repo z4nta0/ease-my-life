@@ -69,6 +69,20 @@ const SWA_ROW_ARR : SwaRowTyp[] = [ // What: Swatch Row Array. Why: The custom r
 
 ];
 
+
+
+const THE_CHE_ELE = ( // What: Theme Check Element. Why: A custom theme row and a preset theme row mark the active theme with the same checkmark. How: This is rendered by each row while it is the active one.
+
+
+	<span
+		className={ cssModObj.theCheSpa }
+
+		aria-hidden='true'
+	>✓</span> // What: Theme Check Span Element. Why: This is the checkmark glyph confirming the active theme. How: This renders a fixed checkmark character, hidden from screen readers as a decorative glyph.
+
+
+);
+
 // #endregion Constants
 
 
@@ -179,17 +193,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, th
 				onFocus={ () => actStoObj.setTheFun( cusKeyStr ) } // What: On Focus. Why: Focusing the name field should make this custom theme the live one. How: This activates the custom theme named by cusKeyStr.
 			/>{ /* What: Custom Name Input Element. Why: A custom theme can carry its own user-chosen display name instead of a fixed preset name. How: This activates this custom theme on focus, saves the typed name via actStoObj.renCusFun on change, and stops click propagation. */ }
 
-			{ actTheBoo && ( // What: Active Checkmark Check. Why: A checkmark should only exist while this specific custom theme is the active one. How: This renders the checkmark span only while actTheBoo is true.
-
-
-				<span
-					className={ cssModObj.theCheSpa }
-
-					aria-hidden='true'
-				>✓</span> // What: Theme Check Span Element. Why: This is the checkmark glyph confirming the active custom theme. How: This renders a fixed checkmark character, hidden from screen readers as a decorative glyph.
-
-
-			) }
+			{ actTheBoo && THE_CHE_ELE }{ /* What: Active Checkmark Check. Why: A checkmark should only exist on the currently active theme. How: This renders THE_CHE_ELE only while actTheBoo is true. */ }
 
 
 		</div>
@@ -298,17 +302,7 @@ function TheRowCom ( { actTheBoo, darModBoo, onActTheFun, thePalObj } : TrcProTy
 
 			<span className={ cssModObj.theLabSpa }>{ thePalObj.namStr }</span>{ /* What: Theme Label Span Element. Why: The row needs a visible theme name. How: This renders thePalObj's own namStr. */ }
 
-			{ actTheBoo && ( // What: Active Checkmark Check. Why: A checkmark should only exist on whichever single row is currently active. How: This renders the checkmark span only while actTheBoo is true.
-
-
-				<span
-					className={ cssModObj.theCheSpa }
-
-					aria-hidden='true'
-				>✓</span> // What: Theme Check Span Element. Why: This is the checkmark glyph confirming the active theme. How: This renders a fixed checkmark character, hidden from screen readers since aria-checked already conveys this.
-
-
-			) }
+			{ actTheBoo && THE_CHE_ELE }{ /* What: Active Checkmark Check. Why: A checkmark should only exist on the currently active theme. How: This renders THE_CHE_ELE only while actTheBoo is true. */ }
 
 
 		</div>
