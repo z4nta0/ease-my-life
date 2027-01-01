@@ -265,6 +265,8 @@
 
 }
 
+/* What: Form Label Label Pointer. Why: The card text has a form label like the other fields. How: Its rules sit in the forFieDiv region. */
+
 .forHelPar { /* What: Form Help Paragraph. Why: The help line explains what the card text is for. How: This sets muted body text with a capped line length. */
 
 
@@ -711,19 +713,6 @@
 
 }
 
-
-/* #region namRowSpa */
-
-.namRowSpa { /* What: Name Row Span. Why: A bound row's name sits in its own inline wrapper. How: This lines its content up in an inline row. */
-
-
-	align-items : center;
-	display     : inline-flex;
-	gap         : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-
-
-}
-
 .ediNamSpa { /* What: Editor Name Span. Why: Each setting row leads with its name. How: This sets it in medium weight. */
 
 
@@ -732,9 +721,6 @@
 
 
 }
-
-/* #endregion namRowSpa */
-
 
 .ediSubSpa { /* What: Editor Sub Span. Why: The line under a setting explains its current value. How: This sets it small and muted. */
 
@@ -766,6 +752,23 @@
 
 
 }
+
+
+/* #region namRowSpa */
+
+.namRowSpa { /* What: Name Row Span. Why: A bound row's name sits in its own inline wrapper. How: This lines its content up in an inline row. */
+
+
+	align-items : center;
+	display     : inline-flex;
+	gap         : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+
+
+}
+
+/* What: Editor Name Span Pointer. Why: A bound row's name is an editor name span like the others. How: Its rule sits in the ediLabDiv region. */
+
+/* #endregion namRowSpa */
 
 /* #endregion ediLabDiv */
 
