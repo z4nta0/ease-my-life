@@ -131,6 +131,44 @@ async function hidStiFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region notStiFun
+
+/**
+ * notStiFun = Note Still Function
+ *
+ * @summary
+ * Checks that a held-back update shows its note and hasn't reloaded the page:
+ * the note is visible and the page's mark is still set. It expects the page
+ * already marked and visible.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The marked page whose app holds the
+ *                    update back.
+ *
+ * @returns A promise that settles once both are checked, with no value.
+ *
+ * @example
+ * ```ts
+ * await notStiFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function notStiFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await expect( curPagObj.getByText( NOT_MES_STR ) ).toBeVisible(); // What: Note Shown Assertion. Why: The update waits for the person or the task that holds it back. How: This checks the note shows.
+
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: Nothing held back may be lost to a reload. How: This checks the page's mark is still set.
+
+
+}
+
+// #endregion notStiFun
+
+
+
 // #region opeWorFun
 
 /**
@@ -294,21 +332,15 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 
 
 
-	await hidAriFun( curPagObj ); // What: Hidden Arrival Call. Why: The update has to reach the app while it's hidden, and its note shows once the person comes back. How: This hides the app, fires the control change, and shows the app again.
-
-
-
 	// #region Update Checks
 
-	await expect( curPagObj.getByText( NOT_MES_STR ) ).toBeVisible(); // What: Note Shown Assertion. Why: The update waits for the person. How: This checks the note shows.
+	await hidAriFun( curPagObj ); // What: Hidden Arrival Call. Why: The update has to reach the app while it's hidden, and its note shows once the person comes back. How: This hides the app, fires the control change, and shows the app again.
 
-	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: The open form must survive. How: This checks the page's mark is still set.
-
-	// #endregion Update Checks
-
-
+	await notStiFun( curPagObj ); // What: Held Note Check Call. Why: The update waits behind its note without reloading. How: This checks the note shows and the page's mark is still set.
 
 	await hidStiFun( curPagObj ); // What: Editor Hidden Check Call. Why: Hiding again must not reload while a form is open. How: This hides the app and checks no reload comes.
+
+	// #endregion Update Checks
 
 
 } );
@@ -332,21 +364,15 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 
 
 
-	await hidAriFun( curPagObj ); // What: Hidden Arrival Call. Why: The update has to reach the app while it's hidden, and its note shows once the person comes back. How: This hides the app, fires the control change, and shows the app again.
-
-
-
 	// #region Held Update Checks
 
-	await expect( curPagObj.getByText( NOT_MES_STR ) ).toBeVisible(); // What: Note Shown Assertion. Why: The update waits for the sync. How: This checks the note shows.
+	await hidAriFun( curPagObj ); // What: Hidden Arrival Call. Why: The update has to reach the app while it's hidden, and its note shows once the person comes back. How: This hides the app, fires the control change, and shows the app again.
 
-	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: The sync must not be cut off. How: This checks the page's mark is still set.
-
-	// #endregion Held Update Checks
-
-
+	await notStiFun( curPagObj ); // What: Held Note Check Call. Why: The update waits behind its note without reloading. How: This checks the note shows and the page's mark is still set.
 
 	await hidStiFun( curPagObj ); // What: Busy Hidden Check Call. Why: Hiding again must not reload while sync is busy. How: This hides the app and checks no reload comes.
+
+	// #endregion Held Update Checks
 
 
 

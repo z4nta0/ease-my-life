@@ -56,8 +56,9 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 // #region Constants
 
-const HOL_NAM_STR = 'Update Holiday'; // What: Holiday Name String. Why: The change that waits to sync must be found in storage. How: This names the holiday it adds.
-const HOL_TWO_STR = 'Rerun Holiday';  // What: Holiday Two String. Why: The change made during the held upload must be found in storage. How: This names the second holiday the rerun test adds.
+const CMT_PAT_REG = /documents:commit/; // What: Commit Pattern Regular-Expression. Why: The held commit tests route and wait for the sync's commit requests. How: This matches Firestore's commit address.
+const HOL_NAM_STR = 'Update Holiday';   // What: Holiday Name String. Why: The change that waits to sync must be found in storage. How: This names the holiday it adds.
+const HOL_TWO_STR = 'Rerun Holiday';    // What: Holiday Two String. Why: The change made during the held upload must be found in storage. How: This names the second holiday the rerun test adds.
 
 // #endregion Constants
 
@@ -271,7 +272,7 @@ async function cmtHolFun ( curPagObj : Page ) : Promise< CmtHolTyp > {
 
 	// #region Held Commit Setup
 
-	await curPagObj.route( /documents:commit/, async ( rouCurObj ) => { // What: Commit Hold Route. Why: The upload has to stay under way while the test checks the page or makes a further change. How: This holds each commit request until the test releases them, after which they pass straight through.
+	await curPagObj.route( CMT_PAT_REG, async ( rouCurObj ) => { // What: Commit Hold Route. Why: The upload has to stay under way while the test checks the page or makes a further change. How: This holds each commit request until the test releases them, after which they pass straight through.
 
 
 		await cmtRelPro; // What: Release Wait. Why: The commit waits for the test. How: This waits for the release promise.
@@ -286,7 +287,7 @@ async function cmtHolFun ( curPagObj : Page ) : Promise< CmtHolTyp > {
 	await marStiFun( curPagObj ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
 
 
-	const cmtReqPro = curPagObj.waitForRequest( /documents:commit/ ); // What: Commit Request Promise. Why: The upload is under way once its commit is sent. How: This waits for the commit request.
+	const cmtReqPro = curPagObj.waitForRequest( CMT_PAT_REG ); // What: Commit Request Promise. Why: The upload is under way once its commit is sent. How: This waits for the commit request.
 
 
 	await visSetFun( curPagObj, 'hidden' ); // What: Hide Call. Why: Hiding the app tries the quiet reload and starts the waiting upload. How: This hides the app.
