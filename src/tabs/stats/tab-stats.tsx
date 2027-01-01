@@ -23,6 +23,7 @@ import { IcoSvgCom    } from '../../ui/icon.tsx';             // What: Icon SVG 
 import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that "N/A" value.
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { isoMidFun    } from '../../utils/date.ts';           // What: ISO Midnight Function. Why: A saved day string becomes a local-midnight Date to step or format. How: This is called with a YYYY-MM-DD string.
+import { midDatFun    } from '../../utils/date.ts';           // What: Midnight Date Function. Why: Today's date-math reference is a time-zeroed date. How: This drops the time from the current moment.
 import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built by one shared helper rather than by this tab. How: This builds one entry per mode in use for the rail's entry list.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { PagHeaCom    } from '../../ui/page-header.tsx';      // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
@@ -298,6 +299,10 @@ const earDayFun = ( dayMapObj : Map< string, unknown > ) : string | null => [ ..
 
 
 const empDayFun = () : DayEntTyp => ( { donNum : 0, iteArr : [], totNum : 0 } ); // What: Empty Day Function. Why: A day with nothing logged yet starts from one zeroed entry. How: This returns a fresh one each call.
+
+
+
+const empTalFun = () => ( { autNum : 0, couNum : 0, manNum : 0, rerNum : 0 } ); // What: Empty Tally Function. Why: An item with no picks counted yet starts from one zeroed tally. How: This returns a fresh object with its total and per-source counts at zero. // What: Auto Number. Why: Auto-Generated picks are counted apart. How: This starts at zero. // What: Count Number. Why: Every pick adds to the total. How: This starts at zero. // What: Manual Number. Why: Hand Picked picks are counted apart. How: This starts at zero. // What: Re-Roll Number. Why: Re-Rolled picks are counted apart. How: This starts at zero.
 
 
 
@@ -1821,14 +1826,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const todDatObj = React.useMemo( () => { // What: Today Date Object. Why: Every date-math memo below needs one stable, time-zeroed "today" reference rather than repeatedly calling new Date(). How: This is computed once on mount and never recomputed.
 
 
-		const zerDatObj = new Date(); // What: Zeroed Date Object. Why: Today's own date needs a fresh Date to zero out. How: This captures the current moment.
-
-
-		zerDatObj.setHours( 0, 0, 0, 0 ); // What: Time Zeroing Call. Why: Every day comparison below needs midnight, not the current time of day. How: This clears the hours, minutes, seconds, and milliseconds.
-
-
-
-		return zerDatObj; // What: Zeroed Date Return. Why: This is the stable, time-zeroed today reference. How: This returns zerDatObj.
+		return midDatFun( new Date() ); // What: Today Midnight Return. Why: Every day comparison below needs midnight, not the current time of day. How: This drops the current moment's time through midDatFun.
 
 
 	}, [] ); // What: Memo Dependency Array. Why: Today only needs computing once, on mount. How: An empty array means it never recomputes.
@@ -2512,7 +2510,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		for ( const rowCurObj of picRowArr ) { // What: Pick Count Loop. Why: Every logged pick contributes one to its own item's total, and one to whichever source produced it. How: This looks up (or lazily creates) the item's own accumulator, then increments it.
 
 
-			const iteEntObj = outCouMap.get( rowCurObj.itemId ) || { autNum : 0, couNum : 0, manNum : 0, namStr : rowCurObj.itemName, rerNum : 0 }; // What: Item Entry Object. Why: An item's own accumulator might already exist from an earlier pick. How: This looks it up, or starts a fresh zeroed entry using the row's own denormalized name.
+			const iteEntObj = outCouMap.get( rowCurObj.itemId ) || { ...empTalFun(), namStr : rowCurObj.itemName }; // What: Item Entry Object. Why: An item's own accumulator might already exist from an earlier pick. How: This looks it up, or starts a fresh zeroed entry using the row's own denormalized name.
 
 
 			iteEntObj.couNum++; // What: Item Total Increment. Why: Every pick counts toward the item's own total. How: This increments couNum.
@@ -2702,7 +2700,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		return allIteArr.map( ( iteCurObj ) : PibRowTyp => { // What: Row Build Map. Why: Every item, live or ghost, needs its own combined row of every metric the breakdown card can show. How: This looks each item up in every per-item map above and packages the results together.
 
 
-			const couEntObj = picCouMap.get( iteCurObj.id ) || { autNum : 0, couNum : 0, manNum : 0, rerNum : 0 };                                            // What: Count Entry Object. Why: An item with no picks at all still needs a zeroed count entry to read from. How: This looks iteCurObj's own ID up in picCouMap, falling back to zeros.
+			const couEntObj = picCouMap.get( iteCurObj.id ) || empTalFun();                                                                                   // What: Count Entry Object. Why: An item with no picks at all still needs a zeroed count entry to read from. How: This looks iteCurObj's own ID up in picCouMap, falling back to zeros.
 			const freEntObj = freGapMap.get( iteCurObj.id ) || { calNum : null, couNum : 0, eliNum : null };                                                  // What: Frequency Entry Object. Why: An item with no frequency data at all still needs a null-filled entry to read from. How: This looks iteCurObj's own ID up in freGapMap, falling back to nulls.
 			const aveGapNum = freModStr === 'calendar' ? freEntObj.calNum : freEntObj.eliNum;                                                                 // What: Average Gap Number. Why: The row's own displayed gap depends on which unit mode is currently active. How: This picks whichever of freEntObj's two fields matches freModStr.
 
