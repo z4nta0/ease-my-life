@@ -3098,6 +3098,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const porBodFun = ( porNodEle : React.ReactNode ) => createPortal( porNodEle, document.body ); // What: Portal Body Function. Why: Every branch of this component's own render needs to portal its JSX onto document.body rather than wherever GuiTouCom happens to be mounted in the tree. How: This forwards porNodEle straight into React's own createPortal.
 
 
+	const dimDivEle = <div className={ cssModObj.touDimDiv } />; // What: Dim Div Element. Why: A render with no coach to show still dims the page. How: This is the plain dim layer, rendered by both such branches below.
+
+
 	if ( !curSteObj ) { // What: No Step Render Guard. Why: A step index advanced past the end of a `steObjArr` array whose last entry is not priStr:'Done' yet (most likely mid-content-authoring) is caught by the position-tracking effect above, which already calls skiTouFun the moment it sees this, but that is a separate effect firing after this render commits, so this render still needs to not crash reading off a null curSteObj in the meantime. How: This portals only the dim layer, like the 'target not found yet' case below but without its hidden measurer.
 
 
@@ -3107,7 +3110,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			<TouOveCom>{ /* What: Tour Overlay Component. Why: This is the overlay root every render branch portals. How: This wraps the dim alone here. */ }
 
 
-				<div className={ cssModObj.touDimDiv } />{ /* What: Tour Dim Div Element. Why: The page stays dimmed for the single frame before the tour skips itself. How: This renders the plain dim layer. */ }
+				{ dimDivEle }{ /* What: Dim Element Render. Why: The page stays dimmed until the coach can be shown, or the tour skips itself. How: This renders dimDivEle unchanged. */ }
 
 
 			</TouOveCom>
@@ -3167,7 +3170,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			<TouOveCom>{ /* What: Tour Overlay Component. Why: This is the overlay root every render branch portals. How: This wraps the dim and the hidden measurer here. */ }
 
 
-				<div className={ cssModObj.touDimDiv } />{ /* What: Tour Dim Div Element. Why: Nothing is highlighted yet, so the whole page stays dimmed. How: This renders the plain dim layer. */ }
+				{ dimDivEle }{ /* What: Dim Element Render. Why: The page stays dimmed until the coach can be shown, or the tour skips itself. How: This renders dimDivEle unchanged. */ }
 
 
 
