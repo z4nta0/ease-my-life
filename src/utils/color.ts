@@ -77,6 +77,8 @@ function invColFun ( hexColStr : string ) : string {
 
 
 
+		// #region Conversion Helpers
+
 		const srgLinFun = ( srgChaNum : number ) => srgChaNum <= 0.04045 ? srgChaNum / 12.92 : Math.pow( ( srgChaNum + 0.055 ) / 1.055, 2.4 ); // What: sRGB Linear Function. Why: sRGB's own gamma curve must be undone before OKLab's linear-light math applies. How: This applies the standard sRGB-to-linear piecewise formula to one channel.
 
 
@@ -148,7 +150,11 @@ function invColFun ( hexColStr : string ) : string {
 
 		};
 
+		// #endregion Conversion Helpers
 
+
+
+		// #region Inversion And Encoding
 
 		let [ oklLigNum, oklAaxNum, oklBaxNum ] = linOklFun( rgbZeoArr.map( srgLinFun ) ); // What: OKLab Lightness Number. Why: The rest of this function inverts and re-encodes this exact triple. How: This converts rgbZeoArr through the linear-light/OKLab pipeline built above and keeps the lightness. // What: OKLab A-Axis Number. Why: The same triple's green-red axis is re-encoded too. How: This keeps the second value. // What: OKLab B-Axis Number. Why: The same triple's blue-yellow axis is re-encoded too. How: This keeps the third value.
 
@@ -167,6 +173,8 @@ function invColFun ( hexColStr : string ) : string {
 		const invRgbArr = oklLinFun( [ 1 - oklLigNum, oklAaxNum, oklBaxNum ] ) // What: Inverted RGB Array. Why: This is the actual lightness inversion (1 - L), converted back to a displayable channel range. How: This inverts oklLigNum, converts back to linear RGB, re-encodes to sRGB, then scales/rounds each channel to a 0-255 integer.
 			.map( linSrgFun )                                       // What: Gamma Encode Step. Why: Screen colors are gamma-encoded sRGB, not linear light. How: This maps every channel through linSrgFun.
 			.map( ( srgChaNum ) => Math.round( srgChaNum * 255 ) ); // What: Byte Scale Step. Why: Hex output needs whole 0-255 channel values. How: This scales each 0-1 channel by 255 and rounds it.
+
+		// #endregion Inversion And Encoding
 
 
 

@@ -188,6 +188,8 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 
 
+		// #region Ripple Restart
+
 		const carEleArr = carConRef.current ? [ ...carConRef.current.querySelectorAll< HTMLElement >( '[data-element-name-hook~="preCarDiv"]' ) ] : []; // What: Card Element Array. Why: The ripple style needs the actual rendered card DOM elements to animate directly. How: This queries every preCarDiv hook inside carConRef's own current element, or an empty array before it has mounted.
 
 		let ripCleTim : number; // What: Ripple Cleanup Timeout. Why: The ripple branch below may schedule a cleanup timeout that this same effect's own cleanup function later needs to be able to cancel. How: This starts undefined and is assigned only inside the ripple branch below.
@@ -234,7 +236,11 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 		}
 
+		// #endregion Ripple Restart
 
+
+
+		// #region Particle Roll
 
 		if ( styKeyStr === 'confetti' ) { // What: Confetti Style Check. Why: A fresh batch of confetti particles is only rolled when this preview is actually showing the confetti style. How: This builds and writes 26 randomly-scattered confetti particle items into parIteArr.
 
@@ -285,6 +291,8 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 
 		const parCleTim = setTimeout( () => setParIteArr( [] ), durMilFun( 'p09' ) ); // What: Particle Cleanup Timeout. Why: A rolled batch of particles must not linger onscreen forever once its own fly-out/glint animation has finished. How: This schedules parIteArr back to empty after the p09 duration step, which outlasts every particle's own p06 animation plus its random delay. // Duration Base Plus 9 ~= 1,983.0ms
+
+		// #endregion Particle Roll
 
 
 
