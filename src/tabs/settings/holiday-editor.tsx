@@ -167,10 +167,13 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 
+	const incDraBoo = !draNamStr.trim() || !draDatStr; // What: Incomplete Draft Boolean. Why: A holiday needs both a name and a date before it can be added. How: This is true while the trimmed name is blank or no date is chosen.
+
+
 	const addCusFun = () => { // What: Add Custom Function. Why: The add-holiday form's own "Add" button needs to turn its 2 draft fields into a real custom holiday. How: This validates both drafts are filled, parses the date input's own month/day, adds the holiday, then clears both drafts.
 
 
-		if ( !draNamStr.trim() || !draDatStr ) return; // What: Draft Validity Guard. Why: Both a name and a date are required before anything can be added. How: This bails out early whenever either draft is still empty/blank.
+		if ( incDraBoo ) return; // What: Draft Validity Guard. Why: Both a name and a date are required before anything can be added. How: This bails out early while incDraBoo is true.
 
 
 
@@ -390,7 +393,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 				<ButBasCom
-					disabled={ !draNamStr.trim() || !draDatStr } // What: Disabled Add Condition. Why: A holiday needs both a name and a date. How: This disables the button while the trimmed name is blank or no date is chosen.
+					disabled={ incDraBoo } // What: Disabled Add Condition. Why: A holiday needs both a name and a date. How: This disables the button while incDraBoo is true.
 					icoNamStr='pluEle'
 					kinValStr='primary'
 					sizValStr='sm'
