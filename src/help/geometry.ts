@@ -515,17 +515,17 @@ const defPadFun = () : number => rhyPixFun( 'm02' ); // What: Default Pad Functi
 function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : boolean ) : BadRecTyp {
 
 
+	const keeEdgFun = ( rawPosNum : number ) : number => rawPosNum < -badSizFun() ? rawPosNum : Math.max( rhyPixFun( 'm05' ), rawPosNum ); // What: Keep Edge Function. Why: A badge only partly past the top or left edge should nudge in to stay visible, while one scrolled wholly off screen stays put. How: This raises the position to the m05 step once it is no further than one badge size past the edge. // Vertical Rhythm Base Minus 5 ~= 3.572px
+
+
+
 	// #region Vertical Position
 
-	const padTopNum = tarRecObj.padTopNum ?? defPadFun();                                               // What: Pad Top Number. Why: The badge's own vertical anchor must match whatever pad actually survived clipping on this target's own top side, not the flat default. How: This reads tarRecObj's own padTopNum, falling back to the default pad.
-	const rawTopNum = tarRecObj.top - padTopNum - badSizFun() / 2;                                      // What: Raw Top Number. Why: The badge's own natural vertical position overlaps up into the highlight box's own top-right corner. How: This subtracts the pad and half the badge's own size from the target's own top edge.
-	const topBadNum = rawTopNum < -badSizFun() ? rawTopNum : Math.max( rhyPixFun( 'm05' ), rawTopNum ); // What: Top Badge Number. Why: A badge only almost on screen (within one badge-height of the top edge) should nudge down to stay visible, but a badge genuinely scrolled far above the viewport must not get dragged all the way down to that same floor. How: This only applies the small top floor once rawTopNum is no further than one badge-height above 0. // Vertical Rhythm Base Minus 5 ~= 3.572px
+	const padTopNum = tarRecObj.padTopNum ?? defPadFun();          // What: Pad Top Number. Why: The badge's own vertical anchor must match whatever pad actually survived clipping on this target's own top side, not the flat default. How: This reads tarRecObj's own padTopNum, falling back to the default pad.
+	const rawTopNum = tarRecObj.top - padTopNum - badSizFun() / 2; // What: Raw Top Number. Why: The badge's own natural vertical position overlaps up into the highlight box's own top-right corner. How: This subtracts the pad and half the badge's own size from the target's own top edge.
+	const topBadNum = keeEdgFun( rawTopNum );                      // What: Top Badge Number. Why: The badge must stay visible when only partly past the top edge. How: This passes rawTopNum through keeEdgFun.
 
 	// #endregion Vertical Position
-
-
-
-	const keeLefFun = ( rawLefNum : number ) : number => rawLefNum < -badSizFun() ? rawLefNum : Math.max( rhyPixFun( 'm05' ), rawLefNum ); // What: Keep Left Function. Why: A badge only partly past the left edge should nudge in to stay visible, like the top. How: This raises its left position to the m05 step unless the badge is wholly off screen. // Vertical Rhythm Base Minus 5 ~= 3.572px
 
 
 
@@ -536,7 +536,7 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 
 
-		return badBoxFun( keeLefFun( lefBadNum ), topBadNum ); // What: Centered Badge Return. Why: A column group member's own badge is complete once centered. How: This builds the badge rect around the centered left position, kept on screen.
+		return badBoxFun( keeEdgFun( lefBadNum ), topBadNum ); // What: Centered Badge Return. Why: A column group member's own badge is complete once centered. How: This builds the badge rect around the centered left position, kept on screen.
 
 
 	}
@@ -555,7 +555,7 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 
 
-	return badBoxFun( keeLefFun( lefBadNum ), topBadNum ); // What: Badge Rect Return. Why: The caller needs the final fixed-position badge rect back. How: This builds it from the corner placement's left, kept on screen, and the vertical top.
+	return badBoxFun( keeEdgFun( lefBadNum ), topBadNum ); // What: Badge Rect Return. Why: The caller needs the final fixed-position badge rect back. How: This builds it from the corner placement's left, kept on screen, and the vertical top.
 
 
 }
