@@ -195,10 +195,18 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 
 
+	// #region Scripted Checks
+
 	await setWidFun( curPagObj, 1280 ); // What: Width Set Call. Why: The scripted checks run at desktop width, where the loop above ended on the phone's. How: This resizes the page and waits for it to settle.
 
 	expect( await namProFun( curPagObj ), 'link and button names' ).toEqual( [] );              // What: No Name Problems Assertion. Why: A screen passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
 	expect( await fieProFun( curPagObj ), 'text field labels and placeholders' ).toEqual( [] ); // What: No Field Problems Assertion. Why: A screen passes only when every shown text field has a label and placeholder text. How: This compares the problems with an empty list, so a failure prints each one.
+
+	// #endregion Scripted Checks
+
+
+
+	// #region Keyboard Walk
 
 	await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The walk expects the page to jump to each stop rather than glide. How: This makes the page match prefers-reduced-motion.
 
@@ -208,11 +216,17 @@ async function chePagFun ( curPagObj : Page, engNamStr : string ) : Promise< voi
 
 	await curPagObj.emulateMedia( { reducedMotion : null } ); // What: Motion Restore Call. Why: Later steps and screens run with the visitor's usual motion. How: This clears the emulation.
 
+	// #endregion Keyboard Walk
 
+
+
+	// #region Reflow Check
 
 	await setWidFun( curPagObj, REF_WID_NUM ); // What: Width Set Call. Why: WCAG reflow allows no sideways scroll at 320px. How: This resizes the page and waits for it to settle.
 
 	expect( await sidOveFun( curPagObj ), `sideways overflow at ${ REF_WID_NUM }px` ).toEqual( [] ); // What: Reflow Assertion. Why: The page passes only when nothing reaches past its sides, measured the way the main suite does. How: This expects no overflow problems.
+
+	// #endregion Reflow Check
 
 
 }
