@@ -28,6 +28,7 @@ import { rmvTarFun   } from './row-close.ts';            // What: Remove Target 
 import { RowAddCom   } from './section-parts.tsx';       // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the item list.
 import { RowHeaCom   } from './section-parts.tsx';       // What: Row Header Component. Why: Each item row's header swaps between a live name input and a toggle button. How: This is rendered once per item.
 import { SED_NAM_OBJ } from '../../state/seed.ts';       // What: Seed Namespace Object. Why: The header's mode label and the Controls summary come from the shared mode catalog. How: This is read (MOD_DEF_OBJ) for those two texts.
+import { SOO_LAB_OBJ } from '../../ui/ease-rows.tsx';    // What: Soonest Label Object. Why: The Range sort's label matches the item editor's bound wording. How: This is read for an ease picker's sort options.
 import { SOR_SHA_OBJ } from './list-sorting.ts';         // What: Sort Shared Object. Why: The shared name and active sort options are declared once. How: This is spread into the picker item sort options.
 import { sorEntFun   } from './list-sorting.ts';         // What: Sort Entries Function. Why: Items share the app's own sort-key vocabulary. How: This is called once per comparison inside the item sort.
 import { SorSelCom   } from './sort-select.tsx';         // What: Sort Select Component. Why: The item list needs the same sort control as every sortable list in this tab. How: This is rendered once a card has more than one item.
@@ -128,7 +129,7 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 	if ( PIC_NAM_OBJ.isaEasFun( picModStr ) ) { // What: Ease Modes Branch. Why: Ease modes sort by charge and by their own soonest/shortest band. How: This pushes the Charge and Range options.
 
 
-		const ranLabStr = picModStr === 'ease-down' ? 'Shortest' : 'Soonest'; // What: Range Label String. Why: The Range sort's own label reads differently for ease-up vs ease-down, matching the item editor's own "Soonest"/"Shortest" wording. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
+		const ranLabStr = picModStr === 'ease-down' ? SOO_LAB_OBJ[ 'ease-down' ] : SOO_LAB_OBJ[ 'ease-up' ]; // What: Range Label String. Why: The Range sort's own label reads differently for ease-up vs ease-down, matching the item editor's own wording. How: This reads SOO_LAB_OBJ for ease-down or ease-up.
 
 
 		sorOptArr.push( { keyStr : 'count-asc', labStr : 'Charge (Low to High)' }, { keyStr : 'count-desc', labStr : 'Charge (High to Low)' } ); // What: Charge Options Push. Why: Ease modes reuse the generic count field to mean charge. How: This appends both charge sort directions.

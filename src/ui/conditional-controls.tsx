@@ -12,10 +12,12 @@ import { ChrRowCom    } from './ease-rows.tsx';         // What: Charge Row Comp
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
 import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' Soonest/Latest bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
+import { LAT_LAB_OBJ  } from './ease-rows.tsx';         // What: Latest Label Object. Why: An ease conditional's later bound row is named by its direction. How: This is read for that row's heading.
 import { NonRowCom    } from './ease-rows.tsx';         // What: None Row Component. Why: Random mode's "No weight" row is shared with the item editor. How: This is rendered inside the random mode's row wrapper.
 import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called by the name field's own tidy step and inside conDraFun below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM. It also checks which kind a mode is.
 import { SED_NAM_OBJ  } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
+import { SOO_LAB_OBJ  } from './ease-rows.tsx';         // What: Soonest Label Object. Why: An ease conditional's sooner bound row is named by its direction. How: This is read for that row's heading.
 import { TogSwiCom    } from './toggle-switch.tsx';     // What: Toggle Switch Component. Why: The Active row's switch is shared with the item editor. How: This is rendered in the Active row below.
 import { useLeaMouFun } from './leave-mount.ts';        // What: Use Leave Mount Function. Why: The form's name error keeps its last message mounted while it fades out. How: This is called once in CodConCom to hold namErrStr through the leave.
 import { WeiSteCom    } from './weight-stepper.tsx';    // What: Weight Stepper Component. Why: The odds row's minus, value, and plus control is shared with the item editor's weight row. How: This is rendered in the weighted and dynamic modes' Odds row below.
@@ -289,8 +291,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-	const sooLabStr = isaDowBoo ? 'Shortest' : 'Soonest'; // What: Soonest Label String. Why: Ease-down phrases this bound as "Shortest" instead of "Soonest". How: This picks the label based on isaDowBoo.
-	const latLabStr = isaDowBoo ? 'Longest' : 'Latest';   // What: Latest Label String. Why: Ease-down phrases this bound as "Longest" instead of "Latest". How: This picks the label based on isaDowBoo.
+	const sooLabStr = isaDowBoo ? SOO_LAB_OBJ[ 'ease-down' ] : SOO_LAB_OBJ[ 'ease-up' ]; // What: Soonest Label String. Why: Ease-down phrases this bound as "Shortest" instead of "Soonest". How: This picks the label based on isaDowBoo.
+	const latLabStr = isaDowBoo ? LAT_LAB_OBJ[ 'ease-down' ] : LAT_LAB_OBJ[ 'ease-up' ];   // What: Latest Label String. Why: Ease-down phrases this bound as "Longest" instead of "Latest". How: This picks the label based on isaDowBoo.
 
 	const sooSubStr = isaDowBoo // What: Soonest Subtitle String. Why: The Soonest/Shortest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
 		? `stays triggered ${ sooDayNum } ${ sooDayNum === 1 ? 'day' : 'days' } minimum` // What: Ease-Down Soonest Phrase. Why: For ease-down this bound is a floor on how long the conditional stays triggered, not a wait before it can trigger. How: This names sooDayNum, pluralizing "day" to match it.

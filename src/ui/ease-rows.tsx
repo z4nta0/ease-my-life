@@ -22,12 +22,22 @@ import { NumSteCom } from './number-stepper.tsx'; // What: Number Stepper Compon
  * with the label, the subtitle, and the handlers.
  *
  * Sections:
+ *  - Constants
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const LAT_LAB_OBJ = { 'ease-down' : 'Longest',  'ease-up' : 'Latest'  }; // What: Latest Label Object. Why: The later bound is named differently for each ease direction. How: This holds its label for ease-down and for ease-up.
+const SOO_LAB_OBJ = { 'ease-down' : 'Shortest', 'ease-up' : 'Soonest' }; // What: Soonest Label Object. Why: The sooner bound is named differently for each ease direction. How: This holds its label for ease-down and for ease-up.
+
+// #endregion Constants
 
 
 
@@ -327,7 +337,7 @@ function NonRowCom ( { claModObj, subTexStr, weiHooStr } : NrcProTyp ) : React.J
 
 // #region Exports
 
-export { ChrRowCom, EasRowCom, NonRowCom }; // What: Named Exports. Why: The item editor and the conditional controls share these rows. How: This exports ChrRowCom, EasRowCom, and NonRowCom by name.
+export { ChrRowCom, EasRowCom, LAT_LAB_OBJ, NonRowCom, SOO_LAB_OBJ }; // What: Named Exports. Why: Other files share these rows and their bound labels. How: This exports the row components and the label objects by name.
 
 // #endregion Exports
 

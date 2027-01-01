@@ -522,12 +522,22 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 
-	const cloEdiFun = () => { // What: Close Editor Function. Why: Closing a row (without any special animation) just clears every piece of open-row state. How: This clears penConObj, conDraObj, and opeIdeStr together.
+	const draDroFun = () => { // What: Draft Drop Function. Why: A closed, cancelled, or saved row keeps no draft and no pending conditional. How: This clears conDraObj and penConObj.
 
+
+		setConDraObj( null ); // What: Draft Clear Call. Why: The closed row's draft is no longer needed. How: This resets conDraObj to null.
 
 		setPenConObj( null ); // What: Pending Clear Call. Why: A closed row has no pending new conditional. How: This resets penConObj to null.
 
-		setConDraObj( null ); // What: Draft Clear Call. Why: A closed row has no editor draft. How: This resets conDraObj to null.
+
+	};
+
+
+
+	const cloEdiFun = () => { // What: Close Editor Function. Why: Closing a row (without any special animation) just clears every piece of open-row state. How: This drops the draft and pending state, then clears opeIdeStr.
+
+
+		draDroFun(); // What: Draft Drop Call. Why: A closed row keeps no editor draft and no pending new conditional. How: This calls draDroFun.
 
 		setOpeIdeStr( null ); // What: Open Clear Call. Why: No row stays open. How: This resets opeIdeStr to null.
 
@@ -601,17 +611,6 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	*/
 
 	const cloAniFun = () => { // What: Close Animated Function. Why: Cancelling a brand-new conditional should collapse its row first (so it visibly animates shut) before actually dropping it, rather than unmounting it instantly. How: This hands aniFinFun a function that drops the draft and pending state, which it runs at once when motion is reduced, otherwise after the row's collapse.
-
-
-		const draDroFun = () => { // What: Draft Drop Function. Why: The draft and pending state must survive until the collapse animation actually finishes. How: This is run through aniFinFun once the row has collapsed.
-
-
-			setConDraObj( null ); // What: Draft Clear Call. Why: The draft only goes away once the collapse has finished. How: This resets conDraObj to null.
-
-			setPenConObj( null ); // What: Pending Clear Call. Why: The pending new conditional goes away at the same moment. How: This resets penConObj to null.
-
-
-		};
 
 
 		aniFinFun( draDroFun ); // What: Animated Finish Call. Why: The row must collapse before the draft is dropped. How: This calls aniFinFun with draDroFun.
@@ -717,9 +716,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 			actStoObj.addConFun( finDraObj ); // What: Add Conditional Call. Why: This is the actual store write of the new conditional. How: This calls addConFun with finDraObj.
 
-			setConDraObj( null ); // What: Draft Clear Call. Why: The saved draft is no longer needed. How: This resets conDraObj to null.
-
-			setPenConObj( null ); // What: Pending Clear Call. Why: The conditional is real now, not pending. How: This resets penConObj to null.
+			draDroFun(); // What: Draft Drop Call. Why: The conditional is real now, so its draft and pending state are no longer needed. How: This calls draDroFun.
 
 
 		};

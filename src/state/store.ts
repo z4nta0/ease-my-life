@@ -268,6 +268,11 @@ const colMapFun = ( staAppObj : StaAppTyp ) : Record< string, boolean > => ( sta
 
 
 
+const conAddFun = ( conRcdArr : ConRcdTyp[] | undefined, madConObj : ConRcdTyp | null ) : ConRcdTyp[] => madConObj ? [ ...( conRcdArr || [] ), madConObj ] : ( conRcdArr || [] ); // What: Conditional Add Function. Why: A freshly made inline conditional must be saved alongside the picker that uses it. How: This appends madConObj when there is one, else keeps the existing list.
+const conIdeFun = ( madConObj : ConRcdTyp | null, givIdeStr : string | null | undefined ) : string | null => madConObj ? madConObj.id : ( givIdeStr || null );                               // What: Conditional Identifier Function. Why: A freshly made inline conditional wins over an explicitly passed one. How: This prefers madConObj's own ID, else givIdeStr, else null.
+
+
+
 // #region conKeyFun
 
 /**
@@ -3130,17 +3135,17 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			const newPicObj = { // What: New Picker Object. Why: This is the actual picker being created (or, with replaceId, re-created in place). How: This bundles the given fields with schedule/gate/visibility defaults resolved below.
 
 
-				avoidDuplicates : !!picArgObj.avoidDuplicates,                                    // What: Avoid-Duplicates Flag. Why: This excludes an item from this picker's own pool for the day if its name (case-insensitively) is already present elsewhere on today's list. How: This coerces picArgObj.avoidDuplicates to a real boolean; see pickers.ts's own picIteFun for how it's applied.
-				conditionalId   : madConObj ? madConObj.id : ( picArgObj.conditionalId || null ), // What: Conditional ID Resolve. Why: A freshly-made inline conditional wins over an explicitly-passed existing one. How: This prefers madConObj's own ID, else picArgObj.conditionalId, else null.
-				easeMax         : picArgObj.easeMax ?? PIC_NAM_OBJ.PIC_EAS_OBJ.easeMax,           // What: Ease Maximum. Why: The picker-level drift band is only a fallback span for its items. How: This reads picArgObj.easeMax, defaulting to the pickers' PIC_EAS_OBJ band.
-				easeMin         : picArgObj.easeMin ?? PIC_NAM_OBJ.PIC_EAS_OBJ.easeMin,           // What: Ease Minimum. Why: The picker-level drift band is only a fallback span for its items. How: This reads picArgObj.easeMin, defaulting to the pickers' PIC_EAS_OBJ band.
-				group           : picArgObj.group,                                                // What: Group. Why: The picker must land in the group chosen in the form. How: This is picArgObj.group.
-				hidden          : picArgObj.hidden === undefined ? false : picArgObj.hidden,      // What: Hidden Flag. Why: A picker may be created hidden, so it stays out of the real list until it's un-hidden. How: This copies picArgObj.hidden, defaulting to false when it was never given.
-				id              : picIdeStr,                                                      // What: ID. Why: The picker keeps whichever ID was resolved above (replaceId, a given ID, or a fresh one). How: This is picIdeStr.
-				mode            : picArgObj.mode,                                                 // What: Mode. Why: The mode decides which selection algorithm this picker uses. How: This is picArgObj.mode.
-				name            : picArgObj.name,                                                 // What: Name. Why: This is the raw name; the de-duplicated one replaces it below, once state is available. How: This is picArgObj.name.
-				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The generator must know whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
-				threshold       : PIC_NAM_OBJ.THR_VAL_NUM,                                        // What: Threshold. Why: Every new picker starts with the standard full-charge threshold. How: This is PIC_NAM_OBJ.THR_VAL_NUM, 100.
+				avoidDuplicates : !!picArgObj.avoidDuplicates,                               // What: Avoid-Duplicates Flag. Why: This excludes an item from this picker's own pool for the day if its name (case-insensitively) is already present elsewhere on today's list. How: This coerces picArgObj.avoidDuplicates to a real boolean; see pickers.ts's own picIteFun for how it's applied.
+				conditionalId   : conIdeFun( madConObj, picArgObj.conditionalId ),           // What: Conditional ID Resolve. Why: A freshly-made inline conditional wins over an explicitly-passed existing one. How: This calls conIdeFun with the form's conditionalId.
+				easeMax         : picArgObj.easeMax ?? PIC_NAM_OBJ.PIC_EAS_OBJ.easeMax,      // What: Ease Maximum. Why: The picker-level drift band is only a fallback span for its items. How: This reads picArgObj.easeMax, defaulting to the pickers' PIC_EAS_OBJ band.
+				easeMin         : picArgObj.easeMin ?? PIC_NAM_OBJ.PIC_EAS_OBJ.easeMin,      // What: Ease Minimum. Why: The picker-level drift band is only a fallback span for its items. How: This reads picArgObj.easeMin, defaulting to the pickers' PIC_EAS_OBJ band.
+				group           : picArgObj.group,                                           // What: Group. Why: The picker must land in the group chosen in the form. How: This is picArgObj.group.
+				hidden          : picArgObj.hidden === undefined ? false : picArgObj.hidden, // What: Hidden Flag. Why: A picker may be created hidden, so it stays out of the real list until it's un-hidden. How: This copies picArgObj.hidden, defaulting to false when it was never given.
+				id              : picIdeStr,                                                 // What: ID. Why: The picker keeps whichever ID was resolved above (replaceId, a given ID, or a fresh one). How: This is picIdeStr.
+				mode            : picArgObj.mode,                                            // What: Mode. Why: The mode decides which selection algorithm this picker uses. How: This is picArgObj.mode.
+				name            : picArgObj.name,                                            // What: Name. Why: This is the raw name; the de-duplicated one replaces it below, once state is available. How: This is picArgObj.name.
+				skipHolidays    : !!picArgObj.skipHolidays,                                  // What: Skip Holidays. Why: The generator must know whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
+				threshold       : PIC_NAM_OBJ.THR_VAL_NUM,                                   // What: Threshold. Why: Every new picker starts with the standard full-charge threshold. How: This is PIC_NAM_OBJ.THR_VAL_NUM, 100.
 
 				...cadSchObj,                                                                                 // What: Cadence Schedule Spread. Why: The days of the week and the cadence and its anchor fields must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
 				...( picArgObj.createdFromSample ? { createdFromSample : picArgObj.createdFromSample } : {} ) // What: Created-From-Sample Spread. Why: This links back to the sample template a mini-tour-created picker was built from. How: This spreads createdFromSample only when it was actually given.
@@ -3187,8 +3192,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-					conditionals : madConObj ? [ ...( curStaObj.conditionals || [] ), madConObj ] : ( curStaObj.conditionals || [] ), // What: Conditionals. Why: A freshly-made inline conditional must be saved alongside the picker that uses it. How: This appends madConObj when there is one, else keeps the existing list.
-					daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },                                                     // What: Daily. Why: The picker's own Daily Generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
+					conditionals : conAddFun( curStaObj.conditionals, madConObj ), // What: Conditionals. Why: A freshly-made inline conditional must be saved alongside the picker that uses it. How: This calls conAddFun with the made conditional.
+					daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },  // What: Daily. Why: The picker's own Daily Generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
 
 					items : picArgObj.replaceId // What: Items Replace-Or-Append. Why: On a replace, the picker's own old items are dropped wholesale and rebuilt from this run's own payload, not merged with whatever was there before. How: This drops picArgObj.replaceId's own old items then appends newIteArr, or simply appends newIteArr when there's no picArgObj.replaceId.
 						? [ ...curStaObj.items.filter( ( curIteObj ) => curIteObj.pickerId !== picArgObj.replaceId ), ...newIteArr ] // What: Replace Items Branch. Why: A replace rebuilds the picker's items from scratch. How: This drops the old picker's items, then appends the new ones.
@@ -3457,12 +3462,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curPicObj, // What: Current Picker Spread. Why: Every picker field this edit form can't change (id, threshold, activeItemId, ...) must carry over unchanged. How: This spreads curPicObj before the overrides below.
 
-				avoidDuplicates : !!picArgObj.avoidDuplicates,                                    // What: Avoid Duplicates. Why: The edit form can toggle whether this picker skips items already on today's list. How: This coerces picArgObj.avoidDuplicates to a real boolean.
-				conditionalId   : madConObj ? madConObj.id : ( picArgObj.conditionalId || null ), // What: Conditional ID Resolve. Why: A freshly made inline conditional wins over an explicitly passed one, and a missing one detaches the picker's conditional, so there is no keep-the-old default. How: This prefers madConObj's own ID, else the given conditionalId, else null.
-				group           : picArgObj.group,                                                // What: Group. Why: The edit form can move the picker to another group. How: This is picArgObj.group.
-				mode            : picArgObj.mode,                                                 // What: Mode. Why: The edit form can switch the picker's selection algorithm. How: This is picArgObj.mode.
-				name            : finNamStr,                                                      // What: Name. Why: The committed name must be tidied and de-duplicated. How: This is finNamStr.
-				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The edit form can toggle whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
+				avoidDuplicates : !!picArgObj.avoidDuplicates,                     // What: Avoid Duplicates. Why: The edit form can toggle whether this picker skips items already on today's list. How: This coerces picArgObj.avoidDuplicates to a real boolean.
+				conditionalId   : conIdeFun( madConObj, picArgObj.conditionalId ), // What: Conditional ID Resolve. Why: A freshly made inline conditional wins over an explicitly passed one, and a missing one detaches the picker's conditional, so there is no keep-the-old default. How: This calls conIdeFun with the form's conditionalId.
+				group           : picArgObj.group,                                 // What: Group. Why: The edit form can move the picker to another group. How: This is picArgObj.group.
+				mode            : picArgObj.mode,                                  // What: Mode. Why: The edit form can switch the picker's selection algorithm. How: This is picArgObj.mode.
+				name            : finNamStr,                                       // What: Name. Why: The committed name must be tidied and de-duplicated. How: This is finNamStr.
+				skipHolidays    : !!picArgObj.skipHolidays,                        // What: Skip Holidays. Why: The edit form can toggle whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
 
 				...cadSchObj // What: Cadence Schedule Spread. Why: The days of the week and the cadence and its anchor fields must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
 
@@ -3493,10 +3498,10 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				conditionals : madConObj ? [ ...( curStaObj.conditionals || [] ), madConObj ] : ( curStaObj.conditionals || [] ), // What: Conditionals. Why: A freshly-made inline conditional must be saved alongside the picker that uses it. How: This appends madConObj when there is one, else keeps the existing list.
-				daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },                                                     // What: Daily. Why: The picker's own Daily Generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
-				items        : nexIteArr,                                                                                         // What: Items. Why: A mode change resets this picker's own items. How: This is nexIteArr.
-				pickers      : curStaObj.pickers.map( ( picMapObj ) => picMapObj.id === picIdeStr ? finPicObj : picMapObj )       // What: Pickers. Why: Only the edited picker is replaced. How: This swaps finPicObj in for the picker matching picIdeStr.
+				conditionals : conAddFun( curStaObj.conditionals, madConObj ),                                              // What: Conditionals. Why: A freshly-made inline conditional must be saved alongside the picker that uses it. How: This calls conAddFun with the made conditional.
+				daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },                                               // What: Daily. Why: The picker's own Daily Generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
+				items        : nexIteArr,                                                                                   // What: Items. Why: A mode change resets this picker's own items. How: This is nexIteArr.
+				pickers      : curStaObj.pickers.map( ( picMapObj ) => picMapObj.id === picIdeStr ? finPicObj : picMapObj ) // What: Pickers. Why: Only the edited picker is replaced. How: This swaps finPicObj in for the picker matching picIdeStr.
 
 
 			};

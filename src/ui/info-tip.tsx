@@ -25,12 +25,21 @@ import { useLeaMouFun } from './leave-mount.ts';   // What: Use Leave Mount Func
  * frame.
  *
  * Sections:
+ *  - Helpers
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Helpers
+
+const poiTypFun = ( poiEveObj : React.PointerEvent ) : string => poiEveObj.pointerType || 'mouse'; // What: Pointer Type Function. Why: A pointer event that names no type is treated as a mouse's. How: This returns the event's pointerType, or 'mouse' when it's empty.
+
+// #endregion Helpers
 
 
 
@@ -424,9 +433,9 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 
 
 			} }
-			onPointerDown={ ( poiDowObj ) => { lasPoiRef.current = poiDowObj.pointerType || 'mouse'; } } // What: On Pointer Down. Why: The click handler must know whether a touch or a mouse triggered it. How: This only stores the pointer type in lasPoiRef for that handler to read.
-			onPointerEnter={ ( poiEntObj ) => { if ( ( poiEntObj.pointerType || 'mouse' ) === 'mouse' ) setTipOpeBoo( true ); } } // What: On Pointer Enter. Why: A mouse hovers, and a touch or pen opens the tip on tap instead. How: This opens the tip only for a mouse pointer.
-			onPointerLeave={ ( poiLeaObj ) => { if ( ( poiLeaObj.pointerType || 'mouse' ) === 'mouse' ) setTipOpeBoo( false ); } } // What: On Pointer Leave. Why: A tip opened by hovering must close when the mouse leaves, while a tapped tip stays open. How: This closes the tip only for a mouse pointer.
+			onPointerDown={ ( poiDowObj ) => { lasPoiRef.current = poiTypFun( poiDowObj ); } } // What: On Pointer Down. Why: The click handler must know whether a touch or a mouse triggered it. How: This only stores the pointer type in lasPoiRef for that handler to read.
+			onPointerEnter={ ( poiEntObj ) => { if ( poiTypFun( poiEntObj ) === 'mouse' ) setTipOpeBoo( true ); } } // What: On Pointer Enter. Why: A mouse hovers, and a touch or pen opens the tip on tap instead. How: This opens the tip only for a mouse pointer.
+			onPointerLeave={ ( poiLeaObj ) => { if ( poiTypFun( poiLeaObj ) === 'mouse' ) setTipOpeBoo( false ); } } // What: On Pointer Leave. Why: A tip opened by hovering must close when the mouse leaves, while a tapped tip stays open. How: This closes the tip only for a mouse pointer.
 		>{ /* What: Info Trigger Span Element. Why: This is the actual focusable, interactive trigger, wrapping the caller's own children and (while open) the portaled tooltip. How: This handles hover for mouse, tap for touch/pen, and Enter/Space/blur for keyboard, while Escape closes through the document listener, as the component's summary describes. Its data-element-name-hook is read by the tours and help mode. */ }
 
 

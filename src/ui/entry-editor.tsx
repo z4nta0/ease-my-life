@@ -15,8 +15,10 @@ import { EasRowCom   } from './ease-rows.tsx';      // What: Ease Row Component.
 import { EdiFooCom   } from './editor-footer.tsx';  // What: Editor Footer Component. Why: The item editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered at the bottom of EntEdiCom, with the item editor's own classes and blocked "Delete" tip.
 import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as the label of the InfTipCom built in eurTipEle.
 import { InfTipCom   } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
+import { LAT_LAB_OBJ } from './ease-rows.tsx';      // What: Latest Label Object. Why: An ease item's later bound row is named by its direction. How: This is read for that row's heading.
 import { NonRowCom   } from './ease-rows.tsx';      // What: None Row Component. Why: A random item's "No weight" row is shared with the conditional controls. How: This is rendered in place of the weight stepper when the item's picker is random.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, the ease day range converts between drift values and days, and the Fill and Refill rows check the picker's threshold. How: This is called for the ease band, day conversion, and threshold helpers (PIC_NAM_OBJ.aveEasFun, for one). It also checks which kind a mode is.
+import { SOO_LAB_OBJ } from './ease-rows.tsx';      // What: Soonest Label Object. Why: An ease item's sooner bound row is named by its direction. How: This is read for that row's heading.
 import { TogSwiCom   } from './toggle-switch.tsx';  // What: Toggle Switch Component. Why: The Active row's switch is shared with the conditional controls. How: This is rendered in EntEdiCom's Active row.
 import { WeiSteCom   } from './weight-stepper.tsx'; // What: Weight Stepper Component. Why: The weight row's minus, value, and plus control is shared with the conditional controls' odds row. How: This is rendered in EntEdiCom's weight row for weighted and dynamic items.
 
@@ -283,8 +285,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 	const isaDowBoo = picModStr === 'ease-down';          // What: Is-A Down Boolean. Why: Ease-down uses different row labels/phrasing ("Shortest"/"Longest"/"Refill") than ease-up ("Soonest"/"Latest"/"Fill"). How: This is true only when picModStr is 'ease-down'.
-	const sooLabStr = isaDowBoo ? 'Shortest' : 'Soonest'; // What: Soonest Label String. Why: The Soonest row's own heading text differs by direction. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
-	const latLabStr = isaDowBoo ? 'Longest' : 'Latest';   // What: Latest Label String. Why: The Latest row's own heading text differs by direction. How: This picks 'Longest' for ease-down, 'Latest' otherwise.
+	const sooLabStr = isaDowBoo ? SOO_LAB_OBJ[ 'ease-down' ] : SOO_LAB_OBJ[ 'ease-up' ]; // What: Soonest Label String. Why: The Soonest row's own heading text differs by direction. How: This reads SOO_LAB_OBJ for ease-down or ease-up.
+	const latLabStr = isaDowBoo ? LAT_LAB_OBJ[ 'ease-down' ] : LAT_LAB_OBJ[ 'ease-up' ];   // What: Latest Label String. Why: The Latest row's own heading text differs by direction. How: This reads LAT_LAB_OBJ for ease-down or ease-up.
 
 
 
