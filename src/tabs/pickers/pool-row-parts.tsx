@@ -9,6 +9,7 @@ import React from 'react'; // What: React. Why: The slot remembers that an edito
 import { annStaFun   } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes, and a deleted item's row goes away, so each result must be announced to screen reader users. How: This is called once the item saves or its delete is confirmed.
 import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Component. Why: The delete confirm's "Cancel" and "Delete" actions are buttons. How: This renders each with its own kind and size.
 import { draMatFun   } from '../../ui/record-draft.ts';  // What: Draft Match Function. Why: A row shows its draft only while that draft is its own. How: This is called with the draft and the row's record ID.
+import { ediKeyFun   } from '../../ui/focus-handoff.ts'; // What: Edit Key Function. Why: A row's "Edit" button is filed and looked up under one key. How: This builds that trigger map key.
 import { firTarFun   } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the candidates in order and takes the first mounted, enabled one.
 import { IcoSvgCom   } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The edit and delete actions each carry a glyph. How: This renders the pencil and the trash.
 import { InfTipCom   } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A row's "Delete" must explain why it is unavailable once the pool is at its floor. How: This wraps the trash glyph with the explanatory tooltip.
@@ -107,6 +108,11 @@ const aniEndFun = ( aniEveObj : React.AnimationEvent, delIteFun : ( iteIdeStr : 
 
 // #endregion aniEndFun
 
+
+
+const canKeyFun = ( iteIdeStr : string ) : string => `can:${ iteIdeStr }`; // What: Cancel Key Function. Why: A row's delete confirm "Cancel" button is filed and looked up in the trigger map under one key. How: This prefixes the item's ID with "can:".
+const delKeyFun = ( iteIdeStr : string ) : string => `del:${ iteIdeStr }`; // What: Delete Key Function. Why: A row's "Delete" button is filed and looked up in the trigger map under one key. How: This prefixes the item's ID with "del:".
+
 // #endregion Helpers
 
 
@@ -172,7 +178,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 
 
 			<button
-				ref={ trgMapObj.setFun( `edi:${ curIteObj.id }` ) } // What: Reference. Why: A closing item editor hands focus back to the "Edit" button that opened it. How: This files the button under the row's edit key in the trigger map.
+				ref={ trgMapObj.setFun( ediKeyFun( curIteObj.id ) ) } // What: Reference. Why: A closing item editor hands focus back to the "Edit" button that opened it. How: This files the button under the row's edit key in the trigger map.
 
 				className={ claModObj.pooEdiBut }
 
@@ -224,7 +230,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 
 
 				<button
-					ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) } // What: Reference. Why: Cancelling the delete confirm hands focus back to this row's "Delete" button. How: This files the button under the row's delete key in the trigger map.
+					ref={ trgMapObj.setFun( delKeyFun( curIteObj.id ) ) } // What: Reference. Why: Cancelling the delete confirm hands focus back to this row's "Delete" button. How: This files the button under the row's delete key in the trigger map.
 
 					className={ claModObj.pooDelBut }
 
@@ -238,7 +244,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 					onClick={ () => { // What: On Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
 
 
-						reqFocFun( trgMapObj.getFun( `can:${ curIteObj.id }` ) ); // What: Cancel Focus Request Call. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel".
+						reqFocFun( trgMapObj.getFun( canKeyFun( curIteObj.id ) ) ); // What: Cancel Focus Request Call. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel".
 
 						setConDelStr( curIteObj.id ); // What: Delete Confirm Open Call. Why: The press must open this row's delete confirm. How: This writes curIteObj.id into conDelStr.
 
@@ -362,7 +368,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 		const begCloFun = () => { // What: Begin Close Function. Why: "Cancel" and "Save" both hand focus back to the item's "Edit" button and start the editor's close. How: This asks for focus, then flips ediCloBoo.
 
 
-			reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
+			reqFocFun( trgMapObj.getFun( ediKeyFun( ediLivObj.id ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
 
 			setEdiCloBoo( true ); // What: Start Closing Call. Why: The editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
 
@@ -524,7 +530,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 
 
 				<ButBasCom
-					ref={ trgMapObj.setFun( `can:${ curIteObj.id }` ) } // What: Reference. Why: Opening the delete confirm hands focus to its "Cancel" button. How: This files the button under the row's cancel key in the trigger map.
+					ref={ trgMapObj.setFun( canKeyFun( curIteObj.id ) ) } // What: Reference. Why: Opening the delete confirm hands focus to its "Cancel" button. How: This files the button under the row's cancel key in the trigger map.
 
 					kinValStr='ghost'
 					sizValStr='sm'
@@ -532,7 +538,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 					onClick={ () => { // What: On Click. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
 
 
-						reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); // What: Delete Focus Request Call. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete".
+						reqFocFun( trgMapObj.getFun( delKeyFun( curIteObj.id ) ) ); // What: Delete Focus Request Call. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete".
 
 						canConFun(); // What: Confirm Cancel Call. Why: The press must back out of the delete confirm. How: This calls canConFun.
 
@@ -554,7 +560,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 						const nexDelBoo = pooIteArr.length - 1 > PIC_NAM_OBJ.MIN_ITE_NUM;                                             // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
 
 
-						reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.
+						reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( delKeyFun( nexIdeStr ) ) ] : [] ), trgMapObj.getFun( ediKeyFun( nexIdeStr ) ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.
 
 						annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 

@@ -43,6 +43,34 @@ type TrgMapTyp = { getFun : ( rowKeyStr : string ) => () => HTMLElement | null, 
 
 // #region Helpers
 
+// #region ediKeyFun
+
+/**
+ * ediKeyFun = Edit Key Function
+ *
+ * @summary
+ * The trigger map key a row's "Edit" button is filed and looked up under. A
+ * missing ID gives a key nothing is filed under.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param rowIdeStr - Row Identifier String: The row's ID.
+ *
+ * @returns The key, the ID behind "edi:".
+ *
+ * @example
+ * ```ts
+ * ediKeyFun(rowIdeStr) // => 'edi:it_1'
+ * ```
+ *
+*/
+
+const ediKeyFun = ( rowIdeStr : string | undefined ) : string => `edi:${ rowIdeStr }`; // What: Edit Key Function. Why: A row's "Edit" button is filed and looked up in the trigger map under one key. How: This prefixes the row ID with "edi:".
+
+// #endregion ediKeyFun
+
+
+
 // #region firTarFun
 
 /**
@@ -414,7 +442,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 // #region Exports
 
-export { firTarFun, latFocFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun, type FocTarTyp, type TrgMapTyp }; // What: Named Exports. Why: These helpers, hooks, and types are this file's public bindings. How: This exports the functions and the FocTarTyp and TrgMapTyp types by name.
+export { ediKeyFun, firTarFun, latFocFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun, type FocTarTyp, type TrgMapTyp }; // What: Named Exports. Why: These helpers, hooks, and types are this file's public bindings. How: This exports the functions and the FocTarTyp and TrgMapTyp types by name.
 
 // #endregion Exports
 

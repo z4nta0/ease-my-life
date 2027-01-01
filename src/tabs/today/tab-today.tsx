@@ -20,6 +20,7 @@ import { CON_NAM_OBJ  } from '../../core/conditionals.ts';          // What: Con
 import { createPortal } from 'react-dom';                           // What: Create Portal. Why: The completion celebration's confetti/sparkle overlay must escape the tabFadDiv wrapper's own containing block. How: This portals the celebration overlay straight onto document.body.
 import { draMatFun    } from '../../ui/record-draft.ts';            // What: Draft Match Function. Why: A row shows its draft only while that draft is its own. How: This is called with the draft and the row's record ID.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { ediKeyFun    } from '../../ui/focus-handoff.ts';           // What: Edit Key Function. Why: A row's "Edit" button is filed and looked up under one key. How: This builds that trigger map key.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: Several onboarding-adjacent features (such as hiding the tour coach during a drag) need to publish onto the shared tour event bus. How: This is written to directly (never read here) via its own .set method.
 import { EntCarCom    } from './entry-card.tsx';                    // What: Entry Card Component. Why: Every Today entry renders as one card row. How: This is rendered once per entry inside its group.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A Today card's own item editor is the same shared editor the Pickers and Data tabs use. How: This is rendered inline under the card being edited.
@@ -116,10 +117,6 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
 
 
 // #region Helpers
-
-const ediKeyFun = ( entIdeStr : string | undefined ) : string => `edi:${ entIdeStr }`; // What: Edit Key Function. Why: A row's "Edit" button is filed and looked up in the trigger map under one key. How: This prefixes the entry ID with "edi:", leaving a missing neighbor's ID as a key nothing is filed under.
-
-
 
 // #region ediOpeFun
 

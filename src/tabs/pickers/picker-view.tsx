@@ -12,6 +12,7 @@ import { annStaFun    } from '../../ui/announce.ts';         // What: Announce S
 import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { EdiDelCom    } from './pool-row-parts.tsx';         // What: Edit Delete Component. Why: A pool row's edit and delete buttons are the same markup in the picker view and in the create form. How: This renders the row's edit button and its delete control, passed this module's classes.
+import { ediKeyFun    } from '../../ui/focus-handoff.ts';    // What: Edit Key Function. Why: A row's "Edit" button is filed and looked up under one key. How: This builds that trigger map key.
 import { exiGroFun    } from '../../state/filter-values.ts'; // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { FadLabCom    } from '../../ui/fade-label.tsx';      // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { firTarFun    } from '../../ui/focus-handoff.ts';    // What: First Target Function. Why: The edit form's cancel names the "Edit" button and, behind it, the picker's heading as the places focus may land. How: This is called once in the cancel handler to combine both lookups.
@@ -1737,7 +1738,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													onClick={ () => { // What: On Click. Why: A sent row's button is replaced, so focus must land on a control that stays. How: This asks for the row's "Edit" button, then sends the item.
 
 
-														reqFocFun( trgMapObj.getFun( 'edi:' + curIteObj.id ) ); // What: Focus Request Call. Why: The focused button goes away. How: This asks for the row's "Edit" button.
+														reqFocFun( trgMapObj.getFun( ediKeyFun( curIteObj.id ) ) ); // What: Focus Request Call. Why: The focused button goes away. How: This asks for the row's "Edit" button.
 
 														senIteFun( curIteObj.id ); // What: Send Call. Why: The press sends this item. How: This calls senIteFun with its ID.
 
