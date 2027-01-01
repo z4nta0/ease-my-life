@@ -763,6 +763,19 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const cmtTasRef = React.useRef( false );                           // What: Commit Task Reference. Why: A rapid double-click on "Add" must not commit the same draft twice. How: This is checked and set near the top of cmtAddFun below, then cleared 500ms after it commits.
 
 
+
+	const disDraFun = () => { // What: Discard Draft Function. Why: Each way the quick-add form closes drops its draft and hides it. How: This clears draTasObj and visForBoo.
+
+
+		setDraTasObj( null ); // What: Draft Clear Call. Why: The closed form's draft is spent or discarded. How: This resets draTasObj to null.
+
+		setVisForBoo( false ); // What: Form Hide Call. Why: The form stops rendering. How: This flips visForBoo false.
+
+
+	};
+
+
+
 	React.useEffect( () => { if ( addOpeBoo && inpEleRef.current ) inpEleRef.current.focus(); }, [ addOpeBoo ] ); // What: Focus Effect. Why: Opening the quick-add form should focus its own name input immediately. How: This focuses inpEleRef's own current node whenever addOpeBoo becomes true.
 
 
@@ -780,9 +793,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 			if ( redMotFun() ) { // What: Reduced Motion Branch. Why: A user who prefers reduced motion should get an instant discard instead of an animated close. How: This clears the draft and hides the form immediately.
 
 
-				setDraTasObj( null ); // What: Draft Clear Call. Why: A forced close discards the in-progress draft. How: This resets draTasObj to null.
-
-				setVisForBoo( false ); // What: Form Hide Call. Why: With motion reduced the form hides at once. How: This flips visForBoo false.
+				disDraFun(); // What: Discard Draft Call. Why: With motion reduced the form's draft is dropped and it hides at once. How: This calls disDraFun.
 
 
 			}
@@ -796,11 +807,9 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 				cloTimRef.current = setTimeout( () => { // What: Deferred Discard Call. Why: The actual unmount must wait for the close animation to finish first. How: This schedules the draft clear, then stores the timeout ID for possible cancellation.
 
 
-					setDraTasObj( null ); // What: Draft Clear Call. Why: The closed form's draft is spent. How: This resets draTasObj to null.
+					disDraFun(); // What: Discard Draft Call. Why: The closed form's draft is spent, and the close animation has finished, so it can unmount. How: This calls disDraFun.
 
 					setAddCloBoo( false ); // What: Add Closing Flag Reset. Why: The next open must not start mid-close. How: This clears addCloBoo.
-
-					setVisForBoo( false ); // What: Form Hide Call. Why: The close animation has finished, so the form can unmount. How: This flips visForBoo false.
 
 
 				}, durMilFun( 'p01' ) ); // What: Close Animation Delay. Why: The form must finish its close fade before it unmounts. How: This waits the same p01 duration step its closing keyframes play over. // Duration Base Plus 1 ~= 209.1ms
@@ -893,12 +902,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	 *
 	*/
 
-	const endAddFun = () => { // What: End Add Function. Why: Cancelling and committing the quick-add form both end it the same way. How: This calls the four state resets below in order.
+	const endAddFun = () => { // What: End Add Function. Why: Cancelling and committing the quick-add form both end it the same way. How: This calls disDraFun, releases the slot, and resets the closing flag, in order.
 
 
-		setDraTasObj( null ); // What: Draft Clear Call. Why: The form's draft is spent or discarded. How: This resets draTasObj to null.
-
-		setVisForBoo( false ); // What: Form Hide Call. Why: The form stops rendering. How: This flips visForBoo false.
+		disDraFun(); // What: Discard Draft Call. Why: The form's draft is spent or discarded, and the form stops rendering. How: This calls disDraFun.
 
 		cloAddFun(); // What: Close Add Call. Why: The shared editor slot must be released. How: This clears actEdiStr while it is still this form's own sentinel.
 
