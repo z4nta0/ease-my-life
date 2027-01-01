@@ -44,12 +44,15 @@ import type { StaAppTyp } from '../../core/data-model.ts';     // What: State Ap
 
 // #region Constants
 
+const ACC_FLE_STR = '0 0 34%'; // What: Accent Flex String. Why: The accent color takes a 34% segment in both the custom row's inputs and the theme rows' swatches. How: This is the flex value read for that segment.
+
+
+
 const DAR_THE_ARR = [ 'night', 'moss', 'ember' ]; // What: Dark Theme Array. Why: This is the fixed set of built-in dark-based theme keys the Dark card renders one row per. How: This is passed to TheCarCom as theKeyArr for the Dark card, which maps it to one row per key.
 const LIG_THE_ARR = [ 'ink', 'sage', 'sand' ];    // What: Light Theme Array. Why: This is the fixed set of built-in light-based theme keys the Light card renders one row per. How: This is passed to TheCarCom as theKeyArr for the Light card, which maps it to one row per key.
 
 
 
-const ACC_FLE_STR = '0 0 34%'; // What: Accent Flex String. Why: The accent color takes a 34% segment in both the custom row's inputs and the theme rows' swatches. How: This is the flex value read for that segment.
 const NAR_FLE_STR = '0 0 12%'; // What: Narrow Flex String. Why: The third color takes a 12% segment in both the custom row's inputs and the theme rows' swatches. How: This is the flex value read for that segment.
 
 
