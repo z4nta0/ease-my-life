@@ -458,6 +458,18 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 	// #region Reset
 
+	const clrResFun = () => { // What: Clear Reset Function. Why: A backed-out reset and a finished one both remove the confirm pair and its leave state. How: This clears conResBoo and resLeaBoo.
+
+
+		setConResBoo( false ); // What: Confirm Close. Why: The confirm pair must unmount. How: This flips conResBoo back to false.
+
+		setResLeaBoo( false ); // What: Reset Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips resLeaBoo back to false.
+
+
+	};
+
+
+
 	const cloResFun = () => { // What: Close Reset Function. Why: Backing out of the reset confirmation (via "Cancel" or Escape) needs the same leave-then-unmount handling as every other confirm here. How: This flags focus for restoration, then either closes immediately (reduced motion) or plays the leave animation first.
 
 
@@ -468,9 +480,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 		leaCloFun( () => { // What: Leave Close Call. Why: Backing out of the reset confirmation plays its leave animation, unless reduced motion applies. How: This passes leaCloFun a finish function that closes the confirm and clears the leaving flag, and a start function that flags it leaving.
 
 
-			setConResBoo( false ); // What: Confirm Close. Why: The leave animation has finished, or reduced motion skipped it, so the confirm pair can unmount. How: This flips conResBoo back to false.
-
-			setResLeaBoo( false ); // What: Reset Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips resLeaBoo back to false.
+			clrResFun(); // What: Clear Reset Call. Why: The leave animation has finished, or reduced motion skipped it, so the confirm pair can unmount. How: This calls clrResFun.
 
 			setResRetBoo( true ); // What: Reset Returned Set. Why: The "Reset" button is about to come back. How: This flags resRetBoo true.
 
@@ -551,9 +561,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 		// #region Reset Result
 
-		setConResBoo( false ); // What: Confirm Close. Why: The confirm pair's job is done. How: This flips conResBoo back to false.
-
-		setResLeaBoo( false ); // What: Reset Leaving Clear. Why: No leave animation should linger after a real reset. How: This flips resLeaBoo back to false.
+		clrResFun(); // What: Clear Reset Call. Why: The confirm pair's job is done and no leave animation should linger. How: This calls clrResFun.
 
 		setResMesStr( 'All data reset.' ); // What: Reset Message Set. Why: The row should confirm the reset on screen. How: This writes a fixed confirmation into resMesStr.
 

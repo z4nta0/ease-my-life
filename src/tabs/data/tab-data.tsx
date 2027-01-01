@@ -722,6 +722,18 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
+	const cleIteFun = () => { // What: Clear Items Function. Why: Starting a draft and resetting one both drop its items and shut its Items section. How: This empties draIteArr and closes draIteBoo.
+
+
+		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft holds no items. How: This resets draIteArr to an empty array.
+
+		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: The Items section starts closed. How: This resets draIteBoo to false.
+
+
+	};
+
+
+
 	// #region staNewFun
 
 	/**
@@ -774,9 +786,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		});
 
-		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: A brand-new draft starts with no items. How: This resets draIteArr to an empty array.
-
-		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A brand-new draft always starts with its own Items section closed. How: This resets draIteBoo to false.
+		cleIteFun(); // What: Clear Items Call. Why: A brand-new draft starts with no items and a closed Items section. How: This calls cleIteFun.
 
 
 	};
@@ -814,9 +824,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		setNewPicObj( null ); // What: New Picker Clear Call. Why: The draft card must disappear once it is cancelled or saved. How: This resets newPicObj to null.
 
-		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft's items are dropped or now live in the store. How: This resets draIteArr to an empty array.
-
-		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A future new draft should start fresh, not carry over this one's Items-open state. How: This resets draIteBoo to false.
+		cleIteFun(); // What: Clear Items Call. Why: The draft's items are dropped or now live in the store, and a future draft starts closed. How: This calls cleIteFun.
 
 
 	};

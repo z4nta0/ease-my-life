@@ -537,7 +537,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const penEdiRef = React.useRef< string | null >( null );                           // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target ID to reopen once whatever's currently closing finishes.
 	const cmtIteArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Item Array. Why: The count, the "Create Picker" button, and the pool list must not react early to a row still being edited, so its own "Save" hasn't landed yet. How: This lists every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
 	const cmtCouNum = cmtIteArr.length;                                                // What: Committed Count Number. Why: The count and the "Create Picker" button must not react early to a row still being edited. How: This counts cmtIteArr.
-	const enoIteBoo = cmtCouNum >= 2;                                                  // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
+	const enoIteBoo = cmtCouNum >= PIC_NAM_OBJ.MIN_ITE_NUM;                            // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
 
 
 

@@ -28,12 +28,49 @@ import type { TasRcdTyp } from '../core/data-model.ts'; // What: Task Record Typ
  * stale pending mutation.
  *
  * Sections:
+ *  - Helpers
  *  - Hooks
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Helpers
+
+// #region draMatFun
+
+/**
+ * draMatFun = Draft Match Function
+ *
+ * @summary
+ * Returns the draft when it belongs to the record with the given ID, and null
+ * otherwise, so a row shows its draft only while that draft is its own.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param draRcdObj - Draft Record Object: The current draft, or null when no
+ *                    record is open.
+ * @param rcdIdeStr - Record Identifier String: The ID of the record being
+ *                    shown.
+ *
+ * @returns The draft, or null when there is none or it belongs to another
+ *          record.
+ *
+ * @example
+ * ```ts
+ * draMatFun(draIteObj, 'itm_1') // => draIteObj or null
+ * ```
+ *
+*/
+
+function draMatFun< T extends { id : string } > ( draRcdObj : T | null, rcdIdeStr : string | null | undefined ) : T | null { return draRcdObj && draRcdObj.id === rcdIdeStr ? draRcdObj : null; } // What: Draft Match Function. Why: Several editors choose between a draft and the real record by whose draft it is. How: This returns draRcdObj only when its ID is rcdIdeStr.
+
+// #endregion draMatFun
+
+// #endregion Helpers
 
 
 
@@ -358,7 +395,7 @@ function useTasDraFun ( tarActObj : Pick< ActStoTyp, 'renTasFun' | 'updTasFun' >
 
 // #region Exports
 
-export { useIteDraFun, useTasDraFun }; // What: Named Exports. Why: An item editor and a reminder editor can each edit through a draft like this. How: This exports both hooks by name.
+export { draMatFun, useIteDraFun, useTasDraFun }; // What: Named Exports. Why: An item editor and a reminder editor can each edit through a draft like this. How: This exports both hooks by name.
 
 // #endregion Exports
 

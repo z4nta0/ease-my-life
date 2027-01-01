@@ -18,6 +18,7 @@ import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cad
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: A group's Day Log panel and an entry's inline editor both need an animated expand/collapse wrapper. How: This wraps GroLogCom and EntEdiCom, gated on whichever key/eid currently owns the open state.
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';          // What: Conditionals Namespace Object. Why: Day-off suppression during genLisFun needs the shared conditional-evaluation logic. How: This is called via CON_NAM_OBJ.supGatFun against each picker's own resolved conditional.
 import { createPortal } from 'react-dom';                           // What: Create Portal. Why: The completion celebration's confetti/sparkle overlay must escape the tabFadDiv wrapper's own containing block. How: This portals the celebration overlay straight onto document.body.
+import { draMatFun    } from '../../ui/record-draft.ts';            // What: Draft Match Function. Why: A row shows its draft only while that draft is its own. How: This is called with the draft and the row's record ID.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: Several onboarding-adjacent features (such as hiding the tour coach during a drag) need to publish onto the shared tour event bus. How: This is written to directly (never read here) via its own .set method.
 import { EntCarCom    } from './entry-card.tsx';                    // What: Entry Card Component. Why: Every Today entry renders as one card row. How: This is rendered once per entry inside its group.
@@ -5174,7 +5175,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 														<EntCarCom
 															actStoObj={ actStoObj }
 															cheExiBoo={ cheExiBoo }
-															draNamStr={ draIteObj && draIteObj.id === entRcdObj.itemId ? draIteObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this card's own item.
+															draNamStr={ draMatFun( draIteObj, entRcdObj.itemId )?.name } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this card's own item.
 															ediCalRef={ trgMapObj.setFun( ediKeyFun( entRcdObj.eid ) ) } // What: Edit Callback Reference. Why: The row's inline editor hands focus back to this button when it closes. How: This files the card's "Edit" button under this entry's key in the trigger map.
 															ediModBoo={ ediModBoo }
 															entRcdObj={ entRcdObj }
@@ -5219,7 +5220,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 																	<EntEdiCom
 																		iteCouNum={ staAppObj.items.filter( ( pooIteObj ) => pooIteObj.pickerId === picRcdObj.id ).length }
-																		iteDatObj={ draIteObj && draIteObj.id === curIteObj.id ? draIteObj : curIteObj } // What: Item Data Object. Why: The open editor shows its draft, while one still collapsing after a close shows the real item, its edits discarded. How: This picks the draft only when it belongs to this row's own item.
+																		iteDatObj={ draMatFun( draIteObj, curIteObj.id ) ?? curIteObj } // What: Item Data Object. Why: The open editor shows its draft, while one still collapsing after a close shows the real item, its edits discarded. How: This picks the draft only when it belongs to this row's own item.
 																		picDatObj={ picRcdObj }
 																		picIteArr={ staAppObj.items }
 

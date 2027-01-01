@@ -440,6 +440,43 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
+	// #region shoPicFun
+
+	/**
+	 * shoPicFun = Show Picker Function
+	 *
+	 * @summary
+	 * Closes the create form, if it is open, and makes the given picker the
+	 * one the tab shows.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param picIdeStr - Picker Identifier String: The ID of the picker to
+	 *                    show, or undefined when none exists.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * shoPicFun('pkr_1') // => void
+	 * ```
+	 *
+	*/
+
+	const shoPicFun = ( picIdeStr : string | undefined ) => { // What: Show Picker Function. Why: Choosing a filter, choosing a picker, and creating one all show a picker with the create form closed. How: This resets creOpeBoo and writes actPicStr.
+
+
+		setCreOpeBoo( false ); // What: Create Close Call. Why: Showing a picker closes the create form. How: This resets creOpeBoo to false.
+
+		setActPicStr( picIdeStr ); // What: Active Picker Set Call. Why: The given picker becomes the shown one. How: This writes picIdeStr into actPicStr.
+
+
+	};
+
+	// #endregion shoPicFun
+
+
+
 	// #region cleFilFun
 
 	/**
@@ -469,9 +506,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 		setFilFun( 'all' ); // What: Filter Reset Call. Why: The "All" pill clears its rail's filter. How: This writes 'all' into the given filter.
 
-		setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
-
-		setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's ID.
+		shoPicFun( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: Choosing a filter closes the create form and the Show row should land on a real picker. How: This passes the first visible picker's ID.
 
 
 	};
@@ -726,9 +761,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 									onClick={ () => { // What: On Click. Why: Tapping a picker's tab shows that picker. How: This closes the create form and selects the picker.
 
 
-										setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
-
-										setActPicStr( curPicObj.id ); // What: Active Picker Set Call. Why: This tab's picker becomes the shown one. How: This writes curPicObj.id into actPicStr.
+										shoPicFun( curPicObj.id ); // What: Show Picker Call. Why: Choosing a picker closes the create form and shows that picker. How: This passes curPicObj.id to shoPicFun.
 
 
 									} }
@@ -807,9 +840,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 								const finAniFun = () => { // What: Finish Animation Function. Why: scrFinFun runs the same final state change after its scroll glide or at once, so the change is written once. How: This closes the form and selects the freshly-created picker.
 
 
-									setCreOpeBoo( false ); // What: Create Close Call. Why: A successful create closes the form. How: This resets creOpeBoo to false.
-
-									setActPicStr( newPicStr ); // What: Active Picker Set Call. Why: The newly created picker becomes the shown one. How: This writes newPicStr into actPicStr.
+									shoPicFun( newPicStr ); // What: Show Picker Call. Why: A successful create closes the form and shows the new picker. How: This passes newPicStr to shoPicFun.
 
 
 									creFocRef.current = true; // What: Created Flag Set. Why: The focus effect should move focus only after a create. How: This sets the flag the effect reads when the form closes.

@@ -90,15 +90,25 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 	const reqFocFun = useFocHanFun();                                   // What: Request Focus Function. Why: A closing footer row must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
 
 
+	const cloConFun = () => { // What: Close Confirm Function. Why: Escape and the confirm's own "Cancel" back out of the delete prompt the same way. How: This asks for focus on delButRef, then closes the confirm.
+
+
+		reqFocFun( delButRef ); // What: Delete Button Focus Request. Why: The confirm pair is about to unmount, taking the focused control with it. How: This names the "Delete" button as where focus goes.
+
+		setConOpeBoo( false ); // What: Confirm Close Call. Why: Backing out dismisses the confirm. How: This sets the confirm's open flag to false.
+
+
+	};
+
+
+
 	useEscCanFun( true, () => { // What: Use Escape Cancel Function. Why: Escape should cancel the edit, except while the delete confirm is up, where it should just back out of the confirm instead. How: This closes the confirm prompt when open, otherwise calls onCanTasFun.
 
 
 		if ( conOpeBoo ) { // What: Close Confirm Branch. Why: While the delete confirm prompt is up, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conOpeBoo false.
 
 
-			reqFocFun( delButRef ); // What: Delete Button Focus Request. Why: The confirm pair is about to unmount, taking the focused control with it. How: This names the "Delete" button as where focus goes once the pair closes.
-
-			setConOpeBoo( false ); // What: Confirm Close Call. Why: Escape should back out of the prompt and show the plain footer again. How: This sets conOpeBoo false.
+			cloConFun(); // What: Close Confirm Call. Why: Escape should back out of the prompt and show the plain footer again. How: This calls cloConFun.
 
 
 		}
@@ -137,15 +147,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 
 						kinValStr='ghost'
 						sizValStr='sm'
 
-						onClick={ () => { // What: On Click. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
-
-
-							reqFocFun( delButRef ); // What: Focus Request Call. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef.
-
-							setConOpeBoo( false ); // What: Confirm Close Call. Why: Backing out dismisses the confirm. How: This sets the confirm's open flag to false.
-
-
-						} }
+						onClick={ cloConFun }
 					>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the delete confirm without changing anything. How: This closes conOpeBoo, returning to the plain footer. */ }
 
 

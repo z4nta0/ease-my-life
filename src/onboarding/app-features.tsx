@@ -16,6 +16,7 @@ import { GuiTouCom    } from './tour-runner.tsx';    // What: Guided Tour Compon
 import { IcoSvgCom    } from '../ui/icon.tsx';       // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph matching the current feature's own page. How: This is rendered inside the intro modal's icon prop below.
 import { IntModCom    } from './intro-modal.tsx';    // What: Intro Modal Component. Why: Each App Feature tutorial opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this feature's own icon/title/paragraphs/pills.
 import { iteKeyFun    } from '../state/store.ts';    // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
+import { PIC_NAM_OBJ  } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: The smallest pool size is a shared value. How: This is read for MIN_ITE_NUM.
 import { useTouPhaFun } from './tour-phase.ts';      // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
 
@@ -321,7 +322,7 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
 
 
 	const iteAllArr = staAppObj.items || []; // What: Item All Array. Why: The eligibility check below needs every real item to count how many belong to each picker. How: This reads staAppObj.items, falling back to an empty array.
-	const eliPicBoo = ( staAppObj.pickers || [] ).some( ( curPicObj ) => !curPicObj.hidden && iteAllArr.filter( ( curIteObj ) => curIteObj.pickerId === curPicObj.id ).length >= 2 ); // What: Eligible Picker Boolean. Why: The manual-pick tour needs at least one real, non-hidden picker with 2+ items to run against. How: This checks whether any non-hidden picker has 2 or more of its own items among iteAllArr.
+	const eliPicBoo = ( staAppObj.pickers || [] ).some( ( curPicObj ) => !curPicObj.hidden && iteAllArr.filter( ( curIteObj ) => curIteObj.pickerId === curPicObj.id ).length >= PIC_NAM_OBJ.MIN_ITE_NUM ); // What: Eligible Picker Boolean. Why: The manual-pick tour needs at least one real, non-hidden picker with 2+ items to run against. How: This checks whether any non-hidden picker has 2 or more of its own items among iteAllArr.
 
 
 

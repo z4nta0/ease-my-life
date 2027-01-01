@@ -78,6 +78,10 @@ const EAS_TOL_NUM = 0.5; // What: Ease Tolerance Number. Why: A threshold/N char
 
 
 
+const MIN_ITE_NUM = 2; // What: Minimum Item Number. Why: A picker needs at least 2 items for a pick to be a real choice, and every reader must agree. How: Creating, saving, and deleting items check the pool against this.
+
+
+
 const OTH_GRO_STR = 'Other'; // What: Other Group String. Why: A picker with no group files under one catch-all group, and that name is kept in one place. How: This is the group name read wherever a picker's own group is missing.
 
 
@@ -1805,6 +1809,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	isaProFun   : isaProFun,   // What: Is-A Probability Function. Why: Callers need to know whether a mode is random or weighted. How: This exports isaProFun under its own matching name.
 	isaWeiFun   : isaWeiFun,   // What: Is-A Weight Function. Why: Callers need to know whether a mode uses user-set weights. How: This exports isaWeiFun under its own matching name.
 	iteEasFun   : iteEasFun,   // What: Item Ease Function. Why: This gives an item's own resolved ease band. How: This exports iteEasFun under its own matching name.
+	MIN_ITE_NUM : MIN_ITE_NUM, // What: Minimum Item Number. Why: The pool's smallest size is shared outside this file. How: This exports MIN_ITE_NUM under its own matching name.
 	modEliFun   : modEliFun,   // What: Mode Eligible Function. Why: This gives a pool item's own mode-specific eligibility. How: This exports modEliFun under its own matching name.
 	OTH_GRO_STR : OTH_GRO_STR, // What: Other Group String. Why: The catch-all group name is shared outside this file. How: This exports OTH_GRO_STR under its own matching name.
 	PIC_EAS_OBJ : PIC_EAS_OBJ, // What: Picker Ease Object. Why: A new picker's default drift band is shared outside this file. How: This exports PIC_EAS_OBJ under its own matching name.

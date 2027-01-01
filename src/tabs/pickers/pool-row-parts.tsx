@@ -6,12 +6,14 @@
 import React from 'react'; // What: React. Why: The slot remembers that an editor has held it, and a row that its delete control has swapped. How: This is called for useState.
 
 
-import { annStaFun } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes, and a deleted item's row goes away, so each result must be announced to screen reader users. How: This is called once the item saves or its delete is confirmed.
-import { ButBasCom } from '../../ui/button.tsx';       // What: Button Base Component. Why: The delete confirm's "Cancel" and "Delete" actions are buttons. How: This renders each with its own kind and size.
-import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the candidates in order and takes the first mounted, enabled one.
-import { IcoSvgCom } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The edit and delete actions each carry a glyph. How: This renders the pencil and the trash.
-import { InfTipCom } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A row's "Delete" must explain why it is unavailable once the pool is at its floor. How: This wraps the trash glyph with the explanatory tooltip.
-import { IteCarCom } from './item-card.tsx';           // What: Item Card Component. Why: The slot below a pool renders an open item's editor through the item card. How: This renders the existing item's editor with its focus handoff and closing animation.
+import { annStaFun   } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved item's editor closes, and a deleted item's row goes away, so each result must be announced to screen reader users. How: This is called once the item saves or its delete is confirmed.
+import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Component. Why: The delete confirm's "Cancel" and "Delete" actions are buttons. How: This renders each with its own kind and size.
+import { draMatFun   } from '../../ui/record-draft.ts';  // What: Draft Match Function. Why: A row shows its draft only while that draft is its own. How: This is called with the draft and the row's record ID.
+import { firTarFun   } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the candidates in order and takes the first mounted, enabled one.
+import { IcoSvgCom   } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The edit and delete actions each carry a glyph. How: This renders the pencil and the trash.
+import { InfTipCom   } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A row's "Delete" must explain why it is unavailable once the pool is at its floor. How: This wraps the trash glyph with the explanatory tooltip.
+import { IteCarCom   } from './item-card.tsx';           // What: Item Card Component. Why: The slot below a pool renders an open item's editor through the item card. How: This renders the existing item's editor with its focus handoff and closing animation.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: The smallest pool size is a shared value. How: This is read for MIN_ITE_NUM.
 
 
 import type { IteRcdTyp    } from '../../core/data-model.ts';  // What: Item Record Type. Why: The components read a pool item's ID and name. How: This types the item props.
@@ -153,7 +155,7 @@ type EdcProTyp = { claModObj : Record< string, string >, curIteObj : Pick< IteRc
 function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, reqFocFun, setConDelStr, trgMapObj } : EdcProTyp ) : React.JSX.Element {
 
 
-	const isaBloBoo = iteCouNum <= 2; // What: Is-A Blocked Boolean. Why: A picker must always keep at least 2 items. How: This checks the pool is at that floor.
+	const isaBloBoo = iteCouNum <= PIC_NAM_OBJ.MIN_ITE_NUM; // What: Is-A Blocked Boolean. Why: A picker must always keep at least 2 items. How: This checks the pool is at that floor.
 
 	const [ iniBloBoo ]               = React.useState( isaBloBoo ); // What: Initial Blocked Boolean. Why: The control the row first showed takes no fade. How: This keeps isaBloBoo's value from the row's first render.
 	const [ hasSwaBoo, setHasSwaBoo ] = React.useState( false );     // What: Has Swapped Boolean And Setter. Why: Once the control has swapped, each one that takes over should ease in, the first kind included. How: This starts false.
@@ -357,23 +359,33 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 
 
 
+		const begCloFun = () => { // What: Begin Close Function. Why: "Cancel" and "Save" both hand focus back to the item's "Edit" button and start the editor's close. How: This asks for focus, then flips ediCloBoo.
+
+
+			reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
+
+			setEdiCloBoo( true ); // What: Start Closing Call. Why: The editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+
+
+		};
+
+
+
 		return (
 
 
 			<IteCarCom
 				ediKeyStr={ ediLivObj.id }
 				iteCloBoo={ ediCloBoo }
-				iteDatObj={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj : ediLivObj } // What: Item Data Object. Why: The open editor shows its draft, while a closing one shows the real item. How: This picks the draft only when it belongs to this item.
-				namValStr={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj.name : ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until "Save", while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
+				iteDatObj={ draMatFun( draIteObj, ediLivObj.id ) ?? ediLivObj } // What: Item Data Object. Why: The open editor shows its draft, while a closing one shows the real item. How: This picks the draft only when it belongs to this item.
+				namValStr={ draMatFun( draIteObj, ediLivObj.id )?.name ?? ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until "Save", while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 				picDatObj={ picDatObj }
 				picIteArr={ picIteArr }
 
 				onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft, and the editor's focused button goes with it. How: This asks for focus on the item's own "Edit" button, then starts the editor's closing animation.
 
 
-					reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
-
-					setEdiCloBoo( true ); // What: Start Closing Call. Why: A cancelled editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+					begCloFun(); // What: Begin Close Call. Why: A cancelled editor has nothing left to show, and focus would fall to the page once it unmounts. How: This calls begCloFun.
 
 
 				} }
@@ -395,9 +407,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 
 					cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
 
-					reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
-
-					setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+					begCloFun(); // What: Begin Close Call. Why: A saved editor has nothing left to show, and focus would fall to the page once it unmounts. How: This calls begCloFun.
 
 					annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 
@@ -541,7 +551,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 
 
 						const nexIdeStr = pooIteArr[ pooIteArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
-						const nexDelBoo = pooIteArr.length - 1 > 2;                                                                   // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
+						const nexDelBoo = pooIteArr.length - 1 > PIC_NAM_OBJ.MIN_ITE_NUM;                                             // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
 
 
 						reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.

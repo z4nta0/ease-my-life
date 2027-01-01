@@ -959,6 +959,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 	const vieWidNum = window.innerWidth;           // What: Viewport Width Number. Why: The SVG mask below needs the current viewport width to fully cover the screen. How: This reads window.innerWidth once per render.
 	const vieHeiNum = window.innerHeight;          // What: Viewport Height Number. Why: The SVG mask below needs the current viewport height to fully cover the screen. How: This reads window.innerHeight once per render.
+	const togHeiNum = togRecObj ? togRecObj.height + defPadFun() * 2 : 0; // What: Toggle Height Number. Why: The toggle cutout's padded height sets its height and both corner radii. How: This pads togRecObj's own height on both sides, or is 0 while there is no toggle rect.
 	const recEntArr = Object.entries( recMapObj ); // What: Rect Entries Array. Why: Both the mask cutouts and the rendered highlight spots below need to walk every current [id, rect] pair. How: This converts recMapObj into a plain array via Object.entries.
 
 	// #endregion Derived Render Values
@@ -1035,9 +1036,9 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 						<rect
 							fill='#000'
-							height={ togRecObj.height + defPadFun() * 2 }
-							rx={ ( togRecObj.height + defPadFun() * 2 ) / 2 }
-							ry={ ( togRecObj.height + defPadFun() * 2 ) / 2 }
+							height={ togHeiNum }
+							rx={ togHeiNum / 2 }
+							ry={ togHeiNum / 2 }
 							width={ togRecObj.width + defPadFun() * 2 }
 							x={ togRecObj.left - defPadFun() }
 							y={ togRecObj.top - defPadFun() }

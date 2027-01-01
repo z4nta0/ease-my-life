@@ -83,6 +83,7 @@ const REM_PRE_STR = 'reminder:'; // What: Reminder Prefix String. Why: A saved r
 
 // #region Helpers
 
+const isaSloFun = ( sloStr : string | null | undefined ) : sloStr is string => typeof sloStr === 'string' && sloStr.startsWith( REM_PRE_STR ); // What: Is-A Slot Function. Why: A saved reminder's editor slot must be told apart from the other editors' slots. How: This is true for a string that starts with REM_PRE_STR.
 const remSloFun = ( tasIdeStr : string ) => REM_PRE_STR + tasIdeStr; // What: Reminder Slot Function. Why: Each saved reminder's editor claims the shared slot under its own key. How: This joins the prefix and the reminder's ID.
 
 // #endregion Helpers
@@ -554,7 +555,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	const addOpeBoo = actEdiStr === ADD_REM_STR; // What: Add Open Boolean. Why: This decides whether the quick-add form's own actEdiStr slot is currently claimed. How: This compares actEdiStr against ADD_REM_STR.
 
-	const opeTasStr = ( typeof actEdiStr === 'string' && actEdiStr.startsWith( REM_PRE_STR ) ) // What: Open Task String. Why: This is the ID of whichever saved reminder's own inline editor is currently open, distinct from the quick-add form. How: This strips the 'reminder:' prefix off actEdiStr when it has one, otherwise null.
+	const opeTasStr = isaSloFun( actEdiStr ) // What: Open Task String. Why: This is the ID of whichever saved reminder's own inline editor is currently open, distinct from the quick-add form. How: This strips the 'reminder:' prefix off actEdiStr when it has one, otherwise null.
 		? actEdiStr.slice( REM_PRE_STR.length ) // What: Prefixed ID Branch. Why: A saved reminder's editor slot is 'reminder:' plus its ID. How: This strips the prefix to leave the ID.
 		: null;                                 // What: No Open Task Branch. Why: Any other slot value means no saved reminder's editor is open. How: This is null.
 
@@ -1363,7 +1364,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 								setSkiIdeStr( ( curSkiStr ) => curSkiStr === curTasObj.id ? null : curTasObj.id ); // What: Skip Confirm Toggle Call. Why: This is the actual open/close toggle for this card's own skip confirm prompt. How: This flips skiIdeStr between null and curTasObj's own ID.
 
-								setActEdiStr( ( curEdiStr ) => ( typeof curEdiStr === 'string' && curEdiStr.startsWith( REM_PRE_STR ) ) ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Opening the skip confirm should close any open inline schedule editor, but must not clobber some unrelated other editor. How: This clears actEdiStr only while it's currently any 'reminder:' editor sentinel.
+								setActEdiStr( ( curEdiStr ) => isaSloFun( curEdiStr ) ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Opening the skip confirm should close any open inline schedule editor, but must not clobber some unrelated other editor. How: This clears actEdiStr only while it's currently any 'reminder:' editor sentinel.
 
 
 							} }

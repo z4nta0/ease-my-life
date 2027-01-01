@@ -16,6 +16,7 @@ import { cloOpeFun   } from './row-close.ts';            // What: Close Open Fun
 import { ColDisCom   } from '../../ui/collapse.tsx';     // What: Collapse Disclosure Component. Why: The card, its Controls and Items disclosures, and each item row share the same collapse-height animation. How: This wraps each of those bodies, deferring its mount until it opens.
 import { conKeyFun   } from '../../state/store.ts';      // What: Controls Key Function. Why: The Controls disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Controls key.
 import { DEF_SOR_STR } from './list-sorting.ts';         // What: Default Sort String. Why: A list with no saved sort choice starts in name order. How: This is the sort key every Data tab list falls back to.
+import { draMatFun   } from '../../ui/record-draft.ts';  // What: Draft Match Function. Why: A row shows its draft only while that draft is its own. How: This is called with the draft and the row's record ID.
 import { EntEdiCom   } from '../../ui/entry-editor.tsx'; // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { finRowFun   } from './row-close.ts';            // What: Finish Row Function. Why: A row's close work runs the same steps in every list. How: This is called with the work to run once the row has collapsed.
 import { freEdiFun   } from './list-sorting.ts';         // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per card, given the sorted items and the shared frozen index.
@@ -712,7 +713,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 											focInpRef={ focInpRef }
 											inpMaxNum={ 60 }
 											inpPlaStr='Vacuum'
-											inpValStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
+											inpValStr={ draMatFun( draIteObj, iteCurObj.id )?.name ?? iteCurObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 											isaEdiBoo={ iteOpeBoo }
 											rowButRef={ trgMapObj.setFun( iteCurObj.id ) } // What: Row Button Reference. Why: A closing item row hands focus back to its button. How: This files the row's button under the item's ID in the trigger map.
 											rowNamStr={ iteCurObj.name }
@@ -757,7 +758,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 												<IteEdiCom
 													isaNewBoo={ newIteRef.current === iteCurObj.id }
 													iteCouNum={ picIteArr.length }
-													iteDatObj={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj : iteCurObj } // What: Item Data Object. Why: The open row's editor shows its draft, while one still collapsing after a close shows the item itself. How: This picks the draft only when it belongs to this row's own item.
+													iteDatObj={ draMatFun( draIteObj, iteCurObj.id ) ?? iteCurObj } // What: Item Data Object. Why: The open row's editor shows its draft, while one still collapsing after a close shows the item itself. How: This picks the draft only when it belongs to this row's own item.
 													picDatObj={ picCurObj }
 													picIteArr={ picIteArr }
 
