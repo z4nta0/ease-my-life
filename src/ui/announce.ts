@@ -207,8 +207,6 @@ function annAftFun () : void { // What: Announce After Function. Why: The reset 
 
 
 
-// #region Reset Note Read
-
 try { // What: Reset Note Read Try. Why: A launch right after a reset owes one announcement, and session storage may refuse a read. How: This reads the flag, removes it so it fires once, and announces it.
 
 
@@ -226,8 +224,6 @@ try { // What: Reset Note Read Try. Why: A launch right after a reset owes one a
 }
 
 catch {} // What: Reset Note Read Guard. Why: A refusing session storage must not stop the app from starting. How: This silently ignores the error.
-
-// #endregion Reset Note Read
 
 // #endregion Module Init
 

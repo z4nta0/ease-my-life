@@ -262,7 +262,6 @@ function ConSupCom () : React.JSX.Element {
 	const [ isaSenBoo, setIsaSenBoo ] = React.useState( false ); // What: Is-A Sending Boolean And Setter. Why: A second "Send" press must not fire a second overlapping request while one is already in flight. How: This gates senForFun's own guard and disables the "Send" button while true.
 
 	const broNamStr = React.useMemo( () => detBroFun(), [] );           // What: Browser Name String. Why: The diagnostic fields need the detected browser, computed once rather than on every render. How: This memoizes detBroFun's own return value with an empty dependency array.
-	const appVerStr = APP_VER_STR == null ? '1.0' : APP_VER_STR;        // What: App Version String. Why: The diagnostic fields still need a sane version to show even on a build where the define is missing. How: This falls back to '1.0' when APP_VER_STR is null.
 	const forCarRef = React.useRef< HTMLDivElement | null >( null );    // What: Form Card Reference. Why: opeForFun needs a handle on the rendered form to scroll it into view. How: This is attached to the supForDiv div's own ref prop below.
 	const conSupRef = React.useRef< HTMLButtonElement | null >( null ); // What: Contact Support Reference. Why: A sent form collapses with focus on its "Send" button, so focus needs somewhere to land. How: This is attached to the "Contact Support" button, which a successful send focuses.
 	const refSenRef = React.useRef( false );                            // What: Refocus Send Reference. Why: A failed send ends with the "Send" button still disabled, so it can't take focus until it re-enables. How: The failure sets this, and the Send Refocus effect reads it once sending ends.
@@ -487,7 +486,7 @@ function ConSupCom () : React.JSX.Element {
 			'form-name' : FOR_NAM_STR,      // What: Form Name. Why: Netlify matches the POST to its own detected form by this field. How: This posts FOR_NAM_STR.
 			message     : draMesStr.trim(), // What: Message. Why: This is the body of the support request. How: This posts the trimmed message draft.
 			subject     : draSubStr.trim(), // What: Subject. Why: This is the subject line of the support request. How: This posts the trimmed subject draft.
-			version     : appVerStr         // What: Version. Why: Bug reports need the app version they were sent from. How: This posts appVerStr.
+			version     : APP_VER_STR       // What: Version. Why: Bug reports need the app version they were sent from. How: This posts APP_VER_STR.
 
 
 		}).toString(); // What: Body Encoding Call. Why: fetch needs the form fields as one encoded string. How: This serializes the URLSearchParams to a form-encoded body.
@@ -700,8 +699,8 @@ function ConSupCom () : React.JSX.Element {
 
 							<DiaFieCom
 								labTexStr='App version'
-								valTexStr={ appVerStr }
-							/>{ /* What: Diagnostic Field Component. Why: The app version needs its own labeled diagnostic row. How: This renders the fixed label "App version" and appVerStr. */ }
+								valTexStr={ APP_VER_STR }
+							/>{ /* What: Diagnostic Field Component. Why: The app version needs its own labeled diagnostic row. How: This renders the fixed label "App version" and APP_VER_STR. */ }
 
 
 

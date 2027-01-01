@@ -26,7 +26,7 @@
  * @summary
  * Injected from package.json's own `version` field at build time by
  * vite.config.ts (see __APP_VERSION__), so package.json stays the one source
- * of the version. The typeof guard makes this null, rather than a
+ * of the version. The typeof guard makes this '1.0', rather than a
  * ReferenceError, if the define is ever missing, such as running a file
  * outside the real Vite build.
  *
@@ -34,7 +34,7 @@
  *
 */
 
-const APP_VER_STR = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : null; // What: App Version String. Why: The build version has to come from package.json rather than a hand-maintained copy. How: This reads the build-time __APP_VERSION__ define, falling back to null when it is missing.
+const APP_VER_STR = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '1.0'; // What: App Version String. Why: The build version has to come from package.json rather than a hand-maintained copy. How: This reads the build-time __APP_VERSION__ define, falling back to '1.0' when it is missing.
 
 
 
