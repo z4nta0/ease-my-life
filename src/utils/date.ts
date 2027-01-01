@@ -330,34 +330,6 @@ const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear
 
 
 
-// #region monDatFun
-
-/**
- * monDatFun = Month Date Function
- *
- * @summary
- * The US English short month and day, for dates that need no weekday or
- * year.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param datValObj - Date Value Object: The day to format.
- *
- * @returns The formatted date.
- *
- * @example
- * ```ts
- * monDatFun(new Date(2026, 4, 13)) // => 'May 13'
- * ```
- *
-*/
-
-const monDatFun = ( datValObj : Date ) : string => datValObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Month Date Function. Why: Several views show a date as its short month and day. How: This formats datValObj through the locale API.
-
-// #endregion monDatFun
-
-
-
 // #region dayAgoFun
 
 /**
@@ -398,6 +370,34 @@ const dayAgoFun = ( dayAgoNum : number ) : Date => { // What: Day Ago Function. 
 };
 
 // #endregion dayAgoFun
+
+
+
+// #region monDatFun
+
+/**
+ * monDatFun = Month Date Function
+ *
+ * @summary
+ * The US English short month and day, for dates that need no weekday or
+ * year.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param datValObj - Date Value Object: The day to format.
+ *
+ * @returns The formatted date.
+ *
+ * @example
+ * ```ts
+ * monDatFun(new Date(2026, 4, 13)) // => 'May 13'
+ * ```
+ *
+*/
+
+const monDatFun = ( datValObj : Date ) : string => datValObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Month Date Function. Why: Several views show a date as its short month and day. How: This formats datValObj through the locale API.
+
+// #endregion monDatFun
 
 
 
@@ -580,71 +580,6 @@ const parDatFun = ( isoDatStr? : string | null ) : Date => isoDatStr ? new Date(
 
 
 
-// #region shoDatFun
-
-/**
- * shoDatFun = Short Date Function
- *
- * @summary
- * Formats a Date as a compact English weekday, month, and day.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param datValObj - Date Value Object: The date to format.
- *
- * @returns The formatted date, e.g. 'Sun, Sep 27'.
- *
- * @example
- * ```ts
- * shoDatFun(datValObj) // => 'Sun, Sep 27'
- * ```
- *
-*/
-
-const shoDatFun = ( datValObj : Date ) : string => datValObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Short Date Function. Why: Several views show a date in this one compact form. How: This formats datValObj with fixed English options.
-
-// #endregion shoDatFun
-
-
-
-// #region forDatFun
-
-/**
- * forDatFun = Format Date Function
- *
- * @summary
- * Formats a date the compact way: short weekday, short month, day. With no
- * argument it formats right now.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param isoDatStr - ISO Date String: The date to format, or omitted for now.
- *
- * @returns The formatted date, e.g. 'Sun, Sep 27'.
- *
- * @example
- * ```ts
- * forDatFun('2026-09-27') // => 'Sun, Sep 27'
- * ```
- *
-*/
-
-const forDatFun = ( isoDatStr? : string ) : string => { // What: Format Date Function. Why: A compact date needs one short weekday/month/day format. How: This builds a Date from isoDatStr (or now, when omitted) and formats it via toLocaleDateString.
-
-
-	const parDatObj = parDatFun( isoDatStr ); // What: Parsed Date Object. Why: The argument may be an ISO string or omitted for "right now". How: This calls parDatFun, which builds a Date from isoDatStr when given, otherwise the current moment.
-
-
-
-	return shoDatFun( parDatObj ); // What: Short Date Return. Why: The caller needs the actual formatted string, not the Date object itself. How: This formats parDatObj as e.g. "Wed, May 13" via the locale API.
-
-
-};
-
-// #endregion forDatFun
-
-
-
 // #region forLonFun
 
 /**
@@ -720,6 +655,71 @@ const forTimFun = ( isoDatStr? : string | null ) : string => { // What: Format T
 };
 
 // #endregion forTimFun
+
+
+
+// #region shoDatFun
+
+/**
+ * shoDatFun = Short Date Function
+ *
+ * @summary
+ * Formats a Date as a compact English weekday, month, and day.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param datValObj - Date Value Object: The date to format.
+ *
+ * @returns The formatted date, e.g. 'Sun, Sep 27'.
+ *
+ * @example
+ * ```ts
+ * shoDatFun(datValObj) // => 'Sun, Sep 27'
+ * ```
+ *
+*/
+
+const shoDatFun = ( datValObj : Date ) : string => datValObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Short Date Function. Why: Several views show a date in this one compact form. How: This formats datValObj with fixed English options.
+
+// #endregion shoDatFun
+
+
+
+// #region forDatFun
+
+/**
+ * forDatFun = Format Date Function
+ *
+ * @summary
+ * Formats a date the compact way: short weekday, short month, day. With no
+ * argument it formats right now.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param isoDatStr - ISO Date String: The date to format, or omitted for now.
+ *
+ * @returns The formatted date, e.g. 'Sun, Sep 27'.
+ *
+ * @example
+ * ```ts
+ * forDatFun('2026-09-27') // => 'Sun, Sep 27'
+ * ```
+ *
+*/
+
+const forDatFun = ( isoDatStr? : string ) : string => { // What: Format Date Function. Why: A compact date needs one short weekday/month/day format. How: This builds a Date from isoDatStr (or now, when omitted) and formats it via toLocaleDateString.
+
+
+	const parDatObj = parDatFun( isoDatStr ); // What: Parsed Date Object. Why: The argument may be an ISO string or omitted for "right now". How: This calls parDatFun, which builds a Date from isoDatStr when given, otherwise the current moment.
+
+
+
+	return shoDatFun( parDatObj ); // What: Short Date Return. Why: The caller needs the actual formatted string, not the Date object itself. How: This formats parDatObj as e.g. "Wed, May 13" via the locale API.
+
+
+};
+
+// #endregion forDatFun
 
 
 
