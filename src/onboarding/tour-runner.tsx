@@ -14,6 +14,7 @@ import { finTarFun    } from '../ui/target-rects.ts';  // What: Find Targets Fun
 import { firTarFun    } from '../ui/focus-handoff.ts'; // What: First Target Function. Why: An ended tour's focus has a first choice and a fallback. How: This builds the lookup.
 import { InfTipCom    } from '../ui/info-tip.tsx';     // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
 import { latFocFun    } from '../ui/focus-handoff.ts'; // What: Later Focus Function. Why: The coach card unmounts with the tour, so no hook of its own is left to move focus. How: This is called once the tour ends.
+import { resMaiFun    } from './scroll-reset.ts';      // What: Reset Main Function. Why: An ended tour lands at the top of the app's own scroller. How: This is called inside todTopFun.
 import { rhyPixFun    } from '../utils/rhythm.ts';     // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../utils/motion.ts';     // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for the behavior of each scroll scrMovFun makes.
 import { uniRecFun    } from '../ui/target-rects.ts';  // What: Union Rect Function. Why: A step's highlight and coach placement are measured against the one box enclosing every target, each clipped against its scrollable rows first. How: This is called with the step's matched elements.
@@ -721,10 +722,7 @@ const todTopFun = ( actIdeStr : string, selTabFun : ( tabIdeStr : string ) => vo
 	requestAnimationFrame( () => { // What: Scroll Reset Frame. Why: The tab switch above may not have committed its own layout yet on this same tick. How: This waits one animation frame before scrolling both the app's own scroller and the window.
 
 
-		const maiCurEle = document.querySelector( '[data-element-name-hook~="appConMai"]' ); // What: Main Current Element. Why: The app's own scrollable content lives inside this container, separate from the window itself. How: This looks it up fresh, since it may not exist on every layout.
-
-
-		if ( maiCurEle ) maiCurEle.scrollTop = 0; // What: Main Scroll Reset. Why: The app's own scroller needs resetting independently of the window. How: This zeroes maiCurEle's own scrollTop when it exists.
+		resMaiFun(); // What: Main Scroll Reset Call. Why: The app's own scroller needs resetting independently of the window. How: This calls resMaiFun.
 
 
 
@@ -737,6 +735,45 @@ const todTopFun = ( actIdeStr : string, selTabFun : ( tabIdeStr : string ) => vo
 };
 
 // #endregion todTopFun
+
+
+
+// #region lanEndFun
+
+/**
+ * lanEndFun = Land End Function
+ *
+ * @summary
+ * The landing every ended tour shares: it returns to a pristine Today through
+ * todTopFun, then hands focus on through endFocFun, since the coach card and
+ * its focused button are going away.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param actIdeStr - Active Identifier String: The app's own currently active
+ *                    tab ID.
+ * @param selTabFun - Select Tab Function: Switches the app's own active tab.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * lanEndFun(actIdeStr, selTabFun) // => void
+ * ```
+ *
+*/
+
+const lanEndFun = ( actIdeStr : string, selTabFun : ( tabIdeStr : string ) => void ) : void => { // What: Land End Function. Why: A finished and a skipped tour end the same way. How: This lands on Today, then hands focus on.
+
+
+	todTopFun( actIdeStr, selTabFun ); // What: Today Landing. Why: A tour always ends on a pristine Today. How: This calls todTopFun with the current tab and selTabFun.
+
+	endFocFun(); // What: End Focus Call. Why: The pressed button goes away with the card. How: This hands focus on.
+
+
+};
+
+// #endregion lanEndFun
 
 // #endregion Helpers
 
@@ -1482,6 +1519,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
+	const tarSelFun = ( curSteObj : TouSteTyp ) => curSteObj.cliSelStr || curSteObj.selStr; // What: Target Selector Function. Why: The three guard listeners must agree on what counts as on target. How: This returns cliSelStr when the step names one, otherwise selStr.
+
+
+
 	// #region isaOffFun
 
 	/**
@@ -1528,7 +1569,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		return !( livSteObj && tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, cliEveObj.target as Node ) ); // What: Off-Target Check Return. Why: The caller needs a plain boolean answer. How: This is true whenever there is no live step, or the event's own target does not sit inside any element the step's own cliSelStr/selStr currently matches. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
+		return !( livSteObj && tarHitFun( tarSelFun( livSteObj ), cliEveObj.target as Node ) ); // What: Off-Target Check Return. Why: The caller needs a plain boolean answer. How: This is true whenever there is no live step, or the event's own target does not sit inside any element the step's own cliSelStr/selStr currently matches. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 
 	};
@@ -1593,7 +1634,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( livSteObj && tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, cliEveObj.target as Node ) ) { // What: Target Click Check. Why: A cirBoo step's target click is its primary action, since the "Next" button is disabled, so this is the only way forward. How: This runs the primary action for a cirBoo step, then returns so the target click itself goes through. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
+			if ( livSteObj && tarHitFun( tarSelFun( livSteObj ), cliEveObj.target as Node ) ) { // What: Target Click Check. Why: A cirBoo step's target click is its primary action, since the "Next" button is disabled, so this is the only way forward. How: This runs the primary action for a cirBoo step, then returns so the target click itself goes through. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 
 				if ( livSteObj.cirBoo ) priActRef.current(); // What: Require-Click Trigger. Why: Only a cirBoo step treats its own target click as the advancing action. How: This calls the latest priActFun only when the live step actually requires it.
@@ -1650,7 +1691,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( !tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, focEveObj.target as Node ) ) return; // What: On-Target Guard. Why: Only a focus loss from the current step's own target needs protecting. How: This returns whenever the event's own target does not sit inside any element the step's own cliSelStr/selStr currently matches. // What: Type Assertion Note. Why: A focus move always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
+			if ( !tarHitFun( tarSelFun( livSteObj ), focEveObj.target as Node ) ) return; // What: On-Target Guard. Why: Only a focus loss from the current step's own target needs protecting. How: This returns whenever the event's own target does not sit inside any element the step's own cliSelStr/selStr currently matches. // What: Type Assertion Note. Why: A focus move always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 			// #endregion Target Checks
 
@@ -1746,9 +1787,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * Ends the tour as a genuine completion: the primary button on a step
 	 * whose priStr is 'Done', or the one button of a solo step. It clears the
 	 * persisted activeTour checkpoint, calls the caller's own onFinTouFun,
-	 * then lands back on a pristine, top-scrolled Today through todTopFun, so
-	 * a caller's last step never needs to also be sttBoo just to stick the
-	 * landing, and hands focus on through endFocFun.
+	 * then lands back on a pristine, top-scrolled Today and hands focus on
+	 * through lanEndFun, so a caller's last step never needs to also be sttBoo
+	 * just to stick the landing.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1770,9 +1811,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 		onFinTouFun(); // What: Finish Callback. Why: The caller needs its own completion hook to fire before this component tears itself down. How: This calls the onFinTouFun prop with no arguments.
 
-		todTopFun( actIdeStr, selTabFun ); // What: Today Landing. Why: A finished tour should always end on a pristine Today, regardless of which tab/scroll position its last step left things in. How: This calls the shared todTopFun helper with the current actIdeStr tab and selTabFun.
-
-		endFocFun(); // What: End Focus Call. Why: The pressed "Done" goes away with the card. How: This hands focus on.
+		lanEndFun( actIdeStr, selTabFun ); // What: Land End Call. Why: A finished tour should always end on a pristine Today, and the pressed "Done" goes away with the card. How: This calls lanEndFun.
 
 
 	}, [ actIdeStr, actStoObj, onFinTouFun, selTabFun ] ); // What: Callback Dependency Array. Why: This callback must re-close over a fresh onFinTouFun whenever the prop itself changes, and over fresh actIdeStr/selTabFun so the landing logic always targets the current tab state. How: actStoObj clears the checkpoint and never changes identity, onFinTouFun is the completion hook being called, actIdeStr is read to decide whether a tab switch is needed, and selTabFun is the function that performs it.
@@ -1792,8 +1831,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * steObjArr. It clears the persisted activeTour checkpoint, calls the
 	 * caller's own onSkiTouFun (or onFinTouFun when onSkiTouFun was omitted)
 	 * with the click-guard suppressed so that callback's own synthetic clicks
-	 * go through, then lands back on a pristine Today through todTopFun and
-	 * hands focus on through endFocFun.
+	 * go through, then lands back on a pristine Today and hands focus on
+	 * through lanEndFun.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1817,9 +1856,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		supRunFun( () => ( onSkiTouFun || onFinTouFun )() ); // What: Skip Or Finish Callback. Why: onSkiTouFun is optional; a caller that does not need the distinction (e.g. a tour with nothing to clean up on a "Skip") can omit it and everything still funnels through onFinTouFun. A caller's own onSkiTouFun can drive real synthetic clicks to undo in-progress state (e.g. clicking Edit Mode's real "Cancel" button), so it runs with the click-guard suppressed. How: This calls whichever of the two is actually present through supRunFun.
 
 
-		todTopFun( actIdeStr, selTabFun ); // What: Today Landing. Why: A skipped tour should always end on a pristine Today too, same as a finished one. How: This calls the shared todTopFun helper with the current actIdeStr tab and selTabFun.
-
-		endFocFun(); // What: End Focus Call. Why: The pressed "Skip" goes away with the card. How: This hands focus on.
+		lanEndFun( actIdeStr, selTabFun ); // What: Land End Call. Why: A skipped tour should always end on a pristine Today too, and the pressed "Skip" goes away with the card. How: This calls lanEndFun.
 
 
 	};
@@ -1967,6 +2004,11 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		// #endregion advSteFun
 
 
+
+		const isaOldFun = ( begSteNum : number ) => !mouStaRef.current || steNumRef.current !== begSteNum; // What: Is-An Old Function. Why: A poll or timer must not fire a stale advance. How: This is true once the component unmounted or the live step left begSteNum.
+
+
+
 		if ( curSteObj.cirBoo && curSteObj.advSelStr ) { // What: Advance-Selector Poll Guard. Why: The real click just kicked off something async whose result is the next step's own target, e.g. the Pickers tour's "Manual Generation" step, where clicking "Pick One" starts a multi-second spin animation and the "Send to Today" button (the next step's target) does not exist until it resolves. How: Advancing on the usual immediate timer would move the step index forward before that target exists, and the position-tracking effect's own "target not found yet" fallback would render a bare dim with no coach at all for however long that takes, reading as the tour blanking out mid-click; polling here instead means this step's own already-resolved coach and highlight just keep sitting there, unbothered, for the whole wait, and the jump to the next step only happens once its target is actually ready to be found immediately.
 
 
@@ -1976,7 +2018,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			const polTarFun = () => { // What: Poll Target Function. Why: Each frame needs to check whether the async work has produced its own next-step target yet, without ever running past this component's own unmount or a step change made for some other reason. How: This bails out via mouStaRef/steNumRef, otherwise checks finTarFun(curSteObj.advSelStr) and either advances or schedules another frame.
 
 
-				if ( !mouStaRef.current || steNumRef.current !== begSteNum ) return; // What: Staleness Guard. Why: This poll must stop the instant it becomes stale, whether from unmount or from the user having navigated away in the meantime. How: This returns whenever the component is no longer mounted or the live step number no longer matches begSteNum.
+				if ( isaOldFun( begSteNum ) ) return; // What: Staleness Guard. Why: This poll must stop the instant it becomes stale, whether from unmount or from the user having navigated away in the meantime. How: This returns whenever the component is no longer mounted or the live step number no longer matches begSteNum.
 
 
 
@@ -2002,7 +2044,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			setTimeout( () => { // What: Advance Delay Timer. Why: The confirmation animation's own fixed duration must actually elapse before advancing. How: This waits curSteObj.advDelNum milliseconds, then checks staleness before calling advSteFun.
 
 
-				if ( !mouStaRef.current || steNumRef.current !== begSteNum ) return; // What: Staleness Guard. Why: This timer must not fire a stale advance once the component has unmounted or the user has navigated away. How: This returns whenever the component is no longer mounted or the live step number no longer matches begSteNum.
+				if ( isaOldFun( begSteNum ) ) return; // What: Staleness Guard. Why: This timer must not fire a stale advance once the component has unmounted or the user has navigated away. How: This returns whenever the component is no longer mounted or the live step number no longer matches begSteNum.
 
 
 
@@ -2820,6 +2862,19 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
+		const briHeiFun = ( scrHeiNum : number ) => { // What: Bring Height Function. Why: Both bring branches record the height they brought the target at, then bring it. How: This writes broScrNum, then calls briTarFun.
+
+
+			broScrNum = scrHeiNum; // What: Brought Scroll Commit. Why: The content-grew check measures growth from the height the target was brought at. How: This records the given scroll height.
+
+
+			briTarFun(); // What: Bring Call. Why: The target needs bringing into view. How: This calls briTarFun.
+
+
+		};
+
+
+
 		// #region perFraFun
 
 		/**
@@ -2880,10 +2935,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					hasBroBoo = true; // What: Has Brought Commit. Why: Every later frame must skip this branch. How: This flips hasBroBoo to true.
 
-					broScrNum = scrHeiNum; // What: Brought Scroll Commit. Why: The content-grew check measures growth from the height the target was brought at. How: This records the current scroll height.
-
-
-					briTarFun(); // What: First Bring Call. Why: The target has just been found for the first time. How: This calls briTarFun.
+					briHeiFun( scrHeiNum ); // What: First Bring Call. Why: The target has just been found for the first time. How: This calls briHeiFun.
 
 
 				}
@@ -2891,10 +2943,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				else if ( scrStaNum >= 2 && Math.abs( scrHeiNum - broScrNum! ) > 40 ) { // What: Content Grew Re-Bring. Why: See preScrNum's own doc comment above, the surrounding content changing size mid-step should re-trigger the bring. How: This re-calls briTarFun once the scroll height has settled more than a 40px tolerance away from where it was last brought. // What: Non-Null Note. Why: This branch only runs once the first bring has recorded broScrNum. How: The ! tells TypeScript the brought height is set here.
 
 
-					broScrNum = scrHeiNum; // What: Brought Scroll Commit. Why: The next re-bring must measure growth from this settled height. How: This records the current scroll height.
-
-
-					briTarFun(); // What: Content Grew Bring Call. Why: The settled layout may have pushed the target out of view. How: This calls briTarFun.
+					briHeiFun( scrHeiNum ); // What: Content Grew Bring Call. Why: The settled layout may have pushed the target out of view. How: This calls briHeiFun, recording the settled height.
 
 
 				}

@@ -12,6 +12,7 @@ import { IntModCom    } from './intro-modal.tsx';                // What: Intro 
 import { ONB_ASP_ARR  } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set PIC_SAM_OBJ below indexes by ID. How: This is PIC_SAM_OBJ's own source array below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';               // What: Pickers Namespace Object. Why: A sample's day overrides become the drift values the item editor stores. How: This is called via PIC_NAM_OBJ.dayDriFun. It also checks which kind a mode is.
 import { PIC_TOU_STR  } from '../state/tour-bus.ts';             // What: Picker Tour String. Why: A picker mini-tour ID opens with this prefix. How: This is joined or matched against a tour ID.
+import { resMaiFun    } from './scroll-reset.ts';                // What: Reset Main Function. Why: A tour step resets the app's own scroller before the content swaps. How: This is called in ITE_STE_OBJ's runFun.
 import { SED_NAM_OBJ  } from '../state/seed.ts';                 // What: Seed Namespace Object. Why: The intro modal's own pill needs this picker's own mode label, not its raw mode key. How: This is called as SED_NAM_OBJ.modLabFun with picRcdObj's own mode to resolve modLabStr below.
 import { useTouPhaFun } from './tour-phase.ts';                  // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
@@ -396,13 +397,10 @@ const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the 
 
 	bodEle : <>The picker options are all done. You just need to <b>add some items for the picker to choose from</b>. Go ahead and click the “Add Items” button now.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 
-	runFun : () => { // What: Run Function. Why: The scroll position must be reset to the top before the native click swaps the form's own content, so the clamp described above never gets a chance to fire. How: This zeroes appConMai's own scrollTop when it exists.
+	runFun : () => { // What: Run Function. Why: The scroll position must be reset to the top before the native click swaps the form's own content, so the clamp described above never gets a chance to fire. How: This zeroes appConMai's own scrollTop through resMaiFun.
 
 
-		const scrConEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="appConMai"]' ); // What: Scroll Container Element. Why: This is the app's own shared scroll container whose position needs resetting. How: This looks it up fresh, since it may not exist on every layout.
-
-
-		if ( scrConEle ) scrConEle.scrollTop = 0; // What: Scroll Container Reset. Why: This must only run when the element actually exists. How: This zeroes scrConEle's own scrollTop.
+		resMaiFun(); // What: Main Scroll Reset Call. Why: The scroll position must be at the top before the click swaps the content. How: This calls resMaiFun.
 
 
 	}
