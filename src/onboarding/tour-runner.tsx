@@ -248,6 +248,34 @@ const fitBelFun = ( botEdgNum : number, coaHeiNum : number, vieHeiNum : number )
 
 
 
+// #region isaCoaFun
+
+/**
+ * isaCoaFun = Is-A Coach Function
+ *
+ * @summary
+ * Whether an event's target sits inside the coach card, which the tour's
+ * guards leave alone.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tarEveObj - Target Event Object: The event target to check.
+ *
+ * @returns Whether the target has an ancestor carrying the coaCarDiv hook.
+ *
+ * @example
+ * ```ts
+ * isaCoaFun(cliEveObj.target) // => true or false
+ * ```
+ *
+*/
+
+const isaCoaFun = ( tarEveObj : EventTarget | null ) : boolean => !!( tarEveObj as Element ).closest( '[data-element-name-hook~="coaCarDiv"]' ); // What: Is-A Coach Function. Why: Each tour guard lets the coach card through the same way. How: This looks for an ancestor carrying the coaCarDiv hook. // What: Type Assertion Note. Why: A click or focus move involves an element in the page, while an event types its target as any EventTarget. How: The as Element lets it be read as one.
+
+// #endregion isaCoaFun
+
+
+
 // #region isaDocFun
 
 /**
@@ -1557,7 +1585,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="coaCarDiv"]' ) ) return false; // What: Coach Exemption Guard. Why: A click anywhere inside the coach card ("Skip"/"Back"/"Next", or just its own body text) is always legitimate. How: This returns false whenever the event's own target has an ancestor carrying the coaCarDiv hook. // What: Type Assertion Note. Why: A click always involves an element in the page, while the event types its target as any EventTarget. How: The as Element lets it be read as one.
+		if ( isaCoaFun( cliEveObj.target ) ) return false; // What: Coach Exemption Guard. Why: A click anywhere inside the coach card ("Skip"/"Back"/"Next", or just its own body text) is always legitimate. How: This returns false whenever isaCoaFun finds the event's own target inside the coach card.
 
 
 
@@ -1612,7 +1640,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="coaCarDiv"]' ) ) return; // What: Coach Exemption Guard. Why: A click anywhere inside the coach card is always legitimate and needs no further handling here. How: This returns whenever the event's own target has an ancestor carrying the coaCarDiv hook. // What: Type Assertion Note. Why: A click always involves an element in the page, while the event types its target as any EventTarget. How: The as Element lets it be read as one.
+			if ( isaCoaFun( cliEveObj.target ) ) return; // What: Coach Exemption Guard. Why: A click anywhere inside the coach card is always legitimate and needs no further handling here. How: This returns whenever isaCoaFun finds the event's own target inside the coach card.
 
 			// #endregion Early Exemptions
 
@@ -1687,7 +1715,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			// #region Target Checks
 
-			if ( focEveObj.relatedTarget && ( focEveObj.relatedTarget as Element ).closest( '[data-element-name-hook~="coaCarDiv"]' ) ) return; // What: Coach Move Exemption. Why: A focus move into the coach card is a legitimate, deliberate way to leave the target. How: This returns whenever the event's own relatedTarget has an ancestor carrying the coaCarDiv hook. // What: Type Assertion Note. Why: A focus move lands on an element in the page, while the event types its related target as any EventTarget. How: The as Element lets it be read as one.
+			if ( focEveObj.relatedTarget && isaCoaFun( focEveObj.relatedTarget ) ) return; // What: Coach Move Exemption. Why: A focus move into the coach card is a legitimate, deliberate way to leave the target. How: This returns whenever isaCoaFun finds the event's own relatedTarget inside the coach card.
 
 
 
