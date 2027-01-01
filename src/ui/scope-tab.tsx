@@ -17,12 +17,28 @@ import cssModObj from './scope-tab.module.css'; // What: CSS Module Object. Why:
  * the Data and Stats tabs.
  *
  * Sections:
+ *  - Constants
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's "Conditionals" and "Reminders" boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope missing here is a picker.
+
+
+	conditionals : 'Gates', // What: Conditionals Label. Why: The "Conditionals" box's second line names its kind. How: This is the literal "Gates".
+	reminders    : 'Tasks'  // What: Reminders Label. Why: The "Reminders" box's second line names its kind. How: This is the literal "Tasks".
+
+
+};
+
+// #endregion Constants
 
 
 
@@ -109,7 +125,7 @@ function ScoTabCom ( { delMilNum, isaDisBoo, isaSelBoo, onSelScoFun, rowIdeStr, 
 
 // #region Exports
 
-export { ScoTabCom }; // What: Named Export. Why: The Data and Stats tabs draw their Show boxes with this one component. How: This exports ScoTabCom by name.
+export { SCO_LAB_OBJ, ScoTabCom }; // What: Named Exports. Why: The Data and Stats tabs share their Show boxes' fixed second lines and component. How: This exports both by name.
 
 // #endregion Exports
 

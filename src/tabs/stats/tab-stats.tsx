@@ -29,6 +29,7 @@ import { PagHeaCom    } from '../../ui/page-header.tsx';      // What: Page Head
 import { PagLinCom    } from '../../ui/page-link.tsx';        // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens. It also checks which kind a mode is.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
+import { SCO_LAB_OBJ  } from '../../ui/scope-tab.tsx';        // What: Scope Label Object. Why: The "Conditionals" and "Reminders" Show boxes take their second lines from one place. How: This is read by scope key.
 import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every "Conditionals", "Reminders", and picker box below.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
 import { shoDatFun    } from '../../utils/date.ts';           // What: Short Date Function. Why: A compact date reads the same everywhere. How: This formats the Date shown.
@@ -3298,11 +3299,11 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 								...( ( typFilStr === 'all' || typFilStr === 'conditionals' ) && hasConBoo // What: Conditionals Tab Entry Array. Why: The Conditionals scope tab only belongs in the list while it's reachable from the current Type filter and a conditional or its logged history exists. How: This is a one-entry array (or empty) spread into the combined list below.
-									? [ { cliFun : () => setScoValStr( 'conditionals' ), keyStr : 'conditionals', labStr : 'Gates', namStr : 'Conditionals', selBoo : isaConBoo } ] // What: Conditionals Tab Branch. Why: The sentinel tab is reachable here. How: This supplies a one-entry array for the Conditionals scope.
+									? [ { cliFun : () => setScoValStr( 'conditionals' ), keyStr : 'conditionals', labStr : SCO_LAB_OBJ.conditionals, namStr : 'Conditionals', selBoo : isaConBoo } ] // What: Conditionals Tab Branch. Why: The sentinel tab is reachable here. How: This supplies a one-entry array for the Conditionals scope.
 									: [] ), // What: No Conditionals Branch. Why: The sentinel tab is unreachable here. How: This supplies an empty array.
 
 								...( ( typFilStr === 'all' || typFilStr === 'reminders' ) && remEnaBoo // What: Reminders Tab Entry Array. Why: The Reminders scope tab only belongs in the list while it's reachable from the current Type filter and reminders are enabled at all. How: This is a one-entry array (or empty) spread into the combined list below.
-									? [ { cliFun : () => setScoValStr( 'reminders' ), keyStr : 'reminders', labStr : 'Tasks', namStr : 'Reminders', selBoo : isaRemBoo } ] // What: Reminders Tab Branch. Why: The sentinel tab is reachable here. How: This supplies a one-entry array for the Reminders scope.
+									? [ { cliFun : () => setScoValStr( 'reminders' ), keyStr : 'reminders', labStr : SCO_LAB_OBJ.reminders, namStr : 'Reminders', selBoo : isaRemBoo } ] // What: Reminders Tab Branch. Why: The sentinel tab is reachable here. How: This supplies a one-entry array for the Reminders scope.
 									: [] ), // What: No Reminders Branch. Why: The sentinel tab is unreachable here. How: This supplies an empty array.
 
 								...visPicArr.map( ( picCurObj ) => ( { // What: Picker Tab Entry Mapping. Why: Every currently-visible picker needs its own scope tab entry before the combined list is sorted. How: This maps each visPicArr entry to a small { cliFun, keyStr, labStr, namStr, picStr, selBoo } shape.

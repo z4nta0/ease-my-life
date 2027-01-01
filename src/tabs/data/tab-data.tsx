@@ -38,6 +38,7 @@ import { PicCarCom    } from './picker-card.tsx';                   // What: Pic
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see a picker's removal happen instantly. How: This is checked before the removal animation starts.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
+import { SCO_LAB_OBJ  } from '../../ui/scope-tab.tsx';              // What: Scope Label Object. Why: The "Conditionals" and "Reminders" Show boxes take their second lines from one place. How: This is read by scope key.
 import { ScoTabCom    } from '../../ui/scope-tab.tsx';              // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All", "Conditionals", "Reminders", and picker boxes below.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
@@ -96,17 +97,6 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 
 
 // #region Constants
-
-const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's "Conditionals" and "Reminders" boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope missing here is a picker.
-
-
-	conditionals : 'Gates', // What: Conditionals Label. Why: The "Conditionals" box's second line names its kind. How: This is the literal "Gates".
-	reminders    : 'Tasks'  // What: Reminders Label. Why: The "Reminders" box's second line names its kind. How: This is the literal "Tasks".
-
-
-};
-
-
 
 // #region SEC_SOR_ARR
 
@@ -404,6 +394,18 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
+	const cleNewFun = () => { // What: Clear New Function. Why: A kept, dropped, or saved item stops being the local new one. How: This clears the new item's ID and local object.
+
+
+		newIteRef.current = null; // What: New Item Clear. Why: The item is no longer brand new. How: This clears newIteRef.
+
+		setNewIteObj( null ); // What: New Item Object Clear. Why: The local copy goes away. How: This clears newIteObj.
+
+
+	};
+
+
+
 	// #region keeIteFun
 
 	/**
@@ -546,18 +548,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	};
 
 	// #endregion buiOpeFun
-
-
-
-	const cleNewFun = () => { // What: Clear New Function. Why: A kept, dropped, or saved item stops being the local new one. How: This clears the new item's ID and local object.
-
-
-		newIteRef.current = null; // What: New Item Clear. Why: The item is no longer brand new. How: This clears newIteRef.
-
-		setNewIteObj( null ); // What: New Item Object Clear. Why: The local copy goes away. How: This clears newIteObj.
-
-
-	};
 
 	// #endregion Item Editor State
 
