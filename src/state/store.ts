@@ -25,8 +25,8 @@ import { MIR_KEY_STR } from './storage.ts';              // What: Mirror Key Str
 import { modDefFun   } from './new-item.ts';             // What: Mode Defaults Function. Why: savEdiFun resets a picker's items to the defaults for its new type. How: This is called with the new mode and threshold.
 import { newIdeFun   } from './ids.ts';                  // What: New Identifier Function. Why: Each new Today entry needs a unique entry ID. How: This is called once per entry that needs one.
 import { norConFun   } from '../core/pickers.ts';        // What: Normalize Conditional Function. Why: A newly-authored inline conditional's own name needs the same tidy Title-Case treatment as a picker's. How: This is called by madConFun on the inline conditional's name.
-import { norGroFun   } from '../core/pickers.ts';        // What: Normalize Group Function. Why: A picker's own group label needs tidying/de-duplication in several places. How: This is called by renGroFun and renTouFun below.
-import { norPicFun   } from '../core/pickers.ts';        // What: Normalize Picker Function. Why: A picker's own display name needs tidying wherever one is created or renamed. How: This is called by the actions below that create or rename a picker, such as addPicFun.
+import { norGroFun   } from '../core/pickers.ts';        // What: Normalize Group Function. Why: A picker's own group label needs tidying/de-duplication in several places. How: This is called by tidGroFun below.
+import { norPicFun   } from '../core/pickers.ts';        // What: Normalize Picker Function. Why: A picker's own display name needs tidying wherever one is created or renamed. How: This is called by tidPicFun below.
 import { ONB_CHE_OBJ } from './onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Resolving a checklist item can flip the closing Generate card's own readiness. How: This is called (reaGenFun) from setCarFun below.
 import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: A sample picker being (re)seeded must skip the normal name de-duplication so its canonical name stays intact. How: This is checked against inside addPicFun below.
 import { parDatFun   } from '../utils/date.ts';          // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
@@ -619,48 +619,6 @@ const patMapFun = ( curMapObj : Record< string, { status : CheStaTyp } > | undef
 
 
 
-// #region picNamFun
-
-/**
- * picNamFun = Picker Name Function
- *
- * @summary
- * Tidies a picker's name and de-duplicates it against the other visible
- * pickers, leaving out the picker itself so one keeping its name never
- * collides with its own prior name. Hidden pickers (onboarding's sample
- * pickers) are left out too, since they can't be seen.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param namRawStr - Name Raw String: The name as the form gave it.
- * @param picRcdArr - Picker Record Array: Every current picker.
- * @param picIdeStr - Picker Identifier String: The picker being named.
- *
- * @returns The tidied name, suffixed where a visible picker already has it.
- *
- * @example
- * ```ts
- * picNamFun(namRawStr, picRcdArr, picIdeStr) // => 'Chores (2)'
- * ```
- *
-*/
-
-function picNamFun ( namRawStr : string, picRcdArr : PicRcdTyp[], picIdeStr : string ) : string {
-
-
-	const sibNamArr = picRcdArr.filter( ( curPicObj ) => !curPicObj.hidden && curPicObj.id !== picIdeStr ).map( ( curPicObj ) => curPicObj.name ); // What: Sibling Names Array. Why: The name must not collide with another visible picker. How: This lists every other visible picker's own name.
-
-
-
-	return uniNamFun( norPicFun( namRawStr ) || namRawStr, sibNamArr ); // What: Unique Name Return. Why: The committed name must be tidied and unique. How: This de-duplicates the tidied name, falling back to the raw one, against sibNamArr.
-
-
-}
-
-// #endregion picNamFun
-
-
-
 // #region stkSynFun
 
 /**
@@ -813,6 +771,53 @@ function nexStaFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], chaStaObj :
 }
 
 // #endregion nexStaFun
+
+
+
+const tidGroFun = ( rawNamStr : string, exiGroArr? : string[] ) : string => norGroFun( rawNamStr, exiGroArr ) || String( rawNamStr || '' ).trim(); // What: Tidy Group Function. Why: A renamed group needs a tidied name, and one the normalizer declines still needs a trimmed one. How: This calls norGroFun with the other names when given, falling back to a plain trim.
+const tidPicFun = ( rawNamStr : string ) : string => norPicFun( rawNamStr ) || rawNamStr;                                                   // What: Tidy Picker Function. Why: A picker's name is tidied wherever one is committed, keeping the raw one when tidying gives nothing. How: This calls norPicFun, falling back to rawNamStr.
+
+
+
+// #region picNamFun
+
+/**
+ * picNamFun = Picker Name Function
+ *
+ * @summary
+ * Tidies a picker's name and de-duplicates it against the other visible
+ * pickers, leaving out the picker itself so one keeping its name never
+ * collides with its own prior name. Hidden pickers (onboarding's sample
+ * pickers) are left out too, since they can't be seen.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param namRawStr - Name Raw String: The name as the form gave it.
+ * @param picRcdArr - Picker Record Array: Every current picker.
+ * @param picIdeStr - Picker Identifier String: The picker being named.
+ *
+ * @returns The tidied name, suffixed where a visible picker already has it.
+ *
+ * @example
+ * ```ts
+ * picNamFun(namRawStr, picRcdArr, picIdeStr) // => 'Chores (2)'
+ * ```
+ *
+*/
+
+function picNamFun ( namRawStr : string, picRcdArr : PicRcdTyp[], picIdeStr : string ) : string {
+
+
+	const sibNamArr = picRcdArr.filter( ( curPicObj ) => !curPicObj.hidden && curPicObj.id !== picIdeStr ).map( ( curPicObj ) => curPicObj.name ); // What: Sibling Names Array. Why: The name must not collide with another visible picker. How: This lists every other visible picker's own name.
+
+
+
+	return uniNamFun( tidPicFun( namRawStr ), sibNamArr ); // What: Unique Name Return. Why: The committed name must be tidied and unique. How: This de-duplicates the tidied name, falling back to the raw one, against sibNamArr.
+
+
+}
+
+// #endregion picNamFun
 
 
 
@@ -1865,7 +1870,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const othGroArr = PIC_NAM_OBJ.groNamFun( curStaObj.pickers, oldNamStr );                 // What: Other Group Array. Why: The normalizer needs every other existing group name to detect a same-name collision (a merge). How: This reads every other group name through groNamFun.
-			const nexNamStr = norGroFun( rawNamStr, othGroArr ) || String( rawNamStr || '' ).trim(); // What: Next Name String. Why: The normalizer both tidies rawNamStr and reuses an existing collision's own exact casing. How: This calls norGroFun with othGroArr, falling back to a plain trim when it returns nothing.
+			const nexNamStr = tidGroFun( rawNamStr, othGroArr ); // What: Next Name String. Why: The normalizer both tidies rawNamStr and reuses an existing collision's own exact casing. How: This calls tidGroFun with othGroArr.
 
 
 			if ( !nexNamStr || nexNamStr === oldNamStr ) return curStaObj; // What: No-Op Guard. Why: An empty result, or a name that didn't actually change, has nothing to rename. How: This returns curStaObj unchanged when either holds.
@@ -1911,7 +1916,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		renTouFun : ( rawNamStr ) => setAppStaObj( ( curStaObj ) => { // What: Rename Tours Function. Why: Page Tours has no pickers to rewrite (unlike renGroFun), just a label swap, so this writes the tidied name with no merge; it expects a name that doesn't collide with an existing group. How: This normalizes rawNamStr and writes it onto onboarding.pageToursName.
 
 
-			const nexNamStr = norGroFun( rawNamStr ) || String( rawNamStr || '' ).trim(); // What: Next Name String. Why: The write below needs a tidied, real name. How: This calls norGroFun, falling back to a plain trim when it returns nothing.
+			const nexNamStr = tidGroFun( rawNamStr ); // What: Next Name String. Why: The write below needs a tidied, real name. How: This calls tidGroFun.
 
 
 			if ( !nexNamStr ) return curStaObj; // What: Empty-Name Guard. Why: An empty result has nothing meaningful to write. How: This returns curStaObj unchanged when nexNamStr is falsy.
@@ -3175,7 +3180,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				 *
 				*/
 
-				const finNamStr = !!picArgObj.id && ONB_SPI_ARR.includes( picArgObj.id ) ? ( norPicFun( picArgObj.name ) || picArgObj.name ) : picNamFun( picArgObj.name, curStaObj.pickers, picIdeStr ); // What: Final Name String. Why: Onboarding sample pickers are tidied but never given a de-duplication suffix; every other picker needs a unique name. How: This tidies the name for a sample picker, else tidies and de-duplicates it through picNamFun.
+				const finNamStr = !!picArgObj.id && ONB_SPI_ARR.includes( picArgObj.id ) ? tidPicFun( picArgObj.name ) : picNamFun( picArgObj.name, curStaObj.pickers, picIdeStr ); // What: Final Name String. Why: Onboarding sample pickers are tidied but never given a de-duplication suffix; every other picker needs a unique name. How: This tidies the name for a sample picker, else tidies and de-duplicates it through picNamFun.
 
 				// #endregion finNamStr
 
@@ -3376,7 +3381,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const sibNamArr = curStaObj.pickers.filter( ( curPicObj ) => curPicObj.id !== picIdeStr ).map( ( curPicObj ) => curPicObj.name ); // What: Sibling Name Array. Why: A picker name only needs to be unique among every other picker. How: This filters curStaObj.pickers to every picker but the one being renamed, then maps to their own names.
-			const tidNamStr = norPicFun( newNamStr ) || newNamStr;                                                                            // What: Tidied Name String. Why: The name must be normalized to Title Case before the collision check below. How: This calls norPicFun, falling back to newNamStr when it returns nothing.
+			const tidNamStr = tidPicFun( newNamStr );                                                                            // What: Tidied Name String. Why: The name must be normalized to Title Case before the collision check below. How: This calls tidPicFun.
 			const uniNamStr = uniNamFun( tidNamStr, sibNamArr );                                                                              // What: Unique Name String. Why: The write below needs the actual de-duplicated name to apply. How: This calls uniNamFun with tidNamStr and sibNamArr.
 
 
