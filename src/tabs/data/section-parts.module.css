@@ -446,19 +446,19 @@
 
 
 }
+.rowAddBut:where( :not( :disabled ) ):active { /* What: Pressed Row Add Button. Why: A text-styled control presses by dimming, and a disabled one, which a press can't change, stays still. How: This drops an enabled button to about 75% strength, with :where keeping the rule's specificity the same as :active alone. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
 .rowAddSpa[aria-disabled='true'],
 .rowAddSpa[data-tour-disabled-active] { /* What: Disabled Row Add Span. Why: While the tutorials run, adding a row is unavailable and should look it. How: This dims the control and sets the default cursor, keying off the aria-disabled its info tip sets or the data-tour-disabled-active it forwards. */
 
 
 	cursor  : default;
 	opacity : 0.5;
-
-
-}
-.rowAddBut:where( :not( :disabled ) ):active { /* What: Pressed Row Add Button. Why: A text-styled control presses by dimming, and a disabled one, which a press can't change, stays still. How: This drops an enabled button to about 75% strength, with :where keeping the rule's specificity the same as :active alone. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }
