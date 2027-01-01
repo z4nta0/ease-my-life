@@ -17,6 +17,7 @@ import { CON_NAM_OBJ  } from '../../core/conditionals.ts';          // What: Con
 import { conDraFun    } from '../../ui/conditional-controls.tsx';   // What: Conditional Draft Function. Why: A brand-new conditional started from ConManCom needs the same sensible starting draft the Pickers create-flow uses. How: This is called once when the "Add a conditional" button is clicked.
 import { DEF_SOR_STR  } from './list-sorting.ts';                   // What: Default Sort String. Why: A list with no saved sort choice starts in name order. How: This is the sort key every Data tab list falls back to.
 import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: The conditional editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered once inside ConEdiCom.
+import { errIdeFun    } from '../../ui/conditional-controls.tsx';   // What: Error Identifier Function. Why: A conditional row's name error and the field describing itself by it share one ID. How: This is called with the conditional's ID.
 import { finRowFun    } from './row-close.ts';                      // What: Finish Row Function. Why: A row's close work runs the same steps in every list. How: This is called with the work to run once the row has collapsed.
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a conditional must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is checked via tutProFun in ConManCom.
@@ -125,6 +126,10 @@ const CIS_OPT_ARR = [ // What: Conditional-Item-Sort Options Array. Why: ConManC
 ];
 
 // #endregion CIS_OPT_ARR
+
+
+
+const CON_SEC_STR = '__conditionals'; // What: Conditionals Section String. Why: The main section's collapse key is read and toggled. How: This is the reserved key checked against the collapse map and passed to togColFun.
 
 // #endregion Constants
 
@@ -241,7 +246,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 				<p
-					id={ `conNamErr--${ curConObj.id }` }
+					id={ errIdeFun( curConObj.id ) }
 
 					className={ cssModObj.namErrPar }
 
@@ -360,7 +365,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	// #region Section Collapse State
 
 	const colMapObj = colMapFun( staAppObj );                  // What: Collapsed Map Object. Why: The section's own collapse state is persisted the same way every picker card's own Controls/Items disclosures are. How: This reads staAppObj.ui.controlsCollapsed, falling back to an empty object.
-	const secOpeBoo = colMapObj[ '__conditionals' ] === false; // What: Section Open Boolean. Why: This section defaults collapsed (absent means collapsed), unlike its own nested disclosures. How: This is true only when the persisted entry is explicitly false.
+	const secOpeBoo = colMapObj[ CON_SEC_STR ] === false; // What: Section Open Boolean. Why: This section defaults collapsed (absent means collapsed), unlike its own nested disclosures. How: This is true only when the persisted entry is explicitly false.
 
 	// #endregion Section Collapse State
 
@@ -831,7 +836,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 				secNamStr='Conditionals'
 				secOpeBoo={ secOpeBoo }
 
-				onCatButFun={ () => actStoObj.togColFun( '__conditionals', true ) } // What: On Category Button Function. Why: The section header toggles this section's persisted collapse entry. How: This calls togColFun with the '__conditionals' key and true, the default collapsed state used while the entry has no saved value.
+				onCatButFun={ () => actStoObj.togColFun( CON_SEC_STR, true ) } // What: On Category Button Function. Why: The section header toggles this section's persisted collapse entry. How: This calls togColFun with CON_SEC_STR and true, the default collapsed state used while the entry has no saved value.
 			/>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the section's own name, counts, open state, and toggle handler. */ }
 
 
@@ -953,7 +958,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									</> }
 									selNewFun={ () => isaPenBoo } // What: Select New Function. Why: A brand-new conditional opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the pending new conditional, read when the input first takes focus.
 
-									ariDesStr={ `conNamErr--${ conCurObj.id }` }
+									ariDesStr={ errIdeFun( conCurObj.id ) }
 									ariExpBoo={ isaOpeBoo }
 									ariInvBoo={ !!namErrStr }
 									ariLabStr='Conditional name'

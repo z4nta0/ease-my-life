@@ -164,6 +164,34 @@ const conDraFun = ( picNamStr : string, exiNamArr : string[] = [] ) : Partial< C
 
 // #endregion conDraFun
 
+
+
+// #region errIdeFun
+
+/**
+ * errIdeFun = Error Identifier Function
+ *
+ * @summary
+ * Gives the element ID of a conditional's name error, so the name field that
+ * describes itself by it and the message that carries it always agree.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param conIdeStr - Conditional Identifier String: The conditional's ID.
+ *
+ * @returns The error element's ID.
+ *
+ * @example
+ * ```ts
+ * errIdeFun('abc') // => 'conNamErr--abc'
+ * ```
+ *
+*/
+
+const errIdeFun = ( conIdeStr : string ) : string => `conNamErr--${ conIdeStr }`; // What: Error Identifier Function. Why: Each conditional's name error needs an ID of its own. How: This appends the conditional's ID to conNamErr.
+
+// #endregion errIdeFun
+
 // #endregion Helpers
 
 
@@ -367,7 +395,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						type='text'
 						value={ conDraObj.name }
 
-						aria-describedby={ `conNamErr--${ insIdeStr }` }
+						aria-describedby={ errIdeFun( insIdeStr ) }
 						aria-invalid={ !!namErrStr }
 
 						onBlur={ ( bluEveObj ) => tidNamFun( bluEveObj.target.value ) } // What: On Blur. Why: A typed name should be tidied once the user leaves the field, not on every keystroke. How: This hands the field's value to tidNamFun.
@@ -376,7 +404,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 					/>{ /* What: Form Text Input Element. Why: This is the actual editable conditional-name field. How: This commits every keystroke to conDraObj.name directly, and tidies the value on blur or Enter. */ }
 
 					<p
-						id={ `conNamErr--${ insIdeStr }` }
+						id={ errIdeFun( insIdeStr ) }
 
 						className={ cssModObj.forErrPar }
 
@@ -844,7 +872,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 // #region Exports
 
-export { CodConCom, conDraFun }; // What: Named Exports. Why: This file offers the conditional editor and the draft builder that starts a brand-new conditional. How: This exports CodConCom (the editor component) and conDraFun (the default-draft builder) by name.
+export { CodConCom, conDraFun, errIdeFun }; // What: Named Exports. Why: This file offers the conditional editor, the draft builder that starts a brand-new conditional, and the name error's ID. How: This exports CodConCom (the editor component), conDraFun (the default-draft builder), and errIdeFun by name.
 
 // #endregion Exports
 
