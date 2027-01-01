@@ -377,6 +377,60 @@ async function opeAddFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region opeDatFun
+
+/**
+ * opeDatFun = Open Data Card Function
+ *
+ * @summary
+ * Opens the first picker's card on the Data tab, both its sections, and its
+ * first item row, opening only what reads closed. It expects the Data tab
+ * open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ *
+ * @returns A promise that settles once the row is clicked, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeDatFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeDatFun ( curPagObj : Page ) : Promise< void > {
+
+
+	const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Card Section Locator. Why: The first picker's card is opened. How: This finds it.
+
+
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+
+	for ( const togIndNum of [ 0, 1 ] ) { // What: Section Open Loop. Why: The controls and the items each open on their own. How: This opens each section that's still closed.
+
+
+		const togButLoc = carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( togIndNum ); // What: Toggle Button Locator. Why: Each section has its own toggle. How: This finds it by place.
+
+
+		await opeDisFun( togButLoc ); // What: Section Open Call. Why: Only a closed section needs opening. How: This opens its toggle when it reads closed.
+
+
+	}
+
+
+
+	await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: An item's editor opens from its row. How: This clicks the first row.
+
+
+}
+
+// #endregion opeDatFun
+
+
+
 // #region opeDelFun
 
 /**
@@ -595,58 +649,25 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 	{ // What: Data Card Desktop State. Why: An open Data card holds a picker's controls, its item rows, and an item's editor. How: This opens Data at 1,280px, opens the first card and both its sections, and opens its first item row.
 
 
+		actFun : opeDatFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'data-card-desktop',
 		tabStr : 'data',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Data Card Action Function. Why: The card, its sections, and its row each open on their own. How: This clicks each closed one in turn.
-
-
-			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Card Section Locator. Why: The first picker's card is opened. How: This finds it.
-
-
-			await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-
-			for ( const togIndNum of [ 0, 1 ] ) { // What: Section Open Loop. Why: The controls and the items each open on their own. How: This opens each section that's still closed.
-
-
-				const togButLoc = carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( togIndNum ); // What: Toggle Button Locator. Why: Each section has its own toggle. How: This finds it by place.
-
-
-				await opeDisFun( togButLoc ); // What: Section Open Call. Why: Only a closed section needs opening. How: This opens its toggle when it reads closed.
-
-
-			}
-
-
-
-			await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: An item's editor opens from its row. How: This clicks the first row.
-
-
-		}
+		widNum : 1280
 
 
 	},
 
-	{ // What: Data Card Phone State. Why: At phone width an open Data card's group pills scroll sideways in a row instead of wrapping. How: This opens the Data card state's own action at 375px.
+	{ // What: Data Card Phone State. Why: At phone width an open Data card's group pills scroll sideways in a row instead of wrapping. How: This runs the shared Data card action at 375px.
 
 
+		actFun : opeDatFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'data-card-phone',
 		tabStr : 'data',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Data Card Phone Action Function. Why: The state shows the same open card as the desktop one, at phone width. How: This runs the Data card desktop state's own action.
-
-
-			await EXT_STA_ARR.find( ( staRcdObj ) => staRcdObj.ideStr === 'data-card-desktop' )?.actFun?.( curPagObj ); // What: Data Card Open Call. Why: The card, its sections, and its row open the same way at either width. How: This runs the Data card desktop state's action, when that state exists.
-
-
-		}
+		widNum : 375
 
 
 	}
@@ -721,7 +742,7 @@ async function opeAttFun ( curPagObj : Page ) : Promise< void > {
 async function opeCarGroFun ( curPagObj : Page ) : Promise< void > {
 
 
-	await EXT_STA_ARR.find( ( staRcdObj ) => staRcdObj.ideStr === 'data-card-desktop' )?.actFun?.( curPagObj ); // What: Data Card Open Call. Why: The card, its sections, and its row open the same way as in the Data card state. How: This runs the Data card desktop state's own action.
+	await opeDatFun( curPagObj ); // What: Data Card Open Call. Why: The card, its sections, and its row open the same way as in the Data card state. How: This runs the shared Data card action.
 
 
 	const basGroLoc = curPagObj.locator( '[data-element-name-hook~="basGroDiv"]' ); // What: Base Group Locator. Why: The group pills and the field they open live in the card's controls. How: This finds that row.
@@ -1595,7 +1616,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Data Card Conditional Action Function. Why: The state shows the card's conditional rail open. How: This opens the Data card, turns the switch on, and waits for the rail.
 
 
-			await EXT_STA_ARR.find( ( staRcdObj ) => staRcdObj.ideStr === 'data-card-desktop' )?.actFun?.( curPagObj ); // What: Data Card Open Call. Why: The switch sits in an open card's controls. How: This runs the Data card state's own action, when that state exists.
+			await opeDatFun( curPagObj ); // What: Data Card Open Call. Why: The switch sits in an open card's controls. How: This runs the shared Data card action.
 
 			await curPagObj.getByRole( 'switch', { name : 'Attach a conditional' } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first one on.
 

@@ -210,6 +210,10 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 
 
+	const offEdgFun = ( curRecObj : DOMRect ) => curRecObj.right > vieWidNum + 1 || curRecObj.left < -1; // What: Off Edge Function. Why: An element and its parent are judged the same way. How: This reports whether a box crosses the screen's left or right edge.
+
+
+
 	// #region visEleFun
 
 	/**
@@ -346,8 +350,8 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		const eleRecObj = curDomEle.getBoundingClientRect();                // What: Element Rect Object. Why: Overflow is measured from the element's box. How: This measures it.
 		const parRecObj = curDomEle.parentElement?.getBoundingClientRect(); // What: Parent Rect Object. Why: Only the outermost overflowing element is reported. How: This measures the parent.
 
-		const offScrBoo = eleRecObj.right > vieWidNum + 1 || eleRecObj.left < -1;                    // What: Off Screen Boolean. Why: Content past the screen's edges can't be seen. How: This checks both edges.
-		const parOffBoo = !!parRecObj && ( parRecObj.right > vieWidNum + 1 || parRecObj.left < -1 ); // What: Parent Off Boolean. Why: A child of an overflowing parent repeats its report. How: This checks the parent too.
+		const offScrBoo = offEdgFun( eleRecObj );                // What: Off Screen Boolean. Why: Content past the screen's edges can't be seen. How: This checks both edges.
+		const parOffBoo = !!parRecObj && offEdgFun( parRecObj ); // What: Parent Off Boolean. Why: A child of an overflowing parent repeats its report. How: This checks the parent too.
 
 
 		if ( offScrBoo && !parOffBoo ) issMesArr.push( `off screen: ${ desEleFun( curDomEle ) } spans ${ Math.round( eleRecObj.left ).toLocaleString( 'en-US' ) } to ${ Math.round( eleRecObj.right ).toLocaleString( 'en-US' ) } on a ${ vieWidNum.toLocaleString( 'en-US' ) } screen` ); // What: Off Screen Report. Why: Content must stay on screen. How: This reports the outermost offender.

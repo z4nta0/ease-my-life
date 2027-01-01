@@ -334,10 +334,7 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 
 
 
-	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
-
-
-	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const picCarLoc = await picCasFun( curPagObj, 'Controls' ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This opens the first picker card and its Controls.
 
 
 
@@ -900,10 +897,7 @@ test( 'a Data tab "Fill all" or "Refill all" hands focus on once it has nothing 
 
 
 
-	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: The first picker's card holds the button. How: This finds the first card.
-
-
-	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: The fill row lives inside Controls. How: This opens the card and its Controls.
+	const picCarLoc = await picCasFun( curPagObj, 'Controls' ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This opens the first picker card and its Controls.
 
 
 	const filButLoc = picCarLoc.getByRole( 'button', { name : /^(Fill|Refill) all$/ } ); // What: Fill Button Locator. Why: The press goes through this button. How: This finds the card's "Fill all" or "Refill all".

@@ -1282,6 +1282,76 @@ function choProFun ( redMotBoo : boolean, froSnaArr : ReturnType< typeof snaEleF
 
 
 
+// #region drwEleFun
+
+/**
+ * drwEleFun = Drawn Element Function
+ *
+ * @summary
+ * Finds the element a person sees and points at for a control: a radio or
+ * checkbox inside a label is drawn by its label, and any other control by
+ * itself. It runs inside the page.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param conCurEle - Control Current Element: The control to look up.
+ *
+ * @returns The label holding a radio or checkbox, or the control itself.
+ *
+ * @example
+ * ```ts
+ * drwEleFun(conCurEle) // => conCurEle
+ * ```
+ *
+*/
+
+function drwEleFun ( conCurEle : Element ) : Element {
+
+
+	return ( conCurEle.matches( 'input[type="radio"], input[type="checkbox"]' ) && conCurEle.closest( 'label' ) ) || conCurEle; // What: Drawn Element Return. Why: A hidden zero-size input is drawn, scrolled to, and pointed at through its label. How: This hands back the label holding a radio or checkbox, else the control.
+
+
+}
+
+// #endregion drwEleFun
+
+
+
+// #region eleDesFun
+
+/**
+ * eleDesFun = Element Description Function
+ *
+ * @summary
+ * Describes an element for a problem or a note, as its tag followed by its
+ * aria-label, else its text, cut to 30 characters, in quotes. It runs inside
+ * the page.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param eleCurEle - Element Current Element: The element to describe.
+ *
+ * @returns The element's tag and quoted name.
+ *
+ * @example
+ * ```ts
+ * eleDesFun(eleCurEle) // => 'button "Save"'
+ * ```
+ *
+*/
+
+function eleDesFun ( eleCurEle : Element ) : string {
+
+
+	return `${ eleCurEle.tagName.toLowerCase() } "${ ( eleCurEle.getAttribute( 'aria-label' ) || eleCurEle.textContent || '' ).trim().slice( 0, 30 ) }"`; // What: Description Return. Why: A report should name the element a person would recognize. How: This joins its tag with its label or the start of its text.
+
+
+}
+
+// #endregion eleDesFun
+
+
+
 // #region focSetFun
 
 /**
@@ -1491,6 +1561,47 @@ async function parMovFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region preProFun
+
+/**
+ * preProFun = Prepare Probe Function
+ *
+ * @summary
+ * Readies a probing test before its page opens: it gives the test ten minutes,
+ * since probing each look waits out its motion, and on the reduced-motion pass
+ * makes the page match prefers-reduced-motion: reduce.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to be probed.
+ * @param redMotBoo - Reduced Motion Boolean: Whether this is the
+ *                    reduced-motion pass.
+ *
+ * @returns A promise that settles once the page is ready to open, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await preProFun(curPagObj, false) // => Promise<void>
+ * ```
+ *
+*/
+
+async function preProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< void > {
+
+
+	test.setTimeout( 600000 ); // What: Test Timeout Call. Why: Probing each kind's looks waits out each one's motion, which adds up across a slow engine. How: This gives the test ten minutes.
+
+
+	if ( redMotBoo ) await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The preference has to be set before the page loads. How: On the reduced-motion pass, this makes the page match prefers-reduced-motion: reduce.
+
+
+}
+
+// #endregion preProFun
+
+
+
 // #region reaHitFun
 
 /**
@@ -1521,7 +1632,7 @@ async function parMovFun ( curPagObj : Page ) : Promise< void > {
 async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boolean > {
 
 
-	const boxHanObj = ( await hanCurObj.evaluateHandle( ( hanCurEle ) => ( hanCurEle.matches( 'input[type="radio"], input[type="checkbox"]' ) && hanCurEle.closest( 'label' ) ) || hanCurEle ) ).asElement()!; // What: Box Handle Object. Why: A radio or checkbox inside a label is drawn, scrolled to, and pointed at through its label. How: This takes the label holding one, or the element itself. // What: Non-Null Note. Why: The page function always returns an element. How: The element or its label is an element, so asElement can't be null.
+	const boxHanObj = ( await hanCurObj.evaluateHandle( drwEleFun ) ).asElement()!; // What: Box Handle Object. Why: A radio or checkbox inside a label is drawn, scrolled to, and pointed at through its label. How: This takes the drawn element. // What: Non-Null Note. Why: The page function always returns an element. How: The element or its label is an element, so asElement can't be null.
 
 
 	await boxHanObj.evaluate( ( boxCurEle ) => boxCurEle.scrollIntoView( { block : 'center', inline : 'center' } ) ); // What: Element Scroll Call. Why: An element has to be on screen to hover or press. How: This scrolls it to the middle of its scrollers, clear of a bar at either edge.
@@ -1795,14 +1906,14 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 		const conCurObj = await firReaFun( kinCurArr ); // What: Control Current Object. Why: The kind is probed through the first sample the pointer reaches. How: This holds it, or null when none is reached.
 
 
-		if ( !conCurObj ) { notLisArr.push( `${ await kinCurArr[ 0 ].evaluate( ( kinCurEle ) => `${ kinCurEle.tagName.toLowerCase() } "${ ( kinCurEle.getAttribute( 'aria-label' ) || kinCurEle.textContent || '' ).trim().slice( 0, 30 ) }"` ) } couldn't be reached by the pointer` ); continue; } // What: Unreached Kind Guard. Why: A kind none of whose samples the pointer reaches can't be hovered, which is worth noting rather than failing. How: This records a note naming its first sample and moves on.
+		if ( !conCurObj ) { notLisArr.push( `${ await kinCurArr[ 0 ].evaluate( eleDesFun ) } couldn't be reached by the pointer` ); continue; } // What: Unreached Kind Guard. Why: A kind none of whose samples the pointer reaches can't be hovered, which is worth noting rather than failing. How: This records a note naming its first sample and moves on.
 
 
 
 		const conDesStr = await conCurObj.evaluate( ( conCurEle ) => `${ conCurEle.tagName.toLowerCase() } "${ ( conCurEle.getAttribute( 'aria-label' ) || ( conCurEle.matches( 'input, select, textarea' ) ? conCurEle.getAttribute( 'name' ) || conCurEle.getAttribute( 'type' ) : conCurEle.textContent ) || '' ).trim().slice( 0, 30 ) }" (${ ( conCurEle.getAttribute( 'class' ) || '' ).trim().slice( 0, 40 ) })` ); // What: Control Description String. Why: A problem should name the control a person would recognize, and the class a reader of the stylesheet would. How: This joins its tag, its label, its text, or for a field its name or type, and the start of its class list.
 		const conFieBoo = await conCurObj.evaluate( ( conCurEle, fieSelStr ) => conCurEle.matches( fieSelStr ), FIE_SEL_STR );                                                                    // What: Control Field Boolean. Why: A text field has no hover or press look to require. How: This is true when the control is a text field.
 		const conStiObj = await conCurObj.evaluate( stiConFun, CON_SEL_STR ); // What: Control Still Object. Why: A control whose click does nothing may stay still, per the user's decision of 2026-11-18. How: This reads which looks the control may skip.
-		const labHanObj = await conCurObj.evaluateHandle( ( conCurEle ) => ( conCurEle.matches( 'input[type="radio"], input[type="checkbox"]' ) && conCurEle.closest( 'label' ) ) || conCurEle ); // What: Label Handle Object. Why: A radio or checkbox inside a label is drawn by its label, which takes the hover and press. How: This points at the label holding one, or the control itself.
+		const labHanObj = await conCurObj.evaluateHandle( drwEleFun ); // What: Label Handle Object. Why: A radio or checkbox inside a label is drawn by its label, which takes the hover and press. How: This points at the drawn element.
 		const looHanObj = labHanObj.asElement()!; // What: Look Handle Object. Why: The look is read and pointed at through one element. How: This reads the handle as an element. // What: Non-Null Note. Why: The page function always returns an element. How: The control or its label is an element, so asElement can't be null.
 		const offScrBoo = await conCurObj.evaluate( ( conCurEle ) => conCurEle.getBoundingClientRect().bottom <= 0 );                                                                             // What: Off Screen Boolean. Why: A control that waits above the screen until it's focused, the skip link, can't be hovered where it rests. How: This is true when its box sits wholly above the viewport after the scroll.
 		const labWebBoo = curPagObj.context().browser()?.browserType().name() === 'webkit' && await labHanObj.evaluate( ( labCurEle ) => labCurEle.matches( 'label' ) );                          // What: Label WebKit Boolean. Why: WebKit doesn't mark a pressed label :active, so a radio drawn by its label, such as the picker form's mode card, can't show a press there, measured 2026-11-18. How: This is true in WebKit when the control is pointed at through its label, which frees it from the press look alone.
@@ -2181,7 +2292,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 		const oriValStr = await togCurObj.getAttribute( togTarObj.attStr ); // What: Original Value String. Why: The element is left as the page had it. How: This reads the attribute's value, or null when it's absent.
 		const proNamArr = /^data-scroll-(start|end)-active$/.test( togTarObj.attStr ) ? EDG_PRO_ARR : togTarObj.attStr === 'data-theme-dark-active' ? PLA_PRO_ARR : togTarObj.attStr === 'data-collapse-open-active' ? COL_PRO_ARR : FOC_PRO_ARR;                                                                                                    // What: Property Name Array. Why: A rail's edge fades are custom properties that only its scroll attributes change, so only those rows read them. How: This picks the list with the fade offsets for a scroll attribute row, or the focus list for any other.
-		const togDesStr = await togCurObj.evaluate( ( togCurEle ) => `${ togCurEle.tagName.toLowerCase() } "${ ( togCurEle.getAttribute( 'aria-label' ) || togCurEle.textContent || '' ).trim().slice( 0, 30 ) }"` ); // What: Toggle Description String. Why: A problem should name the element a person would recognize. How: This joins its tag with its label or the start of its text.
+		const togDesStr = await togCurObj.evaluate( eleDesFun ); // What: Toggle Description String. Why: A problem should name the element a person would recognize. How: This describes it by tag and name.
 
 
 		await togCurObj.evaluate( ( togCurEle ) => togCurEle.scrollIntoView( { block : 'center', inline : 'center' } ) ); // What: Toggle Scroll Call. Why: An element's look is read on screen. How: This scrolls it to the middle of its scrollers.
@@ -2245,12 +2356,7 @@ for ( const redMotBoo of [ false, true ] ) for ( const staRcdObj of FEE_STA_ARR 
 
 		// #region Probe Setup
 
-		test.setTimeout( 600000 ); // What: Test Timeout Call. Why: Probing each kind's hover, press, focus, and toggles waits out each look's motion, which adds up across a slow engine. How: This gives the test ten minutes.
-
-
-		if ( redMotBoo ) await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The preference has to be set before the page loads. How: On the reduced-motion pass, this makes the page match prefers-reduced-motion: reduce.
-
-
+		await preProFun( curPagObj, redMotBoo ); // What: Probe Prepare Call. Why: Probing needs a long timeout and, on the reduced-motion pass, the preference. How: This sets both before the page loads.
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The controls are probed with the state settled. How: This loads and settles it.
 
@@ -2297,12 +2403,7 @@ for ( const redMotBoo of [ false, true ] ) for ( const legPatStr of LEG_PAT_ARR 
 
 		// #region Probe Setup
 
-		test.setTimeout( 600000 ); // What: Test Timeout Call. Why: Probing each kind's hover, press, and focus waits out each look's motion. How: This gives the test ten minutes.
-
-
-		if ( redMotBoo ) await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The preference has to be set before the page loads. How: On the reduced-motion pass, this makes the page match prefers-reduced-motion: reduce.
-
-
+		await preProFun( curPagObj, redMotBoo ); // What: Probe Prepare Call. Why: Probing needs a long timeout and, on the reduced-motion pass, the preference. How: This sets both before the page loads.
 
 		await opeLegFun( curPagObj, legPatStr, 1280 ); // What: Legal Open Call. Why: The links are probed with the page settled. How: This opens and settles it at a desktop width.
 
