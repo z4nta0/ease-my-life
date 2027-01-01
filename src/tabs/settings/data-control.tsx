@@ -658,8 +658,6 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 
-	// #region Export
-
 	const expDatFun = async () => { // What: Export Data Function. Why: The "Export" button needs to build and download a full backup, sourced from the true persisted state rather than only in-memory state. How: This reads the freshest available pick log, builds a JSON blob, announces the result, then triggers the download.
 
 
@@ -736,8 +734,6 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 	};
-
-	// #endregion Export
 
 
 
