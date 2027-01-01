@@ -72,6 +72,13 @@ const CON_HIN_OBJ : Record< string, string[] > = { // What: Conditional Hint Obj
 
 
 
+const DAY_MAX_NUM = 100; // What: Day Maximum Number. Why: Both ease bounds stop at one longest day count. How: The bound steppers and their commit clamps read this.
+const ODD_MAX_NUM = 90;  // What: Odds Maximum Number. Why: A weighted conditional's odds stop short of certainty. How: The raise button stops here.
+const ODD_MIN_NUM = 10;  // What: Odds Minimum Number. Why: A weighted conditional's odds stop short of never. How: The lower button stops here.
+const ODD_STE_NUM = 10;  // What: Odds Step Number. Why: The odds move in even steps. How: Each press of a stepper button moves this many points.
+
+
+
 const RAN_NOT_STR = 'Truly Random conditionals have no options and function like a coin flip. For example, it is 50/50 whether it gets triggered or not.'; // What: Random Note String. Why: The random mode's own settings block has no adjustable control at all, just this fixed explanation. How: This is rendered as the sub-line text of the random-mode Weight row in the ColDisCom below.
 
 // #endregion Constants
@@ -254,7 +261,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const appSooFun = ( dayCouNum : number ) => { // What: Apply Soonest Function. Why: Editing the Soonest/Shortest stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it to a drift amount through PIC_NAM_OBJ.claDriFun, and patches easeMax, lowering easeMin to match if it would otherwise sit above it.
 
 
-		const newAmoNum = PIC_NAM_OBJ.claDriFun( dayCouNum, 100 ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMax actually stores. How: This calls PIC_NAM_OBJ.claDriFun on dayCouNum with a ceiling of 100 days.
+		const newAmoNum = PIC_NAM_OBJ.claDriFun( dayCouNum, DAY_MAX_NUM ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMax actually stores. How: This calls PIC_NAM_OBJ.claDriFun on dayCouNum with a ceiling of 100 days.
 
 
 		patSetFun({ // What: Ease Maximum Patch Call. Why: Raising the soonest bound past the latest bound would invert the range, so easeMin is pulled down to match when needed. How: This commits the new easeMax alongside whichever of easMinNum/newAmoNum is smaller.
@@ -274,7 +281,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const appLatFun = ( dayCouNum : number ) => { // What: Apply Latest Function. Why: Editing the Latest/Longest stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it to a drift amount through PIC_NAM_OBJ.claDriFun, and patches easeMin, raising easeMax to match if it would otherwise fall below it.
 
 
-		const newAmoNum = PIC_NAM_OBJ.claDriFun( dayCouNum, 100 ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMin actually stores. How: This calls PIC_NAM_OBJ.claDriFun on dayCouNum with a ceiling of 100 days.
+		const newAmoNum = PIC_NAM_OBJ.claDriFun( dayCouNum, DAY_MAX_NUM ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMin actually stores. How: This calls PIC_NAM_OBJ.claDriFun on dayCouNum with a ceiling of 100 days.
 
 
 		patSetFun({ // What: Ease Minimum Patch Call. Why: Lowering the latest bound past the soonest bound would invert the range, so easeMax is pulled up to match when needed. How: This commits the new easeMin alongside whichever of easMaxNum/newAmoNum is larger.
@@ -603,8 +610,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 							<WeiSteCom
 								claModObj={ cssModObj }
-								isaLowBoo={ oddPerNum <= 10 } // What: Is-A Low Boolean. Why: The lower button disables at the 10% floor. How: This is true once oddPerNum is 10 or less.
-								isaRaiBoo={ oddPerNum >= 90 } // What: Is-A Raise Boolean. Why: The raise button disables at the 90% ceiling. How: This is true once oddPerNum is 90 or more.
+								isaLowBoo={ oddPerNum <= ODD_MIN_NUM } // What: Is-A Low Boolean. Why: The lower button disables at the floor. How: This is true once oddPerNum is ODD_MIN_NUM or less.
+								isaRaiBoo={ oddPerNum >= ODD_MAX_NUM } // What: Is-A Raise Boolean. Why: The raise button disables at the ceiling. How: This is true once oddPerNum is ODD_MAX_NUM or more.
 								lowButRef={ lowButRef }
 								raiButRef={ raiButRef }
 								valTexStr={ `${ oddPerNum }%` }
@@ -615,10 +622,10 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								onLowWeiFun={ () => { // What: On Lower Weight Function. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
 
 
-									const nexOddNum = Math.max( 10, oddPerNum - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
+									const nexOddNum = Math.max( ODD_MIN_NUM, oddPerNum - ODD_STE_NUM ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by ODD_STE_NUM, clamped at ODD_MIN_NUM.
 
 
-									if ( nexOddNum <= 10 ) raiButRef.current?.focus( { preventScroll : true } ); // What: Floor Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the raise button, which stays usable at the floor.
+									if ( nexOddNum <= ODD_MIN_NUM ) raiButRef.current?.focus( { preventScroll : true } ); // What: Floor Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the raise button, which stays usable at the floor.
 
 
 
@@ -630,10 +637,10 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								onRaiWeiFun={ () => { // What: On Raise Weight Function. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
 
 
-									const nexOddNum = Math.min( 90, oddPerNum + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
+									const nexOddNum = Math.min( ODD_MAX_NUM, oddPerNum + ODD_STE_NUM ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by ODD_STE_NUM, clamped at ODD_MAX_NUM.
 
 
-									if ( nexOddNum >= 90 ) lowButRef.current?.focus( { preventScroll : true } ); // What: Ceiling Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the lower button, which stays usable at the ceiling.
+									if ( nexOddNum >= ODD_MAX_NUM ) lowButRef.current?.focus( { preventScroll : true } ); // What: Ceiling Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the lower button, which stays usable at the ceiling.
 
 
 
@@ -716,7 +723,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							dayValNum={ sooDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ sooLabStr }
-							maxValNum={ 100 }
+							maxValNum={ DAY_MAX_NUM }
 							subKeyStr={ String( sooDayNum ) }
 							subTexEle={ sooSubStr }
 							uniWorStr={ sooDayNum === 1 ? 'day' : 'days' } // What: Unit Word String. Why: The unit word must agree with the day count. How: This picks "day" for 1, else "days".
@@ -733,7 +740,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							dayValNum={ latDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ latLabStr }
-							maxValNum={ 100 }
+							maxValNum={ DAY_MAX_NUM }
 							subKeyStr={ String( latDayNum ) }
 							subTexEle={ latSubStr }
 							uniWorStr={ latDayNum === 1 ? 'day' : 'days' } // What: Unit Word String. Why: The unit word must agree with the day count. How: This picks "day" for 1, else "days".

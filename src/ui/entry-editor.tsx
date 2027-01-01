@@ -41,12 +41,24 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * the caller commits it.
  *
  * Sections:
+ *  - Constants
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const LAT_MAX_NUM = 90; // What: Latest Maximum Number. Why: An item's later ease bound stops at one longest day count. How: The bound's stepper and its commit clamp read this.
+const SOO_MAX_NUM = 60; // What: Soonest Maximum Number. Why: An item's sooner ease bound stops at one longest day count. How: The bound's stepper and its commit clamp read this.
+const WEI_MAX_NUM = 9;  // What: Weight Maximum Number. Why: An item's weight stops at one ceiling. How: The weight stepper's raise button reads this.
+const WEI_MIN_NUM = 1;  // What: Weight Minimum Number. Why: An item's weight stops at one floor. How: The weight stepper's lower button reads this.
+
+// #endregion Constants
 
 
 
@@ -220,7 +232,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const setSooFun = ( dayCouNum : number ) => { // What: Set Soonest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed "Soonest"/"Shortest" day count back onto the item's own easeMax field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
 
 
-		const newMaxNum = PIC_NAM_OBJ.claDriFun( dayCouNum, 60 ); // What: New Maximum Number. Why: The typed day count needs converting back into the drift value item.easeMax actually stores. How: This clamps dayCouNum to [1, 60] then converts it via PIC_NAM_OBJ.claDriFun.
+		const newMaxNum = PIC_NAM_OBJ.claDriFun( dayCouNum, SOO_MAX_NUM ); // What: New Maximum Number. Why: The typed day count needs converting back into the drift value item.easeMax actually stores. How: This clamps dayCouNum to [1, 60] then converts it via PIC_NAM_OBJ.claDriFun.
 
 
 		onPatIteFun({ // What: Patch Item Call. Why: Lowering easeMax can push it below the existing easeMin, which would invert the band. How: This writes the new easeMax into the draft, clamping easeMin down to match if it would otherwise exceed the new easeMax.
@@ -265,7 +277,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const setLatFun = ( dayCouNum : number ) => { // What: Set Latest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed "Latest"/"Longest" day count back onto the item's own easeMin field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
 
 
-		const newMinNum = PIC_NAM_OBJ.claDriFun( dayCouNum, 90 ); // What: New Minimum Number. Why: The typed day count needs converting back into the drift value item.easeMin actually stores. How: This clamps dayCouNum to [1, 90] then converts it via PIC_NAM_OBJ.claDriFun.
+		const newMinNum = PIC_NAM_OBJ.claDriFun( dayCouNum, LAT_MAX_NUM ); // What: New Minimum Number. Why: The typed day count needs converting back into the drift value item.easeMin actually stores. How: This clamps dayCouNum to [1, 90] then converts it via PIC_NAM_OBJ.claDriFun.
 
 
 		onPatIteFun({ // What: Patch Item Call. Why: Raising easeMin can push it above the existing easeMax, which would invert the band. How: This writes the new easeMin into the draft, clamping easeMax up to match if it would otherwise fall under the new easeMin.
@@ -373,7 +385,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							dayValNum={ sooDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ sooLabStr }
-							maxValNum={ 60 }
+							maxValNum={ SOO_MAX_NUM }
 							rowTipEle={ eurTipEle }
 							subKeyStr={ subKeyFun( sooDayNum ) } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ sooSubEle }
@@ -391,7 +403,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							dayValNum={ latDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ latLabStr }
-							maxValNum={ 90 }
+							maxValNum={ LAT_MAX_NUM }
 							rowTipEle={ eurTipEle }
 							subKeyStr={ subKeyFun( latDayNum ) } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ latSubEle }
@@ -454,15 +466,15 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 						<WeiSteCom
 							claModObj={ cssModObj }
-							isaLowBoo={ iteDatObj.weight <= 1 }
-							isaRaiBoo={ iteDatObj.weight >= 9 }
+							isaLowBoo={ iteDatObj.weight <= WEI_MIN_NUM }
+							isaRaiBoo={ iteDatObj.weight >= WEI_MAX_NUM }
 							valTexStr={ `w${ iteDatObj.weight }` }
 
 							lowAriStr='Less weight'
 							raiAriStr='More weight'
 
-							onLowWeiFun={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) } // What: On Lower Weight Function. Why: The weight never drops below 1. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun.
-							onRaiWeiFun={ () => onPatIteFun( { weight : Math.min( 9, iteDatObj.weight + 1 ) } ) } // What: On Raise Weight Function. Why: The weight never rises above 9. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun.
+							onLowWeiFun={ () => onPatIteFun( { weight : Math.max( WEI_MIN_NUM, iteDatObj.weight - 1 ) } ) } // What: On Lower Weight Function. Why: The weight never drops below WEI_MIN_NUM. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun.
+							onRaiWeiFun={ () => onPatIteFun( { weight : Math.min( WEI_MAX_NUM, iteDatObj.weight + 1 ) } ) } // What: On Raise Weight Function. Why: The weight never rises above WEI_MAX_NUM. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun.
 						/>{ /* What: Weight Stepper Component. Why: The weighted/dynamic weight needs a compact minus/value/plus control. How: This shows "w" and the item's weight between the two buttons, each disabled at its limit. Its stepper div carries a data-element-name-hook that help mode reads. */ }
 
 
