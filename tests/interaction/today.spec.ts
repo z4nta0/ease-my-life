@@ -267,7 +267,11 @@ test( 'a Today card lifts on hover and presses in, but not in Edit Mode', async 
 	await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The transform is read as soon as the pointer lands. How: This turns the easing off, while the lift and press still apply.
 
 
-	const carArtLoc = curPagObj.locator( ENT_CAR_STR ).first();                                                  // What: Card Article Locator. Why: One ordinary card stands for the list. How: This finds the first.
+	const carArtLoc = curPagObj.locator( ENT_CAR_STR ).first(); // What: Card Article Locator. Why: One ordinary card stands for the list. How: This finds the first.
+	const carPosObj = { x : 40, y : 8 };                        // What: Card Position Object. Why: Both hovers are read at one spot. How: This is a point near the card's top, clear of its controls.
+
+
+
 	const traReaFun = () => carArtLoc.evaluate( ( carCurEle ) => new DOMMatrix( getComputedStyle( carCurEle ).transform ) ); // What: Transform Read Function. Why: The lift and press are both transforms. How: This reads the card's computed one.
 
 
@@ -276,7 +280,7 @@ test( 'a Today card lifts on hover and presses in, but not in Edit Mode', async 
 
 	await carArtLoc.scrollIntoViewIfNeeded(); // What: Card Scroll Call. Why: The pointer needs the card on screen. How: This scrolls to it.
 
-	await carArtLoc.hover( { position : { x : 40, y : 8 } } ); // What: Card Hover Call. Why: The lift shows under the pointer. How: This hovers the card near its top, clear of its controls.
+	await carArtLoc.hover( { position : carPosObj } ); // What: Card Hover Call. Why: The lift shows under the pointer. How: This hovers the card near its top, clear of its controls.
 
 	expect( ( await traReaFun() ).m42 ).toBeLessThan( 0 ); // What: Lift Assertion. Why: A hovered card rises. How: This checks its vertical shift is upward.
 
@@ -298,7 +302,7 @@ test( 'a Today card lifts on hover and presses in, but not in Edit Mode', async 
 
 	await curPagObj.locator( EDI_OPE_STR ).first().click(); // What: Edit Open Call. Why: In Edit Mode a card drags rather than toggles. How: This opens Edit Mode.
 
-	await carArtLoc.hover( { position : { x : 40, y : 8 } } ); // What: Edit Hover Call. Why: The same spot is read again. How: This hovers the card.
+	await carArtLoc.hover( { position : carPosObj } ); // What: Edit Hover Call. Why: The same spot is read again. How: This hovers the card.
 
 	expect( ( await traReaFun() ).m42 ).toBe( 0 ); // What: No Lift Assertion. Why: A draggable card stays put. How: This checks it has no vertical shift.
 

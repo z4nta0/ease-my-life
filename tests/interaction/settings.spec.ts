@@ -34,12 +34,21 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The side place
  * every flow fails on any page or console error.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Module Init
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const SCR_TAP_OBJ = { x : 340, y : 400 }; // What: Scrim Tap Object. Why: Each scrim tap lands on the dimmed area beside the drawer. How: This is a point near the scrim's right edge, clear of the drawer that covers its left side.
+
+// #endregion Constants
 
 
 
@@ -196,6 +205,8 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 
 
 
+	// #region Escape Close
+
 	await raiHanLoc.click(); // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
 
 	await expect( appMaiLoc, 'main area while the drawer is open' ).toHaveAttribute( 'inert', '' ); // What: Main Inert Assertion. Why: An open drawer holds the visitor in itself. How: This expects the main area inert.
@@ -206,10 +217,18 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 	await expect( raiHanLoc, 'handle after Escape' ).toBeFocused();                                                                                               // What: Handle Focus Assertion. Why: Focus must come back to the control that opened the drawer. How: This expects the handle focused.
 	await expect( curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first(), 'rail after Escape' ).not.toHaveAttribute( 'data-rail-open-active', '' ); // What: Rail Closed Assertion. Why: Escape closes the drawer itself. How: This expects the rail no longer open.
 
-	await raiHanLoc.click();                                                                                               // What: Drawer Reopen Call. Why: The scrim is checked on its own opening. How: This presses the handle again.
-	await curPagObj.locator( 'div[aria-hidden="true"][class*="raiScrDiv"]' ).click( { position : { x : 340, y : 400 } } ); // What: Scrim Tap Call. Why: A tap on the dimmed area closes the drawer. How: This clicks the scrim's right edge, clear of the drawer that covers its left side.
+	// #endregion Escape Close
+
+
+
+	// #region Scrim Tap Close
+
+	await raiHanLoc.click();                                                                                      // What: Drawer Reopen Call. Why: The scrim is checked on its own opening. How: This presses the handle again.
+	await curPagObj.locator( 'div[aria-hidden="true"][class*="raiScrDiv"]' ).click( { position : SCR_TAP_OBJ } ); // What: Scrim Tap Call. Why: A tap on the dimmed area closes the drawer. How: This clicks the scrim's right edge, clear of the drawer that covers its left side.
 
 	await expect( raiHanLoc, 'handle after the scrim tap' ).toBeFocused(); // What: Scrim Focus Assertion. Why: Focus returns to the handle on this close too. How: This expects the handle focused.
+
+	// #endregion Scrim Tap Close
 
 
 } );
@@ -243,7 +262,7 @@ test( 'a tap on the rail drawer scrim still closes the drawer while help mode is
 
 	await helDraFun( curPagObj ); // What: Help Drawer Call. Why: The guard under test only runs with help mode on, and the drawer is the layer under test. How: This sizes the page, turns help mode on, and opens the drawer.
 
-	await curPagObj.locator( '[data-element-name-hook~="raiScrDiv"]' ).click( { position : { x : 340, y : 400 } } ); // What: Scrim Tap Call. Why: A tap on the dimmed area closes the drawer. How: This clicks the scrim's right edge, clear of the drawer that covers its left side.
+	await curPagObj.locator( '[data-element-name-hook~="raiScrDiv"]' ).click( { position : SCR_TAP_OBJ } ); // What: Scrim Tap Call. Why: A tap on the dimmed area closes the drawer. How: This clicks the scrim's right edge, clear of the drawer that covers its left side.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first(), 'rail after the scrim tap' ).not.toHaveAttribute( 'data-rail-open-active', '' ); // What: Rail Closed Assertion. Why: The scrim tap closes the drawer even with help mode on. How: This expects the rail no longer open.
 	await expect( raiHanLoc, 'handle after the scrim tap' ).toBeFocused();                                                                                               // What: Handle Focus Assertion. Why: Focus returns to the handle on this close too. How: This expects the handle focused.
