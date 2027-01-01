@@ -1001,7 +1001,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 	const monHinStr : string | null = tasRcdObj.dateMode === 'nthWeekday' // What: Month Hint String. Why: Each monthly date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint or the plain-date one, null when neither edge case applies.
 		? ( ( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) === 5 ? MON_FIF_STR : null ) // What: Nth-Weekday Hint Branch. Why: A requested 5th occurrence doesn't exist in every month. How: This gives the hint only for an ordinal of 5.
-		: ( ( tasRcdObj.dayOfMonth || 1 ) > 28 ? MON_SHO_STR : null );           // What: Plain Date Hint Branch. Why: A day past 28 doesn't exist in every month. How: This gives the hint only for a day past 28.
+		: ( ( tasRcdObj.dayOfMonth || TAS_NAM_OBJ.DUE_DOM_NUM ) > 28 ? MON_SHO_STR : null );           // What: Plain Date Hint Branch. Why: A day past 28 doesn't exist in every month. How: This gives the hint only for a day past 28.
 	const yeaFifBoo = tasRcdObj.dateMode === 'nthWeekday' && ( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) === 5;                        // What: Year Fifth Boolean. Why: Only a yearly 5th-occurrence rule has a fallback to name. How: This is true in nth-weekday mode with an ordinal of 5.
 	const yeaHinStr : string | null = yeaFifBoo ? YEA_FIF_STR : null; // What: Year Hint String. Why: A requested 5th occurrence doesn't exist in every year for a given month. How: This gives the hint only while yeaFifBoo holds.
 
@@ -1085,7 +1085,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 			className={` ${ cssModObj.ancPicSel } `}
 
 			monNamArr={ MON_ABB_ARR }
-			value={ tasRcdObj.month || 1 } // What: Value. Why: The select needs a month to show before one is set. How: This shows the reminder's month, or January's 1 when it's missing or 0.
+			value={ tasRcdObj.month || TAS_NAM_OBJ.DUE_MON_NUM } // What: Value. Why: The select needs a month to show before one is set. How: This shows the reminder's month, or DUE_MON_NUM when it's missing or 0.
 
 			ariLabStr='Month'
 			desIdeStr={ schNotStr }
@@ -1321,7 +1321,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 							shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The monthly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
 								? <>on the { ordSufFun( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday, e.g. "the 2nd Tuesday". How: This names tasRcdObj's own nthOrdinal and nthWeekday.
-								: <>every { ordSufFun( tasRcdObj.dayOfMonth || 1 ) }</>                                               // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain ordinal day, e.g. "every 15th". How: This names tasRcdObj's own dayOfMonth.
+								: <>every { ordSufFun( tasRcdObj.dayOfMonth || TAS_NAM_OBJ.DUE_DOM_NUM ) }</>                                               // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain ordinal day, e.g. "every 15th". How: This names tasRcdObj's own dayOfMonth.
 							} of the month</strong>
 
 
@@ -1358,7 +1358,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 									dayCouNum={ 31 }
 									ordLabBoo={ true }
-									value={ tasRcdObj.dayOfMonth || 1 } // What: Value. Why: The select needs a day to show before one is set. How: This shows tasRcdObj.dayOfMonth, or the shared fallback when it's missing or 0.
+									value={ tasRcdObj.dayOfMonth || TAS_NAM_OBJ.DUE_DOM_NUM } // What: Value. Why: The select needs a day to show before one is set. How: This shows tasRcdObj.dayOfMonth, or the shared fallback when it's missing or 0.
 
 									ariLabStr='Day of the month'
 									desIdeStr={ schNotStr }
@@ -1426,8 +1426,8 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 							shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The yearly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
-								? <>the { ordSufFun( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ] } of { MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday within a named month, e.g. "the 2nd Tuesday of June". How: This names tasRcdObj's own nthOrdinal, nthWeekday, and month.
-								: <>{ MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] } { tasRcdObj.day || 1 }</>                                                                         // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain month/day, e.g. "June 15". How: This names tasRcdObj's own month and day.
+								? <>the { ordSufFun( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? TAS_NAM_OBJ.NTH_WDY_NUM ] } of { MON_FUL_ARR[ ( tasRcdObj.month || TAS_NAM_OBJ.DUE_MON_NUM ) - 1 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday within a named month, e.g. "the 2nd Tuesday of June". How: This names tasRcdObj's own nthOrdinal, nthWeekday, and month.
+								: <>{ MON_FUL_ARR[ ( tasRcdObj.month || TAS_NAM_OBJ.DUE_MON_NUM ) - 1 ] } { tasRcdObj.day || TAS_NAM_OBJ.DUE_DAY_NUM }</>                                                                         // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain month/day, e.g. "June 15". How: This names tasRcdObj's own month and day.
 							}</strong>
 
 
@@ -1481,7 +1481,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 										dayCouNum={ 31 }
 										ordLabBoo={ false }
-										value={ tasRcdObj.day || 1 } // What: Value. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or the shared fallback when it's missing or 0.
+										value={ tasRcdObj.day || TAS_NAM_OBJ.DUE_DAY_NUM } // What: Value. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or the shared fallback when it's missing or 0.
 
 										ariLabStr='Day'
 										desIdeStr={ schNotStr }

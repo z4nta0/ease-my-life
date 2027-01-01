@@ -47,6 +47,7 @@ import { useFliRaiFun } from '../../ui/flip-rail.ts';             // What: Use F
 import { useFocHanFun } from '../../ui/focus-handoff.ts';         // What: Use Focus Handoff Function. Why: A step change or a delete confirm must not drop focus to the page. How: This is called once inside PicForCom.
 import { useIteDraFun } from '../../ui/record-draft.ts';          // What: Use Item Draft Function. Why: An added pool item's editor edits a local draft, committed into the pool only on "Save". How: This is called once with whichever pool item's editor is open.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';         // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicForCom.
+import { WDY_IND_ARR  } from '../../utils/date.ts';               // What: Weekday Index Array. Why: The "Weekdays" preset picks Monday through Friday. How: A copy is handed to the day filter.
 import { WdyChiCom    } from '../../ui/weekday-chips.tsx';        // What: Weekday Chip Component. Why: The daily-schedule block needs a 7-day picker for which weekdays a picker may run on. How: This is rendered in PicForCom's schedule block, wired to the runDowArr state.
 import { wirEdgFun    } from '../../ui/edge-fade.ts';             // What: Wire Edge Function. Why: The create form's conditional rail needs its edge fades wired from a callback ref. How: This is called with the rail's element and returns the teardown stored in raiCleRef.
 
@@ -1656,7 +1657,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 													type='button'
 
-													onClick={ () => setRunDowArr( witLocFun( [ 1, 2, 3, 4, 5 ] ) ) }
+													onClick={ () => setRunDowArr( witLocFun( [ ...WDY_IND_ARR ] ) ) }
 												>Weekdays</button>{ /* What: Day Preset Button Element. Why: This is a common one-tap pattern for chore-like pickers. How: This calls witLocFun with Monday through Friday. */ }
 
 												<button

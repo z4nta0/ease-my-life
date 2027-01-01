@@ -16,6 +16,7 @@ import { monDatFun   } from '../utils/date.ts';      // What: Month Date Functio
 import { nwmDayFun   } from '../utils/date.ts';      // What: Nth-Weekday-Month Day Function. Why: An nth-weekday schedule needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
 import { ordSufFun   } from '../utils/date.ts';      // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier Function. Why: A new reminder with no ID of its own needs a fresh one. How: This mints a 'tk_' ID.
+import { WDY_IND_ARR } from '../utils/date.ts';      // What: Weekday Index Array. Why: A Monday through Friday set is named "Every weekday". How: This holds the weekday numbers 1 to 5.
 import { wkdDayFun   } from '../utils/date.ts';      // What: Weekend Day Function. Why: The weekend exclusions need one rule for which days count as the weekend. How: This is called with the date being checked.
 
 
@@ -109,6 +110,9 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
 
 // #region Constants
 
+const DUE_DAY_NUM = 1; // What: Due Day Number. Why: An annual plain-date target with no saved day needs one. How: This is the 1st, read as that fallback.
+const DUE_DOM_NUM = 1; // What: Due Day-Of-Month Number. Why: A monthly plain-date target with no saved day needs one. How: This is the 1st, read as that fallback.
+const DUE_MON_NUM = 1; // What: Due Month Number. Why: An annual target with no saved month needs one. How: This is January, read as that fallback.
 const NTH_ORD_NUM = 1; // What: Nth Ordinal Number. Why: An nth-weekday rule with no saved occurrence needs one, and every reader must agree. How: This is the 1st occurrence, read as that fallback.
 const NTH_WDY_NUM = 0; // What: Nth Weekday Number. Why: An nth-weekday rule with no saved weekday needs one, and its readers must agree. How: This is Sunday's day number, read as that fallback.
 const TAS_KIN_ARR : readonly RemKinTyp[] = [ 'once', 'recurring' ]; // What: Task Kind Array. Why: The one-time and recurring reminder classes are walked together wherever both are read. How: This lists the two kinds in the order the screens show them.
@@ -362,6 +366,53 @@ function defTasFun ( tasInpObj : Partial< TasRcdTyp > = {} ) : TasRcdTyp {
 
 
 
+// #region dueDayFun
+
+/**
+ * dueDayFun = Due Day Function
+ *
+ * @summary
+ * Whether a date is the target day within its month for a monthly or annual
+ * task: its Nth weekday in that mode, otherwise the plain day, clamped to
+ * the month's real length.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tasRcdObj - Task Record Object: The task, read for its date mode and
+ *                    weekday rule.
+ * @param cheDatObj - Check Date Object: The date to judge, in the task's
+ *                    target month.
+ * @param tarDomNum - Target Day-Of-Month Number: The plain-date mode's day.
+ *
+ * @returns Whether cheDatObj is the target day.
+ *
+ * @example
+ * ```ts
+ * dueDayFun(tasRcdObj, cheDatObj, 31) // => true on 30 April
+ * ```
+ *
+*/
+
+const dueDayFun = ( tasRcdObj : TasRcdTyp, cheDatObj : Date, tarDomNum : number ) : boolean => { // What: Due Day Function. Why: Monthly and annual due checks resolve their target day the same way. How: This compares cheDatObj's date with the Nth weekday in that mode, else with tarDomNum clamped to the month's length.
+
+
+	if ( tasRcdObj.dateMode === 'nthWeekday' ) return cheDatObj.getDate() === nwmDayFun( cheDatObj.getFullYear(), cheDatObj.getMonth() + 1, tasRcdObj.nthOrdinal || NTH_ORD_NUM, tasRcdObj.nthWeekday ?? NTH_WDY_NUM ); // What: Nth-Weekday Mode Guard. Why: In this mode the target day is whichever Nth weekday nwmDayFun resolves for cheDatObj's own month, not a plain day at all. How: This returns that comparison directly, short-circuiting the plain-date branch below.
+
+
+
+	const dimValNum = dimCouFun( cheDatObj.getFullYear(), cheDatObj.getMonth() + 1 ); // What: Days-In-Month Value Number. Why: A plain-date target must clamp to however many real days cheDatObj's own month actually has this year. How: This calls dimCouFun for cheDatObj's own year and month.
+
+
+
+	return cheDatObj.getDate() === Math.min( tarDomNum, dimValNum ); // What: Plain Day Return. Why: A 31st or Feb 29th target still resolves in a shorter month. How: This compares cheDatObj's date with tarDomNum clamped to dimValNum.
+
+
+};
+
+// #endregion dueDayFun
+
+
+
 // #region intCouFun
 
 /**
@@ -507,16 +558,7 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 
 
 
-			if ( tasRcdObj.dateMode === 'nthWeekday' ) return cheDatObj.getDate() === nwmDayFun( cheDatObj.getFullYear(), cheDatObj.getMonth() + 1, tasRcdObj.nthOrdinal || NTH_ORD_NUM, tasRcdObj.nthWeekday ?? NTH_WDY_NUM ); // What: Nth-Weekday Mode Guard. Why: In this mode the target day is whichever Nth weekday nwmDayFun resolves for cheDatObj's own month, not a plain day-of-month at all. How: This returns that comparison directly, short-circuiting the plain-date branch below.
-
-
-
-			const dimValNum = dimCouFun( cheDatObj.getFullYear(), cheDatObj.getMonth() + 1 ); // What: Days-In-Month Value Number. Why: A plain-date target must clamp to however many real days cheDatObj's own month actually has. How: This calls dimCouFun for cheDatObj's own year and month.
-			const tarDayNum = Math.min( tasRcdObj.dayOfMonth || 1, dimValNum );               // What: Target Day Number. Why: This is the actual target day-of-month, clamped so e.g. a 31st target still resolves in a 30-day month. How: This clamps tasRcdObj's own dayOfMonth against dimValNum.
-
-
-
-			return cheDatObj.getDate() === tarDayNum; // What: Monthly Case Return. Why: The plain-date branch's own due-ness is a straight comparison against the clamped target day. How: This compares cheDatObj's own date-of-month against tarDayNum.
+			return dueDayFun( tasRcdObj, cheDatObj, tasRcdObj.dayOfMonth || DUE_DOM_NUM ); // What: Monthly Case Return. Why: The monthly and annual target day is judged the same way within its month. How: This calls dueDayFun with the task's own day-of-month.
 
 
 		}
@@ -535,16 +577,7 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 
 
 
-			if ( tasRcdObj.dateMode === 'nthWeekday' ) return cheDatObj.getDate() === nwmDayFun( cheDatObj.getFullYear(), tasRcdObj.month, tasRcdObj.nthOrdinal || NTH_ORD_NUM, tasRcdObj.nthWeekday ?? NTH_WDY_NUM ); // What: Nth-Weekday Mode Guard. Why: In this mode the target day is whichever Nth weekday nwmDayFun resolves within tasRcdObj's own target month, not a plain day at all. How: This returns that comparison directly, short-circuiting the plain-date branch below.
-
-
-
-			const dimValNum = dimCouFun( cheDatObj.getFullYear(), tasRcdObj.month ); // What: Days-In-Month Value Number. Why: A plain-date target must clamp to however many real days the target month actually has this year (Feb 29 in a leap year, Feb 28 otherwise). How: This calls dimCouFun for cheDatObj's own year and tasRcdObj's own month.
-			const tarDayNum = Math.min( tasRcdObj.day || 1, dimValNum );             // What: Target Day Number. Why: This is the actual target day, clamped so e.g. a Feb 29th target still resolves in a common year. How: This clamps tasRcdObj's own day against dimValNum.
-
-
-
-			return cheDatObj.getDate() === tarDayNum; // What: Annual Case Return. Why: The plain-date branch's own due-ness is a straight comparison against the clamped target day. How: This compares cheDatObj's own date-of-month against tarDayNum.
+			return dueDayFun( tasRcdObj, cheDatObj, tasRcdObj.day || DUE_DAY_NUM ); // What: Annual Case Return. Why: Past the month guard, the target day is judged like a monthly one. How: This calls dueDayFun with the task's own day.
 
 
 		}
@@ -782,7 +815,7 @@ const tasKinFun = ( tasRcdObj : TasRcdTyp ) : 'once' | 'recurring' => isaReuFun(
  *
 */
 
-const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === 5 && [ 1, 2, 3, 4, 5 ].every( ( dowValNum ) => dowSetArr.includes( dowValNum ) ); // What: Is-A Weekday Function. Why: Both weekly summary branches name an exactly Monday through Friday set, as "Every weekday" or "weekdays". How: This checks the set's length and each of the 5 weekday numbers.
+const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === WDY_IND_ARR.length && WDY_IND_ARR.every( ( dowValNum ) => dowSetArr.includes( dowValNum ) ); // What: Is-A Weekday Function. Why: Both weekly summary branches name an exactly Monday through Friday set, as "Every weekday" or "weekdays". How: This checks the set's length and each of WDY_IND_ARR's numbers.
 
 // #endregion isaWdyFun
 
@@ -961,7 +994,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 			const dayLabStr = tasRcdObj.dateMode === 'nthWeekday' // What: Day Label String. Why: The day clause reads completely differently depending on dateMode. How: This branches on tasRcdObj's own dateMode, naming either an Nth-weekday or a plain ordinal day.
 				? `${ ordSufFun( tasRcdObj.nthOrdinal || NTH_ORD_NUM ) } ${ DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? NTH_WDY_NUM ] }` // What: Nth-Weekday Branch. Why: This mode names the target occurrence and weekday. How: This joins the ordinal nthOrdinal with its full weekday name.
-				: ordSufFun( tasRcdObj.dayOfMonth || 1 );                                                     // What: Plain Date Branch. Why: This mode names only the target day-of-month. How: This suffixes dayOfMonth via ordSufFun.
+				: ordSufFun( tasRcdObj.dayOfMonth || DUE_DOM_NUM );                                                     // What: Plain Date Branch. Why: This mode names only the target day-of-month. How: This suffixes dayOfMonth via ordSufFun.
 
 
 
@@ -975,11 +1008,11 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 			const intCouNum = intCouFun( tasRcdObj );                                                                               // What: Interval Count Number. Why: This decides both the unit phrasing and the interpolated count below. How: This reads tasRcdObj's own interval, floored at 1.
 			const uniLabStr = intCouNum === 1 ? 'Yearly' : `Every ${ intCouNum } years`;                                            // What: Unit Label String. Why: A plain annual cadence reads better as "Yearly" than "Every 1 years". How: This picks the singular phrasing only when intCouNum is exactly 1.
-			const monAbbStr = new Date( 2001, ( tasRcdObj.month || 1 ) - 1, 1 ).toLocaleDateString( 'en-US', { month : 'short' } ); // What: Month Abbreviation String. Why: The Nth-weekday branch below needs a short month name to name the target month. How: This builds a throwaway Date (year 2001 is arbitrary) from tasRcdObj's own month and formats it.
+			const monAbbStr = new Date( 2001, ( tasRcdObj.month || DUE_MON_NUM ) - 1, 1 ).toLocaleDateString( 'en-US', { month : 'short' } ); // What: Month Abbreviation String. Why: The Nth-weekday branch below needs a short month name to name the target month. How: This builds a throwaway Date (year 2001 is arbitrary) from tasRcdObj's own month and formats it.
 
 			const dayLabStr = tasRcdObj.dateMode === 'nthWeekday' // What: Day Label String. Why: The day clause reads completely differently depending on dateMode. How: This branches on tasRcdObj's own dateMode, naming either an Nth-weekday-of-month or a plain month/day via the locale's own short date formatting.
 				? `${ ordSufFun( tasRcdObj.nthOrdinal || NTH_ORD_NUM ) } ${ DAY_ABB_ARR[ tasRcdObj.nthWeekday ?? NTH_WDY_NUM ] } of ${ monAbbStr }`                           // What: Nth-Weekday Branch. Why: This mode names the target occurrence, weekday, and month. How: This joins the ordinal nthOrdinal, the short weekday name, and monAbbStr.
-				: monDatFun( new Date( 2001, ( tasRcdObj.month || 1 ) - 1, tasRcdObj.day || 1 ) ); // What: Plain Date Branch. Why: This mode names only the target month and day. How: This formats a throwaway Date (year 2001 is arbitrary) with the locale's own short date formatting.
+				: monDatFun( new Date( 2001, ( tasRcdObj.month || DUE_MON_NUM ) - 1, tasRcdObj.day || DUE_DAY_NUM ) ); // What: Plain Date Branch. Why: This mode names only the target month and day. How: This formats a throwaway Date (year 2001 is arbitrary) with the locale's own short date formatting.
 
 
 
@@ -1199,6 +1232,10 @@ function optForFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 
 
 
+const skiActFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => !!tasRcdObj.skipUntil && dayIsoStr < tasRcdObj.skipUntil; // What: Skip Active Function. Why: A manual skip holds until its date arrives, judged the same way everywhere. How: This is true while dayIsoStr is before the task's skipUntil.
+
+
+
 // #region nexEliFun
 
 /**
@@ -1273,7 +1310,7 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 
 
 
-		if ( resSkiBoo && tasRcdObj.skipUntil && isoDayFun( curDatObj ) < tasRcdObj.skipUntil ) continue; // What: Active Skip Guard. Why: When resSkiBoo is honored, a day still inside an active skipUntil window can't be the next eligible one either. How: This skips to the next iteration when all 3 conditions hold.
+		if ( resSkiBoo && skiActFun( tasRcdObj, isoDayFun( curDatObj ) ) ) continue; // What: Active Skip Guard. Why: When resSkiBoo is honored, a day still inside an active skipUntil window can't be the next eligible one either. How: This skips to the next iteration when all 3 conditions hold.
 
 
 
@@ -1369,7 +1406,7 @@ function todVisFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 		cauValArr.push( ...excCauFun( optNorObj, isaWkdBoo, isaHolBoo ) ); // What: Exclusion Causes Push. Why: This class may have opted out of showing on a weekend or a holiday, and today may be one, and each applicable cause is named. How: This pushes 'weekends' and 'holidays' as excCauFun finds them.
 
 
-		if ( tasRcdObj.skipUntil && cheIsoStr < tasRcdObj.skipUntil ) cauValArr.push( 'skipUntil' ); // What: Skip-Until Cause Push. Why: The user manually skipped tasRcdObj until a later date that hasn't arrived yet. How: This pushes 'skipUntil' while cheIsoStr hasn't reached tasRcdObj's own skipUntil.
+		if ( skiActFun( tasRcdObj, cheIsoStr ) ) cauValArr.push( 'skipUntil' ); // What: Skip-Until Cause Push. Why: The user manually skipped tasRcdObj until a later date that hasn't arrived yet. How: This pushes 'skipUntil' while skiActFun says the skip still holds.
 
 
 	}
@@ -1453,7 +1490,7 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 
 
 
-		if ( curTasObj.skipUntil && cheIsoStr < curTasObj.skipUntil ) return false; // What: Manual Skip Guard. Why: The user manually skipped curTasObj until a later date that hasn't arrived yet. How: This returns false while cheIsoStr hasn't reached curTasObj's own skipUntil.
+		if ( skiActFun( curTasObj, cheIsoStr ) ) return false; // What: Manual Skip Guard. Why: The user manually skipped curTasObj until a later date that hasn't arrived yet. How: This returns false while skiActFun says the skip still holds.
 
 
 
@@ -1483,6 +1520,9 @@ const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import thi
 	datModFun   : datModFun,   // What: Date Mode Function. Why: Callers read a schedule's date mode, with a missing one read as the date mode, by this exact name. How: This exports datModFun under its own matching name.
 	defOptFun   : defOptFun,   // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun   : defTasFun,   // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.
+	DUE_DAY_NUM : DUE_DAY_NUM, // What: Due Day Number. Why: An unsaved annual day reads as this one fallback everywhere. How: This exports DUE_DAY_NUM under its own matching name.
+	DUE_DOM_NUM : DUE_DOM_NUM, // What: Due Day-Of-Month Number. Why: An unsaved monthly day reads as this one fallback everywhere. How: This exports DUE_DOM_NUM under its own matching name.
+	DUE_MON_NUM : DUE_MON_NUM, // What: Due Month Number. Why: An unsaved annual month reads as this one fallback everywhere. How: This exports DUE_MON_NUM under its own matching name.
 	dueTodFun   : dueTodFun,   // What: Due Today Function. Why: Callers need the due, non-hidden, sorted task list by this exact name. How: This exports dueTodFun under its own matching name.
 	isaDonFun   : isaDonFun,   // What: Is-A Done Function. Why: Callers check whether a task's own occurrence is already completed by this exact name. How: This exports isaDonFun under its own matching name.
 	isaDueFun   : isaDueFun,   // What: Is-A Due Function. Why: Callers check whether a task is due on a given date by this exact name. How: This exports isaDueFun under its own matching name.
