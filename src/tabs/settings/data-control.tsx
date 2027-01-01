@@ -167,6 +167,66 @@ function forWheFun ( isoTimStr : string | null ) : string { // What: Format When
 
 // #region Components
 
+type DucProTyp = { icoNamStr : string, kinValStr : string, tipTexStr : string, worTexStr : string }; // What: Disabled-Button-Component Props Type. Why: Each disabled data button names its glyph, look, words, and reason. How: This types DisButCom's props.
+
+// #region DisButCom
+
+/**
+ * DisButCom = Disabled Button Component
+ *
+ * @summary
+ * A disabled data control button wrapped in a tip, so that on hover or focus
+ * it still says why it can't be pressed.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.icoNamStr - Icon Name String: The button's glyph.
+ * @param props.kinValStr - Kind Value String: The button's look.
+ * @param props.tipTexStr - Tip Text String: Why the button is disabled.
+ * @param props.worTexStr - Word Text String: The button's words.
+ *
+ * @returns The disabled button inside its tip.
+ *
+ * @example
+ * ```tsx
+ * DisButCom({ icoNamStr, kinValStr, ... }) // => <DisButCom />
+ * ```
+ *
+*/
+
+function DisButCom ( { icoNamStr, kinValStr, tipTexStr, worTexStr } : DucProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<InfTipCom
+			className={ cssModObj.disTipSpa }
+
+			labTexStr={ tipTexStr }
+		>{ /* What: Info Tip Component. Why: A disabled button still needs to explain, on hover/focus, exactly why it is disabled. How: This wraps a disabled ButBasCom. */ }
+
+
+			<ButBasCom
+				disabled
+				icoNamStr={ icoNamStr }
+				kinValStr={ kinValStr }
+				sizValStr='sm'
+			>{ worTexStr }</ButBasCom>{ /* What: Button Base Component. Why: This is the disabled button the tip explains. How: This renders with no onClick at all, since it is always disabled. */ }
+
+
+		</InfTipCom>
+
+
+	);
+
+
+}
+
+// #endregion DisButCom
+
+
+
 type IocProTyp = { labTexStr : string, steTexEle : React.ReactNode, warTexEle? : React.ReactNode }; // What: Install-Row-Component Props Type. Why: Each install note names itself and its steps, and may add a warning. How: This types InsRowCom's props.
 
 // #region InsRowCom
@@ -1129,22 +1189,12 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 				) : ( // What: No Data Branch. Why: With no data at all, the "Export" trigger needs to explain why it's disabled instead of silently doing nothing. How: This renders the else branch, taken while hasDatBoo is false.
 
 
-					<InfTipCom
-						className={ cssModObj.disTipSpa }
-
-						labTexStr='There is no user data to export.'
-					>{ /* What: Info Tip Component. Why: A disabled "Export" button still needs to explain, on hover/focus, exactly why it is disabled. How: This wraps a disabled ButBasCom, shown only while hasDatBoo is false. */ }
-
-
-						<ButBasCom
-							disabled
-							icoNamStr='dowEle'
-							kinValStr='secondary'
-							sizValStr='sm'
-						>Export</ButBasCom>{ /* What: Button Base Component. Why: This is the disabled "Export" button the tip explains. How: This renders with no onClick at all, since it is always disabled. */ }
-
-
-					</InfTipCom>
+					<DisButCom
+						icoNamStr='dowEle'
+						kinValStr='secondary'
+						tipTexStr='There is no user data to export.'
+						worTexStr='Export'
+					/> // What: Disabled Button Component. Why: A disabled "Export" button still needs to explain why it is disabled. How: This renders the disabled button inside its tip, shown only while there is no data.
 
 
 				) }
@@ -1389,22 +1439,12 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 				) : ( // What: No Data Branch. Why: With no data at all, the "Reset" trigger needs to explain why it's disabled instead of silently doing nothing. How: This renders the else branch, taken while hasDatBoo is false.
 
 
-					<InfTipCom
-						className={ cssModObj.disTipSpa }
-
-						labTexStr='There is no user data to reset.'
-					>{ /* What: Info Tip Component. Why: A disabled "Reset" button still needs to explain, on hover/focus, exactly why it is disabled. How: This wraps a disabled ButBasCom, shown only while there is no data and no confirm pending. */ }
-
-
-						<ButBasCom
-							disabled
-							icoNamStr='refEle'
-							kinValStr='danger'
-							sizValStr='sm'
-						>Reset</ButBasCom>{ /* What: Button Base Component. Why: This is the disabled "Reset" button the tip explains. How: This renders with no onClick at all, since it is always disabled. */ }
-
-
-					</InfTipCom>
+					<DisButCom
+						icoNamStr='refEle'
+						kinValStr='danger'
+						tipTexStr='There is no user data to reset.'
+						worTexStr='Reset'
+					/> // What: Disabled Button Component. Why: A disabled "Reset" button still needs to explain why it is disabled. How: This renders the disabled button inside its tip, shown only while there is no data.
 
 
 				) }
