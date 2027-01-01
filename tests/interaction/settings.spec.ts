@@ -527,6 +527,44 @@ test( 'focus moving into an open help tip keeps it open', async ( { page : curPa
 
 } );
 
+
+
+test( 'content arriving above keeps the page where it was scrolled', async ( { page : curPagObj } ) => { // What: Scroll Anchor Test. Why: A note that appears a few seconds after launch must not move what's being read or pressed below it. How: This scrolls down, adds a block at the top of the page, and checks "Contact Support" stays put.
+
+
+	const conButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ); // What: Contact Button Locator. Why: A control far down the page shows any jump. How: This finds the support form's button.
+
+
+	const reaTopFun = () : Promise< number > => conButLoc.evaluate( ( conCurEle : HTMLElement ) => conCurEle.getBoundingClientRect().top ); // What: Read Top Function. Why: The button's place is read before and after the change. How: This reads its top edge.
+
+
+	await conButLoc.evaluate( ( conCurEle : HTMLElement ) => conCurEle.scrollIntoView( { block : 'center' } ) ); // What: Scroll Down Call. Why: The position is only held once the page is scrolled. How: This centers the button.
+
+	await curPagObj.waitForTimeout( 300 ); // What: Scroll Settle Wait. Why: The browser picks what to hold the position by as it draws. How: This leaves it time to draw the scrolled page.
+
+
+	const preTopNum = await reaTopFun(); // What: Previous Top Number. Why: The button's place before the change is the one to keep. How: This reads it.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="appConMai"] section' ).first().evaluate( ( secCurEle : HTMLElement ) => { // What: Block Insert Call. Why: The real note's timing depends on the browser, so the test makes its own change. How: This adds a 170px block at the top of the first section.
+
+
+		const newBloDiv = document.createElement( 'div' ); // What: New Block Div. Why: Content has to arrive above the button. How: This makes an empty block.
+
+
+		newBloDiv.style.height = '170px'; // What: Block Height Assignment. Why: The block has to push the page by a visible amount. How: This gives it about the note's own height.
+
+		secCurEle.prepend( newBloDiv ); // What: Block Prepend Call. Why: The block goes above everything on the page. How: This puts it first in the section.
+
+
+	} );
+
+
+	await expect.poll( async () => Math.abs( await reaTopFun() - preTopNum ), { message : 'pixels the button moved' } ).toBeLessThanOrEqual( 1 ); // What: Held Position Assertion. Why: What's on screen must not stay moved, and the browser corrects it on its next drawing. How: This waits for the button to sit where it was, allowing a pixel for rounding.
+
+
+} );
+
 // #endregion Module Init
 
 

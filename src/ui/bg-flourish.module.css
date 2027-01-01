@@ -21,11 +21,12 @@
 .floColDiv { /* What: Flourish Column Div. Why: Each gutter's glyphs need an anchor just outside the main content that never blocks it. How: This pins a zero-width, click-through column to the top of the content, and the side variants push it past the left or right edge. */
 
 
-	pointer-events : none;
-	position       : absolute;
-	top            : 0;
-	width          : 0;
-	z-index        : 0;        /* What: Column Stack Level. Why: The glyphs have to stay behind the page content. How: This keeps the column on the base stacking level. */
+	overflow-anchor : none;     /* What: Scroll Anchor Opt-Out. Why: Firefox picked a glyph to hold the scroll position by, and a glyph stays put when content above grows, so the page under the reader jumped. How: This leaves the glyphs out, so the browser holds to real content. */
+	pointer-events  : none;
+	position        : absolute;
+	top             : 0;
+	width           : 0;
+	z-index         : 0;        /* What: Column Stack Level. Why: The glyphs have to stay behind the page content. How: This keeps the column on the base stacking level. */
 
 
 }
