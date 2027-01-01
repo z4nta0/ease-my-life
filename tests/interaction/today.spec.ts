@@ -26,8 +26,10 @@ import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Functio
 import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: The refill flow stages an item about to run out. How: This saves the staged state.
 
 
-import type { Page      } from '@playwright/test';             // What: Page. Why: Helpers drive the page. How: This types the page parameters.
-import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: Flows read saved state. How: This types it.
+import type { ElementHandle } from '@playwright/test';             // What: Element Handle. Why: The handle helper hands back one button. How: This types its result.
+import type { Locator       } from '@playwright/test';             // What: Locator. Why: The handle helper can search within one group. How: This types its root parameter.
+import type { Page          } from '@playwright/test';             // What: Page. Why: Helpers drive the page. How: This types the page parameters.
+import type { StaAppTyp     } from '../../src/core/data-model.ts'; // What: State App Type. Why: Flows read saved state. How: This types it.
 
 // #endregion Imports
 
@@ -111,6 +113,36 @@ const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Che
 
 // #endregion cheAllFun
 
+
+
+// #region uncHanFun
+
+/**
+ * uncHanFun = Unchecked Handle Function
+ *
+ * @summary
+ * Holds the first unchecked entry card's check button under a root, such as
+ * one group. The handle stays on that button after it's checked, where a
+ * locator for an unchecked button would move on to another card.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param rooLocObj - Root Locator Object: The page or element to search
+ *                    within, which has to hold an unchecked entry card.
+ *
+ * @returns A promise that resolves with the button's element handle.
+ *
+ * @example
+ * ```ts
+ * await uncHanFun(curPagObj) // => butHanObj
+ * ```
+ *
+*/
+
+const uncHanFun = async ( rooLocObj : Locator | Page ) : Promise< ElementHandle< HTMLElement | SVGElement > > => ( await rooLocObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }` ).first().elementHandle() )!; // What: Unchecked Handle Function. Why: A check-off and its undo have to press the same button. How: This hands back the first match's handle. // What: Non-Null Note. Why: The fixed day has an unchecked card. How: The ! tells TypeScript the handle exists.
+
+// #endregion uncHanFun
+
 // #endregion Helpers
 
 
@@ -137,9 +169,8 @@ test( 'checking a card saves, animates, and undoes', async ( { page : curPagObj 
 
 	// #region Check-Off Setup
 
-	const preStaObj = ( await reaStaFun( curPagObj ) )!;                                // What: Previous State Object. Why: The check-off and undo are compared with it. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
-	const butCurLoc = curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }` ).first(); // What: Button Current Locator. Why: The first unchecked card is checked off. How: This finds its button.
-	const butHanObj = ( await butCurLoc.elementHandle() )!;                             // What: Button Handle Object. Why: The undo clicks the same card. How: This holds the button. // What: Non-Null Note. Why: The fixed day has an unchecked card. How: The ! tells TypeScript the handle exists.
+	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The check-off and undo are compared with it. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+	const butHanObj = await uncHanFun( curPagObj );      // What: Button Handle Object. Why: The undo clicks the same card. How: This holds the first unchecked entry button on the page.
 
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The check-off's animations are confirmed. How: This starts recording.
@@ -604,9 +635,8 @@ test( 'the day log’s done chips fade out on an uncheck', async ( { page : curP
 
 	// #region Chip Arrival
 
-	const groSecLoc = curPagObj.locator( PIC_GRO_STR ).first();                        // What: Group Section Locator. Why: The card and the log share one group. How: This finds the first picker group.
-	const butCurLoc = groSecLoc.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }` ).first(); // What: Button Current Locator. Why: The first unchecked card is checked off. How: This finds its button.
-	const butHanObj = ( await butCurLoc.elementHandle() )!;                             // What: Button Handle Object. Why: The uncheck clicks the same card. How: This holds the button. // What: Non-Null Note. Why: The fixed day has an unchecked card. How: The ! tells TypeScript the handle exists.
+	const groSecLoc = curPagObj.locator( PIC_GRO_STR ).first(); // What: Group Section Locator. Why: The card and the log share one group. How: This finds the first picker group.
+	const butHanObj = await uncHanFun( groSecLoc );             // What: Button Handle Object. Why: The uncheck clicks the same card. How: This holds the first unchecked entry button in the group.
 
 
 	await groSecLoc.locator( '[data-element-name-hook~="logChiBut"]' ).first().click(); // What: Log Open Call. Why: The chips show in the open log. How: This clicks the group's log chip.
