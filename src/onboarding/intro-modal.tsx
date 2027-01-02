@@ -112,10 +112,22 @@ function IntModCom ( { begLabStr = 'Get started', butOnlBoo = false, focMaiBoo =
 
 	const [ leaFunObj, setLeaFunObj ] = React.useState< { runFun : () => void } | null >( null ); // What: Leave Function Object And Setter. Why: A chosen button must let the modal play its leave before the caller's own handler unmounts it. How: This holds the chosen button's handler while the leave plays, null otherwise, and is run by the scrim's animation end below.
 
+
+
+	// #region Opener Capture
+
 	const [ opeCurEle ] = React.useState( () => document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null ); // What: Opener Current Element. Why: A skipped tour hands focus back to the control that opened its card. How: This reads the focused control on the first render, before the primary button takes focus.
 	const [ artCurEle ] = React.useState( () => opeCurEle?.closest( 'article' ) ?? null );                                                                                  // What: Article Current Element. Why: A cancelled card swaps its start control for an undo check in the same card. How: This reads the card holding the opener.
 
+	// #endregion Opener Capture
+
+
+
 	const scrPreRef = React.useRef( false ); // What: Scrim Press Reference. Why: A drag that starts on the card and ends on the backdrop sends a click to the backdrop, and isn't a tap on it. How: This records whether the latest press started on the backdrop itself.
+
+
+
+	// #region Open Focus
 
 	const priButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Primary Button Reference. Why: The primary action button needs a stable handle so it can be focused on mount. How: This starts null and is attached to the primary button's own ref prop below.
 
@@ -123,6 +135,8 @@ function IntModCom ( { begLabStr = 'Get started', butOnlBoo = false, focMaiBoo =
 	React.useEffect( () => { if ( priButRef.current ) priButRef.current.focus( { preventScroll : true } ); }, [] ); // What: Primary Focus Effect. Why: The primary button should be focused on mount so pressing Enter starts the tour right away, without scrolling the modal down to it. How: This focuses priButRef's current button with preventScroll, once, on mount only, guarded so it no-ops if the ref isn't attached yet.
 
 	useModIneFun( priButRef, true ); // What: Modal Inert Call. Why: Tab must stay inside the modal instead of reaching the app behind it. How: This makes everything outside the modal inert for as long as it's mounted, which is only while it's open.
+
+	// #endregion Open Focus
 
 
 
