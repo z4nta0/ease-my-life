@@ -522,15 +522,24 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	React.useLayoutEffect( () => { // What: Group Pills Flip Effect. Why: Re-sorting the group pills on selection should glide, not snap, matching the conditional rail's own FLIP treatment. How: This is guarded against measuring while the panel is hidden, then tweens each pill by its own previous-to-new x delta.
 
 
+		// #region Rail Lookup
+
 		const groCurEle = groPilRef.current; // What: Group Current Element. Why: There is nothing to animate before the group pill row itself has mounted. How: This reads the live node from groPilRef.
 
 
 		if ( !groCurEle || groCurEle.offsetParent === null ) return; // What: Hidden Guard. Why: Measuring a hidden (offsetParent null) row would capture stale, meaningless coordinates. How: This bails out of the effect when the row isn't actually mounted or is currently hidden.
 
+		// #endregion Rail Lookup
 
+
+
+		// #region Flip Inputs
 
 		const pilNodArr = [ ...groCurEle.querySelectorAll< HTMLElement >( '[data-element-name-hook~="groPilBut"]' ) ]; // What: Pill Node Array. Why: Every currently-rendered group pill needs to be checked for movement. How: This queries every groPilBut element inside the row and spreads the NodeList into a real array.
 		const prePosMap = groFliRef.current;                                                                           // What: Previous Position Map. Why: A FLIP tween needs each pill's own position from before this render's reorder. How: This reads whatever the previous run of this effect recorded.
+
+		// #endregion Flip Inputs
+
 
 
 		if ( prePosMap && !redMotFun() ) { // What: Has Previous Guard. Why: The very first run has nothing to compare against, and a reduced-motion user should never see this tween. How: This only attempts to animate once a previous snapshot exists and motion isn't reduced.
@@ -566,6 +575,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
+		// #region Position Map Refresh
+
 		const nexPosMap = new Map(); // What: Next Position Map. Why: The next run of this effect needs this run's own final positions as its own "previous" baseline. How: This starts empty and is filled by the loop just below.
 
 
@@ -573,6 +584,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 		groFliRef.current = nexPosMap; // What: Group Flip Update. Why: This run's own positions must replace whatever the previous run recorded. How: This overwrites groFliRef.current with nexPosMap.
+
+		// #endregion Position Map Refresh
+
 
 
 		scrStaFun( groCurEle ); // What: Group Scroll Reset Call. Why: A pin-to-front reorder means the selected group is now the leftmost pill, which should be visible. How: This glides the element back to its own left edge with scrStaFun, which leaves one that already sits at its start alone.
