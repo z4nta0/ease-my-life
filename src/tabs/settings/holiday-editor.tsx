@@ -393,7 +393,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 				<ButBasCom
-					disabled={ incDraBoo } // What: Disabled Add Condition. Why: A holiday needs both a name and a date. How: This disables the button while incDraBoo is true.
+					disabled={ incDraBoo } // What: Disabled. Why: A holiday needs both a name and a date. How: This disables the button while incDraBoo is true.
 					icoNamStr='pluEle'
 					kinValStr='primary'
 					sizValStr='sm'

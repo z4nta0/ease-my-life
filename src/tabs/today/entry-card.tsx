@@ -4,13 +4,13 @@
 // #region Imports
 
 import cssModObj from './entry-card.module.css'; // What: CSS Module Object. Why: Every Today entry card variant is styled from its own module. How: This maps each class name in entry-card.module.css to its hashed module class.
-import React     from 'react';                   // What: React. Why: The pick card remembers whether its name has been edited. How: This is used for its useState call.
+import React     from 'react';                   // What: React. Why: The pick card remembers whether it has been edited or been in Edit Mode. How: This is used for its useState calls.
 
 
 import { CheButCom   } from './check-button.tsx';                  // What: Check Button Component. Why: The card's done-toggle checkbox is drawn by the shared check button. How: This is rendered with this module's classes.
 import { CON_NAM_OBJ } from '../../core/conditionals.ts';          // What: Conditionals Namespace Object. Why: The day-off card's fallback title is a shared default. How: This is read for DEF_CAR_STR.
 import { froActFun   } from './actions-strip.ts';                  // What: From Actions Function. Why: A click inside the card's actions strip is left to its own buttons. How: This reports whether a click landed in that strip, so the row click handler can return early.
-import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip, and action buttons show small glyphs. How: This is rendered inside those controls.
+import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's grip and action buttons show small glyphs. How: This is rendered inside those controls.
 import { InfTipCom   } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A tutorial card needs attention while no real picker exists yet. How: This is called via ONB_CHE_OBJ.reaPicFun.
 import { ONB_PCT_OBJ } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Picker-Card-Time Object. Why: A sample picker's tutorial card shows an estimated time. How: This is looked up by the card's picker ID.

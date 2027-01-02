@@ -225,7 +225,7 @@ function cliChrFun ( tarRecObj : EdgRecTyp, chrIteArr : ChrIteTyp[], tarEleArr :
 
 
 
-	return { bottom : botEdgNum, left : lefEdgNum, right : rigEdgNum, top : topEdgNum }; // What: Clipped Rect Return. Why: The caller needs the final, fully-clamped rect back. How: This builds the { bottom, left, right, top } shape every other rect helper in this file expects.
+	return { bottom : botEdgNum, left : lefEdgNum, right : rigEdgNum, top : topEdgNum }; // What: Clipped Rect Return. Why: The caller needs the final, fully-clamped rect back. How: This builds the { bottom, left, right, top } edge shape the clipping helpers take and return.
 
 
 }
@@ -451,9 +451,9 @@ function badBoxFun ( lefBadNum : number, topBadNum : number ) : BadRecTyp {
  * defPadFun = Default Pad Function
  *
  * @summary
- * Returns the flat pad margin a highlight keeps around its target when no
- * pad of its own survived, the vertical rhythm's m02 step in pixels, read at
- * call time so it follows the root font size. A rounded corner grows by the
+ * Returns the flat pad margin a highlight keeps around its target when it has
+ * no pad of its own recorded, the vertical rhythm's m02 step in pixels, read
+ * at call time so it follows the root font size. A rounded corner grows by the
  * same amount, so the highlight keeps its roundness.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -469,7 +469,7 @@ function badBoxFun ( lefBadNum : number, topBadNum : number ) : BadRecTyp {
  *
 */
 
-const defPadFun = () : number => rhyPixFun( 'm02' ); // What: Default Pad Function. Why: Every side with no surviving pad and every grown radius needs the same flat pad margin. How: This reads the Vertical Rhythm m02 step in pixels. // Vertical Rhythm Base Minus 2 ~= 8.304px
+const defPadFun = () : number => rhyPixFun( 'm02' ); // What: Default Pad Function. Why: A side with no recorded pad and every grown radius need the same flat pad margin. How: This reads the Vertical Rhythm m02 step in pixels. // Vertical Rhythm Base Minus 2 ~= 8.304px
 
 // #endregion defPadFun
 

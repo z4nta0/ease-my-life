@@ -16,10 +16,10 @@ import { NumSteCom } from './number-stepper.tsx'; // What: Number Stepper Compon
  * @summary
  * The settings rows the item editor and the conditional controls share for
  * their modes: the full-charge row ("Fill" or "Refill") and the bound row
- * ("Soonest"/"Shortest" or "Latest"/"Longest") of the ease modes, and the
- * "No weight" row of random mode. Each caller hands in its own module's
- * classes, since the two editors style the same markup differently, along
- * with the label, the subtitle, and the handlers.
+ * ("Soonest"/"Shortest" or "Latest"/"Longest") of the ease modes, and the "No
+ * weight" row of random mode. Each caller hands in its own module's classes,
+ * since the two editors style the same markup differently, along with the
+ * row's text and any handlers.
  *
  * Sections:
  *  - Constants

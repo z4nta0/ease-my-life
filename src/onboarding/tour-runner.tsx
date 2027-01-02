@@ -1324,7 +1324,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const { draActBoo }               = useEmlTouFun();                                                                                    // What: Drag Active Boolean. Why: The coach card can sit right over whatever is being dragged, so a reorder gesture's flag on the bus hides it. How: This reads the shared bus's own draActBoo field; only the coach hides while it is true, and the spotlight keeps its border but drops its dimming shadow (data-spot-drag-active), so the page underneath stays visible to drop onto.
 	const [ curSteNum, setCurSteNum ] = React.useState( resSteNum || 0 );                                                                  // What: Current Step Number And Setter. Why: This is the tour's own live position in `steObjArr`. How: This starts at resSteNum (or 0), then only setCurSteNum ever advances/rewinds it.
 	const [ curRecObj, setCurRecObj ] = React.useState< { height : number, left : number, top : number, width : number } | null >( null ); // What: Current Rect Object And Setter. Why: The render function needs the current step's own clamped highlight rect to position the spotlight and coach. How: This starts null (nothing to show yet) and is written by the position-tracking effect below.
-	const [ resTopNum, setResTopNum ] = React.useState( 0 );                                                                               // What: Reserve Top Number And Setter. Why: Extra top-space (px) reserved above the Today list when the current step's highlight is too tall for the coach to fit above or below it. How: This is published on the bus (see the effect below) so the active tab can push its content down by this amount instead of the coach card overlaying part of what is highlighted; it is driven by rect/viewport math rather than any specific step.
+	const [ resTopNum, setResTopNum ] = React.useState( 0 );                                                                               // What: Reserve Top Number And Setter. Why: Extra top-space (px) reserved at the top of the active tab's content when the current step's highlight is too tall for the coach to fit above or below it. How: This is published on the bus (see the effect below) so the active tab can push its content down by this amount instead of the coach card overlaying part of what is highlighted; it is driven by rect/viewport math rather than any specific step.
 	const [ coaHeiNum, setCoaHeiNum ] = React.useState( COA_HEI_NUM );                                                                     // What: Coach Height Number And Setter. Why: COA_HEI_NUM is only a rough estimate; a step with longer body text renders taller than it, and using the stale estimate for the "place above" branch made a long step's coach overlap the top of its own target instead of sitting flush above it. How: This starts at the rough estimate and is corrected once the real coach has been measured by the layout effect below.
 
 	const spoEleRef = React.useRef< HTMLDivElement | null >( null ); // What: Spotlight Element Reference. Why: The spotlight is positioned imperatively every frame (no React lag) rather than through React state alone. How: This is attached to the rendered touSpoDiv div below.
@@ -1362,7 +1362,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		return () => { emlTouObj.set( { resTopNum : 0, touPhaStr : 'off' } ); }; // What: Phase Cleanup Return. Why: resTopNum is republished whenever it changes while mounted (see the effect below), but nothing else clears it on unmount, so the last step's value would otherwise linger on the bus, padding Today's list even after the tour is over. How: This resets both touPhaStr and resTopNum back to their off/idle values.
+		return () => { emlTouObj.set( { resTopNum : 0, touPhaStr : 'off' } ); }; // What: Phase Cleanup Return. Why: resTopNum is republished whenever it changes while mounted (see the effect below), but nothing else clears it on unmount, so the last step's value would otherwise linger on the bus, padding the active tab's content even after the tour is over. How: This resets both touPhaStr and resTopNum back to their off/idle values.
 
 
 	}, [] ); // What: Effect Dependency Array. Why: This mount/unmount publish should only ever run once for this component's own lifetime. How: An empty array means there is no dependency that could ever change to trigger a re-run.
@@ -1557,17 +1557,15 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * isaOffFun = Is-An Off Function
 	 *
 	 * @summary
-	 * Reports whether a mousedown or click lands off the current step's own
-	 * target, the check both of those guard listeners share. A click is never
-	 * off-target while the guard is suppressed for a caller's own synthetic
-	 * clicks, when it lands inside the coach card, or when it is a
+	 * Reports whether a press lands off the current step's own target. A press
+	 * is never off-target while the guard is suppressed for a caller's own
+	 * synthetic clicks, when it lands inside the coach card, or when it is a
 	 * pass-through click (see isaPasFun); otherwise it is off-target unless it
 	 * lands inside an element the step's own cliSelStr (or selStr) matches.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param cliEveObj - Click Event Object: The mousedown or click event
-	 *                    being guarded.
+	 * @param cliEveObj - Click Event Object: The press being guarded.
 	 *
 	 * @returns True when the event should be blocked as off-target.
 	 *
@@ -1578,7 +1576,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const isaOffFun = ( cliEveObj : MouseEvent ) => { // What: Is-An Off Function. Why: This is the off-target check shared by both the mousedown and click capture listeners below. How: This exempts the suppressed state, a click inside the coach card itself, and a pass-through click, then checks the current step's own cliSelStr (or selStr) for everything else.
+	const isaOffFun = ( cliEveObj : MouseEvent ) => { // What: Is-An Off Function. Why: The mousedown guard needs to know whether a press is off-target. How: This exempts the suppressed state, a click inside the coach card itself, and a pass-through click, then checks the current step's own cliSelStr (or selStr) for everything else.
 
 
 		if ( supGuaRef.current ) return false; // What: Suppression Guard. Why: A caller-driven synthetic click must never itself be read as off-target. How: This returns false immediately whenever supGuaRef.current is true.
@@ -1755,7 +1753,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		};
 
 
-	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The three document listeners are registered once, and tarHitFun, isaOffFun, and isaPasFun read only refs, one another, and the imported finTarFun, so the mount-time copies stay current. How: Listing the three would re-register every listener on every render.
+	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The three document listeners are registered once, and tarHitFun, isaOffFun, and isaPasFun read no render state, only refs, their arguments, and functions that read none, so the mount-time copies stay current. How: Listing the three would re-register every listener on every render.
 	}, [] ); // What: Effect Dependency Array. Why: This listener setup should only ever run once for this component's own mounted lifetime; every closure inside reads live state via refs instead of depending on it directly. How: An empty array means there is no dependency that could ever change to trigger a re-run.
 
 	// #endregion Click Guard Machinery
@@ -2040,7 +2038,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		if ( curSteObj.cirBoo && curSteObj.advSelStr ) { // What: Advance-Selector Poll Guard. Why: The real click just kicked off something async whose result is the next step's own target, e.g. the Pickers tour's "Manual Generation" step, where clicking "Pick One" starts a multi-second spin animation and the "Send to Today" button (the next step's target) does not exist until it resolves. How: Advancing on the usual immediate timer would move the step index forward before that target exists, and the position-tracking effect's own "target not found yet" fallback would render a bare dim with no coach at all for however long that takes, reading as the tour blanking out mid-click; polling here instead means this step's own already-resolved coach and highlight just keep sitting there, unbothered, for the whole wait, and the jump to the next step only happens once its target is actually ready to be found immediately.
 
 
-			const begSteNum = curSteNum; // What: Began Step Number. Why: The poll below checks the live step number (via steNumRef, not this closure's own curSteNum) on each frame, so if the user goes "Back"/"Skip" in the meantime this can notice and bail out instead of firing a stale advance() later. How: This snapshots curSteNum at the moment the poll starts.
+			const begSteNum = curSteNum; // What: Began Step Number. Why: The poll below checks the live step number (via steNumRef, not this closure's own curSteNum) on each frame, so if the user goes "Back"/"Skip" in the meantime this can notice and bail out instead of firing a stale advance later. How: This snapshots curSteNum at the moment the poll starts.
 
 
 			const polTarFun = () => { // What: Poll Target Function. Why: Each frame needs to check whether the async work has produced its own next-step target yet, without ever running past this component's own unmount or a step change made for some other reason. How: This bails out via mouStaRef/steNumRef, otherwise checks finTarFun(curSteObj.advSelStr) and either advances or schedules another frame.
@@ -2066,7 +2064,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		else if ( curSteObj.cirBoo && curSteObj.advDelNum ) { // What: Advance-Delay Timer Guard. Why: The real click plays a self-contained confirmation animation with a fixed duration and no lasting DOM trace to poll for, e.g. the Pickers tour's own "Add to Todo List" step, where "Send to Today" swaps its label to "Sent!" for a beat then reverts on its own. How: advSelStr above cannot express "wait for this animation", only "wait for a target to exist"; advancing on the usual immediate timer would cut that confirmation off before the user ever sees it.
 
 
-			const begSteNum = curSteNum; // What: Began Step Number. Why: Same staleness guard as advSelStr's own poll above, for the same reason (a "Back"/"Skip" during the wait should not fire a stale advance() once the timer finally elapses). How: This snapshots curSteNum at the moment the timer starts.
+			const begSteNum = curSteNum; // What: Began Step Number. Why: Same staleness guard as advSelStr's own poll above, for the same reason (a "Back"/"Skip" during the wait should not fire a stale advance once the timer finally elapses). How: This snapshots curSteNum at the moment the timer starts.
 
 
 			setTimeout( () => { // What: Advance Delay Timer. Why: The confirmation animation's own fixed duration must actually elapse before advancing. How: This waits curSteObj.advDelNum milliseconds, then checks staleness before calling advSteFun.
@@ -2880,7 +2878,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 		const nftValNum = 4000; // What: Not-Found-Timeout Value Number. Why: A step whose target never resolves (normally just the tab-sync effect's own selTabFun() still settling) would otherwise sit as a permanent dim with nothing to click, most likely on a resume, where a stale activeTour survived some app change that moved or removed the target. How: This is generous enough not to fire during ordinary mounting.
 
-		let pulPriBoo = true; // What: Pulse Primary Boolean. Why: This tracks pulSelStr's own on/off transition (see its own doc comment in GuiTouCom's own JSDoc above) so falling back to the wider, no-longer-pulsing highlight also brings it into view, since the wider box can extend well past what the tight button-only highlight needed. How: This starts true so a step that never had a pulSelStr primary target at all (pulSelStr unset) never spuriously fires this on its first frame.
+		let pulPriBoo = true; // What: Pulse Primary Boolean. Why: This tracks pulSelStr's own on/off transition (see its own doc comment in GuiTouCom's own JSDoc above) so falling back to the wider, no-longer-pulsing highlight also brings it into view, since the wider box can extend well past what the tight button-only highlight needed. How: This starts true, so a pulSelStr target already gone on the first check still brings the wider highlight into view.
 		let scrStaNum = 0;    // What: Scroll Stable Number. Why: Re-bringing mid-animation measured a half-grown layout every frame and queued one smooth scroll per frame, and the last one could overshoot the target right off screen. How: This counts consecutive frames whose scroll height held still, and the content-grew re-bring waits for 2 of them.
 
 		let broScrNum : number | null = null;  // What: Brought Scroll Number. Why: The content-grew check below compares against the scroll height the target was last brought at, not just the previous frame's, so an expand animation growing a little each frame still adds up to one re-bring. How: This is set to the scroll height on the first bring and again after every content-grew re-bring.

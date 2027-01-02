@@ -240,7 +240,7 @@ const useEdgFadFun = ( scrRefArr : readonly React.RefObject< HTMLElement | null 
  *
 */
 
-const useRaiEdgFun = ( raiNodRef : React.RefObject< HTMLElement | null > ) : ( ( raiCurEle : HTMLElement | null ) => void ) => { // What: Use Rail Edge Function. Why: The create form and the Data tab's picker controls wire their conditional rails the same way. How: This returns a stable callback ref that tears down, records, and rewires on each attach.
+const useRaiEdgFun = ( raiNodRef : React.RefObject< HTMLElement | null > ) : ( ( raiCurEle : HTMLElement | null ) => void ) => { // What: Use Rail Edge Function. Why: A conditional rail mounts after its toggle turns on, so its wiring has to happen as the node attaches. How: This returns a stable callback ref that tears down, records, and rewires on each attach.
 
 
 	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The rail's scroll and resize wiring has to be torn down on every reattach. How: This holds the teardown wirEdgFun returned.

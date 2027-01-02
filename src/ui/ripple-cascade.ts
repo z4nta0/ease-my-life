@@ -65,8 +65,8 @@ const exhDelFun = ( carIndNum : number ) : string => `${ carIndNum * durMilFun( 
  *
  * @summary
  * Gives how long a cascade over the given cards lasts: one stagger step per
- * card plus the exhale itself, which outlasts the last card's own delay and
- * animation.
+ * card plus the exhale itself, so the total outlasts the last card's own delay
+ * and animation.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

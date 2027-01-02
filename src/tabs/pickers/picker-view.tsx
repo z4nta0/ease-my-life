@@ -388,8 +388,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ insSavStr, setInsSavStr ]                       = React.useState< string | null >( null );    // What: Insert Saved String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set by cmtNewFun and cleared once the row's own insert keyframe finishes.
 	const { canConFun, conDelStr, conLeaStr, conRetStr, setConDelStr } = useDelConFun();                             // What: Cancel Confirm Function. Why: "Cancel" backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after "Cancel". How: This holds the ID playing it. // What: Confirm Returned String. Why: A row's content eases back in after "Cancel". How: This holds the ID last cancelled. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
 
-	const reqFocFun = useFocHanFun();                        // What: Request Focus Function. Why: A pool row's delete confirm removes the focused button, and focus must land on the control that takes its place. How: This is called by the row's "Delete" and its confirm's "Cancel", naming the control that stays.
-	const trgMapObj = useTrgMapFun();                        // What: Trigger Map Object. Why: Each pool row's "Delete" and its confirm's "Cancel" take focus from one another. How: This keeps those buttons by key for the focus requests.
+	const reqFocFun = useFocHanFun();                        // What: Request Focus Function. Why: A control that unmounts on its own press would drop focus to the page. How: This is called wherever a focused control is about to go away, such as the edit form's "Cancel", naming the control that takes its place.
+	const trgMapObj = useTrgMapFun();                        // What: Trigger Map Object. Why: Focus requests need to find buttons, such as a row's "Edit", again after the view swaps them. How: This keeps those buttons by key for the focus requests.
 	const penEdiRef = React.useRef< string | null >( null ); // What: Pending Edit Reference. Why: Set by staEdiFun when it has to close an in-progress new-item draft or another item's open editor out of the way first, this is picked back up once that draft's/editor's own closing animation ends, so the edit opens right after instead of being silently dropped. How: This holds the target item ID to reopen, consumed by opePenFun once a closing editor's onCloEndFun runs.
 
 	// #endregion Pool Row State
@@ -1370,7 +1370,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								style={{ animationDelay : '0ms' }}
 
 								data-element-name-hook='picSenBut'
-								data-pick-sent-active={ runPhaStr === 'sent' || undefined } // What: Pick Sent Active Attribute. Why: The tours need to know whether this pick has already been sent to Today without reading the button's own classes. How: This is present only while runPhaStr is 'sent', since undefined drops the attribute entirely.
+								data-pick-sent-active={ runPhaStr === 'sent' || undefined } // What: Data Pick Sent Active Attribute. Why: The tours need to know whether this pick has already been sent to Today without reading the button's own classes. How: This is present only while runPhaStr is 'sent', since undefined drops the attribute entirely.
 
 								icoNamStr='cheEle'
 								kinValStr='primary'
@@ -1406,7 +1406,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								style={{ animationDelay : butExiBoo ? '0ms' : '60ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
 								data-element-name-hook='picRerBut'
-								data-tour-disabled-active={ intSenBoo || undefined } // What: Tour Disabled Active Attribute. Why: While the tour asks for "Send to Today", this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while intSenBoo is true.
+								data-tour-disabled-active={ intSenBoo || undefined } // What: Data Tour Disabled Active Attribute. Why: While the tour asks for "Send to Today", this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while intSenBoo is true.
 
 								disabled={ intSenBoo || runPhaStr === 'sent' } // What: Disabled. Why: The tour's step, and the sent phase's faded button, must not act or take focus. How: This disables it in either case.
 								icoNamStr='refEle'
@@ -1430,7 +1430,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 								style={{ animationDelay : butExiBoo ? '0ms' : '120ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
-								data-tour-disabled-active={ disDonBoo || undefined } // What: Tour Disabled Active Attribute. Why: While a tour step is narrating the settled pick (the page tour's "Add to Todo List" step or App Features' manual-pick step), this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while disDonBoo is true.
+								data-tour-disabled-active={ disDonBoo || undefined } // What: Data Tour Disabled Active Attribute. Why: While a tour step is narrating the settled pick (the page tour's "Add to Todo List" step or App Features' manual-pick step), this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while disDonBoo is true.
 
 								disabled={ disDonBoo || runPhaStr === 'sent' } // What: Disabled. Why: A tour step, and the sent phase's faded button, must not act or take focus. How: This disables it in either case.
 								kinValStr='ghost'
@@ -1708,7 +1708,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													className={ cssModObj.pooSenSpa }
 
 													data-action-disabled-active // What: Action Disabled Active Attribute. Why: An item already on Today can't be sent again, so the tip standing in for "Send to Today" always looks unavailable. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
-													data-send-return-active={ senHisSet.has( curIteObj.id ) || undefined } // What: Send Return Active Attribute. Why: A stand-in newly taking over from a row's send or its sent check should ease in rather than replace it at once. How: This sets the presence-only attribute for an item sent from its row or the stage, which InfTipCom forwards to its trigger.
+													data-send-return-active={ senHisSet.has( curIteObj.id ) || undefined } // What: Data Send Return Active Attribute. Why: A stand-in newly taking over from a row's send or its sent check should ease in rather than replace it at once. How: This sets the presence-only attribute for an item sent from its row or the stage, which InfTipCom forwards to its trigger.
 
 													labTexStr='This item is already included in the Today tab.'
 												>{ /* What: Info Tip Component. Why: An item already on Today can't be sent again, and the user should know why the button is inert. How: This wraps the calendar glyph with an explanatory tooltip instead of a real button. */ }

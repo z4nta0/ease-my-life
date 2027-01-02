@@ -3,8 +3,8 @@
 
 // #region Imports
 
-import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: This module needs every seeded sample picker's own ID to list its own checklist entries below and to tell a real, user-created picker apart from a sample one. How: This is read directly by the checklist helpers below, such as tutProFun, and spread into CHE_IDE_ARR.
-import { ONB_STI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: This module needs every seeded sample task's own ID to list its own checklist entries below. How: This is spread into CHE_IDE_ARR below and read by tutProFun.
+import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: This module needs every seeded sample picker's own ID to list its own checklist entries below and to tell a real, user-created picker apart from a sample one. How: This is read directly by the checklist helpers below, such as reaPicFun, and spread into CHE_IDE_ARR.
+import { ONB_STI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: This module needs every seeded sample task's own ID to list its own checklist entries below. How: This is spread into CHE_IDE_ARR below and read by samHidFun.
 import { TAB_LAB_OBJ } from '../constants.ts';           // What: Tab Label Object. Why: The page tour launcher labels are the tab bar's own words. How: This is read by tab ID in ONB_EPT_ARR's rows.
 
 

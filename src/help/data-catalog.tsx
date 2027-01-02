@@ -131,7 +131,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	// #region Conditionals Manager
 
-	// Each conditional gets its own highlight/tooltip, not just the section as a whole. The per-type controls (Type/Weight/Odds/Boost/Charge Controls/Active) reuse the exact same selectors as the Pickers-page create-flow verbatim: CodConCom is the same shared component either way (this tab passes layVarStr='inline' instead of the default 'card', but that only swaps a wrapper class neither selector touches), so there was nothing to re-derive, see PIC_HEL_ARR's own newCondName through newCondActive entries for the original comments on each of these.
+	// Each conditional gets its own highlight/tooltip, not just the section as a whole. The per-type controls (Type/Weight/Odds/Boost/Charge Controls/Active) reuse the exact same selectors as the Pickers-page create-flow verbatim: CodConCom is the same shared component either way (this tab passes layVarStr='inline' instead of the default 'card', but that only swaps a wrapper class neither selector touches), so there was nothing to re-derive, see SHA_HEL_OBJ's condType through condActive entries and PIC_HEL_ARR's own note above newCondType.
 	{ // What: Conditionals Help Item. Why: This is the on-demand help tip for the Conditionals element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -420,7 +420,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// mulBoo is true because every reminder gets its own badge, not one for the whole list. Split by type (rather than by name, like conditionalRow/pickerRow) via the row's own .rowIcoSpa[data-reminder-once-active] marker, set per user request instead of the name-based labStr pattern. // padYcoNum:0 because .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), same as conditionalRow/pickerRow.
+	// mulBoo is true because every reminder gets its own badge, not one for the whole list. Split by type (rather than by name, like conditionalRow) via the row's own .rowIcoSpa[data-reminder-once-active] marker, set per user request instead of the name-based labStr pattern. // padYcoNum:0 because .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), same as conditionalRow/pickerRow.
 	{ // What: One-Time Reminder Item Help Item. Why: This is the on-demand help tip for the One-Time Reminder Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

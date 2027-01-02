@@ -399,7 +399,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 	// #region App Installation State
 
 	const isaStaBoo = PWA_NAM_OBJ.isaStaFun();             // What: Is-A Standalone Boolean. Why: Several install-related rows below need to know whether the app is already running installed/standalone. How: This calls PWA_NAM_OBJ.isaStaFun().
-	const canInsBoo = PWA_NAM_OBJ.canInsFun();             // What: Can Install Boolean. Why: The "Install app" button itself should only render while an install prompt is actually available. How: This calls PWA_NAM_OBJ.canInsFun().
+	const canInsBoo = PWA_NAM_OBJ.canInsFun();             // What: Can Install Boolean. Why: The working "Install app" button should only render while an install prompt is actually available. How: This calls PWA_NAM_OBJ.canInsFun().
 	const iosInsBoo = PWA_NAM_OBJ.isaIosBoo && !isaStaBoo; // What: iOS Install Boolean. Why: iOS/iPadOS need their own "Add to Home Screen" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaIosBoo and the app is not already standalone.
 	const macInsBoo = PWA_NAM_OBJ.isaMacBoo && !isaStaBoo; // What: Mac Install Boolean. Why: macOS Safari needs its own "Add to Dock" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaMacBoo and the app is not already standalone.
 	const insStaStr = PWA_NAM_OBJ.insStaFun();             // What: Install State String. Why: The Data Control section's own install-related messaging branches on this exact value. How: This calls PWA_NAM_OBJ.insStaFun(). // Feature-detected rather than named-browser: 'unsupported' means no install prompt exists, and 'pending' means support isn't known yet.
@@ -449,12 +449,12 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 	// #region Vanishing Button Focus
 
-	const stoNamRef = React.useRef< HTMLSpanElement | null >( null ); // What: Storage Name Reference. Why: A finished install or persistence request removes its button, so focus needs the row's own label when no other button is left. How: This is attached to the storage row's name span.
+	const stoNamRef = React.useRef< HTMLSpanElement | null >( null ); // What: Storage Name Reference. Why: An accepted install or a granted persistence request removes its button, so focus needs the row's own label when no other button is left. How: This is attached to the storage row's name span.
 	const rscDivRef = React.useRef< HTMLDivElement | null >( null );  // What: Reset-Confirm Div Reference. Why: The reset buttons disable while a reset runs, so focus needs somewhere steady to wait. How: This is attached to the confirm pair's own wrapper.
 	const reqFocFun = useFocHanFun();                                 // What: Request Focus Function. Why: A failed reset re-enables its buttons, and focus must return to the one pressed once they are enabled. How: This names that button after the render that enables it.
 
 
-	React.useEffect( () => { // What: Storage Button Focus Effect. Why: Once an install or persistence request finishes, its focused button is gone and focus falls to the page. How: This moves focus to the row's other button, else its label, when the press was on one of the two and focus has fallen.
+	React.useEffect( () => { // What: Storage Button Focus Effect. Why: Once an install prompt is used or a persistence request is granted, its focused button is gone and focus falls to the page. How: This moves focus to the row's other button, else its label, when the press was on one of the two and focus has fallen.
 
 
 		const butGonBoo = cliKeyRef.current === 'ins' ? !canInsBoo : cliKeyRef.current === 'pro' ? !!( stoStaObj && stoStaObj.perBoo ) : false; // What: Button Gone Boolean. Why: Only a button that really left the page needs its focus handed on. How: This checks the pressed button's own showing condition no longer holds.

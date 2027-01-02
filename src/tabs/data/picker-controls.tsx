@@ -1256,7 +1256,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								<span
-									key={ CAD_NAM_OBJ.resCadFun( draPicObj ) + ( draPicObj.anchorDow ?? '' ) + ( draPicObj.anchorDom ?? '' ) + ( draPicObj.anchorMonth ?? '' ) + ( draPicObj.anchorDay ?? '' ) + ( draPicObj.dateMode ?? '' ) + ( draPicObj.nthOrdinal ?? '' ) + ( draPicObj.nthWeekday ?? '' ) } // What: Summary Key. Why: The summary fades whenever any schedule field changes. How: This joins the cadence ('daily' when unset) with every anchor field (blank when unset), so any change remounts the span.
+									key={ CAD_NAM_OBJ.resCadFun( draPicObj ) + ( draPicObj.anchorDow ?? '' ) + ( draPicObj.anchorDom ?? '' ) + ( draPicObj.anchorMonth ?? '' ) + ( draPicObj.anchorDay ?? '' ) + ( draPicObj.dateMode ?? '' ) + ( draPicObj.nthOrdinal ?? '' ) + ( draPicObj.nthWeekday ?? '' ) } // What: Summary Key. Why: The summary fades whenever the cadence or an anchor field changes. How: This joins the cadence ('daily' when unset) with every anchor field (blank when unset), so any change remounts the span.
 
 									className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line summary of the exact configured schedule, cross-faded via its own composite key. How: This computes and returns the matching summary JSX for the picker's current cadence/anchor fields. */ }

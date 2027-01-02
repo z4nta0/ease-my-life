@@ -115,7 +115,7 @@ function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogCheFun, ref } : Cbc
 
 
 				<IcoSvgCom
-					className={ cheMouObj.cloBoo ? ` ${ claModObj.cheIcoSvg }   ${ claModObj.cheIcoSvgLeaving } ` : claModObj.cheIcoSvg } // What: Check Icon Class. Why: The leaving modifier plays the checkmark's way out. How: This adds it while cheMouObj.cloBoo is true.
+					className={ cheMouObj.cloBoo ? ` ${ claModObj.cheIcoSvg }   ${ claModObj.cheIcoSvgLeaving } ` : claModObj.cheIcoSvg } // What: Class Name. Why: The leaving modifier plays the checkmark's way out. How: This adds it while cheMouObj.cloBoo is true.
 
 					icoNamStr='cheEle'
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px

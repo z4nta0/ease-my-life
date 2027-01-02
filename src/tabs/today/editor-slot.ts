@@ -5,9 +5,9 @@
  * editor-slot.ts = Editor Slot
  *
  * @summary
- * The shared active-editor slot's release helper. relEdiFun builds the updater
- * that closes an editor without clearing a slot a different editor has since
- * claimed.
+ * The shared active-editor slot's quick-add reminder value and its release
+ * helper. relEdiFun builds the updater that closes an editor without clearing
+ * a slot a different editor has since claimed.
  *
  * Sections:
  *  - Constants

@@ -591,8 +591,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	 * @summary
 	 * Plays a picker animation style in its preview stage. It holds newStyStr
 	 * as the previewed style, which the stage keeps showing after the
-	 * animation ends, and bumps the replay token so PicAniCom remounts and
-	 * plays again.
+	 * animation ends, and bumps the replay token so PicAniCom remounts its
+	 * preview strip and plays again.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -608,12 +608,12 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	 *
 	*/
 
-	const plaPicFun = ( newStyStr : string ) => { // What: Play Pick Function. Why: Pressing "Preview" on a picker-animation style option needs to both select and immediately replay that style. How: This sets picPreStr and bumps picTokNum to trigger PicAniCom's own remount. // picPreStr keeps holding the previewed style after the animation ends, so the stage keeps its final frame instead of snapping to another style.
+	const plaPicFun = ( newStyStr : string ) => { // What: Play Pick Function. Why: Pressing "Preview" on a picker-animation style option needs to both select and immediately replay that style. How: This sets picPreStr and bumps picTokNum, which remounts PicAniCom's preview strip. // picPreStr keeps holding the previewed style after the animation ends, so the stage keeps its final frame instead of snapping to another style.
 
 
 		setPicPreStr( newStyStr ); // What: Picker Preview Set. Why: The stage needs to know which style to play. How: This writes newStyStr into picPreStr.
 
-		setPicTokNum( ( tokCurNum ) => tokCurNum + 1 ); // What: Picker Token Bump. Why: A fresh token is what actually remounts PicAniCom, even for the same style twice. How: This increments picTokNum.
+		setPicTokNum( ( tokCurNum ) => tokCurNum + 1 ); // What: Picker Token Bump. Why: A fresh token is what actually remounts PicAniCom's preview strip, even for the same style twice. How: This increments picTokNum.
 
 
 	};
@@ -1370,13 +1370,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							groNamStr='pickAnim'
 							heaIntStr='Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.'
 							heaTexStr='Picker animation'
-							livPreEle={ ( // What: Live Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
+							livPreEle={ ( // What: Live Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr after a preview until a style is chosen, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
 								<PicAniCom
 									repTokNum={ picTokNum }
-									styKeyStr={ picPreStr || picAniStr } // What: Style Key String. Why: A preview plays its own style in place of the saved one. How: This picks picPreStr while a preview runs, then the saved pickAnim, then 'reel'.
-								/> // What: Picker Animation Component. Why: This is the actual preview stage. How: This plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
+									styKeyStr={ picPreStr || picAniStr } // What: Style Key String. Why: A preview plays its own style in place of the saved one. How: This picks picPreStr after a preview until a style is chosen, otherwise the saved pickAnim, or 'reel' when none is saved.
+								/> // What: Picker Animation Component. Why: This is the actual preview stage. How: This plays picPreStr after a preview until a style is chosen, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
 							) }

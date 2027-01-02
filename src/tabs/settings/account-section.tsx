@@ -283,10 +283,11 @@ type AscProTyp = { accSynObj : AccSynTyp }; // What: Account-Section-Component P
  *
  * @summary
  * Renders the Account section's intro, its card of rows for the current
- * account state (see the file summary), and its two announcement regions.
- * A row's text sits beside its control, or above it when the app is 500px wide
- * or less, except the first-sync choice row, which always stacks its text
- * above its two buttons.
+ * account state (see the file summary), and its two announcement regions. A
+ * button row's text sits beside its button, or above it when the app is 500px
+ * wide or less, except the first-sync choice row, which always stacks its text
+ * above its two buttons. A sign-in form's text sits above its field at every
+ * width.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -898,7 +899,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 									data-element-name-hook='accBuyBut'
 
-									disabled={ buyActBoo || accSynObj.purPenBoo } // What: Disabled Unlock Condition. Why: A second press mustn't start another checkout. How: This disables the button while buyActBoo shows the checkout opening, and while purPenBoo waits for the purchase to land.
+									disabled={ buyActBoo || accSynObj.purPenBoo } // What: Disabled. Why: A second press mustn't start another checkout. How: This disables the button while buyActBoo shows the checkout opening, and while purPenBoo waits for the purchase to land.
 									kinValStr='primary'
 									sizValStr='sm'
 
@@ -947,7 +948,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										sizValStr='sm'
 
 										onClick={ choCliFun( accSynObj.choAccFun ) }
-									>Keep the account’s data</ButBasCom>{ /* What: Button Base Component. Why: This is one of the two first-sync choices, and the one set as the primary button. How: This runs the first sync keeping the account's data. Its data-element-name-hook is read by the test suites. */ }
+									>Keep the account’s data</ButBasCom>{ /* What: Button Base Component. Why: This is one of the two first-sync choices, and the one set as the primary button. How: This runs the first sync keeping the account's data. Its data-element-name-hook is read by the test suites and this file's own focus handoff. */ }
 
 
 
@@ -1028,7 +1029,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 				data-element-name-hook='accErrPar'
 
 				role='alert'
-			>{ /* What: Account Error Paragraph Element. Why: A failed sign-in or sync has to reach screen readers too. How: This alert region is in the page and empty from the first render, gaining the failure's sentence in a span keyed by it, so each new failure pops in. */ }
+			>{ /* What: Account Error Paragraph Element. Why: A failed sign-in or sync has to reach screen readers too. How: This alert region is in the page and empty from the first render, gaining the failure's sentence in a span keyed by it, so each new failure pops in. Its data-element-name-hook is read by the test suites. */ }
 
 
 				{ accSynObj.accErrStr && ( // What: Account Error Visibility Check. Why: The alert region has to stay empty until a failure exists. How: This renders the span only while accErrStr holds a sentence.

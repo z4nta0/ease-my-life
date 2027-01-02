@@ -218,11 +218,11 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	 * finTouFun = Finish Tour Function
 	 *
 	 * @summary
-	 * Ends the Welcome Tour however it ends: a skip from the intro modal, the
-	 * coach card's own "Done", or GuiTouCom's not-found watchdog. It flips the
-	 * tour's own phase to 'off', so nothing from this tour renders any more,
-	 * and clears the shared bus's prePayObj field, so a prefill staged by an
-	 * earlier step can never leak into the picker form afterward.
+	 * Ends the Welcome Tour however it ends: a skip, the coach card's own
+	 * "Done", or GuiTouCom's not-found watchdog. It flips the tour's own phase
+	 * to 'off', so nothing from this tour renders any more, and clears the
+	 * shared bus's prePayObj field, so a prefill staged by an earlier step can
+	 * never leak into the picker form afterward.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

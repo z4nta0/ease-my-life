@@ -866,7 +866,7 @@ function HeaCarCom ( { bigNumEle, capIcoEle, capTexStr, carClaStr, hooNamStr, is
 			className={ carClaStr }
 
 			data-element-name-hook={ hooNamStr }
-			data-picker-scope-active={ isaPicBoo || undefined } // What: Picker Scope Active Attribute. Why: Help mode tells the single-picker version of a card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
+			data-picker-scope-active={ isaPicBoo || undefined } // What: Data Picker Scope Active Attribute. Why: Help mode tells the single-picker version of a card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
 		>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the number, its caption, and any icon. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -1792,7 +1792,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Scope And Filter State
 
-	const [ scoValStr, setScoValStr ] = React.useState( 'all' );                 // What: Scope Value String And Setter. Why: This is the single source of truth for which card set the whole page shows: everything, one picker, Conditionals, or Reminders. How: This is read by many of the memos below and written by the Show/Type filter rows. // scoValStr: 'all' | <pickerId> | 'reminders' | 'conditionals'.
+	const [ scoValStr, setScoValStr ] = React.useState( 'all' );                 // What: Scope Value String And Setter. Why: This is the single source of truth for which card set the whole page shows: everything, one picker, Conditionals, or Reminders. How: This is read by many of the memos below and written by the filter rows and the scope repair effects. // scoValStr: 'all' | <pickerId> | 'reminders' | 'conditionals'.
 	const [ ranValStr, setRanValStr ] = React.useState( 'all' );                 // What: Range Value String And Setter. Why: Every card on the page needs the same active lookback window. How: This is resolved into ranDefObj/cutIsoStr below and written by the Range filter row.
 	const [ sorDirStr, setSorDirStr ] = React.useState( 'desc' );                // What: Sort Direction String And Setter. Why: The Pick breakdown list needs one shared "High → Low"/"Low → High" toggle regardless of which metric is active. How: This is applied inside the breLisArr sort below and flipped by the card's own sort button. // Shared sort direction for the single-picker "Pick breakdown" list, used by every metric pill it can show.
 	const [ metKeyStr, setMetKeyStr ] = React.useState( 'count' );               // What: Metric Key String And Setter. Why: The Pick breakdown card pivots its whole displayed value and sort on this one selection. How: This is read by effMetStr below and written by the breMetDiv pill row. // Which per-item metric the Pick breakdown shows: `count` | `freq` | `last` | `auto` | `manual` | `rejected` | `skipped` (and `spent` substitutes for `freq` on an ease-down picker).
@@ -2046,7 +2046,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, "All" isn't offered, and within a specific type, "Conditionals" and "Reminders" aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the old scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
+	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, "All" isn't offered, and within a specific type, "Conditionals" and "Reminders" aren't offered either, so a scope whose tab leaves the Show row falls back to the first picker, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the old scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
 
 
 

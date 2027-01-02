@@ -70,7 +70,7 @@ const DEF_EAS_OBJ = { easeMax : 14, easeMin : 7 }; // What: Default Ease Object.
 
 
 
-const DEF_WEI_NUM = 1; // What: Default Weight Number. Why: A record with no weight of its own counts as weight 1 everywhere. How: Each weight read falls back to this.
+const DEF_WEI_NUM = 1; // What: Default Weight Number. Why: A record with no weight of its own counts as weight 1. How: The weight reads that allow for a missing weight fall back to this.
 
 
 
@@ -1371,7 +1371,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 		}
 
-		case 'dynamic': { // What: Dynamic Mode Branch. Why: This mode draws on base weight plus an accumulating drift value, so low-weight items reliably catch up over time instead of starving. How: This either honors a forced pick or draws via weiPicFun keyed on weight plus drift, then charges every item's own drift value as a side effect below.
+		case 'dynamic': { // What: Dynamic Mode Branch. Why: This mode draws on base weight plus an accumulating drift value, so low-weight items reliably catch up over time instead of starving. How: This either honors a forced pick or draws via weiPicFun keyed on weight plus drift, then resets the picked item's drift and charges the others' as a side effect below.
 
 
 			const forIdeStr = optConObj && optConObj.forIdeStr; // What: Force Identifier String. Why: A manual send targets one specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
@@ -1617,7 +1617,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			// #region Continue Streak
 
-			let actIteObj = null; // What: Active Item Object. Why: The continue-branch below needs to know whether there is a real, still-charged active item to keep decaying. How: This starts null and is only assigned when picRcdObj's own activeItemId resolves to a real, still-positive item.
+			let actIteObj = null; // What: Active Item Object. Why: The continue-branch below needs to know whether there is a real, still-charged active item to keep decaying. How: This starts null and holds an item only when picRcdObj's own activeItemId resolves to a still-positive one.
 
 
 			if ( picRcdObj.activeItemId && !forNewBoo ) { // What: Active Item Lookup Check. Why: A streak can only continue when this picker actually has an active item and this draw isn't forcing a new one. How: This gates the lookup below on both conditions holding.

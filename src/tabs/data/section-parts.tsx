@@ -4,7 +4,7 @@
 // #region Imports
 
 import cssModObj from './section-parts.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in section-parts.module.css to its hashed module class.
-import React     from 'react';                      // What: React. Why: The components here use React.Fragment and React's own ref and node types. How: This is used for React.Fragment and for types.
+import React     from 'react';                      // What: React. Why: The components here are built on React's own hooks, components, and types. How: This is used directly (React.useState, for one).
 
 
 import { IcoSvgCom    } from '../../ui/icon.tsx';       // What: Icon SVG Component. Why: The chevrons and the add glyph need a recognizable icon. How: This is rendered inside each part.
@@ -37,7 +37,7 @@ import { useLeaMouFun } from '../../ui/leave-mount.ts'; // What: Use Leave Mount
 
 // #region Components
 
-type CicProTyp = { chvSvgBoo? : boolean, chvTurBoo? : boolean, claModObj : Record< string, string >, isaOpeBoo : boolean, sizSteStr? : string }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
+type CicProTyp = { chvSvgBoo? : boolean, chvTurBoo? : boolean, claModObj : Record< string, string >, isaOpeBoo : boolean, sizSteStr? : string }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether it reads as open. How: This types ChvDisCom's props.
 
 // #region ChvDisCom
 
@@ -45,9 +45,8 @@ type CicProTyp = { chvSvgBoo? : boolean, chvTurBoo? : boolean, claModObj : Recor
  * ChvDisCom = Chevron Disclosure Component
  *
  * @summary
- * Renders the rotating chevron a row header draws in its nested shape: a
- * span that turns a quarter turn while its row is open, around the shared
- * chevron icon.
+ * Renders a rotating chevron: a span around the shared chevron icon that turns
+ * a quarter turn while it reads as open.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -390,11 +389,11 @@ function RowAddCom ( { addButRef, addIdlBoo, addLabStr, disValBoo, onAddRowFun, 
 					className={ cssModObj.rowAddSpa }
 
 					data-element-name-hook='rowAddSpa'
-					data-tour-disabled-active={ touDisBoo || undefined } // What: Tour Disabled Active Attribute. Why: A stand-in that only renders while the tutorials hold it disabled always reads dimmed. How: This sets the presence-only attribute while touDisBoo is true, which InfTipCom forwards to its trigger.
+					data-tour-disabled-active={ touDisBoo || undefined } // What: Data Tour Disabled Active Attribute. Why: A stand-in that only renders while the tutorials hold it disabled always reads dimmed. How: This sets the presence-only attribute while touDisBoo is true, which InfTipCom forwards to its trigger.
 
 					actNamStr={ addLabStr }
 					labTexStr='This button is disabled until all tutorials are completed.'
-				>{ /* What: Row Add Span Info Tip Component. Why: A disabled control still needs to explain why it can't be clicked yet. How: This wraps the same visible label and icon the real button uses. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Row Add Span Info Tip Component. Why: A disabled control still needs to explain why it can't be clicked yet. How: This wraps the same visible label and icon the real button uses. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 					<IcoSvgCom
@@ -545,7 +544,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 				className={ claModObj.lisRowDiv }
 
 				data-element-name-hook='lisRowDiv'
-			>{ /* What: List Row Div Element. Why: While editing, this is a plain div rather than a button, since a button can't legally contain the input below it (interactive-in-interactive). How: This renders the type icon when given, the live name input, and a real, separate collapse-chevron button. Its data-element-name-hook is read by the tours and help mode. */ }
+			>{ /* What: List Row Div Element. Why: While editing, this is a plain div rather than a button, since a button can't legally contain the input below it (interactive-in-interactive). How: This renders the type icon when given, the live name input, and a real, separate collapse-chevron button. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 				{ typIcoEle }

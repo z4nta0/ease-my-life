@@ -13,7 +13,7 @@ import { claPadFun    } from './geometry.ts';         // What: Clamp Pad Functio
 import { cliChrFun    } from './geometry.ts';         // What: Clip Chrome Function. Why: A highlight must not paint over fixed app chrome above it. How: This is called once per highlighted target.
 import { cliHorFun    } from '../ui/target-rects.ts'; // What: Clip Horizontal Function. Why: A highlight inside a horizontal scroller must stop at the scroller's own visible edges. How: This is called once per matched element of a mulBoo item.
 import { createPortal } from 'react-dom';             // What: Create Portal. Why: The dim layer, highlight spots, badges, and the open tip must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with HelOveCom's own JSX and document.body inside its return.
-import { defPadFun    } from './geometry.ts';         // What: Default Pad Function. Why: A side with no surviving pad takes the flat pad margin. How: This is called wherever a pad falls back.
+import { defPadFun    } from './geometry.ts';         // What: Default Pad Function. Why: A side with no recorded pad takes the flat pad margin. How: This is called wherever a pad falls back.
 import { defRadFun    } from './geometry.ts';         // What: Default Radius Function. Why: A target with no measured shape takes the app's default radius. How: This is called inside resBoxFun when a rect has no measured shape.
 import { detEdgFun    } from './geometry.ts';         // What: Detect Edge Function. Why: The tab bar's own clipped edge depends on its placement, so its side is detected from its rect. How: This is called for each chrome item whose side is 'auto'.
 import { finTarFun    } from '../ui/target-rects.ts'; // What: Find Targets Function. Why: Each help item names its target by selector, which may match several elements. How: This is called once per help item.
@@ -343,7 +343,8 @@ type HocProTyp = { actModBoo : boolean, helIteArr : HelIteTyp[], onCloAllFun : (
  *                            closing one open tip.
  *
  * @returns The whole overlay (dim layer, highlight spots, badges, and at most
- *          one open tip), portaled to document.body, or null while inactive.
+ *          one open tip), portaled to document.body, or null once help mode is
+ *          off and its fade out has ended.
  *
  * @example
  * ```tsx
@@ -924,7 +925,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                            // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-ID, so the catalog lookup below needs the ID with any `::N` suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
 	const opeIteObj = basIdeStr ? allIteArr.find( ( curIteObj ) => curIteObj.ideStr === basIdeStr ) : null;       // What: Open Item Object. Why: The open tip needs the catalog item whose titStr/bodEle every mulBoo instance shares. How: This finds the one entry in allIteArr whose own ideStr matches basIdeStr.
 	const opeRecObj = opeIdeStr ? recMapObj[ opeIdeStr ] : null;                                                  // What: Open Rect Object. Why: The open tip needs the full ID's own rect, not the base ID's. How: This looks opeIdeStr straight up in recMapObj.
-	const tipLeaObj = useLeaMouFun( opeIteObj && opeRecObj ? { iteObj : opeIteObj, recObj : opeRecObj } : null ); // What: Tip Leave Object. Why: The open tip must stay mounted through its leave after it closes. How: This keeps the last open item and rect mounted until the leave animation ends, or null when none was ever open.
+	const tipLeaObj = useLeaMouFun( opeIteObj && opeRecObj ? { iteObj : opeIteObj, recObj : opeRecObj } : null ); // What: Tip Leave Object. Why: The open tip must stay mounted through its leave after it closes. How: Its valAny keeps the last open item and rect until the leave animation ends, and is null while no tip is shown or leaving.
 
 	// #endregion Open Tip Leave
 

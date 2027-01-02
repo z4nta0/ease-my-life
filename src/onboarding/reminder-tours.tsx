@@ -219,7 +219,7 @@ const VAR_COP_OBJ : Record< string, { bodStr : string, icoStr : string, ideStr :
 
 
 		icoStr : 'pinEle',             // What: Icon String. Why: The intro modal needs a glyph matching this varKeyStr. How: This is passed to IcoSvgCom's own icoNamStr prop in the render below.
-		ideStr : 'tk_ob_meds',         // What: Identifier String. Why: This ties the 'once' varKeyStr to its own sample reminder. How: This is read back against state.tasks/ONB_TAS_ARR by buiAddFun's runFun below and against the checklist by cloTouFun.
+		ideStr : 'tk_ob_meds',         // What: Identifier String. Why: This ties the 'once' varKeyStr to its own sample reminder. How: This is read back against state.tasks/ONB_TAS_ARR by buiAddFun's runFun below and against the checklist by endStaFun.
 		titStr : 'One-Time Reminders', // What: Title String. Why: The intro modal needs a heading naming this varKeyStr. How: This is rendered as IntModCom's own titHeaStr prop.
 
 		bodStr : 'One-time reminders are simple one-off things that need to get done and will never show up again once they are marked as completed in your todo list, such as picking up a prescription or dry cleaning. Let’s create one of these now.' // What: Body String. Why: This varKeyStr's own second intro paragraph explains what a one-time reminder is. How: This is rendered as the second entry of IntModCom's own parEleArr prop.
@@ -231,7 +231,7 @@ const VAR_COP_OBJ : Record< string, { bodStr : string, icoStr : string, ideStr :
 
 
 		icoStr : 'calEle',              // What: Icon String. Why: The intro modal needs a glyph matching this varKeyStr. How: This is passed to IcoSvgCom's own icoNamStr prop in the render below.
-		ideStr : 'tk_ob_trash',         // What: Identifier String. Why: This ties the 'recurring' varKeyStr to its own sample reminder. How: This is read back against state.tasks/ONB_TAS_ARR by buiAddFun's runFun below and against the checklist by cloTouFun.
+		ideStr : 'tk_ob_trash',         // What: Identifier String. Why: This ties the 'recurring' varKeyStr to its own sample reminder. How: This is read back against state.tasks/ONB_TAS_ARR by buiAddFun's runFun below and against the checklist by endStaFun.
 		titStr : 'Recurring Reminders', // What: Title String. Why: The intro modal needs a heading naming this varKeyStr. How: This is rendered as IntModCom's own titHeaStr prop.
 
 		bodStr : 'Recurring reminders are things that need to get done on a set schedule, such as taking the trash out for pickup (weekly) or getting the mail (daily). Let’s create one of these now.' // What: Body String. Why: This varKeyStr's own second intro paragraph explains what a recurring reminder is. How: This is rendered as the second entry of IntModCom's own parEleArr prop.
@@ -554,7 +554,7 @@ type RtcProTyp = { actStoObj : ActStoTyp, onCloForFun : () => void, onCloTouFun 
 function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr } : RtcProTyp ) : React.JSX.Element {
 
 
-	const varCopObj = VAR_COP_OBJ[ varKeyStr ];         // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
+	const varCopObj = VAR_COP_OBJ[ varKeyStr ];         // What: Variant Copy Object. Why: Both the intro modal and endStaFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
 	const touIdeStr = `${ REM_TOU_STR }${ varKeyStr }`; // What: Tour Identifier String. Why: The resume lookup and the running tour must name the same tour. How: This joins the 'reminder-' prefix and varKeyStr.
 
 	const { draRepStr }                          = useEmlTouFun();                       // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.

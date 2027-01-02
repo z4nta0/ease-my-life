@@ -34,7 +34,7 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 // #region Constants
 
-const CAN_EDI_ELE = <p><b>Cancel:</b> This button discards any changes and closes this editor without saving.</p>;     // What: Cancel Editor Element. Why: Every editor footer's tip explains the "Cancel" button with the same words. How: The catalogs drop it into their own bodies.
+const CAN_EDI_ELE = <p><b>Cancel:</b> This button discards any changes and closes this editor without saving.</p>;     // What: Cancel Editor Element. Why: Several editor footers' tips explain the "Cancel" button with the same words. How: The catalogs drop it into their own bodies.
 const DEL_REM_ELE = <p><b>Delete:</b> This button permanently deletes this reminder, after asking you to confirm.</p>; // What: Delete Reminder Element. Why: Every reminder editor footer's tip explains the "Delete" button with the same words. How: The catalogs drop it into their own bodies.
 
 

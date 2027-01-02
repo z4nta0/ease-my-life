@@ -73,7 +73,7 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 
 	const [ disValNum, setDisValNum ] = React.useState( booValNum ); // What: Display Value Number And Setter. Why: The shown number needs to animate independently of the real committed booValNum while a reset is ticking down. How: This starts mirroring booValNum and is driven by runResFun's own tick loop while a reset animation is running.
 
-	const aniFraRef = React.useRef( 0 ); // What: Animation Frame Reference. Why: A running tick loop's own requestAnimationFrame ID must be cancelable, both mid-animation and on unmount. How: This holds the current frame ID, read/cleared by runResFun and the cleanup effect below.
+	const aniFraRef = React.useRef( 0 ); // What: Animation Frame Reference. Why: A running tick loop's own requestAnimationFrame ID must be cancelable, both mid-animation and on unmount. How: This holds the current frame ID, which runResFun writes and the effects below read.
 
 
 	React.useEffect( () => { if ( !aniFraRef.current ) setDisValNum( booValNum ); }, [ booValNum ] ); // What: Value Follow Effect. Why: The shown number should track the real booValNum (e.g. it climbed +1) whenever no reset animation is currently running. How: This applies the real booValNum to disValNum only while aniFraRef holds no active frame ID.

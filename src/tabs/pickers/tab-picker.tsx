@@ -681,7 +681,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 									className={ cssModObj.picAddSpa }
 
 									data-element-name-hook='picAddSpa'
-									data-tab-select-active={ creOpeBoo || undefined } // What: Tab Select Active Attribute. Why: While the create form is open, its add tab reads as selected. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger, while creOpeBoo is true.
+									data-tab-select-active={ creOpeBoo || undefined } // What: Data Tab Select Active Attribute. Why: While the create form is open, its add tab reads as selected. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger, while creOpeBoo is true.
 
 									actNamStr='Add New Picker'
 									labTexStr='This button is disabled until all tutorials are completed.'

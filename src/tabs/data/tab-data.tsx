@@ -804,8 +804,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * @summary
 	 * Clears the picker draft and its items, and shuts the draft's Items
 	 * disclosure, so a future draft starts fresh. Cancelling and saving both
-	 * finish with it, and each does its own focus and item row clean-up
-	 * around it.
+	 * use it, and each does its own focus and item row clean-up around it.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1187,7 +1186,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const conRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Conditional Row Reference. Why: Same reasoning as groRowRef, for the Conditionals filter row. How: This is attached to that row's own ref prop.
 
 
-	useEdgFadFun( [ groRowRef, typRowRef, scoRowRef, conRowRef ], [ allPicArr.length, filGroStr, filTypStr, exiModArr.length, visPicArr.length, curScoStr, conIteArr.length, filConStr ] ); // What: Use Edge Fade Call. Why: Every filter row shares the same scroll-edge-fade affordance as the Stats tab. How: This wires the edge fades of every mounted rail through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: Any of these changing can add, remove, or resize a row, which can change whether it overflows at all. How: allPicArr.length changes how many groups the Group row holds, filGroStr and filTypStr change which pickers the Show row lists, exiModArr.length decides whether the Type row exists and how many pills it holds, visPicArr.length changes the Show row's pill count, curScoStr moves the Show row's selection, conIteArr.length mounts or unmounts the Conditionals row and its Type pill, and filConStr moves the Conditionals row's selection.
+	useEdgFadFun( [ groRowRef, typRowRef, scoRowRef, conRowRef ], [ allPicArr.length, filGroStr, filTypStr, exiModArr.length, visPicArr.length, curScoStr, conIteArr.length, filConStr ] ); // What: Use Edge Fade Call. Why: Every filter row shares the same scroll-edge-fade affordance as the Stats tab. How: This wires the edge fades of every mounted rail through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: Any of these changing can add, remove, or resize a row, which can change whether it overflows at all. How: allPicArr.length changes how many groups the Group row holds, filGroStr and filTypStr change which pickers the Show row lists, exiModArr.length helps decide whether the Type row exists and sets how many pills it holds, visPicArr.length changes the Show row's pill count, curScoStr moves the Show row's selection, conIteArr.length mounts or unmounts the Conditionals row and its Type pill, and filConStr moves the Conditionals row's selection.
 
 	// #endregion Filter Rows
 
@@ -1437,7 +1436,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						ariLabStr='Filter pickers by group'
 
 						onAllPilFun={ () => setFilGroStr( 'all' ) }
-					/> // What: Filter Rail Component. Why: The "Group" label and its own pill rail narrow the list by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr, disabled during the matching tour step. Its data-element-name-hook is read by the tours and help mode.
+					/> // What: Filter Rail Component. Why: The "Group" label and its own pill rail narrow the list by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr, disabled during the matching tour step. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
 				) }

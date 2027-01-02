@@ -191,8 +191,8 @@ type RccProTyp = { actStoObj : ActStoTyp, cheCalRef? : ( curRefEle : HTMLElement
  *
  * @param props.actStoObj   - Action Store Object: {@link useAppStaFun}
  * @param props.cheCalRef   - Check Callback Reference: The callback ref that
- *                            records this card's check button, so a neighbor's
- *                            delete or skip can hand focus to it.
+ *                            records this card's check button, so a leaving
+ *                            neighbor can hand focus to it.
  * @param props.cheDatObj   - Check Date Object: {@link ancDatObj}
  * @param props.draNamStr   - Draft Name String: The open editor's draft name,
  *                            shown in the name input instead of the real one,
@@ -580,8 +580,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const [ skiIdeStr, setSkiIdeStr ] = React.useState< string | null >( null ); // What: Skip Identifier String And Setter. Why: A card's own skip confirm is its own independent open/closed slot, separate from actEdiStr. How: This holds whichever task's own skip confirm is currently open.
 	const [ jusCheStr, setJusCheStr ] = React.useState< string | null >( null ); // What: Just Checked String And Setter. Why: A reminder that was just checked needs a brief "fresh" flourish, distinct from one that was already done. How: This is set on each fresh check and cleared after the p05 duration step.
 
-	const trgMapObj = useTrgMapFun();                                // What: Trigger Map Object. Why: Each card's editor and skip confirm hand focus back to the button that opened them when they close. How: This keeps each card's "Edit" and "Skip" buttons by key for the two ColDisCom elements below, and its check button for a neighbor's delete or skip.
-	const reqFocFun = useFocHanFun();                                // What: Request Focus Function. Why: A deleted or skipped card takes its focused button with it, and focus must land on a control that stays. How: This is called by the delete and skip handlers, naming the control that takes focus.
+	const trgMapObj = useTrgMapFun();                                // What: Trigger Map Object. Why: Each card's editor and skip confirm hand focus back to the button that opened them when they close. How: This keeps each card's "Edit" and "Skip" buttons by key for the two ColDisCom elements below, and its check button so a leaving neighbor can hand focus to it.
+	const reqFocFun = useFocHanFun();                                // What: Request Focus Function. Why: A card that leaves takes its focused button with it, and focus must land on a control that stays. How: This is called through leaCarFun, naming the control that takes focus.
 	const rmvActRef = React.useRef< ( () => void ) | null >( null ); // What: Remove Action Reference. Why: "Delete" and "Skip" share the same collapse-out animation, but each needs its own action to run once it finishes. How: This holds whichever thunk should run on the removing card's own animation end.
 
 
@@ -615,10 +615,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	 *
 	 * @summary
 	 * Hands keyboard focus on for a due reminder card that is about to leave
-	 * through a delete or a skip, since the button holding focus goes with it.
-	 * Focus goes to the check button of the next due card, else the previous
-	 * one's, else the "Add a Reminder" button, whichever is mounted and
-	 * enabled first.
+	 * through a delete, a skip, or a save that takes it off today, since the
+	 * button holding focus goes with it. Focus goes to the check button of the
+	 * next due card, else the previous one's, else the "Add a Reminder"
+	 * button, whichever is mounted and enabled first.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

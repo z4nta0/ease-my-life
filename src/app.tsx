@@ -404,7 +404,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 					strokeLinejoin='round'
 					strokeWidth='2.2'
 					viewBox='0 0 24 24'
-				>{ /* What: Rail Chevron SVG Element. Why: The handle needs a small directional icon showing which way it will move. How: This is a fixed-viewBox icon sized by its class to the rhythm's base step, which its class turns half way round while the handle reads expanded. */ }
+				>{ /* What: Rail Chevron SVG Element. Why: The handle needs a small directional icon showing which way it will move. How: This is a fixed-viewBox icon that its class sizes to the rhythm's base step and turns half way round while the handle reads expanded. */ }
 
 
 					<path d='M 9 6 L 15 12 L 9 18' />{ /* What: Chevron Path Element. Why: This draws the actual arrow shape the handle icon shows. How: This draws a right-pointing chevron. */ }

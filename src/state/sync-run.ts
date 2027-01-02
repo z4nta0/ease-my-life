@@ -76,7 +76,7 @@ type AccSynTyp = { // What: Account Sync Type. Why: The account screen shows the
 
 
 	accErrStr : string | null;                                       // What: Account Error String. Why: A failed sign-in or sync says what went wrong. How: This is a sentence for the account screen, or null.
-	accLoaBoo : boolean;                                             // What: Account Loading Boolean. Why: The account screen waits while Firebase loads. How: This is true until the signed-in account is known.
+	accLoaBoo : boolean;                                             // What: Account Loading Boolean. Why: The account screen waits while Firebase loads. How: This is true from when account watching starts until the account is known.
 	accUsrObj : AccUsrTyp | null;                                    // What: Account User Object. Why: The screen shows who is signed in. How: This is the account, or null.
 	buySynFun : () => Promise< void >;                               // What: Buy Sync Function. Why: An unpaid account can buy sync. How: This starts a checkout and sends the person to it.
 	choAccFun : () => void;                                          // What: Choose Account Function. Why: A first sync can keep the account's data. How: This runs it that way.
@@ -108,7 +108,7 @@ const IDL_MIL_NUM = 120000; // What: Idle Milliseconds Number. Why: Syncing on e
 const PUR_GAP_NUM = 3000;   // What: Purchase Gap Number. Why: After a purchase, the paid claim lands once Polar's webhook runs. How: This checks for it every three seconds.
 const PUR_TRY_NUM = 20;     // What: Purchase Try Number. Why: The wait for the webhook has to end somewhere. How: This stops after 20 checks.
 const RET_MIL_NUM = 30000;  // What: Retry Milliseconds Number. Why: A sync that lost every race to another device should try again soon, not wait for the next change. How: This retries after 30 seconds.
-const SYN_FRE_NUM = 15000;  // What: Sync Fresh Number. Why: A sync that just finished already brought the cloud's list, so a new day's list needn't wait for another. How: This counts a sync as fresh for 15 seconds.
+const SYN_FRE_NUM = 15000;  // What: Sync Fresh Number. Why: A sync that just ended needn't be repeated at once, so a new day's list doesn't wait for another. How: This counts a sync as fresh for 15 seconds.
 
 // #endregion Constants
 
@@ -358,7 +358,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	// #region Account And Sync State
 
 	const [ accErrStr, setAccErrStr ] = React.useState< string | null >( null );    // What: Account Error String And Setter. Why: The screen shows the last failure. How: This holds its sentence.
-	const [ accLoaBoo, setAccLoaBoo ] = React.useState( false );                    // What: Account Loading Boolean And Setter. Why: The screen waits while Firebase loads. How: This is true until the account is known.
+	const [ accLoaBoo, setAccLoaBoo ] = React.useState( false );                    // What: Account Loading Boolean And Setter. Why: The screen waits while Firebase loads. How: This is true from when account watching starts until the account is known.
 	const [ accUsrObj, setAccUsrObj ] = React.useState< AccUsrTyp | null >( null ); // What: Account User Object And Setter. Why: The screen and sync follow the account. How: This holds it.
 	const [ linUrlStr, setLinUrlStr ] = React.useState< string | null >( null );    // What: Link URL String And Setter. Why: A link opened without its remembered address waits for one. How: This holds the link.
 	const [ purPenBoo, setPurPenBoo ] = React.useState( false );                    // What: Purchase Pending Boolean And Setter. Why: The screen shows the purchase finishing. How: This is true from the return until the claim arrives.
@@ -507,16 +507,16 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	 *
 	 * @summary
 	 * Finishes an emailed-link sign-in with the address it was sent to, using
-	 * the given link (a pasted one) or the one the app was opened from. A
-	 * failure, such as an expired or already used link, is shown on the
-	 * account screen.
+	 * the given link or the one the app was opened from. A failure, such as an
+	 * expired or already used link, is shown on the account screen.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
 	 * @param emaAdrStr - Email Address String: The address the link was sent
 	 *                    to.
-	 * @param pasUrlStr - Pasted URL String: A link pasted from the email, or
-	 *                    undefined for the one waiting in linUrlStr.
+	 * @param pasUrlStr - Pasted URL String: The link to finish with, such as
+	 *                    one pasted from the email, or undefined for the one
+	 *                    waiting in linUrlStr.
 	 *
 	 * @returns A promise that settles once signing in ends, with no value.
 	 *
@@ -641,7 +641,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const synNowFun = React.useCallback( () => { // What: Sync Now Function. Why: A sync started by a timer may be refused, and the update handling has to hear either way. How: This runs a sync, then reports whether one is running or a change is waiting.
 
 
-		void synRunRef.current(); // What: Sync Start Call. Why: The timer's moment has come. How: This runs a sync, which marks itself running before its first wait.
+		void synRunRef.current(); // What: Sync Start Call. Why: A sync is due now. How: This runs a sync, which marks itself running before its first wait.
 
 		busRepFun(); // What: Busy Report Call. Why: A start refused for an unpaid account or a reset leaves nothing running, and one refused as busy leaves a sync running, so the update handling needs the current state either way. How: This reports the current state.
 
@@ -729,8 +729,8 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	 * unless the state moved meanwhile. When the cloud is busy it tries again
 	 * after RET_MIL_NUM, and when it fails it shows the error or offline
 	 * status; either way a change that was waiting starts its idle wait again.
-	 * A change made during the sync, or a request that arrived, runs another
-	 * sync on the next tick.
+	 * A change made during a run that succeeds, or a request that arrived
+	 * during any run, runs another sync on the next tick.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -787,7 +787,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		try { // What: Sync Try. Why: A network failure must leave the app working and try again later. How: This runs the sync and applies its result.
 
 
-			const bacModObj = await import( '../platform/cloud-backend.ts' ); // What: Backend Module Object. Why: The Firestore backend loads only for a paid account. How: This imports it.
+			const bacModObj = await import( '../platform/cloud-backend.ts' ); // What: Backend Module Object. Why: The Firestore backend needn't load until a sync runs. How: This imports it.
 			const begStaObj = staCurRef.current;                              // What: Begin State Object. Why: The result is applied only if the state hasn't moved since. How: This keeps the state the sync starts from.
 			const metRcdObj = reaMetFun( accRunObj.uidStr );                  // What: Meta Record Object. Why: The engine compares against the last sync. How: This reads this device's record.
 			const synBacObj = bacModObj.cldBacFun( accRunObj.uidStr );        // What: Sync Backend Object. Why: The sync reads and writes this account's copy. How: This builds its backend.
@@ -1166,8 +1166,8 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	 * one. It waits for the account to be known and for any running sync to
 	 * end, then runs a sync of its own unless one finished moments ago. The
 	 * whole wait stops after GEN_WAI_NUM, so a cloud that can't be reached
-	 * only delays the list. It assumes synNeeFun is true, and does no check of
-	 * its own.
+	 * only delays the list. It assumes synNeeFun is true and doesn't check
+	 * that again.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1300,11 +1300,12 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	 * @summary
 	 * Handles the account's part of a device reset: signs out when someone is
 	 * signed in, deleting the cloud copy first when asked. It blocks new syncs
-	 * and waits up to ten seconds for one in progress to finish, so nothing
-	 * uploads the copy again between the deletion and the sign-out, and
-	 * syncing stays blocked until the caller wipes the device and the app
-	 * reloads. If the deletion or the sign-out fails, it reports that, so the
-	 * caller wipes nothing and the person can try again with nothing lost.
+	 * and waits up to ten seconds for one in progress to finish, so a sync
+	 * that finishes in that time can't upload the copy again after the
+	 * deletion, and syncing stays blocked until the caller wipes the device
+	 * and the app reloads. If the deletion or the sign-out fails, it reports
+	 * that, so the caller wipes nothing and the person can try again with
+	 * nothing lost.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

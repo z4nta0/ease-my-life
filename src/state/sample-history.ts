@@ -207,7 +207,7 @@ const unhHisFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 // #region Exports
 
-export { hidHisFun, impHisFun, samHidFun, unhHisFun }; // What: Named Exports. Why: The sample pickers' history is hidden, seeded, and unhidden through these. How: This exports all three functions by name.
+export { hidHisFun, impHisFun, samHidFun, unhHisFun }; // What: Named Exports. Why: The sample pickers' history is hidden, seeded, and unhidden through these. How: This exports them by name.
 
 // #endregion Exports
 

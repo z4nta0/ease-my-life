@@ -210,7 +210,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiIteFun, 
 				<InfTipCom
 					className={ claModObj.pooDelSpa }
 
-					data-swap-arrive-active={ hasSwaBoo || undefined } // What: Swap Arrive Active Attribute. Why: A tip taking over from the "Delete" button should ease in rather than replace it at once. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
+					data-swap-arrive-active={ hasSwaBoo || undefined } // What: Data Swap Arrive Active Attribute. Why: A tip taking over from the "Delete" button should ease in rather than replace it at once. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
 
 					actNamStr='Delete'
 					labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'

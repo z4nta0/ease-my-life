@@ -563,7 +563,7 @@ function IntRowCom ( { ariLabStr, desIdeStr, maxValStr, onChange, uniLabStr, val
 				min='1'
 				placeholder='2'
 				type='number'
-				value={ value || 1 } // What: Interval Value Fallback. Why: The number input needs an interval to show before one is set. How: This shows value, or the shared fallback when it's missing or 0.
+				value={ value || 1 } // What: Interval Value Fallback. Why: The number input needs an interval to show before one is set. How: This shows value, or 1 when it's missing or 0.
 
 				aria-describedby={ desIdeStr }
 				aria-label={ ariLabStr }

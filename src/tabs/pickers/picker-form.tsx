@@ -373,12 +373,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	useFliRaiFun( raiNodRef, `${ conSelStr }|${ conAttBoo }|${ conObjArr.length }` ); // What: Use Flip Rail Call. Why: Selecting a conditional pins its pill to the front of the rail, and this plays the shared glide instead of a silent snap, matching the Data tab. How: This passes the rail ref and a trigger key built from the selection, the attach toggle, and the conditional count.
 
 
-	React.useEffect( () => { // What: Scroll To Start Effect. Why: Selecting a conditional pins it to the front of the rail (see the sort in the render below), so the rail should scroll back to the start to bring it into view, same idea as the Data tab's own attached-conditional pin. How: This scrolls raiNodRef's own current element back to its start whenever conSelStr changes to a real, non-'new' selection.
+	React.useEffect( () => { // What: Scroll To Start Effect. Why: Selecting a conditional pins it to the front of the rail (see ConPilCom's pinIdeStr below), so the rail should scroll back to the start to bring it into view, same idea as the Data tab's own attached-conditional pin. How: This scrolls raiNodRef's own current element back to its start whenever conSelStr changes to a real, non-'new' selection.
 
 
 		const raiCurEle = raiNodRef.current; // What: Rail Current Element. Why: The scroll call below needs the actual live DOM node. How: This reads raiNodRef.current once.
 
-		const newSelBoo = conSelStr === 'new'; // What: New Selected Boolean. Why: The 'new' pill already sits at the rail's start. How: This checks conSelStr is 'new'.
+		const newSelBoo = conSelStr === 'new'; // What: New Selected Boolean. Why: Choosing the "Add New Conditional" pill pins nothing to the front, so there's nothing to scroll back to. How: This checks conSelStr is 'new'.
 		const notRaiBoo = !raiCurEle;          // What: Not Rail Boolean. Why: An unmounted rail has nothing to scroll. How: This negates raiCurEle.
 		const notSelBoo = conSelStr == null;   // What: Not Selected Boolean. Why: With nothing selected there's no pill to scroll to. How: This checks conSelStr is null or undefined.
 
@@ -400,7 +400,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	// #region Item Pool And Step Advance
 
-	const [ pooIteArr, setPooIteArr ] = React.useState< IteRcdTyp[] >( ( ( iniForObj && iniForObj.items ) || [] ) as IteRcdTyp[] ); // What: Pool Item Array And Setter. Why: Step 2's own pool; each item carries a name and a weight among its other fields, the weight a user sets matters only in the weighted and dynamic modes, where it is editable inline. How: This is a fresh pool (Option B, not a pick-from-library), starting from a prefilled items list, or empty; other defaults (drift value, ease knobs) are applied at commit time. // What: Type Assertion Note. Why: A prefilled form item may lack fields a stored item has. How: The pool is read as items, since the shared item editors read only the fields every pool item already carries.
+	const [ pooIteArr, setPooIteArr ] = React.useState< IteRcdTyp[] >( ( ( iniForObj && iniForObj.items ) || [] ) as IteRcdTyp[] ); // What: Pool Item Array And Setter. Why: Step 2's own pool; each item carries a name and a weight among its other fields, the weight a user sets matters only in the weighted and dynamic modes, where it is editable inline. How: This is a fresh pool (Option B, not a pick-from-library), starting from a prefilled items list, or empty; a newly added item gets its defaults in addDraFun, and a prefilled one at commit time. // What: Type Assertion Note. Why: A prefilled form item may lack fields a stored item has. How: The pool is read as items, since the shared item editors read only the fields every pool item already carries.
 
 	const forWraRef = React.useRef< HTMLDivElement | null >( null );    // What: Form Wrap Reference. Why: advSteFun needs a handle on this form's own root so it can walk up to whichever ancestor actually scrolls. How: This is attached to the form's own root div, below.
 	const detSteRef = React.useRef< HTMLButtonElement | null >( null ); // What: Details Step Reference. Why: Going back to Step 1 removes the focused "Back" button, so focus needs the Details step button that stays. How: This is attached to the Details step button's own ref prop below.
@@ -634,7 +634,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		let newNamStr; // What: New Name String. Why: The actual name to seed the draft with depends on which branch below resolves it. How: This is declared here and assigned in exactly one of the two branches that follow.
 
 
-		if ( curTouBoo ) { // What: Tour Name Branch. Why: A tour stages a specific name for its own walkthrough item (see the picker tour's own run()), rather than falling back to a generic default. How: This takes the staged name directly off the bus.
+		if ( curTouBoo ) { // What: Tour Name Branch. Why: A tour stages a specific name for its own walkthrough item (see the picker tour's own runFun), rather than falling back to a generic default. How: This takes the staged name directly off the bus.
 
 
 			newNamStr = curBusObj.itePreStr; // What: Tour Name Assign. Why: This is the actual staged value described above. How: This reads curBusObj.itePreStr.
@@ -1751,7 +1751,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								<ButBasCom
-									disabled={ forDisBoo } // What: Disabled Save Condition. Why: Saving needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
+									disabled={ forDisBoo } // What: Disabled. Why: Saving needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
 									icoNamStr='cheEle'
 									kinValStr='primary'
 
@@ -1765,7 +1765,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								<ButBasCom
 									data-element-name-hook='forNexBut'
 
-									disabled={ forDisBoo } // What: Disabled Next Condition. Why: Moving on needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
+									disabled={ forDisBoo } // What: Disabled. Why: Moving on needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
 									icoNamStr='chvEle'
 									kinValStr='primary'
 
@@ -2098,7 +2098,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							<ButBasCom
 								data-element-name-hook='forCreBut'
 
-								disabled={ !enoIteBoo || conColBoo } // What: Disabled Create Condition. Why: Creating needs at least 2 committed items and no clash with an existing conditional's name. How: This disables the button until enoIteBoo holds, and while conColBoo flags a clash.
+								disabled={ !enoIteBoo || conColBoo } // What: Disabled. Why: Creating needs at least 2 committed items and no clash with an existing conditional's name. How: This disables the button until enoIteBoo holds, and while conColBoo flags a clash.
 								icoNamStr='cheEle'
 								kinValStr='primary'
 

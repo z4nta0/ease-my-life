@@ -129,7 +129,7 @@ const LIV_KEY_ARR = [ ACC_SIG_STR, BOO_KEY_STR, MIR_KEY_STR, MIR_TIM_STR, NOT_AS
 
 let booAbaBoo : boolean            = false;    // What: Boot Abandoned Boolean. Why: An IndexedDB boot that runs past the deadline must not open or use a connection afterward. How: This is set by iniStoFun's fallback and checked by idbBooFun once its open settles.
 let cacStaObj : RawSavTyp          = null;     // What: Cached State Object. Why: This is the state iniStoFun loaded, held in memory so later synchronous reads (like STG_NAM_OBJ.cacStaFun()) do not need to touch storage again. How: This starts null (a fresh install) and is assigned inside iniStoFun.
-let curEngStr : string             = 'memory'; // What: Current Engine String. Why: Every read/write in this file needs to know which backend is actually of record right now: 'idb', 'localStorage', or the fallback 'memory'. How: This starts at 'memory' and is updated by iniStoFun/savStaFun whenever the active engine changes.
+let curEngStr : string             = 'memory'; // What: Current Engine String. Why: The save, flush, wipe, and read-back paths need to know which backend is actually of record right now: 'idb', 'localStorage', or the fallback 'memory'. How: This starts at 'memory' and is updated by iniStoFun/savStaFun whenever the active engine changes.
 let datConObj : IDBDatabase | null = null;     // What: Database Connection Object. Why: Every other function in this file that talks to IndexedDB needs the same open connection. How: This starts null (no connection yet) and is assigned by idbBooFun once opeDatFun resolves, and cleared back to null by iniStoFun and savStaFun when IndexedDB fails.
 
 
@@ -522,7 +522,8 @@ function ownKeyFun () : string[] {
  * @param void - This function takes no parameters.
  *
  * @returns The parsed localStorage state object, or null when nothing is
- *          stored under MIR_KEY_STR, or the stored value fails to parse.
+ *          stored under MIR_KEY_STR, or the stored value can't be read or
+ *          parsed.
  * @see {@link parStaObj}
  *
  * @example
@@ -690,17 +691,18 @@ function wriLocFun ( appStaObj : StaAppTyp, fulWriBoo : boolean ) : boolean {
  * cacStaFun = Cached State Function
  *
  * @summary
- * The state iniStoFun loaded before React mounted, handed back
- * synchronously so store.ts's own loaStaFun never has to await. It is
- * null until iniStoFun has run, and after that it is the loaded state's own
- * object reference, not a copy, or still null on a fresh install.
+ * The state iniStoFun loaded before React mounted, handed back synchronously
+ * so store.ts's own loaStaFun never has to await. It is null until iniStoFun
+ * has run, and after that it is the loaded state's own object reference, not a
+ * copy, or still null on a fresh install, and it is null again after
+ * wipDatFun.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param void - This function takes no parameters.
  *
- * @returns The loaded state object, or null before iniStoFun has run or on a
- *          fresh install.
+ * @returns The loaded state object, or null before iniStoFun has run, on a
+ *          fresh install, or after wipDatFun.
  * @see {@link cacStaObj}
  *
  * @example
@@ -934,9 +936,9 @@ function mirAdoFun ( idbStaObj : RawSavTyp, mirStaObj : RawSavTyp ) : RawSavTyp 
  * @param void - This function takes no parameters.
  *
  * @returns A promise that resolves with the state to boot from, or null for a
- *          fresh install. It rejects when IndexedDB can't be opened or read,
- *          a first migration can't be verified, or the boot was abandoned
- *          past its deadline.
+ *          fresh install. It rejects when IndexedDB can't be opened, read, or
+ *          written, a first migration can't be verified, or the boot was
+ *          abandoned past its deadline.
  * @see {@link verStaObj}
  * @see {@link idbStaObj}
  * @see {@link adoStaObj}

@@ -75,7 +75,7 @@ const scrBelFun = ( tarCurEle : HTMLElement | null ) : void => { // What: Scroll
 
 
 		behavior : scrBehFun(),                    // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-		top      : scrConEle.scrollTop + oveBelNum // What: Top. Why: The page scrolls just enough to reveal the block's bottom edge. How: This adds oveBelNum to the current scroll.
+		top      : scrConEle.scrollTop + oveBelNum // What: Top. Why: The container scrolls just enough to reveal the block's bottom edge. How: This adds oveBelNum to the current scroll.
 
 
 	});

@@ -128,7 +128,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 	// #region Tip State
 
 	const [ tipOpeBoo, setTipOpeBoo ] = React.useState( false );                                      // What: Tip Open Boolean And Setter. Why: This tracks whether the floating tooltip is currently showing. How: This is flipped by the pointer/keyboard handlers below and read by the positioning and closing effects and by the leave hook call that keeps the bubble mounted.
-	const [ tipPosObj, setTipPosObj ] = React.useState( { lefNum : 0, plaStr : 'top', topNum : 0 } ); // What: Tip Position Object And Setter. Why: The portaled tooltip needs an absolute left/top plus which side it's placed on, recomputed every time it opens or the page scrolls/resizes. How: This is written by plaTipFun below and read directly in the portaled span's own inline style.
+	const [ tipPosObj, setTipPosObj ] = React.useState( { lefNum : 0, plaStr : 'top', topNum : 0 } ); // What: Tip Position Object And Setter. Why: The portaled tooltip needs an absolute left/top plus which side it's placed on, recomputed every time it opens or the page scrolls/resizes. How: This is written by plaTipFun below and held by tipLeaObj, whose copy the portaled span's inline style reads.
 	const [ texTrnBoo, setTexTrnBoo ] = React.useState( false );                                      // What: Text Truncated Boolean And Setter. Why: trnOnlBoo mode needs to know whether the trigger's own text is actually overflowing before deciding to be interactive at all. How: This is measured by the effect below and read by actTipBoo.
 
 	const trgEleRef = React.useRef< HTMLSpanElement | null >( null ); // What: Trigger Element Reference. Why: Both the truncation measurement and the positioning math need a handle on the real trigger DOM node. How: This is attached to the trigger span's own ref prop in both the inert and interactive render branches below.
@@ -267,7 +267,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 
 
 
-		setTipPosObj( { lefNum : tipLefNum, plaStr : tipPlaStr, topNum : tipTopNum } ); // What: Tip Position Update Call. Why: This publishes the freshly-computed position so the portaled tooltip re-renders in the right place. How: This builds the { lefNum, plaStr, topNum } shape the render below reads directly.
+		setTipPosObj( { lefNum : tipLefNum, plaStr : tipPlaStr, topNum : tipTopNum } ); // What: Tip Position Update Call. Why: This publishes the freshly-computed position so the portaled tooltip re-renders in the right place. How: This builds the { lefNum, plaStr, topNum } shape the render below reads through tipLeaObj.
 
 
 	}, [] ); // What: Callback Dependency Array. Why: plaTipFun only closes over stable refs and its own setter, none of which ever change identity. How: An empty array means this callback is created once and never recreated.
@@ -462,7 +462,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 					aria-hidden='true' // What: Hidden Bubble Flag. Why: The trigger's own name already carries labTexStr, so a screen reader would hear the text twice, and the bubble, portaled into the body, would sit outside every landmark. How: This hides the bubble from assistive technology, leaving it a sighted reader's copy of the trigger's name.
 
 					onAnimationEnd={ tipLeaObj.onLeaEndFun }
-				>{ /* What: Info Tip Span Element. Why: This is the actual floating tooltip bubble, positioned via tipPosObj. How: This renders the caller's own labTexStr text, placed per its own infTipSpa--top or infTipSpa--bottom modifier class, flags its leave while tipLeaObj says it is closing, and stays out of the accessibility tree, since the trigger's name already says it. Its data-element-name-hook is read by the test suites. */ }
+				>{ /* What: Info Tip Span Element. Why: This is the actual floating tooltip bubble, positioned via tipPosObj. How: This renders the caller's own labTexStr text, placed per its own infTipSpa--top or infTipSpa--bottom modifier class, flags its leave while tipLeaObj says it is closing, and stays out of the accessibility tree, since the trigger's name already says it. Its data-element-name-hook is read by the Escape handling and the test suites. */ }
 					{ labTexStr }
 				</span>,
 

@@ -92,10 +92,10 @@ type CadFieTyp = Partial< Pick< PicRcdTyp, 'anchorDay' | 'anchorDom' | 'anchorDo
 
 // #region Constants
 
-const ANC_DAY_NUM = 1; // What: Anchor Day Number. Why: A yearly anchor with no saved day needs one, and every reader must agree. How: This is the 1st of the month, read as that fallback.
-const ANC_DOM_NUM = 1; // What: Anchor Day-Of-Month Number. Why: A monthly anchor with no saved day needs one, and every reader must agree. How: This is the 1st of the month, read as that fallback.
+const ANC_DAY_NUM = 1; // What: Anchor Day Number. Why: A yearly anchor with no saved day needs one, and the readers that use it must agree. How: This is the 1st of the month, read as that fallback.
+const ANC_DOM_NUM = 1; // What: Anchor Day-Of-Month Number. Why: A monthly anchor with no saved day needs one, and the readers that use it must agree. How: This is the 1st of the month, read as that fallback.
 const ANC_DOW_NUM = 0; // What: Anchor Day-Of-Week Number. Why: A weekly anchor with no saved weekday needs one when it's shown, and the readers must agree. How: This is Sunday's day number, read as that fallback.
-const ANC_MON_NUM = 1; // What: Anchor Month Number. Why: A yearly anchor with no saved month needs one, and every reader must agree. How: This is January, read as that fallback.
+const ANC_MON_NUM = 1; // What: Anchor Month Number. Why: A yearly anchor with no saved month needs one, and the readers that use it must agree. How: This is January, read as that fallback.
 const CAD_STR_ARR : string[] = [ 'daily', 'weekly', 'monthly', 'yearly' ]; // What: Cadence String Array. Why: This is the fixed set of valid cadence values every picker's own cadence field must fall back to one of. How: This is read by isaCadFun below.
 
 // #endregion Constants
@@ -724,10 +724,10 @@ function uniWorFun ( cadValStr : string | null | undefined, couValNum : number )
 const CAD_NAM_OBJ = { // What: Cadence Namespace Object. Why: This file's cadence logic is reached through one namespace object rather than several individual named exports. How: This maps each exported implementation onto an external property name matching it exactly.
 
 
-	ANC_DAY_NUM : ANC_DAY_NUM, // What: Anchor Day Number. Why: An unsaved anchor day reads as this one fallback everywhere. How: This exports ANC_DAY_NUM under its own matching name.
-	ANC_DOM_NUM : ANC_DOM_NUM, // What: Anchor Day-Of-Month Number. Why: An unsaved day of the month reads as this one fallback everywhere. How: This exports ANC_DOM_NUM under its own matching name.
-	ANC_DOW_NUM : ANC_DOW_NUM, // What: Anchor Day-Of-Week Number. Why: An unsaved anchor weekday reads as this one fallback everywhere. How: This exports ANC_DOW_NUM under its own matching name.
-	ANC_MON_NUM : ANC_MON_NUM, // What: Anchor Month Number. Why: An unsaved anchor month reads as this one fallback everywhere. How: This exports ANC_MON_NUM under its own matching name.
+	ANC_DAY_NUM : ANC_DAY_NUM, // What: Anchor Day Number. Why: A reader of an unsaved anchor day needs one shared fallback. How: This exports ANC_DAY_NUM under its own matching name.
+	ANC_DOM_NUM : ANC_DOM_NUM, // What: Anchor Day-Of-Month Number. Why: A reader of an unsaved day of the month needs one shared fallback. How: This exports ANC_DOM_NUM under its own matching name.
+	ANC_DOW_NUM : ANC_DOW_NUM, // What: Anchor Day-Of-Week Number. Why: A reader of an unsaved anchor weekday needs one shared fallback. How: This exports ANC_DOW_NUM under its own matching name.
+	ANC_MON_NUM : ANC_MON_NUM, // What: Anchor Month Number. Why: A reader of an unsaved anchor month needs one shared fallback. How: This exports ANC_MON_NUM under its own matching name.
 	enfWeeFun   : enfWeeFun,   // What: Enforce Weekly Function. Why: Callers need a weekly picker's own anchor day folded back into its selected days by this exact name. How: This exports enfWeeFun under its own matching name.
 	fulPerFun   : fulPerFun,   // What: Full Period Function. Why: Callers check whether a picker has already completed its own current period by this exact name. How: This exports fulPerFun under its own matching name.
 	isaCadFun   : isaCadFun,   // What: Is-A Cadence Function. Why: Callers validate an arbitrary string as a real cadence value by this exact name. How: This exports isaCadFun under its own matching name.

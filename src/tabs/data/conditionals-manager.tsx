@@ -137,7 +137,7 @@ const CON_SEC_STR = '__conditionals'; // What: Conditionals Section String. Why:
 
 // #region Components
 
-type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curConObj : ConRcdTyp, isaNewBoo : boolean, namErrStr : string | null, onCloEdiFun : () => void, onDelConFun : () => void, onDisDraFun? : () => void, onSavNewFun? : () => void, setConDraObj : ( nexDraObj : Partial< ConRcdTyp > | null ) => void, tidNamStr : string }; // What: Conditional-Editor-Component Props Type. Why: A conditional row edits a draft of one conditional, new or existing, and hands every save, close, discard, and delete to its section. How: This types ConEdiCom's props.
+type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curConObj : ConRcdTyp, isaNewBoo : boolean, namErrStr : string | null, onCloEdiFun : () => void, onDelConFun : () => void, onDisDraFun? : () => void, onSavNewFun? : () => void, setConDraObj : ( nexDraObj : Partial< ConRcdTyp > | null ) => void, tidNamStr : string }; // What: Conditional-Editor-Component Props Type. Why: A conditional row edits a draft of one conditional, new or existing, saving an existing one itself and handing a new one's save, and every close, discard, and delete, to its section. How: This types ConEdiCom's props.
 
 // #region ConEdiCom
 
@@ -165,8 +165,7 @@ type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curC
  * @param props.namErrStr    - Name Error String: {@link namErrStr}
  * @param props.onCloEdiFun  - On Close Editor Function: Closes this row's
  *                             editor after a save or cancel of an existing
- *                             conditional, once focus has moved to the row's
- *                             button.
+ *                             conditional, handing focus to the row's button.
  * @param props.onDelConFun  - On Delete Conditional Function: Deletes this
  *                             existing conditional.
  * @param props.onDisDraFun  - On Discard Draft Function: Discards a brand-new

@@ -6,9 +6,8 @@
  *
  * @summary
  * Type declarations for values the app uses that TypeScript can't otherwise
- * see: build-time values, the app's own window.__ globals (see CLAUDE.md's
- * "Runtime globals on window"), and browser features TypeScript's DOM types
- * don't include yet. This file has no imports or exports, so TypeScript
+ * see, such as the app's own window.__ globals (see CLAUDE.md's "Runtime
+ * globals on window"). This file has no imports or exports, so TypeScript
  * reads it as a global script: each interface below merges into the existing
  * one of the same name, and nothing here ends up in the build.
  *

@@ -6,7 +6,7 @@
 import cssModObj from './pickers-catalog.module.css'; // What: CSS Module Object. Why: The item pool tip drops small inline icons into its prose. How: This maps each class name in pickers-catalog.module.css to its hashed module class.
 
 
-import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with every other catalog that shows the editor. How: Several editor items below spread their entry from this object, and three read only its selector.
+import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips are kept in one place for the catalogs that show the editor. How: Several editor items below spread their entry from this object, and three read only its selector.
 import { IcoSvgCom   } from '../ui/icon.tsx';     // What: Icon SVG Component. Why: The item pool tip's body names each row button beside a small inline icon, so a reader can match the tip back to the real control. How: This is rendered inside that tip's body JSX, wrapped in an inline icon span.
 import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
 
@@ -289,7 +289,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	// Clicking "Edit" on a pool item opens the shared EntEdiCom (same component/markup as Today's and Data's item-editor coverage, see those catalogs' own comments), but it renders inside iteAddDiv, below the pool list, not inline where the item's own row is. No scroll-into-view step exists in help mode (unlike the guided tour), so these badges simply appear wherever that section currently sits once an edit is open; the user scrolls to find them like anything else below the fold. This same markup/selector set is also what Step 2 of the Create a Picker form uses for each new item's editor (identical lisIteDiv/entEdiDiv structure): one shared set of entries covers editing an existing pool item, adding one from an existing picker's own pool, and building a brand new picker's pool. The rowNamInp hook is also used by the Conditionals section elsewhere in the app (same lisIteDiv wrapper shape), so :has() on the entEdiDiv hook picks out only a lisIteDiv that's actually an item editor.
+	// Clicking "Edit" on a pool item opens the shared EntEdiCom (same component/markup as Today's and Data's item-editor coverage, see those catalogs' own comments), but it renders inside iteAddDiv, below the pool list, not inline where the item's own row is. So these badges appear wherever that section sits once an edit is open. This same markup/selector set is also what Step 2 of the Create a Picker form uses for each new item's editor (identical lisIteDiv/entEdiDiv structure): one shared set of entries covers editing an existing pool item, adding one from an existing picker's own pool, and building a brand new picker's pool. The rowNamInp hook is also used by the Conditionals section elsewhere in the app (same lisIteDiv wrapper shape), so :has() on the entEdiDiv hook picks out only a lisIteDiv that's actually an item editor.
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -460,7 +460,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	// Deliberately doesn't re-explain each type: every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0 because this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together (.typGroDiv's own gap to a sibling block is only about 6px, and Odds-to-Boost specifically share the same block with next to no gap at all) that the default pad of about 8px would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on the padYcoNum of the shared condActive entry (see its comment in shared-items.tsx) to open a gap instead, same "let one side of the boundary do the work" approach as EntEdiCom's itemWeight/itemBoost.
+	// Deliberately doesn't re-explain each type: every option already has its own ruleset/explanation copy right there on the page, same as newPickerMode's own comment. // padYcoNum: 0 because this whole cluster (Type/Weight/Odds/Boost/Charge Controls/Active) sits close enough together (.typGroDiv's own gap to a sibling block is only about 6px, and Odds-to-Boost specifically share the same block with next to no gap at all) that the default pad of about 8px would overlap somewhere no matter which type is selected. Zero pad on all of them but Active relies on the padYcoNum of the shared condActive entry (see its comment in shared-items.tsx) to open a gap instead.
 	{ // What: Conditional Type Help Item. Why: This is the on-demand help tip for the Conditional Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

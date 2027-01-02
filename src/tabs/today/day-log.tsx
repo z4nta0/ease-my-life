@@ -947,7 +947,7 @@ function NamModCom ( { modLabStr, neuModBoo, picNamStr } : NmcProTyp ) : React.J
 			<InfTipCom
 				className={ cssModObj.picModSpa }
 
-				data-mode-neutral-active={ neuModBoo || undefined } // What: Mode Neutral Active Attribute. Why: Weighted and random pickers read neutral. How: This sets the presence-only attribute while neuModBoo is true.
+				data-mode-neutral-active={ neuModBoo || undefined } // What: Data Mode Neutral Active Attribute. Why: Weighted and random pickers read neutral. How: This sets the presence-only attribute while neuModBoo is true.
 
 				labTexStr={ modLabStr }
 				trnOnlBoo
@@ -1581,7 +1581,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 			className={ cssModObj.logConDiv }
 
 			data-element-name-hook='logConDiv'
-		>{ /* What: Log Conditionals Div Element. Why: This is ConSecCom's own root element, divided from the block above by a hairline via its own logConDiv class. How: This renders a static header plus the conditional table below. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Log Conditionals Div Element. Why: This is ConSecCom's own root element, the first block of the log body, under the panel header that already divides it. How: This renders a static header plus the conditional table below. Its data-element-name-hook is read by help mode. */ }
 
 
 			<div className={ cssModObj.bloHeaDiv }>{ /* What: Block Header Div Element. Why: This mirrors PicBloCom's own static header shape. How: This renders the section's own title plus a count pill. */ }
@@ -1610,7 +1610,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 					const trgFlaBoo = CON_NAM_OBJ.supGatFun( conRcdObj );                                                  // What: Triggered Flag Boolean. Why: Both the pill and the affected-pickers wording below depend on whether this conditional actually fired today. How: This calls CON_NAM_OBJ.supGatFun, the shared active-and-triggered check.
 					const hasValBoo = CON_NAM_OBJ.modValFun( conRcdObj.mode );                                             // What: Has Value Boolean. Why: Some conditional modes track no value at all. How: This asks CON_NAM_OBJ.modValFun for conRcdObj's own mode.
 					const genSnaObj = genConObj[ conRcdObj.id ];                                                           // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
-					const neuModBoo = PIC_NAM_OBJ.isaProFun( conRcdObj.mode );                                             // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks PIC_NAM_OBJ.isaProFun about conRcdObj's own mode.
+					const neuModBoo = PIC_NAM_OBJ.isaProFun( conRcdObj.mode );                                             // What: Neutral Mode Boolean. Why: Random and weighted modes get a visually neutral pill instead of a tinted one. How: This asks PIC_NAM_OBJ.isaProFun about conRcdObj's own mode.
 					const modLabStr = SED_NAM_OBJ.modLabFun( conRcdObj.mode );                                             // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for conRcdObj's own mode.
 					const attEleArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached Element Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
 
@@ -1647,7 +1647,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 										<InfTipCom
 											className={ cssModObj.conModSpa }
 
-											data-mode-neutral-active={ neuModBoo || undefined } // What: Mode Neutral Active Attribute. Why: Weighted and random conditionals read neutral. How: This sets the presence-only attribute while neuModBoo is true, which InfTipCom forwards to its trigger.
+											data-mode-neutral-active={ neuModBoo || undefined } // What: Data Mode Neutral Active Attribute. Why: Weighted and random conditionals read neutral. How: This sets the presence-only attribute while neuModBoo is true, which InfTipCom forwards to its trigger.
 
 											labTexStr={ modLabStr }
 											trnOnlBoo
@@ -1782,7 +1782,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 	const genIteObj = ( staAppObj.today.genLog && staAppObj.today.genLog.items ) || {};               // What: Generation Item Object. Why: The value cells below need each item's own at-generation snapshot. How: This reads staAppObj's own today.genLog.items, or an empty object when there is none yet.
 	const hasRowBoo = iteFlaMap.size > 0;                                                             // What: Has Row Boolean. Why: A manual override on an otherwise-suppressed picker must still render its real table, not the static rested row. How: This is true once any item earned at least one flag today.
 	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode );                                        // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode.
-	const neuModBoo = PIC_NAM_OBJ.isaProFun( picRcdObj.mode );                                                    // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks PIC_NAM_OBJ.isaProFun about picRcdObj's own mode.
+	const neuModBoo = PIC_NAM_OBJ.isaProFun( picRcdObj.mode );                                                    // What: Neutral Mode Boolean. Why: Random and weighted modes get a visually neutral pill instead of a tinted one. How: This asks PIC_NAM_OBJ.isaProFun about picRcdObj's own mode.
 
 
 	if ( !hasRowBoo && isaSupBoo ) { // What: Suppressed Rest Guard. Why: A picker suppressed today with no pick-log rows of its own today renders as a single static rested row instead of its full table. How: This checks both conditions before returning the rested-row branch below.

@@ -29,7 +29,7 @@ import cssModObj from './scope-tab.module.css'; // What: CSS Module Object. Why:
 
 // #region Constants
 
-const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's "Conditionals" and "Reminders" boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope missing here is a picker.
+const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's "Conditionals" and "Reminders" boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope other than "All" missing here is a picker.
 
 
 	conditionals : 'Gates', // What: Conditionals Label. Why: The "Conditionals" box's second line names its kind. How: This is the literal "Gates".

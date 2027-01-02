@@ -177,7 +177,8 @@ const conDraFun = ( picNamStr : string, exiNamArr : string[] = [] ) : Partial< C
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param conIdeStr - Conditional Identifier String: The conditional's ID.
+ * @param conIdeStr - Conditional Identifier String: An ID unique to the editor
+ *                    or row, such as the conditional's.
  *
  * @returns The error element's ID.
  *
@@ -188,7 +189,7 @@ const conDraFun = ( picNamStr : string, exiNamArr : string[] = [] ) : Partial< C
  *
 */
 
-const errIdeFun = ( conIdeStr : string ) : string => `conNamErr--${ conIdeStr }`; // What: Error Identifier Function. Why: Each conditional's name error needs an ID of its own. How: This appends the conditional's ID to conNamErr.
+const errIdeFun = ( conIdeStr : string ) : string => `conNamErr--${ conIdeStr }`; // What: Error Identifier Function. Why: Each name error needs an ID of its own. How: This appends the given ID to conNamErr.
 
 // #endregion errIdeFun
 
