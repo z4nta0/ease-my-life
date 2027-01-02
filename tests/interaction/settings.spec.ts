@@ -4,6 +4,7 @@
 // #region Imports
 
 import { expect      } from '@playwright/test';      // What: Expect. Why: Flows assert on what they changed. How: This makes the assertions.
+import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The export date check runs on the day the backup opens on. How: The clock stays on it and the filename must carry it.
 import { opeImpFun   } from '../support/states.ts';  // What: Open Import Function. Why: The import prompt check needs the confirm row open. How: This exports the backup and chooses it.
 import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
 import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
@@ -11,6 +12,7 @@ import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations 
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
 import { seeAniFun   } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
+import { setClcFun   } from '../support/clock.ts';   // What: Set Clock Function. Why: The export date check needs an evening time. How: This moves the fake clock to it.
 import { sidPlaFun   } from '../support/states.ts';  // What: Side Placement Function. Why: Picking the side placement is shared with the scan states. How: This chooses "Side" and waits for it to apply.
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
@@ -370,6 +372,24 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 	expect( [ impStaObj.items.length, impStaObj.tasks.length, impStaObj.pickLog.length ], 'round trip' ).toEqual( [ preStaObj.items.length, preStaObj.tasks.length, preStaObj.pickLog.length ] ); // What: Round Trip Assertion. Why: The record counts survive the round trip. How: This compares the record counts.
 
 	// #endregion Backup Import
+
+
+} );
+
+
+
+test( 'an evening export is named for the local day', async ( { page : curPagObj } ) => { // What: Export Date Test. Why: An evening in Chicago is already tomorrow in UTC, and the filename has to carry the local day. How: This exports at 9:00 PM and checks the downloaded file's name.
+
+
+	await setClcFun( curPagObj, FIX_DAY_STR, 21 ); // What: Evening Clock Call. Why: The UTC date differs from the Chicago date only late in the day. How: This moves the clock to 9:00 PM on the same day.
+
+
+
+	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: The filename is read from the download itself. How: This clicks "Export" while waiting for the download.
+
+
+
+	expect( dowFilObj.suggestedFilename() ).toBe( `ease-my-life-${ FIX_DAY_STR }.json` ); // What: Filename Assertion. Why: The name must carry the local day. How: This compares it with the fixture day.
 
 
 } );
