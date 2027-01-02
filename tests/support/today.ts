@@ -179,6 +179,44 @@ async function picOneFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region renEntFun
+
+/**
+ * renEntFun = Rename Entry Function
+ *
+ * @summary
+ * Renames a Today card through its editor and clicks the editor's save button.
+ * It returns once the click lands, without waiting for the save.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param carDivLoc - Card Div Locator: The card to rename.
+ * @param namTexStr - Name Text String: The name to type.
+ *
+ * @returns A promise that settles once the save button is clicked, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await renEntFun(ediCarLoc, 'New Name') // => Promise<void>
+ * ```
+ *
+*/
+
+const renEntFun = async ( carDivLoc : Locator, namTexStr : string ) : Promise< void > => { // What: Rename Entry Function. Why: Several flows rename a card and save it. How: This types the name in the editor and saves.
+
+
+	await ediNamFun( carDivLoc, namTexStr ); // What: Name Fill Call. Why: The draft takes the new name. How: This opens the editor and types it.
+
+	await carDivLoc.page().locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: The save commits the draft. How: This clicks "Save".
+
+
+};
+
+// #endregion renEntFun
+
+
+
 // #region uniCarFun
 
 /**
@@ -260,7 +298,7 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 
 // #region Exports
 
-export { CHE_BUT_STR, donCouFun, ediNamFun, ENT_CAR_STR, namLabFun, picOneFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and helpers. How: This exports them by name.
+export { CHE_BUT_STR, donCouFun, ediNamFun, ENT_CAR_STR, namLabFun, picOneFun, REM_CAR_STR, renEntFun, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and helpers. How: This exports them by name.
 
 // #endregion Exports
 

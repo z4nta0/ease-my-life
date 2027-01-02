@@ -15,6 +15,7 @@ import { picCasFun } from '../support/app.ts';     // What: Picker Card-Section 
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
 import { remCarFun } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder flows work inside the Reminders card. How: This opens the card and a named section, and hands the card back.
+import { renCarFun } from '../support/app.ts';     // What: Rename Card Function. Why: A picker is renamed on the Data tab. How: This types the name and saves the card.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
 
@@ -57,9 +58,7 @@ test( 'picker controls save a rename on "Save"', async ( { page : curPagObj } ) 
 	const carSecLoc = await opePicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed, and its name lives in the controls. How: This opens its card and controls, and hands the card back.
 
 
-	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Data Renamed' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
-
-	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
+	await renCarFun( carSecLoc, 'Data Renamed' ); // What: Rename Save Call. Why: The draft takes the new name and "Save" commits it. How: This types it and saves the card.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => curPicObj.name === 'Data Renamed' ), 'controls rename saved' ); // What: Rename Save Wait. Why: The rename must reach storage. How: This waits for it.
 

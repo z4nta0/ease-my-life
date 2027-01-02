@@ -1022,6 +1022,45 @@ const remCarFun = async ( curPagObj : Page, labTexStr : string ) : Promise< Loca
 
 
 
+// #region renCarFun
+
+/**
+ * renCarFun = Rename Card Function
+ *
+ * @summary
+ * Renames a Data picker card the way a person does: types the name into the
+ * card's name field and clicks "Save" in its footer. It expects the card's
+ * controls open, and returns once the click lands, without waiting for the
+ * save.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param carSecLoc - Card Section Locator: The picker's card.
+ * @param newNamStr - New Name String: The name to type.
+ *
+ * @returns A promise that settles once "Save" is clicked, with no value.
+ *
+ * @example
+ * ```ts
+ * await renCarFun(carSecLoc, 'New Name') // => Promise<void>
+ * ```
+ *
+*/
+
+const renCarFun = async ( carSecLoc : Locator, newNamStr : string ) : Promise< void > => { // What: Rename Card Function. Why: Several suites rename a picker on the Data tab. How: This fills the name and saves the card.
+
+
+	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( newNamStr ); // What: Name Fill Call. Why: The draft takes the new name. How: This types newNamStr.
+
+	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
+
+
+};
+
+// #endregion renCarFun
+
+
+
 // #region renGroFun
 
 /**
@@ -1410,7 +1449,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, addRowFun, COA_CAR_STR, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, INT_MOD_STR, LIV_LOC_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeTodFun, opeWriFun, picCarFun, picCasFun, remCarFun, renGroFun, POO_EDI_STR, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, addRowFun, COA_CAR_STR, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, INT_MOD_STR, LIV_LOC_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeTodFun, opeWriFun, picCarFun, picCasFun, remCarFun, renCarFun, renGroFun, POO_EDI_STR, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 

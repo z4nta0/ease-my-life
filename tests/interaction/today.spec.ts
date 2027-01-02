@@ -18,6 +18,7 @@ import { rcdAniFun   } from '../support/watch.ts';            // What: Record An
 import { reaStaFun   } from '../support/storage.ts';          // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun   } from '../support/watch.ts';            // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
 import { REM_CAR_STR } from '../support/today.ts';            // What: Reminder Card String. Why: The reminder flows act on a real reminder card. How: This selects them, leaving out tutorials.
+import { renEntFun   } from '../support/today.ts';            // What: Rename Entry Function. Why: A Today card is renamed and saved. How: This types the name and clicks the editor's save button.
 import { renGroFun   } from '../support/app.ts';              // What: Rename Group Function. Why: A group is renamed through its name field. How: This opens the field, types the name, and commits it.
 import { seeAniFun   } from '../support/watch.ts';            // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
 import { selTabFun   } from '../support/app.ts';              // What: Select Tab Function. Why: The streak test pushes an item from the Pickers tab. How: This switches tabs.
@@ -421,9 +422,7 @@ test( 'the item editor saves only on "Save"', async ( { page : curPagObj } ) => 
 
 	// #region Saved Rename
 
-	await ediNamFun( ediCarLoc, 'Saved Name' ); // What: Saved Rename Call. Why: This rename should land. How: This reopens the editor and types a name.
-
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks "Save".
+	await renEntFun( ediCarLoc, 'Saved Name' ); // What: Saved Rename Call. Why: This rename should land. How: This reopens the editor, types a name, and saves it.
 
 
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => curIteObj.name === 'Saved Name' ), 'rename saved' ); // What: Saved State Object. Why: The rename must reach storage. How: This waits for an item with the name.

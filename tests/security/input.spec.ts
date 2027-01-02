@@ -7,7 +7,6 @@ import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Funct
 import { addRowFun   } from '../support/app.ts';     // What: Add Row Function. Why: New conditionals and reminders start as a named row. How: This presses the add button and types the name.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The new group's name is typed through the picker form. How: This fills the form and creates the picker.
 import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
-import { ediNamFun   } from '../support/today.ts';   // What: Edit Name Function. Why: A card is renamed through its editor. How: This opens the editor and types the name.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: An item's name is also renamed from its Today card. How: This selects the day's entry cards.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The saved day-off card is shown by reloading the app on the fixed day. How: This is that Chicago date.
@@ -19,6 +18,8 @@ import { polSetFun   } from '../support/policy.ts';  // What: Policy Setup Funct
 import { polVioFun   } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
 import { POO_EDI_STR } from '../support/app.ts';     // What: Pool Edit String. Why: A pool item is renamed through its "Edit" button. How: This matches the buttons.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
+import { renCarFun   } from '../support/app.ts';     // What: Rename Card Function. Why: A picker is renamed on the Data tab. How: This types the name and saves the card.
+import { renEntFun   } from '../support/today.ts';   // What: Rename Entry Function. Why: A Today card is renamed and saved. How: This types the name and clicks the editor's save button.
 import { renGroFun   } from '../support/app.ts';     // What: Rename Group Function. Why: A group is renamed through its name field. How: This opens the field, types the name, and commits it.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Each field lives on its own tab. How: This switches to it through the navigation.
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
@@ -285,9 +286,7 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 
 	// #region Payload Save
 
-	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
-
-	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
+	await renCarFun( carSecLoc, INJ_PAY_STR ); // What: Rename Save Call. Why: The payload is typed where a name goes, and "Save" commits it. How: This types it and saves the card.
 
 
 	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.name ), 'picker name saved' ); // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state.
@@ -531,9 +530,7 @@ test( 'an item name typed as markup on the Today entry card shows as text', asyn
 	const ediCarLoc = curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( '[aria-label="Edit"]' ) } ).first(); // What: Edit Card Locator. Why: The first editable card is used. How: This finds a picker entry card with an "Edit" button.
 
 
-	await ediNamFun( ediCarLoc, INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This opens the editor and fills the name field.
-
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
+	await renEntFun( ediCarLoc, INJ_PAY_STR ); // What: Rename Save Call. Why: The payload is typed where a name goes, and the save commits it. How: This renames the card through its editor.
 
 
 	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.items.map( ( curIteObj ) => curIteObj.name ), 'item renamed' ); // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state.
