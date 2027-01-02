@@ -304,8 +304,8 @@ function datDefFun ( holDefObj : HolDefTyp, yeaValNum : number ) : Date | null {
  * @param yeaValNum - Year Value Number: The calendar year to resolve every
  *                    holiday for.
  * @param couCodStr - Country Code String: The 2-letter country code to resolve
- *                    holidays for, defaulting to 'US' (the only region this
- *                    module currently defines a rule table for).
+ *                    holidays for. An unknown or missing code gets the US
+ *                    table, the only one this module currently defines.
  *
  * @returns An array of resolved holiday records, one per definition in the
  *          resolved region's own table.
@@ -317,7 +317,7 @@ function datDefFun ( holDefObj : HolDefTyp, yeaValNum : number ) : Date | null {
  *
 */
 
-function cmpYeaFun ( yeaValNum : number, couCodStr : string = 'US' ) : HolRcdTyp[] {
+function cmpYeaFun ( yeaValNum : number, couCodStr : string ) : HolRcdTyp[] {
 
 
 	const curRegObj = REG_DEF_OBJ[ couCodStr ] || REG_DEF_OBJ.US; // What: Current Region Object. Why: Every holiday needs resolving against its own region's own rule table, falling back to the US table when the given code is unrecognized. How: This looks up couCodStr in REG_DEF_OBJ, defaulting to the US entry.
