@@ -1924,7 +1924,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByText( 'That file couldn’t be read as a backup.' ).waitFor(); // What: Note Wait. Why: The checks read the page once the note shows. How: This waits for it.
 
-			await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The click leaves the browser's Tab starting point mid page. How: This puts it back at the top, so a keyboard walk covers every stop.
+			await tabTopFun( curPagObj ); // What: Tab Start Reset Call. Why: The keyboard walk has to start at the top of the page. How: This puts the Tab starting point back there, so the walk covers every stop.
 
 		}
 

@@ -83,7 +83,7 @@ npm run dev       # development server
 npm run build     # type check, then production build into dist/
 npm run preview   # serve the production build locally
 npm run lint      # ESLint across the whole repo
-npm run typecheck # TypeScript across the app, design script, config, and test files
+npm run typecheck # TypeScript across the app, design, Node, and test configs
 npm run test      # every test suite (see below)
 ```
 

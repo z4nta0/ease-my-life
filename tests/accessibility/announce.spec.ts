@@ -3,8 +3,8 @@
 
 // #region Imports
 
-import { addIteFun   } from '../support/app.ts';     // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
-import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { addIteFun   } from '../support/app.ts';     // What: Add Items Function. Why: Several checks need items added to a picker being built. How: This adds them through the form's or the draft's rows.
+import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The Today tab's reminder checks need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { colRenFun   } from '../support/app.ts';     // What: Collide Rename Function. Why: The merge prompt comes from a name that matches another group. How: This renames the first group to the second's name.
 import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: A footer's delete is confirmed from the keyboard through its button and the confirm's own. How: This focuses and presses each in turn.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
@@ -19,7 +19,7 @@ import { LIV_LOC_STR } from '../support/app.ts';     // What: Live Locator Strin
 import { odcCarFun   } from '../support/app.ts';     // What: Open-Data-Conditional Card Function. Why: A conditional check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: A check that starts on the Today tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts';  // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
-import { opePicFun   } from '../support/app.ts';     // What: Open Picker Function. Why: The picker checks start inside the first picker's Controls. How: This opens its card and controls and hands the card back.
+import { opePicFun   } from '../support/app.ts';     // What: Open Picker Function. Why: The Controls save check starts inside the first picker card's Controls. How: This opens its card and controls and hands the card back.
 import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
 import { opeSupFun   } from '../support/states.ts';  // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
 import { opeTabFun   } from '../support/app.ts';     // What: Open Tab Function. Why: A check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
@@ -27,7 +27,7 @@ import { picCasFun   } from '../support/app.ts';     // What: Picker Card-Sectio
 import { POO_EDI_STR } from '../support/app.ts';     // What: Pool Edit String. Why: Pool rows are edited through their "Edit" buttons. How: This matches them.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: The duplicate-name checks type a conditional's name that is already saved. How: This reads the saved state out of IndexedDB.
 import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
-import { remCarFun   } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder results work inside the Reminders card. How: This opens the card and its section and hands the card back.
+import { remCarFun   } from '../support/app.ts';     // What: Reminder Card Function. Why: The Data tab's reminder checks work inside the Reminders card. How: This opens the card and its section and hands the card back.
 import { senFilFun   } from '../support/app.ts';     // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';      // What: Test. Why: Each check is its own test. How: This declares them.

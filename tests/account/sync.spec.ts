@@ -212,9 +212,9 @@ type TwoDevTyp = { // What: Two Device Type. Why: Both two-device tests read the
  * @summary
  * Readies two devices on one paid account: builds a unique address from the
  * given prefix, reads the backup, opens a context and a page for each device
- * with service workers blocked, as every suite does, starts watching each
- * page for errors, and creates the account with the paid claim. Neither page
- * has loaded the app yet.
+ * with service workers blocked, starts watching each page for errors, and
+ * creates the account with the paid claim. Neither page has loaded the app
+ * yet.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -236,7 +236,7 @@ async function twoDevFun ( broCurObj : Browser, emaPrfStr : string ) : Promise< 
 
 	const emaAdrStr = uniEmaFun( emaPrfStr );                                     // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address from the prefix.
 	const fixStaObj = reaFixFun();                                                // What: Fixture State Object. Why: The first device starts on real data. How: This reads the backup.
-	const oneCotObj = await broCurObj.newContext( { serviceWorkers : 'block' } ); // What: One Context Object. Why: The first device has its own storage. How: This opens a context, blocking the service worker as every suite does.
+	const oneCotObj = await broCurObj.newContext( { serviceWorkers : 'block' } ); // What: One Context Object. Why: The first device has its own storage. How: This opens a context with the service worker blocked.
 	const twoCotObj = await broCurObj.newContext( { serviceWorkers : 'block' } ); // What: Two Context Object. Why: The second device has separate storage. How: This opens another context.
 	const onePagObj = await oneCotObj.newPage();                                  // What: One Page Object. Why: The first device's app runs here. How: This opens its page.
 	const twoPagObj = await twoCotObj.newPage();                                  // What: Two Page Object. Why: The second device's app runs here. How: This opens its page.
@@ -613,7 +613,7 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 
 
-test( "the Account section's error alert and status regions are in the page and empty, and hold their sentences once staged", async ( { page : curPagObj } ) => { // What: Account Regions Test. Why: A live region added at the moment it speaks is often missed, and a failed sign-in or a sent link is told to a screen reader user only through these two. How: This checks both regions empty on load, sends a link and checks the status, then opens a link with a bad code and checks the alert.
+test( "the Account section's error alert and status regions are in the page and empty, and hold their sentences once staged", async ( { page : curPagObj } ) => { // What: Account Regions Test. Why: A live region added at the moment it speaks is often missed, and a failed sign-in and a first sent link are told to a screen reader user only through these two. How: This checks both regions empty on load, sends a link and checks the status, then opens a link with a bad code and checks the alert.
 
 
 	// #region Region Setup

@@ -27,7 +27,7 @@ import { valSigFun   } from '../support/feedback.ts'; // What: Value Signature F
 
 
 import type { ElementHandle } from '@playwright/test'; // What: Element Handle. Why: Each control and toggle is probed through a handle to its element. How: This types the element handles the helpers collect and read.
-import type { Page          } from '@playwright/test'; // What: Page. Why: The helpers that drive the page from the test take a Playwright page, while those that run inside it take none. How: This types the driving helpers' page parameters.
+import type { Page          } from '@playwright/test'; // What: Page. Why: Some of the helpers that drive the page from the test take a Playwright page. How: This types their page parameters.
 
 // #endregion Imports
 
@@ -40,31 +40,31 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
  * Checks the interaction feedback rule on every shared app state and a few
  * opened ones, such as an open item editor, in whichever engine the project
  * runs. The app repeats the same control many times over (a real list holds
- * dozens of identical cards), so the probe samples by kind: on each state it
- * groups every reachable link, button, form field, label-wrapped radio, and
- * focusable role by its tag, class list, type, role, checked state, and state
- * attributes, and probes the first one of each kind it can reach with the
- * pointer, so each kind of control the checked states show is read without
- * probing every row. A
- * kind it couldn't reach is printed as a note. Each probed control has to look
- * different hovered than at rest, pressed than hovered, and focused the
- * keyboard way than unfocused, and a field focused than unfocused, and
- * every probed property each of those changes, on it, its pseudo-elements, or
- * anything inside it, has to be eased by a transition or an animation, its
- * focus ring included. Cards and rows that respond to hover without being
- * controls, such as a Today card, are read hovered too. Each kind of element
- * with a state that switches on and off, such as the current tab, is flipped
- * off, on, and off again by its attribute, and has to look different and ease
- * each change both ways. A control that waits above the screen until it's
- * focused, the skip link, is focused before it's hovered, and on the plain tab
- * states and the legal pages the probe fails when it isn't found. A control
- * whose click changes nothing, such as the current tab, may stay still on
- * hover, per the user's decision of 2026-11-18. The legal pages, /privacy and
- * /terms, are probed the same way, at a desktop width. Under reduced motion
- * every change stays but switches at once. Real clicks are blocked during the
- * checks, so a press doesn't run a control's click action. The snapshot and
- * comparison helpers live in tests/support/feedback.ts. Adapted from
- * TechGeek.support's own.
+ * dozens of identical cards), so the probe samples by kind: on each state,
+ * save those probed for their toggles alone, it groups every reachable link,
+ * button, form field, label-wrapped radio, and focusable role by its tag,
+ * class list, type, role, checked state, and state attributes, and probes the
+ * first one of each kind it can reach with the pointer, so each kind of
+ * control the checked states show is read without probing every row. A kind it
+ * couldn't reach is printed as a note. Each probed control, save for
+ * exceptions such as a field's hover and press, has to look different hovered
+ * than at rest, pressed than hovered, and focused the keyboard way than
+ * unfocused, and every probed property each of those changes, on it, its
+ * pseudo-elements, or anything inside it, has to be eased by a transition or
+ * an animation, its focus ring included. Cards and rows that respond to hover
+ * without being controls, such as a Today card, are read hovered too. Each
+ * kind of element with a state that switches on and off, such as the current
+ * tab, is flipped off, on, and off again by its attribute, and has to look
+ * different and ease each change both ways. A control that waits above the
+ * screen until it's focused, the skip link, is focused before it's hovered,
+ * and on the plain tab states and the legal pages the probe fails when it
+ * isn't found. A control whose click changes nothing, such as the current tab,
+ * may stay still on hover, per the user's decision of 2026-11-18. The legal
+ * pages, /privacy and /terms, are probed the same way, at a desktop width.
+ * Under reduced motion every change stays but switches at once. Real clicks
+ * are blocked during the checks, so a press doesn't run a control's click
+ * action. The snapshot and comparison helpers live in
+ * tests/support/feedback.ts. Adapted from TechGeek.support's own.
  *
  * Sections:
  *  - Constants
@@ -117,10 +117,10 @@ type TogTarTyp = { // What: Toggle Target Type. Why: Each kind of element with a
  *
  * @summary
  * The kinds of element with a state that switches on and off, each flipped on
- * and off again in turn, in the order listed. A kind whose state is a value
- * attribute, such as aria-pressed, is found by that attribute too, since a
- * switch keys its look off whichever one it carries. Every row shares one
- * shape, so its fields carry no comments of their own:
+ * and off again in turn, in the order listed. Some kinds whose state is a
+ * value attribute, such as aria-pressed, are found by that attribute too,
+ * since a switch keys its look off whichever one it carries. Every row shares
+ * one shape, so its fields carry no comments of their own:
  *
  * - `actStr` (String): Active String, the value that marks the state on.
  *

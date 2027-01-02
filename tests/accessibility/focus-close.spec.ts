@@ -528,7 +528,7 @@ test( 'cancelling a Data tab picker draft with the Type filter on "Reminders" ha
 
 
 
-test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a control', async ( { page : curPagObj } ) => { // What: Controls Close Test. Why: Closing the inline create control and then Controls removes the focused button each time. How: This opens a picker's Controls, steps through both closes by keyboard, and checks focus each time.
+test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a control', async ( { page : curPagObj } ) => { // What: Controls Close Test. Why: Closing the inline create control and then Controls removes the focused element each time. How: This opens a picker's Controls, steps through both closes by keyboard, and checks focus each time.
 
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
@@ -866,7 +866,7 @@ test( 'a Today reminder "Save" that takes it off today hands focus on', async ( 
 
 	await expect( remCarLoc ).toHaveCount( 0 ); // What: Card Gone Wait. Why: The card must have left the list. How: This waits for it to go.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="remCarArt"] button:focus, [data-element-name-hook~="remAddBut"]:focus' ) ).toHaveCount( 1 ); // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks a neighboring card's button or the add button holds it.
+	await expect( curPagObj.locator( '[data-element-name-hook~="remCarArt"] button:focus, [data-element-name-hook~="remAddBut"]:focus' ) ).toHaveCount( 1 ); // What: Kept Focus Assertion. Why: Focus must not fall to the page. How: This checks a reminder card's button or the add button holds it.
 
 
 } );

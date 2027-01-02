@@ -25,11 +25,11 @@ import type { RawSavTyp } from '../../src/core/data-model.ts'; // What: Raw Save
  * @summary
  * Checks the sync engine in Node, with no browser, against the fake cloud copy
  * in fake-backend.ts. The real backup has to split into documents that fit
- * Firestore's limit and join back with every field and log row kept, each
- * month's rows in their order (the logs aren't kept in date order, so joining
- * groups them by month, which leaves every document's hash unchanged). On
- * small states of its own, each flow then checks one rule of syncing, such as
- * two devices that changed the same month merging it with the later save
+ * Firestore's limit and join back with every synced field and log row kept,
+ * each month's rows in their order (the logs aren't kept in date order, so
+ * joining groups them by month, which leaves every document's hash unchanged).
+ * On small states of its own, each flow then checks one rule of syncing, such
+ * as two devices that changed the same month merging it with the later save
  * winning today's rows.
  *
  * Sections:
@@ -104,7 +104,7 @@ test( 'the real backup splits into documents under the size limit and joins back
 
 
 	expect( Math.max( ...docSizArr ) ).toBeLessThan( DOC_MAX_NUM );                            // What: Size Assertion. Why: The largest document must fit. How: This compares it with the limit.
-	expect( docKeyFun( joiDocFun( fixDocObj ) ) ).toBe( canJsoFun( fixDocObj ) );              // What: Round Trip Assertion. Why: Joining must keep every field and row, each month's rows in their order. How: This splits the joined state again and compares its documents with the originals.
+	expect( docKeyFun( joiDocFun( fixDocObj ) ) ).toBe( canJsoFun( fixDocObj ) );              // What: Round Trip Assertion. Why: Joining must keep every synced field and row, each month's rows in their order. How: This splits the joined state again and compares its documents with the originals.
 
 
 } );

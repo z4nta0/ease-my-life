@@ -30,13 +30,13 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * three ways: the page scrolling sideways, or the main area holding content
  * wider than itself, which a script could scroll; visible content reaching
  * past the screen's edges, or text spilling out of its own box, outside any
- * container that scrolls sideways; and controls (buttons, inputs, tabs) and
- * group progress dashes overlapping one another. Each problem about an element
- * names it by its hook, label, or tag, followed by its opening text. A
- * full-page screenshot of every state lands in tests/output/responsive for a
- * look by eye, since no measurement catches everything that looks wrong.
- * Each state is also checked for overlaps alone at 320 pixels, the narrowest
- * width the reflow checks use.
+ * container that scrolls sideways; and controls (a button, say) and group
+ * progress dashes overlapping one another. Each problem about an element names
+ * it by its hook, label, or tag, followed by its opening text. A full-page
+ * screenshot of every state lands in tests/output/responsive for a look by
+ * eye, since no measurement catches everything that looks wrong. Each state is
+ * also checked for overlaps alone at 320 pixels, the narrowest width the
+ * reflow checks use.
  *
  * Sections:
  *  - Types
@@ -86,10 +86,10 @@ const VIE_WID_ARR = [ 375, 414, 768, 1024, 1280 ];                       // What
  * off, so it still counts there, and text truncated with an ellipsis is left
  * alone. The main area counts even though it hides its sideways overflow,
  * since a script could still scroll it. Overlap is checked between controls
- * that don't contain each other and sit in the same layer, so content
- * scrolling under the fixed tab bar isn't counted, and an overlap counts once
- * it covers more than a tenth of the smaller control and more than four square
- * pixels.
+ * that don't contain each other, aren't an absolutely positioned control laid
+ * over its sibling, and sit in the same layer, so content scrolling under the
+ * fixed tab bar isn't counted, and an overlap counts once it covers more than
+ * a tenth of the smaller control and more than four square pixels.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

@@ -66,7 +66,7 @@ const ALO_HOS_ARR = [ // What: Allowed Host Array. Why: The only other origins t
 const BIN_EXT_REG = /\.(ico|png|webp|woff2)$/;                                                     // What: Binary Extension Regular Expression. Why: Raster images and fonts hold no text to search, and their bytes could match a pattern by chance. How: This matches the built file types the secret search skips.
 const DIS_DIR_STR = fileURLToPath( new URL( '../../dist/', import.meta.url ) );                    // What: Distribution Directory String. Why: The secret search reads what visitors download. How: This resolves the build folder, dist/.
 const FIR_PAT_STR = fileURLToPath( new URL( '../../src/platform/firebase.ts', import.meta.url ) ); // What: Firebase Path String. Why: The browser keys the secret search allows are read from the one file that holds them. How: This resolves src/platform/firebase.ts.
-const RED_FIL_STR = fileURLToPath( new URL( '../../dist/_redirects', import.meta.url ) );          // What: Redirects File String. Why: The legal pages and the app are reached on the live site only through the host's rules, and the built copy is what Netlify reads. How: This resolves the built dist/_redirects.
+const RED_FIL_STR = fileURLToPath( new URL( '../../dist/_redirects', import.meta.url ) );          // What: Redirects File String. Why: The legal pages' clean addresses and the app's unknown addresses are answered by the host's rules, and the built copy is what Netlify reads. How: This resolves the built dist/_redirects.
 
 const SEC_PAT_ARR = [ // What: Secret Pattern Array. Why: A key pasted into the source would ship to every visitor. How: Each entry matches one well-known kind of private key or provider token.
 
