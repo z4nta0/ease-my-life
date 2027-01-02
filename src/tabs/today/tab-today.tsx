@@ -24,6 +24,8 @@ import { ediKeyFun    } from '../../ui/focus-handoff.ts';           // What: Edi
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: Several onboarding-adjacent features (such as hiding the tour coach during a drag) need to publish onto the shared tour event bus. How: This is written to directly (never read here) via its own .set method.
 import { EntCarCom    } from './entry-card.tsx';                    // What: Entry Card Component. Why: Every Today entry renders as one card row. How: This is rendered once per entry inside its group.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A Today card's own item editor is the same shared editor the Pickers and Data tabs use. How: This is rendered inline under the card being edited.
+import { exhDelFun    } from '../../ui/ripple-cascade.ts';          // What: Exhale Delay Function. Why: Each card in a ripple starts a beat after the one before it. How: This gives a card's delay from its index.
+import { exhTotFun    } from '../../ui/ripple-cascade.ts';          // What: Exhale Total Function. Why: The ripple's cleanup must wait for the last card. How: This gives the cascade's length from the card count.
 import { FadLabCom    } from '../../ui/fade-label.tsx';             // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { FeaTipCom    } from '../../onboarding/app-features.tsx';   // What: Feature Tip Component. Why: The App Features section needs a one-time "One Last Thing…" intro the first time it is shown. How: This is rendered once shoIntBoo is true, passed actStoObj so it can mark itself seen.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted or skipped item's focus names its neighbors' "Edit" buttons, then the Edit Mode opener. How: This builds a lookup that walks those candidates in order.
@@ -1544,7 +1546,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			carEleLis.forEach( ( curCarEle, curIndNum ) => { // What: Card Exhale Stagger Loop. Why: Each card's own exhale needs a slightly later delay than the one before it, so the cascade reads as a wave. How: This sets a CSS variable and sets the data-card-exhale-active attribute on each card in turn.
 
 
-				curCarEle.style.setProperty( '--exh-car-del', `${ curIndNum * durMilFun( 'm03' ) }ms` ); // What: Exhale Delay Set. Why: Each card starts its exhale a beat after the one before it. How: This sets --exh-car-del to one m03 duration step per card index. // Duration Base Minus 3 ~= 67.9ms
+				curCarEle.style.setProperty( '--exh-car-del', exhDelFun( curIndNum ) ); // What: Exhale Delay Set. Why: Each card starts its exhale a beat after the one before it. How: This sets --exh-car-del to exhDelFun's delay for the card's index.
 
 				curCarEle.setAttribute( 'data-card-exhale-active', '' ); // What: Exhale Attribute Set. Why: This is what actually starts the card's own exhale animation, in whichever module the card belongs to. How: This adds the presence-only data-card-exhale-active attribute.
 
@@ -1552,7 +1554,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			} );
 
 
-			const celTotNum = carEleLis.length * durMilFun( 'm03' ) + durMilFun( 'p07' ); // What: Celebration Total Number. Why: The cleanup below must wait for the longest-running piece of the celebration, whichever style is active. How: This adds the cascade's own total stagger to the card exhale's own p07 duration step. // Duration Base Minus 3 ~= 67.9ms, Duration Base Plus 7 ~= 1,130.0ms
+			const celTotNum = exhTotFun( carEleLis.length ); // What: Celebration Total Number. Why: The cleanup below must wait for the longest-running piece of the celebration, whichever style is active. How: This takes the cascade's total length from exhTotFun.
 
 
 			const celEndTim = setTimeout( () => { // What: Celebration End Timeout. Why: Every celebration effect (ring class, per-card exhale, particles) must clean itself up once its own animation has actually finished. How: This runs after the longer of the p09 duration step or celTotNum plus a 100ms margin, clearing the ring class, the card exhale attributes, the particles, and the overlay rect.

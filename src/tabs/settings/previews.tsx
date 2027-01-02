@@ -7,9 +7,11 @@ import cssModObj from './previews.module.css'; // What: CSS Module Object. Why: 
 import React     from 'react';                 // What: React. Why: This is the UI library both of this file's components are built on. How: This is used directly (React.useRef, for one) throughout, instead of importing individual named hooks.
 
 
-import { durMilFun } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { IcoSvgCom } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The celebration preview's mock done-cards need the same check glyph the real Today list uses on a completed card. How: This is rendered inside CelPreCom's mock card rows, given the 'cheEle' icon name.
-import { PicStrCom } from '../../ui/picker-strip.tsx'; // What: Picker Strip Component. Why: The picker-animation preview must show the exact reel/spotlight/dissolve cycle the real Pickers tab renders, not a separate copy of it. How: This is rendered directly inside PicAniCom once the user has pressed "Preview" at least once.
+import { durMilFun } from '../../utils/rhythm.ts';      // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { exhDelFun } from '../../ui/ripple-cascade.ts'; // What: Exhale Delay Function. Why: Each card in a ripple starts a beat after the one before it. How: This gives a card's delay from its index.
+import { exhTotFun } from '../../ui/ripple-cascade.ts'; // What: Exhale Total Function. Why: The ripple's cleanup must wait for the last card. How: This gives the cascade's length from the card count.
+import { IcoSvgCom } from '../../ui/icon.tsx';          // What: Icon SVG Component. Why: The celebration preview's mock done-cards need the same check glyph the real Today list uses on a completed card. How: This is rendered inside CelPreCom's mock card rows, given the 'cheEle' icon name.
+import { PicStrCom } from '../../ui/picker-strip.tsx';  // What: Picker Strip Component. Why: The picker-animation preview must show the exact reel/spotlight/dissolve cycle the real Pickers tab renders, not a separate copy of it. How: This is rendered directly inside PicAniCom once the user has pressed "Preview" at least once.
 
 // #endregion Imports
 
@@ -205,7 +207,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 				void carCurEle.offsetWidth; // What: Reflow Force. Why: The class is removed and re-added on the same card, and this read sits between the two changes so the animation can restart. How: Reading offsetWidth makes the browser lay the card out between the remove above and the add below.
 
-				carCurEle.style.setProperty( '--exh-car-del', `${ iteIndNum * durMilFun( 'm03' ) }ms` ); // What: Exhale Delay Set. Why: Each card's own cascade position needs its own staggered start time. How: This writes the '--exh-car-del' custom property, read by the CSS animation, proportional to this card's own index. // Duration Base Minus 3 ~= 67.9ms
+				carCurEle.style.setProperty( '--exh-car-del', exhDelFun( iteIndNum ) ); // What: Exhale Delay Set. Why: Each card's own cascade position needs its own staggered start time. How: This writes the '--exh-car-del' custom property, read by the CSS animation, from exhDelFun.
 
 				carCurEle.classList.add( cssModObj.preCarDivExhaling ); // What: Exhale Class Restart. Why: This is the actual trigger that (re)starts the CSS exhale animation on this card. How: This re-adds the module's preCarDivExhaling class, now that the reflow above guarantees the browser treats it as a fresh start.
 
@@ -231,7 +233,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 			};
 
 
-			ripCleTim = setTimeout( ripCleFun, carEleArr.length * durMilFun( 'm03' ) + durMilFun( 'p07' ) ); // What: Ripple Cleanup Schedule. Why: The cleanup must wait until every staggered card has actually finished its own exhale animation. How: This schedules ripCleFun to run once one stagger step per card plus the exhale duration has elapsed, which outlasts the last card's own delay plus its animation. // Duration Base Minus 3 ~= 67.9ms, Duration Base Plus 7 ~= 1,130.0ms
+			ripCleTim = setTimeout( ripCleFun, exhTotFun( carEleArr.length ) ); // What: Ripple Cleanup Schedule. Why: The cleanup must wait until every staggered card has actually finished its own exhale animation. How: This schedules ripCleFun to run once the cascade's total length from exhTotFun has elapsed.
 
 
 		}
