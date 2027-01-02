@@ -70,6 +70,36 @@ const verKeyFun = ( docIdeStr : string, docHasStr : string ) => `${ docIdeStr }~
 
 
 
+// #region mapKeyFun
+
+/**
+ * mapKeyFun = Map Keys Function
+ *
+ * @summary
+ * Lists the version keys a manifest's hash map names, one per document ID and
+ * hash pair. A manifest that is missing, or that has no prior map yet, lists
+ * none.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param hasMapObj - Hash Map Object: The map of document IDs to hashes, or
+ *                    undefined when there is none.
+ *
+ * @returns The version keys the map names.
+ *
+ * @example
+ * ```ts
+ * mapKeyFun({ core : '1a2b3c4d' }) // => ['core~1a2b3c4d']
+ * ```
+ *
+*/
+
+const mapKeyFun = ( hasMapObj : Record< string, string > | undefined ) => Object.entries( hasMapObj || {} ).map( ( [ docIdeStr, docHasStr ] ) => verKeyFun( docIdeStr, docHasStr ) ); // What: Map Keys Function. Why: Both the kept and the retired versions are read off a manifest's hash maps. How: This names each entry's version through verKeyFun.
+
+// #endregion mapKeyFun
+
+
+
 // #region oldVerFun
 
 /**
@@ -104,8 +134,8 @@ const oldVerFun = ( curManObj : CldManTyp | null, manNewObj : SynManTyp, cmtNowB
 
 
 	const keeHasArr = cmtNowBoo ? [ curManObj?.docs, manNewObj.docs ] : [ curManObj?.docs, curManObj?.prior ];                                                                     // What: Keep Hash Array. Why: A commit's new prior is the replaced docs, so the older prior is what it retires, while a lost race retires only its own uploads and must leave what the winner lists. How: This lists the replaced and new hashes after a commit, and the current and prior hashes after a lost race.
-	const keeKeySet = new Set( keeHasArr.flatMap( ( hasMapObj ) => Object.entries( hasMapObj || {} ).map( ( [ docIdeStr, docHasStr ] ) => verKeyFun( docIdeStr, docHasStr ) ) ) ); // What: Keep Key Set. Why: Cleanup must not delete a version still listed. How: This collects their keys.
-	const garKeyArr = cmtNowBoo ? Object.entries( curManObj?.prior || {} ).map( ( [ docIdeStr, docHasStr ] ) => verKeyFun( docIdeStr, docHasStr ) ) : newKeyArr;                   // What: Garbage Key Array. Why: A commit retires what the replaced manifest's prior listed, and a lost race retires what it uploaded. How: This lists those candidates.
+	const keeKeySet = new Set( keeHasArr.flatMap( mapKeyFun ) ); // What: Keep Key Set. Why: Cleanup must not delete a version still listed. How: This collects their keys.
+	const garKeyArr = cmtNowBoo ? mapKeyFun( curManObj?.prior ) : newKeyArr;                   // What: Garbage Key Array. Why: A commit retires what the replaced manifest's prior listed, and a lost race retires what it uploaded. How: This lists those candidates.
 
 
 
