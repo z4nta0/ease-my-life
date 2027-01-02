@@ -41,13 +41,13 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The policy hel
  * polSetFun = Policy Setup Function
  *
  * @summary
- * Readies a page to be checked against the policy. Every response the page
- * receives is given the headers the built dist/_headers sends with its path,
- * the way Netlify gives them once deployed, and a listener added before any
- * of the page's own script runs records every violation the browser reports,
- * as a line naming the directive broken and what broke it, on the page's
- * window, where polVioFun reads them back. It reads the build, so it expects
- * npm run build to have run first.
+ * Readies a page to be checked against the policy. Each response the page
+ * receives, except those from the extra origins, is given the headers the
+ * built dist/_headers sends with its path, the way Netlify gives them once
+ * deployed, and a listener added before any of the page's own script runs
+ * records every violation the browser reports, as a line naming the directive
+ * broken and what broke it, on the page's window, where polVioFun reads them
+ * back. It reads the build, so it expects npm run build to have run first.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -77,7 +77,7 @@ async function polSetFun ( curPagObj : Page, extAdrArr : string[] = [] ) : Promi
 		const heaPolObj = heaPatFun( new URL( rouCurObj.request().url() ).pathname ); // What: Header Policy Object. Why: The path's headers may need the extra origins added. How: This reads the headers the request's path is sent with.
 
 
-		if ( extAdrArr.length && heaPolObj[ 'content-security-policy' ] ) heaPolObj[ 'content-security-policy' ] = heaPolObj[ 'content-security-policy' ].replace( /(connect-src|frame-src) /g, `$1 ${ extAdrArr.join( ' ' ) } ` ); // What: Extra Origin Add. Why: A build that talks to local servers is allowed to reach them, and nothing else changes. How: This puts the origins first in the two directives that name servers.
+		if ( extAdrArr.length && heaPolObj[ 'content-security-policy' ] ) heaPolObj[ 'content-security-policy' ] = heaPolObj[ 'content-security-policy' ].replace( /(connect-src|frame-src) /g, `$1 ${ extAdrArr.join( ' ' ) } ` ); // What: Extra Origin Add. Why: A build that talks to local servers is allowed to reach them, and nothing else changes. How: This puts the origins first in connect-src and frame-src.
 
 
 		await rouCurObj.fulfill({ // What: Fulfill Call. Why: The browser applies the app's policy from a response's headers. How: This answers with the real response and the headers its path is sent with on top.

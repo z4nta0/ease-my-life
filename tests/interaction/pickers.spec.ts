@@ -6,7 +6,7 @@
 import { addIteFun } from '../support/app.ts';     // What: Add Items Function. Why: One flow adds an item to a built picker. How: This adds it through its own row.
 import { crePicFun } from '../support/app.ts';     // What: Create Picker Function. Why: The form flow builds a picker. How: This fills the form and creates the picker.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Flows assert on what they changed, such as the sent flash. How: This makes the assertions.
-import { filDetFun } from '../support/app.ts';     // What: Fill Details Function. Why: The new picker form's first step is filled the same way by every flow. How: This opens the form, fills the name, group, and mode, and presses "Next".
+import { filDetFun } from '../support/app.ts';     // What: Fill Details Function. Why: The empty pool note flow fills the new picker form's first step. How: This opens the form, fills the name, group, and mode, and presses "Next".
 import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picOneFun } from '../support/today.ts';   // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
 import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
@@ -26,7 +26,7 @@ import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function.
  * @summary
  * Drives the Pickers tab's flows on real data, such as running "Pick One" and
  * sending the result to Today. Each flow fails on any page or console error,
- * and the flows that change data check the saved state in IndexedDB.
+ * and flows such as the pool edit check the saved state in IndexedDB.
  *
  * Sections:
  *  - Constants

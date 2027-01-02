@@ -23,7 +23,7 @@ import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest U
 import { opeAppFun   } from '../support/account.ts';         // What: Open App Function. Why: A flow that starts on a fresh install opens the app with the welcome tour skipped. How: This opens the app and skips the tour.
 import { opeLinFun   } from '../support/account.ts';         // What: Open Link Function. Why: The announcement test opens the emailed link in the page. How: This opens it and returns to Settings.
 import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
-import { pasLinFun   } from '../support/account.ts';         // What: Paste Link Function. Why: The pasted link signs in the same way in both account specs. How: This fills the paste field and presses Enter.
+import { pasLinFun   } from '../support/account.ts';         // What: Paste Link Function. Why: The pasted link signs in the same way in more than one account spec. How: This fills the paste field and presses Enter.
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first device starts on real data. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';         // What: Read State Function. Why: The new-day flow compares what each device saved. How: This reads a device's state.
 import { selTabFun   } from '../support/app.ts';             // What: Select Tab Function. Why: Sign-in and holidays are on the Settings tab. How: This switches to it.

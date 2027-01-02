@@ -521,7 +521,7 @@ const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: N
 
 
 
-	return { allCarLoc, namIndNum, neiLabStr }; // What: Neighbor Return. Why: This lookup resolves a card locator, the target card's index, and the neighbor's label. How: This returns the card locator, its index, and the neighbor's label.
+	return { allCarLoc, namIndNum, neiLabStr }; // What: Neighbor Return. Why: The checks need the due cards, the target card's place among them, and its neighbor's label. How: This returns every due card's locator, the target card's index, and the neighbor's label.
 
 
 };

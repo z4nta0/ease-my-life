@@ -28,8 +28,8 @@ import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function.
  *
  * @summary
  * Drives the Data tab's editors on real data, such as a picker's controls,
- * whose draft commits on "Save" and when they close. Every flow checks the
- * saved state in IndexedDB, and fails on any page or console error.
+ * whose draft commits on "Save" and when they close. The flows that save check
+ * the state in IndexedDB, and each fails on any page or console error.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

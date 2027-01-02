@@ -345,7 +345,7 @@ async function neiPaiFun ( curPagObj : Page, firNamStr : string, secNamStr : str
 
 
 
-	return neiRemFun( curPagObj, firNamStr ); // What: Neighbor Lookup Return. Why: The checks need the first card, its place among the due cards, and its neighbor's label. How: This returns the card locator, its index, and the neighbor's label.
+	return neiRemFun( curPagObj, firNamStr ); // What: Neighbor Lookup Return. Why: The checks need the first card, its place among the due cards, and its neighbor's label. How: This returns every due card's locator, the first card's index, and the neighbor's label.
 
 
 }
@@ -1988,7 +1988,7 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 	const nexButLoc = coaLoc.getByRole( 'button', { name : /^(Next ›|Done)$/ } ); // What: Next Button Locator. Why: A step advances by its primary button. How: This finds it by label.
 
 
-	await expect( async () => { // What: Done Walk Assertion. Why: "Done" sits on the tour's last step, reached one step at a time. How: This advances from the keyboard until the card is gone, retrying while a step settles.
+	await expect( async () => { // What: Done Walk Assertion. Why: "Done" sits on the tour's last step, reached one step at a time. How: This advances from the keyboard until the tour ends, retrying while a step settles.
 
 
 		if ( await nexButLoc.count() && await nexButLoc.isEnabled() ) await nexButLoc.press( 'Enter', { timeout : 1000 } ); // What: Next Press Guard. Why: An enabled primary button moves the tour on. How: This presses Enter on it.

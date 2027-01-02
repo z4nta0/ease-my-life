@@ -179,7 +179,7 @@ test.skip( ( { browserName : broNamStr } ) => broNamStr !== 'chromium', 'These c
 
 // #region Headers Checks
 
-test( 'the content security policy allows only the app and its named sync services', () => { // What: Content Security Policy Test. Why: A strict policy stops injected or third-party script from running, which limits cross-site scripting. How: This reads the policy, checks each directive it depends on, checks that it never allows evaluated code, inline script, or a data: image, and checks every other source is the app's own origin or one of the named HTTPS hosts.
+test( 'the content security policy allows only the app and its named sync services', () => { // What: Content Security Policy Test. Why: A strict policy stops injected or third-party script from running, which limits cross-site scripting. How: This reads the policy, checks each directive it depends on, checks that it never allows evaluated code, inline script, or a data: image, and checks every other source is 'self', 'none', inline code in style-src, or one of the named HTTPS hosts.
 
 
 	const cspValStr = heaAllFun()[ 'content-security-policy' ] ?? ''; // What: Content-Security-Policy Value String. Why: Each directive is checked in the policy's own text. How: This reads the header, or an empty string if it's missing.

@@ -10,7 +10,7 @@ import { FIR_EMU_STR } from '../support/emulator.ts'; // What: Firestore Emulato
 import { linNeeFun   } from '../support/account.ts';  // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
 import { linSenFun   } from '../support/account.ts';  // What: Link Sent Function. Why: The link-sent screen is checked on a fresh install. How: This reaches it.
 import { opeChoFun   } from '../support/account.ts';  // What: Open Choice Function. Why: The first-sync choice screen is checked. How: This sets it up and reaches it.
-import { opeUnpFun   } from '../support/account.ts';  // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
+import { opeUnpFun   } from '../support/account.ts';  // What: Open Unpaid Function. Why: The unpaid screen is reached through the shared account helper. How: This creates an unpaid account and signs in.
 import { polSetFun   } from '../support/policy.ts';   // What: Policy Setup Function. Why: The pages load under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun   } from '../support/policy.ts';   // What: Policy Violation Function. Why: Each screen reads what the browser refused. How: This reads the recorded violations.
 import { resOpeFun   } from '../support/account.ts';  // What: Reset Open Function. Why: The signed-in reset confirm is checked. How: This opens it.

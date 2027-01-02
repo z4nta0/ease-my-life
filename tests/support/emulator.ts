@@ -76,7 +76,7 @@ const OWN_HEA_OBJ = { 'Authorization' : 'Bearer owner', 'Content-Type' : 'applic
  *
 */
 
-const admPosFun = ( adrPatStr : string, posBodObj : object ) : Promise< AdmRepTyp > => { // What: Admin Post Function. Why: The emulator's admin API creates, reads, and updates test accounts. How: This posts JSON as the emulator's owner and parses the reply.
+const admPosFun = ( adrPatStr : string, posBodObj : object ) : Promise< AdmRepTyp > => { // What: Admin Post Function. Why: The emulator's admin API manages test accounts. How: This posts JSON as the emulator's owner and parses the reply.
 
 
 	return fetch( `${ AUT_EMU_STR }${ adrPatStr }`, { // What: Emulator Post Call. Why: Each admin request is a JSON post to the emulator. How: This sends the options below to the admin address and parses the reply's JSON.

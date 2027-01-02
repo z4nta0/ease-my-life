@@ -130,7 +130,6 @@ Emulator.
 - `npm run test:rules` checks the Firestore security rules in the emulator.
 - `npm run test:payments` checks the checkout and webhook functions against
   the emulator, with Polar stubbed.
-- `npm run test:sync` checks the sync engine against an in-memory cloud copy.
 
 The suites run against a real data backup, which is personal and never part
 of the repo: set `EML_TEST_FIXTURE` to an exported backup file, or put one in

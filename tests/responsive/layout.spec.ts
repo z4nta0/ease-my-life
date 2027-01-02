@@ -84,11 +84,12 @@ const VIE_WID_ARR = [ 375, 414, 768, 1024, 1280 ];                       // What
  * only counts outside any ancestor that scrolls horizontally, since those
  * contain it on purpose; an ancestor that only clips would cut the content
  * off, so it still counts there, and text truncated with an ellipsis is left
- * alone. The main area only counts as scrolling sideways when it doesn't clip.
- * Overlap is checked between controls that don't contain each other and sit in
- * the same layer, so content scrolling under the fixed tab bar isn't counted,
- * and an overlap counts once it covers more than a tenth of the smaller
- * control and more than four square pixels.
+ * alone. The main area counts even though it hides its sideways overflow,
+ * since a script could still scroll it. Overlap is checked between controls
+ * that don't contain each other and sit in the same layer, so content
+ * scrolling under the fixed tab bar isn't counted, and an overlap counts once
+ * it covers more than a tenth of the smaller control and more than four square
+ * pixels.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

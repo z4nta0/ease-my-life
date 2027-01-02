@@ -381,8 +381,8 @@ const advSteFun = async ( curPagObj : Page ) : Promise< boolean > => { // What: 
  * modStaFun = Modal Stays Function
  *
  * @summary
- * Checks that the open intro modal is still up and not leaving, after giving
- * a wrong close half a second to happen.
+ * Checks that the open intro modal is still showing, after giving a wrong
+ * close half a second to happen.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -504,7 +504,7 @@ const runTouFun = async ( curPagObj : Page, touNamStr : string ) : Promise< void
 			return setDonBoo; // What: Settle Done Return. Why: The wait polls for this. How: This returns the combined check.
 
 
-		}, [ COA_CAR_STR, INT_MOD_STR ], { timeout : 15000 } ).catch( () => { throw new Error( `${ touNamStr } tour is running with no coach card` ); } );
+		}, [ COA_CAR_STR, INT_MOD_STR ], { timeout : 15000 } ).catch( () => { throw new Error( `${ touNamStr } tour is running with no coach card` ); } ); // What: No Card Catch. Why: A running tour with no coach card is a failure the report should name. How: This replaces the wait's timeout with an error naming the tour.
 
 
 

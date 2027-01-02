@@ -6,7 +6,7 @@
 import { addIteFun   } from '../support/app.ts';     // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
 import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { colRenFun   } from '../support/app.ts';     // What: Collide Rename Function. Why: The merge prompt comes from a name that matches another group. How: This renames the first group to the second's name.
-import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { conDelFun   } from '../support/app.ts';     // What: Confirm Delete Function. Why: A footer's delete is confirmed from the keyboard through its button and the confirm's own. How: This focuses and presses each in turn.
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
 import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: The Today item editor opens from an entry card. How: This selects the day's cards.
@@ -332,7 +332,7 @@ test( 'a deleted Today item is announced through the shared live region', async 
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 
-	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', 'Edit' ); // What: Focus Assertion. Why: Focus must not fall to the page. How: This checks a neighboring card's "Edit" button holds it.
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', 'Edit' ); // What: Focus Assertion. Why: Focus must not fall to the page. How: This checks an "Edit" button holds it.
 
 
 } );

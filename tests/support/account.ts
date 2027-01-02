@@ -606,7 +606,7 @@ async function opeUnpFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
  *
 */
 
-const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.locator( '[data-element-name-hook~="accStaSpa"]' ) ).toHaveText( /^Synced at/, { timeout : 30000 } ); // What: Sync Wait Function. Why: Each step waits for a finished sync. How: This waits for the status to read "Synced".
+const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.locator( '[data-element-name-hook~="accStaSpa"]' ) ).toHaveText( /^Synced at/, { timeout : 30000 } ); // What: Sync Wait Function. Why: A flow that syncs has to finish before its next step. How: This waits for the status to read "Synced".
 
 // #endregion synWaiFun
 

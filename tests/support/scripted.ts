@@ -242,9 +242,9 @@ async function namProFun ( curPagObj : Page ) : Promise< string[] > {
  * @summary
  * Runs inside the page and resolves once the page has stopped scrolling,
  * meaning its scroll position hasn't changed for 15 frames in a row (about a
- * quarter of a second), or after 2 seconds at most. A stop is measured only
- * once the page has stopped scrolling, so its position is where it ends up.
- * Passed to Playwright's evaluate, so it can't read anything from this file.
+ * quarter of a second), or after 2 seconds at most. The wait lets a stop be
+ * measured where it ends up. Passed to Playwright's evaluate, so it can't read
+ * anything from this file.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -675,7 +675,7 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 
 	// #region Walk Setup
 
-	await curPagObj.evaluate( () => { // What: Walk Memory Clear Call. Why: The walk remembers its first, previous, and reached stops on the window, so a second walk on the same page would end at once or compare against the first walk's stops. How: This deletes each of those records, which a freshly loaded page doesn't have.
+	await curPagObj.evaluate( () => { // What: Walk Memory Clear Call. Why: The walk remembers its first, previous, and reached stops, and its same-stop count, on the window, so a second walk on the same page would end at once or compare against the first walk's records. How: This deletes each of those records, which a freshly loaded page doesn't have.
 
 
 		for ( const memKeyStr of [ '__firStoEle', '__preStoEle', '__reaStoArr', '__samCouNum' ] ) Reflect.deleteProperty( window, memKeyStr ); // What: Memory Key Loop. Why: Each record is cleared the same way. How: This deletes the property named by each key.
@@ -711,7 +711,7 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 
 		await curPagObj.keyboard.press( tabKeyStr ); // What: Tab Press Call. Why: Each pass moves focus to the next stop. How: This presses the engine's Tab key, which on a focused start's first pass lands back on the control the action left focused.
 
-		await curPagObj.evaluate( scrSetFun ); // What: Scroll Settled Wait. Why: A stop is measured only once the page has stopped scrolling. How: This waits until the page has stopped scrolling.
+		await curPagObj.evaluate( scrSetFun ); // What: Scroll Settled Wait. Why: A stop should be measured where it ends up. How: This waits until the page stops scrolling, or 2 seconds at most.
 
 
 		const stoInfObj = await curPagObj.evaluate( stoInfFun );              // What: Stop Information Object. Why: The stop is described and measured inside the page. How: This runs stoInfFun there.
