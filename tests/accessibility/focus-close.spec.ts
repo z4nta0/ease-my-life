@@ -118,7 +118,6 @@ async function addConFun ( conSecLoc : Locator, modNamStr : string ) : Promise< 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param curPagObj - Current Page Object: The page whose keyboard is used.
  * @param picCarLoc - Picker Card Locator: The card of the picker to delete.
  *
  * @returns A promise that settles once both buttons are pressed, with no
@@ -126,19 +125,19 @@ async function addConFun ( conSecLoc : Locator, modNamStr : string ) : Promise< 
  *
  * @example
  * ```ts
- * await conPicFun(curPagObj, picCarLoc) // => Promise<void>
+ * await conPicFun(picCarLoc) // => Promise<void>
  * ```
  *
 */
 
-async function conPicFun ( curPagObj : Page, picCarLoc : Locator ) : Promise< void > {
+async function conPicFun ( picCarLoc : Locator ) : Promise< void > {
 
 
 	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
-	await conDelFun( curPagObj, picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This focuses and presses each of the two buttons from the keyboard.
 
 
 }
@@ -174,11 +173,8 @@ async function conPicFun ( curPagObj : Page, picCarLoc : Locator ) : Promise< vo
 async function conPooFun ( curPagObj : Page, delButLoc : Locator ) : Promise< void > {
 
 
-	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
-
-	await curPagObj.locator( '[class*="delActDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).focus(); // What: Confirm Focus Call. Why: A keyboard user reaches the confirm's "Delete" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                                          // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+	await delButLoc.press( 'Enter' );                                                                                            // What: Delete Press Call. Why: The confirm opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
+	await curPagObj.locator( '[class*="delActDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ).press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This focuses the confirm's "Delete" as a keyboard user would and presses Enter on it.
 
 
 }
@@ -216,8 +212,7 @@ async function conPooFun ( curPagObj : Page, delButLoc : Locator ) : Promise< vo
 async function conRotFun ( curPagObj : Page, delButLoc : Locator, canButLoc : Locator ) : Promise< void > {
 
 
-	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+	await delButLoc.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( canButLoc ).toBeFocused(); // What: Confirm Focus Assertion. Why: The "Delete" button left the page, so focus moves to the confirm's "Cancel". How: This checks "Cancel" holds it.
 
@@ -282,13 +277,12 @@ async function keyLimFun ( curPagObj : Page, limButLoc : Locator, othButLoc : Lo
  * keyRotFun = Key Round-Trip Function
  *
  * @summary
- * Opens a part of a screen and closes it again from the keyboard: focuses the
- * opening button and presses Enter, focuses the closing button and presses
- * Enter, and checks focus returns to the opening button.
+ * Opens a part of a screen and closes it again from the keyboard: presses
+ * Enter on the opening button, then on the closing button, and checks focus
+ * returns to the opening button.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param curPagObj - Current Page Object: The page whose keyboard is used.
  * @param opeButLoc - Open Button Locator: The button that opens the part.
  * @param cloButLoc - Close Button Locator: The button that closes it.
  *
@@ -297,19 +291,16 @@ async function keyLimFun ( curPagObj : Page, limButLoc : Locator, othButLoc : Lo
  *
  * @example
  * ```ts
- * await keyRotFun(curPagObj, ediButLoc, canButLoc) // => Promise<void>
+ * await keyRotFun(ediButLoc, canButLoc) // => Promise<void>
  * ```
  *
 */
 
-async function keyRotFun ( curPagObj : Page, opeButLoc : Locator, cloButLoc : Locator ) : Promise< void > {
+async function keyRotFun ( opeButLoc : Locator, cloButLoc : Locator ) : Promise< void > {
 
 
-	await opeButLoc.focus();                   // What: Open Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Open Press Call. Why: The part opens from the button. How: This presses Enter on it.
-
-	await cloButLoc.focus();                   // What: Close Focus Call. Why: A keyboard user reaches the closing button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Close Press Call. Why: The button closes the part. How: This presses Enter on it.
+	await opeButLoc.press( 'Enter' ); // What: Open Press Call. Why: The part opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
+	await cloButLoc.press( 'Enter' ); // What: Close Press Call. Why: The button closes the part. How: This focuses the closing button as a keyboard user would and presses Enter on it.
 
 	await expect( opeButLoc ).toBeFocused(); // What: Return Focus Assertion. Why: The closed part left the page, so focus returns to the button that opened it. How: This checks that button holds it.
 
@@ -528,8 +519,7 @@ test( 'cancelling a Data tab picker draft with the Type filter on "Reminders" ha
 	const canButLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ).locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The draft's footer holds the button that closes it. How: This finds "Cancel" in the draft card.
 
 
-	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: "Cancel" discards the draft. How: This presses Enter on it.
+	await canButLoc.press( 'Enter' ); // What: Cancel Press Call. Why: "Cancel" discards the draft. How: This focuses "Cancel" as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ) ).toBeFocused(); // What: Show Tab Focus Assertion. Why: With "Create Picker" hidden, focus must not fall to the page. How: This checks the chosen Show tab holds it.
 
@@ -564,8 +554,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 	const newPilLoc = picCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).last(); // What: New Pill Locator. Why: The dashed pill ends the group row. How: This finds the last pill.
 
 
-	await newPilLoc.focus();                                                  // What: Pill Focus Call. Why: A keyboard user reaches the pill by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                // What: Pill Press Call. Why: The inline create control opens in its place. How: This presses Enter on it.
+	await newPilLoc.press( 'Enter' );                                         // What: Pill Press Call. Why: The inline create control opens in its place. How: This focuses the pill as a keyboard user would and presses Enter on it.
 	await picCarLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape closes the create control without adding a group. How: This presses Escape in the input.
 
 	await expect( newPilLoc ).toBeFocused(); // What: Pill Focus Assertion. Why: The input left the page, so focus returns to the pill that takes its place. How: This checks the pill holds it.
@@ -576,8 +565,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 	// #region Controls Cancel
 
-	await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Cancel Press Call. Why: "Cancel" closes Controls. How: This presses Enter on it.
+	await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).press( 'Enter' ); // What: Cancel Press Call. Why: "Cancel" closes Controls. How: This focuses "Cancel" as a keyboard user would and presses Enter on it.
 
 	await expect( conTogLoc ).toBeFocused(); // What: Toggle Focus Assertion. Why: The footer left the page, so focus returns to the toggle that opened Controls. How: This checks the toggle holds it.
 
@@ -597,8 +585,7 @@ test( "removing a custom holiday moves focus to the add form's name field", asyn
 
 
 
-	await curPagObj.locator( '[aria-label="Remove Focus Holiday"]' ).focus(); // What: Remove Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                // What: Remove Press Call. Why: Pressing it removes the row. How: This presses Enter on it.
+	await curPagObj.locator( '[aria-label="Remove Focus Holiday"]' ).press( 'Enter' ); // What: Remove Press Call. Why: Pressing it removes the row. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( '[aria-label="Remove Focus Holiday"]' ) ).toHaveCount( 0 ); // What: Row Gone Assertion. Why: The removal must have run. How: This checks the button is gone.
 	await expect( curPagObj.locator( HOL_NAM_STR ) ).toBeFocused();                              // What: Name Focus Assertion. Why: No custom row follows, so focus goes to the add form's name field. How: This checks it holds focus.
@@ -615,7 +602,7 @@ test( 'a Today reminder edit "Cancel" hands focus back to its "Edit" button', as
 	const ediButLoc = remCarLoc.getByRole( 'button', { name : 'Edit reminder' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the card's "Edit" button.
 
 
-	await keyRotFun( curPagObj, ediButLoc, curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
+	await keyRotFun( ediButLoc, curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
 
 
 } );
@@ -632,7 +619,7 @@ test( 'a Today item edit "Cancel" hands focus back to its "Edit" button', async 
 	const ediButLoc = curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the first item card's "Edit" button.
 
 
-	await keyRotFun( curPagObj, ediButLoc, curPagObj.locator( '[data-element-name-hook~="iteCanBut"]' ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
+	await keyRotFun( ediButLoc, curPagObj.locator( '[data-element-name-hook~="iteCanBut"]' ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
 
 
 } );
@@ -649,7 +636,7 @@ test( 'a Today item edit "Save" hands focus back to its "Edit" button', async ( 
 	const ediButLoc = curPagObj.locator( ENT_CAR_STR ).first().getByRole( 'button', { exact : true, name : 'Edit' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the first item card's "Edit" button.
 
 
-	await keyRotFun( curPagObj, ediButLoc, curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
+	await keyRotFun( ediButLoc, curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
 
 
 } );
@@ -676,7 +663,7 @@ test( "deleting a Today item hands focus to a neighboring card's \"Edit\" button
 	const delButLoc = curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the item. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the item. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( '[data-next-card]' ).getByRole( 'button', { exact : true, name : 'Edit' } ) ).toBeFocused(); // What: Next Edit Focus Assertion. Why: The deleted card left the page, so focus lands on the next card's "Edit" button. How: This checks that button holds focus.
 
@@ -697,8 +684,7 @@ test( 'the Today quick-add "Cancel" hands focus back to "Add a Reminder"', async
 
 	await addButLoc.click(); // What: Add Open Call. Why: The quick-add form opens from the button. How: This presses it.
 
-	await curPagObj.locator( '[data-element-name-hook~="remAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                                                           // What: Cancel Press Call. Why: "Cancel" closes the form. How: This presses Enter on it.
+	await curPagObj.locator( '[data-element-name-hook~="remAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).press( 'Enter' ); // What: Cancel Press Call. Why: "Cancel" closes the form. How: This focuses "Cancel" as a keyboard user would and presses Enter on it.
 
 	await expect( addButLoc ).toBeFocused(); // What: Add Focus Assertion. Why: The form left the page, so focus returns to the button that opened it. How: This checks the add button holds it.
 
@@ -719,7 +705,7 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 	const posIndNum = ( await allCarLoc.evaluateAll( ( carEleArr ) => carEleArr.map( ( curRefEle ) => curRefEle.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
 
 
-	await conPicFun( curPagObj, picCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
+	await conPicFun( picCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker deleted.' );                            // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
 	await expect( allCarLoc.nth( posIndNum ).locator( '[data-element-name-hook~="catHeaBut"]' ) ).toBeFocused(); // What: Next Card Focus Assertion. Why: The deleted card left the page, so focus lands on the next card's header button. How: This checks that button holds it.
@@ -743,7 +729,7 @@ test( 'deleting the picker the Show row is narrowed to keeps focus on a control'
 
 	await scoTabLoc.click(); // What: Narrow Call. Why: The list has to show only this picker. How: This presses its Show tab.
 
-	await conPicFun( curPagObj, picCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
+	await conPicFun( picCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
 
 	await expect( scoTabLoc ).toHaveCount( 0 ); // What: Reset Wait. Why: The remount comes with the removal. How: This waits for the deleted picker's tab to go.
 
@@ -846,8 +832,7 @@ test( 'closing a Today Day Log panel with "Close log" hands focus to its log chi
 	for ( const chiCurLoc of [ remChiLoc, groChiLoc ] ) { // What: Chip Loop. Why: Both panels are built apart and each needs the handoff. How: This opens and closes each in turn.
 
 
-		await chiCurLoc.press( 'Enter' ); // What: Chip Press Call. Why: A keyboard user opens the panel. How: This presses Enter on the chip.
-
+		await chiCurLoc.press( 'Enter' );                                                             // What: Chip Press Call. Why: A keyboard user opens the panel. How: This presses Enter on the chip.
 		await curPagObj.getByRole( 'button', { exact : true, name : 'Close log' } ).press( 'Enter' ); // What: Close Press Call. Why: This is the close under test. How: This presses "Close log".
 
 		await expect( chiCurLoc ).toBeFocused(); // What: Chip Focus Assertion. Why: The panel left the page. How: This checks its chip holds focus.
@@ -868,8 +853,7 @@ test( 'a Today reminder "Save" that takes it off today hands focus on', async ( 
 	const remCarLoc = await opeRemFun( curPagObj, 'Focus Reminder' ); // What: Reminder Card Locator. Why: The check works on a reminder of its own. How: This opens Today, adds the reminder, and finds its card.
 
 
-	await remCarLoc.getByRole( 'button', { name : 'Edit reminder' } ).press( 'Enter' ); // What: Edit Press Call. Why: The editor opens from the button. How: This presses Enter on it.
-
+	await remCarLoc.getByRole( 'button', { name : 'Edit reminder' } ).press( 'Enter' );                 // What: Edit Press Call. Why: The editor opens from the button. How: This presses Enter on it.
 	await curPagObj.locator( 'p', { hasText : 'Starting on' } ).getByRole( 'button' ).press( 'Enter' ); // What: Date Link Press Call. Why: The start date is edited in place. How: This opens its input.
 
 
@@ -971,7 +955,7 @@ test( 'deleting the Data tab picker above an open draft keeps focus on a control
 
 	await expect( prvCarLoc, 'picker above the draft' ).toHaveAttribute( 'data-picker-row-identifier', /./ ); // What: Picker Card Assertion. Why: Only a picker card can be deleted this way. How: This checks the card carries a picker ID.
 
-	await conPicFun( curPagObj, prvCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
+	await conPicFun( prvCarLoc ); // What: Delete Confirm Call. Why: The picker's delete is confirmed from its Controls. How: This opens them and presses both delete buttons from the keyboard.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ) ).toBeFocused(); // What: Show Tab Focus Assertion. Why: Focus must not fall to the page. How: This checks the chosen Show tab holds it.
 
@@ -1043,8 +1027,7 @@ test( 'a Data tab "Fill all" or "Refill all" hands focus on once it has nothing 
 	const filButLoc = picCarLoc.getByRole( 'button', { name : /^(Fill|Refill) all$/ } ); // What: Fill Button Locator. Why: The press goes through this button. How: This finds the card's "Fill all" or "Refill all".
 
 
-	await filButLoc.focus();                   // What: Fill Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Fill Press Call. Why: The press charges every item in the draft. How: This presses Enter on it.
+	await filButLoc.press( 'Enter' ); // What: Fill Press Call. Why: The press charges every item in the draft. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( filButLoc ).toBeDisabled();                                                               // What: Fill Disabled Assertion. Why: The button has nothing left to do once every item is charged. How: This checks it is disabled.
 	await expect( picCarLoc.locator( ':focus' ), 'focus stays on a control in the card' ).toHaveCount( 1 ); // What: Focus Kept Assertion. Why: The disabled button left the Tab order, so focus lands on the nearest control still usable instead of the page. How: This checks one element inside the card holds focus.
@@ -1067,8 +1050,7 @@ test( 'granting "Protect Data" hands focus to the label of its row', async ( { p
 	const proButLoc = curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ); // What: Protect Button Locator. Why: The press goes through this button. How: This finds it.
 
 
-	await proButLoc.focus();                   // What: Protect Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Protect Press Call. Why: The press asks for persistence. How: This presses Enter on it.
+	await proButLoc.press( 'Enter' ); // What: Protect Press Call. Why: The press asks for persistence. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( proButLoc ).toHaveCount( 0 );                                                     // What: Button Gone Assertion. Why: A granted request removes the button. How: This checks it no longer shows.
 	await expect( curPagObj.getByText( 'Where your data lives', { exact : true } ) ).toBeFocused(); // What: Label Focus Assertion. Why: No other button is left in the row, so focus lands on its label. How: This checks the label holds it.
@@ -1091,8 +1073,7 @@ test( 'accepting "Install app" hands focus to "Protect Data"', async ( { page : 
 	const proButLoc = curPagObj.locator( '[data-element-name-hook~="proDatBut"]' ); // What: Protect Button Locator. Why: Focus should land on it. How: This finds it.
 
 
-	await insButLoc.focus();                   // What: Install Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Install Press Call. Why: The press runs the install prompt. How: This presses Enter on it.
+	await insButLoc.press( 'Enter' ); // What: Install Press Call. Why: The press runs the install prompt. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( insButLoc ).toHaveCount( 0 ); // What: Button Gone Assertion. Why: An accepted install removes the button. How: This checks it no longer shows.
 	await expect( proButLoc ).toBeFocused();    // What: Protect Focus Assertion. Why: "Protect Data" is the row's other button, so focus lands there. How: This checks it holds focus.
@@ -1111,8 +1092,7 @@ test( 'cancelling a new Data tab item hands focus back to "Add to X"', async ( {
 
 	await addButLoc.click(); // What: Add Open Call. Why: A new item starts from the button. How: This opens a new row.
 
-	await picCarLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                        // What: Cancel Press Call. Why: "Cancel" discards the new item. How: This presses Enter on it.
+	await picCarLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ).press( 'Enter' ); // What: Cancel Press Call. Why: "Cancel" discards the new item. How: This focuses "Cancel" as a keyboard user would and presses Enter on it.
 
 	await expect( addButLoc ).toBeFocused(); // What: Add Focus Assertion. Why: The new row left the page, so focus returns to the button that opened it. How: This checks "Add to X" holds it.
 
@@ -1136,7 +1116,7 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 	const delButLoc = curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the reminder. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder deleted.' );                // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : neiLabStr } ) ).toBeFocused(); // What: Neighbor Focus Assertion. Why: The deleted card left the page, so focus lands on a neighboring card's check button. How: This checks that button holds focus.
@@ -1161,7 +1141,7 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
 	await expect( lisRowLoc.first() ).toBeFocused();                                // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
@@ -1236,8 +1216,7 @@ test( 'a boost "Reset" hands focus on as it disables itself', async ( { page : c
 	const resButLoc = conSecLoc.getByRole( 'button', { name : 'Reset boost to zero' } ); // What: Reset Button Locator. Why: This is the button under test. How: This finds it by name.
 
 
-	await resButLoc.focus();                   // What: Reset Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Reset Press Call. Why: The press resets the boost. How: This presses Enter on it.
+	await resButLoc.press( 'Enter' ); // What: Reset Press Call. Why: The press resets the boost. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( resButLoc ).toBeDisabled();                       // What: Disabled Assertion. Why: A zero boost leaves nothing to reset. How: This checks the button disabled itself.
 	await expect( conSecLoc.locator( ':focus:not(:disabled)' ) ).toHaveCount( 1 ); // What: Focus Kept Assertion. Why: Focus must land on a control rather than the page. How: This checks something in the card holds it.
@@ -1262,7 +1241,7 @@ test( 'deleting a Data tab conditional announces it and focuses the next row', a
 	const delButLoc = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the conditional. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
 	await expect( lisRowLoc.first() ).toBeFocused();                                       // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
@@ -1287,8 +1266,7 @@ test( 'skipping a Today reminder announces it and focuses a neighboring check bu
 	const conButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ); // What: Confirm Button Locator. Why: The confirm sits below the card, outside it, and its "Confirm" is the skip itself. How: This finds the only such button.
 
 
-	await conButLoc.focus();                   // What: Confirm Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed skip. How: This presses Enter on it.
+	await conButLoc.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed skip. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder skipped.' );                // What: Skipped Announcement Assertion. Why: A screen-reader user must hear the skip worked. How: This checks the shared live region.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : neiLabStr } ) ).toBeFocused(); // What: Neighbor Focus Assertion. Why: The skipped card left the page, so focus lands on a neighboring card's check button. How: This checks that button holds focus.
@@ -1305,7 +1283,7 @@ test( 'cancelling a Today reminder skip confirm hands focus back to "Skip remind
 	const skiButLoc = remCarLoc.getByRole( 'button', { name : 'Skip reminder' } ); // What: Skip Button Locator. Why: Focus must return to the button that opened the confirm. How: This finds it by name.
 
 
-	await keyRotFun( curPagObj, skiButLoc, curPagObj.getByRole( 'button', { exact : true, name : 'Cancel' } ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
+	await keyRotFun( skiButLoc, curPagObj.getByRole( 'button', { exact : true, name : 'Cancel' } ) ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
 
 
 } );
@@ -1326,8 +1304,7 @@ test( 'closing the Privacy or Terms window hands focus back to its "View" button
 
 	// #region Privacy Window Round Trip
 
-	await priButLoc.focus();                   // What: Privacy Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Privacy Open Call. Why: The window opens from the button. How: This presses Enter on it.
+	await priButLoc.press( 'Enter' ); // What: Privacy Open Call. Why: The window opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.getByRole( 'dialog', { name : 'Privacy Policy' } ) ).toBeVisible(); // What: Privacy Open Assertion. Why: The window must be up before it closes. How: This checks the dialog shows.
 
@@ -1342,8 +1319,7 @@ test( 'closing the Privacy or Terms window hands focus back to its "View" button
 
 	// #region Terms Window Round Trip
 
-	await terButLoc.focus();                   // What: Terms Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Terms Open Call. Why: The window opens from the button. How: This presses Enter on it.
+	await terButLoc.press( 'Enter' ); // What: Terms Open Call. Why: The window opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Close' } ).click(); // What: Close Click Call. Why: The close button dismisses the window. How: This presses "Close".
 
@@ -1370,8 +1346,7 @@ test( 'leaving help mode with Escape hands focus from a badge to the help toggle
 
 	await togButLoc.click(); // What: Help Open Call. Why: The badges show only in help mode. How: This turns it on.
 
-	await badButLoc.focus();                   // What: Badge Focus Call. Why: A keyboard user reaches a badge by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Badge Press Call. Why: The badge opens its tip. How: This presses Enter on it.
+	await badButLoc.press( 'Enter' ); // What: Badge Press Call. Why: The badge opens its tip. How: This focuses a badge as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="helTipDiv"]' ) ).toBeVisible(); // What: Tip Open Assertion. Why: The first Escape must have a tip to close. How: This checks the tip shows.
 
@@ -1436,8 +1411,7 @@ test( 'cancelling a tutorial card hands focus to its undo check', async ( { page
 	const canButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Cancel tutorial' } ).first(); // What: Cancel Button Locator. Why: The first card's "Cancel tutorial" button is where focus starts. How: This finds the button.
 
 
-	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: The press cancels the card. How: This presses Enter on the button.
+	await canButLoc.press( 'Enter' ); // What: Cancel Press Call. Why: The press cancels the card. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The "Cancel tutorial" button left the page, so focus lands on the card's undo check, whose label starts with "Undo ". How: This checks the focused element's name starts with "Undo".
 
@@ -1521,8 +1495,7 @@ test( 'the reset confirm takes focus on its "Reset" and "Cancel" hands it back',
 	const resButLoc = curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ); // What: Reset Button Locator. Why: The row's "Reset" and the pair's "Reset" share a name, and only one shows at a time. How: This finds whichever is drawn.
 
 
-	await resButLoc.focus();                   // What: Reset Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Reset Press Call. Why: The pair opens from the button. How: This presses Enter on it.
+	await resButLoc.press( 'Enter' ); // What: Reset Press Call. Why: The pair opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ) ).toBeVisible(); // What: Pair Assertion. Why: The focus check needs the pair drawn. How: This checks its "Cancel" shows.
@@ -1549,7 +1522,7 @@ test( 'cancelling the picker create form hands focus back to "Add New Picker"', 
 	const canButLoc = curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The form's "Cancel" is the control under test. How: This finds it in the form's actions row.
 
 
-	await keyRotFun( curPagObj, addButLoc, canButLoc ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
+	await keyRotFun( addButLoc, canButLoc ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
 
 	await expect( canButLoc ).toHaveCount( 0 ); // What: Form Closed Assertion. Why: The form must be gone before focus is read. How: This checks no "Cancel" shows.
 
@@ -1569,7 +1542,7 @@ test( 'cancelling the picker edit form hands focus back to "Edit"', async ( { pa
 	const canButLoc = curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The form's "Cancel" is the control under test. How: This finds it in the form's actions row.
 
 
-	await keyRotFun( curPagObj, ediButLoc, canButLoc ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
+	await keyRotFun( ediButLoc, canButLoc ); // What: Round-Trip Call. Why: Closing must hand focus back to the button that opened the part. How: This opens and closes it from the keyboard and checks that button holds focus.
 
 	await expect( canButLoc ).toHaveCount( 0 ); // What: Form Closed Assertion. Why: The form must be gone before focus is read. How: This checks no "Cancel" shows.
 
@@ -1683,11 +1656,8 @@ test( 'closing Edit Mode from its banner or footer buttons hands focus to the Ed
 			const edoButLoc = curPagObj.locator( `[data-element-name-hook~="${ scoHooStr }"]` ).getByRole( 'button', { exact : true, name : butNamStr } ); // What: Edit Mode Button Locator. Why: This is the button under test. How: This finds it inside the banner's or the footer's own row.
 
 
-			await opeButLoc.focus();                   // What: Opener Focus Call. Why: A keyboard user reaches the opener by Tab. How: This focuses it.
-			await curPagObj.keyboard.press( 'Enter' ); // What: Edit Mode Open Call. Why: The pair shows only while Edit Mode is on. How: This presses Enter on it.
-
-			await edoButLoc.focus();                   // What: Button Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-			await curPagObj.keyboard.press( 'Enter' ); // What: Button Press Call. Why: This is the close under test. How: This presses Enter on it.
+			await opeButLoc.press( 'Enter' ); // What: Edit Mode Open Call. Why: The pair shows only while Edit Mode is on. How: This focuses the opener as a keyboard user would and presses Enter on it.
+			await edoButLoc.press( 'Enter' ); // What: Button Press Call. Why: This is the close under test. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 			await expect( edoButLoc ).toHaveCount( 0 ); // What: Button Gone Assertion. Why: The button must be gone before focus is read. How: This checks it no longer shows.
 			await expect( opeButLoc ).toBeFocused();    // What: Opener Focus Assertion. Why: The button left the page, so focus returns to the opener. How: This checks the opener holds it.
@@ -1749,7 +1719,7 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the row.
 
 
-	await conDelFun( curPagObj, conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This presses each of the confirm's two "Delete" buttons from the keyboard.
+	await conDelFun( conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This presses each of the confirm's two "Delete" buttons from the keyboard.
 
 	await expect( conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first() ).toBeFocused(); // What: Header Focus Assertion. Why: With no row and no add button left, the section's toggle takes focus. How: This checks it holds focus.
 
@@ -1770,7 +1740,7 @@ test( 'deleting a Data tab row while the tutorials hold "Add" disabled still kee
 	await remRowLoc.last().click(); // What: Last Row Open Call. Why: The editor holds the delete. How: This opens the last row.
 
 
-	await conDelFun( curPagObj, remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This presses each of the confirm's two "Delete" buttons from the keyboard.
+	await conDelFun( remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ) ); // What: Delete Confirm Call. Why: This is the delete under test. How: This presses each of the confirm's two "Delete" buttons from the keyboard.
 
 	await expect( curPagObj.locator( '[data-previous-row]' ) ).toBeFocused(); // What: Previous Row Focus Assertion. Why: With no next row and no add button, the row before takes focus. How: This checks the marked row holds it.
 
@@ -1946,8 +1916,7 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 
 	// #region Intro Skip
 
-	await staButLoc.first().press( 'Enter' ); // What: First Start Call. Why: A keyboard user opens a tutorial. How: This presses Enter on the first card.
-
+	await staButLoc.first().press( 'Enter' );                                             // What: First Start Call. Why: A keyboard user opens a tutorial. How: This presses Enter on the first card.
 	await diaLoc.getByRole( 'button', { exact : true, name : 'Skip' } ).press( 'Enter' ); // What: Intro Skip Call. Why: A keyboard user declines it. How: This presses Enter on "Skip".
 
 	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The cancelled card swaps its start control for an undo check. How: This checks focus is on an "Undo" control.
@@ -1958,8 +1927,7 @@ test( 'a tutorial card intro hands focus back to the card on a skip and to the t
 
 	// #region Intro Start
 
-	await staButLoc.first().press( 'Enter' ); // What: Second Start Call. Why: The start button is checked on another card. How: This presses Enter on the next one.
-
+	await staButLoc.first().press( 'Enter' );                    // What: Second Start Call. Why: The start button is checked on another card. How: This presses Enter on the next one.
 	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: Intro Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
 
 	await expect( curPagObj.locator( `${ COA_CAR_STR } :focus` ) ).toHaveCount( 1 ); // What: Coach Focus Assertion. Why: Focus moves into the tour's card. How: This checks one of its controls holds focus.
@@ -1989,10 +1957,8 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 
 	await staButLoc.first().evaluate( ( butCurEle ) => butCurEle.setAttribute( 'data-test-opener-active', '' ) ); // What: Opener Mark Call. Why: The same button becomes the card's undo check, so it's followed by a mark rather than by name. How: This sets a test attribute on it.
 
-	await staButLoc.first().press( 'Enter' ); // What: First Start Call. Why: A keyboard user opens a tutorial. How: This presses Enter on the first card.
-
-	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: First Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
-
+	await staButLoc.first().press( 'Enter' );                                             // What: First Start Call. Why: A keyboard user opens a tutorial. How: This presses Enter on the first card.
+	await diaLoc.getByRole( 'button' ).first().press( 'Enter' );                          // What: First Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
 	await coaLoc.getByRole( 'button', { exact : true, name : 'Skip' } ).press( 'Enter' ); // What: Coach Skip Call. Why: A keyboard user ends the tour early. How: This presses Enter on "Skip".
 
 	await expect( touActLoc ).toHaveCount( 0 ); // What: Tour Over Assertion. Why: The focus check only means something once the tour is over. How: This waits for the body's tour mark to leave.
@@ -2012,8 +1978,7 @@ test( 'ending a tour from its coach card with "Done" or "Skip" hands focus back'
 
 	await staStsLoc.evaluate( ( butCurEle ) => butCurEle.setAttribute( 'data-test-opener-active', '' ) ); // What: Second Mark Call. Why: The Done path has to show its button is gone. How: This sets the test attribute on it.
 
-	await staStsLoc.press( 'Enter' ); // What: Second Start Call. Why: The Stats page tour's steps all advance from the keyboard. How: This presses Enter on its card.
-
+	await staStsLoc.press( 'Enter' );                            // What: Second Start Call. Why: The Stats page tour's steps all advance from the keyboard. How: This presses Enter on its card.
 	await diaLoc.getByRole( 'button' ).first().press( 'Enter' ); // What: Second Begin Call. Why: A keyboard user takes the tutorial. How: This presses the intro card's primary button.
 
 

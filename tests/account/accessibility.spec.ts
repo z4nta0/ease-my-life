@@ -324,8 +324,7 @@ test( 'the first-sync choice hands focus on and announces the result', async ( {
 
 
 
-	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).focus(); // What: Choice Focus Call. Why: A keyboard user presses the choice with focus on it. How: This focuses the choice button.
-	await curPagObj.keyboard.press( 'Enter' );                                  // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
+	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).press( 'Enter' ); // What: Choice Press Call. Why: The press removes the choice row. How: This focuses the choice button as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ), 'the first sync’s result is announced' ).toHaveText( /^Synced at / );                                // What: Result Announcement Assertion. Why: The choice starts a sync whose result a screen reader user has to hear. How: This checks the live region holds the synced sentence.
 	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.

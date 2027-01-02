@@ -328,7 +328,7 @@ test( 'a deleted Today item is announced through the shared live region', async 
 	const delButLoc = curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The editor's footer holds the delete and its confirm. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: This is the confirmed delete under test. How: This presses the footer's button and the confirm's own.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: This is the confirmed delete under test. How: This presses the footer's button and the confirm's own.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 
@@ -564,7 +564,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 	const delButLoc = remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the reminder. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder deleted.' );                 // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 	await expect( remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
@@ -674,7 +674,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 
@@ -696,7 +696,7 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 	const delButLoc = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the conditional. How: This finds the button.
 
 
-	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
+	await conDelFun( delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 
@@ -738,11 +738,8 @@ test( 'a saved Today reminder is announced and focus returns to its "Edit remind
 	const ediButLoc = remCarLoc.getByRole( 'button', { name : 'Edit reminder' } );                                          // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the card's "Edit reminder" button.
 
 
-	await ediButLoc.focus();                   // What: Edit Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Edit Press Call. Why: The editor opens from the button. How: This presses Enter on it.
-
-	await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).focus(); // What: Save Focus Call. Why: A keyboard user reaches "Save" by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' );                                                                                         // What: Save Press Call. Why: "Save" commits the draft and closes the editor. How: This presses Enter on it.
+	await ediButLoc.press( 'Enter' ); // What: Edit Press Call. Why: The editor opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
+	await curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).press( 'Enter' ); // What: Save Press Call. Why: "Save" commits the draft and closes the editor. How: This focuses "Save" as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
 	await expect( ediButLoc ).toBeFocused();                                          // What: Edit Focus Assertion. Why: The editor left the page, so focus returns to the button that opened it. How: This checks the card's "Edit reminder" button holds it.
@@ -977,8 +974,7 @@ test( 'a skipped Today reminder is announced through the shared live region', as
 	const conButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ); // What: Confirm Button Locator. Why: The confirm sits below the card, outside it, and its "Confirm" is the skip itself. How: This finds the only such button.
 
 
-	await conButLoc.focus();                   // What: Confirm Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed skip. How: This presses Enter on it.
+	await conButLoc.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed skip. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder skipped.' ); // What: Skipped Announcement Assertion. Why: A screen-reader user must hear the skip worked. How: This checks the shared region holds the note.
 
@@ -1117,8 +1113,7 @@ test( 'a dismissed "Install app" prompt is announced through the shared live reg
 	const insButLoc = curPagObj.locator( '[data-element-name-hook~="insAppBut"]' ); // What: Install Button Locator. Why: The press and its aftermath read this one button. How: This finds it.
 
 
-	await insButLoc.focus();                   // What: Install Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Install Press Call. Why: The press runs the install prompt. How: This presses Enter on it.
+	await insButLoc.press( 'Enter' ); // What: Install Press Call. Why: The press runs the install prompt. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Install dismissed.' );        // What: Result Announcement Assertion. Why: A screen-reader user must hear the prompt's outcome. How: This checks the shared region holds the result.
 	await expect( insButLoc ).toHaveCount( 0 );                                                 // What: Button Gone Assertion. Why: The used-up offer removes the button. How: This checks it left the page.

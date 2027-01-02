@@ -203,14 +203,13 @@ const addRowFun = async ( scoLocObj : Locator, rowNamStr : string ) : Promise< v
  * conDelFun = Confirm Delete Function
  *
  * @summary
- * Confirms a delete from the keyboard: focuses the footer's "Delete" button
- * and presses Enter to open the confirm, then focuses the button again, since
- * the confirm's own "Delete" sits where the footer's did, and presses Enter
- * to remove the row. It expects the button's editor open.
+ * Confirms a delete from the keyboard: presses Enter on the footer's
+ * "Delete" button to open the confirm, then on the button again, since the
+ * confirm's own "Delete" sits where the footer's did, to remove the row. It
+ * expects the button's editor open.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param curPagObj - Current Page Object: The page running the app.
  * @param delButLoc - Delete Button Locator: The footer's "Delete" button,
  *                    where the confirm's own button takes its place.
  *
@@ -218,19 +217,16 @@ const addRowFun = async ( scoLocObj : Locator, rowNamStr : string ) : Promise< v
  *
  * @example
  * ```ts
- * await conDelFun(curPagObj, delButLoc) // => Promise<void>
+ * await conDelFun(delButLoc) // => Promise<void>
  * ```
  *
 */
 
-const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< void > => { // What: Confirm Delete Function. Why: Several suites confirm a delete from the keyboard. How: This focuses and presses the button, then focuses and presses it again.
+const conDelFun = async ( delButLoc : Locator ) : Promise< void > => { // What: Confirm Delete Function. Why: Several suites confirm a delete from the keyboard. How: This presses Enter on the button twice.
 
 
-	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
-
-	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+	await delButLoc.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This focuses the button as a keyboard user would and presses Enter on it.
+	await delButLoc.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete, on the confirm's own "Delete" where the footer's sat. How: This focuses the button as a keyboard user would and presses Enter on it.
 
 
 };
