@@ -18,8 +18,8 @@ import { lonDatFun    } from '../utils/date.ts';        // What: Long Date Funct
 import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is passed to MonSelCom as the month names its options show.
 import { MON_FIF_STR  } from './date-selects.tsx';      // What: Month Fifth String. Why: A monthly 5th occurrence names its fallback. How: This is the hint shown while that rule is chosen.
 import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
-import { MON_SHO_STR  } from './date-selects.tsx';      // What: Month Short String. Why: A monthly day past 28 names its clamp. How: This is the hint shown for such a day.
 import { MonSelCom    } from './date-selects.tsx';      // What: Month Select Component. Why: Both annual date modes offer the shared target-month select. How: This is rendered once through monSelEle, with this editor's select class and abbreviated month names.
+import { monShoFun    } from './date-selects.tsx';      // What: Month Short Function. Why: A monthly day past 28 names its clamp. How: This gives the hint for such a day.
 import { nexDatFun    } from '../utils/date.ts';        // What: Next Date Function. Why: A reminder's next occurrence reads as a full prose date. How: This is called with the date and whether the year must always show.
 import { NthSelCom    } from './date-selects.tsx';      // What: Nth Select Component. Why: The monthly and annual Nth-weekday modes offer the shared occurrence and weekday selects. How: This is rendered once through nthSelEle, with this editor's select class.
 import { ordSufFun    } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Monthly and yearly schedules read days as ordinals like 1st or 22nd. How: This is called with the day number.
@@ -1001,7 +1001,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 	const monHinStr : string | null = tasRcdObj.dateMode === 'nthWeekday' // What: Month Hint String. Why: Each monthly date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint or the plain-date one, null when neither edge case applies.
 		? ( ( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) === 5 ? MON_FIF_STR : null ) // What: Nth-Weekday Hint Branch. Why: A requested 5th occurrence doesn't exist in every month. How: This gives the hint only for an ordinal of 5.
-		: ( ( tasRcdObj.dayOfMonth || TAS_NAM_OBJ.DUE_DOM_NUM ) > 28 ? MON_SHO_STR : null );           // What: Plain Date Hint Branch. Why: A day past 28 doesn't exist in every month. How: This gives the hint only for a day past 28.
+		: monShoFun( tasRcdObj.dayOfMonth || TAS_NAM_OBJ.DUE_DOM_NUM );                      // What: Plain Date Hint Branch. Why: A day past 28 doesn't exist in every month. How: This gives the hint only for a day past 28.
 	const yeaFifBoo = tasRcdObj.dateMode === 'nthWeekday' && ( tasRcdObj.nthOrdinal || TAS_NAM_OBJ.NTH_ORD_NUM ) === 5;                        // What: Year Fifth Boolean. Why: Only a yearly 5th-occurrence rule has a fallback to name. How: This is true in nth-weekday mode with an ordinal of 5.
 	const yeaHinStr : string | null = yeaFifBoo ? YEA_FIF_STR : null; // What: Year Hint String. Why: A requested 5th occurrence doesn't exist in every year for a given month. How: This gives the hint only while yeaFifBoo holds.
 

@@ -21,6 +21,7 @@ import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function
  *
  * Sections:
  *  - Constants
+ *  - Helpers
  *  - Components
  *  - Exports
  *
@@ -37,6 +38,38 @@ const MON_SHO_STR = 'In shorter months, this falls on the last day.';           
 const YEA_FIF_STR = 'In years where that month has no 5th, this falls on the 4th instead.'; // What: Year Fifth String. Why: Both editors name the same fallback for a yearly 5th occurrence. How: This is the hint shown while that rule is chosen.
 
 // #endregion Constants
+
+
+
+// #region Helpers
+
+// #region monShoFun
+
+/**
+ * monShoFun = Month Short Function
+ *
+ * @summary
+ * Decides whether a monthly day of the month shows the short-month hint. A
+ * day past 28 falls on the last day of any month too short to hold it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param domValNum - Day-Of-Month Value Number: The chosen day of the month.
+ *
+ * @returns The hint for a day past 28, otherwise null.
+ *
+ * @example
+ * ```ts
+ * monShoFun(31) // => 'In shorter months, this falls on the last day.'
+ * ```
+ *
+*/
+
+const monShoFun = ( domValNum : number ) : string | null => domValNum > 28 ? MON_SHO_STR : null; // What: Month Short Function. Why: Both editors warn of the same clamp. How: This gives the hint for a day past 28, else null.
+
+// #endregion monShoFun
+
+// #endregion Helpers
 
 
 
@@ -430,7 +463,7 @@ function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum }
 
 // #region Exports
 
-export { DomSelCom, DowSelCom, MON_FIF_STR, MON_SHO_STR, MonSelCom, NthSelCom, YEA_FIF_STR }; // What: Named Exports. Why: This makes the selects and their clamp hints available to the editors. How: This exports each by name at the end of the file.
+export { DomSelCom, DowSelCom, MON_FIF_STR, monShoFun, MonSelCom, NthSelCom, YEA_FIF_STR }; // What: Named Exports. Why: This makes the selects and their clamp hints available to the editors. How: This exports each by name at the end of the file.
 
 // #endregion Exports
 
