@@ -1228,37 +1228,6 @@ function weiPicFun ( itePooArr : IteRcdTyp[], weiGetFun : ( iteRcdObj : IteRcdTy
 
 
 
-// #region weiValFun
-
-/**
- * weiValFun = Weight Value Function
- *
- * @summary
- * The weight an item's record counts as where a record with none set, or one
- * set to 0, takes the default: new records built from a form or a sample
- * definition, and the history simulation's draws. The weighting draws of the
- * engine itself keep a set 0.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param weiIteObj - Weight Item Object: The record holding the weight, if it
- *                    has one.
- *
- * @returns The record's weight, or the default weight.
- *
- * @example
- * ```ts
- * weiValFun({ weight : 3 }) // => 3
- * ```
- *
-*/
-
-const weiValFun = ( weiIteObj : { weight? : number } ) : number => weiIteObj.weight || DEF_WEI_NUM; // What: Weight Value Function. Why: See the doc comment just above. How: This falls back to DEF_WEI_NUM when the weight is unset or 0.
-
-// #endregion weiValFun
-
-
-
 type PicOptTyp = { // What: Pick Option Type. Why: A single pick can be steered by the caller. How: This describes picIteFun's options, every one optional.
 
 
@@ -1802,6 +1771,37 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 }
 
 // #endregion picIteFun
+
+
+
+// #region weiValFun
+
+/**
+ * weiValFun = Weight Value Function
+ *
+ * @summary
+ * The weight an item's record counts as where a record with none set, or one
+ * set to 0, takes the default: new records built from a form or a sample
+ * definition, and the history simulation's draws. The weighting draws of the
+ * engine itself keep a set 0.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param weiIteObj - Weight Item Object: The record holding the weight, if it
+ *                    has one.
+ *
+ * @returns The record's weight, or the default weight.
+ *
+ * @example
+ * ```ts
+ * weiValFun({ weight : 3 }) // => 3
+ * ```
+ *
+*/
+
+const weiValFun = ( weiIteObj : { weight? : number } ) : number => weiIteObj.weight || DEF_WEI_NUM; // What: Weight Value Function. Why: See the doc comment just above. How: This falls back to DEF_WEI_NUM when the weight is unset or 0.
+
+// #endregion weiValFun
 
 // #endregion Pick Draw
 
