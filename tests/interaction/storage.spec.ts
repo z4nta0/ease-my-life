@@ -5,6 +5,7 @@
 
 import { expect    } from '@playwright/test';      // What: Expect. Why: Every flow asserts what survived. How: This makes the assertions.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
+import { opeTodFun } from '../support/app.ts';     // What: Open Today Function. Why: A relaunch has booted once Today mounts. How: This opens the root and waits for it.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows check what IndexedDB holds. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
 import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Holidays are added on the Settings tab. How: This switches to it.
@@ -138,9 +139,7 @@ const relAppFun = async ( curPagObj : Page, fauModStr : string | null ) : Promis
 	}, { modKeyStr : IDB_MOD_STR, modValStr : fauModStr } );
 
 
-	await curPagObj.goto( '/' ); // What: App Load Call. Why: The app boots its storage on load. How: This opens the app's root.
-
-	await curPagObj.locator( '[data-element-name-hook~="todTabDiv"]' ).waitFor(); // What: Today Mount Wait. Why: The app has booted once Today mounts. How: This waits for the Today tab's root.
+	await opeTodFun( curPagObj ); // What: Today Load Call. Why: The app boots its storage on load, and has booted once Today mounts. How: This opens the root and waits for the Today tab.
 
 
 };

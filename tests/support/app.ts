@@ -534,56 +534,6 @@ const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: N
 
 
 
-// #region opeDayFun
-
-/**
- * opeDayFun = Open Day Function
- *
- * @summary
- * Opens the app on a Chicago date at the given hour and waits for that day's
- * list. The app generates on its own once the day's run time has passed, but
- * only while the Today tab is mounted, so the page is loaded fresh on Today
- * after the clock moves. Waiting on the saved state rather than the screen
- * means the caller gets the list exactly as it was committed, generatedAt
- * included.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to open the day on.
- * @param dayIsoStr - Day ISO String: The Chicago date, as YYYY-MM-DD.
- * @param houValNum - Hour Value Number: The Chicago hour to open at,
- *                    defaulting to 10, after the usual run times.
- *
- * @returns A promise that resolves with the saved state once the day's list
- *          is generated.
- *
- * @example
- * ```ts
- * await opeDayFun(curPagObj, '2026-10-06') // => saved state for that day
- * ```
- *
-*/
-
-const opeDayFun = async ( curPagObj : Page, dayIsoStr : string, houValNum : number = 10 ) : Promise< StaAppTyp > => { // What: Open Day Function. Why: The simulation advances one day at a time. How: This moves the clock, reloads on Today, and waits for the day's list to be saved.
-
-
-	await setClcFun( curPagObj, dayIsoStr, houValNum ); // What: Clock Move Call. Why: The app decides the day from its clock. How: This jumps the fake clock to the day's hour.
-
-	await curPagObj.goto( '/' ); // What: App Load Call. Why: A fresh load mounts Today, which checks for a new day on mount. How: This opens the app's root.
-
-	await curPagObj.locator( '[data-element-name-hook~="todTabDiv"]' ).waitFor(); // What: Today Mount Wait. Why: Generation only runs once Today has mounted. How: This waits for the Today tab's root.
-
-
-
-	return waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.generatedAt && locDayFun( staAppObj.today.generatedAt ) === dayIsoStr, `list generated for ${ dayIsoStr }` ); // What: Generated State Return. Why: The caller checks the list exactly as it was committed. How: This waits until generatedAt falls on the day, then returns that state.
-
-
-};
-
-// #endregion opeDayFun
-
-
-
 // #region opeDisFun
 
 /**
@@ -708,51 +658,6 @@ const opeConFun = async ( curPagObj : Page ) : Promise< Locator > => { // What: 
 
 
 
-// #region opeFixFun
-
-/**
- * opeFixFun = Open Fixture Function
- *
- * @summary
- * Opens the app on the real-data backup at a fixed Chicago day, so a suite
- * sees real names and a real list without depending on today's date. It
- * installs the fake clock, writes the backup into the page, and opens the day,
- * which generates its list.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to open the app on.
- * @param dayIsoStr - Day ISO String: The Chicago date to open, defaulting to
- *                    the fixture day (`FIX_DAY_STR`, 2026-10-05).
- *
- * @returns A promise that resolves with the saved state once the day's list
- *          is generated.
- *
- * @example
- * ```ts
- * await opeFixFun(curPagObj) // => saved state on the fixed day
- * ```
- *
-*/
-
-const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = FIX_DAY_STR ) : Promise< StaAppTyp > => { // What: Open Fixture Function. Why: Suites need the app on real data at a fixed day. How: This fakes the clock, loads the backup, and opens the day.
-
-
-	await insClcFun( curPagObj, dayIsoStr, 10 ); // What: Clock Install Call. Why: The day must not depend on when the suite runs. How: This installs the fake clock on the day.
-
-	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: Real names and lists show real layouts. How: This writes the backup into the page.
-
-
-
-	return opeDayFun( curPagObj, dayIsoStr ); // What: Day Open Return. Why: The caller starts from the generated day. How: This opens the day and returns its state.
-
-
-};
-
-// #endregion opeFixFun
-
-
-
 // #region opeSecFun
 
 /**
@@ -825,6 +730,136 @@ const opeCasFun = async ( carSecLoc : Locator, labTexStr : string ) : Promise< v
 };
 
 // #endregion opeCasFun
+
+
+
+// #region opeTodFun
+
+/**
+ * opeTodFun = Open Today Function
+ *
+ * @summary
+ * Opens the app's root with a fresh load and waits for the Today tab, which a
+ * launch starts on, to mount.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the app on.
+ *
+ * @returns A promise that settles once the Today tab has mounted, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await opeTodFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+const opeTodFun = async ( curPagObj : Page ) : Promise< void > => { // What: Open Today Function. Why: Several flows need a freshly launched app. How: This opens the root and waits for the Today tab.
+
+
+	await curPagObj.goto( '/' ); // What: App Load Call. Why: A fresh load mounts Today. How: This opens the app's root.
+
+	await curPagObj.locator( '[data-element-name-hook~="todTabDiv"]' ).waitFor(); // What: Today Mount Wait. Why: The app has booted once Today mounts. How: This waits for the Today tab's root.
+
+
+};
+
+// #endregion opeTodFun
+
+
+
+// #region opeDayFun
+
+/**
+ * opeDayFun = Open Day Function
+ *
+ * @summary
+ * Opens the app on a Chicago date at the given hour and waits for that day's
+ * list. The app generates on its own once the day's run time has passed, but
+ * only while the Today tab is mounted, so the page is loaded fresh on Today
+ * after the clock moves. Waiting on the saved state rather than the screen
+ * means the caller gets the list exactly as it was committed, generatedAt
+ * included.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the day on.
+ * @param dayIsoStr - Day ISO String: The Chicago date, as YYYY-MM-DD.
+ * @param houValNum - Hour Value Number: The Chicago hour to open at,
+ *                    defaulting to 10, after the usual run times.
+ *
+ * @returns A promise that resolves with the saved state once the day's list
+ *          is generated.
+ *
+ * @example
+ * ```ts
+ * await opeDayFun(curPagObj, '2026-10-06') // => saved state for that day
+ * ```
+ *
+*/
+
+const opeDayFun = async ( curPagObj : Page, dayIsoStr : string, houValNum : number = 10 ) : Promise< StaAppTyp > => { // What: Open Day Function. Why: The simulation advances one day at a time. How: This moves the clock, reloads on Today, and waits for the day's list to be saved.
+
+
+	await setClcFun( curPagObj, dayIsoStr, houValNum ); // What: Clock Move Call. Why: The app decides the day from its clock. How: This jumps the fake clock to the day's hour.
+
+	await opeTodFun( curPagObj ); // What: Today Load Call. Why: Generation only runs once a fresh load has mounted Today. How: This opens the root and waits for the Today tab.
+
+
+
+	return waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.generatedAt && locDayFun( staAppObj.today.generatedAt ) === dayIsoStr, `list generated for ${ dayIsoStr }` ); // What: Generated State Return. Why: The caller checks the list exactly as it was committed. How: This waits until generatedAt falls on the day, then returns that state.
+
+
+};
+
+// #endregion opeDayFun
+
+
+
+// #region opeFixFun
+
+/**
+ * opeFixFun = Open Fixture Function
+ *
+ * @summary
+ * Opens the app on the real-data backup at a fixed Chicago day, so a suite
+ * sees real names and a real list without depending on today's date. It
+ * installs the fake clock, writes the backup into the page, and opens the day,
+ * which generates its list.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the app on.
+ * @param dayIsoStr - Day ISO String: The Chicago date to open, defaulting to
+ *                    the fixture day (`FIX_DAY_STR`, 2026-10-05).
+ *
+ * @returns A promise that resolves with the saved state once the day's list
+ *          is generated.
+ *
+ * @example
+ * ```ts
+ * await opeFixFun(curPagObj) // => saved state on the fixed day
+ * ```
+ *
+*/
+
+const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = FIX_DAY_STR ) : Promise< StaAppTyp > => { // What: Open Fixture Function. Why: Suites need the app on real data at a fixed day. How: This fakes the clock, loads the backup, and opens the day.
+
+
+	await insClcFun( curPagObj, dayIsoStr, 10 ); // What: Clock Install Call. Why: The day must not depend on when the suite runs. How: This installs the fake clock on the day.
+
+	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: Real names and lists show real layouts. How: This writes the backup into the page.
+
+
+
+	return opeDayFun( curPagObj, dayIsoStr ); // What: Day Open Return. Why: The caller starts from the generated day. How: This opens the day and returns its state.
+
+
+};
+
+// #endregion opeFixFun
 
 
 
@@ -1379,7 +1414,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, addRowFun, COA_CAR_STR, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, INT_MOD_STR, LIV_LOC_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeWriFun, picCarFun, picCasFun, remCarFun, renGroFun, POO_EDI_STR, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
+export { addIteFun, addRemFun, addRowFun, COA_CAR_STR, colRenFun, conDelFun, crePicFun, EDI_OPE_STR, fakInsFun, fakPerFun, filDetFun, FIX_DAY_STR, HOL_NAM_STR, INT_MOD_STR, LIV_LOC_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, opeTodFun, opeWriFun, picCarFun, picCasFun, remCarFun, renGroFun, POO_EDI_STR, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read its shared constants, such as the tip placeholder. How: This exports the helpers and the constants by name.
 
 // #endregion Exports
 
