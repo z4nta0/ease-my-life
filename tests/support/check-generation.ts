@@ -67,6 +67,8 @@ type IssAddTyp = ( issMesStr : string ) => void; // What: Issue Add Type. Why: T
 
 // #region Constants
 
+const DEF_EAS_OBJ = { easMaxNum : 14, easMinNum : 7 };            // What: Default Ease Object. Why: An unset ease range counts as 14 and 7 in both checks. How: This holds the maximum and minimum.
+const DEF_THR_NUM = 100;                                          // What: Default Threshold Number. Why: An unset threshold counts as 100 wherever a check reads one. How: This is the value read in its place.
 const EPS_VAL_NUM = 1e-6;                                         // What: Epsilon Value Number. Why: Ease values are floats built from repeated division and addition. How: This is the tolerance for comparing them.
 const STA_FIE_ARR = [ 'chargeStep', 'value', 'weight' ] as const; // What: Staged Field Array. Why: The item fields a staged update can set are compared the same way in the generation and completion checks. How: This lists them, kept literal so they index the update rows' own fields. // What: Type Assertion Note. Why: The field names must stay literal so they index the rows' own fields. How: The as const tells TypeScript the names are exactly those three.
 
@@ -102,12 +104,12 @@ const STA_FIE_ARR = [ 'chargeStep', 'value', 'weight' ] as const; // What: Stage
 const aveEasFun = ( iteRcdArr : IteRcdTyp[] ) : { easMaxNum : number, easMinNum : number } => { // What: Average Ease Function. Why: Items without their own range use the pool's average. How: This averages the pool's ease limits.
 
 
-	if ( !iteRcdArr.length ) return { easMaxNum : 14, easMinNum : 7 }; // What: Empty Pool Return. Why: An empty pool has nothing to average. How: This returns the defaults.
+	if ( !iteRcdArr.length ) return DEF_EAS_OBJ; // What: Empty Pool Return. Why: An empty pool has nothing to average. How: This returns the defaults.
 
 
 
-	const sumMaxNum = iteRcdArr.reduce( ( runSumNum, curIteObj ) => runSumNum + ( curIteObj.easeMax ?? 14 ), 0 ); // What: Sum Maximum Number. Why: The average needs the total. How: This sums each item's maximum, 14 when unset.
-	const sumMinNum = iteRcdArr.reduce( ( runSumNum, curIteObj ) => runSumNum + ( curIteObj.easeMin ?? 7 ), 0 );  // What: Sum Minimum Number. Why: The average needs the total. How: This sums each item's minimum, 7 when unset.
+	const sumMaxNum = iteRcdArr.reduce( ( runSumNum, curIteObj ) => runSumNum + ( curIteObj.easeMax ?? DEF_EAS_OBJ.easMaxNum ), 0 ); // What: Sum Maximum Number. Why: The average needs the total. How: This sums each item's maximum, the default when unset.
+	const sumMinNum = iteRcdArr.reduce( ( runSumNum, curIteObj ) => runSumNum + ( curIteObj.easeMin ?? DEF_EAS_OBJ.easMinNum ), 0 ); // What: Sum Minimum Number. Why: The average needs the total. How: This sums each item's minimum, the default when unset.
 
 
 
@@ -442,7 +444,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 	const labTexStr = `${ picRcdObj.name } (${ picRcdObj.mode })`;                                                     // What: Label Text String. Why: Reports name the picker. How: This is its name and mode.
-	const thrValNum = picRcdObj.threshold ?? 100;                                                                      // What: Threshold Value Number. Why: Ease modes charge toward the threshold. How: This reads it, defaulting to 100.
+	const thrValNum = picRcdObj.threshold ?? DEF_THR_NUM;                                                              // What: Threshold Value Number. Why: Ease modes charge toward the threshold. How: This reads it, falling back to DEF_THR_NUM.
 	const updPooArr = preIteArr.filter( ( curIteObj ) => curIteObj.pickerId === picRcdObj.id && !curIteObj.vacation ); // What: Update Pool Array. Why: Updates cover every active item, duplicates included. How: This is the picker's items not on vacation.
 	const dedPooArr = updPooArr.filter( ( curIteObj ) => !picNamSet.has( curIteObj.name.toLowerCase() ) );             // What: Deduplicated Pool Array. Why: Avoiding duplicates drops names already picked. How: This removes them.
 	const falEasObj = aveEasFun( updPooArr );                                                                          // What: Fallback Ease Object. Why: Items without their own range use the pool's average. How: This averages the pool.
@@ -1017,7 +1019,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 // #region Exports
 
-export { cheGenFun, type IssAddTyp, issFacFun, neaEquFun, STA_FIE_ARR, steOkaFun, updMapFun }; // What: Named Exports. Why: cheGenFun checks each day's list, and the helpers and the issue callback's type the other checks use are shared beside it. How: This exports them by name.
+export { cheGenFun, DEF_EAS_OBJ, DEF_THR_NUM, type IssAddTyp, issFacFun, neaEquFun, STA_FIE_ARR, steOkaFun, updMapFun }; // What: Named Exports. Why: cheGenFun checks each day's list, and the defaults, helpers, and issue callback's type the other checks use are shared beside it. How: This exports them by name.
 
 // #endregion Exports
 

@@ -3,6 +3,8 @@
 
 // #region Imports
 
+import { DEF_EAS_OBJ } from './check-generation.ts'; // What: Default Ease Object. Why: An unset ease range reads the same in every check. How: This holds the maximum and minimum.
+import { DEF_THR_NUM } from './check-generation.ts'; // What: Default Threshold Number. Why: An unset threshold reads the same in every check. How: This is the value read in its place.
 import { issFacFun   } from './check-generation.ts'; // What: Issue Factory Function. Why: Every check collects its problems the same way. How: This builds the message list and the callback that prefixes and adds to it.
 import { locDayFun   } from './clock.ts';            // What: Local Day Function. Why: Completion timestamps must fall on the simulated day. How: This reads their Chicago date.
 import { neaEquFun   } from './check-generation.ts'; // What: Near Equal Function. Why: Ease values are floats. How: This compares them within float noise.
@@ -184,10 +186,10 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 
 	// #region Step Constants
 
-	const thrValNum = preConObj.threshold ?? 100; // What: Threshold Value Number. Why: Ease conditionals charge toward the threshold. How: This reads it, defaulting to 100.
+	const thrValNum = preConObj.threshold ?? DEF_THR_NUM; // What: Threshold Value Number. Why: Ease conditionals charge toward the threshold. How: This reads it, falling back to DEF_THR_NUM.
 
 
-	const rolOkaFun = ( steValNum : number | undefined ) => steOkaFun( steValNum, thrValNum, preConObj.easeMax ?? 14, preConObj.easeMin ?? 7 ); // What: Roll Okay Function. Why: A conditional rolls within its own range. How: This checks a step against it.
+	const rolOkaFun = ( steValNum : number | undefined ) => steOkaFun( steValNum, thrValNum, preConObj.easeMax ?? DEF_EAS_OBJ.easMaxNum, preConObj.easeMin ?? DEF_EAS_OBJ.easMinNum ); // What: Roll Okay Function. Why: A conditional rolls within its own range. How: This checks a step against it.
 
 
 

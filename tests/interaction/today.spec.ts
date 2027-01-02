@@ -3,27 +3,28 @@
 
 // #region Imports
 
-import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder flow adds a reminder through the real form. How: This opens the quick-add form, types the name, and saves it.
-import { donCouFun   } from '../support/today.ts';   // What: Done Count Function. Why: Check-offs are recognized by the done count. How: This counts done entries.
-import { EDI_OPE_STR } from '../support/app.ts';     // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
-import { ediNamFun   } from '../support/today.ts';   // What: Edit Name Function. Why: A card is renamed through its editor. How: This opens the editor and types the name.
-import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: Most flows act on a real entry card. How: This selects them, leaving out reminders and tutorials.
-import { expect      } from '@playwright/test';      // What: Expect. Why: Every flow asserts what it changed. How: This makes the assertions.
-import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The refill flow reopens the day it started on. How: This is that Chicago date.
-import { opeDayFun   } from '../support/app.ts';     // What: Open Day Function. Why: The refill flow reopens the day on a staged state. How: This loads the app on the fixed day.
-import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
-import { picOneFun   } from '../support/today.ts';   // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
-import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
-import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
-import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
-import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The reminder flows act on a real reminder card. How: This selects them, leaving out tutorials.
-import { renGroFun   } from '../support/app.ts';     // What: Rename Group Function. Why: A group is renamed through its name field. How: This opens the field, types the name, and commits it.
-import { seeAniFun   } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
-import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: The streak test pushes an item from the Pickers tab. How: This switches tabs.
-import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
-import { uniCarFun   } from '../support/today.ts';   // What: Unique Card Function. Why: Re-roll and skip need a card tied to a known entry. How: This finds an unchecked, uniquely named pick card.
-import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
-import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: The refill flow stages an item about to run out. How: This saves the staged state.
+import { addRemFun   } from '../support/app.ts';              // What: Add Reminder Function. Why: The reminder flow adds a reminder through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { DEF_THR_NUM } from '../support/check-generation.ts'; // What: Default Threshold Number. Why: The refill flow reads an unset threshold as the checks do. How: This is the value read in its place.
+import { donCouFun   } from '../support/today.ts';            // What: Done Count Function. Why: Check-offs are recognized by the done count. How: This counts done entries.
+import { EDI_OPE_STR } from '../support/app.ts';              // What: Edit Opener String. Why: Edit Mode opens from the rail or the footer. How: This selects both openers.
+import { ediNamFun   } from '../support/today.ts';            // What: Edit Name Function. Why: A card is renamed through its editor. How: This opens the editor and types the name.
+import { ENT_CAR_STR } from '../support/today.ts';            // What: Entry Card String. Why: Most flows act on a real entry card. How: This selects them, leaving out reminders and tutorials.
+import { expect      } from '@playwright/test';               // What: Expect. Why: Every flow asserts what it changed. How: This makes the assertions.
+import { FIX_DAY_STR } from '../support/app.ts';              // What: Fixture Day String. Why: The refill flow reopens the day it started on. How: This is that Chicago date.
+import { opeDayFun   } from '../support/app.ts';              // What: Open Day Function. Why: The refill flow reopens the day on a staged state. How: This loads the app on the fixed day.
+import { opeFixFun   } from '../support/app.ts';              // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
+import { picOneFun   } from '../support/today.ts';            // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
+import { rcdAniFun   } from '../support/watch.ts';            // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
+import { reaStaFun   } from '../support/storage.ts';          // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
+import { regErrFun   } from '../support/watch.ts';            // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
+import { REM_CAR_STR } from '../support/today.ts';            // What: Reminder Card String. Why: The reminder flows act on a real reminder card. How: This selects them, leaving out tutorials.
+import { renGroFun   } from '../support/app.ts';              // What: Rename Group Function. Why: A group is renamed through its name field. How: This opens the field, types the name, and commits it.
+import { seeAniFun   } from '../support/watch.ts';            // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
+import { selTabFun   } from '../support/app.ts';              // What: Select Tab Function. Why: The streak test pushes an item from the Pickers tab. How: This switches tabs.
+import { test        } from '@playwright/test';               // What: Test. Why: Each flow is its own test. How: This declares them.
+import { uniCarFun   } from '../support/today.ts';            // What: Unique Card Function. Why: Re-roll and skip need a card tied to a known entry. How: This finds an unchecked, uniquely named pick card.
+import { waiStaFun   } from '../support/storage.ts';          // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
+import { wriStaFun   } from '../support/storage.ts';          // What: Write State Function. Why: The refill flow stages an item about to run out. How: This saves the staged state.
 
 
 import type { ElementHandle } from '@playwright/test';             // What: Element Handle. Why: The handle helper hands back one button. How: This types its result.
@@ -709,7 +710,7 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 	const easIteObj = fixStaObj.items.find( ( curIteObj ) => curIteObj.id === easEntObj!.itemId )!;                                                  // What: Ease Item Object. Why: Its card and saved value are checked. How: This finds the entry's item. // What: Non-Null Note. Why: easEntObj's item is in the saved items. How: The ! tells TypeScript the item is found.
 	const easPicObj = fixStaObj.pickers.find( ( curPicObj ) => curPicObj.id === easEntObj!.pickerId )!;                                              // What: Ease Picker Object. Why: Its threshold and active item are checked. How: This finds the entry's picker. // What: Non-Null Note. Why: easEntObj was found only with its picker in the saved pickers. How: The ! tells TypeScript the picker is found.
 	const steValNum = decUpdObj.chargeStep!; // What: Step Value Number. Why: The staged item holds exactly one step, so this pick runs it out. How: This reads the row's step. // What: Non-Null Note. Why: decUpdObj was found only with a chargeStep. How: The ! tells TypeScript the step is set.
-	const thrValNum = easPicObj.threshold ?? 100;                                                                                                    // What: Threshold Value Number. Why: A refill fills the item to its picker's threshold. How: This reads it, defaulting to 100.
+	const thrValNum = easPicObj.threshold ?? DEF_THR_NUM;                                                                                            // What: Threshold Value Number. Why: A refill fills the item to its picker's threshold. How: This reads it, falling back to DEF_THR_NUM.
 
 	const staStaObj : StaAppTyp = { // What: Staged State Object. Why: The item has to be one step from running out, with its pick planned to end the streak, as it was when the bug showed. How: This lowers the item and stages a depleting pending on its entry.
 
