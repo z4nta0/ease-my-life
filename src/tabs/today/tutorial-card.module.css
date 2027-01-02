@@ -427,7 +427,7 @@
 
 /* #region actIcoBut */
 
-.actIcoBut { /* What: Action Icon Button. Why: Cancel is a quiet icon action beside the card's content. How: This draws a small muted square button with a color fade, and eases its hover lift, press and focus ring. */
+.actIcoBut { /* What: Action Icon Button. Why: Cancel is a quiet icon action beside the card's content. How: This draws a small muted square button with a color fade, and eases its hover lift, press, and focus ring. */
 
 
 	align-items     : center;

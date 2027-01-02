@@ -129,7 +129,7 @@
 
 
 }
-.scoTabDiv[data-scroll-start-active][data-scroll-end-active] { /* What: Fully Shown Scope Tab Div. Why: When every pill fits, neither edge hides any. How: This eases both fades out on the accelerating curve, since the two edge rules above each pick one curve. */
+.scoTabDiv[data-scroll-start-active][data-scroll-end-active] { /* What: Fully Shown Scope Tab Div. Why: When every tab fits, neither edge hides any. How: This eases both fades out on the accelerating curve, since the two edge rules above each pick one curve. */
 
 
 	transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
@@ -535,7 +535,7 @@
 
 /* #region ranSorBut */
 
-.ranSorBut { /* What: Rank Sort Button. Why: The list's sort direction flips from a small pill beside its title. How: This draws an outlined mono pill that never shrinks or wraps and fades between colors, and eases its hover lift, press and focus ring. */
+.ranSorBut { /* What: Rank Sort Button. Why: The list's sort direction flips from a small pill beside its title. How: This draws an outlined mono pill that never shrinks or wraps and fades between colors, and eases its hover lift, press, and focus ring. */
 
 
 	align-items    : center;
@@ -1828,7 +1828,7 @@
 
 }
 
-.pagArrBut { /* What: Pager Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p02 rhythm step with its glyph centered, fading between states, and easing its hover lift, press and focus ring. */
+.pagArrBut { /* What: Pager Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p02 rhythm step with its glyph centered, fading between states, and easing its hover lift, press, and focus ring. */
 
 
 	align-items     : center;

@@ -249,7 +249,7 @@
 
 /* #region vacTogBut */
 
-.vacTogBut { /* What: Vacation Toggle Button. Why: The whole picker goes on or off vacation from its header. How: This draws an outlined mono capsule as wide as the tags, fading between colors, and eases its hover lift, press and focus ring. */
+.vacTogBut { /* What: Vacation Toggle Button. Why: The whole picker goes on or off vacation from its header. How: This draws an outlined mono capsule as wide as the tags, fading between colors, and eases its hover lift, press, and focus ring. */
 
 
 	align-items     : center;

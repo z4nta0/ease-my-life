@@ -1076,7 +1076,7 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 }
 
-@keyframes pooDelSwapFadeIn { /* What: Pool Delete Swap Fade In Keyframes. Why: The other shared fades end at full strength, which would jump back to the tip's dimmed one. How: This fades it from clear to whatever opacity it has. */
+@keyframes pooDelSwapFadeIn { /* What: Pool Delete Swap Fade In Keyframes. Why: The other shared fade-ins end at full strength, which would jump back to the tip's dimmed one. How: This fades it from clear to whatever opacity it has. */
 
 
 	from {

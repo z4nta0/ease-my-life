@@ -51,7 +51,7 @@
 
 /* #region groGriSpa */
 
-.groGriSpa { /* What: Group Grip Span. Why: In Edit Mode a handle lets the whole group be dragged to a new spot. How: This draws a small muted square handle with a grab cursor that owns the touch gesture and tints on hover, and eases its hover lift, press and focus ring. */
+.groGriSpa { /* What: Group Grip Span. Why: In Edit Mode a handle lets the whole group be dragged to a new spot. How: This draws a small muted square handle with a grab cursor that owns the touch gesture and tints on hover, and eases its hover lift, press, and focus ring. */
 
 
 	align-items     : center;

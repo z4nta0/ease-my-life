@@ -24,7 +24,7 @@
 
 /* #region logChiBut */
 
-.logChiBut { /* What: Log Chip Button. Why: The "Log" toggle sits in a group header as a small mono pill. How: This draws an outlined pill with its icon and label that fades between colors, and eases its hover lift, press and focus ring. */
+.logChiBut { /* What: Log Chip Button. Why: The "Log" toggle sits in a group header as a small mono pill. How: This draws an outlined pill with its icon and label that fades between colors, and eases its hover lift, press, and focus ring. */
 
 
 	align-items    : center;
@@ -176,7 +176,7 @@
 
 /* #region panCloBut */
 
-.panCloBut { /* What: Panel Close Button. Why: The panel closes from a small square button. How: This draws an outlined rounded square centering its icon, fading its colors, and eases its hover lift, press and focus ring. */
+.panCloBut { /* What: Panel Close Button. Why: The panel closes from a small square button. How: This draws an outlined rounded square centering its icon, fading its colors, and eases its hover lift, press, and focus ring. */
 
 
 	align-items     : center;

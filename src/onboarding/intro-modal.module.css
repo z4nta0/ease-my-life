@@ -288,7 +288,7 @@
 }
 
 .intActBut,
-.intRetBut { /* What: Intro Action Button And Intro Return Button. Why: Both actions are full-width, tappable buttons. How: This gives them the shared outlined button look, easing their hover tint, hover lift, press, and focus ring. */
+.intRetBut { /* What: Intro Action Button And Intro Return Button. Why: Both actions are full-width, tappable buttons. How: This gives them the shared outlined button look and eases its hover tint, press, and focus ring, plus the action button's hover lift. */
 
 
 	background    : transparent;

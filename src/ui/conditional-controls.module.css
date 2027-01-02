@@ -799,7 +799,7 @@
 
 }
 
-.weiSteBut { /* What: Weight Step Button. Why: Each end of the pill is a small step button. How: This sizes a square hit area with a muted glyph, easing its hover color and disabled dimming, and eases its hover lift, press and focus ring. */
+.weiSteBut { /* What: Weight Step Button. Why: Each end of the pill is a small step button. How: This sizes a square hit area with a muted glyph, easing its hover color and disabled dimming, and eases its hover lift, press, and focus ring. */
 
 
 	align-items     : center;

@@ -10,12 +10,12 @@
  * list that holds the "Add Item" button. The add-item and edit-item cards in
  * that slot are styled by the item card's own module. The stage keeps one
  * fixed height across phases so the buttons under it never jump. The view's
- * states key off presence-only data attributes or the ARIA attributes its
- * elements carry, such as data-row-vacation-active on an inactive pool row.
- * The stage and action-button animations are this file's own keyframes, while
- * the pool row's insert and removal play the shared keyframes from the global
- * sheet. Pill spacing inside the header and pool rows goes through
- * PilTagCom's own --pil-* properties.
+ * states key off presence-only data attributes, ARIA attributes, or modifier
+ * classes, such as data-row-vacation-active on an inactive pool row. Some of
+ * its animations are this file's own keyframes, such as the action buttons'
+ * entrance, while others play shared keyframes from the global sheet. Pill
+ * spacing inside the header and pool rows goes through PilTagCom's own --pil-*
+ * properties.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1188,7 +1188,7 @@
 /* #region pooSenBut */
 
 .pooSenBut,
-.pooSenSpa { /* What: Pool Send Button And Span. Why: Each item can be sent straight to Today. How: This draws a small outlined square that tints on hover, and eases its hover lift, press and focus ring. */
+.pooSenSpa { /* What: Pool Send Button And Span. Why: Each item can be sent straight to Today. How: This draws a small outlined square for both, the button tinting on hover and easing its hover lift, press, and focus ring. */
 
 
 	align-items     : center;
@@ -1383,7 +1383,7 @@
 
 /* #region pooEdiBut */
 
-.pooEdiBut { /* What: Pool Edit Button. Why: Each item opens its editor from a small button. How: This draws a small outlined square that tints on hover, and eases its hover lift, press and focus ring. */
+.pooEdiBut { /* What: Pool Edit Button. Why: Each item opens its editor from a small button. How: This draws a small outlined square that tints on hover, and eases its hover lift, press, and focus ring. */
 
 
 	align-items     : center;
@@ -1461,7 +1461,7 @@
 /* #region pooDelBut */
 
 .pooDelBut,
-.pooDelSpa { /* What: Pool Delete Button And Span. Why: Each item can be deleted from a small button. How: This draws a small outlined square that tints in the danger color on hover, and eases its hover lift, press and focus ring. */
+.pooDelSpa { /* What: Pool Delete Button And Span. Why: Each item can be deleted from a small button. How: This draws a small outlined square for both, the button tinting in the danger color on hover and easing its hover lift, press, and focus ring. */
 
 
 	align-items     : center;
@@ -1582,7 +1582,7 @@
 
 /* #region iteAddBut */
 
-.iteAddBut { /* What: Item Add Button. Why: Adding an item is a full-width dashed button below the pool. How: This draws a dashed outline that tints in the accent on hover, and eases its hover lift, press and focus ring. */
+.iteAddBut { /* What: Item Add Button. Why: Adding an item is a full-width dashed button below the pool. How: This draws a dashed outline that tints in the accent on hover, and eases its hover lift, press, and focus ring. */
 
 
 	align-items     : center;
