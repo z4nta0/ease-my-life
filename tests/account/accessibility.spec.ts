@@ -12,6 +12,7 @@ import { linSenFun   } from '../support/account.ts';       // What: Link Sent Fu
 import { LIV_LOC_STR } from '../support/app.ts';           // What: Live Locator String. Why: Results are announced through the app's shared live region. How: This matches it.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link and button on the Account screens needs a clean announced name, as the main suite checks. How: This lists each name problem on the page.
 import { opeAppFun   } from '../support/account.ts';       // What: Open App Function. Why: A flow starts on a fresh install with the welcome tour skipped. How: This opens the app and skips the tour.
+import { opeChoFun   } from '../support/account.ts';       // What: Open Choice Function. Why: The first-sync choice screen is checked. How: This sets it up and reaches it.
 import { opeUnpFun   } from '../support/account.ts';       // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
 import { pasLinFun   } from '../support/account.ts';       // What: Paste Link Function. Why: The pasted link signs in the same way in both account specs. How: This fills the paste field and presses Enter.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
@@ -69,46 +70,6 @@ const LIS_PAT_REG = /Firestore\/Listen\//; // What: Listen Pattern Regular-Expre
 
 
 // #region Helpers
-
-// #region opeChoFun
-
-/**
- * opeChoFun = Open Choice Function
- *
- * @summary
- * Reaches the first-sync choice: creates a paid account whose cloud copy
- * already exists, loads the real-data backup on the device, signs in, and
- * waits for the choice button to show.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The device's page.
- *
- * @returns A promise that settles once the choice shows, with no value.
- *
- * @example
- * ```ts
- * await opeChoFun(curPagObj) // => Promise<void>
- * ```
- *
-*/
-
-async function opeChoFun ( curPagObj : Page ) : Promise< void > {
-
-
-	const emaAdrStr = await setChoFun( curPagObj, 'a11y-choice' ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
-
-
-	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeVisible(); // What: Choice Wait. Why: The screen is ready once the choice shows. How: This waits for it.
-
-
-}
-
-// #endregion opeChoFun
-
-
 
 // #region setWidFun
 
@@ -299,7 +260,7 @@ test( 'the first-sync choice passes the accessibility checks', async ( { browser
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
-	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice screen is the one checked. How: This reaches it.
+	await opeChoFun( curPagObj, 'a11y-choice' ); // What: Choice Open Call. Why: The choice screen is the one checked. How: This reaches it.
 
 
 
@@ -320,7 +281,7 @@ test( 'the first-sync choice hands focus on and announces the result', async ( {
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
-	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is the control pressed. How: This reaches it.
+	await opeChoFun( curPagObj, 'a11y-choice' ); // What: Choice Open Call. Why: The choice is the control pressed. How: This reaches it.
 
 
 
@@ -371,7 +332,7 @@ test( 'the first-sync choice keeps focus when the window regains focus', async (
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
-	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is the control focused. How: This reaches it.
+	await opeChoFun( curPagObj, 'a11y-choice' ); // What: Choice Open Call. Why: The choice is the control focused. How: This reaches it.
 
 
 
@@ -400,7 +361,7 @@ test( 'a first-sync choice made while a run is in flight still settles', async (
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
 
 
-	await opeChoFun( curPagObj ); // What: Choice Open Call. Why: The choice is what gets pressed. How: This reaches it.
+	await opeChoFun( curPagObj, 'a11y-choice' ); // What: Choice Open Call. Why: The choice is what gets pressed. How: This reaches it.
 
 
 

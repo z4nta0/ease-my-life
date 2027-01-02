@@ -9,12 +9,11 @@ import { expect      } from '@playwright/test';       // What: Expect. Why: A sc
 import { FIR_EMU_STR } from '../support/emulator.ts'; // What: Firestore Emulator String. Why: The added policy names the Firestore emulator. How: This is its address.
 import { linNeeFun   } from '../support/account.ts';  // What: Link Needs Address Function. Why: The state where a link waits for its address has to be reached. How: This opens a link on a device that doesn't remember the address.
 import { linSenFun   } from '../support/account.ts';  // What: Link Sent Function. Why: The link-sent screen is checked on a fresh install. How: This reaches it.
+import { opeChoFun   } from '../support/account.ts';  // What: Open Choice Function. Why: The first-sync choice screen is checked. How: This sets it up and reaches it.
 import { opeUnpFun   } from '../support/account.ts';  // What: Open Unpaid Function. Why: The unpaid screen is reached the same way in both account specs. How: This creates an unpaid account and signs in.
 import { polSetFun   } from '../support/policy.ts';   // What: Policy Setup Function. Why: The pages load under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun   } from '../support/policy.ts';   // What: Policy Violation Function. Why: Each screen reads what the browser refused. How: This reads the recorded violations.
 import { resOpeFun   } from '../support/account.ts';  // What: Reset Open Function. Why: The signed-in reset confirm is checked. How: This opens it.
-import { setChoFun   } from '../support/account.ts';  // What: Set Choice Function. Why: The first-sync choice needs its account and data. How: This prepares both.
-import { sigLinFun   } from '../support/account.ts';  // What: Sign-In Link Function. Why: The signed-in screens are reached by signing in. How: This signs a device in with an emailed link.
 import { swiPaiFun   } from '../support/account.ts';  // What: Switch Paid Function. Why: The paid screens follow the unpaid one on the same device. How: This signs out and signs in a new paid account.
 import { test        } from '@playwright/test';       // What: Test. Why: Each flow is its own test. How: This declares them.
 import { uniEmaFun   } from '../support/account.ts';  // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
@@ -177,13 +176,7 @@ test( 'the first-sync choice breaks no rule of the security policy', async ( { p
 
 	await polSetFun( curPagObj, EMU_ADR_ARR ); // What: Policy Setup Call. Why: The pages have to load under the policy. How: This adds the headers, with the emulator's addresses, and the violation listener.
 
-
-	const emaAdrStr = await setChoFun( curPagObj, 'csp-choice' ); // What: Email Address String. Why: The sign-in needs an account with a cloud copy and a device with its own data. How: This prepares both and holds the address.
-
-
-	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeVisible(); // What: Choice Wait. Why: The screen is ready once the choice shows. How: This waits for it.
+	await opeChoFun( curPagObj, 'csp-choice' ); // What: Choice Open Call. Why: The choice screen is the one checked. How: This reaches it from a device with its own data.
 
 	await cheVioFun( curPagObj, 'first-sync choice' ); // What: Choice Check Call. Why: The choice must load cleanly. How: This checks it.
 

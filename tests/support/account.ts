@@ -856,13 +856,53 @@ async function setChoFun ( curPagObj : Page, emaPrfStr : string ) : Promise< str
 
 // #endregion setChoFun
 
+
+
+// #region opeChoFun
+
+/**
+ * opeChoFun = Open Choice Function
+ *
+ * @summary
+ * Reaches the first-sync choice: sets up an account with a cloud copy and a
+ * device with its own data, signs in, and waits for the choice to show.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaPrfStr - Email Prefix String: The start of the account's address.
+ *
+ * @returns A promise that settles once the choice shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeChoFun(curPagObj, 'a11y-choice') // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeChoFun ( curPagObj : Page, emaPrfStr : string ) : Promise< void > {
+
+
+	const emaAdrStr = await setChoFun( curPagObj, emaPrfStr ); // What: Email Address String. Why: The sign-in needs the account set up for the choice. How: This prepares it and holds its address.
+
+
+	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: The first sync starts on sign-in. How: This signs in.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ) ).toBeVisible(); // What: Choice Wait. Why: The screen is ready once the choice shows. How: This waits for it.
+
+
+}
+
+// #endregion opeChoFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, linSenFun, opeAppFun, opeLinFun, opeUnpFun, pasLinFun, resOpeFun, setChoFun, sigLinFun, swiPaiFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, linSenFun, opeAppFun, opeChoFun, opeLinFun, opeUnpFun, pasLinFun, resOpeFun, setChoFun, sigLinFun, swiPaiFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 
