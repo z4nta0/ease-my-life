@@ -56,6 +56,35 @@ import type { TasRcdTyp } from '../../src/core/data-model.ts'; // What: Task Rec
 
 // #region Helpers
 
+// #region cadValFun
+
+/**
+ * cadValFun = Cadence Value Function
+ *
+ * @summary
+ * A picker's cadence as the rules read it: one with none saved, or no picker
+ * at all, counts as daily.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picRcdObj - Picker Record Object: The picker whose cadence to read,
+ *                    or undefined when none was found.
+ *
+ * @returns The cadence's name.
+ *
+ * @example
+ * ```ts
+ * cadValFun(picRcdObj) // => 'daily'
+ * ```
+ *
+*/
+
+const cadValFun = ( picRcdObj : PicRcdTyp | undefined ) : string => picRcdObj?.cadence || 'daily'; // What: Cadence Value Function. Why: The checks have to agree on what an unset cadence means. How: This reads the picker's cadence, daily when there is none.
+
+// #endregion cadValFun
+
+
+
 // #region eveNthFun
 
 /**
@@ -451,7 +480,7 @@ const perStaFun = ( picRcdObj : PicRcdTyp, dayIsoStr : string ) : string => { //
 const fulPerFun = ( picRcdObj : PicRcdTyp, picLogArr : PclRowTyp[], dayIsoStr : string ) : boolean => { // What: Full Period Function. Why: A period that already ran produces no pick. How: This checks lastRunPeriod and the done log rows.
 
 
-	if ( ( picRcdObj.cadence || 'daily' ) === 'daily' ) return false; // What: Daily Guard. Why: Daily pickers run every day. How: This returns false for them.
+	if ( cadValFun( picRcdObj ) === 'daily' ) return false; // What: Daily Guard. Why: Daily pickers run every day. How: This returns false for them.
 
 
 
@@ -486,7 +515,7 @@ const fulPerFun = ( picRcdObj : PicRcdTyp, picLogArr : PclRowTyp[], dayIsoStr : 
 
 // #region Exports
 
-export { fulPerFun, perStaFun, remVisFun }; // What: Named Exports. Why: Schedules are predicted through these. How: This exports the schedule helpers by name.
+export { cadValFun, fulPerFun, perStaFun, remVisFun }; // What: Named Exports. Why: Schedules are predicted through these. How: This exports the schedule helpers by name.
 
 // #endregion Exports
 

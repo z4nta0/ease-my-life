@@ -5,6 +5,7 @@
 
 import { addDayFun     } from '../support/dates.ts';            // What: Add Day Function. Why: Each segment's days count up from its start. How: This shifts a date.
 import { addSimFun     } from '../support/scenario.ts';         // What: Add Simulation Function. Why: The run covers the schedules the backup may lack. How: This adds the scenario's records.
+import { cadValFun     } from '../support/schedule.ts';         // What: Cadence Value Function. Why: The skip takes only a daily pick. How: This reads a picker's cadence, daily when unset.
 import { CHE_BUT_STR   } from '../support/today.ts';            // What: Check Button String. Why: Every card checks off through this button. How: This selects it.
 import { cheDonFun     } from '../support/check-completion.ts'; // What: Check Done Function. Why: Every check-off is verified. How: This checks one entry's completion.
 import { cheGenFun     } from '../support/check-generation.ts'; // What: Check Generation Function. Why: Each generated day after the warm-up is verified. How: This checks the day's list.
@@ -311,7 +312,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 	if ( dayIndNum % 9 === 5 ) { // What: Entry Skip Variation. Why: Skipping must remove the entry and mark its row skipped. How: This skips a daily pick.
 
 
-		const skiCarObj = await uniCarFun( curPagObj, ( await reaStaFun( curPagObj ) )!, ( curEntObj ) => ( genStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.cadence || 'daily' ) === 'daily' ); // What: Skip Card Object. Why: The skip needs a known daily pick. How: This finds one with a unique name. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+		const skiCarObj = await uniCarFun( curPagObj, ( await reaStaFun( curPagObj ) )!, ( curEntObj ) => cadValFun( genStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId ) ) === 'daily' ); // What: Skip Card Object. Why: The skip needs a known daily pick. How: This finds one with a unique name. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
 		if ( skiCarObj ) { // What: Skip Branch. Why: A day without a qualifying pick skips nothing. How: This runs only when one was found.

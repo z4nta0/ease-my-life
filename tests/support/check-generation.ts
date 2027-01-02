@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { cadValFun } from './schedule.ts'; // What: Cadence Value Function. Why: Only non-daily pickers have periods. How: This reads a picker's cadence, daily when unset.
 import { dowValFun } from './dates.ts';    // What: Day-Of-Week Value Function. Why: Pickers can be limited to weekdays. How: This reads the day's weekday.
 import { fulPerFun } from './schedule.ts'; // What: Full Period Function. Why: A period that already ran produces no pick. How: This checks the period against the log.
 import { isaHolFun } from './holidays.ts'; // What: Is-A Holiday Function. Why: Pickers can skip holidays. How: This checks the day against the saved holidays.
@@ -791,7 +792,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 		const picEntArr = entRcdArr.filter( ( curEntObj ) => curEntObj.pickerId === picRcdObj.id && curEntObj.kind !== 'dayoff' ); // What: Picker Entry Array. Why: Each picker's result is checked on its own. How: This collects the entries it produced.
 		const offDayBoo = Array.isArray( picRcdObj.daysOfWeek ) && !picRcdObj.daysOfWeek.includes( dowValNum );                    // What: Off Day Boolean. Why: A picker can be off on some weekdays. How: This is true when today isn't one of its days.
-		const nonDaiBoo = ( picRcdObj.cadence || 'daily' ) !== 'daily';                                                            // What: Non Daily Boolean. Why: Only non-daily pickers have periods. How: This reads the cadence.
+		const nonDaiBoo = cadValFun( picRcdObj ) !== 'daily';                                                                      // What: Non Daily Boolean. Why: Only non-daily pickers have periods. How: This reads the cadence.
 		const perKeyStr = nonDaiBoo ? perStaFun( picRcdObj, dayIsoStr ) : undefined;                                               // What: Period Key String. Why: Non-daily entries carry their period's start. How: This finds it.
 
 
