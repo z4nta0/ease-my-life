@@ -125,6 +125,8 @@ Emulator.
   description, canonical address, link preview tags, and preview image are
   right, that the sitemap lists exactly the three pages, and that
   `robots.txt` lets every crawler in and names the sitemap.
+- `npm run test:sync` checks the sync engine in Node against an in-memory
+  cloud copy.
 - `npm run test:rules` checks the Firestore security rules in the emulator.
 - `npm run test:payments` checks the checkout and webhook functions against
   the emulator, with Polar stubbed.
@@ -141,6 +143,8 @@ to `tests/output/`. [CLAUDE.md](CLAUDE.md) has the details.
 src/
   main.tsx       entry point: waits for storage, then mounts the app
   app.tsx        root component and tab bar
+  constants.ts   app-wide constants
+  *-project.ts   the Firebase project IDs, shared beyond the app
   core/          scheduling and picking logic, no React
   state/         app state, persistence, and sample data
   platform/      browser services: notifications, install, appearance
@@ -150,6 +154,7 @@ src/
   help/          the on-demand help mode
   utils/         small app-agnostic helpers (dates, formatting, motion)
   styles/        global CSS (fonts, tokens, base styles, shared animations)
+  assets/        shared fonts
 tests/           the test suites and their helpers
 netlify/         the checkout and payment webhook functions
 public/          files served at fixed URLs (icons, manifest, hosting rules)

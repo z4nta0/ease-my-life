@@ -48,7 +48,7 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
  * probing every row. A
  * kind it couldn't reach is printed as a note. Each probed control has to look
  * different hovered than at rest, pressed than hovered, and focused the
- * keyboard way than unfocused, and a text field focused than unfocused, and
+ * keyboard way than unfocused, and a field focused than unfocused, and
  * every probed property each of those changes, on it, its pseudo-elements, or
  * anything inside it, has to be eased by a transition or an animation, its
  * focus ring included. Cards and rows that respond to hover without being
@@ -83,7 +83,7 @@ const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textar
 const FEE_REA_ARR = [ 'checklist-desktop', 'conditional-name-row-desktop', 'data-card-conditional-desktop', 'data-card-group-desktop', 'data-card-group-phone', 'duplicate-form-conditional-phone', 'group-name-editor-desktop', 'picker-form-conditional-desktop', 'picker-form-group-desktop', 'picker-form-group-phone', 'picker-form-items-desktop', 'rail-drawer-phone', 'reminder-name-row-desktop', 'reminders-log-desktop', 'stats-picker-phone', 'tour-desktop' ]; // What: Feedback Reachable Array. Why: The toggled states of controls that show only once a visitor opens something, such as the picker form's step buttons, exist only in the states that open them. How: This names the reachable states the feedback probe adds.
 const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ), ...REG_STA_ARR ];                                                                                                                                                                                                                                                                             // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name, then the regeneration state.
 const FEE_TOG_ARR = [ 'group-name-editor-desktop' ];                                                                                                                                                                                                                                                                                                                                                                                    // What: Feedback Toggle Array. Why: Probing another control blurs an open group name field, which closes it and replaces what was found. How: This names the states probed for their toggles alone.
-const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]), select, textarea';                                                                                                                                                                                                                                                                                                                            // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
+const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]), select, textarea';                                                                                                                                                                                                                                                                                                                            // What: Field Selector String. Why: A field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
 const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"], [data-header-toggle-active]';                                                                                                                                                                                                                                                                                                                                        // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each card and row by its CSS module class, whose name Vite keeps inside the hashed class, and a Data section header whose click toggles it by its attribute.
 const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                                                                                                                                                                                                                                                                                               // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
 const DAT_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'data-' ) );                                                                                                                                                                                                                                                                                                                                             // What: Data Identifier Array. Why: The Data tab's chevrons show on its states. How: This lists the Data states' names.
@@ -1852,12 +1852,12 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
  * focused itself. One that still waits above the screen until it's focused,
  * the skip link, is focused so it slides in before it's hovered. Each is read
  * at rest with the pointer parked, again while hovered, and again while the
- * mouse button is held on it, a text field skipping the press, since pressing
+ * mouse button is held on it, a field skipping the press, since pressing
  * one only focuses it, then blurred with the pointer parked and read once more
  * while focused the way a keyboard focuses it, every look read once its motion
  * has settled. A control that looks the same unfocused and focused is a
  * problem, and so is a link or button that looks the same at rest and hovered
- * or hovered and pressed, while a text field isn't held to those two. Normally
+ * or hovered and pressed, while a field isn't held to those two. Normally
  * every probed property that changes on hover, press, or focus, on the control
  * or anything inside it, has to be eased ({@link snaProFun}), the focus ring's
  * outline included; under reduced motion none of them may ease ({@link
@@ -1904,7 +1904,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 	let skiFouBoo = false; // What: Skip Found Boolean. Why: The skip link has to be reached by the probe's focus-first branch. How: This turns true once a control resting above the screen reads "Skip to main content".
 
 
-	for ( const kinCurArr of kinHanArr ) { // What: Kind Probe Loop. Why: Every kind of control has to respond. How: This reads the first reachable control of each kind at rest, hovered, pressed, unfocused, and focused, a text field skipping the press.
+	for ( const kinCurArr of kinHanArr ) { // What: Kind Probe Loop. Why: Every kind of control has to respond. How: This reads the first reachable control of each kind at rest, hovered, pressed, unfocused, and focused, a field skipping the press.
 
 
 		const conCurObj = await firReaFun( kinCurArr ); // What: Control Current Object. Why: The kind is probed through the first sample the pointer reaches. How: This holds it, or null when none is reached.
@@ -1915,7 +1915,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 		const conDesStr = await conCurObj.evaluate( ( conCurEle ) => `${ conCurEle.tagName.toLowerCase() } "${ ( conCurEle.getAttribute( 'aria-label' ) || ( conCurEle.matches( 'input, select, textarea' ) ? conCurEle.getAttribute( 'name' ) || conCurEle.getAttribute( 'type' ) : conCurEle.textContent ) || '' ).trim().slice( 0, 30 ) }" (${ ( conCurEle.getAttribute( 'class' ) || '' ).trim().slice( 0, 40 ) })` ); // What: Control Description String. Why: A problem should name the control a person would recognize, and the class a reader of the stylesheet would. How: This joins its tag, its label, its text, or for a field its name or type, and the start of its class list.
-		const conFieBoo = await conCurObj.evaluate( ( conCurEle, fieSelStr ) => conCurEle.matches( fieSelStr ), FIE_SEL_STR );                                                                    // What: Control Field Boolean. Why: A text field has no hover or press look to require. How: This is true when the control is a text field.
+		const conFieBoo = await conCurObj.evaluate( ( conCurEle, fieSelStr ) => conCurEle.matches( fieSelStr ), FIE_SEL_STR );                                                                    // What: Control Field Boolean. Why: A field has no hover or press look to require. How: This is true when the control is a field.
 		const conStiObj = await conCurObj.evaluate( stiConFun, CON_SEL_STR ); // What: Control Still Object. Why: A control whose click does nothing may stay still, per the user's decision of 2026-11-18. How: This reads which looks the control may skip.
 		const labHanObj = await conCurObj.evaluateHandle( drwEleFun ); // What: Label Handle Object. Why: A radio or checkbox inside a label is drawn by its label, which takes the hover and press. How: This points at the drawn element.
 		const looHanObj = labHanObj.asElement()!; // What: Look Handle Object. Why: The look is read and pointed at through one element. How: This reads the handle as an element. // What: Non-Null Note. Why: The page function always returns an element. How: The control or its label is an element, so asElement can't be null.
@@ -1942,7 +1942,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 		const hovSnaArr = await looHanObj.evaluate( snaEleFun, CON_PRO_ARR ); // What: Hover Snapshot Array. Why: The hovered look is compared with rest and with pressed. How: This records it.
 
 
-		if ( !conFieBoo ) await curPagObj.mouse.down(); // What: Mouse Down Call. Why: A press shows while the button is held, while pressing a text field only focuses it, which the focus read below covers. How: This holds the mouse button down on the control.
+		if ( !conFieBoo ) await curPagObj.mouse.down(); // What: Mouse Down Call. Why: A press shows while the button is held, while pressing a field only focuses it, which the focus read below covers. How: This holds the mouse button down on the control.
 
 
 
@@ -1984,12 +1984,12 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 		const hovNeeBoo = !conStiObj.hovBoo;                                 // What: Hover Needed Boolean. Why: A still control may skip the hover look. How: This is true for every other control.
 		const hovSamBoo = valSigFun( resSnaArr ) === valSigFun( hovSnaArr ); // What: Hover Same Boolean. Why: A hover that changes nothing is the fault. How: This compares the resting and hovered looks.
-		const notFieBoo = !conFieBoo;                                        // What: Not Field Boolean. Why: A text field has no hover or press look. How: This negates conFieBoo.
+		const notFieBoo = !conFieBoo;                                        // What: Not Field Boolean. Why: A field has no hover or press look. How: This negates conFieBoo.
 
 		const hovFaiBoo = notFieBoo && hovNeeBoo && hovSamBoo; // What: Hover Failed Boolean. Why: A control that owes a hover look and shows none fails. How: This combines the three checks.
 
 
-		if ( hovFaiBoo ) proLisArr.push( `${ conDesStr } looks the same hovered` ); // What: Hover Check. Why: A hovered link or button has to respond. How: This records one that doesn't change, leaving out a text field, which has no hover look.
+		if ( hovFaiBoo ) proLisArr.push( `${ conDesStr } looks the same hovered` ); // What: Hover Check. Why: A hovered link or button has to respond. How: This records one that doesn't change, leaving out a field, which has no hover look.
 
 
 
@@ -2000,7 +2000,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 		const dowFaiBoo = notFieBoo && dowNeeBoo && labShoBoo && dowSamBoo; // What: Down Failed Boolean. Why: A control that owes a press look and shows none fails. How: This combines the four checks.
 
 
-		if ( dowFaiBoo ) proLisArr.push( `${ conDesStr } looks the same pressed` ); // What: Press Check. Why: A press has to register before anything happens. How: This records a link or button that doesn't change, leaving out a text field, which isn't pressed.
+		if ( dowFaiBoo ) proLisArr.push( `${ conDesStr } looks the same pressed` ); // What: Press Check. Why: A press has to register before anything happens. How: This records a link or button that doesn't change, leaving out a field, which isn't pressed.
 
 
 

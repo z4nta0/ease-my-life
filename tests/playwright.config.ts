@@ -6,7 +6,7 @@
 import { defineConfig } from '@playwright/test';     // What: Define Config. Why: Playwright's config helper passes the config through with its types. How: This wraps the exported config object.
 import { EMU_URL_STR  } from './support/servers.ts'; // What: Emulator-Build URL String. Why: The account policy check's build is served at its own address. How: This is the address Playwright waits on for that server.
 import { PRE_URL_STR  } from './support/servers.ts'; // What: Preview URL String. Why: The security suite loads the production build, since the dev server injects inline scripts the security policy would block. How: This is the security projects' baseURL and the address Playwright waits on for the preview server.
-import { ROO_DIR_STR  } from './support/servers.ts'; // What: Root Directory String. Why: Both servers must run from the repo root, where vite.config.ts lives. How: This is each server's cwd.
+import { ROO_DIR_STR  } from './support/servers.ts'; // What: Root Directory String. Why: The servers must run from the repo root, where vite.config.ts lives. How: This is each server's cwd.
 import { TIM_ZON_STR  } from './support/clock.ts';   // What: Time Zone String. Why: The pages and the clock helpers must agree on the timezone. How: This sets every page's timezoneId.
 import { TIP_URL_STR  } from './support/app.ts';     // What: Tip URL String. Why: The app needs a tip page address to enable its "Buy Me a Coffee" button. How: This becomes the test server's VITE_TIP_URL.
 

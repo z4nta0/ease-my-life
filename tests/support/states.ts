@@ -1984,7 +1984,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		tabStr : 'today',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { // What: Reminders Log Desktop Action Function. Why: The state shows the Reminders group's log open. How: This sends the first group's log chip a click event, as the Day Log state does, and waits for the first reminder row.
+		actFun : async ( curPagObj ) => { // What: Reminders Log Desktop Action Function. Why: The state shows the Reminders group's log open. How: This sends the first group's log chip a click event and waits for the first reminder row.
 
 
 			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' ); // What: Log Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
