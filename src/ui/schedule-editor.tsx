@@ -1136,7 +1136,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
-			<p className={ cssModObj.fieHinPar }>{ /* What: Field Hint Paragraph Element. Why: This is the same "Starting on" link/input pattern ancHinEle uses, for the once-specific start date field. How: This renders the live link or inline input based on oncEdiBoo. */ }
+			<p className={ cssModObj.fieHinPar }>{ /* What: Field Hint Paragraph Element. Why: This is the same link/input pattern ancHinEle uses, applied to the once-specific "Starting on" field. How: This renders the live link or inline input based on oncEdiBoo. */ }
 				Starting on{ ' ' }
 				<DatLinCom
 					ediValBoo={ oncEdiBoo }

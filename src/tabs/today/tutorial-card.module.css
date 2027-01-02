@@ -22,7 +22,7 @@
 
 /* #region todCarArt */
 
-.todCarArt { /* What: Today Card Article. Why: The tutorial offer should sit in the list like the other Today cards. How: This lays out the check, body, and actions in the Today card's three-column grid, surface, border, and spacing, and eases its background, opacity, and border color. */
+.todCarArt { /* What: Today Card Article. Why: The tutorial offer should sit in the list like the other Today cards. How: This lays out the check, body, and actions in the Today card's three-column grid, surface, border, and spacing, and eases its background, opacity, border color, and lift and press. */
 
 
 	align-items           : center;

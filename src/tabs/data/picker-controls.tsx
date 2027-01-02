@@ -279,8 +279,9 @@ type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : Con
  * @param props.actStoObj   - Action Store Object: {@link useAppStaFun}
  * @param props.allGroArr   - All Group Array: {@link exiGroArr}
  * @param props.conIteArr   - Conditional Item Array: Every existing
- *                            conditional, used to populate the attach-a-
- *                            conditional rail; defaults to an empty array.
+ *                            conditional, used to populate the
+ *                            attach-a-conditional rail; defaults to an empty
+ *                            array.
  * @param props.hasNewBoo   - Has New Boolean: {@link ownNewBoo}
  * @param props.incDaiBoo   - Included Daily Boolean: {@link incDaiBoo}
  * @param props.isaNewBoo   - Is-A New Boolean: True when this card is the

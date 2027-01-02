@@ -72,9 +72,9 @@ type ItcProTyp = { actNamStr? : string | null, children : React.ReactNode, class
  * is unavailable.)
  *
  * trnOnlBoo is for the "reveal a CSS-ellipsis-truncated name" use
- * case, as opposed to an always-relevant explanation like a disabled-
- * action reason or a "?" help icon. When set, the trigger measures its
- * own scrollWidth vs. clientWidth and behaves as a totally inert,
+ * case, as opposed to an always-relevant explanation like a
+ * disabled-action reason or a "?" help icon. When set, the trigger measures
+ * its own scrollWidth vs. clientWidth and behaves as a totally inert,
  * non-focusable span (no tooltip, no cursor affordance) whenever the
  * text isn't actually truncated, since there's nothing extra to
  * reveal. Watched via ResizeObserver on the trigger itself rather than

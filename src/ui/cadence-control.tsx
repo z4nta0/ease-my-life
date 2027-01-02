@@ -656,7 +656,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 										ariLabStr='Anchor day of month'
 
 										onChange={ ( dayValNum ) => setPatFun( { anchorDom : dayValNum } ) }
-									/> // What: Day-Of-Month Select Component. Why: This is the actual control for choosing the monthly anchor day. How: This offers the 1st through the 31st and commits the chosen day straight through setPatFun.}
+									/> // What: Day-Of-Month Select Component. Why: This is the actual control for choosing the monthly anchor day. How: This offers the 1st through the 31st and commits the chosen day straight through setPatFun.
 
 
 								) }

@@ -188,8 +188,8 @@ type PvcProTyp = { actStoObj : ActStoTyp, aniStyStr : string, picDatObj : PicRcd
  * from PicStrCom) or manually send/edit/delete individual pool items, and
  * renders the pool list itself with each item's own drift/weight state.
  * Several of its own flags exist purely to narrow or disable specific
- * buttons while either the Pickers page tour or the App Features manual-
- * pick tour is walking a user through this exact screen, without those
+ * buttons while either the Pickers page tour or the App Features
+ * manual-pick tour is walking a user through this exact screen, without those
  * concerns leaking into the tours' own files.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -708,7 +708,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 			easeMax  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                       // What: Ease Maximum. Why: Ease items start with a default upper drift, their soonest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
 			easeMin  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                       // What: Ease Minimum. Why: Ease items start with a default lower drift, their latest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
 			id       : newIdeStr,                                                                             // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
-			name     : NEW_ITE_STR,                                                                           // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
+			name     : NEW_ITE_STR,                                                                           // What: Name. Why: The editor opens with a placeholder name. How: This is NEW_ITE_STR.
 			vacation : false,                                                                                 // What: Vacation. Why: A new item starts active. How: This is false.
 			value    : PIC_NAM_OBJ.staValFun( picDatObj.mode, PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ), // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This calls PIC_NAM_OBJ.staValFun with the picker's threshold.
 			weight   : PIC_NAM_OBJ.DEF_WEI_NUM                                                                // What: Weight. Why: Every item starts at the baseline weight. How: This is PIC_NAM_OBJ.DEF_WEI_NUM.
@@ -1421,7 +1421,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 								} }
-							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled only during the page tour's own intercepted step. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the original Pickers page tour), unchanged; App Features leaves "Re-Roll" fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
+							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled during the page tour's own intercepted step and once the pick is sent. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the original Pickers page tour), unchanged; App Features leaves "Re-Roll" fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
 
 
 

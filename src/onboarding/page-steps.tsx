@@ -169,11 +169,11 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
  *
  * 3 of these fields carry the exact same boilerplate What/Why/How (or,
  * for pulSelStr, the exact same text) wherever they appear, so none of
- * the entries below repeat it on their own lines (see the "Repeated-
- * shape object literals" comment exception in CLAUDE.md). `selStr` and
- * `cliSelStr` still get their own bullet explaining what the field is
- * for in general, but keep their own per-entry inline comment too,
- * since each entry's own Why genuinely differs, describing that
+ * the entries below repeat it on their own lines (see the
+ * "Repeated-shape object literals" comment exception in CLAUDE.md).
+ * `selStr` and `cliSelStr` still get their own bullet explaining what the
+ * field is for in general, but keep their own per-entry inline comment
+ * too, since each entry's own Why genuinely differs, describing that
  * entry's own specific target:
  *
  * - `bodEle` (Element): Body Element is this step's own coach card

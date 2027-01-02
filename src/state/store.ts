@@ -1125,14 +1125,14 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * wipAppFun = Wipe App Function
 		 *
 		 * @summary
-		 * Wipes persisted storage, then hard-reloads rather than setState-
-		 * ing a clean state in place and stopping there: a plain in-memory
-		 * reset left stale module-level singletons behind (state/tour-bus.ts's
-		 * bus, etc.), which is what made onboarding misbehave after "Reset
-		 * all data". wipDatFun() is async (an IDB clear); awaiting it before
-		 * reloading matters here specifically, unlike a fire-and-forget
-		 * call, since a reload can tear down the page mid-transaction,
-		 * something setState() never could guard against.
+		 * Wipes persisted storage, then hard-reloads rather than
+		 * setState-ing a clean state in place and stopping there: a plain
+		 * in-memory reset left stale module-level singletons behind
+		 * (state/tour-bus.ts's bus, etc.), which is what made onboarding
+		 * misbehave after "Reset all data". wipDatFun() is async (an IDB
+		 * clear); awaiting it before reloading matters here specifically,
+		 * unlike a fire-and-forget call, since a reload can tear down the page
+		 * mid-transaction, something setState() never could guard against.
 		 *
 		 * latStaRef.current is updated (not just setAppStaObj) before
 		 * replacing the page, even though nothing will ever render it:
@@ -1217,8 +1217,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @summary
 		 * Renames a custom theme slot without touching its own colors or
-		 * activating it (renaming while just browsing shouldn't force-
-		 * switch the live theme). Mirrors setCusFun's color auto-derive:
+		 * activating it (renaming while just browsing shouldn't
+		 * force-switch the live theme). Mirrors setCusFun's color auto-derive:
 		 * renaming one slot also renames its own counterpart, unless the
 		 * counterpart's own name has since been edited directly (tracked
 		 * separately from the color derived flag, since a user might
@@ -1343,8 +1343,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * dark custom slot, and immediately makes it the active theme.
 		 * Also auto-generates/updates the other mode's own custom slot as
 		 * an inverted counterpart (same hue, flipped lightness), so
-		 * creating one custom palette gives you both for free. That auto-
-		 * fill stops the moment the user edits the counterpart directly
+		 * creating one custom palette gives you both for free. That
+		 * auto-fill stops the moment the user edits the counterpart directly
 		 * (its own derived flag flips to false), so a real manual edit is
 		 * never clobbered.
 		 *

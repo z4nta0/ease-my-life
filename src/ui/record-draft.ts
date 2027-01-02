@@ -395,7 +395,7 @@ function useTasDraFun ( tarActObj : Pick< ActStoTyp, 'renTasFun' | 'updTasFun' >
 
 // #region Exports
 
-export { draMatFun, useIteDraFun, useTasDraFun }; // What: Named Exports. Why: An item editor and a reminder editor can each edit through a draft like this. How: This exports both hooks by name.
+export { draMatFun, useIteDraFun, useTasDraFun }; // What: Named Exports. Why: An item editor and a reminder editor can each edit through a draft like this. How: This exports the draft matcher and both hooks by name.
 
 // #endregion Exports
 

@@ -35,8 +35,8 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
  * Three item kinds exist. 'sample' is one of the Welcome Tour's sample
  * pickers/reminders, listed programmatically from ONB_SPI_ARR and ONB_STI_ARR,
- * so a new sample card needs no changes here. 'pageTour' is an "Explore the
- * {page}" tour, not tied to any sample picker/reminder: no data to
+ * so a new sample card needs no changes here. 'pageTour' is a tour of one
+ * page, not tied to any sample picker/reminder: no data to
  * finish/skip/cancel, just the same checklist bookkeeping. These render in
  * their own Page Tours section on Today (see tab-today.tsx). 'generate' is
  * the single closing card, whose fixed ID is ONB_GII_STR below. The kinds are
@@ -87,7 +87,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
 */
 
-const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is the ordered manifest of every "Explore the page" tour. How: This is mapped into CHE_IDE_ARR below.
+const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is the ordered manifest of every page tour. How: This is mapped into CHE_IDE_ARR below.
 
 
 	{ ideStr : 'explore_today',    labStr : TAB_LAB_OBJ.today,    pagStr : 'today',    timStr : '1 min'   }, // What: Today Page Tour Row. Why: This is the Today page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.

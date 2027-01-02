@@ -777,9 +777,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * doesn't inherit it" behavior the design called for. Content lives
 	 * in help/today-catalog.tsx's TOD_HEL_ARR rather than inline here,
 	 * same as every other tab; Today needs no disposable sample data
-	 * seeded for it, since every target it points at either is always-
-	 * present UI chrome or gracefully renders no badge if the user has no
-	 * entries yet, unlike Pickers/Data/Stats.
+	 * seeded for it, since every target it points at either is
+	 * always-present UI chrome or gracefully renders no badge if the user has
+	 * no entries yet, unlike Pickers/Data/Stats.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1007,8 +1007,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * @summary
 	 * App Features (see onboarding/app-features.tsx) is a separate,
 	 * later-stage set of tutorials shown only after the user has
-	 * generated their first real todo list; once resolved (Play-to-
-	 * finish, X to cancel, same as any other tutorial card) it never
+	 * generated their first real todo list; once resolved
+	 * (Play-to-finish, X to cancel, same as any other tutorial card) it never
 	 * comes back on its own, and the whole section stops rendering once
 	 * every one of them is resolved (in the first-time pass, at the next
 	 * generation after that, per shoFeaBoo below). Mutually exclusive with
@@ -1144,13 +1144,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * the ring and the "Reminders" rail pill (which reuses these) would
 	 * silently stop matching what's actually rendered on screen. During
 	 * that replay continuation, though, a resolved card is no longer
-	 * rendered at all (see groEntFun's own comment), so unlike the first-
-	 * time phase, resolved ones must drop out of these counts entirely
-	 * rather than counting toward "done" the way an unresolved-but-
-	 * checked first-time card does. Collision filtering only ever applies
-	 * once cheDonBoo; during the first-time phase it must stay a no-op,
-	 * or completing a picker/task tutorial (which deliberately creates a
-	 * same-named real picker/task, see store.ts's addPicFun/addTasFun)
+	 * rendered at all (see groEntFun's own comment), so unlike the
+	 * first-time phase, resolved ones must drop out of these counts entirely
+	 * rather than counting toward "done" the way an
+	 * unresolved-but-checked first-time card does. Collision filtering only
+	 * ever applies once cheDonBoo; during the first-time phase it must stay a
+	 * no-op, or completing a picker/task tutorial (which deliberately creates
+	 * a same-named real picker/task, see store.ts's addPicFun/addTasFun)
 	 * would immediately "collide" with its own result and undercount the
 	 * very card it just finished.
 	 *
@@ -3372,7 +3372,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			return sloMapObj;
+			return sloMapObj; // What: Slot Map Object Return. Why: The caller reads each slot's record by its picker ID. How: This returns the filled sloMapObj.
 
 
 		};
@@ -3531,8 +3531,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 * @summary
 		 * Completed one-time reminders are purged by
 		 * actStoObj.setEntFun below; playing their exit animation
-		 * first, rather than letting them vanish instantly, uses the pre-
-		 * generate anchor (this genLisFun call hasn't bumped generatedAt
+		 * first, rather than letting them vanish instantly, uses the
+		 * pre-generate anchor (this genLisFun call hasn't bumped generatedAt
 		 * yet), matching what's actually on screen right now. Reminders
 		 * whose day arrived while the generator was overdue weren't shown
 		 * a moment ago under the old anchor, and are about to become
@@ -4107,8 +4107,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * tab-today.tsx = Closing Generate Card
 	 *
 	 * @summary
-	 * The closing "Generate your real list" card, see onboarding-
-	 * checklist.ts. Actionable once every other checklist item is
+	 * The closing "Generate your real list" card, see
+	 * onboarding-checklist.ts. Actionable once every other checklist item is
 	 * resolved and at least one picker was actually finished
 	 * (onbReaBoo), so there's always something real for the generator to
 	 * draw from.
@@ -4165,8 +4165,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * tab-today.tsx = Generate Card Auto-Scroll
 	 *
 	 * @summary
-	 * Once every other checklist item is resolved, brings the now-
-	 * pulsing Generate card into view on its own, since it's likely below
+	 * Once every other checklist item is resolved, brings the
+	 * now-pulsing Generate card into view on its own, since it's likely below
 	 * the fold by the time the last tutorial finishes (every other card
 	 * is still above it in the list). Same offset-scroll approach as
 	 * jumGroFun above (--sti-top-hei, which already accounts for the

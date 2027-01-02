@@ -62,8 +62,8 @@ type PscProTyp = { canIteArr : Pick< IteRcdTyp, 'id' | 'name' >[], forMotBoo? : 
  * before this component ever mounts. Reused as-is by the Settings tab's
  * own animation-style preview (see tabs/settings/previews.tsx's
  * PicAniCom), which is why `forMotBoo` exists: an explicit "Preview"
- * press there should still show the animation even under a reduced-
- * motion preference.
+ * press there should still show the animation even under a
+ * reduced-motion preference.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

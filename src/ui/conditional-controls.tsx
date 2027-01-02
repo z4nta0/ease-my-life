@@ -95,8 +95,8 @@ const RAN_NOT_STR = 'Truly Random conditionals have no options and function like
  * @summary
  * Builds the default draft for a brand-new conditional, named
  * "{Picker} Conditional N" where N increments past any existing
- * conditional already sharing that base name (compared case-
- * insensitively), so a picker can accumulate several conditionals
+ * conditional already sharing that base name (compared
+ * case-insensitively), so a picker can accumulate several conditionals
  * without a name collision.
  *
  * @author z4nta0 <https://github.com/z4nta0>

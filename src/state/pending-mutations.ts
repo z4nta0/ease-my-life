@@ -909,7 +909,7 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 
 
 
-	return entChaBoo ? nexEntArr : todEntArr; // What: Conditional Array Return. Why: The caller relies on reference equality to know nothing changed. How: This returns nexEntArr only when entChaBoo is true.
+	return entChaBoo ? nexEntArr : todEntArr; // What: Conditional Entry Array Return. Why: The caller relies on reference equality to know nothing changed. How: This returns nexEntArr only when entChaBoo is true.
 
 
 }
@@ -1003,7 +1003,7 @@ function spuDroFun ( todEntArr : TodEntTyp[], iteIdeArr : string[] ) : TodEntTyp
 
 
 
-	return entChaBoo ? nexEntArr : todEntArr; // What: Conditional Array Return. Why: The caller relies on reference equality to know nothing changed. How: This returns nexEntArr only when entChaBoo is true, else the original todEntArr.
+	return entChaBoo ? nexEntArr : todEntArr; // What: Conditional Entry Array Return. Why: The caller relies on reference equality to know nothing changed. How: This returns nexEntArr only when entChaBoo is true, else the original todEntArr.
 
 
 }

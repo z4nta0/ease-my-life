@@ -804,7 +804,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	*/
 
-	const focNexFun = ( conIdeStr : string ) => { // What: Focus Next Function. Why: See the doc comment just above. How: This looks up the sorted rows around conIdeStr and asks for focus on the next one's closed-row button, with fallbacks.
+	const focNexFun = ( conIdeStr : string ) => { // What: Focus Next Function. Why: A conditional leaving the list should hand focus to its neighbor rather than drop it. How: This looks up the sorted rows around conIdeStr and asks for focus on the next one's closed-row button, with fallbacks.
 
 
 

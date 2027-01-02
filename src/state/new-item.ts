@@ -182,7 +182,7 @@ function modDefFun ( newModStr : string, thrValNum : number ) : Partial< IteRcdT
 
 // #region Exports
 
-export { buiIteFun, modDefFun, NEW_ITE_STR }; // What: Named Exports. Why: Item building, the default item name, and the type-change reset are exported together. How: This exports buiIteFun and modDefFun by name.
+export { buiIteFun, modDefFun, NEW_ITE_STR }; // What: Named Exports. Why: Item building, the default item name, and the type-change reset are exported together. How: This exports the three by name.
 
 // #endregion Exports
 

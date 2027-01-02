@@ -564,7 +564,7 @@ function carFulFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 
 // #region Exports
 
-const CON_NAM_OBJ = { // What: Conditionals Namespace Object. Why: This is the single public entry point other files import. How: This maps each internal function another file uses, plus DEF_ODD_NUM, onto an external property name matching it exactly.
+const CON_NAM_OBJ = { // What: Conditionals Namespace Object. Why: This is the single public entry point other files import. How: This maps each internal function another file uses, plus the defaults other files read, onto an external property name matching it exactly.
 
 
 	advValFun   : advValFun,   // What: Advance Value Function. Why: Callers advance a conditional's value on a dependent picker's first completion of the day by this exact name. How: This exports advValFun under its own matching name.

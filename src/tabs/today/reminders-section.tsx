@@ -380,7 +380,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 
 						aria-label='Reminder name'
 
-						onChange={ ( chaEveObj ) => onRenTasFun!( chaEveObj.target.value ) } // What: On Change. Why: Typing in the name field renames the reminder as it goes. How: This hands the new value to onRenTasFun. // What: Non-Null Note. Why: A due-reminder card is rendered with onRenTasFun set. How: The ! tells TypeScript the callback is set here.
+						onChange={ ( chaEveObj ) => onRenTasFun!( chaEveObj.target.value ) } // What: On Change. Why: Typing in the name field edits the open reminder's draft. How: This hands the new value to onRenTasFun. // What: Non-Null Note. Why: A due-reminder card is rendered with onRenTasFun set. How: The ! tells TypeScript the callback is set here.
 						onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: On Click. Why: Clicking into the name input must not also toggle the row done. How: This stops the click from bubbling to the card.
 					/> // What: Reminder Name Input Element. Why: While isaOpeBoo, the plain name div below is replaced with a live-editable input. How: This writes every change into the editor's draft through onRenTasFun, trimmed on "Save", and keeps focus on Enter. Its data-element-name-hook is read by help mode, the card click handlers, and the test suites.
 

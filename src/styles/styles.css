@@ -479,10 +479,8 @@ html { /* What: Root Font Size. Why: One rem should equal the 11px base font siz
  * html, body = Page Root
  *
  * @summary
- * overflow-x is hidden so the background flourish's outermost glyphs
- * (ui/bg-flourish.tsx) can be pushed half past the edge of the gutter and get
- * clipped flush at the viewport edge, rather than causing a horizontal
- * scrollbar.
+ * overflow-x is hidden so nothing pushed past the viewport's edge causes a
+ * horizontal scrollbar.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

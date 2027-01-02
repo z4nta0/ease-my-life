@@ -16,7 +16,7 @@ import { FeaTouCom    } from './onboarding/app-features.tsx';    // What: Featur
 import { IcoSvgCom    } from './ui/icon.tsx';                    // What: Icon SVG Component. Why: Every tab button needs a recognizable glyph alongside its label. How: This is rendered inside TabBarCom with the name from each tab's own icoStr.
 import { modCliFun    } from './utils/click.ts';                 // What: Modified Click Function. Why: The skip link leaves a modified click to the browser. How: This is checked first in the skip link's click handler.
 import { PAG_TOU_STR  } from './state/tour-bus.ts';              // What: Page Tour String. Why: A page tour ID opens with this prefix. How: This is joined or matched against a tour ID.
-import { PagTouCom    } from './onboarding/page-tours.tsx';      // What: Page Tour Component. Why: This drives the currently-running "Explore the page" mini-tour. How: This is rendered while actPagStr holds a page ID.
+import { PagTouCom    } from './onboarding/page-tours.tsx';      // What: Page Tour Component. Why: This drives the currently-running page mini-tour. How: This is rendered while actPagStr holds a page ID.
 import { PIC_TOU_STR  } from './state/tour-bus.ts';              // What: Picker Tour String. Why: A picker mini-tour ID opens with this prefix. How: This is joined or matched against a tour ID.
 import { PicTouCom    } from './onboarding/picker-tours.tsx';    // What: Picker Tour Component. Why: This drives the currently-running sample-picker mini-tour. How: This is rendered while actPicStr holds a picker ID.
 import { redMotFun    } from './utils/motion.ts';                // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the ghost/enter animation. How: This is checked inside the animation effect to bail out early when it reports true.
@@ -507,7 +507,7 @@ function AppRooCom () : React.JSX.Element {
 	// #region Tour Resume State
 
 	const [ actPicStr, setActPicStr ] = React.useState( () => resTouFun( staAppObj, PIC_TOU_STR ) ); // What: Active Picker String And Setter. Why: This tracks which sample picker's mini-tour is running, kept here (not in TabTodCom) since Step 1 navigates away to the Pickers tab and would unmount TabTodCom. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
-	const [ actPagStr, setActPagStr ] = React.useState( () => resTouFun( staAppObj, PAG_TOU_STR ) ); // What: Active Page String And Setter. Why: This tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
+	const [ actPagStr, setActPagStr ] = React.useState( () => resTouFun( staAppObj, PAG_TOU_STR ) ); // What: Active Page String And Setter. Why: This tracks which page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 	const [ actFeaStr, setActFeaStr ] = React.useState( () => resTouFun( staAppObj, FEA_TOU_STR ) ); // What: Active Feature String And Setter. Why: This tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 	// #endregion Tour Resume State
@@ -615,7 +615,7 @@ function AppRooCom () : React.JSX.Element {
 
 	// #region Tab Selection
 
-	const actIdeRef = React.useRef( actIdeStr ); // What: Active Identifier Reference. Why: selTabFun is created once, so it needs the shown tab's current ID to tell a real switch from a press on the same tab. How: This starts at the first tab and is written by selTabFun.
+	const actIdeRef = React.useRef( actIdeStr ); // What: Active Identifier Reference. Why: selTabFun is created once, so it needs the shown tab's current ID to tell a real switch from a press on the same tab. How: This starts at actIdeStr and is written by selTabFun.
 
 
 	const selTabFun = React.useCallback( ( tabIdeStr : string ) => { // What: Select Tab Function. Why: Switching tabs should always land at the top of the new tab, not keep the previous tab's scroll position. How: This sets the active tab, closes the rail, moves focus to the rail's handle from a tab bar where it's drawn or to the main area from inside the leaving tab, and resets the shared main scroller's scrollTop to 0.
@@ -1044,7 +1044,7 @@ function AppRooCom () : React.JSX.Element {
 					staAppObj={ staAppObj }
 
 					onCloTouFun={ () => setActPagStr( null ) }
-				/> // What: Page Tour Component. Why: This drives the currently-running "Explore the page" tour. How: This is passed the specific page's ID, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actPagStr.
+				/> // What: Page Tour Component. Why: This drives the currently-running page tour. How: This is passed the specific page's ID, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actPagStr.
 
 
 			) }

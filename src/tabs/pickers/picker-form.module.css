@@ -9,9 +9,9 @@
  * header and step bar, then each step's fields, such as the Details step's
  * pick mode radio, each step ending in its own footer. The add-item and
  * edit-item cards in the Items step's slot below its pool are styled by the
- * item card's own module. Its choices key off presence-only data-*-active
- * attributes, while its other states key off the scroll fade attributes or the
- * ARIA attributes their elements carry, such as a switch's aria-checked. The
+ * item card's own module. Its choices and other states key
+ * off presence-only data attributes or the ARIA attributes their elements
+ * carry, such as a switch's aria-checked. The
  * pool row and confirm animations are this file's own module classes.
  *
  * @author z4nta0 <https://github.com/z4nta0>

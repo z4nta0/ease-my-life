@@ -73,7 +73,7 @@ const uniLabFun = ( attNamStr : string ) : string => document.querySelector( `[d
 
 // #region Constants
 
-const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help items are the same on every tab that shows it apart from the footer's selector and Today's name field. How: Each key is an item's identifier, holding the item for a catalog to spread, with the selector most tabs share.
+const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help items are the same on every tab that shows it apart from a few fields, such as Today's name field. How: Each key is an item's identifier, holding the item for a catalog to spread, with the selector most tabs share.
 
 
 	itemActive : { // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.

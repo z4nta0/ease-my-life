@@ -39,7 +39,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * page-tours.tsx = Page Tours
  *
  * @summary
- * Content for the page tours ("Explore the {page}", for
+ * Content for the page tours (for
  * Today/Pickers/Stats/Data/Settings), launched from each page's own Today
  * launcher card (see onboarding-checklist.ts's ONB_EPT_ARR and
  * tabs/today/page-tour-card.tsx). PagTouCom opens a page's intro modal (its

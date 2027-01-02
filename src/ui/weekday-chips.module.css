@@ -30,7 +30,7 @@
 }
 
 .dowChiBut,
-.dowChiSpa { /* What: Day-Of-Week Chip Button And Span. Why: Each day is a small round chip showing its initial, a toggle button or, for a locked day, an info tip span. How: This draws a fixed-size bordered circle with the letter centered in muted text, fading its colors as it toggles, and eases its press and focus ring. */
+.dowChiSpa { /* What: Day-Of-Week Chip Button And Span. Why: Each day is a small round chip showing its initial, a toggle button or, for a locked day, an info tip span. How: This draws a fixed-size bordered circle with the letter centered in muted text, fading its colors as it toggles, and eases its focus ring and, on the button, its press. */
 
 
 	align-items     : center;

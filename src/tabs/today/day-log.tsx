@@ -1697,7 +1697,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 									className={ cssModObj.affIcoSvg }
 
 									icoKeyStr='braEle'
-								/>{ /* What: Icon Set Component. Why: This strip needs a small branch glyph marking it as a "this affects these" note. How: This renders IcoSetCom's own `branch` shape. */ }
+								/>{ /* What: Icon Set Component. Why: This strip needs a small branch glyph marking it as a "this affects these" note. How: This renders IcoSetCom's own `braEle` shape. */ }
 
 
 
@@ -1878,7 +1878,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 			>{ /* What: Block Header Button Element. Why: The whole header is the actual expand/collapse control. How: This flips bloOpeBoo on click and reflects it via aria-expanded. */ }
 
 
-				<span className={ cssModObj.bloChvSpa }>{ /* What: Block Chevron Span Element. Why: A chevron glyph signals this header is expandable. How: This renders IcoSetCom's own `chevron` shape, rotated via CSS from its header's own aria-expanded. */ }
+				<span className={ cssModObj.bloChvSpa }>{ /* What: Block Chevron Span Element. Why: A chevron glyph signals this header is expandable. How: This renders IcoSetCom's own `chvEle` shape, rotated via CSS from its header's own aria-expanded. */ }
 
 
 					<IcoSetCom
@@ -2287,7 +2287,7 @@ function LogChiCom ( { onTogLogFun, open } : LccProTyp ) : React.JSX.Element {
 				className={ cssModObj.chiIcoSvg }
 
 				icoKeyStr='logEle'
-			/>{ /* What: Icon Set Component. Why: The chip needs a small recognizable log glyph next to its own label. How: This renders IcoSetCom's own `log` shape. */ }
+			/>{ /* What: Icon Set Component. Why: The chip needs a small recognizable log glyph next to its own label. How: This renders IcoSetCom's own `logEle` shape. */ }
 
 
 
@@ -2315,8 +2315,9 @@ type RlcProTyp = { onCloLogFun : () => void, staAppObj : StaAppTyp }; // What: R
  *
  * @summary
  * The Reminders section's own log panel, listing every non-hidden
- * task/reminder with its own current status ("Done"/"Due today"/"Skipped"/
- * not yet due) and, for a not-yet-due one, a short relative due label.
+ * task/reminder with its own current status ("Done", "Due today",
+ * "Skipped", or not yet due) and, for a not-yet-due one, a short relative
+ * due label.
  * Pinned to the last generation's own anchor date (parDatFun),
  * not live "now", so its statuses match that snapshot.
  *

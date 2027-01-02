@@ -473,10 +473,10 @@ type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : stri
  *                            tutorial/day-off/charging row) this card renders.
  * @param props.isaEdiBoo   - Is-An Editing Boolean: Whether this row's own
  *                            inline editor is open.
- * @param props.isaRmvBoo   - Is-A Removing Boolean: Whether this row is mid-
- *                            removal animation.
- * @param props.isaRolBoo   - Is-A Rolling Boolean: Whether this row is mid-
- *                            reroll animation.
+ * @param props.isaRmvBoo   - Is-A Removing Boolean: Whether this row is
+ *                            mid-removal animation.
+ * @param props.isaRolBoo   - Is-A Rolling Boolean: Whether this row is
+ *                            mid-reroll animation.
  * @param props.jusCheStr   - Just Checked String: {@link jusCheStr}
  * @param props.onGriDowFun - On Grip Down Function: Starts a within-group drag
  *                            from this row's own grip handle.

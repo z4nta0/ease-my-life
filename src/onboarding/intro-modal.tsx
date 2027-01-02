@@ -149,7 +149,7 @@ function IntModCom ( { begLabStr = 'Get started', butOnlBoo = false, focMaiBoo =
 
 		() => opeCurEle?.isConnected ? opeCurEle : null,                                          // What: Opener Lookup. Why: The control that opened the card is the first choice. How: This returns it while it's still in the page.
 		() => artCurEle?.querySelector< HTMLElement >( 'button[aria-label^="Undo "]' ) ?? null,   // What: Undo Check Lookup. Why: A cancelled card may mount an undo check in place of its start control. How: This finds a button named "Undo ..." in the card.
-		maiTarFun
+		maiTarFun // What: Main Target Function. Why: It's the last fallback, the open tab's main area. How: This is tried after the others.
 
 
 	);

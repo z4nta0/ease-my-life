@@ -53,6 +53,8 @@ type CicProTyp = { chvSvgBoo? : boolean, chvTurBoo? : boolean, claModObj : Recor
  *
  * @param props.chvSvgBoo - Chevron SVG Boolean: Whether the icon takes the
  *                          caller's chvDisSvg class, false by default.
+ * @param props.chvTurBoo - Chevron Turn Boolean: Whether the chevron turns
+ *                          into place as it mounts, false by default.
  * @param props.claModObj - Class Module Object: The caller's own module
  *                          classes.
  * @param props.isaOpeBoo - Is-An Open Boolean: Whether the span reads as open
