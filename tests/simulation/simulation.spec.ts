@@ -279,6 +279,9 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 
 
+	const visTasArr = genStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, genStaObj, dayIsoStr ) ); // What: Visible Task Array. Why: The trace records the due reminders and Today is checked against them. How: This filters the reminders by the visibility rules.
+
+
 	traDayArr.push({ // What: Trace Push. Why: Two runs are compared day by day. How: This records the day's entries, conditionals, and reminders.
 
 
@@ -286,7 +289,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 		conMapObj : Object.fromEntries( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, [ curConObj.triggered, curConObj.value ] ] ) ),                                // What: Conditional Map Object. Why: Each conditional's state is compared. How: This maps each ID to its triggered flag and value.
 		entKeyArr : genStaObj.today.entries.map( ( curEntObj ) => `${ curEntObj.kind || 'pick' }:${ curEntObj.pickerId || curEntObj.conditionalId }:${ curEntObj.itemId || '' }` ), // What: Entry Key Array. Why: Each entry is compared by what it is. How: This builds a key from its kind, source, and item.
-		remIdeArr : genStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, genStaObj, dayIsoStr ) ).map( ( curTasObj ) => curTasObj.id )                                    // What: Reminder Identifier Array. Why: The shown reminders are compared. How: This lists the visible reminders' IDs.
+		remIdeArr : visTasArr.map( ( curTasObj ) => curTasObj.id ) // What: Reminder Identifier Array. Why: The shown reminders are compared. How: This lists the visible reminders' IDs.
 
 
 	});
@@ -297,7 +300,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 	// #region Reminder Visibility Check
 
-	const expRemArr = genStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, genStaObj, dayIsoStr ) ).map( ( curTasObj ) => curTasObj.name ).sort();                                                               // What: Expected Reminder Array. Why: Today must show exactly the due reminders. How: This predicts their names.
+	const expRemArr = visTasArr.map( ( curTasObj ) => curTasObj.name ).sort();                                                                                                                                             // What: Expected Reminder Array. Why: Today must show exactly the due reminders. How: This predicts their names.
 	const shoRemArr = ( await curPagObj.locator( `${ REM_CAR_STR } ${ CHE_BUT_STR }` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) ) ) ).map( namLabFun ).sort(); // What: Shown Reminder Array. Why: The comparison reads what Today shows. How: This reads every reminder card's name.
 
 
