@@ -5136,7 +5136,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-								const curDonNum = groDonFun( curGroObj.entArr ); // What: Current Done Number. Why: The section's own header needs this same live done count. How: This counts curGroObj's own done rows with groDonFun.
+								const curDonNum = groDonFun( curGroObj.entArr );                // What: Current Done Number. Why: The section's own header needs this same live done count. How: This counts curGroObj's own done rows with groDonFun.
+								const logOpeBoo = opeLogStr === curGroObj.namStr && !ediModBoo; // What: Log Open Boolean. Why: Only the group whose Day Log is open shows it, and never in Edit Mode. How: This is true when opeLogStr names this group and ediModBoo is false.
 
 
 
@@ -5157,7 +5158,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											donCouNum={ curDonNum }
 											ediModBoo={ ediModBoo }
 											groNamStr={ curGroObj.namStr }
-											logOpeBoo={ opeLogStr === curGroObj.namStr && !ediModBoo } // What: Log Open Boolean. Why: Only the group whose Day Log is open shows it, and never in Edit Mode. How: This is true when opeLogStr names this group and ediModBoo is false.
+											logOpeBoo={ logOpeBoo }
 											merPenObj={ merProObj && merProObj.oldStr === curGroObj.namStr ? merProObj : null } // What: Merge Pending Object. Why: Only the group being renamed into an existing one shows the merge prompt. How: This passes merProObj when its old name is this group's name, otherwise null.
 											totCouNum={ curGroObj.entArr.length }
 
@@ -5192,7 +5193,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 										<ColDisCom
-											open={ opeLogStr === curGroObj.namStr && !ediModBoo }
+											open={ logOpeBoo }
 											trgEleFun={ () => secEleRef.current[ curGroObj.namStr ]?.querySelector< HTMLElement >( '[data-element-name-hook~="logChiBut"]' ) ?? null } // What: Trigger Element Function. Why: "Close log" goes with the panel, so focus must land on the chip that opened it. How: This looks up the group's own log chip.
 										>{ /* What: Collapse Disclosure Component. Why: This group's own Day Log panel should only mount while it is actually open, outside Edit Mode. How: This wraps GroLogCom below, and hands focus to the group's log chip when it closes with focus inside. */ }
 
