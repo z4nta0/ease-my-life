@@ -28,7 +28,7 @@ import cssModObj from './fade-label.module.css'; // What: CSS Module Object. Why
 
 // #region Components
 
-type LfcProTyp = { labTexStr : string }; // What: Fade-Label-Component Props Type. Why: The label needs only its words. How: This types FadLabCom's props.
+type FdcProTyp = { labTexStr : string }; // What: Fade-Label-Component Props Type. Why: The label needs only its words. How: This types FadLabCom's props.
 
 // #region FadLabCom
 
@@ -52,7 +52,7 @@ type LfcProTyp = { labTexStr : string }; // What: Fade-Label-Component Props Typ
  *
 */
 
-function FadLabCom ( { labTexStr } : LfcProTyp ) : React.JSX.Element {
+function FadLabCom ( { labTexStr } : FdcProTyp ) : React.JSX.Element {
 
 
 	return (
