@@ -225,52 +225,6 @@ async function linReqFun ( curPagObj : Page, emaAdrStr : string ) : Promise< str
 
 
 
-// #region linNeeFun
-
-/**
- * linNeeFun = Link Needs Address Function
- *
- * @summary
- * Reaches the state where a sign-in link was opened on a device that doesn't
- * remember the address it was sent to: it requests a link, forgets the
- * remembered address, opens the link, and waits for the finish form that asks
- * for the address.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The device's page.
- * @param emaAdrStr - Email Address String: The account's address.
- *
- * @returns A promise that settles once the finish form shows, with no value.
- *
- * @example
- * ```ts
- * await linNeeFun(curPagObj, 'sync@example.com') // => Promise<void>
- * ```
- *
-*/
-
-async function linNeeFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
-
-
-	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The link is opened once the address is forgotten. How: This requests the link and reads it back.
-
-
-	await curPagObj.evaluate( () => localStorage.removeItem( 'easemylife.signinemail' ) ); // What: Address Forget Call. Why: A device that never asked for the link has no remembered address. How: This removes the key the request stored.
-
-	await curPagObj.goto( linAdrStr ); // What: Link Open Call. Why: Opening the link with no remembered address leaves it waiting for one. How: This opens the app's address with the link's code.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The finish form shows in the Account section on the Settings tab. How: This switches to it.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="accFinFor"]' ) ).toBeVisible(); // What: Finish Form Wait. Why: The state is ready once the form asking for the address shows. How: This waits for it.
-
-
-}
-
-// #endregion linNeeFun
-
-
-
 // #region opeAppFun
 
 /**
@@ -345,6 +299,88 @@ async function linSenFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 }
 
 // #endregion linSenFun
+
+
+
+// #region opeLinFun
+
+/**
+ * opeLinFun = Open Link Function
+ *
+ * @summary
+ * Opens an emailed sign-in link, then switches back to the Settings tab, where
+ * the Account section shows.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param linAdrStr - Link Address String: The sign-in link's address.
+ *
+ * @returns A promise that settles once the Settings tab is current, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await opeLinFun(curPagObj, linAdrStr) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeLinFun ( curPagObj : Page, linAdrStr : string ) : Promise< void > {
+
+
+	await curPagObj.goto( linAdrStr ); // What: Link Open Call. Why: Opening the link is what starts finishing the sign-in. How: This opens the app's address with the link's code.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The account shows on the Settings tab. How: This switches to it.
+
+
+}
+
+// #endregion opeLinFun
+
+
+
+// #region linNeeFun
+
+/**
+ * linNeeFun = Link Needs Address Function
+ *
+ * @summary
+ * Reaches the state where a sign-in link was opened on a device that doesn't
+ * remember the address it was sent to: it requests a link, forgets the
+ * remembered address, opens the link, and waits for the finish form that asks
+ * for the address.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The account's address.
+ *
+ * @returns A promise that settles once the finish form shows, with no value.
+ *
+ * @example
+ * ```ts
+ * await linNeeFun(curPagObj, 'sync@example.com') // => Promise<void>
+ * ```
+ *
+*/
+
+async function linNeeFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
+
+
+	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: The link is opened once the address is forgotten. How: This requests the link and reads it back.
+
+
+	await curPagObj.evaluate( () => localStorage.removeItem( 'easemylife.signinemail' ) ); // What: Address Forget Call. Why: A device that never asked for the link has no remembered address. How: This removes the key the request stored.
+
+	await opeLinFun( curPagObj, linAdrStr ); // What: Link Open Call. Why: Opening the link with no remembered address leaves it waiting for one, shown on the Settings tab. How: This opens the link and switches back to Settings.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accFinFor"]' ) ).toBeVisible(); // What: Finish Form Wait. Why: The state is ready once the form asking for the address shows. How: This waits for it.
+
+
+}
+
+// #endregion linNeeFun
 
 
 
@@ -459,9 +495,7 @@ async function sigLinFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 	const linAdrStr = await linReqFun( curPagObj, emaAdrStr ); // What: Link Address String. Why: Opening the emailed link is what finishes signing in. How: This requests the link and reads it back.
 
 
-	await curPagObj.goto( linAdrStr ); // What: Link Open Call. Why: Opening the emailed link is what finishes signing in. How: This opens the app's address with the link's code.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The account shows on the Settings tab. How: This switches back to it.
+	await opeLinFun( curPagObj, linAdrStr ); // What: Link Open Call. Why: Opening the emailed link is what finishes signing in, and the account shows on the Settings tab. How: This opens the link and switches back to Settings.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toBeVisible( { timeout : 30000 } ); // What: Signed-In Assertion. Why: The link must have signed the device in. How: This waits for the sign-out button. // What: Sign-In Timeout. Why: WebKit's emulator sign-in sometimes takes longer than the 10 seconds an assertion waits by default (3 to 5 of 15 runs failed). How: This waits up to 30 seconds.
 
@@ -578,6 +612,45 @@ const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.lo
 
 
 
+// #region sigSynFun
+
+/**
+ * sigSynFun = Sign-In Sync Function
+ *
+ * @summary
+ * Signs the device in through the emailed link and waits for the sync to
+ * finish. It expects a paid account and the Settings tab's Account section
+ * within reach.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The account's address.
+ *
+ * @returns A promise that settles once the status reads "Synced", with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await sigSynFun(curPagObj, 'sync@example.com') // => Promise<void>
+ * ```
+ *
+*/
+
+async function sigSynFun ( curPagObj : Page, emaAdrStr : string ) : Promise< void > {
+
+
+	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: Only a signed-in device syncs. How: This signs it in through the emailed link.
+
+	await synWaiFun( curPagObj ); // What: Sync Wait Call. Why: Later steps read what the sync did. How: This waits for the sync to finish.
+
+
+}
+
+// #endregion sigSynFun
+
+
+
 // #region bacUplFun
 
 /**
@@ -609,9 +682,7 @@ async function bacUplFun ( curPagObj : Page, emaAdrStr : string, staAppObj : Sta
 
 	await opeWriFun( curPagObj, staAppObj ); // What: State Open Call. Why: The device holds data to upload, and the app boots on it. How: This writes the state into its storage and opens the app.
 
-	await sigLinFun( curPagObj, emaAdrStr ); // What: Sign-In Call. Why: Only a signed-in device syncs. How: This signs it in through the emailed link.
-
-	await synWaiFun( curPagObj ); // What: Upload Wait. Why: The device's copy has to reach the cloud before the flow goes on. How: This waits for the sync to finish.
+	await sigSynFun( curPagObj, emaAdrStr ); // What: Sign-In Sync Call. Why: The device's copy has to reach the cloud before the flow goes on. How: This signs in and waits for the sync.
 
 
 }
@@ -695,9 +766,7 @@ async function swiPaiFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 
 	await creAccFun( emaAdrStr ); // What: Paid Account Call. Why: The paid screens show sync. How: This creates the account with the claim.
 
-	await sigLinFun( curPagObj, emaAdrStr ); // What: Paid Sign-In Call. Why: The screen is signed in. How: This signs in the paid account.
-
-	await synWaiFun( curPagObj ); // What: Sync Wait Call. Why: The paid screen is read once synced. How: This waits for it.
+	await sigSynFun( curPagObj, emaAdrStr ); // What: Sign-In Sync Call. Why: The paid screen is read once signed in and synced. How: This signs in and waits for the sync.
 
 
 }
@@ -793,7 +862,7 @@ async function setChoFun ( curPagObj : Page, emaPrfStr : string ) : Promise< str
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, linSenFun, opeAppFun, opeUnpFun, pasLinFun, resOpeFun, setChoFun, sigLinFun, swiPaiFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, linNeeFun, linReqFun, linSenFun, opeAppFun, opeLinFun, opeUnpFun, pasLinFun, resOpeFun, setChoFun, sigLinFun, swiPaiFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 

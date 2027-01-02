@@ -5,9 +5,11 @@
 
 import { admPosFun   } from '../support/emulator.ts';        // What: Admin Post Function. Why: The revoked-session test deletes its account through the emulator. How: This posts to the admin API.
 import { bacUplFun   } from '../support/account.ts';         // What: Backup Upload Function. Why: Devices holding data sign in and upload. How: This writes the state, opens the app, signs in, and waits for the sync.
+import { CHE_BUT_STR } from '../support/today.ts';           // What: Check Button String. Why: The entry check-off lands on a card's check button. How: This selects it.
 import { claSetFun   } from '../support/account.ts';         // What: Claim Set Function. Why: The purchase test sets the paid claim as the webhook would. How: This sets it.
 import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: A flow that signs in needs its own account in the emulator. How: This creates one.
 import { creUplFun   } from '../support/account.ts';         // What: Create Upload Function. Why: Signed-in flows start on a paid account holding the backup. How: This creates the account and uploads the backup from a device.
+import { donCouFun   } from '../support/today.ts';           // What: Done Count Function. Why: The new-day check-off has to raise the done count. How: This counts done entries.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The emulator's addresses name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: The flows assert what synced. How: This makes the assertions.
 import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Day String. Why: Both devices share a list on the first day of the new-day flow. How: This is that Chicago date.
@@ -19,6 +21,7 @@ import { LIV_LOC_STR } from '../support/app.ts';             // What: Live Locat
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
 import { opeAppFun   } from '../support/account.ts';         // What: Open App Function. Why: A flow that starts on a fresh install opens the app with the welcome tour skipped. How: This opens the app and skips the tour.
+import { opeLinFun   } from '../support/account.ts';         // What: Open Link Function. Why: The announcement test opens the emailed link in the page. How: This opens it and returns to Settings.
 import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { pasLinFun   } from '../support/account.ts';         // What: Paste Link Function. Why: The pasted link signs in the same way in both account specs. How: This fills the paste field and presses Enter.
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first device starts on real data. How: This reads the backup.
@@ -67,7 +70,7 @@ import type { StaAppTyp      } from '../../src/core/data-model.ts'; // What: Sta
 
 const CHE_ROU_STR = '**/.netlify/functions/checkout'; // What: Checkout Route String. Why: Both purchase flows stub the checkout function. How: This is the address pattern they match.
 const DAY_TWO_STR = '2026-10-06';                     // What: Day Two String. Why: The second device opens on the next day with the first day's list. How: This is that Chicago date.
-const ENT_CHE_STR = '[data-element-name-hook~="todCarArt"]:not( [data-element-name-hook~="chrCarArt"], [data-element-name-hook~="daoCarArt"], [data-element-name-hook~="remCarArt"], [data-element-name-hook~="tutCarArt"] ) [data-element-name-hook~="carCheBut"]'; // What: Entry Check String. Why: The check-off has to land on a picked entry, not a reminder, a charging card, a day off, or a tutorial card. How: This finds the check button of a plain Today card.
+const ENT_CHE_STR = `[data-element-name-hook~="todCarArt"]:not( [data-element-name-hook~="chrCarArt"], [data-element-name-hook~="daoCarArt"], [data-element-name-hook~="remCarArt"], [data-element-name-hook~="tutCarArt"] ) ${ CHE_BUT_STR }`; // What: Entry Check String. Why: The check-off has to land on a picked entry, not a reminder, a charging card, a day off, or a tutorial card. How: This finds the check button of a plain Today card.
 const HOL_NAM_STR = 'Synced Holiday';                 // What: Holiday Name String. Why: The second device's change must be found on the first. How: This names the holiday it adds.
 
 // #endregion Constants
@@ -110,6 +113,42 @@ async function cliSynFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion cliSynFun
+
+
+
+// #region cloDevFun
+
+/**
+ * cloDevFun = Close Devices Function
+ *
+ * @summary
+ * Closes both device contexts of a two-device test.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param oneCotObj - One Context Object: The first device's context.
+ * @param twoCotObj - Two Context Object: The second device's context.
+ *
+ * @returns A promise that settles once both contexts are closed, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await cloDevFun(oneCotObj, twoCotObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function cloDevFun ( oneCotObj : BrowserContext, twoCotObj : BrowserContext ) : Promise< void > {
+
+
+	await oneCotObj.close(); // What: First Context Close. Why: The devices end with the test. How: This closes the first.
+	await twoCotObj.close(); // What: Second Context Close. Why: The devices end with the test. How: This closes the second.
+
+
+}
+
+// #endregion cloDevFun
 
 
 
@@ -281,12 +320,7 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 
 
-	// #region Context Closes
-
-	await oneCotObj.close(); // What: First Context Close. Why: The devices end with the test. How: This closes the first.
-	await twoCotObj.close(); // What: Second Context Close. Why: The devices end with the test. How: This closes the second.
-
-	// #endregion Context Closes
+	await cloDevFun( oneCotObj, twoCotObj ); // What: Devices Close Call. Why: The devices end with the test. How: This closes both contexts.
 
 
 } );
@@ -332,13 +366,13 @@ test( "a device opened with yesterday's list takes the day's list another device
 
 
 	const oneDayObj = await waiStaFun( fouPagObj, ( staAppObj ) => !!staAppObj.today.generatedAt && locDayFun( staAppObj.today.generatedAt ) === DAY_TWO_STR, "day two's list built on the first device" ); // What: One Day Object. Why: The check-off below needs day two's list in place. How: This waits for a list generated on day two.
-	const donCouNum = oneDayObj.today.entries.filter( ( entCurObj ) => entCurObj.done ).length; // What: Done Count Number. Why: The check-off has to add one. How: This counts the entries already done.
+	const donCouNum = donCouFun( oneDayObj ); // What: Done Count Number. Why: The check-off has to add one. How: This counts the entries already done.
 
 
 	await fouPagObj.locator( ENT_CHE_STR ).first().click(); // What: Check-Off Click. Why: The list another device mustn't replace holds real progress. How: This checks off the first picked entry.
 
 
-	const oneDonObj = await waiStaFun( fouPagObj, ( staAppObj ) => staAppObj.today.entries.filter( ( entCurObj ) => entCurObj.done ).length > donCouNum, 'the check-off saved on the first device' ); // What: One Done Object. Why: The second device has to end up with this exact list. How: This waits for the check-off in storage.
+	const oneDonObj = await waiStaFun( fouPagObj, ( staAppObj ) => donCouFun( staAppObj ) > donCouNum, 'the check-off saved on the first device' ); // What: One Done Object. Why: The second device has to end up with this exact list. How: This waits for the check-off in storage.
 
 
 	await selTabFun( fouPagObj, 'settings' ); // What: Tab Switch Call. Why: "Sync now" is on the Settings tab. How: This switches to it.
@@ -391,12 +425,7 @@ test( "a device opened with yesterday's list takes the day's list another device
 
 
 
-	// #region Context Closes
-
-	await oneCotObj.close(); // What: First Context Close. Why: The devices end with the test. How: This closes the first.
-	await twoCotObj.close(); // What: Second Context Close. Why: The devices end with the test. How: This closes the second.
-
-	// #endregion Context Closes
+	await cloDevFun( oneCotObj, twoCotObj ); // What: Devices Close Call. Why: The devices end with the test. How: This closes both contexts.
 
 
 } );
@@ -560,9 +589,7 @@ test( 'sending the sign-in link again and signing in are announced', async ( { p
 
 	await curPagObj.evaluate( () => localStorage.removeItem( 'easemylife.signinemail' ) ); // What: Address Forget Call. Why: A link opened where it wasn't requested leaves the sign-in to finish in the page, which announces it, while a link finished at launch is part of loading the account. How: This removes the key the request stored.
 
-	await curPagObj.goto( linAdrStr ); // What: Link Open Call. Why: Opening the emailed link is what starts finishing the sign-in. How: This opens the app's address with the link's code.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The finish form shows in the Account section on the Settings tab. How: This switches to it.
+	await opeLinFun( curPagObj, linAdrStr ); // What: Link Open Call. Why: Opening the emailed link is what starts finishing the sign-in, and the finish form shows on the Settings tab. How: This opens the link and switches back to Settings.
 
 
 	const finForLoc = curPagObj.locator( '[data-element-name-hook~="accFinFor"]' ); // What: Finish Form Locator. Why: The form asks for the address the link was sent to. How: This finds it by its hook.
