@@ -1884,7 +1884,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	visEntFun   : visEntFun,   // What: Visible Entry Function. Why: Today's counts and the streak skip a hidden picker's entries the same way. How: This exports visEntFun under its own matching name.
 	weiLabFun   : weiLabFun,   // What: Weight Label Function. Why: The Stats tab and the Day Log word a weight the same way. How: This exports weiLabFun under its own matching name.
 	weiPicFun   : weiPicFun,   // What: Weighted Pick Function. Why: The history simulation draws items the same weighted way the engine does. How: This exports weiPicFun under its own matching name.
-	weiValFun   : weiValFun   // What: Weight Value Function. Why: The seed, the store, and the stats generator build records whose unset weight takes the default. How: This exports weiValFun under its own matching name.
+	weiValFun   : weiValFun    // What: Weight Value Function. Why: The seed, the store, and the stats generator build records whose unset weight takes the default. How: This exports weiValFun under its own matching name.
 
 
 };
