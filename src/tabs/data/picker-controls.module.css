@@ -544,7 +544,7 @@
 /* #region groOkaBut */
 
 .groOkaBut,
-.groCanBut { /* What: Group Okay And Cancel Buttons. Why: Confirm and cancel sit beside the field as small round buttons that pop in just after it. How: This draws outlined circles that scale in after a short delay and fade between colors and between live and disabled. */
+.groCanBut { /* What: Group Okay And Cancel Buttons. Why: Confirm and cancel sit beside the field as small round buttons that pop in just after it. How: This draws outlined circles that scale in after a short delay, fade between colors and between live and disabled, and ease their press and focus ring. */
 
 
 	align-items     : center;

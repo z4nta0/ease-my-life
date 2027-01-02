@@ -8,13 +8,13 @@
  * Styles for the Day Log, the per-group "what did the generator do today"
  * audit panel: the "Log" chip in a group header, and the panel itself with its
  * parts, such as its icon key. The body holds either the reminders table or,
- * for a picker group, a Conditionals block, and one block per picker, each a
- * table of items with columns such as the value at generation. Its states key
- * off the ARIA attributes its elements carry or presence-only data attributes,
- * such as a collapsed block's header's aria-expanded, and its variants are
- * modifier classes, such as the trend directions. Each table cell carries its
- * own column's alignment, and the narrower widths re-grid the tables through
- * container queries on the app.
+ * for a picker group, a Conditionals block when its pickers have conditionals,
+ * and one block per picker, most holding a table of items with columns such as
+ * the value at generation. Its states key off the ARIA attributes its elements
+ * carry or presence-only data attributes, such as a collapsed block's header's
+ * aria-expanded, and its variants are modifier classes, such as the trend
+ * directions. Each table cell carries its own column's alignment, and the
+ * narrower widths re-grid the tables through container queries on the app.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1946,7 +1946,7 @@
 /* #endregion staIcoSpa */
 
 
-/* What: Status Pill Span Pointer. Why: A due or skipped reminder's status pill is the same small mono pill the rows use. How: Its rules sit in the rowStaSpa region. */
+/* What: Status Pill Span Pointer. Why: A reminder's status pill is the same small mono pill the rows use. How: Its rules sit in the rowStaSpa region. */
 
 .notDueSpa { /* What: Not Due Span. Why: A reminder not due yet shows when it will be, quieter than a pill. How: This sets right-aligned small uppercase muted mono text. */
 

@@ -25,7 +25,7 @@
 .insRowDiv,
 .expRowDiv,
 .impRowDiv,
-.resRowDiv { /* What: Data Control Rows. Why: Each row puts its text on the left and any control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, and hands the buttons their no-shrink, no-wrap sizing. */
+.resRowDiv { /* What: Data Control Rows. Why: Each row puts its text on the left and any control on the right, divided from the next row. How: This spreads them across a centered row above a hairline, and hands the buttons their no-shrink, no-wrap sizing. */
 
 
 	--but-bas-fle : 0 0 auto; /* What: Button Base Flex. Why: A row's button should keep its size. How: ButBasCom reads this for its own flex. */
@@ -356,7 +356,7 @@
 
 
 }
-.rowConDiv:focus { /* What: Focused Row Confirm Div. Why: The confirm pair's wrapper takes focus by script while a reset runs, as a steady place for focus rather than a control. How: This drops its focus ring, since a ring around the whole pair would only confuse. */
+.rowConDiv:focus { /* What: Focused Row Confirm Div. Why: The confirm buttons' wrapper takes focus by script while a reset runs, as a steady place for focus rather than a control. How: This drops its focus ring, since a ring around the whole group would only confuse. */
 
 
 	outline : none;
@@ -374,7 +374,7 @@
 
 
 	.rowConDiv,
-	.rowConDiv--leaving { /* What: Still Row Confirm Div And Row Confirm Div Leaving. Why: The pair should swap at once. How: This turns its animation off. */
+	.rowConDiv--leaving { /* What: Still Row Confirm Div And Row Confirm Div Leaving. Why: The buttons should swap at once. How: This turns its animation off. */
 
 
 		animation : none;
@@ -449,7 +449,7 @@
 /* #endregion setInfDiv */
 
 
-/* What: Row Confirm Div Pointer. Why: The reset confirm pair swaps in like the import one. How: Its rule sits in the impRowDiv region. */
+/* What: Row Confirm Div Pointer. Why: The reset confirm buttons swap in like the import ones. How: Its rule sits in the impRowDiv region. */
 
 /* What: Row Trigger Button Pointer. Why: The returning "Reset" button eases in like the returning "Import" one. How: Its rule sits in the impRowDiv region. */
 

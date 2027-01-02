@@ -157,7 +157,7 @@
 
 }
 
-.yeaArrBut { /* What: Year Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p03 rhythm step with its glyph centered, fading between states and easing its hover lift and press. */
+.yeaArrBut { /* What: Year Arrow Button. Why: Each arrow is a small square button that tints on hover. How: This draws an outlined square at the p03 rhythm step with its glyph centered, fading between states and easing its hover lift, press, and focus ring. */
 
 
 	align-items     : center;

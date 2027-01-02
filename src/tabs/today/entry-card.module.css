@@ -7,10 +7,9 @@
  * @summary
  * Styles for the Today tab's entry cards, such as the ordinary picked-item
  * card, each a grid of checkbox (or Edit Mode grip), body, and actions. Its
- * states key off presence-only data attributes or the ARIA attributes its
- * elements carry, such as data-card-done-active on a done card. Its
- * animations are this file's own module classes, such as the re-roll tumble,
- * while the ripple celebration's exhale and a drag's lift key off
+ * states and animations key off data attributes, ARIA attributes, or this
+ * file's own module classes, such as data-card-done-active on a done card. The
+ * ripple celebration's exhale and a drag's lift key off
  * data-card-exhale-active and data-item-drag-active, set from other files.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -21,7 +20,7 @@
 
 /* #region todCarArt */
 
-.todCarArt { /* What: Today Card Article. Why: Each Today entry is a card, clickable to toggle. How: This lays the checkbox, body, and actions out on a three-column grid in a bordered card that fades between states. */
+.todCarArt { /* What: Today Card Article. Why: Each Today entry is a card, clickable to toggle. How: This lays the checkbox, body, and actions out on a three-column grid in a bordered card that fades between states and eases its hover lift and press. */
 
 
 	align-items           : center;
@@ -126,7 +125,7 @@
 
 
 }
-.todCarArt[data-card-reorder-active] { /* What: Reorderable Today Card Article. Why: In Edit Mode a card is dragged rather than toggled. How: This dashes its border in the accent color, switches to the grab cursor, and plays a short unlock as Edit Mode opens. */
+.todCarArt[data-card-reorder-active] { /* What: Reorderable Today Card Article. Why: In Edit Mode a card is dragged rather than toggled. How: This dashes its border in the accent color, switches to the grab cursor, plays a short unlock as Edit Mode opens, and eases the drag look away, its shadow leaving on the accelerating curve. */
 
 
 	animation    : todCarArtReorderFadeIn var( --dur-ani-p02 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */

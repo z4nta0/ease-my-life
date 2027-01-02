@@ -472,7 +472,7 @@
 
 /* #region todCarArt */
 
-.todCarArt { /* What: Today Card Article. Why: Each due reminder is a card like any other Today item, clickable to toggle. How: This lays the checkbox, body, and actions out on a three-column grid in a bordered card that fades between states. */
+.todCarArt { /* What: Today Card Article. Why: Each due reminder is a card like any other Today item, clickable to toggle. How: This lays the checkbox, body, and actions out on a three-column grid in a bordered card that fades between states and eases its hover lift and press. */
 
 
 	align-items           : center;

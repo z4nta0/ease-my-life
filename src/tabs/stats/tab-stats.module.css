@@ -873,7 +873,7 @@
 
 /* #region ranIteIte */
 
-.ranIteIte { /* What: Rank Item Item. Why: Each item pairs its name with its value, divided from the next. How: This spreads them across a baseline row under a hairline. */
+.ranIteIte { /* What: Rank Item Item. Why: Each item pairs its name with its value, divided from the next. How: This spreads them across a baseline row above a hairline. */
 
 
 	align-items     : baseline;
@@ -1407,7 +1407,7 @@
 
 /* #region sumIteIte */
 
-.sumIteIte { /* What: Summary Item Item. Why: Each conditional pairs its name with its mode and numbers, divided from the one above. How: This spreads them across a centered row over a hairline. */
+.sumIteIte { /* What: Summary Item Item. Why: Each conditional pairs its name with its mode and numbers, divided from the one above. How: This spreads them across a centered row under a hairline. */
 
 
 	align-items     : center;
@@ -1595,7 +1595,7 @@
 
 /* #region legIteIte */
 
-.legIteIte { /* What: Legend Item Item. Why: Each row pairs a swatch and label with the count and share, divided from the next. How: This lines them up in a row under a hairline. */
+.legIteIte { /* What: Legend Item Item. Why: Each row pairs a swatch and label with the count and share, divided from the next. How: This lines them up in a row above a hairline. */
 
 
 	align-items   : center;
@@ -1683,7 +1683,7 @@
 
 /* #region logIteIte */
 
-.logIteIte { /* What: Log Item Item. Why: Each reminder pairs its name with its type and date, divided from the next. How: This spreads them across a centered row under a hairline. */
+.logIteIte { /* What: Log Item Item. Why: Each reminder pairs its name with its type and date, divided from the next. How: This spreads them across a centered row above a hairline. */
 
 
 	align-items     : center;
@@ -1764,7 +1764,7 @@
 
 /* #region pagNavDiv */
 
-.pagNavDiv { /* What: Pager Navigation Div. Why: A long list pages through its rows from a control at its foot. How: This pushes the range and arrows right over a hairline. */
+.pagNavDiv { /* What: Pager Navigation Div. Why: A long list pages through its rows from a control at its foot. How: This pushes the range and arrows right under a hairline. */
 
 
 	align-items     : center;

@@ -566,7 +566,7 @@
 
 /* #region forFieFie */
 
-/* What: Form Field Fieldset Pointer. Why: The mode fieldset stacks its legend, help, and options the way every other field stacks its label, help, and control. How: Its base rule is shared with the form field div and sits in the forFieDiv region, and the rule below only clears its frame here. */
+/* What: Form Field Fieldset Pointer. Why: The mode fieldset stacks its legend, help, and options the way every other field stacks its label, help, and control. How: Its base rule is shared with the form field div and sits in the forFieDiv region, and the rule below clears its frame and lets it shrink here. */
 
 .forFieFie { /* What: Form Field Fieldset. Why: The mode radio is a real fieldset for its group name, stripped of the browser's frame. How: This clears its border, margin, and padding and lets it shrink. */
 

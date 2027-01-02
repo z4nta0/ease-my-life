@@ -1234,7 +1234,7 @@
 
 
 }
-.pooSenSpa[data-send-return-active] { /* What: Returned Pool Send Span. Why: The stand-in that takes over from the sent check should ease in rather than replace it at once. How: This fades it in as it mounts, up to its own dimmed strength. */
+.pooSenSpa[data-send-return-active] { /* What: Returned Pool Send Span. Why: A stand-in newly taking over from a row's send button or its sent check should ease in rather than replace it at once. How: This fades it in as it mounts, up to its own dimmed strength. */
 
 
 	animation : pooSenSpaReturnFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) backwards; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */

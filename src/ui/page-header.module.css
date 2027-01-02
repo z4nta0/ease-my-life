@@ -88,7 +88,7 @@
 
 /* #region braMarBut */
 
-.braMarBut { /* What: Brand Mark Button. Why: The logo beside the title is also a button back to Today. How: This strips the button chrome and sizes the mark as a square that lifts on hover, and eases its press and focus ring. */
+.braMarBut { /* What: Brand Mark Button. Why: The logo beside the title is also a button back to Today. How: This strips the button chrome and sizes the mark as a square that lifts on hover, and eases its hover lift, press, and focus ring. */
 
 
 	-webkit-appearance : none;
@@ -236,7 +236,7 @@
 
 
 }
-.pagSubPar--tight { /* What: Tight Page Sub Paragraph. Why: A header whose paragraphs follow one another needs no extra room above each, since the header's own gap already spaces them. How: This removes the top margin. */
+.pagSubPar--tight { /* What: Page Sub Paragraph Tight. Why: A header whose paragraphs follow one another needs no extra room above each, since the header's own gap already spaces them. How: This removes the top margin. */
 
 
 	margin : 0;

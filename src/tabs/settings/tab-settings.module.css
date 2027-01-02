@@ -463,7 +463,7 @@
 .supProDiv,
 .repTouDiv,
 .priRowDiv,
-.terRowDiv { /* What: Settings Rows. Why: Each setting puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, and hands the segmented control and buttons their no-shrink, no-wrap sizing. */
+.terRowDiv { /* What: Settings Rows. Why: Each setting puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row above a hairline, and hands the segmented control and buttons their no-shrink, no-wrap sizing. */
 
 
 	--but-bas-fle : 0 0 auto; /* What: Button Base Flex. Why: A row's button should keep its size. How: ButBasCom reads this for its own flex. */

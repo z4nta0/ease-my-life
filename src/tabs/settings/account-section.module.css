@@ -35,7 +35,7 @@
 .setRowDiv,
 .accFinFor,
 .accLinFor,
-.accPasFor { /* What: Settings Rows. Why: Each account row puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, keeps the buttons from shrinking or wrapping, and fades in a row that arrives. */
+.accPasFor { /* What: Settings Rows. Why: Each account row puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row with a hairline below it, keeps the buttons from shrinking or wrapping, and fades in a row that arrives. */
 
 
 	--but-bas-fle : 0 0 auto; /* What: Button Base Flex. Why: A row's button should keep its size. How: ButBasCom reads this for its own flex. */
