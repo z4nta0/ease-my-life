@@ -25,8 +25,8 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * the Today list:
  *   { id, eid, date, pickerId, itemId, itemName, pickerName, group,
  *     done, completedAt, source, outcome?, depletedEnd? }
- * date is the 'YYYY-MM-DD' the pick was placed on Today; eid links to a live
- * today.entries row (null once the day rolls); source is 'auto' (placed by the
+ * date is the 'YYYY-MM-DD' the pick was placed on Today; eid links to its
+ * today.entries row while that row exists; source is 'auto' (placed by the
  * Daily Generator), 'manual' (sent from the Pickers tab), or 'reroll'.
  * itemName/pickerName/group are denormalized so the log survives an
  * item/picker rename or delete, the same trick reminderLog uses. The old
@@ -160,7 +160,7 @@ function logRowFun ( curStaObj : StaAppTyp, logFieObj : { date? : string, deplet
 		completedAt : null,                                               // What: Completed At. Why: A freshly-logged pick has no completion timestamp yet. How: This is always null for a brand-new row.
 		date        : logFieObj.date || isoDayFun(),                      // What: Date. Why: Stats groups/filters rows by their own calendar day. How: This uses the given logFieObj.date, defaulting to isoDayFun() when omitted.
 		done        : false,                                              // What: Done. Why: A freshly-logged pick was never yet completed. How: This is always false for a brand-new row.
-		eid         : logFieObj.eid === undefined ? null : logFieObj.eid, // What: Entry Identifier. Why: This links the row back to its live today.entries row, until the day rolls. How: This copies logFieObj.eid, defaulting to null when omitted.
+		eid         : logFieObj.eid === undefined ? null : logFieObj.eid, // What: Entry Identifier. Why: This links the row back to its today.entries row while that row exists. How: This copies logFieObj.eid, defaulting to null when omitted.
 		group       : curPicObj ? curPicObj.group : '',                   // What: Group. Why: Stats groups rows by their own picker's group. How: This reads curPicObj's own group, else empty when the picker is gone.
 		id          : newLogFun(),                                        // What: ID. Why: Every row needs its own stable, unique identifier. How: This mints one via newLogFun.
 		itemId      : logFieObj.itemId,                                   // What: Item ID. Why: Every row must record which item it belongs to. How: This is copied straight from logFieObj.itemId.

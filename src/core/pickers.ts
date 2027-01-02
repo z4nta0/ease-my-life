@@ -27,10 +27,10 @@ import type { TodEntTyp } from './data-model.ts'; // What: Today Entry Type. Why
  * (drift, reset, decay, fairness bookkeeping). `cycArr` is the pool the
  * cycle animation flashes through before settling on `picObj`.
  *
- * The entries of `updArr` ({id, value}, or {id, weight} and {id, chargeStep,
- * value} elsewhere) keep the saved field names, since consumers store the
- * array unmapped as an entry's pending updates and renaming those fields would
- * break any already-saved pending entry.
+ * The entries of `updArr` (an item's `id` with whichever of `value`, `weight`,
+ * and `chargeStep` changed) keep the saved field names, since consumers store
+ * the array unmapped as an entry's pending updates and renaming those fields
+ * would break any already-saved pending entry.
  *
  * Sections:
  *  - Types
@@ -86,7 +86,7 @@ const OTH_GRO_STR = 'Other'; // What: Other Group String. Why: A picker with no 
 
 
 
-const PIC_EAS_OBJ = { easeMax : 20, easeMin : 10 }; // What: Picker Ease Object. Why: A new picker without its own drift band takes this wider one, apart from the per-item band in DEF_EAS_OBJ. How: addPicFun and the sample stats script read its two ends.
+const PIC_EAS_OBJ = { easeMax : 20, easeMin : 10 }; // What: Picker Ease Object. Why: A new picker without its own drift band takes this wider one, apart from the per-item band in DEF_EAS_OBJ. How: A new picker without its own band takes its two ends.
 
 
 

@@ -28,11 +28,10 @@ import type { SynMetTyp } from './sync-engine.ts';        // What: Sync Meta Typ
  * sync-run.ts = Sync Runner
  *
  * @summary
- * Runs paid sync from inside the app: follows the account, and decides when
- * to sync. Firebase loads only for a device that has signed in before (a
- * localStorage flag says so), or that was opened from a sign-in email, or
- * when someone starts signing in, so this hook doesn't load it for anyone
- * else.
+ * Runs paid sync from inside the app: follows the account, and decides when to
+ * sync. Firebase loads only for a device that was signed in last time (a
+ * localStorage flag says so), or that was opened from a sign-in email, or when
+ * someone starts signing in, so this hook doesn't load it for anyone else.
  *
  * A paid account syncs on launch, when the app comes back into view or online,
  * two minutes after the last change, and right away when the app is hidden
@@ -76,7 +75,7 @@ type AccSynTyp = { // What: Account Sync Type. Why: The account screen shows the
 
 
 	accErrStr : string | null;                                       // What: Account Error String. Why: A failed sign-in or sync says what went wrong. How: This is a sentence for the account screen, or null.
-	accLoaBoo : boolean;                                             // What: Account Loading Boolean. Why: The account screen waits while Firebase loads. How: This is true from when account watching starts until the account is known.
+	accLoaBoo : boolean;                                             // What: Account Loading Boolean. Why: A failed account action, such as a sign-in, says what went wrong. How: This is true from when account watching starts until the account is known.
 	accUsrObj : AccUsrTyp | null;                                    // What: Account User Object. Why: The screen shows who is signed in. How: This is the account, or null.
 	buySynFun : () => Promise< void >;                               // What: Buy Sync Function. Why: An unpaid account can buy sync. How: This starts a checkout and sends the person to it.
 	choAccFun : () => void;                                          // What: Choose Account Function. Why: A first sync can keep the account's data. How: This runs it that way.
@@ -577,7 +576,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-	React.useEffect( () => { // What: Launch Watch Effect. Why: A device that signed in before, or was opened from a sign-in email, follows its account from launch. How: This starts watching in those cases and finishes a link whose address is remembered.
+	React.useEffect( () => { // What: Launch Watch Effect. Why: A device that was signed in last time, or was opened from a sign-in email, follows its account from launch. How: This starts watching in those cases and finishes a link whose address is remembered.
 
 
 		if ( !synActBoo ) return; // What: Demo Guard. Why: The onboarding demo never touches the account. How: This returns.
@@ -597,7 +596,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 		const linOpeBoo = isaLinFun( window.location.href );      // What: Link Opened Boolean. Why: The app was opened from a sign-in email. How: This checks the address.
-		const sigPreBoo = !!stoGetFun( STG_NAM_OBJ.ACC_SIG_STR ); // What: Signed-In Previously Boolean. Why: A device that signed in before loads Firebase at launch. How: This reads the flag.
+		const sigPreBoo = !!stoGetFun( STG_NAM_OBJ.ACC_SIG_STR ); // What: Signed-In Previously Boolean. Why: A device that was signed in last time loads Firebase at launch. How: This reads the flag.
 
 
 		if ( !linOpeBoo && !sigPreBoo ) return; // What: Nothing To Watch Guard. Why: Firebase must not load for anyone else. How: This returns.

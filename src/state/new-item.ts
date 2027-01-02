@@ -36,7 +36,7 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
 
 // #region Constants
 
-const NEW_ITE_STR = 'New item'; // What: New Item String. Why: Every new item, however it's made, starts from this one name. How: This is the name a new item takes before the user types one.
+const NEW_ITE_STR = 'New item'; // What: New Item String. Why: A new item's default name is declared once. How: This is the default name, which a caller may number or replace.
 
 // #endregion Constants
 

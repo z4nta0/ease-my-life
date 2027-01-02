@@ -44,7 +44,7 @@ import { useFocHanFun } from '../../ui/focus-handoff.ts';     // What: Use Focus
 import { visCouFun    } from '../../state/filter-values.ts';  // What: Visible Count Function. Why: The "All" pill of a Group or Type filter row needs the total of visible pickers. How: This is called with the full picker list.
 
 
-import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The Stats tab changes its saved filters through the store's actions. How: This types TtcProTyp's actStoObj.
+import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The Stats tab unhides and hides the sample history through the store's actions. How: This types TtcProTyp's actStoObj.
 import type { IteRcdTyp } from '../../core/data-model.ts'; // What: Item Record Type. Why: The per-item breakdown mixes live items with deleted ones rebuilt from the log. How: This types that combined list as partial items.
 import type { PclOutTyp } from '../../core/data-model.ts'; // What: Pick-Log Outcome Type. Why: outCouFun counts the rows with one outcome. How: This types its outcome parameter.
 import type { PclRowTyp } from '../../core/data-model.ts'; // What: Pick-Log Row Type. Why: outCouFun walks the pick log. How: This types its log parameter.
@@ -1682,7 +1682,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModUniFun, traTexStr, 
 				type='button'
 
 				onClick={ () => onModUniFun( 'calendar' ) }
-			>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to literal calendar days/periods. How: This sets the mode to 'calendar' when clicked. */ }
+			>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to the calendar mode, named by calUniStr. How: This sets the mode to 'calendar' when clicked. */ }
 
 			{ ' ' }or only{ ' ' }
 
@@ -1694,7 +1694,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModUniFun, traTexStr, 
 				type='button'
 
 				onClick={ () => onModUniFun( 'eligible' ) }
-			>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to only the picker's own eligible run periods. How: This sets the mode to 'eligible' when clicked. */ }
+			>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to the eligible mode. How: This sets the mode to 'eligible' when clicked. */ }
 
 			{ ' ' }{ traTexStr }
 
@@ -3270,7 +3270,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							} }
-						/> // What: Filter Rail Component. Why: The "Group" label and its own pill rail narrow the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
+						/> // What: Filter Rail Component. Why: The "Group" label and its own pill rail narrow the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
 					) }
@@ -3387,7 +3387,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									<ScoTabCom
 										key={ entCurObj.keyStr }
 
-										delMilNum={ ( entIndNum + 1 ) * 40 }
+										delMilNum={ ( entIndNum + 1 ) * 40 } // What: Delay Millisecond Number. Why: Each box in the Show row arrives a beat after the one before it. How: This staggers each box 40ms after the last, starting one step after the "All" box.
 										isaDisBoo={ false }
 										isaSelBoo={ entCurObj.selBoo }
 										rowIdeStr={ entCurObj.picStr }
@@ -3524,7 +3524,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										capTexStr='triggered'
 										carClaStr={ cssModObj.conFirDiv }
 										hooNamStr='conFirDiv'
-									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "triggered" total. Its data-element-name-hook is read by help mode and the test suites. */ }
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "triggered" total. Its data-element-name-hook is read by help mode. */ }
 
 
 

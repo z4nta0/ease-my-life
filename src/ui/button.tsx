@@ -16,10 +16,10 @@ import { IcoSvgCom } from './icon.tsx'; // What: Icon SVG Component. Why: A butt
  * button.tsx = Button
  *
  * @summary
- * The shared base for nearly every button in the app: a real button element
- * carrying the kind and size modifier classes, an optional leading icon, and
- * every other prop passed straight through, with its ref attached so callers
- * can restore focus to it.
+ * A shared base for buttons across the app: a real button element carrying the
+ * kind and size modifier classes, an optional leading icon, and every other
+ * prop passed straight through, with its ref attached so callers can restore
+ * focus to it.
  *
  * Sections:
  *  - Components
@@ -41,13 +41,12 @@ type BbcProTyp = React.ComponentProps< 'button' > & { icoClaStr? : string, icoNa
  * ButBasCom = Button Base Component
  *
  * @summary
- * The shared base for nearly every button in the app: a real <button>
- * (so it keeps native semantics and keyboard behavior) carrying the
- * kind/size modifier classes, an optional leading icon, and whatever
- * other props the caller passes straight through (onClick, disabled,
- * aria-*, ...). It attaches the ref prop to that <button>, so a caller can
- * restore focus to it after an action that hands focus away (see the
- * Settings export/import confirmations).
+ * A shared base for buttons across the app: a real <button> (so it keeps
+ * native semantics and keyboard behavior) carrying the kind/size modifier
+ * classes, an optional leading icon, and whatever other props the caller
+ * passes straight through (onClick, disabled, aria-*, ...). It attaches the
+ * ref prop to that <button>, so a caller can restore focus to it after an
+ * action that hands focus away (see the Settings export/import confirmations).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

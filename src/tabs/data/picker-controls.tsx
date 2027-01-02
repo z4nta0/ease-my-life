@@ -239,7 +239,7 @@ function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, expPhrEle, fadExpBoo, on
 				swiRolStr={ swiRolStr }
 
 				onTogSwiFun={ onTogSetFun }
-			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This passes the switch its state, label, role, and action. Its data-element-name-hook is read by help mode and the test suites. */ }
+			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This passes the switch its state, label, role, and action. Its data-element-name-hook is read by help mode. */ }
 
 
 		</div>

@@ -1550,9 +1550,9 @@ const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import thi
 	defIntFun   : defIntFun,   // What: Default Interval Function. Why: The schedule editor starts a newly chosen repeat kind at the same count as a new task. How: This exports defIntFun under its own matching name.
 	defOptFun   : defOptFun,   // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun   : defTasFun,   // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.
-	DUE_DAY_NUM : DUE_DAY_NUM, // What: Due Day Number. Why: An unsaved annual day reads as this one fallback everywhere. How: This exports DUE_DAY_NUM under its own matching name.
-	DUE_DOM_NUM : DUE_DOM_NUM, // What: Due Day-Of-Month Number. Why: An unsaved monthly day reads as this one fallback everywhere. How: This exports DUE_DOM_NUM under its own matching name.
-	DUE_MON_NUM : DUE_MON_NUM, // What: Due Month Number. Why: An unsaved annual month reads as this one fallback everywhere. How: This exports DUE_MON_NUM under its own matching name.
+	DUE_DAY_NUM : DUE_DAY_NUM, // What: Due Day Number. Why: Readers of an unsaved annual day need one shared fallback. How: This exports DUE_DAY_NUM under its own matching name.
+	DUE_DOM_NUM : DUE_DOM_NUM, // What: Due Day-Of-Month Number. Why: Readers of an unsaved monthly day need one shared fallback. How: This exports DUE_DOM_NUM under its own matching name.
+	DUE_MON_NUM : DUE_MON_NUM, // What: Due Month Number. Why: Readers of an unsaved annual month need one shared fallback. How: This exports DUE_MON_NUM under its own matching name.
 	dueTodFun   : dueTodFun,   // What: Due Today Function. Why: Callers need the due, non-hidden, sorted task list by this exact name. How: This exports dueTodFun under its own matching name.
 	isaDonFun   : isaDonFun,   // What: Is-A Done Function. Why: Callers check whether a task's own occurrence is already completed by this exact name. How: This exports isaDonFun under its own matching name.
 	isaDueFun   : isaDueFun,   // What: Is-A Due Function. Why: Callers check whether a task is due on a given date by this exact name. How: This exports isaDueFun under its own matching name.
@@ -1562,7 +1562,7 @@ const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import thi
 	nexEliFun   : nexEliFun,   // What: Next Eligible Function. Why: Callers need a task's own next eligible occurrence by this exact name. How: This exports nexEliFun under its own matching name.
 	norOptFun   : norOptFun,   // What: Normalize Options Function. Why: Callers need a fully-shaped options object by this exact name. How: This exports norOptFun under its own matching name.
 	NTH_ORD_NUM : NTH_ORD_NUM, // What: Nth Ordinal Number. Why: An unsaved occurrence reads as this one fallback everywhere. How: This exports NTH_ORD_NUM under its own matching name.
-	NTH_WDY_NUM : NTH_WDY_NUM, // What: Nth Weekday Number. Why: An unsaved weekday reads as this one fallback everywhere. How: This exports NTH_WDY_NUM under its own matching name.
+	NTH_WDY_NUM : NTH_WDY_NUM, // What: Nth Weekday Number. Why: Readers of an unsaved weekday need one shared fallback. How: This exports NTH_WDY_NUM under its own matching name.
 	optForFun   : optForFun,   // What: Options For Function. Why: Callers need a specific task's own governing options object by this exact name. How: This exports optForFun under its own matching name.
 	sumTasFun   : sumTasFun,   // What: Summary Task Function. Why: Callers need a task's own human-readable schedule summary by this exact name. How: This exports sumTasFun under its own matching name.
 	TAS_KIN_ARR : TAS_KIN_ARR, // What: Task Kind Array. Why: Callers walk both reminder classes by this exact name. How: This exports TAS_KIN_ARR under its own matching name.

@@ -240,16 +240,16 @@ function cliChrFun ( tarRecObj : EdgRecTyp, chrIteArr : ChrIteTyp[], tarEleArr :
  * claPadFun = Clamp Pad Function
  *
  * @summary
- * The padding drawn around a target's core rect is added entirely
- * separately, at render time, from {@link cliChrFun}'s own clipping,
- * so a target whose core rect was already clamped flush to a chrome
- * edge (e.g. the Stats heatmap's bottom stopping exactly at the tab
- * bar's own top) would otherwise still get that same padding tacked on
- * afterward with no awareness of the boundary it had just been pulled
- * back from, re-bleeding the pad amount right back into the chrome.
- * This runs cliChrFun a second time on the padded box and reports how
- * much pad actually survived per side: full pad on sides with no
- * chrome to hit, less (down to 0) on a side that runs into one.
+ * The padding drawn around a target's core rect is added entirely separately,
+ * at render time, from {@link cliChrFun}'s own clipping, so a target whose
+ * core rect was already clamped flush to a chrome edge (e.g. the Stats
+ * heatmap's bottom stopping exactly at the tab bar's own top) would otherwise
+ * still get that same padding tacked on afterward with no awareness of the
+ * boundary it had just been pulled back from, re-bleeding the pad amount right
+ * back into the chrome. This runs cliChrFun a second time on the padded box
+ * and reports how much pad actually survived per side: full pad on a side with
+ * nothing to hit, less (down to 0) on a side that runs into a chrome item or,
+ * on the left and right, past the screen's edge.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

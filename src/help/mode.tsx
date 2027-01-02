@@ -20,7 +20,7 @@ import { finTarFun    } from '../ui/target-rects.ts'; // What: Find Targets Func
 import { HelTipCom    } from './tooltip.tsx';         // What: Help Tip Component. Why: A clicked badge reveals its own target's tip. How: This is rendered once for the open help item, given its target rect and item.
 import { IcoBloCom    } from './icon-block.tsx';      // What: Icon Block Component. Why: The navigation help item's own bodEle renders each tab's real nav icon next to its label and description. How: This is rendered once per tab entry inside NAV_HEL_OBJ's own bodEle JSX.
 import { isaTruFun    } from '../utils/guard.ts';     // What: Is-A Truthy Function. Why: The chrome matches drop their misses before being measured. How: This filters them so the rest read as real matches.
-import { resTitFun    } from './catalog-item.ts';     // What: Resolve Title Function. Why: The badge's accessible name reads an item's title, which may be a function of its rect. How: This is called once per highlighted item.
+import { resTitFun    } from './catalog-item.ts';     // What: Resolve Title Function. Why: The badge's accessible name reads an item's title, which may be a function of its rect. How: This is called once per badge.
 import { rhyPixFun    } from '../utils/rhythm.ts';    // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../utils/motion.ts';    // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
 import { shaRadFun    } from './geometry.ts';         // What: Shape Radius Function. Why: Each highlight cutout roughly matches its own target's border radius. How: This is called for each highlighted target that is a single element.
@@ -42,22 +42,21 @@ import type { ShaRadTyp } from './geometry.ts';     // What: Shape Radius Type. 
  *
  * @summary
  * On-demand "help mode": a per-page toggle that, once on, simultaneously
- * highlights every tagged element on the current page with a small
- * corner badge; clicking a badge reveals that element's tip (title plus
- * body, no "Step N of N" / "Skip" / "Back" / "Next"; see
- * onboarding/tour-runner.tsx for that, a genuinely different engine).
- * Deliberately not built on top of GuiTouCom, since that engine is
- * sequential/single-spotlight and its dimming trick (one element's own
- * box-shadow spread darkening everything outside it) does not compose
- * for "many holes at once". This instead paints a single SVG mask (a
- * full-viewport white rect, plus one black rounded-rect per highlighted
- * target) so arbitrarily many cutouts coexist in one dim layer, each
- * shaped to roughly match its own target's own border-radius rather
- * than always being a plain square. What does carry over from the tour
- * is reusing its exact coach visual language (.coaCarDiv and its arrow)
- * for the tip itself, per the design conversation this was built from;
- * the only difference is the tip's own content (no nav chrome) and how
- * it is triggered (click a badge, not "the current tour step").
+ * highlights every tagged element on the current page, each with a small
+ * badge; clicking a badge reveals that element's tip (title plus body, no
+ * "Step N of N" / "Skip" / "Back" / "Next"; see onboarding/tour-runner.tsx for
+ * that, a genuinely different engine). Deliberately not built on top of
+ * GuiTouCom, since that engine is sequential/single-spotlight and its dimming
+ * trick (one element's own box-shadow spread darkening everything outside it)
+ * does not compose for "many holes at once". This instead paints a single SVG
+ * mask (a full-viewport white rect, plus one black rounded-rect per
+ * highlighted target) so arbitrarily many cutouts coexist in one dim layer,
+ * each shaped to roughly match its own target's own border-radius rather than
+ * always being a plain square. What does carry over from the tour is reusing
+ * its exact coach visual language (.coaCarDiv and its arrow) for the tip
+ * itself, per the design conversation this was built from; the only difference
+ * is the tip's own content (no nav chrome) and how it is triggered (click a
+ * badge, not "the current tour step").
  *
  * Ownership: the on/off boolean arrives as the actModBoo prop, and
  * onCloAllFun asks the parent to turn it off, deliberately not a global bus
@@ -256,11 +255,10 @@ const RAI_HAN_OBJ : HelIteTyp = { // What: Rail Handle Object. Why: The side rai
  * resBoxFun = Resolve Box Function
  *
  * @summary
- * Resolves the corner radii and the padded box one measured highlight is
- * drawn with. A rect with no measured shape (a multi-element
- * union) takes the app's default radius, and a side with no surviving pad
- * takes the flat pad margin, so the mask cutout and the rendered spot
- * always draw the same box.
+ * Resolves the corner radii and the padded box one measured highlight is drawn
+ * with. A rect with no measured shape (a multi-element union) takes the app's
+ * default radius, and a side with no recorded pad takes the flat pad margin,
+ * so the mask cutout and the rendered spot always draw the same box.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

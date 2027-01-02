@@ -804,7 +804,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * @summary
 	 * Clears the picker draft and its items, and shuts the draft's Items
 	 * disclosure, so a future draft starts fresh. Cancelling and saving both
-	 * use it, and each does its own focus and item row clean-up around it.
+	 * use it.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

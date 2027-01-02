@@ -74,8 +74,9 @@ type IccProTyp = { ediKeyStr? : string, iteCloBoo : boolean, iteDatObj : IteRcdT
  * @param props.onNamChaFun - On Name Change Function: Called with the name
  *                            field's value on every change.
  * @param props.onNamCmtFun - On Name Commit Function: The optional handler
- *                            called with the trimmed name when the field
- *                            loses focus with a non-blank name.
+ *                            called with the trimmed name when the field loses
+ *                            focus or Enter is pressed in it, unless the name
+ *                            is blank.
  * @param props.onPatIteFun - On Patch Item Function: Called with each change
  *                            the editor makes.
  * @param props.onSavEdiFun - On Save Edit Function: Called by the editor's
@@ -182,7 +183,7 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 					onCanEdiFun={ onCanEdiFun }
 					onPatIteFun={ onPatIteFun }
 					onSavEdiFun={ onSavEdiFun }
-				/>{ /* What: Entry Editor Component. Why: Adding or editing a pool item reuses the shared item editor. How: This is passed the item, its picker and pool, and the cancel, patch, and save handlers. */ }{ /* What: No Delete Prop Design Note. Why: EntEdiCom's own footer "Delete" button is already hidden by the lisIteDiv rule (its --ent-del-dis : none). How: Deleting an item stays solely the pool row's own trash icon + confirm flow, one delete affordance per item instead of two that could disagree with each other, so no onDelIteFun prop is passed. */ }{ /* What: Editor Key Design Note. Why: Without a key keyed to the item's ID, switching straight from one item's editor to another can commit in a single React batch with no intervening null render, so this would stay the same EntEdiCom instance across the switch, carrying its own delete-confirm state over to the next item. How: The key above, ediKeyStr, forces React to unmount the old instance and mount a fresh one whenever the ID changes, even within one commit. */ }
+				/>{ /* What: Entry Editor Component. Why: Adding or editing a pool item reuses the shared item editor. How: This is passed the item, its picker and pool, and the cancel, patch, and save handlers. */ }{ /* What: No Delete Prop Design Note. Why: EntEdiCom's own footer "Delete" button is already hidden by the lisIteDiv rule (its --ent-del-dis : none). How: Deleting an item stays solely the pool row's own trash icon + confirm flow, one delete affordance per item instead of two that could disagree with each other, so no onDelIteFun prop is passed. */ }{ /* What: Editor Key Design Note. Why: Without a key keyed to the item's ID, switching straight from one item's editor to another can commit in a single React batch with no intervening null render, so this would stay the same EntEdiCom instance across the switch, carrying its own editor state over to the next item. How: The key above, ediKeyStr, forces React to unmount the old instance and mount a fresh one whenever the ID changes, even within one commit. */ }
 
 
 			</div>

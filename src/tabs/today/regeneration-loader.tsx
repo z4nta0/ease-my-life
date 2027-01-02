@@ -241,7 +241,7 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 				className={ cssModObj.carActDiv }
 
 				data-element-name-hook='carActDiv'
-			/>{ /* What: Card Actions Div Element. Why: A loader card still needs the same layout slot a real card's actions strip occupies. How: This renders an empty placeholder, matching a real card's own layout. Its data-element-name-hook is read by help mode. */ }
+			/>{ /* What: Card Actions Div Element. Why: A loader card still needs the same layout slot a real card's actions strip occupies. How: This renders an empty placeholder, matching a real card's own layout. Its data-element-name-hook is read by help mode and the card click guard. */ }
 
 
 		</article>

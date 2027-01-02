@@ -4,7 +4,7 @@
 // #region Imports
 
 import cssModObj from './picker-form.module.css'; // What: CSS Module Object. Why: PicForCom's own styles live in its module. How: Each className reads its hashed class from here.
-import React     from 'react';                    // What: React. Why: PicForCom is built directly on React's own APIs. How: This is used directly (React.useCallback, for one) instead of importing individual named hooks.
+import React     from 'react';                    // What: React. Why: PicForCom is built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
 import { aniEndFun    } from './pool-row-parts.tsx';              // What: Animation End Function. Why: A pool row's slide-in and removal both finish on its own animation end. How: This is called from the row's animation end handler with the insert and removal state.
@@ -531,7 +531,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing a committed draft item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation.
 
 	const penEdiRef = React.useRef< string | null >( null );                           // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target ID to reopen once whatever's currently closing finishes.
-	const cmtIteArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Item Array. Why: The count, the "Create Picker" button, and the pool list must not react early to a row still being edited, so its own "Save" hasn't landed yet. How: This lists every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
+	const cmtIteArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Item Array. Why: The count, the "Create Picker" button, and the pool list must not react early to a row that is still being edited, whose own "Save" hasn't landed yet. How: This lists every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
 	const cmtCouNum = cmtIteArr.length;                                                // What: Committed Count Number. Why: The count and the "Create Picker" button must not react early to a row still being edited. How: This counts cmtIteArr.
 	const enoIteBoo = cmtCouNum >= PIC_NAM_OBJ.MIN_ITE_NUM;                            // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
 
@@ -1391,7 +1391,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									swiRolStr='switch'
 
 									onTogSwiFun={ () => setConAttBoo( ( preValBoo ) => !preValBoo ) }
-								/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the conditional attachment. How: This flips conAttBoo on click. Its data-element-name-hook is read by help mode and the test suites. */ }
+								/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the conditional attachment. How: This flips conAttBoo on click. Its data-element-name-hook is read by help mode. */ }
 
 
 							</div>

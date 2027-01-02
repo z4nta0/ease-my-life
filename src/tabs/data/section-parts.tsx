@@ -167,7 +167,7 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onCatButFun, o
 				aria-expanded={ secOpeBoo }
 
 				onClick={ onCatButFun }
-			>{ /* What: Category Header Button Element. Why: This is the actual clickable control for expanding and collapsing the section. How: This calls onCatButFun when pressed and is disabled while butDisBoo is true. Its data-element-name-hook is read by the tours and the test suites. */ }
+			>{ /* What: Category Header Button Element. Why: This is the actual clickable control for expanding and collapsing the section. How: This calls onCatButFun when pressed and is disabled while butDisBoo is true. Its data-element-name-hook is read by the tours, the Data tab's focus code, and the test suites. */ }
 
 
 				<ChvDisCom

@@ -423,10 +423,10 @@ function useFocHanFun () : ( focTarAny : FocTarTyp ) => void {
  * useTrgMapFun = Use Trigger Map Function
  *
  * @summary
- * Tracks the controls that open each row of a list, keyed by the row's own
- * ID, for a disclosure per row that hands focus back to its row's control
- * when it closes. setFun(rowKeyStr) is the callback ref for a row's control,
- * and getFun(rowKeyStr) is the lookup the row's ColDisCom takes as trgEleFun.
+ * Keeps a map of controls by key, so a control that was swapped away or
+ * opened something can be found again for a focus handoff. setFun(rowKeyStr)
+ * is the callback ref for a key's control, and getFun(rowKeyStr) returns the
+ * lookup for it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -452,7 +452,7 @@ function useTrgMapFun () : TrgMapTyp {
 	return { // What: Trigger Map Return. Why: A row needs a way to record its control and a way to look it up. How: This returns both functions over the same map.
 
 
-		getFun : ( rowKeyStr ) => () => trgRowMap.get( rowKeyStr ) ?? null,                   // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
+		getFun : ( rowKeyStr ) => () => trgRowMap.get( rowKeyStr ) ?? null,                   // What: Get Function. Why: A control is looked up only when focus moves to it, so the caller needs a function rather than the element. How: This returns the lookup for one key.
 		setFun : ( rowKeyStr ) => ( curRefEle ) => { trgRowMap.set( rowKeyStr, curRefEle ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
 
 

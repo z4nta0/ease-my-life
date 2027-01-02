@@ -314,7 +314,7 @@ type TasRcdTyp = { // What: Task Record Type. Why: A reminder is a scheduled tas
 
 
 	anchor             : string;        // What: Anchor. Why: Weekly, interval, monthly, and annual reminders count their repeats from a starting day. How: This is that 'YYYY-MM-DD' day.
-	createdAt          : string;        // What: Created At. Why: A reminder can't be due before it existed. How: This is its creation's ISO timestamp.
+	createdAt          : string;        // What: Created At. Why: A reminder with no anchor counts from the day it was created, and the Today sort puts newer ones first. How: This is that 'YYYY-MM-DD' day.
 	createdFromSample? : string;        // What: Created From Sample. Why: A tour's replay has to find the reminder it made before. How: This is the sample's ID, absent on the user's own reminders.
 	dateMode           : DatModTyp;     // What: Date Mode. Why: A monthly or annual reminder falls on a day of the month or on the Nth weekday. How: This names which.
 	day                : number;        // What: Day. Why: An annual reminder falls on one day of its month. How: This is that day, 1 through 31.

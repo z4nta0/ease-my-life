@@ -1103,7 +1103,7 @@ async function iniStoFun () : Promise< RawSavTyp > {
 
 
 
-		demEngFun(); // What: Engine Demotion Call. Why: IndexedDB has failed outright, so this whole session must use localStorage, and no partial connection may be reused. How: This calls demEngFun.
+		demEngFun(); // What: Engine Demotion Call. Why: IndexedDB has failed or run past the deadline, so this whole session must use localStorage, and no partial connection may be reused. How: This calls demEngFun.
 
 
 		cacStaObj = reaLocFun(); // What: Cached State Object Fallback Read. Why: The app still needs whatever state it can get, and localStorage is the only remaining place to read it from. How: This calls reaLocFun and adopts its own result (or null) as cacStaObj.

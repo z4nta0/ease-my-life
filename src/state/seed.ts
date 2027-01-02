@@ -48,17 +48,17 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * ease-down modes:
  *   - dynamic: value adds to the base weight (effective = weight +
  *     value); a picked item resets its own value back to 0.
- *   - ease-up: value grows from 0 by a random amount between easeMin
- *     and easeMax each tick it's missed. An item becomes eligible once
- *     its own value reaches threshold, then resets to 0 once picked.
+ *   - ease-up: value grows from 0 by a fixed step each tick it's missed,
+ *     planned from a cycle count rolled within the range easeMax and easeMin
+ *     give and saved as chargeStep. An item becomes eligible once its value
+ *     reaches threshold (within 0.5), then resets to 0 once picked.
  *   - ease-down: value is the currently-active item's own charge. It
- *     starts at threshold (100), and on each run the active item's
- *     own value is reduced by a random amount between easeMin and
- *     easeMax. Once it reaches 0 or below, it auto-recharges to full
- *     and releases; a new item is then chosen by a system-managed
- *     weight (a fairness counter): the picked item's own weight resets
- *     to 0 (barring it from the very next pick), while every other
- *     item's own weight goes up by 1, so long-ignored items rise and
+ *     starts at threshold (100), and on each run drops by a fixed step
+ *     rolled when the streak starts. Once it reaches 0.5 or below, it
+ *     auto-recharges to full and releases; a new item is then chosen by a
+ *     system-managed weight (a fairness counter): the picked item's own
+ *     weight resets to 0 (barring it from the very next pick), while every
+ *     other item's own weight goes up by 1, so long-ignored items rise and
  *     picks stay fair over time.
  *
  * Sections:

@@ -181,7 +181,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	const [ onbPhaStr, setOnbPhaStr ] = React.useState( !onbStaObj.welcomed ? 'welcome' : ( resTouObj ? 'tour' : 'off' ) ); // What: Onboarding Phase String And Setter. Why: This is the tour's own top-level position: 'welcome' (intro modal showing), 'tour' (GuiTouCom running), or 'off' (nothing to show). How: This starts on 'welcome' whenever onbStaObj.welcomed is false, otherwise resumes straight into 'tour' when resTouObj says a tour was left running, else 'off'.
 
 
-	React.useEffect( () => { // What: Reopen On Flip Effect. Why: A Replay Tour from Settings (or the #onboard-demo route) flips welcomed back to false on an already-mounted app, and that needs to reopen the modal, not just be checked once at initial page load. How: This flips onbPhaStr back to 'welcome' whenever onbStaObj.welcomed is false and nothing is currently showing.
+	React.useEffect( () => { // What: Reopen On Flip Effect. Why: A Replay Tour from Settings flips welcomed back to false on an already-mounted app, and that needs to reopen the modal, not just be checked once at initial page load. How: This flips onbPhaStr back to 'welcome' whenever onbStaObj.welcomed is false and nothing is currently showing.
 
 
 		if ( !onbStaObj.welcomed && onbPhaStr === 'off' ) setOnbPhaStr( 'welcome' ); // What: Reopen Guard. Why: Only a genuinely idle onboarding should be reopened by this effect. How: This sets onbPhaStr only when welcomed is false and onbPhaStr is currently 'off'.
@@ -570,7 +570,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 
-		if ( tarSteNum === 1 ) { // What: Generate Step Target Check. Why: Sample reminders do not exist yet the very first time the Generate step shows, since its own runFun only adds them once its "Next" actually fires. How: This branch fully removes them instead of hiding them, since a hidden sample would make tutProFun (onboarding-checklist.ts) report a tutorial still in progress.
+		if ( tarSteNum === 1 ) { // What: Generate Step Target Check. Why: Sample reminders do not exist yet the very first time the Generate step shows, since its own runFun only adds them once its "Next" actually fires. How: This branch fully removes them instead of hiding them, since sedTasFun adds nothing while any sample reminder still exists.
 
 
 			ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.delTasFun( curTasObj.id ) ); // What: Sample Task Remove Call. Why: Safe to fully delete, since the Generate step's own forward runFun re-adds them exactly as before the moment "Next" fires again. How: This removes every ONB_TAS_ARR entry's own ID from state.tasks.

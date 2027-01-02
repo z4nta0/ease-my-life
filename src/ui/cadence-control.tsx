@@ -708,7 +708,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 								{ norCadObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The yearly detail row's own contents depend on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while norCadObj.dateMode is 'nthWeekday', the plain month-plus-day selects otherwise.
 
 
-									<>
+									<>{ /* What: Nth-Weekday Selects Fragment. Why: The ordinal, weekday, and month selects share the row. How: This groups them with the connecting word. */ }
 
 
 										{ nthSelEle }
@@ -722,13 +722,13 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 										{ monSelEle }
 
 
-									</> // What: Nth-Weekday Selects Fragment. Why: The ordinal, weekday, and month selects share the row. How: This groups them with the connecting word.
+									</>
 
 
 								) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while norCadObj.dateMode isn't 'nthWeekday'.
 
 
-									<>
+									<>{ /* What: Plain Date Selects Fragment. Why: The month and day selects share the row. How: This groups them with the leading word. */ }
 
 
 										<span>Every</span>{ /* What: Every Span Element. Why: This is the inline control's own leading word. How: This renders the literal text "Every". */ }
@@ -752,7 +752,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 										/>{ /* What: Day-Of-Month Select Component. Why: This is the actual control for choosing the yearly anchor day, clamped to whatever the anchor month's own real length allows. How: This commits the chosen day straight through setPatFun. */ }
 
 
-									</> // What: Plain Date Selects Fragment. Why: The month and day selects share the row. How: This groups them with the leading word.
+									</>
 
 
 								) }

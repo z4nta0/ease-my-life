@@ -820,13 +820,13 @@ function ConSupCom () : React.JSX.Element {
 								sizValStr='sm'
 
 								onClick={ senForFun }
-							>
+							>{ /* What: Button Base Component. Why: This is the form's own actual submit action. How: This calls senForFun when clicked, disabling itself and relabeling while isaSenBoo is true. */ }
 
 
 								<FadLabCom labTexStr={ isaSenBoo ? 'Sending…' : 'Send' } />{ /* What: Fade Label Component. Why: The label cross-fades as a send starts and ends. How: This shows the busy or idle words, fading in whichever is new. */ }
 
 
-							</ButBasCom>{ /* What: Button Base Component. Why: This is the form's own actual submit action. How: This calls senForFun when clicked, disabling itself and relabeling while isaSenBoo is true. */ }
+							</ButBasCom>
 
 
 						</div>

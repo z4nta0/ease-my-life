@@ -64,7 +64,7 @@ const nexCarFun = ( picIdeStr : string ) : { nexIdeStr : string | undefined, nex
 
 // #region Exports
 
-export { nexCarFun }; // What: Named Export. Why: The picker controls and the tab's delete find the next card through this. How: This exports nexCarFun by name.
+export { nexCarFun }; // What: Named Export. Why: A save and a delete both find the next card through this. How: This exports nexCarFun by name.
 
 // #endregion Exports
 

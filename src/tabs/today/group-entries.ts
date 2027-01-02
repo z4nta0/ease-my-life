@@ -240,10 +240,11 @@ function samVisFun ( staAppObj : StaAppTyp, rcdCurObj : { hidden? : boolean, id 
  * groEntFun = Group Entries Function
  *
  * @summary
- * Buckets today's entries (real picks, day-off cards, charging cards,
- * and mini-tour launcher cards) by their own picker's group, in the
- * user's own saved group/picker order, falling back to encounter order
- * for anything not yet positioned.
+ * Buckets today's entries (real picks, day-off cards, charging cards, and
+ * mini-tour launcher cards) by their own picker's group, in the user's own
+ * saved group/picker order, falling back to picker order for groups not yet
+ * positioned and, within a group, placing unpositioned day-off, charging, and
+ * tutorial cards first and other unpositioned rows last.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -428,7 +429,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 
-	for ( const curPicObj of staAppObj.pickers ) { // What: First-Occurrence Order Pass. Why: A group not yet in the saved order still needs a stable position, taken from wherever it first appears among the user's own pickers. How: This appends any not-yet-collected group the first time a picker names it.
+	for ( const curPicObj of staAppObj.pickers ) { // What: First-Occurrence Order Pass. Why: A group not yet in the saved order still needs a stable position, taken from wherever it first appears among the user's own pickers. How: This appends a not-yet-collected group that has rows today, the first time a picker names it.
 
 
 		const bucHasBoo = groBucMap.has( curPicObj.group );       // What: Bucket Has Boolean. Why: Only a group that actually has rows today belongs in the display order. How: This checks groBucMap for the picker's own group.

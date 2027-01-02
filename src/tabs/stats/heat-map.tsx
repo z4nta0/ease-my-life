@@ -326,7 +326,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 			{ actDayNum === 0 ? ( // What: Empty Heatmap Check. Why: A heatmap with zero active days needs its own explanatory message instead of an all-empty grid. How: This renders that message only while actDayNum is zero, otherwise the real grid and detail panel below.
 
 
-				<div className={ cssModObj.staEmpDiv }>{ /* What: Stat Empty Div Element. Why: An empty heatmap needs to explain why there's no grid. How: This renders a scope-specific empty message. */ }
+				<div className={ cssModObj.staEmpDiv }>{ /* What: Stats Empty Div Element. Why: An empty heatmap needs to explain why there's no grid. How: This renders a scope-specific empty message. */ }
 					{ isaRemBoo // What: Heatmap Empty Expression. Why: The message names what's missing for the active scope. How: This picks the reminders or picks wording by isaRemBoo.
 						? `No reminders completed${ ranInsStr } yet.`                                            // What: Reminders Empty Branch. Why: The Reminders scope counts completions. How: This names reminders and the active range.
 						: `No picks logged${ ranInsStr }${ scoValStr !== 'all' ? ' for this picker' : '' } yet.` // What: Picks Empty Branch. Why: A pick scope counts logged picks. How: This names picks and the range, noting a single picker when scoped.

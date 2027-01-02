@@ -598,7 +598,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							claModObj={ cssModObj }
 							subTexStr={ RAN_NOT_STR }
 							weiHooStr='weiNonSpa'
-						/>{ /* What: None Row Component. Why: Random mode has no odds to set, so the shared Weight row stands in for a control. How: This shows the RAN_NOT_STR explanation and a "No weight" note. Its data-element-name-hook values are read by help mode and the tours. */ }
+						/>{ /* What: None Row Component. Why: Random mode has no odds to set, so the shared Weight row stands in for a control. How: This shows the RAN_NOT_STR explanation and a "No weight" note. Its data-element-name-hook values are read by help mode. */ }
 
 
 					</div>

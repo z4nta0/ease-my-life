@@ -1830,7 +1830,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const finTouFun = React.useCallback( () => { // What: Finish Tour Function. Why: This is genuine completion only, the primary button on a step whose `priStr` is 'Done'. How: This clears activeTour, calls the caller's own onFinTouFun, then lands back on a pristine, scrolled-to-top Today the same way skiTouFun below does, so a caller's last step does not need to remember to also be sttBoo just to stick the landing.
+	const finTouFun = React.useCallback( () => { // What: Finish Tour Function. Why: This is genuine completion only, the primary action on a 'Done' or solo step. How: This clears activeTour, calls the caller's own onFinTouFun, then lands back on a pristine, scrolled-to-top Today the same way skiTouFun below does, so a caller's last step does not need to remember to also be sttBoo just to stick the landing.
 
 
 		actStoObj.setOnbFun( { activeTour : null } ); // What: Active Tour Clear. Why: A finished tour must not still look resBoo to a future mount. How: This overwrites the persisted checkpoint with null.
@@ -2116,7 +2116,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		if ( !curSteObj ) { // What: No Step Guard. Why: See the clamp on curSteObj above; there is no valid step to track at all. How: This bails out cleanly rather than leave a permanent dim with nothing to click, calling skiTouFun (not finTouFun, see its own comment) since this is not a genuine completion.
+		if ( !curSteObj ) { // What: No Step Guard. Why: See the null fallback on curSteObj above; there is no valid step to track at all. How: This bails out cleanly rather than leave a permanent dim with nothing to click, calling skiTouFun (not finTouFun, see its own comment) since this is not a genuine completion.
 
 
 			skiTouFun(); // What: Skip Call. Why: A missing step is never genuine completion. How: This calls skiTouFun directly.
@@ -3096,7 +3096,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const porBodFun = ( porNodEle : React.ReactNode ) => createPortal( porNodEle, document.body ); // What: Portal Body Function. Why: Every branch of this component's own render needs to portal its JSX onto document.body rather than wherever GuiTouCom happens to be mounted in the tree. How: This forwards porNodEle straight into React's own createPortal.
 
 
-	const dimDivEle = <div className={ cssModObj.touDimDiv } />; // What: Dim Div Element. Why: A render with no coach to show still dims the page. How: This is the plain dim layer, rendered by both such branches below.
+	const dimDivEle = <div className={ cssModObj.touDimDiv } />; // What: Dim Div Element. Why: A render with no spotlight to show still dims the page. How: This is the plain dim layer, rendered by both such branches below.
 
 
 	if ( !curSteObj ) { // What: No Step Render Guard. Why: A step index advanced past the end of a `steObjArr` array whose last entry is not priStr:'Done' yet (most likely mid-content-authoring) is caught by the position-tracking effect above, which already calls skiTouFun the moment it sees this, but that is a separate effect firing after this render commits, so this render still needs to not crash reading off a null curSteObj in the meantime. How: This portals only the dim layer, like the 'target not found yet' case below but without its hidden measurer.

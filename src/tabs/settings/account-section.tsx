@@ -247,13 +247,13 @@ function AccForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamSt
 						kinValStr={ butKinStr }
 						sizValStr='sm'
 						type='submit'
-					>
+					>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
 
 
 						<FadLabCom labTexStr={ butLabStr } />{ /* What: Fade Label Component. Why: The label cross-fades when a form's button takes new words. How: This shows butLabStr, fading in whenever it changes. */ }
 
 
-					</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
+					</ButBasCom>
 
 
 				</div>
@@ -470,7 +470,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	const buyFocRef = React.useRef( false );                                                            // What: Buy Focus Reference. Why: Only a press that held focus gives it back. How: This holds whether "Unlock sync" held focus when pressed.
 	const nowButRef = React.useRef< HTMLButtonElement | null >( null );                                 // What: Now Button Reference. Why: "Sync now" must get focus back once it re-enables. How: This is attached to that button.
 	const nowPenRef = React.useRef< { focBoo : boolean, seeBoo : boolean } | null >( null );            // What: Now Pending Reference. Why: The result is announced only for a sync a person asked for, not for each background one. How: This holds whether "Sync now" held focus when pressed and whether the run has been seen, or null when none was asked for.
-	const choFocRef = React.useRef< { falEle : HTMLElement | null, movBoo : boolean } | null >( null ); // What: Choice Focus Reference. Why: The first-sync choice row unmounts once a choice is made, and a press that held focus must hand it on. How: This holds the nearest usable control outside the row and whether focus has moved on to "Sync now", or null when no press held focus.
+	const choFocRef = React.useRef< { falEle : HTMLElement | null, movBoo : boolean } | null >( null ); // What: Choice Focus Reference. Why: The first-sync choice row unmounts once a choice is made, and a press that held focus must hand it on. How: This holds the nearest usable control outside the row and whether focus has been moved to that stand-in, or null when no press held focus.
 
 
 	const buySynFun = () => { // What: Buy Sync Function. Why: The "Unlock sync" button starts the purchase. How: This marks the button busy and starts the checkout, clearing the mark if it fails to open.
@@ -931,13 +931,13 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 									sizValStr='sm'
 
 									onClick={ buySynFun }
-								>
+								>{ /* What: Button Base Component. Why: This starts the purchase. How: This opens Polar's checkout, disabled while it opens or while a purchase finishes, and relabeled while it opens. Its data-element-name-hook is read by the test suites. */ }
 
 
 									<FadLabCom labTexStr={ buyActBoo ? 'Opening checkout…' : 'Unlock sync' } />{ /* What: Fade Label Component. Why: The label cross-fades as the checkout starts opening. How: This shows the busy or idle words, fading in whichever is new. */ }
 
 
-								</ButBasCom>{ /* What: Button Base Component. Why: This starts the purchase. How: This opens Polar's checkout, disabled while it opens or while a purchase finishes, and relabeled while it opens. Its data-element-name-hook is read by the test suites. */ }
+								</ButBasCom>
 
 
 							</div>

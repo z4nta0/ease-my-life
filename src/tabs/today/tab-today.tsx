@@ -3095,7 +3095,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		const picNamSet = new Set< string >(); // What: Picked Name Set. Why: Item names already committed to today's list so far (lowercased) are fed to any avoidDuplicates picker below so it won't re-surface an item another picker already put on today's list; seeded with carried-over cadence picks (still "on the list" today, just not freshly picked), then grown as each fresh pick lands, in encounter order, matching "as it is being built" rather than checking against the final list. How: This is read by PIC_NAM_OBJ.picIteFun's own excNamSet option and added to throughout the loop below.
+		const picNamSet = new Set< string >(); // What: Picked Name Set. Why: Item names already on today's list so far (lowercased) are fed to any avoidDuplicates picker below so it won't re-surface an item an earlier picker already put on the list, matching "as it is being built" rather than checking against the final list. How: This is read by PIC_NAM_OBJ.picIteFun's own excNamSet option and grown through the loop below, in encounter order, by each carried-over cadence pick and each fresh pick.
 
 		const daoCarArr : EntDesTyp[]                                                                        = [];        // What: Day-Off Card Array. Why: One card per triggered conditional (first hit wins) is collected here before the commit. How: This is pushed to inside the main loop below.
 		const carShoSet : Set< string >                                                                      = new Set(); // What: Card Shown Set. Why: Only the first suppressed picker for a given conditional should surface its own day-off card. How: This is checked and added to inside the main loop below.
@@ -3159,7 +3159,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					const carIteObj = staAppObj.items.find( ( curIteObj ) => curIteObj.id === exiEntObj.itemId ); // What: Carried Item Object. Why: The carried item's own name still needs to join picNamSet, same as a fresh pick would. How: This finds the item matching exiEntObj's own itemId.
 
 
-					if ( carIteObj ) picNamSet.add( carIteObj.name.toLowerCase() ); // What: Carried Name Add. Why: An avoidDuplicates picker elsewhere in this loop must not re-surface an item this carried card already shows. How: This adds carIteObj's own lowercased name to picNamSet.
+					if ( carIteObj ) picNamSet.add( carIteObj.name.toLowerCase() ); // What: Carried Name Add. Why: A later avoidDuplicates picker in this loop must not re-surface an item this carried card already shows. How: This adds carIteObj's own lowercased name to picNamSet.
 
 
 
@@ -4528,7 +4528,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								aria-label='Ease My Life, go to the Today page'
 
 								onClick={ onNavHomFun }
-							>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the top of Today. How: This calls onNavHomFun on click. Logo colors are wired to the UI theme: the border and easing-checkmark use currentColor, which braMarBut sets to var(--acc-mai-col); the grid lines use var(--acc-tin-col), the accent tint color. Its data-element-name-hook is read by help mode. */ }
+							>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the top of Today. How: This calls onNavHomFun on click. Logo colors are wired to the UI theme: the border and easing-checkmark use currentColor, which braMarBut sets to var(--acc-mai-col); the grid lines use var(--acc-tin-col), the accent tint color. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								<BraMarCom
@@ -5684,13 +5684,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 												kinValStr='secondary'
 
 												onClick={ () => setConGenBoo( true ) }
-											>
+											>{ /* What: Button Base Component. Why: This is the actual working "Regenerate" trigger, opening the confirm prompt above. How: This sets conGenBoo, disabled and relabeled while a cascade is already in flight. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 												<FadLabCom labTexStr={ genActBoo ? 'Generating…' : 'Regenerate' } />{ /* What: Fade Label Component. Why: The label cross-fades as a generation starts and ends. How: This shows the busy or idle words, fading in whichever is new. */ }
 
 
-											</ButBasCom> // What: Button Base Component. Why: This is the actual working "Regenerate" trigger, opening the confirm prompt above. How: This sets conGenBoo, disabled and relabeled while a cascade is already in flight. Its data-element-name-hook is read by the tours, help mode, and the test suites.
+											</ButBasCom>
 
 
 										) }

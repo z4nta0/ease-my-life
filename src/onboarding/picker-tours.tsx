@@ -5,10 +5,10 @@
 
 import { buiTs1Fun    } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every picker tutorial opens on the Pickers nav-button step the page tours share. How: This is called in PicTouCom's steObjArr with the Pickers key and button label.
 import { cliEleFun    } from './click-element.ts';               // What: Click Element Function. Why: A tour undoes a step through the real control only while it exists. How: This is called with the control's selector.
-import { emlTouObj    } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes the running tour's prefill data for the real create-picker form and clears it again on every exit path. How: This is written to via .set() in the steps' run functions and the exit paths below, such as cloTouFun, and read via .get() in PicTouCom's Back handler.
+import { emlTouObj    } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes the running tour's prefill data for the real create-picker form and clears it again on every exit path. How: This is written to via .set() in the steps' run functions, the Back handler, and the exit paths below, such as cloTouFun, and read via .get() in PicTouCom's Back handler.
 import { GuiTouCom    } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives this picker mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-picker step array.
 import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph identifying this as a picker tutorial. How: This is rendered inside the intro modal's icon prop below.
-import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each picker mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this picker's own icon/title/paragraphs/pills.
+import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each picker mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed the shared picker icon and this picker's own title, paragraphs, and pills.
 import { ONB_ASP_ARR  } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set PIC_SAM_OBJ below indexes by ID. How: This is PIC_SAM_OBJ's own source array below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';               // What: Pickers Namespace Object. Why: A sample's day overrides become the drift values the item editor stores. How: This is called via PIC_NAM_OBJ.dayDriFun. It also checks which kind a mode is.
 import { PIC_TOU_STR  } from '../state/tour-bus.ts';             // What: Picker Tour String. Why: A picker mini-tour ID opens with this prefix. How: This is joined or matched against a tour ID.
@@ -1010,7 +1010,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 				onBegTouFun={ () => setTouPhaStr( 'tour' ) } // What: On Begin Tour Function. Why: Accepting the intro modal must start the spotlight tour. How: This sets touPhaStr to 'tour'.
 				onSkiTouFun={ () => cloTouFun( 'cancelled' ) } // What: On Skip Tour Function. Why: Skipping from the intro modal must mark the card cancelled without touching the underlying sample picker. How: This calls cloTouFun with 'cancelled'.
-			/> // What: Intro Modal Component. Why: This is this sample's own opening screen, shown before any spotlight step ever does. How: This is passed this sample's own icon/title/paragraphs/pills and the onBegTouFun/onSkiTouFun handlers above.
+			/> // What: Intro Modal Component. Why: This is this sample's own opening screen, shown before any spotlight step ever does. How: This is passed the shared picker icon, this sample's own title, paragraphs, and pills, and the onBegTouFun/onSkiTouFun handlers above.
 
 
 		);

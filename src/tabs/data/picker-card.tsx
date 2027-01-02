@@ -23,7 +23,7 @@ import { freEdiFun   } from './list-sorting.ts';         // What: Freeze Edited 
 import { IcoSvgCom   } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The vacation toggle needs a recognizable glyph. How: This is rendered inside the toggle.
 import { InfTipCom   } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A truncated mode or group label still needs to show its full text on demand. How: This wraps those two labels.
 import { iteKeyFun   } from '../../state/store.ts';      // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
-import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math the picking engine uses. How: This is called for the ease band and its day conversion. It also checks which kind a mode is.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math the picking engine uses. How: This is called for the picking engine's own rules, such as an item's ease band.
 import { PicConCom   } from './picker-controls.tsx';     // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks and when-it-runs body. How: This is rendered inside the Controls disclosure.
 import { rmvTarFun   } from './row-close.ts';            // What: Remove Target Function. Why: A removed row must hand focus to a neighbor or the add button. How: This builds that lookup from the shown rows.
 import { RowAddCom   } from './section-parts.tsx';       // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the item list.
@@ -599,7 +599,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 							onCanNewFun={ canNewFun }
 							onColConFun={ () => actStoObj.togColFun( conKeyFun( picCurObj.id ) ) }
-							onOpeSecFun={ () => { // What: On Open Section Function. Why: The draft's first "Add Items" click must open the Items section and also queue a ready-to-type new item. How: This keeps a new row open elsewhere, then opens draIteBoo and arms penAutBoo together.
+							onOpeSecFun={ () => { // What: On Open Section Function. Why: The draft's first "Add Items" click must open the Items section and also queue a ready-to-type new item. How: This keeps and closes a new row open on another picker, then sets draIteBoo and penAutBoo.
 
 
 								if ( newIteRef.current && !ownNewBoo ) cloIteFun(); // What: Other New Row Guard. Why: A new row open on another picker would block the draft's first item, leaving "Add Items" disabled with nothing to focus. How: This keeps that row and closes it first.

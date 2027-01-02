@@ -231,7 +231,8 @@ function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : s
  *
  * @example
  * ```ts
- * sorEntFun(rowOneObj, rowTwoObj, sorKeyStr) // => -1 | 0 | 1
+ * sorEntFun(rowOneObj, rowTwoObj, sorKeyStr)
+ * // => a negative number, 0, or a positive number
  * ```
  *
 */

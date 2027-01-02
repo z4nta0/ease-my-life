@@ -693,7 +693,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 	const { cmtDraFun, draTasObj, patDraFun } = useTasDraFun( actStoObj, opeTasObj ); // What: Commit Draft Function. Why: The open row's name input and schedule editor both edit one local draft, committed when the row closes or saves. How: This calls useTasDraFun with the open reminder and keeps its commit. // What: Draft Task Object. Why: The row's controls show the draft. How: This keeps the draft reminder. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
-	const hanDraRef = React.useRef< TasRcdTyp | null >( null ); // What: Handled Draft Reference. Why: A draft that was already saved or cancelled must not be committed again when its row unmounts afterward. How: This holds the last draft object keeTasFun committed or "Cancel" dropped.
+	const hanDraRef = React.useRef< TasRcdTyp | null >( null ); // What: Handled Draft Reference. Why: A draft that was already saved, cancelled, or deleted must not be committed again when its row unmounts afterward. How: This holds the last draft object keeTasFun committed, or "Cancel" or "Delete" dropped.
 
 
 
@@ -707,7 +707,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	 * store as drafted (addTasFun de-duplicates its name, an emptied one
 	 * falling back to the default), while any other reminder commits only its
 	 * changed fields. Does nothing when no row is open or this exact draft was
-	 * already committed or cancelled.
+	 * already committed, cancelled, or deleted.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -725,7 +725,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const keeTasFun = () => { // What: Keep Task Function. Why: Saving, collapsing, or otherwise closing a reminder row keeps its edits. How: This adds a new reminder as drafted, or commits a stored one's changed fields, skipping a draft already handled.
 
 
-		if ( !draTasObj || hanDraRef.current === draTasObj ) return; // What: Handled Draft Guard. Why: There's nothing to keep without a draft, or once this draft was already saved or cancelled. How: This bails out in either case.
+		if ( !draTasObj || hanDraRef.current === draTasObj ) return; // What: Handled Draft Guard. Why: There's nothing to keep without a draft, or once this draft was already saved, cancelled, or deleted. How: This bails out in either case.
 
 
 
@@ -981,7 +981,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 						sumTexStr={ `${ REM_MAT_ARR.length } settings` }
 
 						onTogCatFun={ () => actStoObj.togColFun( REM_CON_STR ) }
-					/>{ /* What: Disclosure Toggle Component. Why: Controls is a nested collapsible, open by default, remembered per section. How: This toggles conColBoo via actStoObj.togColFun, hinting at REM_MAT_ARR's own length while collapsed. */ }
+					/>{ /* What: Category Toggle Component. Why: Controls is a nested collapsible, open by default, remembered per section. How: This toggles conColBoo via actStoObj.togColFun, hinting at REM_MAT_ARR's own length while collapsed. */ }
 
 
 
@@ -1009,7 +1009,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 						sumTexStr={ `${ visTasArr.length } ${ visTasArr.length === 1 ? 'item' : 'items' }` } // What: Summary Text String. Why: The collapsed Items toggle hints at how many reminders it holds, in singular or plural. How: This joins the count with "item" when it is 1 and "items" otherwise.
 
 						onTogCatFun={ () => actStoObj.togColFun( REM_ITE_STR ) }
-					/>{ /* What: Disclosure Toggle Component. Why: Items is a nested collapsible, open by default, remembered per section. How: This toggles iteColBoo via actStoObj.togColFun, hinting at how many reminders it holds while collapsed. */ }
+					/>{ /* What: Category Toggle Component. Why: Items is a nested collapsible, open by default, remembered per section. How: This toggles iteColBoo via actStoObj.togColFun, hinting at how many reminders it holds while collapsed. */ }
 
 
 

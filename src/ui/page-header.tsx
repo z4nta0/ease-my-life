@@ -120,7 +120,7 @@ function PagHeaCom ( { cliIdeStr, helButNod, intNodArr, isaTigBoo, kicTexStr, on
 					aria-label='Ease My Life, go to the Today page'
 
 					onClick={ onNavHomFun }
-				>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the Today tab. How: This wraps the logo SVG and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the Today tab. How: This wraps the logo SVG and calls onNavHomFun on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 					<BraMarCom

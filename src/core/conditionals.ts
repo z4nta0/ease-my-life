@@ -374,10 +374,10 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
  *                    gating conditional whose first completion of the day is
  *                    being applied.
  *
- * @returns A patch object with whichever of value/triggered/
- *          chargedToday/chargeStep actually changed, or null when conCurObj is
- *          missing, disabled, not a value-family mode, or already charged
- *          today.
+ * @returns A patch object with the fields its branch sets, among
+ *          value/triggered/chargedToday/chargeStep, changed or not, or null
+ *          when conCurObj is missing, disabled, not a value-family mode, or
+ *          already charged today.
  *
  * @example
  * ```ts
@@ -489,9 +489,9 @@ function advValFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
  * @param conCurObj - Conditional Current Object: The conditional whose own
  *                    day-off card was just completed.
  *
- * @returns A patch object with whichever of value/triggered/chargeStep
- *          actually changed, or null for a missing conCurObj or a
- *          probability-family mode.
+ * @returns A patch object with the fields its branch sets, among
+ *          value/triggered/chargeStep, changed or not, or null for a missing
+ *          conCurObj or a probability-family mode.
  *
  * @example
  * ```ts

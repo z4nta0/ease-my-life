@@ -11,7 +11,7 @@ import { redMotFun } from '../../utils/motion.ts';     // What: Reduced Motion F
 import type { Dispatch       } from 'react';                     // What: Dispatch Type. Why: The close and cancel helpers take a state setter. How: This types the open row setter.
 import type { RefObject      } from 'react';                     // What: Reference Object Type. Why: The cancel helper writes two of the list's refs. How: This types them.
 import type { SetStateAction } from 'react';                     // What: Set State Action Type. Why: The open row setter takes an updater function. How: This types the setter's argument.
-import type { TrgMapTyp      } from '../../ui/focus-handoff.ts'; // What: Trigger Map Type. Why: The removal helper looks up each row's button by key. How: This types its trgMapObj.
+import type { TrgMapTyp      } from '../../ui/focus-handoff.ts'; // What: Trigger Map Type. Why: The removal helper looks up the neighboring rows' buttons and the add button by key. How: This types its trgMapObj.
 
 // #endregion Imports
 

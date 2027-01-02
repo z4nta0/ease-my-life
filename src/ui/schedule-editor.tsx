@@ -1339,7 +1339,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 							key={ tasRcdObj.dateMode } // What: Date Mode Key. Why: The row for a newly picked date mode should fade in. How: This remounts the row when the date mode changes.
 
 							className={` ${ cssModObj.fieRowDiv }   ${ cssModObj.fieRowDivSwap } `}
-						>{ /* What: Field Row Div Element. Why: Both date modes read their select together with the "On the" label as one sentence. How: This wraps the "On the" label and whichever select the date mode picks below. */ }
+						>{ /* What: Field Row Div Element. Why: Both date modes read their select together with the "On the" label as one sentence. How: This wraps the "On the" label and whichever selects the date mode picks below. */ }
 
 
 							<span>On the</span>{ /* What: On-The Span Element. Why: This is the inline row's own leading words. How: This renders the literal text "On the". */ }

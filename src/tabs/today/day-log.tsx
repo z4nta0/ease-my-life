@@ -1149,7 +1149,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 				className={ cssModObj.staNonSpa }
 
 				data-element-name-hook='logStaSpa'
-			>—</span> // What: Status None Span Element. Why: An item with no pick-log rows today still needs a placeholder in its status column. How: This renders an em-dash display glyph. Its data-element-name-hook is read by help mode.
+			>—</span> // What: Status None Span Element. Why: An item with no pick-log rows today still needs a placeholder in its status column. How: This renders an em-dash display glyph. Its data-element-name-hook is read by help mode and the test suites.
 
 
 		);
@@ -1189,7 +1189,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 			className={ cssModObj.rowStaSpa }
 
 			data-element-name-hook='logStaSpa'
-		>{ /* What: Row Status Span Element. Why: This is StaChiCom's own root element, holding every chip this item earned today. How: This maps each status key into a chip slot below, drawn while chiKeyArr holds the key. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Row Status Span Element. Why: This is StaChiCom's own root element, holding every chip this item earned today. How: This maps each status key into a chip slot below, drawn while chiKeyArr holds the key. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 			{ CHI_KEY_ARR.map( ( chiKeyStr ) => ( // What: Chip Map Callback. Why: Each status keeps its own place, so a chip that goes away can fade out there. How: This renders one StaIcoCom per key, shown while chiKeyArr holds the key.
@@ -1386,7 +1386,7 @@ function TabHeaCom ( { heaLabStr = 'Item' } : ThcProTyp ) : React.JSX.Element {
 				className={ cssModObj.heaStaSpa }
 
 				data-element-name-hook='logStaSpa'
-			>Status</span>{ /* What: Header Status Span Element. Why: The last column is a plain text header, no glyph needed. How: This renders the literal text "Status". Its data-element-name-hook is read by help mode. */ }
+			>Status</span>{ /* What: Header Status Span Element. Why: The last column is a plain text header, no glyph needed. How: This renders the literal text "Status". Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 		</div>
@@ -1677,7 +1677,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 									className={ cssModObj.rowStaSpa }
 
 									data-element-name-hook='logStaSpa'
-								>{ /* What: Row Status Span Element. Why: The last column shows whether this conditional actually fired today. How: This renders the triggered/not-triggered pill below. Its data-element-name-hook is read by help mode. */ }
+								>{ /* What: Row Status Span Element. Why: The last column shows whether this conditional actually fired today. How: This renders the triggered/not-triggered pill below. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 									<span className={` ${ cssModObj.staPilSpa }   ${ trgFlaBoo ? cssModObj.staPilSpaTriggered : cssModObj.staPilSpaUntriggered } `}>{ trgFlaBoo ? 'Triggered' : 'Not triggered' }</span>{ /* What: Status Pill Span Element. Why: This is the actual triggered/not-triggered indicator. How: This renders its own text/class from trgFlaBoo. */ }
@@ -2280,7 +2280,7 @@ function LogChiCom ( { onTogLogFun, open } : LccProTyp ) : React.JSX.Element {
 
 
 			} }
-		>{ /* What: Log Chip Button Element. Why: This is LogChiCom's own single rendered element. How: This shows open through its aria-pressed state, which its styling keys off, and toggles the panel without the click reaching an ancestor. Its data-element-name-hook is read by help mode and the test suites. */ }
+		>{ /* What: Log Chip Button Element. Why: This is LogChiCom's own single rendered element. How: This shows open through its aria-pressed state, which its styling keys off, and toggles the panel without the click reaching an ancestor. Its data-element-name-hook is read by help mode, the Today tab's focus code, and the test suites. */ }
 
 
 			<IcoSetCom
@@ -2351,7 +2351,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 	const visTasArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, ancDatObj ); // What: Visible Task Array. Why: The status below needs to know which tasks are actually due today. How: This calls TAS_NAM_OBJ.visTodFun with staAppObj's own tasks/reminderOpts/holidays and ancDatObj.
 	const visIdeSet = new Set( visTasArr.map( ( curTasObj ) => curTasObj.id ) );                                       // What: Visible Identifier Set. Why: The status below needs a fast membership check, not a repeated array scan. How: This maps visTasArr down to just its own IDs.
 
-	const skiIdeSet = new Set( // What: Skipped Identifier Set. Why: The status below needs to know which tasks were manually skipped specifically today. How: This filters staAppObj's own reminderSkipLog down to today's own rows, then maps to their own taskId.
+	const skiIdeSet = new Set( // What: Skipped Identifier Set. Why: The status below needs to know which tasks were manually skipped on the anchor day. How: This filters staAppObj's own reminderSkipLog down to that day's rows, then maps to their own taskId.
 
 
 		staAppObj.reminderSkipLog // What: Skip Log Source. Why: Every manual skip ever recorded is a candidate. How: This reads the skip log.

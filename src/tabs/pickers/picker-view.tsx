@@ -1218,7 +1218,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 				hinTagStr='p'
 				hinTexAny={ modInfObj.hinArr }
 				hooNamStr='picHinPar'
-			/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each in its own hint paragraph. How: This renders the shared hint with the picHinPar class and hook, as paragraphs. Its data-element-name-hook is read by help mode. */ }
+			/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each in its own hint paragraph. How: This renders the shared hint with the picHinPar class and hook, as paragraphs. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 
@@ -1234,7 +1234,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 				className={ cssModObj.picRunDiv }
 
 				data-element-name-hook='picRunDiv'
-			>{ /* What: Picker Run Div Element. Why: The stage and its action buttons form one visual unit. How: This wraps picStaDiv and picActDiv together. Its data-element-name-hook is read by the tours and help mode. */ }
+			>{ /* What: Picker Run Div Element. Why: The stage and its action buttons form one visual unit. How: This wraps picStaDiv and picActDiv together. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 				<div className={ cssModObj.picStaDiv }>{ /* What: Picker Stage Div Element. Why: One of four states (idle, running-or-done, sent, or empty) shows at a time. How: This wraps whichever of the branches below currently matches runPhaStr. */ }
@@ -1478,13 +1478,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 							} }
-						>
+						>{ /* What: Button Base Component. Why: This is the way into a first cycle from the idle stage. How: This calls runPicFun, disabling and relabeling itself while busPicBoo is true. Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
 							<FadLabCom labTexStr={ busPicBoo ? 'Picking…' : 'Pick One' } />{ /* What: Fade Label Component. Why: The label cross-fades as a run starts and ends. How: This shows the busy or idle words, fading in whichever is new. */ }
 
 
-						</ButBasCom> // What: Button Base Component. Why: This is the way into a first cycle from the idle stage. How: This calls runPicFun, disabling and relabeling itself while busPicBoo is true. Its data-element-name-hook is read by the tours and the test suites.
+						</ButBasCom>
 
 
 					) }

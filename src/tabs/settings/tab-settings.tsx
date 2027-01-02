@@ -29,7 +29,7 @@ import { RED_MOT_STR  } from '../../utils/motion.ts';               // What: Red
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: The reduced-motion note needs to know whether the user prefers reduced motion. How: This is checked to start redMotBoo.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for a scroll's behavior.
-import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: The Daily Generator's mode and run time fall back to the one default the seed owns. How: This reads DEF_RUN_STR from it.
+import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: A saved setting that's missing falls back to the one default the seed owns. How: This reads those defaults from it, such as DEF_RUN_STR.
 import { SegConCom    } from '../../ui/segmented-control.tsx';      // What: Segment Control Component. Why: The tab-bar-placement control is a 3-way exclusive choice, the exact shape this shared control renders. How: This renders the bottom/side/top options, driven by the persisted tabPlacement value.
 import { SET_HEL_ARR  } from '../../help/settings-catalog.tsx';     // What: Settings Help Array. Why: Help mode needs this tab's own catalog of tooltip targets. How: This is passed straight to HelOveCom.
 import { StyRadCom    } from './style-radio.tsx';                   // What: Style Radio Component. Why: Appearance's "Picker animation" and "Completion celebration" pickers share one radio list. How: This is rendered twice in TabSetCom's Appearance section.
@@ -1306,7 +1306,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										ariLabStr='System preference'
 
 										onTogSwiFun={ () => actStoObj.setSysFun( !appCurObj.autoSystem ) }
-									/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual theme selection. How: This calls actStoObj.setSysFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
+									/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual theme selection. How: This calls actStoObj.setSysFun with the toggled value when clicked. Its data-element-name-hook is read by help mode. */ }
 
 
 								</div>
@@ -1560,7 +1560,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									ariLabStr='Run the Daily Generator automatically'
 
 									onTogSwiFun={ () => actStoObj.daiModFun( daiModStr === 'auto' ? 'manual' : 'auto' ) } // What: On Toggle Switch Function. Why: Each press flips the generator between its two modes. How: This saves 'manual' while daiModStr is 'auto' and 'auto' otherwise.
-								/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual generator runs. How: This calls actStoObj.daiModFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
+								/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual generator runs. How: This calls actStoObj.daiModFun with the toggled value when clicked. Its data-element-name-hook is read by help mode. */ }
 
 
 							</div>

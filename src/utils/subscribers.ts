@@ -108,7 +108,7 @@ function subMakFun () : SmfResTyp {
 	 *
 	 * @summary
 	 * Registers a callback to hear about every change the module reports
-	 * through notSubFun. A callback that throws is swallowed there, so one
+	 * through notSubFun. What a callback throws is swallowed there, so one
 	 * broken listener never stops the others.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
