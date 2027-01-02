@@ -37,7 +37,7 @@ type SnaRcdTyp = { // What: Snapshot Record Type. Why: An element's look, and wh
 
 
 
-declare global { // What: Global Declaration Block. Why: The settle helper hands what just animated to the snapshot helper, and each runs in its own call inside the page. How: This declares the test's own window value both read.
+declare global { // What: Global Declaration Block. Why: The settle helper hands what just animated to the snapshot helper, and each runs in its own call inside the page. How: This declares the test's own window value, which the settle writes and the snapshot reads.
 
 
 	interface Window { // What: Window Interface. Why: A test's own value on window needs a type, and only an interface merges with the built-in Window. How: This adds the animated property map.

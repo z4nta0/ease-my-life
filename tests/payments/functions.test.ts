@@ -593,7 +593,7 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 	}
 
-	finally { globalThis.fetch = oriFetFun; } // What: Fetch Restore. Why: Later tests need the real fetch. How: This puts it back.
+	finally { globalThis.fetch = oriFetFun; } // What: Fetch Restore. Why: The stub must not outlast this test, even when it fails. How: This puts the real fetch back.
 
 
 } );

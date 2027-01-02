@@ -836,7 +836,7 @@ async function opeImpFun ( curPagObj : Page ) : Promise< void > {
 
 	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( await dowFilObj.path() ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets the downloaded backup on the input.
 
-	await curPagObj.locator( '#impConSpa' ).waitFor(); // What: Replace Warning Wait. Why: The checks read the page once the confirm row shows. How: This waits for the row's replace warning, the span the confirm pair describes.
+	await curPagObj.locator( '#impConSpa' ).waitFor(); // What: Replace Warning Wait. Why: The checks read the page once the confirm row shows. How: This waits for the row's replace warning, the span that describes the confirm "Import" button.
 
 	await curPagObj.waitForFunction( () => document.activeElement?.getAttribute( 'aria-describedby' ) === 'impConSpa' ); // What: Confirm Focus Wait. Why: The page moves focus onto the confirm "Import" button a moment after the pair shows, and a keyboard walk begun before that would have its first Tab pulled back. How: This waits for focus to land on the button the warning describes.
 

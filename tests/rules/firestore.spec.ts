@@ -13,7 +13,7 @@ import { initializeTestEnvironment } from '@firebase/rules-unit-testing';  // Wh
 import { readFileSync              } from 'node:fs';                       // What: Read File Sync. Why: The emulator is given the real rules file. How: This reads it.
 import { setDoc                    } from 'firebase/firestore';            // What: Set Doc. Why: Write rules are checked. How: This writes a document.
 import { setLogLevel               } from 'firebase/firestore';            // What: Set Log Level. Why: Refusals the tests expect shouldn't fill the output. How: This silences the SDK's logging.
-import { test                      } from '@playwright/test';              // What: Test. Why: Each rule is its own test. How: This declares them.
+import { test                      } from '@playwright/test';              // What: Test. Why: The rules are checked in separate tests. How: This declares them.
 
 
 import type { RulesTestEnvironment } from '@firebase/rules-unit-testing'; // What: Rules Test Environment. Why: Every test reads and writes through it. How: This types it.
@@ -30,8 +30,8 @@ import type { TokenOptions         } from '@firebase/rules-unit-testing'; // Wha
  * Checks firestore.rules in the local Firebase Emulator, which npm run
  * test:rules starts and stops around this suite. Its tests cover what each
  * kind of account may read and write, such as a paid account with a verified
- * email moving its manifest on one revision at a time, and check that anything
- * else is refused.
+ * email moving its manifest on one revision at a time, and check that requests
+ * outside that, such as a skipped revision, are refused.
  *
  * Sections:
  *  - Constants

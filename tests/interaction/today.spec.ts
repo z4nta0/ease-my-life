@@ -352,7 +352,7 @@ test( 'a Today card lifts on hover and presses in, but not in Edit Mode', async 
 
 
 
-test( 're-rolling and skipping animate and save', async ( { page : curPagObj } ) => { // What: Re-Roll And Skip Test. Why: Both card actions must work and animate. How: This re-rolls one card and skips another, waiting for each save and checking each animation.
+test( 're-rolling and skipping animate and save', async ( { page : curPagObj } ) => { // What: Re-Roll And Skip Test. Why: Both card actions must work and animate. How: This re-rolls one card, then skips a card, waiting for each save and checking each animation.
 
 
 	// #region Re-Roll
