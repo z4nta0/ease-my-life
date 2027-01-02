@@ -850,28 +850,6 @@
 
 
 }
-.conRowDiv { /* What: Conditional Row Div. Why: A conditional's row tints in the accent and joins the rested line under it. How: This sets an accent tint and drops its divider, after the shared row rule so it wins. */
-
-
-	background    : oklch( from var( --acc-mai-col ) 0.93 0.05 h ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	border-bottom : 0;
-	margin-bottom : var( --spa-ver-m07 );                           /* Spacing Vertical Base Minus 7 ~= 2.035px */
-
-
-}
-@container appRooDiv ( max-width : 500px ) { /* What: Very Narrow Conditional Row Div. Why: At 500px and below the status column shrinks too. How: This applies only when the app is 500px wide or less. */
-
-
-	.conRowDiv { /* What: Tightest Conditional Row Div. Why: The row keeps room for its "Triggered" pill. How: This narrows the three value columns so the wider status column still fits. */
-
-
-		grid-template-columns : 1fr calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px, Vertical Rhythm Base Plus 6 ~= 78.751px */
-
-
-	}
-
-
-}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Table Row Div And Conditional Row Div. Why: Someone who asked for less motion shouldn't see the row's fill fade. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -911,34 +889,6 @@
 	display     : flex;
 	gap         : var( --spa-ver-m03 ) var( --spa-hor-m03 ); /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
 	min-width   : 0;
-
-
-}
-@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Name Row Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
-
-
-	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
-
-
-		flex-wrap : wrap;
-		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
-
-
-	}
-
-
-}
-@container appRooDiv ( max-width : 640px ) { /* What: Narrow Name Row Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
-
-
-	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
-
-
-		flex-wrap : wrap;
-		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
-
-
-	}
 
 
 }
@@ -984,34 +934,6 @@
 
 
 }
-@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Row Name Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
-
-
-	.conRowDiv .rowNamSpa { /* What: Full-Width Row Name Span In Conditional Row Div. Why: The name takes its own line above the pill. How: This makes it span the whole row. */
-
-
-		flex  : 0 0 100%;
-		width : 100%;
-
-
-	}
-
-
-}
-@container appRooDiv ( max-width : 640px ) { /* What: Narrow Row Name Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
-
-
-	.conRowDiv .rowNamSpa { /* What: Full-Width Row Name Span In Conditional Row Div. Why: The name takes its own line above the pill. How: This makes it span the whole row. */
-
-
-		flex  : 0 0 100%;
-		width : 100%;
-
-
-	}
-
-
-}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Name Span. Why: Someone who asked for less motion shouldn't see the name's color fade. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -1046,40 +968,6 @@
 	background   : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
 	border-color : var( --bor-mai-col ); /* Border Main Color = oklch( 0.91 0.005 240 ) */
 	color        : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-
-
-}
-@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Conditional Mode Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
-
-
-	.conRowDiv .conModSpa { /* What: Wrapped Conditional Mode Span In Conditional Row Div. Why: Under its name the pill sizes to its text, lined up with the name. How: This makes it a left-aligned block capped at a rhythm step, nudged left to align. */
-
-
-		display     : block;
-		margin-left : calc( var( --spa-hor-m05 ) * -1 );   /* Spacing Horizontal Base Minus 5 ~= -3.572px */
-		max-width   : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
-		text-align  : left;
-		width       : auto;
-
-
-	}
-
-
-}
-@container appRooDiv ( max-width : 640px ) { /* What: Narrow Conditional Mode Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
-
-
-	.conRowDiv .conModSpa { /* What: Wrapped Conditional Mode Span In Conditional Row Div. Why: Under its name the pill sizes to its text, lined up with the name. How: This makes it a left-aligned block capped at a rhythm step, nudged left to align. */
-
-
-		display     : block;
-		margin-left : calc( var( --spa-hor-m05 ) * -1 );   /* Spacing Horizontal Base Minus 5 ~= -3.572px */
-		max-width   : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
-		text-align  : left;
-		width       : auto;
-
-
-	}
 
 
 }
@@ -1342,6 +1230,178 @@
 }
 
 /* #endregion tabRowDiv */
+
+
+
+/* #region conRowDiv */
+
+.conRowDiv { /* What: Conditional Row Div. Why: A conditional's row tints in the accent and joins the rested line under it. How: This sets an accent tint and drops its divider, after the shared row rule so it wins. */
+
+
+	background    : oklch( from var( --acc-mai-col ) 0.93 0.05 h ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	border-bottom : 0;
+	margin-bottom : var( --spa-ver-m07 );                           /* Spacing Vertical Base Minus 7 ~= 2.035px */
+
+
+}
+@container appRooDiv ( max-width : 500px ) { /* What: Very Narrow Conditional Row Div. Why: At 500px and below the status column shrinks too. How: This applies only when the app is 500px wide or less. */
+
+
+	.conRowDiv { /* What: Tightest Conditional Row Div. Why: The row keeps room for its "Triggered" pill. How: This narrows the three value columns so the wider status column still fits. */
+
+
+		grid-template-columns : 1fr calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px, Vertical Rhythm Base Plus 6 ~= 78.751px */
+
+
+	}
+
+
+}
+
+
+/* #region rowFirSpa */
+
+/* What: Row First Span Pointer. Why: A conditional's name and subline stack in the first column as an item's do. How: Its rule sits in the rowFirSpa region of the tabRowDiv region. */
+
+
+/* #region namRowSpa */
+
+/* What: Name Row Span Pointer. Why: A conditional's name and mode pill share the row the shared rule draws. How: Its shared rule sits in the namRowSpa region of the tabRowDiv region, and its conditional-row variants follow here. */
+@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Name Row Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
+
+
+	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
+
+
+		flex-wrap : wrap;
+		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
+
+
+	}
+
+
+}
+@container appRooDiv ( max-width : 640px ) { /* What: Narrow Name Row Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
+
+
+	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
+
+
+		flex-wrap : wrap;
+		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
+
+
+	}
+
+
+}
+
+/* What: Row Name Span Pointer. Why: A conditional's name leads its row as an item's name does. How: Its shared rules sit in the namRowSpa region of the tabRowDiv region, and its conditional-row variants follow here. */
+@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Row Name Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
+
+
+	.conRowDiv .rowNamSpa { /* What: Full-Width Row Name Span In Conditional Row Div. Why: The name takes its own line above the pill. How: This makes it span the whole row. */
+
+
+		flex  : 0 0 100%;
+		width : 100%;
+
+
+	}
+
+
+}
+@container appRooDiv ( max-width : 640px ) { /* What: Narrow Row Name Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
+
+
+	.conRowDiv .rowNamSpa { /* What: Full-Width Row Name Span In Conditional Row Div. Why: The name takes its own line above the pill. How: This makes it span the whole row. */
+
+
+		flex  : 0 0 100%;
+		width : 100%;
+
+
+	}
+
+
+}
+
+/* What: Conditional Mode Span Pointer. Why: A conditional's mode pill sits beside its name. How: Its shared rules sit in the bloHeaDiv region and the namRowSpa region of the tabRowDiv region, and its conditional-row variants follow here. */
+@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Conditional Mode Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
+
+
+	.conRowDiv .conModSpa { /* What: Wrapped Conditional Mode Span In Conditional Row Div. Why: Under its name the pill sizes to its text, lined up with the name. How: This makes it a left-aligned block capped at a rhythm step, nudged left to align. */
+
+
+		display     : block;
+		margin-left : calc( var( --spa-hor-m05 ) * -1 );   /* Spacing Horizontal Base Minus 5 ~= -3.572px */
+		max-width   : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+		text-align  : left;
+		width       : auto;
+
+
+	}
+
+
+}
+@container appRooDiv ( max-width : 640px ) { /* What: Narrow Conditional Mode Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
+
+
+	.conRowDiv .conModSpa { /* What: Wrapped Conditional Mode Span In Conditional Row Div. Why: Under its name the pill sizes to its text, lined up with the name. How: This makes it a left-aligned block capped at a rhythm step, nudged left to align. */
+
+
+		display     : block;
+		margin-left : calc( var( --spa-hor-m05 ) * -1 );   /* Spacing Horizontal Base Minus 5 ~= -3.572px */
+		max-width   : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+		text-align  : left;
+		width       : auto;
+
+
+	}
+
+
+}
+
+/* #endregion namRowSpa */
+
+
+/* What: Row Subline Span Pointer. Why: A conditional's subline reads like an item's. How: Its rule sits in the rowSubSpa region of the tabRowDiv region. */
+
+/* #endregion rowFirSpa */
+
+
+
+/* #region celGenSpa */
+
+/* What: Cell Generation Span Pointer. Why: A conditional's value at generation lines up with the items'. How: Its rule sits in the celGenSpa region of the tabRowDiv region. */
+
+/* What: Not Applicable Span Pointer. Why: A conditional with no value to show reads "N/A" in the same quiet text. How: Its rule sits in the celGenSpa region of the tabRowDiv region. */
+
+/* #endregion celGenSpa */
+
+
+/* What: Cell Delta Span Pointer. Why: A conditional's change reads like an item's. How: Its rules sit in the tabRowDiv region. */
+
+
+/* #region celAftSpa */
+
+/* What: Cell After Span Pointer. Why: A conditional's current value reads like an item's. How: Its rules sit in the celAftSpa region of the tabRowDiv region. */
+
+/* What: Not Applicable Span Pointer. Why: A conditional with no value to show reads "N/A" after the change too. How: Its rule sits in the celGenSpa region of the tabRowDiv region. */
+
+/* #endregion celAftSpa */
+
+
+
+/* #region rowStaSpa */
+
+/* What: Row Status Span Pointer. Why: A conditional's pill sits right-aligned in the last column as an item's status does. How: Its rule sits in the rowStaSpa region of the tabRowDiv region. */
+
+/* What: Status Pill Span Pointer. Why: A conditional shows whether it triggered as a small mono pill. How: Its rules sit in the rowStaSpa region of the tabRowDiv region. */
+
+/* #endregion rowStaSpa */
+
+/* #endregion conRowDiv */
 
 
 
