@@ -279,11 +279,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 test( 'a picker name typed as markup is tidied and shows as text', async ( { page : curPagObj } ) => { // What: Picker Name Test. Why: A picker's name shows again on its Data tab card, and the app tidies a picker's name into plain words as it saves. How: This renames a picker in the Data tab's controls, saves, checks the saved name kept no markup, and checks it shows as text and ran nothing.
 
 
-	// #region Picker Card Open
-
 	const carSecLoc = await opeDapFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed, and its name lives in the controls. How: This opens the Data tab, then the first picker's card and controls, and hands back the section.
-
-	// #endregion Picker Card Open
 
 
 
