@@ -8,6 +8,7 @@ import { DEF_THR_NUM } from './check-generation.ts'; // What: Default Threshold 
 import { issFacFun   } from './check-generation.ts'; // What: Issue Factory Function. Why: Every check collects its problems the same way. How: This builds the message list and the callback that prefixes and adds to it.
 import { locDayFun   } from './clock.ts';            // What: Local Day Function. Why: Completion timestamps must fall on the simulated day. How: This reads their Chicago date.
 import { neaEquFun   } from './check-generation.ts'; // What: Near Equal Function. Why: Ease values are floats. How: This compares them within float noise.
+import { remKinFun   } from './schedule.ts';         // What: Reminder Kind Function. Why: A log row carries its reminder's class. How: This reads the class.
 import { STA_FIE_ARR } from './check-generation.ts'; // What: Staged Field Array. Why: The staged fields are compared one by one. How: This lists the fields an update row can set.
 import { steOkaFun   } from './check-generation.ts'; // What: Step Okay Function. Why: Card and charge completions can roll a conditional's step. How: This checks a roll is legal.
 import { updMapFun   } from './check-generation.ts'; // What: Update Map Function. Why: A check-off's staged rows are compared per item. How: This folds them into one row per item.
@@ -407,7 +408,7 @@ const cheRemFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, tasIdeStr : st
 
 
 
-	if ( newRowArr.length !== 1 || newRowArr[ 0 ].taskId !== tasIdeStr || locDayFun( newRowArr[ 0 ].completedAt ) !== dayIsoStr || newRowArr[ 0 ].type !== ( tasRcdObj && tasRcdObj.repeat === 'once' ? 'once' : 'recurring' ) ) issAddFun( `reminder log added ${ jsoStrFun( newRowArr ) }` ); // What: Log Row Check. Why: One row records today's completion with the reminder's class. How: This checks the added rows.
+	if ( newRowArr.length !== 1 || newRowArr[ 0 ].taskId !== tasIdeStr || locDayFun( newRowArr[ 0 ].completedAt ) !== dayIsoStr || newRowArr[ 0 ].type !== remKinFun( tasRcdObj ) ) issAddFun( `reminder log added ${ jsoStrFun( newRowArr ) }` ); // What: Log Row Check. Why: One row records today's completion with the reminder's class. How: This checks the added rows.
 
 
 

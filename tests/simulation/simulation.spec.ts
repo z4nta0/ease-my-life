@@ -24,6 +24,7 @@ import { readFileSync  } from 'node:fs';                        // What: Read Fi
 import { reaFixFun     } from '../support/fixture.ts';          // What: Read Fixture Function. Why: The run starts from real data. How: This reads the backup.
 import { reaStaFun     } from '../support/storage.ts';          // What: Read State Function. Why: Each check reads the saved state. How: This reads it.
 import { REM_CAR_STR   } from '../support/today.ts';            // What: Reminder Card String. Why: Today's reminders are compared and checked off. How: This selects real reminder cards.
+import { remOptFun     } from '../support/schedule.ts';         // What: Reminder Options Function. Why: Only classes counting toward the streak must be done. How: This reads a reminder's class options.
 import { remVisFun     } from '../support/schedule.ts';         // What: Reminder Visible Function. Why: Today's reminders are predicted. How: This decides which show.
 import { selTabFun     } from '../support/app.ts';              // What: Select Tab Function. Why: The run ends on the Stats tab. How: This switches tabs.
 import { test          } from '@playwright/test';               // What: Test. Why: The simulation is one long Playwright test. How: This declares it.
@@ -513,7 +514,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 	// #region Streak Check
 
 	const endStaObj = ( await reaStaFun( curPagObj ) )!; // What: End State Object. Why: The streak is checked once the day's clicks are saved. How: This reads the final state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
-	const stkTasArr = endStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, endStaObj, dayIsoStr ) && ( ( endStaObj.reminderOpts || {} )[ curTasObj.repeat === 'once' ? 'once' : 'recurring' ] || {} ).streak !== false ); // What: Streak Task Array. Why: Shown reminders whose class counts toward the streak must be done too. How: This collects them.
+	const stkTasArr = endStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, endStaObj, dayIsoStr ) && remOptFun( endStaObj, curTasObj ).streak !== false ); // What: Streak Task Array. Why: Shown reminders whose class counts toward the streak must be done too. How: This collects them.
 
 	const entDonBoo = visEntFun( endStaObj ).every( ( curEntObj ) => curEntObj.done );      // What: Entry Done Boolean. Why: Every shown entry must be done. How: This checks each.
 	const hasAnyBoo = visEntFun( endStaObj ).length + stkTasArr.length > 0;                 // What: Has Any Boolean. Why: An empty day doesn't advance the streak. How: This checks something was shown.

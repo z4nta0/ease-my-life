@@ -15,6 +15,8 @@ import { parIsoFun } from './dates.ts';    // What: Parts ISO Function. Why: Rul
 
 import type { PclRowTyp } from '../../src/core/data-model.ts'; // What: Pick-Log Row Type. Why: A period counts as run once a done row falls in it. How: This types fulPerFun's log parameter.
 import type { PicRcdTyp } from '../../src/core/data-model.ts'; // What: Picker Record Type. Why: Cadence rules read a picker's schedule fields. How: This types the picker parameters.
+import type { RemClaTyp } from '../../src/core/data-model.ts'; // What: Reminder Class Type. Why: A reminder class carries its own options. How: This types remOptFun's return.
+import type { RemKinTyp } from '../../src/core/data-model.ts'; // What: Reminder Kind Type. Why: Each reminder belongs to the once or recurring class. How: This types remKinFun's return.
 import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: Reminder visibility reads the saved options and holidays. How: This types remVisFun's state parameter.
 import type { TasRcdTyp } from '../../src/core/data-model.ts'; // What: Task Record Type. Why: Reminder rules read a reminder's repeat fields. How: This types the reminder parameters.
 
@@ -277,6 +279,64 @@ const remDueFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => { /
 
 
 
+// #region remKinFun
+
+/**
+ * remKinFun = Reminder Kind Function
+ *
+ * @summary
+ * The class a reminder belongs to: once for a one-time reminder, and
+ * recurring for any other, including a missing one.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tasRcdObj - Task Record Object: The reminder, or undefined.
+ *
+ * @returns The reminder's class.
+ *
+ * @example
+ * ```ts
+ * remKinFun(reminder) // => 'once' or 'recurring'
+ * ```
+ *
+*/
+
+const remKinFun = ( tasRcdObj : TasRcdTyp | undefined ) : RemKinTyp => tasRcdObj?.repeat === 'once' ? 'once' : 'recurring'; // What: Reminder Kind Function. Why: Options, log rows, and streaks are set per reminder class. How: This reads the reminder's repeat.
+
+// #endregion remKinFun
+
+
+
+// #region remOptFun
+
+/**
+ * remOptFun = Reminder Options Function
+ *
+ * @summary
+ * The saved options of a reminder's class, or an empty object when the state
+ * holds none.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: The saved state, for its reminder
+ *                    options.
+ * @param tasRcdObj - Task Record Object: The reminder whose class is read.
+ *
+ * @returns The class's options.
+ *
+ * @example
+ * ```ts
+ * remOptFun(staAppObj, reminder) // => { excludeWeekends: true, ... }
+ * ```
+ *
+*/
+
+const remOptFun = ( staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp ) : Partial< RemClaTyp > => ( staAppObj.reminderOpts || {} )[ remKinFun( tasRcdObj ) ] || {}; // What: Reminder Options Function. Why: Exclusions and the streak switch are set per reminder class. How: This reads the options of the reminder's class.
+
+// #endregion remOptFun
+
+
+
 // #region remVisFun
 
 /**
@@ -308,8 +368,8 @@ const remDueFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => { /
 const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : string ) : boolean => { // What: Reminder Visible Function. Why: The checker compares Today's reminders with this prediction. How: This applies the due rule and every filter.
 
 
-	const claOptObj = ( staAppObj.reminderOpts || {} )[ tasRcdObj.repeat === 'once' ? 'once' : 'recurring' ] || {}; // What: Class Options Object. Why: Weekend and holiday exclusions are set per reminder class. How: This reads the reminder's class options.
-	const dowValNum = dowValFun( dayIsoStr );                                                                       // What: Day-Of-Week Value Number. Why: The weekend exclusion reads the weekday. How: This reads it.
+	const claOptObj = remOptFun( staAppObj, tasRcdObj ); // What: Class Options Object. Why: Weekend and holiday exclusions are set per reminder class. How: This reads the reminder's class options.
+	const dowValNum = dowValFun( dayIsoStr );            // What: Day-Of-Week Value Number. Why: The weekend exclusion reads the weekday. How: This reads it.
 
 	const holExcBoo = !!claOptObj.excludeHolidays && isaHolFun( staAppObj.holidays, dayIsoStr ); // What: Holiday Excluded Boolean. Why: A class can sit out holidays. How: This is true on a holiday when the option is on.
 	const isaDueBoo = remDueFun( tasRcdObj, dayIsoStr );                                         // What: Is-A Due Boolean. Why: A reminder shows only on a due day. How: This applies the due rule.
@@ -515,7 +575,7 @@ const fulPerFun = ( picRcdObj : PicRcdTyp, picLogArr : PclRowTyp[], dayIsoStr : 
 
 // #region Exports
 
-export { cadValFun, fulPerFun, perStaFun, remVisFun }; // What: Named Exports. Why: Schedules are predicted through these. How: This exports the schedule helpers by name.
+export { cadValFun, fulPerFun, perStaFun, remKinFun, remOptFun, remVisFun }; // What: Named Exports. Why: Schedules are predicted through these. How: This exports the schedule helpers by name.
 
 // #endregion Exports
 
