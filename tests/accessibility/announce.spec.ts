@@ -364,7 +364,7 @@ test( "a Data tab conditional editor's name alert region is in the page and empt
 
 
 
-test( "the picker form's new conditional name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Form Conditional Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the new-conditional editor in the picker form, checks the region, then types a saved conditional's name and checks the region holds the message.
+test( "the picker form's new conditional name alert region is in the page and empty, and holds the message once a duplicate name is typed", async ( { page : curPagObj } ) => { // What: Form Conditional Alert Test. Why: A live region added at the moment it speaks is often missed. How: This opens the new-conditional editor in the picker form, checks the region, then types a saved conditional's name and checks that the region holds the message and the focused field's border stays red.
 
 
 	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
@@ -388,6 +388,32 @@ test( "the picker form's new conditional name alert region is in the page and em
 	await curPagObj.locator( 'input[id^="conNamInp--"]' ).fill( othNamStr ); // What: Name Fill Call. Why: The name matches a saved conditional. How: This types it.
 
 	await expect( aleLoc ).toContainText( 'already exists' ); // What: Duplicate Message Assertion. Why: The error must reach the region that was in the page all along. How: This checks the region holds the message.
+
+
+	const errColStr = await curPagObj.evaluate( () => { // What: Error Color String. Why: The field's border is compared with the error color as the browser writes it. How: This reads the error color token through a probe element.
+
+
+		const proEle = document.body.appendChild( document.createElement( 'i' ) ); // What: Probe Element. Why: A custom property reads back unresolved, while a color using it resolves. How: This adds an empty element to carry the color.
+
+
+		proEle.style.color = 'var( --err-mai-col )'; // What: Probe Color Set. Why: The probe has to draw in the error color. How: This reads the error color token.
+
+
+		const colValStr = getComputedStyle( proEle ).color; // What: Color Value String. Why: This is the resolved form of the token. How: This reads the probe's computed color.
+
+
+		proEle.remove(); // What: Probe Removal. Why: The page is left as it was. How: This removes the probe.
+
+
+
+		return colValStr; // What: Color Return. Why: The assertion below compares with it. How: This returns colValStr.
+
+
+	} );
+
+
+	await expect( curPagObj.locator( 'input[id^="conNamInp--"]' ) ).toBeFocused();                              // What: Name Focus Assertion. Why: The color below has to be the focused field's. How: This checks the name field still holds focus.
+	await expect( curPagObj.locator( 'input[id^="conNamInp--"]' ) ).toHaveCSS( 'border-top-color', errColStr ); // What: Invalid Border Assertion. Why: A focused invalid field stays red rather than taking the accent focus border. How: This checks its border settles on the error color.
 
 
 } );

@@ -110,14 +110,6 @@
 
 
 }
-.forTexInp[aria-invalid='true'] { /* What: Invalid Form Text Input. Why: A blank or colliding name has to stand out. How: This borders and insets the field in red, keying off the aria-invalid it already sets. */
-
-
-	border-color : var( --err-mai-col );                                  /* Error Main Color = oklch( 0.55 0.17 25 ) */
-	box-shadow   : 0 0 0 var( --bor-wid-bas ) var( --err-mai-col ) inset; /* Border Width Base ~= 1.160px, Error Main Color = oklch( 0.55 0.17 25 ) */
-
-
-}
 .forTexInp::placeholder { /* What: Form Text Input Placeholder. Why: The hint should read quieter than real input. How: This sets it muted. */
 
 
@@ -129,6 +121,14 @@
 
 
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.forTexInp[aria-invalid='true'] { /* What: Invalid Form Text Input. Why: A blank or colliding name has to stand out. How: This borders and insets the field in red, focused or not, keying off the aria-invalid it already sets, and sits after the focus rule so the red wins. */
+
+
+	border-color : var( --err-mai-col );                                  /* Error Main Color = oklch( 0.55 0.17 25 ) */
+	box-shadow   : 0 0 0 var( --bor-wid-bas ) var( --err-mai-col ) inset; /* Border Width Base ~= 1.160px, Error Main Color = oklch( 0.55 0.17 25 ) */
 
 
 }
