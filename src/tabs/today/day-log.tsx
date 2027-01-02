@@ -1995,7 +1995,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 										className={ cssModObj.rowStaSpa }
 
 										data-element-name-hook='logStaSpa'
-									><span className={ cssModObj.vacNotSpa }>Inactive</span>{ /* What: Vacation Note Span Element. Why: A vacationing item has no chips to show. How: This renders the literal text "Inactive". */ }</span> // What: Row Status Span Element. Why: A vacationing item has no chips to show. How: This renders the plain "Inactive" label in the status column. Its data-element-name-hook is read by help mode.
+									><span className={ cssModObj.vacNotSpa }>Inactive</span>{ /* What: Vacation Note Span Element. Why: A vacationing item has no chips to show. How: This renders the literal text "Inactive". */ }</span> // What: Row Status Span Element. Why: A vacationing item has no chips to show. How: This renders the plain "Inactive" label in the status column. Its data-element-name-hook is read by help mode and the test suites.
 
 
 								) : ( // What: Status Chip Branch. Why: A non-vacationing item shows its own status chip. How: This renders StaChiCom with iteFlaObj.

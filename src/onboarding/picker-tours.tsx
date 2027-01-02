@@ -31,13 +31,13 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
  *
  * @summary
  * Content for the picker mini-tours ("Set up a {picker name} picker"),
- * launched by the play button ("Start the ... tutorial") on each
- * still-hidden sample picker's own launcher card (see entry-card.tsx's own
- * EntCarCom, whose tutorial card calls onPlaTutFun). Every one of these
- * tours shares the exact same intro-modal structure and first paragraph
- * (FIR_PAR_ELE below); only the title (the picker's own name) and the second
- * paragraph differ per picker, keyed by the sample picker's own ID (see
- * onboarding-seed-data.ts's own ONB_EXA_OBJ/ONB_ESP_ARR).
+ * launched by the play button ("Start the ... tutorial") on each still-hidden
+ * sample picker's own launcher card (see entry-card.tsx's own EntCarCom, whose
+ * tutorial card calls onPlaTutFun). Every one of these tours shares the exact
+ * same intro-modal structure and first paragraph (FIR_PAR_ELE below); the
+ * title (the picker's own name), the second paragraph (keyed by the sample
+ * picker's own ID, see onboarding-seed-data.ts's own ONB_EXA_OBJ/ONB_ESP_ARR),
+ * and the mode and group pills differ per picker.
  *
  * A tour's own step count and shape vary by the sample picker's own
  * mode: the Soonest/Latest steps only exist for an ease-up/ease-down
@@ -307,7 +307,7 @@ const BOO_STE_OBJ = { // What: Boost Step Object. Why: This step highlights the 
  *
 */
 
-const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the form's own real "Create Picker" button. How: This is spread as-is into every picker's own steObjArr below.
+const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the form's own real "Create Picker" button. How: This is placed as-is into every picker's own steObjArr below.
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Save step. How: GuiTouCom shows its own "Back" button whenever this is true.
@@ -327,7 +327,7 @@ const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the
 
 
 
-const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the create-picker form's own Group field, the second forFieDiv right after Name. How: This is spread as-is into every picker's own steObjArr below.
+const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the create-picker form's own Group field, the second forFieDiv right after Name. How: This is placed as-is into every picker's own steObjArr below.
 
 
 	bacBoo : true,                // What: Back Boolean. Why: The user should always be able to return to the previous, Name step. How: GuiTouCom shows its own "Back" button whenever this is true.
@@ -354,7 +354,7 @@ const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the 
  * sub-step to its Items sub-step, found by its forNexBut hook. stbBoo is set
  * since it is always the last thing in the Details footer regardless of how
  * the form got here, reached going forward (scrolled down from filling out
- * fields) or Back from buiNamFun's own step (the form just switched back from
+ * fields) or Back from buiAddFun's own step (the form just switched back from
  * its Items sub-step, a completely different shape, so whatever scroll
  * position carried over means nothing).
  *
@@ -383,7 +383,7 @@ const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the 
  *
 */
 
-const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the "Add Items" button that advances the form to its Items sub-step. How: This is spread as-is into every picker's own steObjArr below.
+const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the "Add Items" button that advances the form to its Items sub-step. How: This is placed as-is into every picker's own steObjArr below.
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, mode-selection step. How: GuiTouCom shows its own "Back" button whenever this is true.
@@ -432,7 +432,7 @@ const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the 
  *
 */
 
-const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the create-picker form's own Name field. How: This is spread as-is into every picker's own steObjArr below.
+const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the create-picker form's own Name field. How: This is placed as-is into every picker's own steObjArr below.
 
 
 	bacBoo : true,             // What: Back Boolean. Why: The user should always be able to return to the previous, "Add New Picker" step. How: GuiTouCom shows its own "Back" button whenever this is true.
@@ -466,7 +466,7 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the c
  *
 */
 
-const SAV_STE_OBJ = { // What: Save Step Object. Why: This step highlights the item editor's own "Save" button. How: This is spread as-is into every picker's own steObjArr below.
+const SAV_STE_OBJ = { // What: Save Step Object. Why: This step highlights the item editor's own "Save" button. How: This is placed as-is into every picker's own steObjArr below.
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.

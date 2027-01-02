@@ -397,7 +397,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 
 
-	const visCanArr = canIteArr.slice( 0, 10 ); // What: Visible Candidate Array. Why: A very large pool would otherwise render an unreasonably tall list. How: This caps the spotlight's own visible list at the first 10 candidates. // What: Spotlight Style Fallthrough. Why: The only remaining requested style is the spotlight list, so nothing further needs to gate this branch. How: This line is reached only once every other style has returned above.
+	const visCanArr = canIteArr.slice( 0, 10 ); // What: Visible Candidate Array. Why: A very large pool would otherwise render an unreasonably tall list. How: This caps the spotlight's own visible list at the first 10 candidates. // What: Spotlight Style Fallthrough. Why: The only remaining requested style is the spotlight list, so nothing further needs to gate this branch. How: This line is reached only when neither style branch above has returned.
 
 
 

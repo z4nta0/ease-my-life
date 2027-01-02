@@ -33,8 +33,8 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * One row in the Today list: a real picked item, a mini-tour launcher card, a
  * day-off card, or a charging card, chosen by the entry's kind. A real picked
  * item's row carries the done toggle, "Re-Roll" and "Skip" actions, Edit Mode
- * grip, and an "Edit" toggle with its inline name field, while the other
- * kinds carry only the parts that apply to them.
+ * grip, and an "Edit" toggle with its inline name field, while a day-off or
+ * charging card shows the actions that don't apply to it as disabled ones.
  *
  * Sections:
  *  - Constants
@@ -587,7 +587,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 				tutDonBoo={ tutDonBoo }
 				tutKinStr='tutorial'
 				tutLabStr={ picRcdObj.name! } // What: Tutorial Label String. Why: The tutorial card is titled by the sample picker it teaches. How: This passes the picker's name. // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
-				tutNamEle={ <>Set up a { picRcdObj.name } picker</> }
+				tutNamEle={ <>Set up a { picRcdObj.name } picker</> } // What: Tutorial Name Element. Why: The card's title names the sample picker it teaches. How: This passes "Set up a ... picker" with the picker's name.
 
 				onCanCarFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
 				onPlaCarFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: On Play Card Function. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
@@ -641,7 +641,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediCalRef, ediModBoo, en
 
 				}
 
-				namTexStr={ entRcdObj.cardText || 'Enjoy your day off' }
+				namTexStr={ entRcdObj.cardText || 'Enjoy your day off' } // What: Name Text String. Why: A day-off card may carry its own text. How: This passes the entry's cardText, or "Enjoy your day off" when it has none.
 
 				onGriDowFun={ onGriDowFun }
 				onPlaCliFun={ onPlaCliFun }

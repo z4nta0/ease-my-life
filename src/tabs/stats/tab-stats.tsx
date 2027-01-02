@@ -298,7 +298,7 @@ const earDayFun = ( dayMapObj : Map< string, unknown > ) : string | null => [ ..
 
 
 
-const empDayFun = () : DayEntTyp => ( { donNum : 0, iteArr : [], totNum : 0 } ); // What: Empty Day Function. Why: A day with nothing logged yet starts from one zeroed entry. How: This returns a fresh one each call.
+const empDayFun = () : DayEntTyp => ( { donNum : 0, iteArr : [], totNum : 0 } ); // What: Empty Day Function. Why: A day with nothing logged yet starts from one zeroed entry. How: This returns a fresh one each call. // What: Done Number. Why: A fresh day has no completions yet. How: This starts at zero. // What: Item Array. Why: A fresh day lists no items yet. How: This starts empty. // What: Total Number. Why: A fresh day has nothing logged yet. How: This starts at zero.
 
 
 
@@ -2778,7 +2778,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const effMetStr = ( metKeyStr === 'freq' || metKeyStr === 'spent' ) ? freKeyStr : metKeyStr; // What: Effective Metric String. Why: The rest of the card must treat a stale 'freq'/'spent' selection as whichever one actually applies to the current picker's mode. How: This substitutes freKeyStr whenever metKeyStr is either of those two, otherwise passes metKeyStr through unchanged.
 
 
-	const breLisArr = React.useMemo( () => { // What: Breakdown List Array Memo. Why: The Pick breakdown card needs perIteArr resorted by whichever metric/direction is currently active. How: This branches per effMetStr's own shape, since a null-heavy metric needs its own bottom-pinning comparator. // Sort perIteArr by the active metric + direction. "Frequency", "Last Picked", and "Spent" pin their "no data" rows (never-picked, or no completed cycle) to the bottom.
+	const breLisArr = React.useMemo( () => { // What: Breakdown List Array Memo. Why: The Pick breakdown card needs perIteArr resorted by whichever metric/direction is currently active. How: This branches per effMetStr's own shape, since a null-heavy metric needs its own bottom-pinning comparator. // Sort perIteArr by the active metric + direction. "Frequency", "Last Picked", and "Spent" pin their "no data" rows (never gapped or never picked, or no completed cycle) to the bottom.
 
 
 		const sorDirNum = sorDirStr === 'desc' ? -1 : 1; // What: Sort Direction Number. Why: Every branch below needs a plain +1/-1 multiplier instead of re-checking the string per comparison. How: This is -1 for descending (since the raw subtraction below is ascending-oriented), 1 for ascending.
@@ -3018,7 +3018,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const iteObjMap = React.useMemo( () => { // What: Item Object Map Memo. Why: The breakdown list's own rows don't carry every raw item field, so a suffix needs to look the real item back up by ID. How: This maps every live item's own ID to itself. // Per-item lookup so the card can fetch the raw item for its suffix.
+	const iteObjMap = React.useMemo( () => { // What: Item Object Map Memo. Why: The breakdown list's own rows don't carry every raw item field, so a suffix needs to look the real item back up by ID. How: This maps every live item's own ID to the item itself. // Per-item lookup so the card can fetch the raw item for its suffix.
 
 
 		const outIteMap = new Map(); // What: Output Item Map. Why: The lookup needs a fresh map to fill. How: This starts empty and is filled by the loop below.
@@ -3067,7 +3067,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		return segTalFun( SOU_MET_ARR, picRowArr, ( rowCurObj ) => rowCurObj.source ); // What: Source Segment Return. Why: BreBarCom needs each meta entry joined with its own live count under the couNum field. How: This tallies picRowArr's own source field against SOU_MET_ARR through segTalFun.
 
 
-	}, [ picRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying pick rows themselves change. How: picRowArr is the sole source the tally loop above reads from.
+	}, [ picRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying pick rows themselves change. How: picRowArr is the sole source the segTalFun call above reads from.
 
 
 
@@ -3077,7 +3077,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		return segTalFun( TYP_MET_ARR, remRowArr, ( rowCurObj ) => rowCurObj.type ); // What: Type Segment Return. Why: BreBarCom needs each meta entry joined with its own live count under the couNum field. How: This tallies remRowArr's own type field against TYP_MET_ARR through segTalFun.
 
 
-	}, [ remRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying reminder rows themselves change. How: remRowArr is the sole source the tally loop above reads from.
+	}, [ remRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying reminder rows themselves change. How: remRowArr is the sole source the segTalFun call above reads from.
 
 
 

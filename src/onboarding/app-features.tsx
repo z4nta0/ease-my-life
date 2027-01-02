@@ -290,12 +290,12 @@ const WHO_PIC_STR = '[data-element-name-hook~="datLisDiv"] > [data-element-name-
  *
  * @summary
  * "Make your first manual pick" needs a real target to run the tour against: a
- * real (non-hidden), non-sample picker with at least 2 items. 2, not 1:
- * "Re-Roll" stays usable on the Add to Todo List step, and with a single item
- * it would deterministically return the same result every time, making it
- * pointless. This blocks the card: there's no partial tour to offer without a
- * real picker to run one on. No other App Feature has a requirement yet, so
- * this stays a one-off check rather than a generic per-feature schema field.
+ * real (non-hidden) picker with at least 2 items. 2, not 1: "Re-Roll" stays
+ * usable on the Add to Todo List step, and with a single item it would
+ * deterministically return the same result every time, making it pointless.
+ * This blocks the card: there's no partial tour to offer without a real picker
+ * to run one on. No other App Feature has a requirement yet, so this stays a
+ * one-off check rather than a generic per-feature schema field.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

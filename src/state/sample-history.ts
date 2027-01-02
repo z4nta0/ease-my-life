@@ -165,7 +165,7 @@ const hidHisFun = ( actStoObj : ActStoTyp ) : void => { // What: Hide History Fu
  * but that history can be missing, such as when the Welcome Tour's import of
  * it was cut short. This backfills the same precomputed history, lazily
  * imported, guarded by existence (any pickLog row already belonging to a
- * sample picker), so a repeat run can't duplicate rows.
+ * sample picker), so a run after the history has landed can't duplicate rows.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

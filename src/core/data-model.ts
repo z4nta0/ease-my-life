@@ -178,11 +178,11 @@ type OnbStaTyp = { // What: Onboarding State Type. Why: The tours and setup chec
 
 
 	activeTour                  : { id : string, step : number } | null;    // What: Active Tour. Why: A reload resumes a running tour. How: This holds its ID and step, or null.
-	appFeatures                 : Record< string, { status : CheStaTyp } >; // What: App Features. Why: Each App Features tutorial is done, skipped, or still open. How: This maps each feature ID to its status.
+	appFeatures                 : Record< string, { status : CheStaTyp } >; // What: App Features. Why: Each App Features tutorial is finished, skipped, cancelled, or still open. How: This maps each feature ID to its status.
 	appFeaturesEverCompleted?   : boolean;                                  // What: App Features Ever Completed. Why: The section's celebration plays only once. How: This is true once every feature has been resolved.
 	appFeaturesIntroSeen        : boolean;                                  // What: App Features Intro Seen. Why: The section's intro shows only once. How: This is true once seen.
 	appFeaturesSectionResolved? : boolean;                                  // What: App Features Section Resolved. Why: A finished section leaves Today. How: This is true once it has.
-	checklist                   : Record< string, { status : CheStaTyp } >; // What: Checklist. Why: Each setup step and sample is done, skipped, or still open. How: This maps each step ID to its status.
+	checklist                   : Record< string, { status : CheStaTyp } >; // What: Checklist. Why: Each setup step and sample is finished, skipped, cancelled, or still open. How: This maps each step ID to its status.
 	checklistDone               : boolean;                                  // What: Checklist Done. Why: A finished checklist leaves Today. How: This is true once it has.
 	dismissed                   : boolean;                                  // What: Dismissed. Why: The user can wave onboarding away. How: This is true once they have.
 	generateScrollPending       : boolean;                                  // What: Generate Scroll Pending. Why: The first generated list scrolls into view once. How: This is true until it has.

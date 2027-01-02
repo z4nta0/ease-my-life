@@ -100,7 +100,7 @@ function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogCheFun, ref } : Cbc
 
 
 			} }
-		>{ /* What: Card Check Button Element. Why: This is the actual done-toggle control for the card. How: This calls onTogCheFun, and shows a checkmark only once isaDonBoo is true. Its data-element-name-hook is read by help mode and the test suites. */ }
+		>{ /* What: Card Check Button Element. Why: This is the actual done-toggle control for the card. How: This calls onTogCheFun, and shows a checkmark while isaDonBoo is true and through its leave after. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 			<span

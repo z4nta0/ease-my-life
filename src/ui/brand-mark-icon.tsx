@@ -39,9 +39,9 @@ type BmcProTyp = { claNamStr? : string, cliIdeStr? : string, isaHidBoo? : boolea
  * BraMarCom = Brand Mark Component
  *
  * @summary
- * Renders the logo mark as an SVG whose box matches the glyph's bounds. With a
- * clip ID it draws the grid, the badge outline, and the glyph clipped to the
- * badge, and the ID must be unique in the document, since a clipPath
+ * Renders the logo mark as an SVG whose box is fitted to the badge outline.
+ * With a clip ID it draws the grid, the badge outline, and the glyph clipped
+ * to the badge, and the ID must be unique in the document, since a clipPath
  * reference resolves to the first match. Without one it draws only the
  * unclipped glyph. The caller's own class sizes and colors the SVG.
  *

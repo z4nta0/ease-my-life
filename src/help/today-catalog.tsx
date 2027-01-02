@@ -491,7 +491,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing An Existing Reminder
 
-	// These items target RemCarCom's name input and the InlEdiCom/EdiFooCom pair it expands into, which is the same underlying editor as Add a Reminder above, so they reuse its exact copy where the content is identical (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat: "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
+	// These items target RemCarCom's name input and the InlEdiCom/EdiFooCom pair it expands into, which is the same underlying editor as Add a Reminder above, so they reuse its copy where the content matches (name field, repeat schedule). The only real difference: "Save" replaces "Add" (no "stays disabled" caveat: "Save" has no disabled state, unlike "Add"), and there's a "Delete" button "Add"'s form doesn't have.
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

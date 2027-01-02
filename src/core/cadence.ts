@@ -10,7 +10,7 @@ import { isaIntFun   } from '../utils/guard.ts'; // What: Is-An Integer Function
 import { isoDayFun   } from '../utils/date.ts';  // What: ISO Day Function. Why: Period keys are local-calendar YYYY-MM-DD strings. How: This formats a Date as that key.
 import { midDatFun   } from '../utils/date.ts';  // What: Midnight Date Function. Why: Period-start comparisons must ignore whatever time-of-day a date carries. How: This rebuilds a Date from its own year, month, and day alone.
 import { nwmDayFun   } from '../utils/date.ts';  // What: Nth-Weekday-Month Day Function. Why: An nth-weekday cadence needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
-import { TAS_NAM_OBJ } from './tasks.ts';        // What: Tasks Namespace Object. Why: The nth-weekday fallbacks are declared by the reminders engine, which shares them. How: This is read by tarDayFun.
+import { TAS_NAM_OBJ } from './tasks.ts';        // What: Tasks Namespace Object. Why: The nth-weekday fallbacks are declared by the reminders engine, which shares them. How: This supplies those fallbacks and the date mode check.
 
 
 import type { CadNamTyp } from './data-model.ts'; // What: Cadence Name Type. Why: isaCadFun narrows a checked string to a real cadence. How: This is its type guard's target.
@@ -51,13 +51,13 @@ import type { PicRcdTyp } from './data-model.ts'; // What: Picker Record Type. W
  * as the days in a month, comes from utils/date.ts, while each module
  * keeps its own schedule logic.
  *
- * Period model: each cadence divides the calendar into consecutive
- * periods whose boundary is the anchor. The period a date falls in is
- * identified by its own start date (perStaFun below), the most recent
- * anchor occurrence on or before that date. A picker's pick, once
- * surfaced, persists across days until it's completed; the next anchor
- * then opens a fresh period. "Completed this period" means a done
- * pick-log row dated on or after the current period's own start.
+ * Period model: each cadence divides the calendar into consecutive periods
+ * whose boundary is the anchor. The period a date falls in is identified by
+ * its own start date (perStaFun below), the most recent anchor occurrence on
+ * or before that date. A picker's pick, once surfaced, persists across days
+ * until it's completed; the next anchor then opens a fresh period. "Completed
+ * this period" means a done pick-log row dated on or after the current
+ * period's own start, or a lastRunPeriod matching that start.
  *
  * Charging is per run (done-gated), and a cadence picker runs once per period,
  * so the ease Soonest/Latest stepper number is periods-until-due in the

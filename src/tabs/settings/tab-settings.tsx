@@ -743,7 +743,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		};
 
 
-	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to wire up its own listeners once, on mount. How: An empty array means it never re-subscribes; every value it reads (refs, SET_SEC_ARR, and stiOffFun, which only reads refs) stays valid across renders anyway.
+	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to wire up its own listeners once, on mount. How: An empty array means it never re-subscribes; nothing it reads goes stale, since it reads refs, stable values, and stiOffFun, which only reads refs.
 
 
 
@@ -990,7 +990,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const [ notPerStr, setNotPerStr ] = React.useState( () => NOT_NAM_OBJ.perCheFun() ); // What: Notification Permission String And Setter. Why: The notify-me row needs the browser's own current notification permission to decide which of its 3 states to show. How: This starts from an immediate NOT_NAM_OBJ.perCheFun() check, then is kept in sync by the effect below. // Permission is asked from the run-time change gesture: that is the moment the user has shown they care when the generator runs, and a denied prompt can't be re-shown by us.
 
 
-	React.useEffect( () => { // What: Notification Permission Subscribe Effect. Why: notPerStr needs to update live if permission changes outside this row's own controls, such as via the browser's own site settings. How: This subscribes to NOT_NAM_OBJ's own change notifications and cleans up on unmount.
+	React.useEffect( () => { // What: Notification Permission Subscribe Effect. Why: The notification module broadcasts when a permission prompt it ran settles, and notPerStr should follow it. How: This subscribes to NOT_NAM_OBJ's own change notifications and cleans up on unmount.
 
 
 		return NOT_NAM_OBJ.subAddFun( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); // What: Permission Subscribe Return. Why: This both wires up the live subscription and returns its own unsubscribe function for cleanup. How: This calls NOT_NAM_OBJ.subAddFun with a handler that refreshes notPerStr, returning the subscription's own teardown function directly.
@@ -1776,7 +1776,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							staAppObj={ staAppObj }
 
 							onNavHomFun={ onNavHomFun }
-						/>{ /* What: Data Control Component. Why: The storage, install, export, import, and reset rows hold their own state and focus handoffs, so they live in their own component. How: This renders them in one card, driven by the same shared state, actions, and account this whole tab receives, and shares cliKeyRef so one press record serves every button that vanishes. */ }
+						/>{ /* What: Data Control Component. Why: The storage, install, export, import, and reset rows hold their own state and focus handoffs, so they live in their own component. How: This renders them in one card, driven by the same shared state, actions, and account this whole tab receives, and shares cliKeyRef, so the press record behind "Enable" serves the card's install and storage buttons too. */ }
 
 
 					</section>

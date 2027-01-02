@@ -852,7 +852,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						aria-label='Picker name'
 
 						onChange={ ( chaEveObj ) => patPicFun( { name : chaEveObj.target.value } ) }
-					/>{ /* What: Basics Name Input Element. Why: A picker's own name is edited right in Controls rather than through a separate form. How: This writes every keystroke into the draft, tidied when the draft is committed, and keeps focus on Enter. Its data-element-name-hook is read by help mode and the test suites. */ }
+					/>{ /* What: Basics Name Input Element. Why: A picker's own name is edited right in Controls rather than through a separate form. How: This writes every keystroke into the draft, tidied when the draft is committed, and keeps focus on Enter. Its data-element-name-hook is read by help mode, the new-draft focus code, and the test suites. */ }
 
 
 				</div>

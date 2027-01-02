@@ -34,7 +34,7 @@ import { BraMarCom } from './brand-mark-icon.tsx'; // What: Brand Mark Component
 
 // #region Components
 
-type PecProTyp = { cliIdeStr : string, helButNod : React.ReactNode, intNodArr : React.ReactNode[], isaTigBoo? : boolean, kicTexStr : string, onNavHomFun? : () => void, titAccStr : string, titPosStr : string, titPreStr : string }; // What: Page-Header-Component Props Type. Why: Each tab's header differs in its kicker, title, intro, help toggle, and logo clip ID. How: This types PagHeaCom's props.
+type PecProTyp = { cliIdeStr : string, helButNod : React.ReactNode, intNodArr : React.ReactNode[], isaTigBoo? : boolean, kicTexStr : string, onNavHomFun? : () => void, titAccStr : string, titPosStr : string, titPreStr : string }; // What: Page-Header-Component Props Type. Why: Each tab's header differs in parts such as its title. How: This types PagHeaCom's props.
 
 // #region PagHeaCom
 

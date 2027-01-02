@@ -361,7 +361,7 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 			manifest       : false,              // What: Manifest. Why: There is one manifest, the hand-tuned public/manifest.webmanifest linked from index.html, not a generated second one. How: This tells the plugin not to generate or inject its own. // To let the plugin own the manifest instead, delete the static file and its link in index.html, then move the JSON into a manifest: {...} option here.
 			registerType   : 'autoUpdate',       // What: Register Type. Why: A new deploy should reach users without a manual refresh prompt. How: This updates the service worker automatically.
 
-			workbox : { // What: Workbox. Why: Workbox generates the service worker's precache. How: This sets what it precaches and what it imports.
+			workbox : { // What: Workbox. Why: Workbox generates the service worker's precache. How: This sets what it precaches, what it imports, and which addresses it leaves to the network.
 
 
 				globPatterns             : [ '**/*.{js,css,html,svg,png,ico,woff2}' ], // What: Glob Patterns. Why: The built app should work offline. How: This precaches the built scripts, styles, pages, SVG and PNG images, icons, and fonts, since the fonts are self-hosted under src/ and fingerprinted.

@@ -388,7 +388,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ insSavStr, setInsSavStr ]                       = React.useState< string | null >( null );    // What: Insert Saved String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set by cmtNewFun and cleared once the row's own insert keyframe finishes.
 	const { canConFun, conDelStr, conLeaStr, conRetStr, setConDelStr } = useDelConFun();                             // What: Cancel Confirm Function. Why: "Cancel" backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after "Cancel". How: This holds the ID playing it. // What: Confirm Returned String. Why: A row's content eases back in after "Cancel". How: This holds the ID last cancelled. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
 
-	const reqFocFun = useFocHanFun();                        // What: Request Focus Function. Why: A control that unmounts on its own press would drop focus to the page. How: This is called wherever a focused control is about to go away, such as the edit form's "Cancel", naming the control that takes its place.
+	const reqFocFun = useFocHanFun();                        // What: Request Focus Function. Why: A control that unmounts on its own press would drop focus to the page. How: This hands focus on for controls such as the edit form's "Cancel", naming the control that takes its place.
 	const trgMapObj = useTrgMapFun();                        // What: Trigger Map Object. Why: Focus requests need to find buttons, such as a row's "Edit", again after the view swaps them. How: This keeps those buttons by key for the focus requests.
 	const penEdiRef = React.useRef< string | null >( null ); // What: Pending Edit Reference. Why: Set by staEdiFun when it has to close an in-progress new-item draft or another item's open editor out of the way first, this is picked back up once that draft's/editor's own closing animation ends, so the edit opens right after instead of being silently dropped. How: This holds the target item ID to reopen, consumed by opePenFun once a closing editor's onCloEndFun runs.
 
@@ -597,8 +597,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Item Editor
 
-	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: An existing pool item's own edit slot reuses the exact same below-the-list interface as "Add Item", just populated from a real item and wired to the real actions instead of a draft. How: This holds the ID of whichever existing item currently has its editor open, or null.
-	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing an existing item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation and consumed by the editor's onCloEndFun handler below.
+	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: An existing pool item's own edit slot reuses the exact same below-the-list interface as "Add Item", just populated from a real item. How: This holds the ID of whichever existing item currently has its editor open, or null.
+	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing an existing item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation, and IteAddCom resets it once the animation ends.
 
 	const ediOpeObj = ediIteStr && !ediCloBoo ? staAppObj.items.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ) || null : null; // What: Editing Open Object. Why: Only an editor that's open, not one playing its closing animation, has a draft. How: This looks up the edited item while the editor is open and not closing, else null.
 
@@ -1246,7 +1246,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						<div className={ cssModObj.staIdlDiv }>{ /* What: Stage Idle Div Element. Why: This groups the eligible count and its own label. How: This wraps staNumDiv and staLabDiv. */ }
 
 
-							<div className={ cssModObj.staNumDiv }>{ pooCouNum }</div>{ /* What: Stage Number Div Element. Why: In the idle stage, the user needs to see how many items are actually eligible right now. How: This renders pooCouNum, the eligible items not already on Today. */ }
+							<div className={ cssModObj.staNumDiv }>{ pooCouNum }</div>{ /* What: Stage Number Div Element. Why: In the idle stage, the user needs to see how many active items are not already on Today. How: This renders pooCouNum. */ }
 
 							<div className={ cssModObj.staLabDiv }>{ pooCouNum === 1 ? 'item' : 'items' } in the pool</div>{ /* What: Stage Label Div Element. Why: In the idle stage, the bare number above needs a caption. How: This renders "item in the pool" for a count of 1 and "items in the pool" otherwise. */ }
 
@@ -1421,7 +1421,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 								} }
-							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled during the page tour's own intercepted step and once the pick is sent. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the original Pickers page tour), unchanged; App Features leaves "Re-Roll" fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
+							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled during the page tour's own intercepted step and once the pick is sent. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: The only tour flag disabled and data-tour-disabled-active above check is intSenBoo (the original Pickers page tour); App Features leaves "Re-Roll" fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
 

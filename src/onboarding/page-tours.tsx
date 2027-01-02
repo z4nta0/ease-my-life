@@ -21,9 +21,9 @@ import { neeCopFun    } from './page-samples.ts';                // What: Needs 
 import { ONB_EPT_ARR  } from '../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: PagTouCom below needs this page tour's own ID/page/label manifest entry. How: This is searched by pagIdeStr inside PagTouCom below.
 import { PAG_TOU_STR  } from '../state/tour-bus.ts';             // What: Page Tour String. Why: A page tour ID opens with this prefix. How: This is joined or matched against a tour ID.
 import { renInpFun    } from './page-steps.tsx';                 // What: Rename Input Function. Why: The skip handler must know whether a rename input is open. How: This is called once from the skip handler.
-import { sedPicFun    } from './page-samples.ts';                // What: Seed Picker Function. Why: The Pickers and Data tours need real, disposable picker copies to demonstrate on. How: This is called when one of those tours opens.
-import { sedTasFun    } from './page-samples.ts';                // What: Seed Task Function. Why: The Data tour needs real, disposable reminder copies to demonstrate on. How: This is called when that tour opens.
-import { unhHisFun    } from '../state/sample-history.ts';       // What: Unhide History Function. Why: The Stats tour's own heatmap and breakdown need the real sample pickers and their history. How: This is called when the Stats tour starts.
+import { sedPicFun    } from './page-samples.ts';                // What: Seed Picker Function. Why: The Pickers and Data tours need real, disposable picker copies to demonstrate on. How: This is called with Step 1's nav click in one of those tours.
+import { sedTasFun    } from './page-samples.ts';                // What: Seed Task Function. Why: The Data tour needs real, disposable reminder copies to demonstrate on. How: This is called with Step 1's nav click in that tour.
+import { unhHisFun    } from '../state/sample-history.ts';       // What: Unhide History Function. Why: The Stats tour's own heatmap and breakdown need the real sample pickers and their history. How: This is called with Step 1's nav click in the Stats tour.
 import { useTouPhaFun } from './tour-phase.ts';                  // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
 
@@ -57,12 +57,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * controls at all, so it instead borrows the real hidden samples for its own
  * duration through state/sample-history.ts, hiding them again on exit.
  *
- * Each page's own interior elements are described in a small "content only"
- * catalog in page-steps.tsx, the same selStr/titStr/bodEle shape as
- * NAV_TAR_OBJ, kept separate from navigation flags (tabStr/priStr/bacBoo/...),
- * which buiTesFun adds. page-steps.tsx's own buiTesFun assembles each page's
- * real step array by spreading a catalog entry together with that flow's own
- * navigation flags.
+ * Each page's own step copy lives in page-steps.tsx.
  *
  * Sections:
  *  - Constants

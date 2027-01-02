@@ -321,15 +321,15 @@ type HocProTyp = { actModBoo : boolean, helIteArr : HelIteTyp[], onCloAllFun : (
  * HelOveCom = Help Overlay Component
  *
  * @summary
- * helIteArr is [{ bodEle, ideStr, selStr, titStr, ... }], where selStr
- * follows the guided tour's own comma-fallback convention and can
- * match several elements at once, the same way a tour step's selStr
- * can; the whole group shares one badge and one tip, positioned off
- * their combined union, the same "union of matched elements" idea
- * {@link uniRecFun} uses. onCloAllFun fires when the user asks to leave
- * help mode entirely (Escape with no tip open, or a second Escape
- * after one closes), since the parent is the one that actually flips
- * its own active state back off in response.
+ * helIteArr is [{ bodEle, ideStr, selStr, titStr, ... }], where selStr follows
+ * the guided tour's own comma-fallback convention and can match several
+ * elements at once, the same way a tour step's selStr can; the whole group
+ * shares one badge and one tip, positioned off their combined union (unless
+ * the item sets mulBoo, which gives each element its own badge), the same
+ * "union of matched elements" idea {@link uniRecFun} uses. onCloAllFun fires
+ * when the user asks to leave help mode entirely (Escape with no tip open, or
+ * a second Escape after one closes), since the parent is the one that actually
+ * flips its own active state back off in response.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

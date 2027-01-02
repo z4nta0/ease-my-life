@@ -9,7 +9,7 @@ import React     from 'react';                    // What: React. Why: This is t
 
 import { createPortal } from 'react-dom';              // What: Create Portal. Why: The dim layer, spotlight, and coach card must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with GuiTouCom's own JSX and document.body inside the porBodFun helper below.
 import { durMilFun    } from '../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: The overlay copy left behind at a tour's end needs a removal fallback that outlasts its leave animation. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { emlTouObj    } from '../state/tour-bus.ts';   // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below and never read synchronously here.
+import { emlTouObj    } from '../state/tour-bus.ts';   // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below, and read through .get() in endFocFun.
 import { finTarFun    } from '../ui/target-rects.ts';  // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
 import { firTarFun    } from '../ui/focus-handoff.ts'; // What: First Target Function. Why: An ended tour's focus has a first choice and a fallback. How: This builds the lookup.
 import { InfTipCom    } from '../ui/info-tip.tsx';     // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
@@ -1444,7 +1444,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-	const steNumRef = React.useRef( curSteNum ); // What: Step Number Reference. Why: This mirrors curSteRef, but for the raw step number rather than the step object, used by priActFun's own advSelStr poll below, which needs to notice a step change made for some other reason ("Back", "Skip") while it was still waiting. How: curSteObj itself is not reliable for that same check, since steps are rebuilt as fresh objects on every render, so curSteRef.current would read as "changed" on the very next unrelated re-render even when the step index never actually moved.
+	const steNumRef = React.useRef( curSteNum ); // What: Step Number Reference. Why: This mirrors curSteRef, but for the raw step number rather than the step object, used by priActFun's own advSelStr poll and advDelNum timer below, which need to notice a step change made for some other reason ("Back", "Skip") while they were still waiting. How: curSteObj itself is not reliable for that same check, since steps are rebuilt as fresh objects on every render, so curSteRef.current would read as "changed" on the very next unrelated re-render even when the step index never actually moved.
 
 
 	steNumRef.current = curSteNum; // What: Step Number Reference Sync. Why: This must always reflect the latest render's curSteNum. How: This assigns curSteNum into steNumRef.current on every render.
@@ -1459,7 +1459,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 	const priActRef = React.useRef( () => {} ); // What: Primary Action Reference. Why: This follows the same lazy-ref pattern as curSteRef: priActFun below closes over curSteNum, curSteObj, and finTouFun, which change as the tour advances or rerenders, but the click-guard effect below is only ever set up once. How: This starts as a no-op and is overwritten with the latest priActFun on every render.
-	const supGuaRef = React.useRef( false );    // What: Suppress Guard Reference. Why: This lets the synthetic clicks a step's runFun or the caller's onBacTouFun, onSkiTouFun, or onFinTouFun make click through the guard below, e.g. a picker mini-tour's onBacTouFun simulating a click on the create-form's own "Details" step tab to undo a later step's "Add Items" click. How: That synthetic click is not the step's own target (curSteRef still points at the step being left, since onBacTouFun runs before the step index actually changes), so without this the guard would block onBacTouFun from doing anything at all; the exact clicks meant to fix the page up before navigating back are the ones most likely to look like "not the current target" to it.
+	const supGuaRef = React.useRef( false );    // What: Suppress Guard Reference. Why: This lets the synthetic clicks a step's runFun, the caller's onBacTouFun, or its skip callback (onSkiTouFun, or onFinTouFun when that is omitted) make click through the guard below, e.g. a picker mini-tour's onBacTouFun simulating a click on the create-form's own "Details" step tab to undo a later step's "Add Items" click. How: That synthetic click is not the step's own target (curSteRef still points at the step being left, since onBacTouFun runs before the step index actually changes), so without this the guard would block onBacTouFun from doing anything at all; the exact clicks meant to fix the page up before navigating back are the ones most likely to look like "not the current target" to it.
 
 	// #endregion Step And Action Refs
 
@@ -2103,7 +2103,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const curSelStr = curSteObj && curSteObj.selStr; // What: Current Selector String. Why: The position tracking effect below re-runs when the current step's selector changes, and a dependency array needs a plain value to compare. How: This reads the current step's selStr, or null without a step.
 
 
-	React.useEffect( () => { // What: Position Tracking Effect. Why: This follows the target every frame while a step is up: scrolling it into view once, clamping the spotlight/coach against chrome, deciding reserve space, and watchdog-skipping a step whose target never resolves. How: This resets the previous step's rect and reserve, then runs a requestAnimationFrame loop that brings the target into view and repositions everything each frame.
+	React.useEffect( () => { // What: Position Tracking Effect. Why: This follows the target every frame while a step is up: scrolling it into view when the step opens and again when the layout changes, clamping the spotlight/coach against chrome, deciding reserve space, and watchdog-skipping a step whose target never resolves. How: This resets the previous step's rect and reserve, then runs a requestAnimationFrame loop that brings the target into view and repositions everything each frame.
 
 
 		// #region Step Reset
@@ -2882,13 +2882,13 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		let scrStaNum = 0;    // What: Scroll Stable Number. Why: Re-bringing mid-animation measured a half-grown layout every frame and queued one smooth scroll per frame, and the last one could overshoot the target right off screen. How: This counts consecutive frames whose scroll height held still, and the content-grew re-bring waits for 2 of them.
 
 		let broScrNum : number | null = null;  // What: Brought Scroll Number. Why: The content-grew check below compares against the scroll height the target was last brought at, not just the previous frame's, so an expand animation growing a little each frame still adds up to one re-bring. How: This is set to the scroll height on the first bring and again after every content-grew re-bring.
-		let hasBroBoo : boolean       = false; // What: Has Brought Boolean. Why: briTarFun above should only run once as soon as the target actually exists, not on every frame; the loop below flips this once that first call has happened. How: This starts false and is set true the first time the target is found inside the loop.
+		let hasBroBoo : boolean       = false; // What: Has Brought Boolean. Why: The loop's first bring should happen only once, as soon as the target exists, not on every frame. How: This starts false and is set true the first time the target is found inside the loop.
 		let notFouNum : number | null = null;  // What: Not Found Number. Why: The watchdog below needs to track how long the target has been missing, not just whether it currently is. How: This starts null (never yet missing) and is set to a timestamp the first time the loop below finds nothing.
 		let preScrNum : number | null = null;  // What: Previous Scroll Number. Why: This tracks the scrollable content's total height so a step whose target stays put (no tab/step change) but whose surrounding content grows or shrinks, e.g. the user does the step's own action themselves without ever clicking the coach's "Next", can still get nudged back into view. How: Ordinary scrolling never changes this value, so it does not fight the user scrolling around on purpose; only an actual content-size change re-triggers briTarFun; measured with resAmoNum subtracted out, otherwise decResFun's own CSS padding (added specifically to make room for the coach above a highlight too tall to fit either way) reads as "content grew", re-triggers briTarFun, and briTarFun scrolls the target right back up to its usual pad-from-top position, undoing the reserve and putting the coach right back on top of it.
 
 
 
-		const briHeiFun = ( scrHeiNum : number ) => { // What: Bring Height Function. Why: Both bring branches record the height they brought the target at, then bring it. How: This writes broScrNum, then calls briTarFun.
+		const briHeiFun = ( scrHeiNum : number ) => { // What: Bring Height Function. Why: The first bring and the content-grew bring both record the height they brought the target at, then bring it. How: This writes broScrNum, then calls briTarFun.
 
 
 			broScrNum = scrHeiNum; // What: Brought Scroll Commit. Why: The content-grew check measures growth from the height the target was brought at. How: This records the given scroll height.
@@ -2956,7 +2956,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-				if ( !hasBroBoo ) { // What: First Bring Check. Why: The target must be brought into view exactly once, the first time it actually exists. How: This only enters on that first frame.
+				if ( !hasBroBoo ) { // What: First Bring Check. Why: The loop's first bring must happen only on the first frame the target exists. How: This only enters on that first frame.
 
 
 					hasBroBoo = true; // What: Has Brought Commit. Why: Every later frame must skip this branch. How: This flips hasBroBoo to true.

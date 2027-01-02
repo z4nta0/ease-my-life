@@ -138,14 +138,14 @@ let datConObj : IDBDatabase | null = null;     // What: Database Connection Obje
  * logSusBoo = Log Suspect Boolean
  *
  * @summary
- * True when the in-memory state was adopted from the warm localStorage
- * mirror, which deliberately omits the pick log (see wriLocFun). Such a
- * state's own pickLog is therefore an artefact: an empty array standing
- * in for history that was simply never read, not real evidence that
- * history is actually empty. Writing that artefact back as-is would
- * erase the real log still sitting in IDB. This is exactly how an
- * export taken right after a fallback boot once came out with no history in it
- * at all.
+ * True when the loaded state came from a localStorage copy whose pick log may
+ * not be the whole history: a warm mirror with none, since it deliberately
+ * omits it (see wriLocFun), or a full write marked __logPartial. An empty
+ * pickLog there is an artefact, standing in for history that was simply never
+ * read, not real evidence that history is actually empty. Writing that
+ * artefact back as-is would erase the real log still sitting in IDB. This is
+ * exactly how an export taken right after a fallback boot once came out with
+ * no history in it at all.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

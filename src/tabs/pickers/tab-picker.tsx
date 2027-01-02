@@ -24,7 +24,7 @@ import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onb
 import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Picker Help Array. Why: Help mode needs this page's own list of highlighted elements and their explanations. How: This is passed straight through to HelOveCom.
-import { PIC_TOU_STR  } from '../../state/tour-bus.ts';             // What: Picker Tour String. Why: A picker mini-tour ID opens with this prefix. How: This is joined or matched against a tour ID.
+import { PIC_TOU_STR  } from '../../state/tour-bus.ts';             // What: Picker Tour String. Why: A picker mini-tour ID opens with this prefix. How: This is matched against the start of a tour ID.
 import { PicForCom    } from './picker-form.tsx';                   // What: Picker Form Component. Why: Creating a picker happens in the same slot a picker's view would occupy. How: This is rendered while the create form is open.
 import { PicVieCom    } from './picker-view.tsx';                   // What: Picker View Component. Why: The selected picker's run stage and pool list render below the picker rails. How: This is rendered while the create form is closed and a picker is selected.
 import { scrFinFun    } from './main-scroll.ts';                    // What: Scroll Finish Function. Why: The create form's cancel and success paths scroll the app's main area back to its top before the form closes. How: This is called with the close step to scroll the main scroller to its top.
@@ -131,7 +131,7 @@ function AddLabCom () : React.JSX.Element {
 
 
 
-type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-name-hook' : string, entIteArr : ReturnType< typeof groEntFun >, labTexStr : string, onAllFilFun : () => void, ref : React.Ref< HTMLDivElement >, selFilStr : string }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ only in the field they filter on, their entries, their labels, and what a pill does. How: This types PifRaiCom's props.
+type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-name-hook' : string, entIteArr : ReturnType< typeof groEntFun >, labTexStr : string, onAllFilFun : () => void, ref : React.Ref< HTMLDivElement >, selFilStr : string }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ in the field they filter on, their entries, their labels, and what a pill does. How: This types PifRaiCom's props.
 
 // #region PifRaiCom
 
@@ -243,7 +243,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Picker Selection And Filters
 
-	const [ actPicStr, setActPicStr ] = React.useState< string | undefined >( () => ( // What: Active Picker String And Setter. Why: This defaults to the first picker the Show row itself will display (see sorPicArr below), alphabetical, not pickers' own storage-array order, which the row's own render is sorted by too. How: This duplicates sorPicArr's own filter+sort inline, since that memo isn't declared yet at this point in the component, purely for this one initial value.
+	const [ actPicStr, setActPicStr ] = React.useState< string | undefined >( () => ( // What: Active Picker String And Setter. Why: This defaults to the first picker the Show row itself will display (see sorPicArr below), which is the alphabetically first one, since the row sorts by name rather than by storage-array order. How: This duplicates sorPicArr's own filter+sort inline, since that memo isn't declared yet at this point in the component, purely for this one initial value.
 
 
 		[ ...staAppObj.pickers ].filter( ( picCurObj ) => !picCurObj.hidden ).sort( ( picOneObj, picTwoObj ) => picOneObj.name.localeCompare( picTwoObj.name ) )[ 0 ]?.id // What: First Visible Picker Expression. Why: The page opens on the first picker the Show row lists. How: This sorts the visible pickers by name and takes the first ID.

@@ -1590,7 +1590,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @summary
 		 * Phase A of Generate. It rolls the probability and dynamic modes,
-		 * carries the persisted active flag for the ease modes, and clears
+		 * carries the persisted triggered state for the ease modes, and clears
 		 * each conditional's per-day charge guard. Unlike most actions it also
 		 * returns the resolved array directly, not just through state.
 		 *
@@ -1609,7 +1609,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		resConFun : () => { // What: Resolve Conditionals Function. Why: Phase A of Generate: rolls probability/dynamic modes and carries persisted active for ease modes, clearing the per-day charge guard. How: This calls CON_NAM_OBJ.resDayFun, applies its own per-conditional patch, and returns the resolved array directly (not just via setAppStaObj).
+		resConFun : () => { // What: Resolve Conditionals Function. Why: Phase A of Generate: rolls probability/dynamic modes and carries the persisted triggered state for ease modes, clearing the per-day charge guard. How: This calls CON_NAM_OBJ.resDayFun, applies its own per-conditional patch, and returns the resolved array directly (not just via setAppStaObj).
 
 
 			let resConArr : ConRcdTyp[] | null = null; // What: Resolved Conditionals Array. Why: The resolved array must be handed back directly, not only through the next render's state. How: This starts null and is captured inside the setAppStaObj updater below.
@@ -2146,7 +2146,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @summary
 		 * Deletes an item along with what points at it: the Today entries for
-		 * it, today's own live log rows for it, and any picker's activeItemId
+		 * it, today's own log rows for it, and any picker's activeItemId
 		 * pointer at it, then reconciles the streak as a removal would.
 		 * Historical log rows are kept, so Stats still counts past picks.
 		 *
@@ -2163,13 +2163,13 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		delIteFun : ( tarIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Item Function. Why: Deleting an item must also drop today's own entries pointing at it (keeping the ring/group totals honest), reconcile the streak as a removal would, drop today's own live log rows for it (keeping historical rows for Stats survivability), and clear any picker's own activeItemId pointer at it. How: See the inline comments below for each step.
+		delIteFun : ( tarIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Item Function. Why: Deleting an item must also drop today's own entries pointing at it (keeping the ring/group totals honest), reconcile the streak as a removal would, drop today's own log rows for it (keeping historical rows for Stats survivability), and clear any picker's own activeItemId pointer at it. How: See the inline comments below for each step.
 
 
 			const nexIteArr = curStaObj.items.filter( ( curIteObj ) => curIteObj.id !== tarIdeStr );                                                              // What: Next Item Array. Why: The removed item must actually be gone from state.items. How: This filters out the one matching tarIdeStr.
 			const nexEntArr = ( curStaObj.today.entries || [] ).filter( ( curEntObj ) => curEntObj.itemId !== tarIdeStr );                                        // What: Next Entry Array. Why: A removed item can no longer have a live Today entry pointing at it. How: This filters out every entry whose own itemId matches tarIdeStr.
 			const curDayStr = isoDayFun(); // What: Current Day String. Why: The pick-log purge below only drops today's own rows, keeping history intact. How: This reads isoDayFun().
-			const nexLogArr = ( curStaObj.pickLog || [] ).filter( ( curRowObj ) => !( curRowObj.itemId === tarIdeStr && curRowObj.date === curDayStr ) );         // What: Next Log Array. Why: Only today's own live rows for this item are dropped; historical rows survive (their own denormalized name preserves past stats, like reminderLog does). How: This filters out rows matching both tarIdeStr and curDayStr.
+			const nexLogArr = ( curStaObj.pickLog || [] ).filter( ( curRowObj ) => !( curRowObj.itemId === tarIdeStr && curRowObj.date === curDayStr ) );         // What: Next Log Array. Why: Only today's own rows for this item are dropped; historical rows survive (their own denormalized name preserves past stats, like reminderLog does). How: This filters out rows matching both tarIdeStr and curDayStr.
 			const nexPicArr = curStaObj.pickers.map( ( curPicObj ) => curPicObj.activeItemId === tarIdeStr ? { ...curPicObj, activeItemId : null } : curPicObj ); // What: Next Picker Array. Why: A removed item that was some ease-down picker's own in-progress item must no longer be pointed at. How: This nulls activeItemId on any picker that was pointing at tarIdeStr.
 
 			const { stkClaBoo, stkValNum } = stkSynFun( curStaObj, nexEntArr, curStaObj.tasks ); // What: Streak Claimed Boolean. Why: Removing an item can drop entries off today, which can flip whether today counts as fully done. How: This calls stkSynFun against the already-filtered entries. // What: Streak Value Number. Why: The streak count follows the same reconcile. How: This reads the count stkSynFun returns.
@@ -3231,8 +3231,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @summary
 		 * Deletes a picker together with every item it owns, and unhooks it
-		 * from the Daily Generator and from Today. Only today's own live log
-		 * rows are purged, so the picker's history stays in Stats.
+		 * from the Daily Generator and from Today. Only today's own log rows
+		 * are purged, so the picker's history stays in Stats.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
@@ -3247,7 +3247,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		delPicFun : ( picIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Picker Function. Why: Deleting a picker must also delete every item it owns (items are tied to one picker), and unhook it from both the Daily Generator and today's list. How: This filters items/pickers/entries/pickerIds, and purges only today's own live pick-log rows (keeping history intact).
+		delPicFun : ( picIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Picker Function. Why: Deleting a picker must also delete every item it owns (items are tied to one picker), and unhook it from both the Daily Generator and today's list. How: This filters items/pickers/entries/pickerIds, and purges only today's own pick-log rows (keeping history intact).
 
 
 			const curDayStr = isoDayFun(); // What: Current Day String. Why: The pick-log purge below only drops today's own rows, keeping history intact. How: This reads isoDayFun().
@@ -3261,7 +3261,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				items   : curStaObj.items.filter( ( curIteObj ) => curIteObj.pickerId !== picIdeStr ),                                                  // What: Items. Why: Items belong to exactly one picker, so every item this picker owned goes with it. How: This filters out every item whose own pickerId matches picIdeStr.
 				pickers : curStaObj.pickers.filter( ( curPicObj ) => curPicObj.id !== picIdeStr ),                                                      // What: Pickers. Why: The deleted picker must actually be gone from state. How: This filters out the picker matching picIdeStr.
-				pickLog : ( curStaObj.pickLog || [] ).filter( ( curRowObj ) => !( curRowObj.pickerId === picIdeStr && curRowObj.date === curDayStr ) ), // What: Pick-Log Purge. Why: Historical rows are kept (denormalized survivability); only today's own live ones for this picker are dropped. How: This filters out rows matching both pickerId and curDayStr.
+				pickLog : ( curStaObj.pickLog || [] ).filter( ( curRowObj ) => !( curRowObj.pickerId === picIdeStr && curRowObj.date === curDayStr ) ), // What: Pick-Log Purge. Why: Historical rows are kept (denormalized survivability); only today's own ones for this picker are dropped. How: This filters out rows matching both pickerId and curDayStr.
 
 				daily : { // What: Daily. Why: The deleted picker must leave the Daily Generator's own membership list. How: This rebuilds daily with only its pickerIds replaced.
 

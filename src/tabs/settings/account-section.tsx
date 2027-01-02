@@ -501,6 +501,31 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
+	// #region choCliFun
+
+	/**
+	 * choCliFun = Choice Click Function
+	 *
+	 * @summary
+	 * Builds the click handler for a first-sync choice button. The handler
+	 * records where focus can land outside the choice row, when the pressed
+	 * button held focus, marks a sync result as waited for, and runs
+	 * choRunFun.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param choRunFun - Choice Run Function: Runs the first sync the chosen
+	 *                    way.
+	 *
+	 * @returns The button's click handler.
+	 *
+	 * @example
+	 * ```ts
+	 * choCliFun(accSynObj.choAccFun) // => click handler
+	 * ```
+	 *
+	*/
+
 	const choCliFun = ( choRunFun : () => void ) => ( cliEveObj : React.MouseEvent< HTMLButtonElement > ) => { // What: Choice Click Function. Why: A first-sync choice removes its own row, so a press that held focus must record where focus can land. How: This records the nearest usable control outside the row when the pressed button held focus and marks a sync result as waited for, then runs the choice.
 
 
@@ -526,6 +551,8 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 	};
+
+	// #endregion choCliFun
 
 
 

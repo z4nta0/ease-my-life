@@ -697,13 +697,15 @@ type VncProTyp = { kinValStr : string, notIdeStr? : string, staAppObj : StaAppTy
  * since it comes from the reminder-type participation settings or the
  * reminder's own skip date rather than this schedule; a schedule-based cause
  * belongs next to the specific schedule subsection whose own values caused it.
- * Each mounted instance shows its note only when its own kinValStr matches the
- * placement that currently applies, so the note appears beside the Repeat row
- * or beside the schedule subsections, and a note that changes placement
- * fades out of the old one as it arrives in the new one. It names the next
- * day the reminder will appear whenever one is known: for a schedule mismatch
- * that is reassurance (the reminder is still working), and for an exclusion it
- * is the answer the user actually wants.
+ * A reminder that will never show is the exception: its note sits with the
+ * schedule subsections even when a setting is among its causes. Each mounted
+ * instance shows its note only when its own kinValStr matches the placement
+ * that currently applies, so the note appears beside the Repeat row or beside
+ * the schedule subsections, and a note that changes placement fades out of the
+ * old one as it arrives in the new one. It names the next day the reminder
+ * will appear whenever one is known: for a schedule mismatch that is
+ * reassurance (the reminder is still working), and for an exclusion it is the
+ * answer the user actually wants.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -769,7 +771,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 		const notPlaStr = froSetBoo ? 'settings' : 'schedule'; // What: Note Placement String. Why: This is compared against this instance's own kinValStr to decide whether it is the one that should render the note. How: This picks 'settings' or 'schedule' based on froSetBoo.
 
 
-		if ( kinValStr !== notPlaStr ) return null; // What: Wrong Placement Guard. Why: Only one of the several mounted instances per task should ever render the note. How: This returns null for every instance whose own kinValStr doesn't match notPlaStr.
+		if ( kinValStr !== notPlaStr ) return null; // What: Wrong Placement Guard. Why: The note belongs only in the placement that currently applies. How: This returns null for every instance whose own kinValStr doesn't match notPlaStr.
 
 		// #endregion Note Placement
 
@@ -791,7 +793,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 				chiEle : ( // What: Never Note Children. Why: This is the red dead-configuration warning's wording, shown only in kinValStr 'schedule'. How: This holds the warning label, the reason sentence, and the bolded word "never".
 
 
-					<>
+					<>{ /* What: Never Note Fragment. Why: The warning label and its two-part sentence need to be one value. How: This groups them without adding an extra DOM node. */ }
 						<strong>Warning:</strong>{ /* What: Warning Label Element. Why: This flags the paragraph's own severity ahead of the explanation. How: This renders the literal bolded word "Warning:". */ } Because of the values that you are using and because { whyTexEle }, this
 						item will <strong>never</strong>{ /* What: Never Emphasis Element. Why: This is the paragraph's own key word, bolded for emphasis. How: This renders the literal bolded word "never". */ } show up in your todo list.
 					</>
@@ -853,7 +855,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 			chiEle : ( // What: Advisory Note Children. Why: This is the calm advisory shown for every non-dead mismatch, in whichever placement (settings or schedule) actually caused it. How: This renders bodTexEle followed by the next-appearance date when one is known.
 
 
-				<>
+				<>{ /* What: Advisory Note Fragment. Why: The advisory sentence and its next-appearance clause need to be one value. How: This groups them without adding an extra DOM node. */ }
 					{ bodTexEle }{ nexLabStr ? <> It will next appear on <strong>{ nexLabStr }</strong>.</> : null }{ /* What: Note Body Render. Why: The advisory sentence itself, plus an optional next-appearance clause when nexLabStr resolved to something. How: This renders bodTexEle directly, followed by the extra sentence only while nexLabStr holds a value. */ }
 				</>
 
@@ -1040,7 +1042,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 		<VisNotCom
-			notIdeStr={ tasRcdObj.repeat === 'once' ? undefined : schNotStr } // What: Extra Note ID. Why: While repeat is 'once' this copy is the one collapsing away, and the once subsection's copy holds the ID. How: This passes schNotStr only while repeat isn't 'once'.
+			notIdeStr={ tasRcdObj.repeat === 'once' ? undefined : schNotStr } // What: Note Identifier String. Why: While repeat is 'once' this copy is the one collapsing away, and the once subsection's copy holds the ID. How: This passes schNotStr only while repeat isn't 'once'.
 
 			kinValStr='schedule'
 			staAppObj={ staAppObj }
@@ -1054,7 +1056,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 		<VisNotCom
-			notIdeStr={ tasRcdObj.repeat === 'once' ? schNotStr : undefined } // What: Once Note ID. Why: While repeat isn't 'once' this copy is the one collapsing away, and the extra subsection's copy holds the ID. How: This passes schNotStr only while repeat is 'once'.
+			notIdeStr={ tasRcdObj.repeat === 'once' ? schNotStr : undefined } // What: Note Identifier String. Why: While repeat isn't 'once' this copy is the one collapsing away, and the extra subsection's copy holds the ID. How: This passes schNotStr only while repeat is 'once'.
 
 			kinValStr='schedule'
 			staAppObj={ staAppObj }
@@ -1449,7 +1451,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 							{ tasRcdObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The annual detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday-plus-month selects while tasRcdObj.dateMode is 'nthWeekday', otherwise the month-plus-day selects.
 
 
-								<>
+								<>{ /* What: Nth-Weekday Selects Fragment. Why: This mode needs 3 selects (ordinal, weekday, month). How: This groups the ordinal and weekday selects, the "of" word, and the month select. */ }
 
 
 									{ nthSelEle }
@@ -1463,13 +1465,13 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 									{ monSelEle }
 
 
-								</> // What: Nth-Weekday Selects Fragment. Why: This mode needs 3 selects (ordinal, weekday, month). How: This groups the ordinal and weekday selects, the "of" word, and the month select.
+								</>
 
 
 							) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain month-and-day selects instead. How: This renders the else branch, taken while tasRcdObj.dateMode isn't 'nthWeekday'.
 
 
-								<>
+								<>{ /* What: Plain Date Selects Fragment. Why: The default mode needs a month select and a day select. How: This groups both selects. */ }
 
 
 									{ monSelEle }
@@ -1490,7 +1492,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 									/>{ /* What: Day-Of-Month Select Component. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen day as tasRcdObj's new day. */ }
 
 
-								</> // What: Plain Date Selects Fragment. Why: The default mode needs a month select and a day select. How: This groups both selects.
+								</>
 
 
 							) }
@@ -1586,7 +1588,7 @@ function SchEdiCom ( { layVarStr, onPatTasFun, staAppObj, tasRcdObj } : SecProTy
 
 
 
-				{ staAppObj && ( // What: Repeat Visibility Check. Why: A settings-based mismatch (weekends/holidays/skipUntil) belongs next to this row rather than the schedule subsection below. How: This renders VisNotCom, gated on kinValStr 'settings', only while staAppObj was actually passed.
+				{ staAppObj && ( // What: Repeat Visibility Check. Why: A settings-based mismatch (weekends/holidays/skipUntil) belongs next to this row rather than the schedule subsection below, unless the reminder will never show. How: This renders VisNotCom, gated on kinValStr 'settings', only while staAppObj was actually passed.
 
 
 					<VisNotCom

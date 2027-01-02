@@ -601,7 +601,7 @@ function ordSufFun ( ordValNum : number ) : string {
  *
 */
 
-const parDatFun = ( isoDatStr? : string | null ) : Date => isoDatStr ? new Date( isoDatStr ) : new Date(); // What: Parse Date Function. Why: The date formatters below take an ISO string or nothing, meaning now. How: This parses the string, or makes the current date when none is given.
+const parDatFun = ( isoDatStr? : string | null ) : Date => isoDatStr ? new Date( isoDatStr ) : new Date(); // What: Parse Date Function. Why: Several date formatters below take an ISO string or nothing, meaning now. How: This parses the string, or makes the current date when none is given.
 
 // #endregion parDatFun
 
@@ -625,7 +625,7 @@ const parDatFun = ( isoDatStr? : string | null ) : Date => isoDatStr ? new Date(
  *
  * @example
  * ```ts
- * forLonFun('2026-09-27') // => 'Sunday, Sep 27'
+ * forLonFun('2026-09-27T12:00:00') // => 'Sunday, Sep 27'
  * ```
  *
 */
@@ -729,7 +729,7 @@ const shoDatFun = ( datValObj : Date ) : string => datValObj.toLocaleDateString(
  *
  * @example
  * ```ts
- * forDatFun('2026-09-27') // => 'Sun, Sep 27'
+ * forDatFun('2026-09-27T12:00:00') // => 'Sun, Sep 27'
  * ```
  *
 */

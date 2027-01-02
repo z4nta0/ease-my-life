@@ -832,9 +832,9 @@ const rolSteFun = ( curIteObj : Pick< IteRcdTyp, 'easeMax' | 'easeMin' >, thrVal
  * getSteFun = Get Step Function
  *
  * @summary
- * Returns the step an Ease Up or Ease Down item moves by this cycle: its
- * own persisted chargeStep while it's mid-plan, or a freshly rolled one from
- * rolSteFun for a legacy item with none.
+ * Returns the step an Ease Up or Ease Down item moves by this cycle: its own
+ * persisted chargeStep while it's mid-plan, or a freshly rolled one from
+ * rolSteFun for an item with none, such as a newly added one.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -854,7 +854,7 @@ const rolSteFun = ( curIteObj : Pick< IteRcdTyp, 'easeMax' | 'easeMin' >, thrVal
  *
 */
 
-const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'easeMin' >, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => ( curIteObj.chargeStep && curIteObj.chargeStep > 0 ) ? curIteObj.chargeStep : rolSteFun( curIteObj, thrValNum, falEasObj ); // What: Get Step Function. Why: An item already mid-plan must keep moving by its own step, and only a legacy item with none rolls one. How: This returns the persisted chargeStep when positive, else a fresh roll.
+const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'easeMin' >, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => ( curIteObj.chargeStep && curIteObj.chargeStep > 0 ) ? curIteObj.chargeStep : rolSteFun( curIteObj, thrValNum, falEasObj ); // What: Get Step Function. Why: An item already mid-plan must keep moving by its own step, while an item with none, such as a newly added one, rolls one. How: This returns the persisted chargeStep when positive, else a fresh roll.
 
 // #endregion getSteFun
 
@@ -1418,18 +1418,18 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			 * pickers.ts = Ease Up Charge Plan
 			 *
 			 * @summary
-			 * "Most overdue wins." Instead of a fresh random drift each
-			 * run, each item rolls a target number of cycles uniformly in
+			 * "Most overdue wins." Instead of a fresh random drift each run,
+			 * each item rolls a target number of cycles uniformly in
 			 * its own [soonest, latest] range when it resets to 0, then
-			 * charges by a fixed step (threshold/N) so it lands in
-			 * exactly N cycles, giving every duration in the range equal
-			 * odds (the reciprocal drift-band collapse a naive per-cycle
-			 * random step would have is gone). chargeStep persists that
-			 * plan across cycles; a legacy item with none lazily rolls
-			 * one via getSteFun. Among eligible items, the most
-			 * overdue one wins (highest value); ties break on oldest
-			 * lastPicked. Weight is deliberately not used at all here,
-			 * since ease-up is a cadence system, not a preference one.
+			 * charges by a fixed step (threshold/N) so it lands in exactly N
+			 * cycles, giving every duration in the range equal odds (the
+			 * reciprocal drift-band collapse a naive per-cycle random step
+			 * would have is gone). chargeStep persists that plan across
+			 * cycles; an item with none, such as a newly added one, lazily
+			 * rolls one via getSteFun. Among eligible items, the most overdue
+			 * one wins (highest value); ties break on oldest lastPicked.
+			 * Weight is deliberately not used at all here, since ease-up is a
+			 * cadence system, not a preference one.
 			 *
 			 * @author z4nta0 <https://github.com/z4nta0>
 			 *
@@ -1884,7 +1884,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	visEntFun   : visEntFun,   // What: Visible Entry Function. Why: Today's counts and the streak skip a hidden picker's entries the same way. How: This exports visEntFun under its own matching name.
 	weiLabFun   : weiLabFun,   // What: Weight Label Function. Why: The Stats tab and the Day Log word a weight the same way. How: This exports weiLabFun under its own matching name.
 	weiPicFun   : weiPicFun,   // What: Weighted Pick Function. Why: The history simulation draws items the same weighted way the engine does. How: This exports weiPicFun under its own matching name.
-	weiValFun   : weiValFun    // What: Weight Value Function. Why: The seed, the store, and the stats generator build records whose unset weight takes the default. How: This exports weiValFun under its own matching name.
+	weiValFun   : weiValFun    // What: Weight Value Function. Why: The history simulation's draws, and the records the store and the stats generator build, give an unset weight the default. How: This exports weiValFun under its own matching name.
 
 
 };

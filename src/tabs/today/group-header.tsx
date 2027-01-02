@@ -239,7 +239,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 
-			if ( chaValBoo ) onRenGroFun!( newValStr!, keyCloBoo ); // What: Commit Branch. Why: A real, confirmed change needs to actually rename the group. How: This calls onRenGroFun with newValStr and keyCloBoo. // What: Non-Null Note. Why: GroHeaCom expects onRenGroFun whenever ediModBoo is true, which is when the rename field can open, and a real change comes with its new name. How: The ! tells TypeScript both are set here.
+			if ( chaValBoo ) onRenGroFun!( newValStr!, keyCloBoo ); // What: Commit Branch. Why: A real, confirmed change needs to actually rename the group. How: This calls onRenGroFun with newValStr and keyCloBoo. // What: Non-Null Note. Why: The rename field only opens for a header whose name isn't fixed, which GroHeaCom expects to come with onRenGroFun, and a real change comes with its new name. How: The ! tells TypeScript both are set here.
 
 			else setDraNamStr( groNamStr ); // What: Revert Branch. Why: A cancel, or a no-op commit, should leave the draft matching the real name again for next time. How: This resets draNamStr back to groNamStr.
 

@@ -69,11 +69,11 @@ import type { TasRcdTyp } from './data-model.ts'; // What: Task Record Type. Why
  * nthOrdinal, nthWeekday, month, day, onceDate, lastDone, skipUntil,
  * createdAt, hidden, createdFromSample }.
  *
- * The exported TAS_NAM_OBJ namespace object's own property names match
- * this file's own internal implementations exactly (defTasFun,
- * isaDueFun, nexEliFun, ...), so a caller's TAS_NAM_OBJ.propName traces
- * straight back to the function it calls. Only the persisted task fields
- * above keep their plain names, since they live in saved user data.
+ * The exported TAS_NAM_OBJ namespace object's own property names match this
+ * file's own internal implementations exactly (such as isaDueFun), so a
+ * caller's TAS_NAM_OBJ.propName traces straight back to the function it calls.
+ * Only the persisted task fields above keep their plain names, since they live
+ * in saved user data.
  *
  * Sections:
  *  - Types

@@ -852,12 +852,11 @@ const renInpFun = () : HTMLInputElement | null => document.querySelector< HTMLIn
  *
  * @summary
  * Steps beyond Step 1 (the nav-highlight every page tour shares, see buiTs1Fun
- * above), keyed by page tour ID, empty for any other page ID. Advancing past
- * the last step here falls through GuiTouCom's own "ran off the end" safety
- * net into onSkiTouFun; every other mini-tour behaved the same way before
- * its own final "Done" step existed. A function of `actStoObj` (built fresh
- * per render, like buiTs1Fun), not a static object: the Today branch's own
- * last step needs to call actStoObj.renTouFun directly (see forNamFun above).
+ * above), keyed by page tour ID, empty for any other page ID. The last step of
+ * each list is labelled 'Done', which finishes the tour. A function of
+ * `actStoObj` (built fresh per render, like buiTs1Fun), not a static object:
+ * the Today branch's own last step needs to call actStoObj.renTouFun directly
+ * (see forNamFun above).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
