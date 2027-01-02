@@ -635,7 +635,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 	const picLogArr = ( staRawObj.pickLog || [] ).map( ( picRowObj ) : PclRowTyp => { // What: Pick Log Array. Why: Every precomputed pick-log row must become a real, dated pickLog row matching state.pickLog's own shape. How: This maps staRawObj's own pickLog array (or an empty array if missing) through the per-row logic below.
 
 
-		const rowDatObj = dayAgoFun( picRowObj.dayNum ); // What: Row Date Object. Why: This row's own real calendar date is needed both for its own date field and, if done, to build its own completedAt timestamp below. How: This resolves picRowObj's own dayNum offset via dayAgoFun.
+		const rowDatObj = dayAgoFun( picRowObj.dayNum ); // What: Row Date Object. Why: This row's own date field needs its real calendar day. How: This resolves picRowObj's own dayNum offset via dayAgoFun.
 
 		let donTimStr = null; // What: Done Timestamp String. Why: An entry that was never actually completed has no completion time at all. How: This starts null and is only overwritten below when picRowObj is done and carries a recorded hour.
 
@@ -643,13 +643,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 		if ( picRowObj.done && picRowObj.houNum != null ) { // What: Done With Hour Check. Why: A completion timestamp only makes sense for a row that was actually completed and carries a recorded hour. How: This gates the timestamp construction below on both conditions holding at once.
 
 
-			const rowTimObj = new Date( rowDatObj ); // What: Row Timestamp Object. Why: rowDatObj itself must not be mutated by the time-of-day below. How: This constructs a fresh copy of rowDatObj to set a specific time on instead.
-
-
-			rowTimObj.setHours( picRowObj.houNum, picRowObj.minNum!, 0, 0 ); // What: Row Timestamp Hours Set. Why: The source data's own recorded hour/minute is what makes this timestamp realistic rather than always midnight. How: This writes picRowObj's own houNum/minNum onto rowTimObj, zeroing seconds/milliseconds. // What: Non-Null Note. Why: The generator writes houNum and minNum from the same completion date, so a row with an hour always has a minute. How: The ! tells TypeScript minNum is set once houNum is.
-
-
-			donTimStr = rowTimObj.toISOString(); // What: Done Timestamp String Assignment. Why: state.pickLog's own completedAt field expects an ISO string, not a date. How: This converts the just-set rowTimObj to its own ISO string form.
+			donTimStr = dayTimFun( picRowObj.dayNum, picRowObj.houNum, picRowObj.minNum! ).toISOString(); // What: Done Timestamp String Assignment. Why: state.pickLog's own completedAt field expects an ISO string carrying the recorded hour and minute, not midnight. How: This resolves the row's day, hour, and minute through dayTimFun and converts them to ISO string form. // What: Non-Null Note. Why: The generator writes houNum and minNum from the same completion date, so a row with an hour always has a minute. How: The ! tells TypeScript minNum is set once houNum is.
 
 
 		}
@@ -664,7 +658,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 			done        : picRowObj.done,                             // What: Done. Why: The row must record whether this pick was ever actually completed. How: This is copied straight from picRowObj's own done.
 			eid         : null,                                       // What: Entry Identifier. Why: A live pickLog row carries the ID of its Today entry, but a precomputed sample row has none. How: This is always null, since no real Today entry ever backed this hydrated row.
 			group       : picRowObj.group,                            // What: Group. Why: This denormalized copy lets the row survive a later rename or deletion of the picker's own group. How: This is copied straight from picRowObj's own group.
-			id          : rowIdeFun( 'pls_ob_' ), // What: ID. Why: Every pickLog row needs its own unique identifier. How: This mints one through rowIdeFun.
+			id          : rowIdeFun( 'pls_ob_' ),                     // What: ID. Why: Every pickLog row needs its own unique identifier. How: This mints one through rowIdeFun.
 			itemId      : picRowObj.itemId,                           // What: Item ID. Why: Stats and other consumers filter/group pickLog rows by the item they belong to. How: This is copied straight from picRowObj's own itemId.
 			itemName    : picRowObj.itemName,                         // What: Item Name. Why: This denormalized copy lets the row survive a later rename or deletion of the item itself. How: This is copied straight from picRowObj's own itemName.
 			pickerId    : picRowObj.pickerId,                         // What: Picker ID. Why: Stats and other consumers filter/group pickLog rows by the picker they belong to. How: This is copied straight from picRowObj's own pickerId.
@@ -694,7 +688,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 			completedAt : rowTimObj.toISOString(),                   // What: Completed At. Why: state.reminderLog's own completedAt field expects a real ISO string. How: This is rowTimObj's own ISO string, resolved above.
 			name        : remRowObj.name,                            // What: Name. Why: This denormalized copy lets the row survive a later rename or deletion of the task itself. How: This is copied straight from remRowObj's own name.
-			rowId       : rowIdeFun( 'rl_ob_' ), // What: Row ID. Why: Every reminderLog row needs its own unique identifier. How: This mints one through rowIdeFun.
+			rowId       : rowIdeFun( 'rl_ob_' ),                     // What: Row ID. Why: Every reminderLog row needs its own unique identifier. How: This mints one through rowIdeFun.
 			taskId      : remRowObj.taskId,                          // What: Task ID. Why: Stats and other consumers filter/group reminderLog rows by the task they belong to. How: This is copied straight from remRowObj's own taskId.
 			type        : remRowObj.type                             // What: Type. Why: Stats distinguishes a one-time completion from a recurring one. How: This is copied straight from remRowObj's own type.
 
@@ -717,7 +711,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 
 			name      : skiRowObj.name,                            // What: Name. Why: This denormalized copy lets the row survive a later rename or deletion of the task itself. How: This is copied straight from skiRowObj's own name.
-			rowId     : rowIdeFun( 'rs_ob_' ), // What: Row ID. Why: Every reminderSkipLog row needs its own unique identifier. How: This mints one through rowIdeFun.
+			rowId     : rowIdeFun( 'rs_ob_' ),                     // What: Row ID. Why: Every reminderSkipLog row needs its own unique identifier. How: This mints one through rowIdeFun.
 			skippedAt : rowTimObj.toISOString(),                   // What: Skipped At. Why: state.reminderSkipLog's own skippedAt field expects a real ISO string. How: This is rowTimObj's own ISO string, resolved above.
 			taskId    : skiRowObj.taskId,                          // What: Task ID. Why: Stats and other consumers filter/group reminderSkipLog rows by the task they belong to. How: This is copied straight from skiRowObj's own taskId.
 			type      : skiRowObj.type                             // What: Type. Why: Stats distinguishes a one-time skip from a recurring one. How: This is copied straight from skiRowObj's own type.
