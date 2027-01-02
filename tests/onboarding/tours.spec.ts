@@ -44,6 +44,9 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The driver ste
  * clicks its center, then each clickable element showing inside it, until the
  * step advances. A step that never advances fails the test with its text.
  *
+ * Shorter tests check what a person can do besides finishing, such as going
+ * back a step.
+ *
  * Sections:
  *  - Constants
  *  - Helpers
@@ -808,6 +811,58 @@ test( 'an intro modal closes on Escape and a backdrop tap, but the welcome one d
 
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: No Errors Assertion. Why: Dismissing cards must run cleanly. How: This expects no errors.
+
+
+} );
+
+
+
+test( 'Back from the rename step discards a name another group has', async ( { page : curPagObj } ) => { // What: Rename Back Test. Why: A taken name holds the rename field open, so going back has to put the real name back before the field can close. How: This types a taken name at the Today tour's rename step, presses "Back", and checks the field closes on the real name.
+
+
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: Any page error fails the run. How: This collects them.
+
+
+
+	// #region Rename Step
+
+	await opeEmpFun( curPagObj, SCA_WID_ARR[ 0 ] ); // What: Empty Open Call. Why: The Today tour's launcher shows on an empty install. How: This opens the app at the first scan width.
+
+	await curPagObj.locator( INT_MOD_STR ).getByRole( 'button', { name : 'I’ll explore myself' } ).click(); // What: Welcome Skip Click. Why: The launchers follow a skipped welcome. How: This presses the skip button.
+
+	await curPagObj.locator( `${ LAU_BUT_STR }[aria-label*=" Today "]` ).click(); // What: Launcher Click Call. Why: Only the Today tour has a rename step. How: This opens its intro modal.
+
+	await begModFun( curPagObj ); // What: Tour Begin Call. Why: The tour starts from its modal. How: This clicks its primary button.
+
+	await curPagObj.locator( COA_CAR_STR ).waitFor( { timeout : 15000 } ); // What: First Card Wait. Why: The walk reads the first step's card. How: This waits for it to show.
+
+
+	const namInpLoc = curPagObj.locator( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ); // What: Name Input Locator. Why: The rename step opens the Page Tours group's name field. How: This finds it.
+
+
+	for ( let steCouNum = 0; steCouNum < 8 && !await namInpLoc.count(); steCouNum++ ) expect( await advSteFun( curPagObj ), 'the tour step advanced' ).toBe( true ); // What: Step Walk Loop. Why: The rename step is the tour's last. How: This advances until the name field opens, for at most eight steps.
+
+	// #endregion Rename Step
+
+
+
+	// #region Taken Name Back
+
+	const oldNamStr = await namInpLoc.inputValue(); // What: Old Name String. Why: The group has to keep this name. How: This reads the field before typing.
+
+
+	await namInpLoc.fill( 'Reminders' ); // What: Taken Name Fill. Why: Reminders is always another section's name. How: This types it into the field.
+
+	await curPagObj.locator( COA_CAR_STR ).getByRole( 'button', { name : 'Back' } ).click(); // What: Back Click Call. Why: Going back discards the typed name. How: This presses the card's "Back" button.
+
+	await expect( namInpLoc, 'name field after Back' ).toHaveCount( 0 );                                                                                              // What: Field Closed Assertion. Why: The discarded rename leaves no field open. How: This waits for the field to go.
+	await expect( curPagObj.locator( `[data-element-name-hook~="groNamBut"][aria-label="Rename group ${ oldNamStr }"]` ), 'group name after Back' ).toHaveCount( 1 ); // What: Name Kept Assertion. Why: The group keeps its real name. How: This finds the rename button that names it.
+
+	// #endregion Taken Name Back
+
+
+
+	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: No Errors Assertion. Why: Going back must run cleanly. How: This expects no errors.
 
 
 } );

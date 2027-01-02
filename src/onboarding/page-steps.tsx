@@ -1455,7 +1455,7 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" 
 
 
 
-	renInpEle.value = pgtNamStr; // What: Input Value Reset. Why: The dispatched 'input' event below must carry the real name, not whatever the user typed. How: This overwrites renInpEle's own value with pgtNamStr.
+	Object.getOwnPropertyDescriptor( HTMLInputElement.prototype, 'value' )!.set!.call( renInpEle, pgtNamStr ); // What: Input Value Reset. Why: The dispatched 'input' event below must carry the real name, not whatever the user typed, and React ignores an 'input' event whose value was set on the element directly. How: This writes pgtNamStr through the browser's own value setter, which React doesn't track. // What: Non-Null Note. Why: Every browser defines value on the input prototype with a setter. How: Each ! tells TypeScript the descriptor and its setter are there.
 
 
 	renInpEle.dispatchEvent( new Event( 'input', { bubbles : true } ) ); // What: Input Event Dispatch. Why: React's own onChange (setDraNamStr) must see this reset value to update its own draft state. How: This dispatches a bubbling native 'input' event off renInpEle.
