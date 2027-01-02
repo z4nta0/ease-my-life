@@ -731,14 +731,15 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
  * opeAttFun = Open Attach Function
  *
  * @summary
- * Opens the Pickers tab's new picker form and turns its first conditional
- * switch on, so the conditional rail shows.
+ * Opens the Pickers tab's new picker form, turns its first conditional switch
+ * on, and waits for the conditional rail's section to finish opening, so a
+ * press lands on a pill at rest.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPagObj - Current Page Object: The page to work on.
  *
- * @returns A promise that settles once the switch is on, with no value.
+ * @returns A promise that settles once the section is open, with no value.
  *
  * @example
  * ```ts
@@ -753,6 +754,8 @@ async function opeAttFun ( curPagObj : Page ) : Promise< void > {
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
 
 	await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
+
+	await curPagObj.waitForFunction( () => document.querySelector( '[data-element-name-hook~="conRaiDiv"]' )?.closest( '[data-collapse-open-active]' )?.getAnimations( { subtree : true } ).every( ( aniCurObj ) => aniCurObj.playState !== 'running' || aniCurObj.effect?.getTiming().iterations === Infinity ) ); // What: Rail Opened Wait. Why: A press made while the section still slides open can start on a pill and end on the section behind it in WebKit, so the pill never gets its click. How: This waits until the section holding the rail is open and none of its finite animations are running.
 
 
 }
