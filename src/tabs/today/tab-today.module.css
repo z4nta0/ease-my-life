@@ -2236,10 +2236,8 @@
 
 /* #region todFooDiv */
 
-.todFooDiv { /* What: Today Footer Div. Why: The regenerate controls and the generated time sit centered under the list, with steady button widths as counts change. How: This stacks them centered in muted text and sets --but-bas-fig, which ButBasCom reads. */
+.todFooDiv { /* What: Today Footer Div. Why: The regenerate controls and the generated time sit centered under the list. How: This stacks them centered in muted text. */
 
-
-	--but-bas-fig : tabular-nums; /* What: Button Base Figures. Why: A button label with a count shouldn't change width. How: ButBasCom reads this for its font-variant-numeric. */
 
 	align-items    : center;
 	color          : var( --tex-mut-col );   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -2357,13 +2355,12 @@
 
 /* #region genLisSpa */
 
-.genLisSpa { /* What: Generate List Span. Why: The footer's "Regenerate" stand-in is an outlined action whose count keeps a steady width. How: This gives it a surface fill, a hairline border, and tabular numerals. */
+.genLisSpa { /* What: Generate List Span. Why: The footer's "Regenerate" stand-in is an outlined action, like the button it stands in for. How: This gives it a surface fill and a hairline border. */
 
 
-	background           : var( --bac-sur-col );                            /* Background Surface Color = oklch( 0.975 0.004 240 ) */
-	border               : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	color                : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-variant-numeric : tabular-nums;
+	background : var( --bac-sur-col );                            /* Background Surface Color = oklch( 0.975 0.004 240 ) */
+	border     : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	color      : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
 
 
 }
