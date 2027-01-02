@@ -188,6 +188,36 @@ const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : n
 
 
 
+// #region feaAllFun
+
+/**
+ * feaAllFun = Feature All Function
+ *
+ * @summary
+ * Whether every App Features tutorial card has been resolved, which ends the
+ * replay's live section and lets a generation hide it for good. A feature
+ * counts once its status record holds a truthy entry, as in feaDonFun.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param feaStaObj - Feature State Object: The state's own App Features map,
+ *                    keyed by feature ID.
+ *
+ * @returns Whether no App Feature is left unresolved.
+ *
+ * @example
+ * ```ts
+ * feaAllFun(feaStaObj) // => false
+ * ```
+ *
+*/
+
+const feaAllFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : boolean => feaDonFun( feaStaObj ) === APP_FEA_ARR.length; // What: Feature All Function. Why: The section's visibility and the generation that hides it ask the same question. How: This compares feaDonFun's count with the catalog's length.
+
+// #endregion feaAllFun
+
+
+
 const groDonFun = ( entArr : TodRowTyp[] ) : number => entArr.filter( ( curRowObj ) => curRowObj.entRcdObj.done ).length; // What: Group Done Function. Why: The rail entry and the section header count the same done rows of a group, where a mini-tour launcher card counts the whole time it's on screen, resolved (any of the 3 ways) counting as done, same as any other card. How: This counts the rows whose record is done.
 
 
@@ -1025,7 +1055,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const shoFeaBoo = cheDonBoo && ( fecDonBoo ? APP_FEA_ARR.some( ( curFeaObj ) => !feaStaObj[ curFeaObj.ideStr ] ) : !fsrFlaBoo ); // What: Show Feature Boolean. Why: See the doc comment just above. How: This branches on fecDonBoo to pick either the live "some still unresolved" check or the negation of the first-time snapshot.
+	const shoFeaBoo = cheDonBoo && ( fecDonBoo ? !feaAllFun( feaStaObj ) : !fsrFlaBoo ); // What: Show Feature Boolean. Why: See the doc comment just above. How: This branches on fecDonBoo to pick either the live "some still unresolved" check or the negation of the first-time snapshot.
 
 	// #endregion shoFeaBoo
 
@@ -3551,7 +3581,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		actStoObj.marGenFun(); // What: Mark Generated Call. Why: staAppObj.today.generatedAt (and every anchor/count derived from it) needs to reflect this fresh generation. How: This calls actStoObj.marGenFun.
 
 
-		if ( cheDonBoo && APP_FEA_ARR.every( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ) ) { // What: Feature Section Resolve Guard. Why: The App Features section (see shoFeaBoo's own doc comment above) is only allowed to finally disappear here, at a real generation boundary, not the instant the last tutorial resolves; checked fresh on every genLisFun call (both manual "Regenerate" and the Daily Generator funnel through this same function) rather than only once, so a generation that happens to land after the very last tutorial finishes is what actually hides it. How: This flips both resolution flags only once every App Feature is already done.
+		if ( cheDonBoo && feaAllFun( feaStaObj ) ) { // What: Feature Section Resolve Guard. Why: The App Features section (see shoFeaBoo's own doc comment above) is only allowed to finally disappear here, at a real generation boundary, not the instant the last tutorial resolves; checked fresh on every genLisFun call (both manual "Regenerate" and the Daily Generator funnel through this same function) rather than only once, so a generation that happens to land after the very last tutorial finishes is what actually hides it. How: This flips both resolution flags only once every App Feature is already done.
 
 
 			actStoObj.setOnbFun( { appFeaturesEverCompleted : true, appFeaturesSectionResolved : true } ); // What: Set Onboarding Call. Why: fecDonBoo is the permanent half of this pair, see its own doc comment above for why it must never reset alongside fsrFlaBoo on a Replay Tour. How: This writes both flags true.
