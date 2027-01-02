@@ -21,6 +21,7 @@ import { HolEdiCom    } from './holiday-editor.tsx';                // What: Hol
 import { LegModCom    } from './legal-docs.tsx';                    // What: Legal Modal Component. Why: The Legal section's "View" buttons need somewhere to actually show the Privacy Policy/Terms of Service text. How: This is rendered once, driven by legDocStr, and closed by clearing that state back to null.
 import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: The Daily Generator's notify-me row needs to read/request the browser's notification permission. How: This is called through its own methods, such as perCheFun().
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Replaying the welcome tour needs to tell real pickers from samples. How: This is read through reaPicFun.
+import { pagFocFun    } from '../../ui/focus-handoff.ts';           // What: Page Focus Function. Why: A closed control's handoff must not take focus from another control. How: This checks focus rests on no control.
 import { PagHeaCom    } from '../../ui/page-header.tsx';            // What: Page Header Component. Why: The tab opens with the shared page header. How: This renders the header with the tab's own kicker, title, and intro.
 import { PagLinCom    } from '../../ui/page-link.tsx';              // What: Page Link Component. Why: The header's intro links to another tab inline. How: This renders the link inside an intro paragraph.
 import { PicAniCom    } from './previews.tsx';                      // What: Picker Animation Component. Why: The picker-animation style picker needs a live preview the user can play. How: This is rendered inside the "Picker animation" card, driven by picPreStr/picTokNum.
@@ -1084,7 +1085,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
+		if ( !pagFocFun() ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
 
 
 

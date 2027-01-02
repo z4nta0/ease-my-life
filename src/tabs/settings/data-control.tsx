@@ -15,6 +15,7 @@ import { firTarFun    } from '../../ui/focus-handoff.ts'; // What: First Target 
 import { InfTipCom    } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A disabled "Export"/"Reset" button still needs to explain why it is disabled. How: This wraps those buttons, given a label prop with the explanation.
 import { leaCloFun    } from '../../ui/leave-close.ts';   // What: Leave Close Function. Why: Closing the reset and import confirmations plays their leave animation, unless reduced motion applies. How: This is called with a finish function and a start-leaving function.
 import { locTimFun    } from '../../utils/date.ts';       // What: Locale Time Function. Why: A time of day reads the same everywhere it's shown. How: This formats the Date shown.
+import { pagFocFun    } from '../../ui/focus-handoff.ts'; // What: Page Focus Function. Why: A removed button's handoff must not take focus from another control. How: This checks focus rests on no control.
 import { PWA_NAM_OBJ  } from '../../platform/pwa.ts';     // What: Progressive Web App Namespace Object. Why: The section reports install/persistence state and drives the install prompt. How: This is called through its own methods, such as isaStaFun().
 import { STG_NAM_OBJ  } from '../../state/storage.ts';    // What: Storage Namespace Object. Why: The section reports where data lives and reads the true persisted pick log before exporting. How: This is called through its own methods, such as staRepFun().
 import { useEscCanFun } from '../../ui/escape-cancel.ts'; // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out. How: This is called once per confirmation, gated on that confirmation's own open boolean.
@@ -467,7 +468,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 
-		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
+		if ( !pagFocFun() ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
 
 
 

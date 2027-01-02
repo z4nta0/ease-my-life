@@ -13,6 +13,7 @@ import { CarSurCom   } from '../../ui/card-surface.tsx'; // What: Card Surface C
 import { FadLabCom   } from '../../ui/fade-label.tsx';   // What: Fade Label Component. Why: Buttons whose words change cross-fade them. How: This is rendered as such a button's label.
 import { locTimFun   } from '../../utils/date.ts';       // What: Locale Time Function. Why: A time of day reads the same everywhere it's shown. How: This formats the Date shown.
 import { neaUsaFun   } from '../../ui/focus-handoff.ts'; // What: Nearest Usable Function. Why: A choice button that unmounts must hand focus to a control that still works. How: This finds the control nearest the choice row.
+import { pagFocFun   } from '../../ui/focus-handoff.ts'; // What: Page Focus Function. Why: A finished sign-in must not take focus from a visitor working elsewhere. How: This checks focus rests on no control.
 import { SYN_PRI_STR } from '../../constants.ts';        // What: Sync Price String. Why: The upgrade row names its price. How: This is the one-time price.
 
 
@@ -422,7 +423,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Kept Guard. Why: A visitor working elsewhere, such as when another tab finishes the sign-in, shouldn't have focus taken. How: This returns unless focus fell to the page when the replaced control left.
+		if ( !pagFocFun() ) return; // What: Focus Kept Guard. Why: A visitor working elsewhere, such as when another tab finishes the sign-in, shouldn't have focus taken. How: This returns unless focus fell to the page when the replaced control left.
 
 
 
