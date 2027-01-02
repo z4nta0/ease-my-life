@@ -169,6 +169,47 @@ async function notStiFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region cheWaiFun
+
+/**
+ * cheWaiFun = Check Waiting Function
+ *
+ * @summary
+ * Brings a new version in while the app is out of sight and checks that it
+ * waits: the note shows with no reload once the app is visible again, and
+ * hiding the app again brings no reload either. It expects the page already
+ * marked, with something holding the update back.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The marked page whose app holds the
+ *                    update back.
+ *
+ * @returns A promise that settles once every check passes, with no value.
+ *
+ * @example
+ * ```ts
+ * await cheWaiFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function cheWaiFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await hidAriFun( curPagObj ); // What: Hidden Arrival Call. Why: The update has to reach the app while it's hidden, and its note shows once the person comes back. How: This hides the app, fires the control change, and shows the app again.
+
+	await notStiFun( curPagObj ); // What: Held Note Check Call. Why: The update waits behind its note without reloading. How: This checks the note shows and the page's mark is still set.
+
+	await hidStiFun( curPagObj ); // What: Held Hidden Check Call. Why: Hiding again must not reload while the update is held back. How: This hides the app and checks no reload comes.
+
+
+}
+
+// #endregion cheWaiFun
+
+
+
 // #region opeWorFun
 
 /**
@@ -316,8 +357,6 @@ test( 'a new version reaching a hidden app with nothing being edited reloads it'
 test( 'a new version reaching a hidden app with an editor open waits and shows the note', async ( { page : curPagObj } ) => { // What: Busy Update Test. Why: A reload would throw away an unsaved edit. How: This opens the reminder form, takes focus off its field, hides the app, fires a control change, checks the note shows, and hides the app again to check no reload comes.
 
 
-	// #region Update Setup
-
 	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the reminder form opens on the Today tab. How: This fakes the worker, loads the backup, and opens the app.
 
 
@@ -328,19 +367,9 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 
 	await marStiFun( curPagObj ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
 
-	// #endregion Update Setup
 
 
-
-	// #region Update Checks
-
-	await hidAriFun( curPagObj ); // What: Hidden Arrival Call. Why: The update has to reach the app while it's hidden, and its note shows once the person comes back. How: This hides the app, fires the control change, and shows the app again.
-
-	await notStiFun( curPagObj ); // What: Held Note Check Call. Why: The update waits behind its note without reloading. How: This checks the note shows and the page's mark is still set.
-
-	await hidStiFun( curPagObj ); // What: Editor Hidden Check Call. Why: Hiding again must not reload while a form is open. How: This hides the app and checks no reload comes.
-
-	// #endregion Update Checks
+	await cheWaiFun( curPagObj ); // What: Editor Wait Check Call. Why: The update has to wait while a form is open. How: This checks the note shows and no reload comes.
 
 
 } );
@@ -350,8 +379,6 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 test( 'a new version reaching a hidden app waits while sync is busy, then reloads once it ends', async ( { page : curPagObj } ) => { // What: Sync Wait Test. Why: A reload would cut off a sync uploading a change or one waiting to. How: This marks sync busy, hides the app, fires a control change, checks no reload comes, then ends the sync while hidden and waits for the reload.
 
 
-	// #region Busy Sync Setup
-
 	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the app should hold real data. How: This fakes the worker, loads the backup, and opens the app.
 
 
@@ -360,21 +387,9 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 
 	await marStiFun( curPagObj ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
 
-	// #endregion Busy Sync Setup
 
 
-
-	// #region Held Update Checks
-
-	await hidAriFun( curPagObj ); // What: Hidden Arrival Call. Why: The update has to reach the app while it's hidden, and its note shows once the person comes back. How: This hides the app, fires the control change, and shows the app again.
-
-	await notStiFun( curPagObj ); // What: Held Note Check Call. Why: The update waits behind its note without reloading. How: This checks the note shows and the page's mark is still set.
-
-	await hidStiFun( curPagObj ); // What: Busy Hidden Check Call. Why: Hiding again must not reload while sync is busy. How: This hides the app and checks no reload comes.
-
-	// #endregion Held Update Checks
-
-
+	await cheWaiFun( curPagObj ); // What: Busy Wait Check Call. Why: The update has to wait while sync is busy. How: This checks the note shows and no reload comes.
 
 	await Promise.all( [ curPagObj.waitForEvent( 'load' ), synSetFun( curPagObj, false ) ] ); // What: Sync End Reload Wait. Why: Once the sync ends, a hidden app takes the new version. How: This ends the sync and waits for the page to load again.
 
