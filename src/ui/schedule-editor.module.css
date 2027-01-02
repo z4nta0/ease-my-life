@@ -308,6 +308,42 @@
 
 }
 
+.datInlInp { /* What: Date Inline Input. Why: Clicking the link swaps it for a small date input that should sit in the sentence like the link did. How: This styles a compact mono field aligned to the text's baseline, and eases its focus border color and focus ring. */
+
+
+	background     : var( --bac-pag-col );                            /* Background Page Color = oklch( 0.985 0.003 240 ) */
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
+	color          : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	padding        : var( --spa-ver-m07 ) var( --spa-hor-m03 );       /* Spacing Vertical Base Minus 7 ~= 2.035px, Spacing Horizontal Base Minus 3 ~= 6.268px */
+	transition     : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
+	vertical-align : baseline;
+
+
+}
+.datInlInp:focus { /* What: Focused Date Inline Input. Why: The focused input needs a cue beyond the shared focus ring. How: This switches its border to the accent color. */
+
+
+	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Date Inline Input. Why: Someone who asked for less motion shouldn't see the focus border fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.datInlInp { /* What: Still Date Inline Input. Why: The focus border color should simply switch. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
 .datLinBut { /* What: Date Link Button. Why: The anchor date inside the hint should read as something to click and change. How: This styles a bare button as a semibold, underlined accent link, and eases its hover dim, press dim, and focus ring, including the ring's rounded corners. */
 
 
@@ -352,42 +388,6 @@
 
 
 	.datLinBut { /* What: Still Date Link Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-.datInlInp { /* What: Date Inline Input. Why: Clicking the link swaps it for a small date input that should sit in the sentence like the link did. How: This styles a compact mono field aligned to the text's baseline, and eases its focus border color and focus ring. */
-
-
-	background     : var( --bac-pag-col );                            /* Background Page Color = oklch( 0.985 0.003 240 ) */
-	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius  : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
-	color          : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	padding        : var( --spa-ver-m07 ) var( --spa-hor-m03 );       /* Spacing Vertical Base Minus 7 ~= 2.035px, Spacing Horizontal Base Minus 3 ~= 6.268px */
-	transition     : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
-	vertical-align : baseline;
-
-
-}
-.datInlInp:focus { /* What: Focused Date Inline Input. Why: The focused input needs a cue beyond the shared focus ring. How: This switches its border to the accent color. */
-
-
-	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Date Inline Input. Why: Someone who asked for less motion shouldn't see the focus border fade. How: This applies only when the reduced-motion preference is set. */
-
-
-	.datInlInp { /* What: Still Date Inline Input. Why: The focus border color should simply switch. How: This turns its transition off. */
 
 
 		transition : none;
@@ -616,9 +616,9 @@
 
 /* What: Field Hint Paragraph Pointer. Why: The hint is a field hint paragraph like the others. How: Its rules sit in the fieHinPar region. */
 
-/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
-
 /* What: Date Inline Input Pointer. Why: The link swaps to the same small date input. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
 
 /* #endregion fieHinPar */
 
@@ -682,9 +682,9 @@
 
 /* What: Field Hint Paragraph Pointer. Why: The hint is a field hint paragraph like the others. How: Its rules sit in the fieHinPar region. */
 
-/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
-
 /* What: Date Inline Input Pointer. Why: The link swaps to the same small date input. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
 
 /* #endregion fieHinPar */
 
@@ -711,9 +711,9 @@
 
 /* What: Field Hint Paragraph Pointer. Why: The hint is a field hint paragraph like the others. How: Its rules sit in the fieHinPar region. */
 
-/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
-
 /* What: Date Inline Input Pointer. Why: The link swaps to the same small date input. How: Its rules sit in the fieHinPar region. */
+
+/* What: Date Link Button Pointer. Why: The hint's anchor date is a link like the others. How: Its rules sit in the fieHinPar region. */
 
 /* #endregion fieHinPar */
 
