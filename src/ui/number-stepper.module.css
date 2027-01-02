@@ -31,7 +31,7 @@
 
 }
 
-.numSteBut { /* What: Number Step Button. Why: The minus and plus buttons need to read as quiet, round, tappable controls. How: This centers the glyph in a small round button with no border of its own, and eases its hover colors, disabled dimming, hover lift, press, and focus ring. */
+.numSteBut { /* What: Number Stepper Button. Why: The minus and plus buttons need to read as quiet, round, tappable controls. How: This centers the glyph in a small round button with no border of its own, and eases its hover colors, disabled dimming, hover lift, press, and focus ring. */
 
 
 	align-items     : center;
@@ -52,7 +52,7 @@
 
 
 }
-.numSteBut:hover:not( :disabled ) { /* What: Hovered Number Step Button. Why: An enabled button should respond to the pointer. How: This tints it with the accent color. */
+.numSteBut:hover:not( :disabled ) { /* What: Hovered Number Stepper Button. Why: An enabled button should respond to the pointer. How: This tints it with the accent color. */
 
 
 	background : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
@@ -60,21 +60,21 @@
 
 
 }
-.numSteBut:where( :not( :disabled ) ):hover { /* What: Lifted Number Step Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
+.numSteBut:where( :not( :disabled ) ):hover { /* What: Lifted Number Stepper Button. Why: A button that invites a click lifts under the pointer. How: This raises it by a small vertical step, which the press's scale replaces. */
 
 
 	transform : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
 
 
 }
-.numSteBut:where( :not( :disabled ) ):active { /* What: Pressed Number Step Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
+.numSteBut:where( :not( :disabled ) ):active { /* What: Pressed Number Stepper Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
 
 
 }
-.numSteBut:disabled { /* What: Disabled Number Step Button. Why: A button at its limit should look unavailable. How: This dims it and drops the pointer cursor. */
+.numSteBut:disabled { /* What: Disabled Number Stepper Button. Why: A button at its limit should look unavailable. How: This dims it and drops the pointer cursor. */
 
 
 	cursor  : default;
@@ -82,10 +82,10 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Number Step Button. Why: Someone who asked for less motion shouldn't see the button's colors fade. How: This applies only when the reduced-motion preference is set. */
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Number Stepper Button. Why: Someone who asked for less motion shouldn't see the button's colors fade. How: This applies only when the reduced-motion preference is set. */
 
 
-	.numSteBut { /* What: Still Number Step Button. Why: The hover colors should simply switch. How: This turns the color fade off. */
+	.numSteBut { /* What: Still Number Stepper Button. Why: The hover colors should simply switch. How: This turns the color fade off. */
 
 
 		transition : none;

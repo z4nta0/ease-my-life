@@ -563,7 +563,7 @@
 
 
 }
-.todCarArt--inserting { /* What: Today Card Article Inserting. Why: A newly added or newly due reminder drops into the list. How: This plays the card entrance, cleared by the card's own animationend handler. */
+.todCarArt--inserting { /* What: Today Card Article Inserting. Why: A newly added or newly due reminder drops into the list. How: This plays the card entrance. */
 
 
 	animation : todCarArtInsertFadeIn var( --dur-ani-p03 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */

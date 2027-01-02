@@ -56,7 +56,7 @@
 
 
 }
-.pilTagSpa--muted { /* What: Pill Tag Span Muted. Why: A status like "inactive" should recede. How: This gives the pill a transparent fill, muted text, and slightly tighter padding. */
+.pilTagSpa--muted { /* What: Pill Tag Span Muted. Why: A status like "inactive" should recede. How: This gives the pill a transparent fill, muted text, a hairline border, and slightly tighter padding. */
 
 
 	background : transparent;

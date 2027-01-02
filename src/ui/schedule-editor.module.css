@@ -15,10 +15,10 @@
  * control, with a divider between fields. The Data tab's rows layout
  * (.schEdiDiv--rows) puts each field on its own full-bleed row, matching the
  * picker item editor: the Repeat field's control takes its own line under the
- * label, while a field like the days keeps its label left and control right.
- * The segmented controls inside a row read --seg-max-wid, and the
- * grid-layout one also reads --seg-gri-fle, which the rows layout sets,
- * rather than being styled from here.
+ * label, while a field like the days keeps its label left and control right
+ * from about 400px of screen width up. The segmented controls inside a row
+ * read --seg-max-wid, and the grid-layout one also reads --seg-gri-fle, which
+ * the rows layout sets, rather than being styled from here.
  *
  * The fields share their look with the cadence editor and the app's other
  * forms, so those declarations are copied here from the shared classes.

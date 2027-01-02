@@ -390,7 +390,7 @@
 
 /* #region picActDiv */
 
-.picActDiv { /* What: Picker Actions Div. Why: The run's buttons sit in a wrapping row under the stage. How: This lays them out in a centered, wrapping row, wrapping onto two lines at about 360px wide and below. */
+.picActDiv { /* What: Picker Actions Div. Why: The run's buttons sit in a wrapping row under the stage. How: This lays them out in a wrapping row, vertically centered, wrapping onto two lines at about 360px wide and below. */
 
 
 	align-items : center;

@@ -338,7 +338,7 @@
 
 }
 
-.cusNamInp { /* What: Custom Name Input. Why: The custom theme's name should sit where a preset's label does, but be editable. How: This pins a small translucent field in the bottom-left corner, styled like the preset labels, and eases its focus fill, focus ring, and placeholder color. */
+.cusNamInp { /* What: Custom Name Input. Why: The custom theme's name should sit where a preset's label does, but be editable. How: This pins a small translucent field in the bottom-left corner, styled like the preset labels, and eases its focus fill and text color, focus ring, and placeholder color. */
 
 
 	--nam-pla-col : rgba( 0, 0, 0, .4 ); /* What: Name Placeholder Color. Why: The placeholder reads this, so a change of it can ease in every engine. How: This is the lighter translucent dark of the light theme row. */

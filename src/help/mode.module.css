@@ -5,9 +5,9 @@
  * mode.module.css = Help Mode Module
  *
  * @summary
- * Styles for HelOveCom's modOveDiv overlay. The overlay is a fixed
- * full-screen layer that ignores the pointer except on its badges: one SVG
- * dim layer whose mask punches a hole for every highlighted target, an
+ * Styles for HelOveCom's modOveDiv overlay. The overlay is a fixed full-screen
+ * layer that ignores the pointer except on its badges and the open tip: one
+ * SVG dim layer whose mask punches a hole for every highlighted target, an
  * outlined spot drawn over each hole, and a small "i" badge per target that
  * opens its tip. The spot is only an outline, with no box-shadow spread, since
  * the mask already dims everything outside the holes and a shadow per spot
@@ -23,7 +23,7 @@
 
 /* #region modOveDiv */
 
-.modOveDiv { /* What: Mode Overlay Div. Why: Help mode dims the whole page above the app while clicks still reach the badges. How: This fixes a full-screen layer above the app that ignores the pointer, with only the badges opting back in, and fades in as help mode turns on. */
+.modOveDiv { /* What: Mode Overlay Div. Why: Help mode dims the whole page above the app while clicks still reach the badges. How: This fixes a full-screen layer above the app that ignores the pointer, with the badges and the open tip opting back in, and fades in as help mode turns on. */
 
 
 	animation      : global( overlayOpenFadeIn ) var( --dur-ani-p01 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global overlayOpenFadeIn Keyframes. Why: The overlayOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
@@ -183,7 +183,7 @@
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Help Badge Button. Why: Someone who asked for less motion shouldn't see the badge fade between colors. How: This applies only when the reduced-motion preference is set. */
 
 
-	.helBadBut { /* What: Still Help Badge Button. Why: The badge should change at once. How: This turns its transition off, so its colors, press, and focus ring switch without easing. */
+	.helBadBut { /* What: Still Help Badge Button. Why: The badge should change at once. How: This turns its transition off, so its colors, hover lift, press, and focus ring switch without easing. */
 
 
 		transition : none;

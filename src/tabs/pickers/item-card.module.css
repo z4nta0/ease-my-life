@@ -35,7 +35,7 @@
 
 
 }
-.lisIteDiv.lisIteDiv--closing { /* What: List Item Div Closing. Why: The card folds away before the saved item appears in the pool. How: This plays the close, whose end drives the rest, with the base class chained in so it outranks the card's own reduced-motion animation : none. */
+.lisIteDiv.lisIteDiv--closing { /* What: List Item Div Closing. Why: The card folds away before it's torn down, whether the item is then saved or dropped. How: This plays the close, whose end drives the rest, with the base class chained in so it outranks the card's own reduced-motion animation : none. */
 
 
 	animation : lisIteDivCloseFadeOut var( --dur-ani-p02 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
@@ -64,7 +64,7 @@
 
 }
 
-@keyframes lisIteDivCloseFadeOut { /* What: List Item Div Close Fade Out Keyframes. Why: When the card closes, it should fold away before a saved item pops into the pool. How: This fades it out while lifting and shrinking it slightly. */
+@keyframes lisIteDivCloseFadeOut { /* What: List Item Div Close Fade Out Keyframes. Why: When the card closes, it should fold away rather than vanish at once. How: This fades it out while lifting and shrinking it slightly. */
 
 
 	from {
