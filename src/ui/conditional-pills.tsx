@@ -3,9 +3,6 @@
 
 // #region Imports
 
-import React from 'react'; // What: React. Why: ConPilCom's return type and fragment come from the React namespace. How: This is read for React.JSX.Element.
-
-
 import { SED_NAM_OBJ } from '../state/seed.ts'; // What: Seed Namespace Object. Why: Each pill shows its conditional's mode label. How: This is called for modLabFun.
 
 
