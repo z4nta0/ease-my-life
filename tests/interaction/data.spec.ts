@@ -8,6 +8,7 @@ import { expect    } from '@playwright/test';      // What: Expect. Why: The che
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
 import { opeCasFun } from '../support/app.ts';     // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeConFun } from '../support/app.ts';     // What: Open Conditional Function. Why: The Conditionals card must be open for its add button. How: This finds the card and opens it when it reads closed.
+import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: The count check edits the backup's state before opening it. How: This loads the backup and hands back the saved state.
 import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: The rename flow edits the first picker through its controls. How: This opens its card and controls.
 import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun } from '../support/app.ts';     // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
@@ -16,8 +17,10 @@ import { reaStaFun } from '../support/storage.ts'; // What: Read State Function.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
 import { remCarFun } from '../support/app.ts';     // What: Reminder Card Function. Why: The reminder flows work inside the Reminders card. How: This opens the card and a named section, and hands the card back.
 import { renCarFun } from '../support/app.ts';     // What: Rename Card Function. Why: A picker is renamed on the Data tab. How: This types the name and saves the card.
+import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: The count check opens Data after reloading. How: This clicks the tab's button.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
+import { wriStaFun } from '../support/storage.ts'; // What: Write State Function. Why: The count check starts with one picker hidden. How: This saves the edited state.
 
 // #endregion Imports
 
@@ -329,6 +332,43 @@ test( 'a list row chevron turns as the row opens and closes', async ( { page : c
 	await expect.poll( turCouFun, { message : 'the chevron turns as the row closes' } ).toBe( 2 ); // What: Close Turn Assertion. Why: The closed row's chevron must turn back. How: This waits for a second turn.
 
 	// #endregion Open And Close
+
+
+} );
+
+
+
+test( "a hidden picker stays out of the Conditionals row's 'All' count", async ( { page : curPagObj } ) => { // What: Hidden Count Test. Why: The "All" pill should count the pickers its list can show. How: This hides one picker and compares the Conditionals and Group rows' "All" counts.
+
+
+	const staAppObj = await opeFixFun( curPagObj );                                  // What: State App Object. Why: The backup's own pickers are the ones counted. How: This opens the backup and holds its saved state.
+	const hidPicObj = staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )!; // What: Hidden Picker Object. Why: One shown picker has to become hidden. How: This takes the first picker that isn't hidden. // What: Non-Null Note. Why: The backup holds shown pickers. How: The fixture is a real export with pickers on screen.
+
+
+
+	hidPicObj.hidden = true; // What: Hidden Flag Assignment. Why: The counts only differ with a hidden picker. How: This hides it in the state to be saved.
+
+
+
+	const visCouNum = staAppObj.pickers.filter( ( picCurObj ) => !picCurObj.hidden ).length; // What: Visible Count Number. Why: Both rows should show this total. How: This counts the pickers left shown.
+
+
+
+	await wriStaFun( curPagObj, staAppObj ); // What: Edited State Write. Why: The app has to start from the hidden picker. How: This saves the state.
+
+	await curPagObj.goto( '/' ); // What: App Load Call. Why: The app reads the saved state as it loads. How: This opens it again.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The two rows are there. How: This switches to Data.
+
+
+
+	const groAllLoc = curPagObj.locator( '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]' ).first().locator( 'span' ); // What: Group All Locator. Why: Its count leaves hidden pickers out. How: This finds the count on the row's first pill.
+	const conAllLoc = curPagObj.locator( '[data-element-name-hook~="conFilDiv"] [data-element-name-hook~="filPilBut"]' ).first().locator( 'span' ); // What: Conditional All Locator. Why: Its count is the one under test. How: This finds the count on the row's first pill.
+
+
+
+	await expect( groAllLoc ).toHaveText( String( visCouNum ) ); // What: Group Count Assertion. Why: The comparison needs a Group count that already leaves the hidden picker out. How: This checks it against the shown total.
+	await expect( conAllLoc ).toHaveText( String( visCouNum ) ); // What: Conditional Count Assertion. Why: The two rows must agree. How: This checks it holds the same total.
 
 
 } );

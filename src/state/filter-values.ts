@@ -167,8 +167,8 @@ const exiModFun = ( picLisArr : PicRcdTyp[] ) : ModNamTyp[] => { // What: Existi
  * visCouFun = Visible Count Function
  *
  * @summary
- * Counts the pickers that aren't hidden, which is the total the "All" pill of
- * a Group or Type filter row shows.
+ * Counts the pickers that aren't hidden, which is the total a filter row's
+ * "All" pill shows, such as the Group row's.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -184,7 +184,7 @@ const exiModFun = ( picLisArr : PicRcdTyp[] ) : ModNamTyp[] => { // What: Existi
  *
 */
 
-const visCouFun = ( picLisArr : PicRcdTyp[] ) : number => picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length; // What: Visible Count Function. Why: Every Group and Type filter row's "All" pill needs the same total of visible pickers. How: This keeps the pickers whose hidden flag is unset and returns how many remain.
+const visCouFun = ( picLisArr : PicRcdTyp[] ) : number => picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length; // What: Visible Count Function. Why: A filter row's "All" pill, such as the Group row's, needs the total of visible pickers. How: This keeps the pickers whose hidden flag is unset and returns how many remain.
 
 // #endregion visCouFun
 

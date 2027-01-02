@@ -56,7 +56,7 @@ import { useInsRepFun } from './row-effects.ts';                    // What: Use
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item row edits a local draft, committed when the row closes. How: This is called once with whichever item's row is open.
 import { useNewScrFun } from './row-effects.ts';                    // What: Use New Scroll Function. Why: A freshly-created item's form should scroll into view once it has opened. How: This hook scrolls the open row only when it's brand new.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each picker's Controls and each item's row need their opening control found again when they close. How: This is called once inside the Data tab's component.
-import { visCouFun    } from '../../state/filter-values.ts';        // What: Visible Count Function. Why: The "All" pill of a Group or Type filter row needs the total of visible pickers. How: This is called with the full picker list.
+import { visCouFun    } from '../../state/filter-values.ts';        // What: Visible Count Function. Why: The "All" pill of the Group, Conditionals, and Type filter rows needs the total of visible pickers. How: This is called with the full picker list.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -1485,7 +1485,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						data-element-name-hook='conFilDiv'
 
-						allCouNum={ allPicArr.length }
+						allCouNum={ visCouFun( allPicArr ) } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker through visCouFun.
 						allSelBoo={ filConStr === 'all' }
 						entIteArr={ [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => conOneObj.name.localeCompare( conTwoObj.name ) ).map( ( conCurObj ) => ( { // What: Entry Item Array. Why: One pill is needed per existing conditional, alphabetical. How: This maps the sorted list to one entry each, keyed by its own ID.
 
