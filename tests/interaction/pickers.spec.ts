@@ -13,6 +13,7 @@ import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Fu
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and hands back the function that starts each test's watcher.
 import { seeAniFun } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
+import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: The spotlight flow moves between tabs. How: This clicks the tab's button.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
 
@@ -330,6 +331,69 @@ test( "a row's delete control fades in as it swaps with its tip", async ( { page
 
 
 	await expect( curPagObj.getByRole( 'button', { name : 'Delete Swap Item B' } ) ).toHaveCSS( 'animation-name', /pooDelSwapFadeIn/ ); // What: Button Fade Assertion. Why: The returning button eases in. How: This checks its animation.
+
+
+} );
+
+
+
+test( 'the spotlight settles on a pick past its tenth item', async ( { page : curPagObj } ) => { // What: Spotlight Window Test. Why: The spotlight lists at most 10 names, so a pick further down the pool could be left out or mismarked. How: This draws picks on both sides of the tenth item and checks the highlighted name.
+
+
+	// #region Long Spotlight Picker
+
+	const iteNamArr = Array.from( Array( 12 ).keys(), ( indValNum ) => `Spot Item ${ indValNum + 1 }` ); // What: Item Name Array. Why: The pool has to be longer than the spotlight's list. How: This names 12 items in order.
+
+
+	await selTabFun( curPagObj, 'settings' );                                                                              // What: Settings Tab Call. Why: The pick animation is chosen there. How: This switches to it.
+
+	await curPagObj.locator( '[data-element-name-hook~="picAniDiv"]' ).getByText( 'Spotlight', { exact : true } ).click(); // What: Style Choice Call. Why: The check is of the spotlight style. How: This picks "Spotlight".
+
+	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.appearance.pickAnim === 'spotlight', 'spotlight saved' );       // What: Style Save Wait. Why: The choice must land before picking. How: This waits for it in storage.
+
+	await selTabFun( curPagObj, 'picker' );                                                                                // What: Pickers Tab Call. Why: The picks run there. How: This switches back.
+
+	await crePicFun( curPagObj, 'Spot Picker', iteNamArr );                                                                // What: Picker Create Call. Why: A "Truly Random" pool's draw maps straight to one item. How: This creates it with the 12 items.
+
+	await curPagObj.locator( '[data-element-name-hook~="picTabDiv"] [data-element-name-hook~="picTabBut"]', { hasText : 'Spot Picker' } ).click(); // What: Picker Pill Call. Why: The picks must come from the new picker. How: This selects its pill.
+
+	// #endregion Long Spotlight Picker
+
+
+
+	// #region Picks Around The Tenth Item
+
+	const senButLoc = curPagObj.locator( '[data-element-name-hook~="picSenBut"]' );                               // What: Send Button Locator. Why: It leaves while the strip cycles and returns once it settles. How: This finds "Send to Today".
+	const higRowLoc = curPagObj.locator( '[data-element-name-hook~="picRunDiv"] [data-row-highlight-active]' ); // What: Highlight Row Locator. Why: The settled highlight names the pick. How: This finds the marked row.
+
+
+	for ( const [ ranValNum, iteIndNum, butHooStr ] of [ [ 0.96, 11, 'picOneBut' ], [ 0.875, 10, 'picRerBut' ], [ 0.8, 9, 'picRerBut' ], [ 0.01, 0, 'picRerBut' ], [ 0.96, 11, 'picRerBut' ] ] as const ) { // What: Draw Loop. Why: Picks are needed on both sides of the tenth item. How: Each row gives a fixed draw, the item it lands on, and the button that runs it. // What: Type Assertion Note. Why: Without it each row's values widen to one shared union. How: The literal rows are read as tuples.
+
+
+		await curPagObj.evaluate( ( fixRanNum ) => { Math.random = () => fixRanNum; }, ranValNum ); // What: Fixed Draw Call. Why: The pick has to be known ahead. How: This makes every draw return ranValNum.
+
+		await curPagObj.locator( `[data-element-name-hook~="${ butHooStr }"]` ).click(); // What: Pick Click Call. Why: Each draw needs a new pick. How: This presses the row's button.
+
+		await expect( senButLoc ).toHaveCount( 0 ); // What: Cycle Start Assertion. Why: The previous pick's frame must be gone first. How: This waits for "Send to Today" to leave.
+
+		await expect( senButLoc ).toBeEnabled(); // What: Cycle Settle Assertion. Why: The highlight is only final once the strip settles. How: This waits for "Send to Today" to return.
+
+		await expect( higRowLoc, 'highlighted row' ).toHaveText( iteNamArr[ iteIndNum ] ); // What: Highlight Assertion. Why: The settled highlight must name the drawn item. How: This checks the one marked row.
+
+
+	}
+
+	// #endregion Picks Around The Tenth Item
+
+
+
+	// #region Result Match
+
+	await senButLoc.click(); // What: Send Click Call. Why: The sent confirmation names the result. How: This sends the last pick.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="picRunDiv"] [class*="senNamDiv"]' ), 'sent name' ).toHaveText( iteNamArr[ 11 ] ); // What: Result Name Assertion. Why: The highlighted name and the result must agree. How: This checks the sent name is the last drawn item's.
+
+	// #endregion Result Match
 
 
 } );

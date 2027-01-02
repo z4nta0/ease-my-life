@@ -397,7 +397,10 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 
 
-	const visCanArr = canIteArr.slice( 0, 10 ); // What: Visible Candidate Array. Why: A very large pool would otherwise render an unreasonably tall list. How: This caps the spotlight's own visible list at the first 10 candidates. // What: Spotlight Style Fallthrough. Why: The only remaining requested style is the spotlight list, so nothing further needs to gate this branch. How: This line is reached only when neither style branch above has returned.
+	const winStaNum = Math.max( 0, indPicNum - 9 );                                                                           // What: Window Start Number. Why: The spotlight lists at most 10 candidates, and the picked one has to be among them. How: This is 0 unless the pick sits past the first 10, when the window ends at the pick. // What: Spotlight Style Fallthrough. Why: The only remaining requested style is the spotlight list, so nothing further needs to gate this branch. How: This line is reached only when neither style branch above has returned.
+	const visCanArr = canIteArr.slice( winStaNum, winStaNum + 10 );                                                           // What: Visible Candidate Array. Why: A very large pool would otherwise render an unreasonably tall list. How: This takes up to 10 candidates from winStaNum on.
+	const steRmnNum = staPosNum + totSteNum - rowPosNum;                                                                      // What: Step Remaining Number. Why: The highlight is worked out backward from where it has to settle. How: This counts the rows still to advance before the landing position.
+	const actRowNum = ( ( ( indPicNum - winStaNum - steRmnNum ) % visCanArr.length ) + visCanArr.length ) % visCanArr.length; // What: Active Row Number. Why: The highlight must move one row per step and settle on the pick, whichever window is listed. How: This steps back from the pick's own row by the steps remaining, wrapped into the visible list.
 
 
 
@@ -411,10 +414,10 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 		>{ /* What: Picker Spotlight Div Element. Why: This is the spotlight style's own root, listing every visible candidate with the active one highlighted. How: This wraps one row per entry in visCanArr below, and its picSpoDivSettled class marks the settled phase. */ }
 
 
-			{ visCanArr.map( ( curCanObj, rowIndNum ) => { // What: Spotlight Row List Render. Why: One row must exist per visible candidate, with the currently-landed one marked. How: This maps visCanArr to one row per curCanObj, computing isaActBoo per row from rowIndNum against the current position.
+			{ visCanArr.map( ( curCanObj, rowIndNum ) => { // What: Spotlight Row List Render. Why: One row must exist per visible candidate, with the currently-landed one marked. How: This maps visCanArr to one row per curCanObj, computing isaActBoo per row from rowIndNum against actRowNum.
 
 
-				const isaActBoo = ( rowIndNum === rowPosNum % visCanArr.length ); // What: Is-An Active Boolean. Why: The spotlight needs to know which single row the cycle currently lands on. How: This compares this row's own index against the current position, modulo the visible list length.
+				const isaActBoo = ( rowIndNum === actRowNum ); // What: Is-An Active Boolean. Why: The spotlight needs to know which single row the cycle currently lands on. How: This compares this row's own index against actRowNum.
 
 
 
