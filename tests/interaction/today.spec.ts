@@ -30,6 +30,7 @@ import { wriStaFun   } from '../support/storage.ts';          // What: Write Sta
 import type { ElementHandle } from '@playwright/test';             // What: Element Handle. Why: The handle helper hands back one button. How: This types its result.
 import type { Locator       } from '@playwright/test';             // What: Locator. Why: The handle helper can search within one group. How: This types its root parameter.
 import type { Page          } from '@playwright/test';             // What: Page. Why: Helpers drive the page. How: This types the page parameters.
+import type { PicUpdTyp     } from '../../src/core/pickers.ts';    // What: Pick Update Type. Why: A pick stages its updates as rows. How: This types the decay row check's parameter.
 import type { StaAppTyp     } from '../../src/core/data-model.ts'; // What: State App Type. Why: Flows read saved state. How: This types it.
 
 // #endregion Imports
@@ -113,6 +114,10 @@ const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Che
 };
 
 // #endregion cheAllFun
+
+
+
+const decRowFun = ( curUpdObj : PicUpdTyp, iteIdeStr : string | null ) : boolean => curUpdObj.id === iteIdeStr && ( curUpdObj.chargeStep ?? 0 ) > 0; // What: Decay Row Function. Why: A pick that decays its own item stages a row for it carrying a step. How: This checks a staged row names the item and has a chargeStep above 0.
 
 
 
@@ -686,8 +691,8 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 	const easEntObj = fixStaObj.today.entries.find( ( curEntObj ) => { // What: Ease Entry Object. Why: The flow needs an unchecked Ease Down pick that decays its own item. How: This finds the first entry whose pending holds a decay row for its item.
 
 
-		const decRowBoo = !!curEntObj.pending?.updates.some( ( curUpdObj ) => curUpdObj.id === curEntObj.itemId && ( curUpdObj.chargeStep ?? 0 ) > 0 ); // What: Decay Row Boolean. Why: Only a pick that decays its own item can run it out. How: This looks for the item's row carrying a chargeStep.
-		const easModBoo = fixStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode === 'ease-down';                         // What: Ease Mode Boolean. Why: Only Ease Down plans a decay ahead. How: This checks the entry's picker mode.
+		const decRowBoo = !!curEntObj.pending?.updates.some( ( curUpdObj ) => decRowFun( curUpdObj, curEntObj.itemId ) );       // What: Decay Row Boolean. Why: Only a pick that decays its own item can run it out. How: This looks for the item's row carrying a chargeStep.
+		const easModBoo = fixStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode === 'ease-down'; // What: Ease Mode Boolean. Why: Only Ease Down plans a decay ahead. How: This checks the entry's picker mode.
 
 
 
@@ -706,11 +711,11 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 
 	// #region Staged State Build
 
-	const decUpdObj = easEntObj!.pending!.updates.find( ( curUpdObj ) => curUpdObj.id === easEntObj!.itemId && ( curUpdObj.chargeStep ?? 0 ) > 0 )!; // What: Decay Update Object. Why: Its step sets how low the item is staged. How: This finds the entry's decay row. // What: Non-Null Note. Why: easEntObj was found only with a pending holding this row. How: The ! tells TypeScript the entry, its pending, and the row are set.
-	const easIteObj = fixStaObj.items.find( ( curIteObj ) => curIteObj.id === easEntObj!.itemId )!;                                                  // What: Ease Item Object. Why: Its card and saved value are checked. How: This finds the entry's item. // What: Non-Null Note. Why: easEntObj's item is in the saved items. How: The ! tells TypeScript the item is found.
-	const easPicObj = fixStaObj.pickers.find( ( curPicObj ) => curPicObj.id === easEntObj!.pickerId )!;                                              // What: Ease Picker Object. Why: Its threshold and active item are checked. How: This finds the entry's picker. // What: Non-Null Note. Why: easEntObj was found only with its picker in the saved pickers. How: The ! tells TypeScript the picker is found.
-	const steValNum = decUpdObj.chargeStep!; // What: Step Value Number. Why: The staged item holds exactly one step, so this pick runs it out. How: This reads the row's step. // What: Non-Null Note. Why: decUpdObj was found only with a chargeStep. How: The ! tells TypeScript the step is set.
-	const thrValNum = easPicObj.threshold ?? DEF_THR_NUM;                                                                                            // What: Threshold Value Number. Why: A refill fills the item to its picker's threshold. How: This reads it, falling back to DEF_THR_NUM.
+	const decUpdObj = easEntObj!.pending!.updates.find( ( curUpdObj ) => decRowFun( curUpdObj, easEntObj!.itemId ) )!; // What: Decay Update Object. Why: Its step sets how low the item is staged. How: This finds the entry's decay row. // What: Non-Null Note. Why: easEntObj was found only with a pending holding this row. How: The ! tells TypeScript the entry, its pending, and the row are set.
+	const easIteObj = fixStaObj.items.find( ( curIteObj ) => curIteObj.id === easEntObj!.itemId )!;                    // What: Ease Item Object. Why: Its card and saved value are checked. How: This finds the entry's item. // What: Non-Null Note. Why: easEntObj's item is in the saved items. How: The ! tells TypeScript the item is found.
+	const easPicObj = fixStaObj.pickers.find( ( curPicObj ) => curPicObj.id === easEntObj!.pickerId )!;                // What: Ease Picker Object. Why: Its threshold and active item are checked. How: This finds the entry's picker. // What: Non-Null Note. Why: easEntObj was found only with its picker in the saved pickers. How: The ! tells TypeScript the picker is found.
+	const steValNum = decUpdObj.chargeStep!;                                                                           // What: Step Value Number. Why: The staged item holds exactly one step, so this pick runs it out. How: This reads the row's step. // What: Non-Null Note. Why: decUpdObj was found only with a chargeStep. How: The ! tells TypeScript the step is set.
+	const thrValNum = easPicObj.threshold ?? DEF_THR_NUM;                                                              // What: Threshold Value Number. Why: A refill fills the item to its picker's threshold. How: This reads it, falling back to DEF_THR_NUM.
 
 	const staStaObj : StaAppTyp = { // What: Staged State Object. Why: The item has to be one step from running out, with its pick planned to end the streak, as it was when the bug showed. How: This lowers the item and stages a depleting pending on its entry.
 
